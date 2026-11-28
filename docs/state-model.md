@@ -222,8 +222,14 @@ so `!undefined` is never used.
 &district=<district_id>
 &theme=<theme_slug>&stop=<0..20>
 &entity=hist:<kind>:<slug>
-&province=<province_slug>
+&unit=<unit_slug>
+&colour=site_type|access_type|depth_class
+&precious=all|unit:<slug>
 ```
+
+`province=<slug>` is accepted as a legacy alias for `unit` and is never
+emitted. The canonical URL grammar and one-focus codec live in
+`web/src/interaction/url.ts`.
 
 Decoding:
 
@@ -245,22 +251,28 @@ A list whose ids are all unknown falls back to the universe (a stale link, not a
 request for none). `types=` is explicit none. The encoder writes `none` and
 `true` lists explicitly, and omits a filter when it equals the universe.
 
-Focus parameters are mutually exclusive and independent of filters and layers:
+Focus is one tagged union (`Focus` in `web/src/interaction/model.ts`), not five
+independent nullable fields:
 
 ```
 site=<id>                  → site detail panel
 district=<district_id>     → district panel
 theme=<theme_slug>&stop=n  → history theme panel at stop n
 entity=hist:<kind>:<slug>  → history entity panel
-province=<slug>            → precious-metals province panel
+unit=<slug>                → precious-metal reporting-unit panel
 ```
 
 `theme` uses the slug form (`conder-tokens`), not the full graph id
-(`hist:theme:conder-tokens`). `province` uses the slug form
-(`dolgellau-gold-belt`), not `prov:...`. The encoder writes only the active focus,
-preferring site, then theme, then entity, then district, then province. A missing `stop` is 0; values are
-clamped to 0..20. A theme without a `theme` parameter ignores `stop`. Selecting a
-history theme never changes the site filters or layer visibility.
+(`hist:theme:conder-tokens`). `unit` uses the slug form (`harlech-gold`), not
+`unit:...`; `province` is accepted only as a legacy alias. The encoder writes
+exactly one focus key, because the state has exactly one focus. A missing `stop`
+is 0; values are clamped to 0..20. A theme without a `theme` parameter ignores
+`stop`. Selecting a history theme never changes the site filters or layer
+visibility.
+
+Focus changes use `pushState`; map view, filters, query, layers, colour and
+overlay changes use `replaceState`; `popstate` hydrates focus and filters but
+never moves the camera. See [ui-interaction.md](ui-interaction.md).
 
 ## 10. Commodity inference semantics
 
@@ -301,9 +313,12 @@ group.
 
 | Property | File | Command |
 |---|---|---|
-| Truth tables, universes, delimiter | `web/src/lib/filters.test.ts` | `npm test` |
-| JS predicate = MapLibre expression (I7) | `web/src/lib/filterEquivalence.test.ts` | `npm test` |
-| Toggle involution, top/bottom, URL (I3/I9) | `web/src/lib/property.test.ts` | `npm test` |
-| Store transitions, layer defaults | `web/src/store.test.ts` | `npm test` |
-| URL all/none/subset/layers | `web/src/lib/urlState.test.ts` | `npm test` |
+| Truth tables, universes, delimiter | `web/src/lib/filters.test.ts` | `npm run gate:ui` |
+| JS predicate = MapLibre expression (I7) | `web/src/lib/filterEquivalence.test.ts` | `npm run gate:ui` |
+| Toggle involution, top/bottom, URL (I3/I9) | `web/src/lib/property.test.ts` | `npm run gate:ui` |
+| Focus/action transitions, layer defaults | `web/src/interaction/reduce.test.ts` | `npm run gate:ui` |
+| URL all/none/subset/layers/focus | `web/src/interaction/url.test.ts` | `npm run gate:ui` |
+| Feature registry, arbitration, legend coverage | `web/src/interaction/registry.test.ts` | `npm run gate:ui` |
+| Boundary rules and banned escape hatches | `web/scripts/ui-gate.mjs` | `npm run gate:ui` |
+| End-to-end click/URL/camera contract | `web/scripts/cdp-smoke.mjs` | `npm run gate:e2e` |
 | Neighbour support, domain rules | `tests/test_infer.py` | `uv run pytest` |

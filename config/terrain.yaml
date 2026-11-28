@@ -1,0 +1,45 @@
+# Terrain products derived from the Welsh Government 1 m LiDAR DTM.
+# These are regional cartographic products, not survey deliverables.
+tiles:
+  min_zoom: 6
+  max_zoom: 11
+  tile_size: 256
+
+hillshade:
+  azimuth_deg: 315
+  altitude_deg: 45
+  opacity: 0.45
+  default: true
+
+hypsometric:
+  opacity: 0.55
+  default: false
+  ramp:
+    - [0, "#2f6b45"]
+    - [50, "#5f8f52"]
+    - [100, "#8faa63"]
+    - [200, "#c2bd7d"]
+    - [300, "#b79a68"]
+    - [500, "#9a7357"]
+    - [700, "#8a7770"]
+    - [900, "#c9c9c9"]
+    - [1100, "#ffffff"]
+
+terrain_rgb:
+  # Mapbox terrain-RGB: height_m = -10000 + ((R*65536 + G*256 + B) * 0.1)
+  encoding: mapbox
+  step_m: 0.1
+  offset_m: 10000
+
+contours:
+  source_resolution_m: 100
+  interval_m: 50
+  index_interval_m: 250
+  min_length_m: 250
+  simplify_m: 20
+  min_zoom: 9
+  max_zoom: 13
+
+attribution: Welsh Government LiDAR
+licence: OGL-3.0
+licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/

@@ -1,0 +1,233 @@
+import {
+  COMMODITY_UNIVERSE,
+  LAYER_UNIVERSE,
+  SITE_TYPE_UNIVERSE,
+  decodeSet,
+  encodeSet,
+} from '../lib/filters';
+import type {
+  ColourMode,
+  Focus,
+  Lookups,
+  PreciousOverlay,
+  UrlFocus,
+  UrlModel,
+  UiState,
+} from './model';
+
+export const DEFAULT_COLOUR: ColourMode = 'site_type';
+export const DEFAULT_PRECIOUS: PreciousOverlay = { kind: 'off' };
+
+export const DEFAULT_URL_MODEL: UrlModel = {
+  view: { z: 7, lat: 52.45, lon: -3.6 },
+  filters: {
+    types: [...SITE_TYPE_UNIVERSE],
+    commodities: [...COMMODITY_UNIVERSE],
+    minSources: 1,
+  },
+  layers: null,
+  query: '',
+  colourBy: DEFAULT_COLOUR,
+  precious: DEFAULT_PRECIOUS,
+  focus: { kind: 'none' },
+};
+
+function number(value: string | null, fallback: number): number {
+  if (value === null || value === '') return fallback;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+function parseLayers(value: string | null): Record<string, boolean> | null {
+  if (value === null) return null;
+  if (value === 'all') {
+    return Object.fromEntries(LAYER_UNIVERSE.map((id) => [id, true]));
+  }
+  if (value === 'none' || value === '') {
+    return Object.fromEntries(LAYER_UNIVERSE.map((id) => [id, false]));
+  }
+  const allowed = new Set(LAYER_UNIVERSE);
+  const visible = new Set(value.split(',').filter((id) => allowed.has(id)));
+  return Object.fromEntries(LAYER_UNIVERSE.map((id) => [id, visible.has(id)]));
+}
+
+function encodeLayers(layers: Readonly<Record<string, boolean>> | null): string | null {
+  if (layers === null) return null;
+  const values = LAYER_UNIVERSE.map((id) => layers[id] ?? false);
+  if (values.every(Boolean)) return 'all';
+  if (values.every((value) => !value)) return 'none';
+  return LAYER_UNIVERSE.filter((id) => layers[id]).join(',');
+}
+
+function decodeColour(value: string | null): ColourMode {
+  if (value === 'access_type' || value === 'depth_class') return value;
+  return DEFAULT_COLOUR;
+}
+
+function decodePrecious(value: string | null): PreciousOverlay {
+  if (value === 'all') return { kind: 'all' };
+  if (value?.startsWith('unit:') && value.length > 'unit:'.length) {
+    return { kind: 'unit', unitId: value.slice('unit:'.length) };
+  }
+  return DEFAULT_PRECIOUS;
+}
+
+function decodeFocus(params: URLSearchParams): UrlFocus {
+  const site = params.get('site');
+  if (site) return { kind: 'site', id: site };
+  const theme = params.get('theme');
+  if (theme) {
+    const stop = params.get('stop');
+    return {
+      kind: 'theme',
+      id: theme,
+      stop: Math.min(20, Math.max(0, Math.round(number(stop, 0)))),
+    };
+  }
+  const entity = params.get('entity');
+  if (entity) return { kind: 'entity', id: entity };
+  const district = params.get('district');
+  if (district) return { kind: 'district', id: district };
+  const unit = params.get('unit') ?? params.get('province');
+  if (unit) return { kind: 'unit', id: unit };
+  return { kind: 'none' };
+}
+
+export function parseUrl(search: string): UrlModel {
+  const params = new URLSearchParams(search);
+  return {
+    view: {
+      z: Math.min(16, Math.max(0, number(params.get('z'), DEFAULT_URL_MODEL.view.z))),
+      lat: Math.min(54, Math.max(51, number(params.get('lat'), DEFAULT_URL_MODEL.view.lat))),
+      lon: Math.min(-2, Math.max(-6, number(params.get('lon'), DEFAULT_URL_MODEL.view.lon))),
+    },
+    filters: {
+      types: decodeSet(params.get('types'), SITE_TYPE_UNIVERSE),
+      commodities: decodeSet(params.get('commodities'), COMMODITY_UNIVERSE),
+      minSources: Math.min(3, Math.max(1, Math.round(number(params.get('min'), 1)))),
+    },
+    layers: parseLayers(params.get('layers')),
+    query: params.get('q') ?? '',
+    colourBy: decodeColour(params.get('colour')),
+    precious: decodePrecious(params.get('precious')),
+    focus: decodeFocus(params),
+  };
+}
+
+function unitSlug(unitId: string): string {
+  return unitId.replace(/^unit:/, '').replace(/^prov:/, '');
+}
+
+function encodeFocus(focus: UrlFocus): [string, string] | null {
+  switch (focus.kind) {
+    case 'none':
+      return null;
+    case 'site':
+      return ['site', focus.id];
+    case 'theme':
+      return ['theme', focus.id.replace(/^hist:theme:/, '')];
+    case 'entity':
+      return ['entity', focus.id];
+    case 'district':
+      return ['district', focus.id];
+    case 'unit':
+      return ['unit', unitSlug(focus.id)];
+  }
+}
+
+export function toSearchParams(model: UrlModel): string {
+  const params = new URLSearchParams();
+  params.set('z', model.view.z.toFixed(2));
+  params.set('lat', model.view.lat.toFixed(4));
+  params.set('lon', model.view.lon.toFixed(4));
+
+  const types = encodeSet(model.filters.types, SITE_TYPE_UNIVERSE);
+  if (types !== 'all') params.set('types', types);
+  const commodities = encodeSet(model.filters.commodities, COMMODITY_UNIVERSE);
+  if (commodities !== 'all') params.set('commodities', commodities);
+  const layers = encodeLayers(model.layers);
+  if (layers !== null) params.set('layers', layers);
+  if (model.filters.minSources > 1) params.set('min', String(model.filters.minSources));
+  if (model.query) params.set('q', model.query);
+  if (model.colourBy !== DEFAULT_COLOUR) params.set('colour', model.colourBy);
+  if (model.precious.kind === 'all') params.set('precious', 'all');
+  if (model.precious.kind === 'unit') {
+    params.set('precious', `unit:${unitSlug(model.precious.unitId)}`);
+  }
+
+  const focus = encodeFocus(model.focus);
+  if (focus) {
+    params.set(focus[0], focus[1]);
+    if (model.focus.kind === 'theme' && model.focus.stop > 0) {
+      params.set('stop', String(model.focus.stop));
+    }
+  }
+  return params.toString();
+}
+
+export function urlModelOf(state: UiState): UrlModel {
+  let focus: UrlFocus = { kind: 'none' };
+  switch (state.focus.kind) {
+    case 'site':
+      focus = { kind: 'site', id: state.focus.site.site_id };
+      break;
+    case 'theme':
+      focus = { kind: 'theme', id: state.focus.themeId, stop: state.focus.stopIndex };
+      break;
+    case 'entity':
+      focus = { kind: 'entity', id: state.focus.entityId };
+      break;
+    case 'district':
+      focus = { kind: 'district', id: state.focus.districtId };
+      break;
+    case 'unit':
+      focus = { kind: 'unit', id: state.focus.unitId };
+      break;
+    case 'none':
+      focus = { kind: 'none' };
+      break;
+  }
+  return {
+    view: state.view,
+    filters: state.filters,
+    layers: state.layers.visibility,
+    query: state.query,
+    colourBy: state.colourBy,
+    precious: state.precious,
+    focus,
+  };
+}
+
+export function resolveFocus(focus: UrlFocus, lookups: Lookups): Focus {
+  switch (focus.kind) {
+    case 'none':
+      return { kind: 'none' };
+    case 'site': {
+      const site = lookups.site(focus.id);
+      return site ? { kind: 'site', site } : { kind: 'none' };
+    }
+    case 'theme':
+      return lookups.theme(focus.id)
+        ? { kind: 'theme', themeId: focus.id, stopIndex: focus.stop }
+        : { kind: 'none' };
+    case 'entity':
+      return lookups.entity(focus.id) ? { kind: 'entity', entityId: focus.id } : { kind: 'none' };
+    case 'district':
+      return lookups.district(focus.id)
+        ? { kind: 'district', districtId: focus.id }
+        : { kind: 'none' };
+    case 'unit': {
+      const unitId = lookups.unit(focus.id);
+      return unitId ? { kind: 'unit', unitId } : { kind: 'none' };
+    }
+  }
+}
+
+export function resolvePrecious(
+  overlay: PreciousOverlay,
+  lookups: Lookups,
+): PreciousOverlay {
+  if (overlay.kind !== 'unit') return overlay;
+  const unitId = lookups.unit(overlay.unitId);
+  return unitId ? { kind: 'unit', unitId } : { kind: 'off' };
+}

@@ -83,6 +83,25 @@ sources:
       valley production units; not a geological or mining-district claim.
     last_verified: 2026-11-28
 
+  wfd_rivers:
+    name: WFD River Waterbodies Cycle 3 (2024 interim)
+    publisher: Natural Resources Wales
+    lane: open
+    ingest_allowed: true
+    publication_allowed: true
+    required: false
+    capabilities: [river_network, watercourses, alluvial]
+    type_name: geonode:nrw_wfd_c3_2024_interim_rivers
+    url: https://datamap.gov.wales/geoserver/ows
+    attribution: Natural Resources Wales / Welsh Government
+    licence: OGL-3.0
+    licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    notes: >
+      2,616 WFD river waterbody features. Named waterbody reaches only are used
+      for alluvial screening; this is not a full 1:25k river network and carries
+      no flow routing or discharge. Duplicate wbid features are dissolved.
+    last_verified: 2026-11-28
+
   wikidata:
     name: Wikidata
     publisher: Wikimedia Foundation

@@ -117,8 +117,9 @@ units or parent regions. Resources: `geocymru://precious/schema`, `/units`,
 `/provinces` (index), `/assumptions`.
 
 The web map draws unit outlines and both tract layers. Deep links use
-`?unit=<slug>` and `?tract=<tract_id>`; `?province=` remains an alias for the
-legacy IDs that have a unit successor.
+`?unit=<slug>`; `?province=` remains an alias for the legacy IDs that have a
+unit successor. Tracts are informational popovers on the map; `?tract=` is not
+yet a focus deep link.
 
 ## Limits
 

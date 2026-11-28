@@ -5,6 +5,7 @@ import {
   loadPreciousSites,
   type PreciousSiteEstimate,
 } from '../lib/precious';
+import { commodityLabel, humanise, unitLabel } from '../interaction/labels';
 import { PreciousEstimateBar } from './PreciousEstimateBar';
 
 interface PreciousSectionProps {
@@ -44,10 +45,10 @@ export function PreciousSection({ siteId, base, onOpenProvince }: PreciousSectio
       <h3>Gold &amp; silver</h3>
       <div className="chip-row">
         <button className="chip" onClick={() => onOpenProvince(row.unit_id)}>
-          {row.unit_name || row.unit_id.split(':').pop()?.replaceAll('-', ' ')}
+          {row.unit_name || unitLabel(row.unit_id, 'Precious unit')}
         </button>
-        <span className="chip">{row.commodity}</span>
-        <span className="chip">{row.tier.replaceAll('_', ' ')}</span>
+        <span className="chip">{commodityLabel(row.commodity)}</span>
+        <span className="chip">{humanise(row.tier)}</span>
         {row.prior_only && <span className="badge prior-only">prior only</span>}
       </div>
       {row.unit_p50_oz != null && (
@@ -56,7 +57,7 @@ export function PreciousSection({ siteId, base, onOpenProvince }: PreciousSectio
           p50={row.unit_p50_oz}
           p90={row.unit_p90_oz ?? row.unit_p50_oz}
           recorded={row.recorded_oz}
-          label={`${row.commodity} unit-level modelled output`}
+          label={`${commodityLabel(row.commodity)} unit-level modelled output`}
         />
       )}
       <p className="hint">

@@ -54,6 +54,7 @@ export function ThemeList({ themes, selectedTheme, onSelectTheme }: ThemeListPro
                 className={`theme-button ${selectedTheme === theme.id ? 'active' : ''}`}
                 onClick={() => onSelectTheme(theme.id)}
                 aria-current={selectedTheme === theme.id ? 'true' : undefined}
+                data-control="sidebar.theme"
               >
                 <span>{theme.title}</span>
                 <small>

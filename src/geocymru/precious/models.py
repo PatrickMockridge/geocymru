@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from geocymru.history.models import Citation
 
@@ -20,13 +20,22 @@ class DepositModel(BaseModel):
     id: str
     name: str
     targets: list[str]
+    primary_target: str | None = None
     associated: list[str] = Field(default_factory=list)
     host_periods: list[str] = Field(default_factory=list)
     host_lithologies: list[str] = Field(default_factory=list)
+    host_gate: Literal["strict", "volcanic", "none"] = "strict"
+    host_gate_distance_m: float = 5000.0
     depth_band: str = "unknown"
     criteria: dict[str, float]
     output_prior: OutputPrior = Field(default_factory=OutputPrior)
     citation_ids: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _default_primary_target(self) -> DepositModel:
+        if self.primary_target is None:
+            self.primary_target = self.targets[0] if self.targets else None
+        return self
 
 
 class ProvinceSpec(BaseModel):

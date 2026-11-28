@@ -57,7 +57,7 @@ def build_terrain(sites: pl.DataFrame | None = None) -> pl.DataFrame:
         "basis": pl.String, "confidence": pl.Float64,
     }).select(COLUMNS)
     frame.write_parquet(NORMALIZED_DIR / "site_terrain.parquet")
-    from geocymru.terrain.hillshade import build_hillshade_tiles
+    from geocymru.terrain.products import build_terrain_products
 
-    build_hillshade_tiles()
+    build_terrain_products()
     return frame

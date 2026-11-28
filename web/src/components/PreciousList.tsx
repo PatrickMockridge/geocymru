@@ -1,4 +1,5 @@
 import { formatOz, type PreciousIndex } from '../lib/precious';
+import { humanise } from '../interaction/labels';
 
 interface PreciousListProps {
   index: PreciousIndex | null;
@@ -27,8 +28,13 @@ export function PreciousList({
     <section className="precious-list">
       <div className="section-head">
         <h2>Gold &amp; silver</h2>
-        <button className="link-button" onClick={onToggle}>
-          {preciousMode ? 'Hide overlay' : 'Show overlay'}
+        <button
+          className="link-button"
+          onClick={onToggle}
+          aria-pressed={preciousMode}
+          data-control="sidebar.overlay"
+        >
+          {preciousMode ? 'Hide precious overlay' : 'Show precious overlay'}
         </button>
       </div>
       <p className="hint">
@@ -44,7 +50,7 @@ export function PreciousList({
       </div>
       {[...grouped.entries()].map(([regionId, units]) => (
         <details key={regionId} className="precious-region" open={regionId === 'central-wales'}>
-          <summary>{regions.get(regionId) ?? regionId}</summary>
+          <summary>{regions.get(regionId) ?? humanise(regionId)}</summary>
           <div className="precious-buttons">
             {units.map((unit) => (
               <button
@@ -52,10 +58,11 @@ export function PreciousList({
                 className={`precious-button ${selectedProvince === unit.id ? 'active' : ''}`}
                 onClick={() => onSelectProvince(unit.id)}
                 aria-current={selectedProvince === unit.id ? 'true' : undefined}
+                data-control="sidebar.unit"
               >
                 <span>{unit.name}</span>
                 <small>
-                  {unit.deposit_model.replaceAll('_', ' ')} · {unit.area_km2.toLocaleString()} km²
+                  {humanise(unit.deposit_model)} · {unit.area_km2.toLocaleString()} km²
                   {unit.recorded_oz ? ` · ${formatOz(unit.recorded_oz)} recorded` : ''}
                   {unit.p50_oz != null ? ` · ${formatOz(unit.p50_oz)} P50` : ''}
                 </small>

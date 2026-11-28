@@ -8,6 +8,7 @@ import {
   type HistoryEdge,
   type HistoryGraph,
 } from '../lib/history';
+import { historyKindLabel, historyNodeTarget, humanise } from '../interaction/labels';
 import { CitationList } from './CitationList';
 import { EvidenceBadge } from './EvidenceBadge';
 
@@ -19,6 +20,8 @@ interface EntityPanelProps {
   onLocateSite: (siteId: string) => void;
   onOpenTheme: (themeId: string) => void;
   onOpenEntity: (entityId: string) => void;
+  onOpenUnit: (unitId: string) => void;
+  onOpenDistrict: (districtId: string) => void;
 }
 
 export function EntityPanel({
@@ -29,6 +32,8 @@ export function EntityPanel({
   onLocateSite,
   onOpenTheme,
   onOpenEntity,
+  onOpenUnit,
+  onOpenDistrict,
 }: EntityPanelProps) {
   const [graph, setGraph] = useState<HistoryGraph | null>(null);
   const [citations, setCitations] = useState<Citation[]>([]);
@@ -73,15 +78,39 @@ export function EntityPanel({
     .map((citationId) => citationMap.get(citationId))
     .filter((citation): citation is Citation => Boolean(citation));
 
-  const openNeighbour = (neighbourId: string, kind?: string) => {
-    if (kind === 'theme') onOpenTheme(neighbourId);
-    else if (kind === 'site') onOpenSite(neighbourId);
-    else onOpenEntity(neighbourId);
+  const openNeighbour = (neighbourId: string) => {
+    const neighbour = graph ? historyNode(graph, neighbourId) : null;
+    if (!neighbour) return;
+    const action = historyNodeTarget(neighbour);
+    switch (action.type) {
+      case 'openSiteRef':
+        onOpenSite(action.siteId);
+        break;
+      case 'openTheme':
+        onOpenTheme(action.themeId);
+        break;
+      case 'openUnit':
+        onOpenUnit(action.unitId);
+        break;
+      case 'openDistrict':
+        onOpenDistrict(action.districtId);
+        break;
+      case 'openEntity':
+        onOpenEntity(action.entityId);
+        break;
+      default:
+        break;
+    }
   };
 
   return (
     <section className="detail entity-panel">
-      <button className="icon-button detail-close" onClick={onClose} aria-label="Close entity">
+      <button
+        className="icon-button detail-close"
+        onClick={onClose}
+        aria-label="Close history record"
+        data-control="panel.close"
+      >
         ×
       </button>
       {!node && (
@@ -91,7 +120,7 @@ export function EntityPanel({
       )}
       {node && (
         <>
-          <p className="eyebrow">{node.kind}</p>
+          <p className="eyebrow">{historyKindLabel(node.kind)}</p>
           <h2>{node.label}</h2>
           {node.aliases && node.aliases.length > 0 && (
             <p className="aliases">Also known as {node.aliases.join(', ')}</p>
@@ -108,7 +137,7 @@ export function EntityPanel({
             {node.kind === 'site' && node.district_id && (
               <>
                 <dt>District</dt>
-                <dd>{node.district_id}</dd>
+                <dd>{humanise(node.district_id.replace(/^district:/, ''))}</dd>
               </>
             )}
             {node.wikidata_qid && (
@@ -172,17 +201,18 @@ export function EntityPanel({
                         <span>{outgoing ? '→' : '←'}</span>
                         <button
                           className="link-button"
-                          onClick={() => openNeighbour(neighbourId, neighbour?.kind)}
+                          onClick={() => openNeighbour(neighbourId)}
                         >
-                          {neighbour?.label ?? neighbourId}
+                          {neighbour?.label ?? 'History record'}
                         </button>
-                        {neighbour && <small>{neighbour.kind}</small>}
+                        {neighbour && <small>{historyKindLabel(neighbour.kind)}</small>}
                         {neighbour?.kind === 'site' && (
                           <button
                             className="link-button locate-button"
+                            data-control="panel.show-site"
                             onClick={() => onLocateSite(neighbourId)}
                           >
-                            Locate
+                            Show site on map
                           </button>
                         )}
                         <EvidenceBadge

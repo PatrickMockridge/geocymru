@@ -7,6 +7,8 @@ import {
   type PreciousCitation,
   type PreciousUnitDetail,
 } from '../lib/precious';
+import { themeSlug } from '../lib/history';
+import { commodityLabel, humanise, recordLabel } from '../interaction/labels';
 import { PreciousEstimateBar } from './PreciousEstimateBar';
 
 const MODEL_THEMES: Record<string, string[]> = {
@@ -62,7 +64,12 @@ export function PreciousPanel({
   if (error) {
     return (
       <aside className="detail precious-panel">
-        <button className="icon-button detail-close" onClick={onClose} aria-label="Close">
+        <button
+          className="icon-button detail-close"
+          onClick={onClose}
+          aria-label="Close precious unit"
+          data-control="panel.close"
+        >
           ×
         </button>
         <p>{error}</p>
@@ -102,16 +109,18 @@ export function PreciousPanel({
       <h2>{unit.name}</h2>
       <button
         className="link-button locate-button"
+        data-control="panel.show-unit"
         onClick={() => onLocateProvince(provinceId)}
       >
-        Show unit on map
+        Show precious unit on map
       </button>
       <p className="hint">
-        {unit.deposit_model.replaceAll('_', ' ')} · {unit.commodity} · {unit.boundary_source}
+        {humanise(unit.deposit_model)} · {commodityLabel(unit.commodity)} ·{' '}
+        {humanise(unit.boundary_source)}
       </p>
       <div className="chip-row">
         <span className="chip">{unit.area_km2.toLocaleString()} km²</span>
-        <span className="chip">{unit.boundary_basis.replaceAll('_', ' ')}</span>
+        <span className="chip">{humanise(unit.boundary_basis)}</span>
         {unit.prior_only && <span className="badge prior-only">prior only</span>}
       </div>
 
@@ -127,7 +136,7 @@ export function PreciousPanel({
           <div className="estimate-row">
             <div className="estimate-head">
               <strong>Parent record</strong>
-              <span className={`badge ${parent.tier}`}>{parent.tier.replaceAll('_', ' ')}</span>
+              <span className={`badge ${parent.tier}`}>{humanise(parent.tier)}</span>
             </div>
             <PreciousEstimateBar
               p10={parent.p10_oz}
@@ -142,8 +151,10 @@ export function PreciousPanel({
         {unitEstimates.map((row) => (
           <div key={row.estimate_id} className="estimate-row">
             <div className="estimate-head">
-              <strong>{row.scope === 'unallocated' ? 'Unallocated residual' : row.commodity}</strong>
-              <span className={`badge ${row.tier}`}>{row.tier.replaceAll('_', ' ')}</span>
+              <strong>
+                {row.scope === 'unallocated' ? 'Unallocated residual' : commodityLabel(row.commodity)}
+              </strong>
+              <span className={`badge ${row.tier}`}>{humanise(row.tier)}</span>
               {row.prior_only && <span className="badge prior-only">prior only</span>}
             </div>
             {row.scope === 'scenario' ? (
@@ -173,7 +184,7 @@ export function PreciousPanel({
           {detail.anchors.slice(0, 12).map((anchor) => (
             <li key={anchor.site_id}>
               <button className="link-button" onClick={() => onOpenSite(anchor.site_id)}>
-                {anchor.site_id}
+                {recordLabel(anchor.site_id, 'Site record')}
               </button>
               <small>{formatOz(anchor.recorded_oz)} recorded · {anchor.quality}</small>
             </li>
@@ -187,10 +198,10 @@ export function PreciousPanel({
         <ul className="cluster-list">
           {detail.tracts.slice(0, 10).map((tract) => (
             <li key={tract.tract_id}>
-              <span>{tract.layer} · {tract.model_id.replaceAll('_', ' ')}</span>
+              <span>{humanise(tract.layer)} · {humanise(tract.model_id)}</span>
               <small>
                 {tract.area_km2.toLocaleString()} km² · capture {Math.round(tract.capture * 100)}% ·
-                lift {tract.lift} · {tract.calibration_status.replaceAll('_', ' ')}
+                lift {tract.lift} · {humanise(tract.calibration_status)}
               </small>
             </li>
           ))}
@@ -207,7 +218,7 @@ export function PreciousPanel({
         <div className="chip-row">
           {[...new Set(themes)].map((theme) => (
             <button key={theme} className="chip" onClick={() => onOpenTheme(theme)}>
-              {theme.split(':').pop()?.replaceAll('-', ' ')}
+              {humanise(themeSlug(theme))}
             </button>
           ))}
         </div>

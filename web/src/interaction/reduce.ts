@@ -1,0 +1,363 @@
+import {
+  COMMODITY_UNIVERSE,
+  DEFAULT_FILTERS,
+  SITE_TYPE_UNIVERSE,
+  clampMinSources,
+} from '../lib/filters';
+import { assertNever } from './match';
+import type {
+  Action,
+  Effect,
+  Focus,
+  Highlight,
+  Lookups,
+  Transition,
+  UiState,
+} from './model';
+import { FEATURE_SPECS } from './registry';
+import {
+  DEFAULT_COLOUR,
+  DEFAULT_PRECIOUS,
+  DEFAULT_URL_MODEL,
+  resolveFocus,
+  resolvePrecious,
+  urlModelOf,
+} from './url';
+
+const EMPTY_LOOKUPS: Lookups = {
+  site: () => null,
+  unit: () => null,
+  theme: () => false,
+  entity: () => false,
+  district: () => false,
+};
+
+export const INITIAL_STATE: UiState = {
+  focus: { kind: 'none' },
+  highlight: { kind: 'none' },
+  popover: null,
+  filters: {
+    types: [...DEFAULT_FILTERS.types],
+    commodities: [...DEFAULT_FILTERS.commodities],
+    minSources: DEFAULT_FILTERS.minSources,
+  },
+  query: '',
+  layers: { visibility: {}, defaults: {} },
+  colourBy: DEFAULT_COLOUR,
+  precious: DEFAULT_PRECIOUS,
+  sidebarOpen: false,
+  view: DEFAULT_URL_MODEL.view,
+  notice: null,
+};
+
+function toggle(values: readonly string[], value: string): string[] {
+  return values.includes(value) ? values.filter((item) => item !== value) : [...values, value];
+}
+
+function withUrl(
+  state: UiState,
+  mode: 'push' | 'replace',
+  effects: readonly Effect[] = [],
+): Transition {
+  return {
+    state,
+    effects: [...effects, { kind: 'writeUrl', mode, model: urlModelOf(state) }],
+  };
+}
+
+function plain(state: UiState, effects: readonly Effect[] = []): Transition {
+  return { state, effects };
+}
+
+function focusEffects(state: UiState): Transition {
+  return withUrl(state, 'push');
+}
+
+function stopIndex(value: number): number {
+  return Math.min(20, Math.max(0, Math.round(value)));
+}
+
+function resolvedFocus(action: Action, lookups: Lookups): Focus | null {
+  if (action.type !== 'hydrate') return null;
+  return resolveFocus(action.state.focus, lookups);
+}
+
+export function reduce(state: UiState, action: Action, lookups: Lookups = EMPTY_LOOKUPS): Transition {
+  switch (action.type) {
+    case 'openSite':
+      return focusEffects({ ...state, focus: { kind: 'site', site: action.site }, popover: null });
+    case 'openSiteRef': {
+      const site = lookups.site(action.siteId);
+      if (!site) {
+        return plain({ ...state, notice: 'Site record not found.' });
+      }
+      return reduce(state, { type: 'openSite', site }, lookups);
+    }
+    case 'openDistrict':
+      return focusEffects({
+        ...state,
+        focus: { kind: 'district', districtId: action.districtId },
+        popover: null,
+      });
+    case 'openTheme':
+      return focusEffects({
+        ...state,
+        focus: {
+          kind: 'theme',
+          themeId: action.themeId,
+          stopIndex: stopIndex(action.stopIndex ?? 0),
+        },
+        popover: null,
+      });
+    case 'openEntity':
+      return focusEffects({
+        ...state,
+        focus: { kind: 'entity', entityId: action.entityId },
+        popover: null,
+      });
+    case 'openUnit':
+      return focusEffects({
+        ...state,
+        focus: { kind: 'unit', unitId: action.unitId },
+        popover: null,
+      });
+    case 'selectThemeStop': {
+      if (state.focus.kind !== 'theme') return plain(state);
+      const index = stopIndex(action.stopIndex);
+      const highlight: Highlight =
+        state.highlight.kind === 'theme-stops' &&
+        state.highlight.themeId === state.focus.themeId
+          ? { ...state.highlight, activeIndex: index }
+          : state.highlight;
+      return focusEffects({
+        ...state,
+        focus: { ...state.focus, stopIndex: index },
+        highlight,
+      });
+    }
+    case 'closeFocus': {
+      if (state.focus.kind === 'none' && state.popover === null) return plain(state);
+      return focusEffects({ ...state, focus: { kind: 'none' }, popover: null });
+    }
+    case 'showSiteOnMap':
+      return plain(
+        {
+          ...state,
+          highlight: {
+            kind: 'site',
+            siteId: action.siteId,
+            label: action.label,
+            point: action.point,
+          },
+        },
+        [
+          {
+            kind: 'flyTo',
+            center: action.point,
+            zoom: action.zoom,
+          },
+        ],
+      );
+    case 'showThemeExtent':
+      return plain(
+        {
+          ...state,
+          highlight: {
+            kind: 'theme-sites',
+            themeId: action.extent.themeId,
+            label: action.extent.label,
+            siteIds: action.extent.siteIds,
+          },
+        },
+        [
+          {
+            kind: 'fitBounds',
+            bounds: action.extent.bounds,
+            padding: 48,
+            maxZoom: 11,
+          },
+        ],
+      );
+    case 'showStopOnMap': {
+      const stop = action.stops.find((item) => item.index === action.stopIndex);
+      if (!stop) return plain(state);
+      return plain(
+        {
+          ...state,
+          highlight: {
+            kind: 'theme-stops',
+            themeId: action.themeId,
+            stops: action.stops,
+            activeIndex: action.stopIndex,
+          },
+        },
+        [{ kind: 'flyTo', center: [stop.lon, stop.lat], zoom: stop.zoom }],
+      );
+    }
+    case 'showUnitOnMap':
+      return plain(
+        {
+          ...state,
+          precious: { kind: 'unit', unitId: action.unitId },
+          highlight: { kind: 'unit', unitId: action.unitId, label: action.label },
+        },
+        [{ kind: 'fitUnit', unitId: action.unitId }],
+      );
+    case 'clearHighlight':
+      return plain({ ...state, highlight: { kind: 'none' } });
+    case 'mapFeatureActivated': {
+      const spec = FEATURE_SPECS[action.hit.kind];
+      if (spec.click === 'select') {
+        return reduce(state, spec.toAction(action.hit), lookups);
+      }
+      if (spec.click === 'info') {
+        return plain({ ...state, popover: spec.toPopover(action.hit) });
+      }
+      return plain(state);
+    }
+    case 'mapBackgroundClicked':
+      return state.popover === null ? plain(state) : plain({ ...state, popover: null });
+    case 'toggleType':
+      return withUrl(
+        {
+          ...state,
+          filters: { ...state.filters, types: toggle(state.filters.types, action.value) },
+        },
+        'replace',
+      );
+    case 'allTypes':
+      return withUrl(
+        { ...state, filters: { ...state.filters, types: [...SITE_TYPE_UNIVERSE] } },
+        'replace',
+      );
+    case 'noTypes':
+      return withUrl({ ...state, filters: { ...state.filters, types: [] } }, 'replace');
+    case 'toggleCommodity':
+      return withUrl(
+        {
+          ...state,
+          filters: {
+            ...state.filters,
+            commodities: toggle(state.filters.commodities, action.value),
+          },
+        },
+        'replace',
+      );
+    case 'allCommodities':
+      return withUrl(
+        {
+          ...state,
+          filters: { ...state.filters, commodities: [...COMMODITY_UNIVERSE] },
+        },
+        'replace',
+      );
+    case 'noCommodities':
+      return withUrl({ ...state, filters: { ...state.filters, commodities: [] } }, 'replace');
+    case 'setMinSources':
+      return withUrl(
+        {
+          ...state,
+          filters: { ...state.filters, minSources: clampMinSources(action.value) },
+        },
+        'replace',
+      );
+    case 'resetFilters':
+      return withUrl(
+        {
+          ...state,
+          filters: {
+            types: [...DEFAULT_FILTERS.types],
+            commodities: [...DEFAULT_FILTERS.commodities],
+            minSources: DEFAULT_FILTERS.minSources,
+          },
+          query: '',
+        },
+        'replace',
+      );
+    case 'setQuery':
+      return withUrl({ ...state, query: action.value }, 'replace');
+    case 'setLayer':
+      return withUrl(
+        {
+          ...state,
+          layers: {
+            ...state.layers,
+            visibility: { ...state.layers.visibility, [action.id]: action.value },
+          },
+        },
+        'replace',
+      );
+    case 'toggleLayer': {
+      const current =
+        state.layers.visibility[action.id] ?? state.layers.defaults[action.id] ?? false;
+      return reduce(state, { type: 'setLayer', id: action.id, value: !current }, lookups);
+    }
+    case 'allLayers':
+    case 'noLayers': {
+      const ids = new Set([
+        ...Object.keys(state.layers.defaults),
+        ...Object.keys(state.layers.visibility),
+      ]);
+      const value = action.type === 'allLayers';
+      return withUrl(
+        {
+          ...state,
+          layers: {
+            ...state.layers,
+            visibility: Object.fromEntries([...ids].map((id) => [id, value])),
+          },
+        },
+        'replace',
+      );
+    }
+    case 'setLayerDefaults': {
+      const defaults = Object.fromEntries(
+        action.layers.map((layer) => [layer.id, layer.default === true]),
+      );
+      const overrides = Object.fromEntries(
+        Object.entries(state.layers.visibility).filter(([id]) => id in defaults),
+      );
+      return plain({
+        ...state,
+        layers: { defaults, visibility: { ...defaults, ...overrides } },
+      });
+    }
+    case 'setColourBy':
+      return withUrl({ ...state, colourBy: action.value }, 'replace');
+    case 'setPreciousOverlay':
+      return withUrl({ ...state, precious: action.value }, 'replace');
+    case 'viewChanged':
+      return withUrl({ ...state, view: action.view }, 'replace');
+    case 'hydrate': {
+      const focus = resolvedFocus(action, lookups) ?? { kind: 'none' };
+      const precious = resolvePrecious(action.state.precious, lookups);
+      const unresolvedFocus = action.state.focus.kind !== 'none' && focus.kind === 'none';
+      const layers = action.state.layers
+        ? {
+            ...state.layers,
+            visibility: {
+              ...state.layers.defaults,
+              ...action.state.layers,
+            },
+          }
+        : state.layers;
+      return plain({
+        ...state,
+        focus,
+        precious,
+        filters: action.state.filters,
+        query: action.state.query,
+        layers,
+        colourBy: action.state.colourBy,
+        view: action.state.view,
+        notice: unresolvedFocus ? 'The linked record could not be found.' : state.notice,
+      });
+    }
+    case 'notice':
+      return plain({ ...state, notice: action.message });
+    case 'closeNotice':
+      return plain({ ...state, notice: null });
+    default:
+      return assertNever(action);
+  }
+}

@@ -10,23 +10,17 @@ import {
   type HistoryThemeIndex,
   type SiteHistoryRow,
 } from '../lib/history';
+import { historyNodeTarget } from '../interaction/labels';
+import { useDispatch } from '../interaction/runtime';
 import { EvidenceBadge } from './EvidenceBadge';
 
 interface SiteHistorySectionProps {
   siteId: string;
   base: string;
-  onOpenTheme: (themeId: string) => void;
-  onOpenEntity: (entityId: string) => void;
-  onOpenProvince: (provinceId: string) => void;
 }
 
-export function SiteHistorySection({
-  siteId,
-  base,
-  onOpenTheme,
-  onOpenEntity,
-  onOpenProvince,
-}: SiteHistorySectionProps) {
+export function SiteHistorySection({ siteId, base }: SiteHistorySectionProps) {
+  const dispatch = useDispatch();
   const [rows, setRows] = useState<SiteHistoryRow[]>([]);
   const [themes, setThemes] = useState<HistoryThemeIndex[]>([]);
   const [graph, setGraph] = useState<HistoryGraph | null>(null);
@@ -56,9 +50,24 @@ export function SiteHistorySection({
   const thematic = sorted.filter((row) => row.link_basis === 'thematic');
 
   const labelFor = (row: SiteHistoryRow): string => {
-    if (row.theme_id) return themeForId(themes, row.theme_id)?.title ?? row.theme_id;
-    if (row.entity_id) return graph ? historyNode(graph, row.entity_id)?.label ?? row.entity_id : row.entity_id;
-    return row.relation;
+    if (row.theme_id) return themeForId(themes, row.theme_id)?.title ?? 'History theme';
+    if (row.entity_id) {
+      return graph ? historyNode(graph, row.entity_id)?.label ?? 'History record' : 'History record';
+    }
+    return row.relation.replaceAll('_', ' ');
+  };
+
+  const openRow = (row: SiteHistoryRow) => {
+    if (row.theme_id) {
+      dispatch({ type: 'openTheme', themeId: row.theme_id });
+      return;
+    }
+    const node = graph ? historyNode(graph, row.entity_id) : null;
+    dispatch(
+      node
+        ? historyNodeTarget(node)
+        : { type: 'openEntity', entityId: row.entity_id },
+    );
   };
 
   return (
@@ -73,22 +82,9 @@ export function SiteHistorySection({
         <ul className="history-links">
           {documented.slice(0, 8).map((row) => (
             <li key={`${row.theme_id}:${row.entity_id}:${row.relation}`}>
-              {row.theme_id ? (
-                <button className="link-button" onClick={() => onOpenTheme(row.theme_id)}>
-                  {labelFor(row)}
-                </button>
-              ) : (
-                <button
-                  className="link-button"
-                  onClick={() =>
-                    row.entity_id.startsWith('prov:') || row.entity_id.startsWith('unit:')
-                      ? onOpenProvince(row.entity_id)
-                      : onOpenEntity(row.entity_id)
-                  }
-                >
-                  {labelFor(row)}
-                </button>
-              )}
+              <button className="link-button" onClick={() => openRow(row)}>
+                {labelFor(row)}
+              </button>
               {row.entity_id && <small>{row.relation.replaceAll('_', ' ')}</small>}
               <EvidenceBadge
                 kind="curated"
@@ -108,11 +104,11 @@ export function SiteHistorySection({
             are rule-based, not documented site history.
           </p>
           <div className="chip-row">
-            {thematic.slice(0, 6).map((row) => (
+            {thematic.slice(0, 6).map((row, index) => (
               <button
-                key={row.theme_id}
+                key={`${row.theme_id}:${row.entity_id}:${index}`}
                 className="chip"
-                onClick={() => onOpenTheme(row.theme_id)}
+                onClick={() => openRow(row)}
                 title={row.note ? `${row.basis} · ${row.note}` : row.basis}
               >
                 {labelFor(row)} · {Math.round(row.confidence * 100)}%

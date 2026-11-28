@@ -9,9 +9,14 @@ import { COMMODITY_UNIVERSE, SITE_TYPE_UNIVERSE } from '../lib/filters';
 import type { HistoryThemeIndex } from '../lib/history';
 import type { PreciousIndex } from '../lib/precious';
 import type { LayerConfig } from '../map/map';
-import { useMapStore } from '../store';
+import { commodityLabel, siteTypeLabel } from '../interaction/labels';
+import { highlightLabel, legendSections } from '../interaction/legend';
+import { useDispatch, useUiState } from '../interaction/runtime';
+import { MapLegend } from './MapLegend';
 import { ThemeList } from './ThemeList';
 import { PreciousList } from './PreciousList';
+
+const BASE = import.meta.env.BASE_URL;
 
 export interface SearchEntry {
   i: string;
@@ -35,10 +40,6 @@ interface SidebarProps {
   onClose: () => void;
   layers: LayerConfig[];
   legend: { period: string; colour: string; count: number }[];
-  visibility: Record<string, boolean>;
-  onToggleLayer: (id: string) => void;
-  colourBy: 'site_type' | 'access_type' | 'depth_class';
-  onColourBy: (value: 'site_type' | 'access_type' | 'depth_class') => void;
   themes: HistoryThemeIndex[];
   selectedTheme: string | null;
   onSelectTheme: (themeId: string) => void;
@@ -84,10 +85,6 @@ export function Sidebar({
   onClose,
   layers,
   legend,
-  visibility,
-  onToggleLayer,
-  colourBy,
-  onColourBy,
   themes,
   selectedTheme,
   onSelectTheme,
@@ -97,21 +94,13 @@ export function Sidebar({
   onSelectProvince,
   onTogglePrecious,
 }: SidebarProps) {
-  const {
-    filters,
-    query,
-    toggleType,
-    allTypes,
-    noTypes,
-    toggleCommodity,
-    allCommodities,
-    noCommodities,
-    setMinSources,
-    setQuery,
-    resetFilters,
-    allLayers,
-    noLayers,
-  } = useMapStore();
+  const filters = useUiState((value) => value.filters);
+  const query = useUiState((value) => value.query);
+  const visibility = useUiState((value) => value.layers.visibility);
+  const colourBy = useUiState((value) => value.colourBy);
+  const preciousState = useUiState((value) => value.precious);
+  const highlight = useUiState((value) => value.highlight);
+  const dispatch = useDispatch();
   const [focused, setFocused] = useState(false);
 
   const results = useMemo(() => {
@@ -162,23 +151,38 @@ export function Sidebar({
           className="search-input"
           placeholder="Dolaucothi, slate, Dolgellau…"
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          role="combobox"
+          aria-expanded={focused}
+          aria-controls="search-results"
+          aria-autocomplete="list"
+          onChange={(event) => dispatch({ type: 'setQuery', value: event.target.value })}
           onFocus={() => setFocused(true)}
-          onBlur={() => window.setTimeout(() => setFocused(false), 150)}
+          onBlur={(event) => {
+            if (!event.currentTarget.parentElement?.contains(event.relatedTarget as Node | null)) {
+              setFocused(false);
+            }
+          }}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') setFocused(false);
+          }}
         />
         {focused && results.length > 0 && (
-          <ul className="search-results">
+          <ul className="search-results" id="search-results" role="listbox">
             {results.map((entry) => (
               <li key={entry.i}>
                 <button
+                  role="option"
+                  aria-selected={false}
+                  data-control="sidebar.search-result"
+                  onMouseDown={(event) => event.preventDefault()}
                   onClick={() => {
                     onPick(entry);
-                    setQuery('');
+                    dispatch({ type: 'setQuery', value: '' });
                   }}
                 >
                   <span>{entry.n}</span>
                   <small>
-                    {entry.c.join(', ') || entry.t}
+                    {entry.c.map(commodityLabel).join(', ') || siteTypeLabel(entry.t)}
                     {entry.r ? ` · ${entry.r}` : ''}
                   </small>
                 </button>
@@ -188,7 +192,10 @@ export function Sidebar({
         )}
       </div>
 
-      <button className="filter-reset" onClick={resetFilters}>
+      <button
+        className="filter-reset"
+        onClick={() => dispatch({ type: 'resetFilters' })}
+      >
         Reset filters · show all
       </button>
 
@@ -209,8 +216,8 @@ export function Sidebar({
       <section>
         <SectionHead
           title="Layers"
-          onAll={allLayers}
-          onNone={noLayers}
+          onAll={() => dispatch({ type: 'allLayers' })}
+          onNone={() => dispatch({ type: 'noLayers' })}
           summary={`${layersOn}/${layers.length}`}
         />
         <div className="check-list">
@@ -219,31 +226,27 @@ export function Sidebar({
               <input
                 type="checkbox"
                 checked={visibility[layer.id] ?? layer.default === true}
-                onChange={() => onToggleLayer(layer.id)}
+                data-control="sidebar.layer"
+                onChange={() => dispatch({ type: 'toggleLayer', id: layer.id })}
               />
               {layer.title}
             </label>
           ))}
         </div>
-        {legend.length > 0 && (visibility.bedrock ?? true) && (
-          <ul className="legend">
-            {legend.map((item) => (
-              <li key={item.period}>
-                <span className="swatch" style={{ background: item.colour }} />
-                {item.period}
-              </li>
-            ))}
-          </ul>
-        )}
       </section>
 
       <section>
         <h2>Colour sites by</h2>
         <select
           className="select-input"
+          aria-label="Colour sites by"
+          data-control="sidebar.colour"
           value={colourBy}
           onChange={(event) =>
-            onColourBy(event.target.value as 'site_type' | 'access_type' | 'depth_class')
+            dispatch({
+              type: 'setColourBy',
+              value: event.target.value as 'site_type' | 'access_type' | 'depth_class',
+            })
           }
         >
           <option value="site_type">Site type</option>
@@ -252,11 +255,18 @@ export function Sidebar({
         </select>
       </section>
 
+      <MapLegend
+        sections={legendSections({ colourBy, precious: preciousState })}
+        geology={legend}
+        highlightLabel={highlightLabel(highlight)}
+        onClearHighlight={() => dispatch({ type: 'clearHighlight' })}
+      />
+
       <section>
         <SectionHead
           title="Site type"
-          onAll={allTypes}
-          onNone={noTypes}
+          onAll={() => dispatch({ type: 'allTypes' })}
+          onNone={() => dispatch({ type: 'noTypes' })}
           summary={`${filters.types.length}/${SITE_TYPE_UNIVERSE.length}`}
         />
         <div className="check-list">
@@ -265,7 +275,8 @@ export function Sidebar({
               <input
                 type="checkbox"
                 checked={filters.types.includes(type.id)}
-                onChange={() => toggleType(type.id)}
+                data-control="sidebar.filter-type"
+                onChange={() => dispatch({ type: 'toggleType', value: type.id })}
               />
               <span className="dot" style={{ background: type.colour }} />
               {type.label}
@@ -277,8 +288,8 @@ export function Sidebar({
       <section>
         <SectionHead
           title="Commodity"
-          onAll={allCommodities}
-          onNone={noCommodities}
+          onAll={() => dispatch({ type: 'allCommodities' })}
+          onNone={() => dispatch({ type: 'noCommodities' })}
           summary={`${filters.commodities.length}/${COMMODITY_UNIVERSE.length}`}
         />
         <div className="chip-group">
@@ -288,7 +299,9 @@ export function Sidebar({
               <button
                 key={commodity.id}
                 className={`chip ${filters.commodities.includes(commodity.id) ? 'active' : ''}`}
-                onClick={() => toggleCommodity(commodity.id)}
+                aria-pressed={filters.commodities.includes(commodity.id)}
+                data-control="sidebar.filter-commodity"
+                onClick={() => dispatch({ type: 'toggleCommodity', value: commodity.id })}
               >
                 {commodity.label}
               </button>
@@ -302,7 +315,9 @@ export function Sidebar({
               <button
                 key={commodity.id}
                 className={`chip ${filters.commodities.includes(commodity.id) ? 'active' : ''}`}
-                onClick={() => toggleCommodity(commodity.id)}
+                aria-pressed={filters.commodities.includes(commodity.id)}
+                data-control="sidebar.filter-commodity"
+                onClick={() => dispatch({ type: 'toggleCommodity', value: commodity.id })}
               >
                 {commodity.label}
               </button>
@@ -316,7 +331,8 @@ export function Sidebar({
               className={`chip chip-none ${
                 filters.commodities.includes(NO_COMMODITY) ? 'active' : ''
               }`}
-              onClick={() => toggleCommodity(NO_COMMODITY)}
+              aria-pressed={filters.commodities.includes(NO_COMMODITY)}
+              onClick={() => dispatch({ type: 'toggleCommodity', value: NO_COMMODITY })}
             >
               {COMMODITY_LABELS[NO_COMMODITY]}
             </button>
@@ -333,7 +349,10 @@ export function Sidebar({
             max={3}
             step={1}
             value={filters.minSources}
-            onChange={(event) => setMinSources(Number(event.target.value))}
+            data-control="sidebar.min-sources"
+            onChange={(event) =>
+              dispatch({ type: 'setMinSources', value: Number(event.target.value) })
+            }
           />
           <span>{filters.minSources === 1 ? 'any source' : `${filters.minSources}+ sources`}</span>
         </label>
@@ -347,40 +366,40 @@ export function Sidebar({
         <h2>Data</h2>
         <ul className="data-links">
           <li>
-            <a href="data/sites.geojson">GeoJSON</a>
+            <a href={`${BASE}data/sites.geojson`}>Download GeoJSON</a>
           </li>
           <li>
-            <a href="data/sites.csv">CSV</a>
+            <a href={`${BASE}data/sites.csv`}>Download CSV</a>
           </li>
           <li>
-            <a href="data/sites.parquet">Parquet</a>
+            <a href={`${BASE}data/sites.parquet`}>Download Parquet</a>
           </li>
           <li>
-            <a href="data/sqlite/geocymru.sqlite">SQLite</a>
+            <a href={`${BASE}data/sqlite/geocymru.sqlite`}>Download SQLite</a>
           </li>
           <li>
-            <a href="data/datapackage.json">Data package</a>
+            <a href={`${BASE}data/datapackage.json`}>Download data package</a>
           </li>
           <li>
-            <a href="data/history/graph.json">History graph</a>
+            <a href={`${BASE}data/history/graph.json`}>Download history graph</a>
           </li>
           <li>
-            <a href="data/history_edges.csv">History edges</a>
+            <a href={`${BASE}data/history_edges.csv`}>Download history edges</a>
           </li>
           <li>
-            <a href="data/site_history.csv">Site history</a>
+            <a href={`${BASE}data/site_history.csv`}>Download site history</a>
           </li>
           <li>
-            <a href="data/precious/index.json">Precious-metals index</a>
+            <a href={`${BASE}data/precious/index.json`}>Download precious-metals index</a>
           </li>
           <li>
-            <a href="data/precious_provinces.csv">Prospectivity provinces</a>
+            <a href={`${BASE}data/precious_provinces.csv`}>Download prospectivity provinces</a>
           </li>
           <li>
-            <a href="data/precious_estimates.csv">Modelled production</a>
+            <a href={`${BASE}data/precious_estimates.csv`}>Download modelled production</a>
           </li>
           <li>
-            <a href="data/llms.txt">Agent notes</a>
+            <a href={`${BASE}data/llms.txt`}>Agent data notes</a>
           </li>
         </ul>
       </section>

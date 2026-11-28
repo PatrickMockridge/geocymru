@@ -138,7 +138,11 @@ Outputs are under `data/normalized/history_*.parquet`,
 ## Browsing versus geography
 
 Selecting a theme, stop, entity, site or precious unit changes the panel only.
-It does not move the map or select a region. Each stop, documented site and
-precious unit has an explicit **Show on map** or **Locate** action; only that
-action flies the map and draws a focus overlay. Deep links with `?theme=` or
-`?stop=` restore the panel at the current map view.
+It does not move the map or select a region. A theme offers **Show theme extent**
+to highlight every documented and thematic site and fit their combined bounds,
+and **Show stop on map** for one point of the narrative. Each documented site
+and precious unit has an explicit **Show … on map** action; only those actions
+fly or fit the map and draw a focus overlay. Clicking empty map dismisses a map
+popover but leaves the panel open. Deep links with `?theme=` or `?stop=` restore
+the panel at the current map view. The full interaction contract is in
+[ui-interaction.md](ui-interaction.md).

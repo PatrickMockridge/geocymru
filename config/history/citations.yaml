@@ -1937,3 +1937,94 @@ citations:
     url: https://www.gracesguide.co.uk/Birmingham_Mint
     licence: citation-only
     accessed: "2026-11-28"
+  # ------------------------------------------------------------------
+  # Deposit-model and analogue literature (precious screening)
+  # ------------------------------------------------------------------
+  - id: cite-groves-orogenic-1998
+    tier: 2
+    scope: national
+    title: "Orogenic gold deposits: a proposed classification in the context of their crustal distribution and relationship to other gold deposit types"
+    authors: Groves, D.I.; Goldfarb, R.J.; Gebre-Mariam, M.; Hagemann, S.G.; Robert, F.
+    year: 1998
+    publisher: Ore Geology Reviews 13(1-5), 7-27
+    doi: "10.1016/S0169-1368(97)00012-7"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Peer-reviewed global synthesis of orogenic gold; analogue criteria.
+  - id: cite-goldfarb-orogenic-2001
+    tier: 2
+    scope: national
+    title: "Orogenic gold and geologic time: a global synthesis"
+    authors: Goldfarb, R.J.; Groves, D.I.; Gardoll, S.
+    year: 2001
+    publisher: Ore Geology Reviews 18(1-2), 1-75
+    doi: "10.1016/S0169-1368(01)00016-6"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Global orogenic-gold synthesis including Archaean cratons.
+  - id: cite-hedenquist-lowenstern-1994
+    tier: 2
+    scope: national
+    title: "The role of magmas in the formation of hydrothermal ore deposits"
+    authors: Hedenquist, J.W.; Lowenstern, J.B.
+    year: 1994
+    publisher: Nature 370, 519-527
+    doi: "10.1038/370519a0"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Magmatic-hydrothermal framework for epithermal and porphyry systems.
+  - id: cite-leach-mvt-2010
+    tier: 2
+    scope: national
+    title: "Sediment-Hosted Lead-Zinc Deposits in Earth History"
+    authors: Leach, D.L.; Bradley, D.C.; Huston, D.; Pisarevsky, S.A.; Taylor, R.D.; Gardoll, S.J.
+    year: 2010
+    publisher: Economic Geology 105(3), 593-625
+    doi: "10.2113/gsecongeo.105.3.593"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Global MVT and sediment-hosted Zn-Pb synthesis.
+  - id: cite-sillitoe-porphyry-2010
+    tier: 2
+    scope: national
+    title: "Porphyry Copper Systems"
+    authors: Sillitoe, R.H.
+    year: 2010
+    publisher: Economic Geology 105(1), 3-41
+    doi: "10.2113/gsecongeo.105.1.3"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Porphyry architecture and distal epithermal/carbonate relationships.
+  - id: cite-megaw-mexico-ag-1988
+    tier: 2
+    scope: national
+    title: "High-temperature, carbonate-hosted Ag-Pb-Zn(Cu) deposits of northern Mexico"
+    authors: Megaw, P.K.M.; Ruiz, J.; Titley, S.R.
+    year: 1988
+    publisher: Economic Geology 83(8), 1856-1885
+    doi: "10.2113/gsecongeo.83.8.1856"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Mexican silver belt analogue for carbonate-hosted Ag-Pb-Zn(Cu).
+  - id: cite-robb-witwatersrand-1995
+    tier: 2
+    scope: national
+    title: "The Witwatersrand Basin, South Africa: Geological framework and mineralization processes"
+    authors: Robb, L.J.; Meyer, F.M.
+    year: 1995
+    publisher: Ore Geology Reviews 10(2), 67-94
+    doi: "10.1016/0169-1368(95)00011-9"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Palaeoplacer analogue; explicitly not transferable to Welsh placers.
+  - id: cite-lindgren-sierra-1911
+    tier: 2
+    scope: national
+    title: "The Tertiary gravels of the Sierra Nevada of California"
+    authors: Lindgren, W.
+    year: 1911
+    publisher: USGS Professional Paper 73
+    doi: "10.3133/pp73"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Classic orogenic-gold placer analogue; gradient and trap-site reasoning.

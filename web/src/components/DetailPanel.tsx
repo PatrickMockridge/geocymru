@@ -36,9 +36,8 @@ interface DetailPanelProps {
   base: string;
   onClose: () => void;
   onOpenDistrict: (districtId: string) => void;
-  onOpenTheme: (themeId: string) => void;
-  onOpenEntity: (entityId: string) => void;
   onOpenProvince: (provinceId: string) => void;
+  onShowSite: () => void;
 }
 
 function commodityLabel(id: string): string {
@@ -50,9 +49,8 @@ export function DetailPanel({
   base,
   onClose,
   onOpenDistrict,
-  onOpenTheme,
-  onOpenEntity,
   onOpenProvince,
+  onShowSite,
 }: DetailPanelProps) {
   const [sources, setSources] = useState<SourceLink[]>([]);
   const [inference, setInference] = useState<Inference | null>(null);
@@ -87,7 +85,12 @@ export function DetailPanel({
 
   return (
     <section className="detail">
-      <button className="icon-button detail-close" onClick={onClose} aria-label="Close site">
+      <button
+        className="icon-button detail-close"
+        onClick={onClose}
+        aria-label="Close site"
+        data-control="panel.close"
+      >
         ×
       </button>
       <p className="eyebrow">
@@ -95,6 +98,9 @@ export function DetailPanel({
         {site.region ? ` · ${site.region}` : ''}
       </p>
       <h2>{site.name}</h2>
+      <button className="link-button" data-control="panel.show-site" onClick={onShowSite}>
+        Show site on map
+      </button>
       {site.aliases.length > 0 && <p className="aliases">Also known as {site.aliases.join(', ')}</p>}
 
       <div className="chip-row">
@@ -229,13 +235,7 @@ export function DetailPanel({
 
       <PreciousSection siteId={site.site_id} base={base} onOpenProvince={onOpenProvince} />
 
-      <SiteHistorySection
-        siteId={site.site_id}
-        base={base}
-        onOpenTheme={onOpenTheme}
-        onOpenEntity={onOpenEntity}
-        onOpenProvince={onOpenProvince}
-      />
+      <SiteHistorySection siteId={site.site_id} base={base} />
 
       <div className="source-block">
         <h3>Source records</h3>

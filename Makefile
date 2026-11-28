@@ -39,9 +39,12 @@ web:
 	cd web && npm run build
 
 web-check:
-	cd web && npm run test -- --run
+	cd web && npm run gate:ui
 
-check-all: check web-check web
+web-e2e:
+	cd web && npm run gate:e2e
+
+check-all: check web-check web-e2e web
 
 clean:
 	rm -rf data reports .cache web/dist

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Map as MlMap } from 'maplibre-gl';
 import { DetailPanel } from './components/DetailPanel';
 import { DistrictPanel } from './components/DistrictPanel';
@@ -6,82 +6,50 @@ import { EntityPanel } from './components/EntityPanel';
 import { Sidebar, type SearchEntry } from './components/Sidebar';
 import { ThemePanel } from './components/ThemePanel';
 import { PreciousPanel } from './components/PreciousPanel';
-import type { LegendItem, SiteFeature } from './lib/data';
+import type { LegendItem } from './lib/data';
 import { siteMatches } from './lib/filters';
 import { loadHistoryIndex, themeSlug, type HistoryThemeIndex } from './lib/history';
-import { loadPreciousIndex, normalizeUnitId, preciousSlug, type PreciousIndex } from './lib/precious';
-import { parseUrl, toSearchParams } from './lib/urlState';
 import {
-  applyFilters,
-  clearHistoryFocus,
-  clearPreciousFocus,
+  loadPreciousIndex,
+  normalizeUnitId,
+  preciousSlug,
+  type PreciousIndex,
+} from './lib/precious';
+import { parseUrl } from './interaction/url';
+import type { Lookups } from './interaction/model';
+import { siteFromSearchEntry } from './interaction/selectors';
+import {
+  browserUrlPort,
+  setInteractionPorts,
+  useDispatch,
+  useUiStore,
+} from './interaction/runtime';
+import {
   createMap,
-  flyToHistoryStop,
-  flyToSite,
-  focusPreciousProvince,
-  focusSiteOnMap,
   preciousLayersReady,
-  setHistoryFocus,
-  setPreciousVisibility,
-  setLayerVisibility as setMapLayerVisibility,
-  setSiteColour,
-  type HistoryFocusPoint,
   type LayerConfig,
+  type MapController,
 } from './map/map';
-import { useMapStore } from './store';
 
 const BASE = import.meta.env.BASE_URL;
 
 export default function App() {
   const initial = useRef(parseUrl(window.location.search)).current;
+  const state = useUiStore();
+  const dispatch = useDispatch();
   const container = useRef<HTMLDivElement>(null);
-  const [map, setMap] = useState<MlMap | null>(null);
   const [index, setIndex] = useState<SearchEntry[]>([]);
   const [layers, setLayers] = useState<LayerConfig[]>([]);
   const [legend, setLegend] = useState<LegendItem[]>([]);
   const [themes, setThemes] = useState<HistoryThemeIndex[]>([]);
   const [precious, setPrecious] = useState<PreciousIndex | null>(null);
-  const [view, setView] = useState({ z: initial.z, lat: initial.lat, lon: initial.lon });
+  const [preciousLoaded, setPreciousLoaded] = useState(false);
+  const [controller, setController] = useState<MapController | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [hydrated, setHydrated] = useState(false);
   const [preciousReady, setPreciousReady] = useState(0);
-  const focusHydrated = useRef(false);
-  const locating = useRef(false);
-
-  const {
-    filters,
-    query,
-    selected,
-    selectedDistrict,
-    selectedTheme,
-    selectedEntity,
-    selectedProvince,
-    preciousMode,
-    themeStop,
-    colourBy,
-    select,
-    selectDistrict,
-    selectTheme,
-    selectEntity,
-    selectProvince,
-    setPreciousMode,
-    setThemeStop,
-    hydrateFromUrl,
-    layerVisibility,
-    toggleLayer,
-    setLayerDefaults,
-    setColourBy,
-  } = useMapStore();
+  const hydrated = useRef(false);
 
   useEffect(() => {
-    hydrateFromUrl({
-      types: initial.types,
-      commodities: initial.commodities,
-      minSources: initial.minSources,
-      query: initial.query,
-      layers: initial.layers,
-    });
-    setHydrated(true);
     fetch(`${BASE}data/search-index.json`)
       .then((response) => response.json())
       .then((rows: SearchEntry[]) => setIndex(rows))
@@ -91,102 +59,100 @@ export default function App() {
       .then((rows: LegendItem[]) => setLegend(rows))
       .catch(() => setLegend([]));
     loadHistoryIndex(BASE).then(setThemes).catch(() => setThemes([]));
-    loadPreciousIndex(BASE).then(setPrecious).catch(() => setPrecious(null));
-  }, [hydrateFromUrl, initial]);
+    loadPreciousIndex(BASE)
+      .then(setPrecious)
+      .catch(() => setPrecious(null))
+      .finally(() => setPreciousLoaded(true));
+  }, []);
+
+  const lookups = useMemo<Lookups>(
+    () => ({
+      site: (siteId) => {
+        const entry = index.find((item) => item.i === siteId);
+        return entry
+          ? siteFromSearchEntry(entry, initial.view.lat, initial.view.lon)
+          : null;
+      },
+      unit: (value) => {
+        if (!precious) return null;
+        const candidates = new Set([value, `unit:${value}`, normalizeUnitId(value)]);
+        const unit = precious.units.find(
+          (item) =>
+            candidates.has(item.id) ||
+            preciousSlug(item.id) === value ||
+            preciousSlug(item.id) === `unit:${value}`,
+        );
+        return unit?.id ?? null;
+      },
+      theme: (value) =>
+        themes.some((item) => item.id === value || themeSlug(item.id) === value),
+      entity: (value) => value.startsWith('hist:'),
+      district: (value) => value.trim().length > 0,
+    }),
+    [index, precious, themes, initial.view.lat, initial.view.lon],
+  );
+
+  useEffect(() => {
+    setInteractionPorts({ map: controller, lookups, url: browserUrlPort });
+    if (controller) document.body.dataset.mapReady = 'true';
+  }, [controller, lookups]);
+
+  useEffect(() => {
+    if (hydrated.current) return;
+    if (!index.length || !themes.length || !preciousLoaded) return;
+    hydrated.current = true;
+    dispatch({ type: 'hydrate', state: initial });
+  }, [index, themes, preciousLoaded, initial, dispatch]);
+
+  useEffect(() => {
+    const onPop = () => dispatch({ type: 'hydrate', state: parseUrl(window.location.search) });
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [dispatch]);
 
   useEffect(() => {
     if (!container.current) return;
     let disposed = false;
-    let created: MlMap | null = null;
+    let instanceRef: MlMap | null = null;
     createMap(
       container.current,
       BASE,
-      initial,
-      (site) => {
-        select(site);
-        if (site) selectDistrict(null);
-      },
-      (districtId) => {
-        select(null);
-        selectDistrict(districtId);
-      },
-      (provinceId) => {
-        selectProvince(provinceId);
-        setSidebarOpen(false);
-      },
-    ).then(({ map: instance, layers: configs }) => {
-        if (disposed) {
-          instance.remove();
-          return;
-        }
-        created = instance;
-        setMap(instance);
-        setLayers(configs);
-        setLayerDefaults(configs);
-        const onMove = () => {
-          const center = instance.getCenter();
-          setView({ z: instance.getZoom(), lat: center.lat, lon: center.lng });
-        };
-        instance.on('moveend', onMove);
-      },
-    );
+      initial.view,
+      (hit) => dispatch({ type: 'mapFeatureActivated', hit }),
+      () => dispatch({ type: 'mapBackgroundClicked' }),
+    ).then(({ map, layers: configs, controller: mapController }) => {
+      if (disposed) {
+        map.remove();
+        return;
+      }
+      instanceRef = map;
+      setController(mapController);
+      setLayers(configs);
+      dispatch({
+        type: 'setLayerDefaults',
+        layers: configs.map((layer) => ({ id: layer.id, default: layer.default })),
+      });
+      map.on('moveend', () => {
+        const center = map.getCenter();
+        dispatch({
+          type: 'viewChanged',
+          view: { z: map.getZoom(), lat: center.lat, lon: center.lng },
+        });
+      });
+      void preciousLayersReady.then(() => {
+        setPreciousReady((value) => value + 1);
+        mapController.applyPaint(useUiStore.getState());
+      });
+    });
     return () => {
       disposed = true;
-      created?.remove();
+      instanceRef?.remove();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initial]);
+  }, [initial.view, dispatch]);
 
   useEffect(() => {
-    if (map && hydrated) applyFilters(map, filters);
-  }, [map, hydrated, filters]);
-
-  useEffect(() => {
-    if (map) setSiteColour(map, colourBy);
-  }, [map, colourBy]);
-
-  useEffect(() => {
-    if (!map) return;
-    for (const layer of layers) {
-      const visible = layerVisibility[layer.id] ?? layer.default === true;
-      setMapLayerVisibility(map, layer.id, visible);
-    }
-  }, [map, layers, layerVisibility]);
-
-  useEffect(() => {
-    if (!layers.length) return;
-    const state = {
-      z: view.z,
-      lat: view.lat,
-      lon: view.lon,
-      types: filters.types,
-      commodities: filters.commodities,
-      minSources: filters.minSources,
-      layers: layerVisibility,
-      query,
-      site: selected?.site_id ?? null,
-      district: selectedDistrict,
-      theme: selectedTheme ? themeSlug(selectedTheme) : null,
-      entity: selectedEntity,
-      province: selectedProvince ? preciousSlug(selectedProvince) : null,
-      stop: selectedTheme ? themeStop : null,
-    };
-    const search = toSearchParams(state);
-    window.history.replaceState(null, '', `${window.location.pathname}?${search}`);
-  }, [
-    view,
-    filters,
-    layerVisibility,
-    layers,
-    query,
-    selected,
-    selectedDistrict,
-    selectedTheme,
-    selectedEntity,
-    selectedProvince,
-    preciousMode,
-    themeStop,
-  ]);
+    if (controller) controller.applyPaint(state);
+  }, [controller, state, preciousReady]);
 
   const visibleCount = useMemo(
     () =>
@@ -197,149 +163,53 @@ export default function App() {
             commodities: entry.c,
             n_sources: entry.s ?? 1,
           },
-          filters,
+          state.filters,
         ),
       ).length,
-    [index, filters],
+    [index, state.filters],
   );
 
-  const entryToSite = useMemo(
-    () => (entry: SearchEntry): SiteFeature => ({
-      site_id: entry.i,
-      name: entry.n,
-      site_type: entry.t,
-      status: entry.st ?? 'unknown',
-      commodities: entry.c,
-      aliases: entry.a,
-      region: entry.r,
-      county: '',
-      geology: '',
-      geologyCode: '',
-      first_year: entry.y ?? 0,
-      last_year: 0,
-      n_sources: entry.s ?? 1,
-      confidence: entry.s && entry.s > 1 ? 0.9 : 0.6,
-      lat: entry.lat ?? initial.lat,
-      lon: entry.lon ?? initial.lon,
-    }),
-    [initial.lat, initial.lon],
-  );
+  const selected = state.focus.kind === 'site' ? state.focus.site : null;
+  const selectedDistrict =
+    state.focus.kind === 'district' ? state.focus.districtId : null;
+  const selectedTheme = state.focus.kind === 'theme' ? state.focus.themeId : null;
+  const selectedEntity = state.focus.kind === 'entity' ? state.focus.entityId : null;
+  const selectedUnit = state.focus.kind === 'unit' ? state.focus.unitId : null;
+  const themeStop = state.focus.kind === 'theme' ? state.focus.stopIndex : 0;
+  const preciousMode = state.precious.kind !== 'off';
 
-  useEffect(() => {
-    if (focusHydrated.current) return;
-    if (initial.theme) {
-      if (!themes.length) return;
-      const theme = themes.find(
-        (item) => item.id === initial.theme || themeSlug(item.id) === initial.theme,
-      );
-      if (theme) selectTheme(theme.id, initial.stop ?? 0);
-      focusHydrated.current = true;
-      return;
-    }
-    if (initial.entity) {
-      selectEntity(initial.entity);
-      focusHydrated.current = true;
-      return;
-    }
-    if (initial.province) {
-      if (!precious) return;
-      const wanted = normalizeUnitId(initial.province);
-      const province = precious.units.find(
-        (item) => normalizeUnitId(item.id) === wanted || preciousSlug(item.id) === initial.province,
-      );
-      if (province) {
-        selectProvince(province.id);
-        focusHydrated.current = true;
-      }
-      return;
-    }
-    if (!index.length) return;
-    if (initial.site) {
-      const entry = index.find((item) => item.i === initial.site);
-      if (entry) select(entryToSite(entry));
-      focusHydrated.current = true;
-      return;
-    }
-    if (initial.district) selectDistrict(initial.district);
-    focusHydrated.current = true;
-  }, [
-    index,
-    themes,
-    precious,
-    initial,
-    entryToSite,
-    select,
-    selectDistrict,
-    selectTheme,
-    selectEntity,
-  ]);
+  const openSite = (siteId: string) => dispatch({ type: 'openSiteRef', siteId });
+  const openTheme = (themeId: string) => dispatch({ type: 'openTheme', themeId });
+  const openDistrict = (districtId: string) =>
+    dispatch({ type: 'openDistrict', districtId });
+  const openEntity = (entityId: string) => dispatch({ type: 'openEntity', entityId });
+  const openUnit = (unitId: string) => dispatch({ type: 'openUnit', unitId });
 
-  const openSiteById = useCallback(
-    (siteId: string) => {
-      const entry = index.find((item) => item.i === siteId);
-      if (!entry) return;
-      select(entryToSite(entry));
-    },
-    [index, entryToSite, select],
-  );
+  const locateSite = (siteId: string) => {
+    const entry = index.find((item) => item.i === siteId);
+    if (!entry) return;
+    const site = siteFromSearchEntry(entry, initial.view.lat, initial.view.lon);
+    dispatch({
+      type: 'showSiteOnMap',
+      siteId,
+      point: [site.lon, site.lat],
+      label: site.name,
+    });
+  };
 
-  const locateSiteById = useCallback(
-    (siteId: string) => {
-      const entry = index.find((item) => item.i === siteId);
-      if (!entry) return;
-      const site = entryToSite(entry);
-      locating.current = true;
-      select(site);
-      if (map) focusSiteOnMap(map, site);
-    },
-    [index, entryToSite, map, select],
-  );
-
-  const locateHistoryStop = useCallback(
-    (points: HistoryFocusPoint[], siteIds: string[], activeIndex: number) => {
-      if (!map) return;
-      const point = points.find((item) => item.index === activeIndex) ?? points[0];
-      if (!point) return;
-      setHistoryFocus(map, points, siteIds, activeIndex);
-      flyToHistoryStop(map, point, point.zoom ?? 12);
-    },
-    [map],
-  );
-
-  const locateProvince = useCallback(
-    (provinceId: string) => {
-      if (map) focusPreciousProvince(map, provinceId);
-    },
-    [map],
-  );
-
-  useEffect(() => {
-    if (!map) return;
-    if (locating.current) {
-      locating.current = false;
-      return;
-    }
-    clearHistoryFocus(map);
-  }, [map, selected, selectedDistrict, selectedTheme, selectedEntity, selectedProvince]);
-
-  useEffect(() => {
-    if (!map) return;
-    void preciousLayersReady.then(() => setPreciousReady((value) => value + 1));
-  }, [map]);
-
-  useEffect(() => {
-    if (!map) return;
-    if (!preciousMode) {
-      clearPreciousFocus(map);
-      return;
-    }
-    setPreciousVisibility(map, true, selectedProvince);
-  }, [map, preciousMode, selectedProvince, preciousReady]);
+  const locateUnit = (unitId: string) => {
+    const unit = precious?.units.find(
+      (item) => item.id === unitId || preciousSlug(item.id) === unitId,
+    );
+    dispatch({
+      type: 'showUnitOnMap',
+      unitId: unit?.id ?? unitId,
+      label: unit?.name ?? 'Precious unit',
+    });
+  };
 
   const onPick = (entry: SearchEntry) => {
-    const site = entryToSite(entry);
-    select(site);
-    if (map && entry.lat != null && entry.lon != null) flyToSite(map, site);
+    dispatch({ type: 'openSiteRef', siteId: entry.i });
     setSidebarOpen(false);
   };
 
@@ -357,8 +227,8 @@ export default function App() {
           <button className="ghost-button mobile-only" onClick={() => setSidebarOpen(true)}>
             Filters
           </button>
-          <a className="ghost-button" href="data/llms.txt">
-            For agents
+          <a className="ghost-button" href={`${BASE}data/llms.txt`}>
+            Agent data notes
           </a>
         </div>
       </header>
@@ -372,49 +242,54 @@ export default function App() {
           onClose={() => setSidebarOpen(false)}
           layers={layers}
           legend={legend}
-          visibility={layerVisibility}
-          onToggleLayer={toggleLayer}
-          colourBy={colourBy}
-          onColourBy={setColourBy}
           themes={themes}
           selectedTheme={selectedTheme}
           onSelectTheme={(themeId) => {
-            selectTheme(themeId, 0);
+            openTheme(themeId);
             setSidebarOpen(false);
           }}
           precious={precious}
-          selectedProvince={selectedProvince}
+          selectedProvince={selectedUnit}
           preciousMode={preciousMode}
-          onSelectProvince={(provinceId) => {
-            selectProvince(provinceId);
+          onSelectProvince={(unitId) => {
+            openUnit(unitId);
             setSidebarOpen(false);
           }}
-          onTogglePrecious={() => setPreciousMode(!preciousMode)}
+          onTogglePrecious={() =>
+            dispatch({
+              type: 'setPreciousOverlay',
+              value: preciousMode ? { kind: 'off' } : { kind: 'all' },
+            })
+          }
         />
       </div>
 
       <main className="map-wrap">
         <div ref={container} className="map" />
+        {state.notice && (
+          <div className="ui-notice" role="status">
+            <span>{state.notice}</span>
+            <button className="link-button" onClick={() => dispatch({ type: 'closeNotice' })}>
+              Dismiss
+            </button>
+          </div>
+        )}
         {selected && (
           <DetailPanel
             site={selected}
             base={BASE}
-            onClose={() => select(null)}
-            onOpenDistrict={(districtId) => {
-              select(null);
-              selectDistrict(districtId);
-            }}
-            onOpenTheme={(themeId) => selectTheme(themeId, 0)}
-            onOpenEntity={selectEntity}
-            onOpenProvince={(provinceId) => selectProvince(provinceId)}
+            onClose={() => dispatch({ type: 'closeFocus' })}
+            onOpenDistrict={openDistrict}
+            onOpenProvince={openUnit}
+            onShowSite={() => locateSite(selected.site_id)}
           />
         )}
         {selectedDistrict && (
           <DistrictPanel
             districtId={selectedDistrict}
             base={BASE}
-            onClose={() => selectDistrict(null)}
-            onOpenTheme={(themeId) => selectTheme(themeId, 0)}
+            onClose={() => dispatch({ type: 'closeFocus' })}
+            onOpenTheme={openTheme}
           />
         )}
         {selectedTheme && (
@@ -422,33 +297,34 @@ export default function App() {
             themeId={selectedTheme}
             base={BASE}
             activeStop={themeStop}
-            onClose={() => selectTheme(null)}
-            onChangeStop={setThemeStop}
-            onOpenSite={openSiteById}
-            onOpenEntity={selectEntity}
-            onLocateStop={locateHistoryStop}
-            onLocateSite={locateSiteById}
+            onClose={() => dispatch({ type: 'closeFocus' })}
+            onChangeStop={(stop) => dispatch({ type: 'selectThemeStop', stopIndex: stop })}
+            onOpenSite={openSite}
+            onOpenEntity={openEntity}
+            onLocateSite={locateSite}
           />
         )}
-        {selectedProvince && (
+        {selectedUnit && (
           <PreciousPanel
-            provinceId={selectedProvince}
+            provinceId={selectedUnit}
             base={BASE}
-            onClose={() => selectProvince(null)}
-            onOpenSite={openSiteById}
-            onOpenTheme={(themeId) => selectTheme(themeId, 0)}
-            onLocateProvince={locateProvince}
+            onClose={() => dispatch({ type: 'closeFocus' })}
+            onOpenSite={openSite}
+            onOpenTheme={openTheme}
+            onLocateProvince={locateUnit}
           />
         )}
         {selectedEntity && (
           <EntityPanel
             entityId={selectedEntity}
             base={BASE}
-            onClose={() => selectEntity(null)}
-            onOpenSite={openSiteById}
-            onLocateSite={locateSiteById}
-            onOpenTheme={(themeId) => selectTheme(themeId, 0)}
-            onOpenEntity={selectEntity}
+            onClose={() => dispatch({ type: 'closeFocus' })}
+            onOpenSite={openSite}
+            onLocateSite={locateSite}
+            onOpenTheme={openTheme}
+            onOpenEntity={openEntity}
+            onOpenUnit={openUnit}
+            onOpenDistrict={openDistrict}
           />
         )}
       </main>

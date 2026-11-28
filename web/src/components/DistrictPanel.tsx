@@ -7,7 +7,9 @@ import {
   loadDistrictProfiles,
   type DistrictProfile,
 } from '../lib/inference';
+import { COMMODITY_LABELS } from '../lib/data';
 import { loadHistoryIndex, type HistoryThemeIndex } from '../lib/history';
+import { humanise } from '../interaction/labels';
 import { EvidenceBadge } from './EvidenceBadge';
 
 interface DistrictPanelProps {
@@ -79,13 +81,18 @@ export function DistrictPanel({
 
   return (
     <section className="detail district-panel">
-      <button className="icon-button detail-close" onClick={onClose} aria-label="Close district">
+      <button
+        className="icon-button detail-close"
+        onClick={onClose}
+        aria-label="Close district"
+        data-control="panel.close"
+      >
         ×
       </button>
       {!profile && <p className="hint">Loading district profile…</p>}
       {profile && (
         <>
-          <p className="eyebrow">{profile.kind} · {profile.n_sites} sites</p>
+          <p className="eyebrow">{humanise(profile.kind)} · {profile.n_sites} sites</p>
           <h2>{profile.name}</h2>
           <p className="narrative">{profile.narrative}</p>
 
@@ -94,9 +101,17 @@ export function DistrictPanel({
               Measured profile{' '}
               <EvidenceBadge kind="stated" label="profile" confidence={profile.confidence} />
             </h3>
-            <Mix title="Commodities" entries={parseMix(profile.commodities)} />
+            <Mix
+              title="Commodities"
+              entries={parseMix(profile.commodities)}
+              labels={COMMODITY_LABELS}
+            />
             {parseMix(profile.inferred_commodities).length > 0 && (
-              <Mix title="Inferred commodities" entries={parseMix(profile.inferred_commodities)} />
+              <Mix
+                title="Inferred commodities"
+                entries={parseMix(profile.inferred_commodities)}
+                labels={COMMODITY_LABELS}
+              />
             )}
           </div>
 
@@ -143,7 +158,7 @@ export function DistrictPanel({
               {profile.first_year ?? '?'}–{profile.last_year ?? '?'}
             </dd>
             <dt>Model</dt>
-            <dd>{STYLE_LABELS[profile.model_ref] ?? profile.model_ref}</dd>
+            <dd>{STYLE_LABELS[profile.model_ref] ?? humanise(profile.model_ref)}</dd>
           </dl>
 
           <p className="hint">

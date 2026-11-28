@@ -85,6 +85,8 @@ def validate_config(
         errors.append("duplicate deposit model ids")
     for model in config.models:
         check_targets(model.targets, model.id)
+        if model.primary_target not in model.targets:
+            errors.append(f"{model.id}: primary_target must be one of targets")
         check_citations(model.citation_ids, model.id)
         if not model.criteria:
             errors.append(f"{model.id}: no criteria weights")

@@ -179,8 +179,11 @@ enforces this and writes `reports/history_source_quality.csv`. See
 
 History navigation is knowledge-first. Selecting a theme, stop, entity, site or
 precious unit changes the panel but does not move the map or select a region.
-An explicit **Show on map** or **Locate** action is the only thing that flies
-the map and draws a focus overlay.
+**Show theme extent** highlights every documented and thematic site and fits
+their combined bounds; **Show stop on map**, **Show site on map** and **Show
+precious unit on map** are the explicit camera actions. The same typed action
+algebra drives the sidebar, panels and map clicks; see
+`docs/ui-interaction.md`.
 
 ## Gold and silver prospectivity
 

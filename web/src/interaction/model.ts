@@ -1,0 +1,226 @@
+import type { SiteFeature } from '../lib/data';
+import type { FilterState } from '../lib/filters';
+
+export type LonLat = readonly [lon: number, lat: number];
+export type Bounds = readonly [west: number, south: number, east: number, north: number];
+
+export type ColourMode = 'site_type' | 'access_type' | 'depth_class';
+
+export interface MapView {
+  readonly z: number;
+  readonly lat: number;
+  readonly lon: number;
+}
+
+export interface LayerState {
+  readonly visibility: Readonly<Record<string, boolean>>;
+  readonly defaults: Readonly<Record<string, boolean>>;
+}
+
+export interface StopView {
+  readonly index: number;
+  readonly title: string;
+  readonly lon: number;
+  readonly lat: number;
+  readonly zoom: number;
+  readonly siteIds: readonly string[];
+}
+
+export interface ThemeExtent {
+  readonly themeId: string;
+  readonly label: string;
+  readonly siteIds: readonly string[];
+  readonly bounds: Bounds;
+}
+
+export interface RecordLink {
+  readonly label: string;
+  readonly href: string;
+  readonly external: boolean;
+}
+
+export interface InfoRow {
+  readonly label: string;
+  readonly value: string;
+}
+
+export interface InfoPopover {
+  readonly id: string;
+  readonly lngLat: LonLat;
+  readonly title: string;
+  readonly subtitle: string | null;
+  readonly rows: readonly InfoRow[];
+  readonly record: RecordLink | null;
+}
+
+export const FEATURE_KINDS = [
+  'site',
+  'district',
+  'precious-unit',
+  'precious-site',
+  'heritage',
+  'geosite-gcr',
+  'geosite-rigs',
+  'tract',
+  'bedrock',
+  'superficial',
+  'fault',
+  'history-stop',
+] as const;
+
+export type FeatureKind = (typeof FEATURE_KINDS)[number];
+
+export interface FeatureHit {
+  readonly kind: FeatureKind;
+  readonly layerId: string;
+  readonly properties: Readonly<Record<string, unknown>>;
+  readonly lngLat: LonLat;
+}
+
+/** Pure data lookups supplied at the React edge; the reducer never fetches. */
+export interface Lookups {
+  site(siteId: string): SiteFeature | null;
+  unit(unitId: string): string | null;
+  theme(themeId: string): boolean;
+  entity(entityId: string): boolean;
+  district(districtId: string): boolean;
+}
+
+export type Focus =
+  | { readonly kind: 'none' }
+  | { readonly kind: 'site'; readonly site: SiteFeature }
+  | { readonly kind: 'district'; readonly districtId: string }
+  | { readonly kind: 'theme'; readonly themeId: string; readonly stopIndex: number }
+  | { readonly kind: 'entity'; readonly entityId: string }
+  | { readonly kind: 'unit'; readonly unitId: string };
+
+export type PreciousOverlay =
+  | { readonly kind: 'off' }
+  | { readonly kind: 'all' }
+  | { readonly kind: 'unit'; readonly unitId: string };
+
+export type Highlight =
+  | { readonly kind: 'none' }
+  | {
+      readonly kind: 'site';
+      readonly siteId: string;
+      readonly label: string;
+      readonly point: LonLat;
+    }
+  | {
+      readonly kind: 'theme-sites';
+      readonly themeId: string;
+      readonly label: string;
+      readonly siteIds: readonly string[];
+    }
+  | {
+      readonly kind: 'theme-stops';
+      readonly themeId: string;
+      readonly stops: readonly StopView[];
+      readonly activeIndex: number;
+    }
+  | { readonly kind: 'unit'; readonly unitId: string; readonly label: string };
+
+export interface UiState {
+  readonly focus: Focus;
+  readonly highlight: Highlight;
+  readonly popover: InfoPopover | null;
+  readonly filters: FilterState;
+  readonly query: string;
+  readonly layers: LayerState;
+  readonly colourBy: ColourMode;
+  readonly precious: PreciousOverlay;
+  readonly sidebarOpen: boolean;
+  readonly view: MapView;
+  readonly notice: string | null;
+}
+
+export type UrlFocus =
+  | { readonly kind: 'none' }
+  | { readonly kind: 'site'; readonly id: string }
+  | { readonly kind: 'district'; readonly id: string }
+  | { readonly kind: 'theme'; readonly id: string; readonly stop: number }
+  | { readonly kind: 'entity'; readonly id: string }
+  | { readonly kind: 'unit'; readonly id: string };
+
+export interface UrlModel {
+  readonly view: MapView;
+  readonly filters: FilterState;
+  readonly layers: Readonly<Record<string, boolean>> | null;
+  readonly query: string;
+  readonly colourBy: ColourMode;
+  readonly precious: PreciousOverlay;
+  readonly focus: UrlFocus;
+}
+
+export type Action =
+  | { readonly type: 'openSite'; readonly site: SiteFeature }
+  | { readonly type: 'openSiteRef'; readonly siteId: string }
+  | { readonly type: 'openDistrict'; readonly districtId: string }
+  | { readonly type: 'openTheme'; readonly themeId: string; readonly stopIndex?: number }
+  | { readonly type: 'openEntity'; readonly entityId: string }
+  | { readonly type: 'openUnit'; readonly unitId: string }
+  | { readonly type: 'selectThemeStop'; readonly stopIndex: number }
+  | { readonly type: 'closeFocus' }
+  | {
+      readonly type: 'showSiteOnMap';
+      readonly siteId: string;
+      readonly point: LonLat;
+      readonly label: string;
+      readonly zoom?: number;
+    }
+  | { readonly type: 'showThemeExtent'; readonly extent: ThemeExtent }
+  | {
+      readonly type: 'showStopOnMap';
+      readonly themeId: string;
+      readonly stops: readonly StopView[];
+      readonly stopIndex: number;
+    }
+  | { readonly type: 'showUnitOnMap'; readonly unitId: string; readonly label: string }
+  | { readonly type: 'clearHighlight' }
+  | { readonly type: 'mapFeatureActivated'; readonly hit: FeatureHit }
+  | { readonly type: 'mapBackgroundClicked' }
+  | { readonly type: 'toggleType'; readonly value: string }
+  | { readonly type: 'allTypes' }
+  | { readonly type: 'noTypes' }
+  | { readonly type: 'toggleCommodity'; readonly value: string }
+  | { readonly type: 'allCommodities' }
+  | { readonly type: 'noCommodities' }
+  | { readonly type: 'setMinSources'; readonly value: number }
+  | { readonly type: 'resetFilters' }
+  | { readonly type: 'setQuery'; readonly value: string }
+  | { readonly type: 'setLayer'; readonly id: string; readonly value: boolean }
+  | { readonly type: 'toggleLayer'; readonly id: string }
+  | { readonly type: 'allLayers' }
+  | { readonly type: 'noLayers' }
+  | {
+      readonly type: 'setLayerDefaults';
+      readonly layers: readonly { readonly id: string; readonly default?: boolean }[];
+    }
+  | { readonly type: 'setColourBy'; readonly value: ColourMode }
+  | { readonly type: 'setPreciousOverlay'; readonly value: PreciousOverlay }
+  | { readonly type: 'viewChanged'; readonly view: MapView }
+  | { readonly type: 'hydrate'; readonly state: UrlModel }
+  | { readonly type: 'notice'; readonly message: string }
+  | { readonly type: 'closeNotice' };
+
+export type Effect =
+  | { readonly kind: 'flyTo'; readonly center: LonLat; readonly zoom?: number }
+  | {
+      readonly kind: 'fitBounds';
+      readonly bounds: Bounds;
+      readonly padding?: number;
+      readonly maxZoom?: number;
+    }
+  | { readonly kind: 'fitUnit'; readonly unitId: string }
+  | {
+      readonly kind: 'writeUrl';
+      readonly mode: 'push' | 'replace';
+      readonly model: UrlModel;
+    }
+  | { readonly kind: 'notice'; readonly message: string };
+
+export interface Transition {
+  readonly state: UiState;
+  readonly effects: readonly Effect[];
+}

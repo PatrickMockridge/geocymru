@@ -6,5 +6,7 @@
 - [History vocabulary](history-vocabulary.md)
 - [Gold and silver prospectivity](precious-metals.md)
 - [Map state model](state-model.md)
+- [UI interaction standard](ui-interaction.md)
+- [UI interaction audit](ui-audit.md)
 - [Sources and licences](sources.md)
 - [Deployment](deploy.md)

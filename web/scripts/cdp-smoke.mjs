@@ -1,0 +1,224 @@
+#!/usr/bin/env node
+// End-to-end interaction smoke test over the Chrome DevTools Protocol.
+// Requires a built app (dist/) and Chromium. Skips clearly when Chromium is
+// unavailable; otherwise fails on a broken interaction contract.
+
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+const CHROMIUM = '/snap/bin/chromium';
+const URL = 'http://127.0.0.1:4173/';
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+if (!fs.existsSync(CHROMIUM)) {
+  console.log(`CDP smoke skipped: ${CHROMIUM} is not installed.`);
+  process.exit(0);
+}
+
+async function waitFor(url, attempts = 80) {
+  for (let index = 0; index < attempts; index += 1) {
+    try {
+      const response = await fetch(url);
+      if (response.ok) return;
+    } catch {
+      /* retry */
+    }
+    await sleep(250);
+  }
+  throw new Error(`timed out waiting for ${url}`);
+}
+
+function params(search) {
+  return Object.fromEntries(new URLSearchParams(search));
+}
+
+const preview = spawn(
+  'npm',
+  ['run', 'preview', '--', '--host', '127.0.0.1', '--port', '4173'],
+  { stdio: 'ignore' },
+);
+const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'geocymru-chrome-'));
+let chromium;
+let socket;
+
+try {
+  await waitFor(URL);
+  chromium = spawn(
+    CHROMIUM,
+    [
+      '--headless=new',
+      '--no-sandbox',
+      '--disable-gpu',
+      '--remote-debugging-port=9222',
+      `--user-data-dir=${userDir}`,
+      '--window-size=1440,900',
+      'about:blank',
+    ],
+    { stdio: 'ignore' },
+  );
+  await waitFor('http://127.0.0.1:9222/json');
+  const targets = await (await fetch('http://127.0.0.1:9222/json')).json();
+  const page = targets.find((target) => target.type === 'page');
+  if (!page) throw new Error('no Chromium page target');
+
+  socket = new WebSocket(page.webSocketDebuggerUrl);
+  let sequence = 0;
+  const pending = new Map();
+  const errors = [];
+  socket.onmessage = (event) => {
+    const message = JSON.parse(event.data);
+    if (message.id && pending.has(message.id)) {
+      pending.get(message.id)(message);
+      pending.delete(message.id);
+    }
+    if (message.method === 'Runtime.exceptionThrown') {
+      errors.push(message.params?.exceptionDetails?.text ?? 'runtime exception');
+    }
+    if (message.method === 'Log.entryAdded' && message.params?.entry?.level === 'error') {
+      errors.push(message.params.entry.text);
+    }
+  };
+  const send = (method, paramsPayload = {}) =>
+    new Promise((resolve) => {
+      const id = ++sequence;
+      pending.set(id, resolve);
+      socket.send(JSON.stringify({ id, method, params: paramsPayload }));
+    });
+  await new Promise((resolve) => (socket.onopen = resolve));
+  await send('Page.enable');
+  await send('Runtime.enable');
+  await send('Log.enable');
+
+  const evaluate = async (expression) => {
+    const response = await send('Runtime.evaluate', {
+      expression,
+      returnByValue: true,
+      awaitPromise: true,
+    });
+    if (response.result?.exceptionDetails) {
+      throw new Error(response.result.exceptionDetails.text);
+    }
+    return response.result?.result?.value;
+  };
+  const waitForSelector = async (selector) => {
+    for (let index = 0; index < 80; index += 1) {
+      if (await evaluate(`!!document.querySelector(${JSON.stringify(selector)})`)) return;
+      await sleep(250);
+    }
+    throw new Error(`selector not found: ${selector}`);
+  };
+  const search = async () => params(await evaluate('location.search'));
+
+  await send('Page.navigate', { url: URL });
+  await waitForSelector('#site-search');
+  await waitForSelector('.theme-group');
+  await waitForSelector('body[data-map-ready="true"]');
+
+  const initial = await search();
+  await evaluate(
+    `(() => { const group = [...document.querySelectorAll('.theme-group')].find((item) => item.querySelector('summary')?.textContent === 'Gold'); if (group) group.open = true; return Boolean(group); })()`,
+  );
+  await evaluate(
+    `(() => { const button = [...document.querySelectorAll('button')].find((item) => item.textContent.trim().includes('Welsh gold')); if (!button) return false; button.click(); return true; })()`,
+  );
+  await waitForSelector('.theme-panel h2');
+  await waitForSelector('[data-control="panel.show-theme-extent"]:not([disabled])');
+  const theme = await search();
+  if (theme.theme !== 'welsh-gold') throw new Error(`theme not opened: ${JSON.stringify(theme)}`);
+  if (initial.z && theme.z !== initial.z) throw new Error('theme selection moved the camera');
+  const beforeExtent = theme;
+  await evaluate(
+    `document.querySelector('[data-control="panel.show-theme-extent"]')?.click()`,
+  );
+  await sleep(1400);
+  const afterExtent = await search();
+  if (afterExtent.theme !== 'welsh-gold') throw new Error('theme panel closed after extent');
+  if (
+    afterExtent.z === beforeExtent.z &&
+    afterExtent.lat === beforeExtent.lat &&
+    afterExtent.lon === beforeExtent.lon
+  ) {
+    throw new Error('Show theme extent did not move the camera');
+  }
+  const panelHeading = await evaluate(
+    `document.querySelector('.theme-panel h2')?.textContent ?? ''`,
+  );
+  if (!panelHeading.includes('Welsh gold')) throw new Error('theme panel not retained');
+
+  await evaluate(
+    `(() => {
+      const input = document.querySelector('#site-search');
+      input.focus();
+      input.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+      setter.call(input, 'Dolaucothi');
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      return true;
+    })()`,
+  );
+  await waitForSelector('.search-results button');
+  const beforeSite = await search();
+  await evaluate(`document.querySelector('.search-results button')?.click()`);
+  await sleep(700);
+  const site = await search();
+  if (!site.site) throw new Error('search result did not open a site');
+  if (site.z !== beforeSite.z || site.lat !== beforeSite.lat || site.lon !== beforeSite.lon) {
+    throw new Error('search result moved the camera');
+  }
+  await waitForSelector('[data-control="panel.show-site"]');
+  await evaluate(`document.querySelector('[data-control="panel.show-site"]')?.click()`);
+  await sleep(1200);
+  const afterSite = await search();
+  if (!afterSite.site) throw new Error('site panel closed after Show site on map');
+  if (
+    afterSite.z === site.z &&
+    afterSite.lat === site.lat &&
+    afterSite.lon === site.lon
+  ) {
+    throw new Error('Show site on map did not move the camera');
+  }
+
+  await evaluate('history.back()');
+  await sleep(800);
+  const back = await search();
+  if (!back.theme || back.site) throw new Error(`Back did not restore the theme: ${JSON.stringify(back)}`);
+  await evaluate('history.forward()');
+  await sleep(800);
+  const forward = await search();
+  if (!forward.site) throw new Error('Forward did not restore the site');
+
+  await send('Page.navigate', {
+    url: `${URL}?unit=harlech-gold&z=8&lat=52.4&lon=-3.8`,
+  });
+  await waitForSelector('body[data-map-ready="true"]');
+  await waitForSelector('.precious-panel h2');
+  await waitForSelector('[data-control="panel.show-unit"]');
+  const beforeUnit = await search();
+  await evaluate(`document.querySelector('[data-control="panel.show-unit"]')?.click()`);
+  await sleep(1400);
+  const afterUnit = await search();
+  if (!afterUnit.unit) throw new Error('precious unit panel did not stay open');
+  if (
+    afterUnit.z === beforeUnit.z &&
+    afterUnit.lat === beforeUnit.lat &&
+    afterUnit.lon === beforeUnit.lon
+  ) {
+    throw new Error('Show precious unit on map did not move the camera');
+  }
+
+  if (errors.length > 0) {
+    throw new Error(`console errors: ${errors.join(' | ')}`);
+  }
+  console.log('CDP smoke passed.');
+} finally {
+  try {
+    socket?.close();
+  } catch {
+    /* ignore */
+  }
+  chromium?.kill('SIGTERM');
+  preview.kill('SIGTERM');
+  fs.rmSync(userDir, { recursive: true, force: true });
+}
