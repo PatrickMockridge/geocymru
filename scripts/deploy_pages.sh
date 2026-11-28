@@ -13,7 +13,7 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 OWNER=${OWNER:-PatrickMockridge}
 REPO=${REPO:-geocymru}
-REMOTE=${REMOTE:-https://github.com/$OWNER/$REPO.git}
+REMOTE=${REMOTE:-git@github.com:$OWNER/$REPO.git}
 
 if ! gh repo view "$OWNER/$REPO" >/dev/null 2>&1; then
   echo "Repository $OWNER/$REPO does not exist." >&2
