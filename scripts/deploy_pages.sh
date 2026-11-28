@@ -13,7 +13,7 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 OWNER=${OWNER:-PatrickMockridge}
 REPO=${REPO:-geocymru}
-REMOTE=${REMOTE:-git@github.com:$OWNER/$REPO.git}
+REMOTE=${REMOTE:-https://github.com/$OWNER/$REPO.git}
 
 if ! gh repo view "$OWNER/$REPO" >/dev/null 2>&1; then
   echo "Repository $OWNER/$REPO does not exist." >&2
@@ -29,6 +29,7 @@ fi
 if ! git -C "$ROOT" remote get-url origin >/dev/null 2>&1; then
   git -C "$ROOT" remote add origin "$REMOTE"
 fi
+git -C "$ROOT" config --local credential.helper '!gh auth git-credential'
 git -C "$ROOT" push -u origin main
 
 cd "$ROOT/web"
@@ -42,6 +43,7 @@ cd "$PAGES"
 git init -q -b gh-pages
 git config user.name "patrickmockridge"
 git config user.email "patrickmockridge@gmail.com"
+git config credential.helper '!gh auth git-credential'
 git add -A
 git commit -q -m "Deploy GeoCymru to GitHub Pages"
 git branch -M gh-pages
