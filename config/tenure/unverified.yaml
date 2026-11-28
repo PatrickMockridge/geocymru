@@ -1,0 +1,29 @@
+# Leads that must never be published until a primary record is opened.
+unverified:
+  - id: unverified:parys-crown-lease
+    topic: Crown Mines Royal lease or option over Parys Mountain
+    note: >
+      The Crown Estate's Mines Royal process is public, but no specific Parys
+      lease or option has been verified. Do not assert one.
+    do_not_publish: true
+
+  - id: unverified:gold-mines-of-wales-legal-name
+    topic: Current legal name of the Gold Mines of Wales subsidiary
+    note: >
+      Alba Mineral Resources renamed to Arkadian Strategic Metals plc in 2026;
+      the subsidiary's current registered name has not been verified.
+    do_not_publish: true
+
+  - id: unverified:dinorwic-power-station-operator
+    topic: Operator of the Dinorwig pumped-storage power station
+    note: >
+      The station is a separate use on part of the former quarry. No operator
+      record is included in this graph.
+    do_not_publish: true
+
+  - id: unverified:breedon-company-number
+    topic: Breedon Group plc company number and jurisdiction
+    note: >
+      Corporate identity is evidenced by the Welsh Slate operator page only.
+      Do not publish a company number until Companies House confirms it.
+    do_not_publish: true

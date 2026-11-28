@@ -26,6 +26,12 @@ USER_AGENT = os.environ.get(
 WALES_BBOX = (-5.5, 51.3, -2.6, 53.5)
 
 
+def env_secret(name: str) -> str | None:
+    """Read a secret from the environment; never from config files."""
+    value = os.environ.get(name, "").strip()
+    return value or None
+
+
 def ensure_dirs() -> None:
     for path in (
         RAW_DIR,

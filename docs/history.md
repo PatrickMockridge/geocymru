@@ -146,3 +146,12 @@ fly or fit the map and draw a focus overlay. Clicking empty map dismisses a map
 popover but leaves the panel open. Deep links with `?theme=` or `?stop=` restore
 the panel at the current map view. The full interaction contract is in
 [ui-interaction.md](ui-interaction.md).
+
+
+## Corpus locators
+
+A citation may also carry `work_id`, `locator` and `passage_id`. When the work is
+public domain or openly licensed and has been indexed, the citation list offers
+**View passage**, showing the OCR text with its page locator, licence and source.
+In-copyright works remain citation-only and never expose text. See
+[corpus.md](corpus.md).

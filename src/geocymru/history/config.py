@@ -69,6 +69,16 @@ def validate_config(
     citations, entities, themes = _known_ids(config)
     citations_by_id = {citation.id: citation for citation in config.citations}
 
+    for citation in config.citations:
+        if (citation.locator or citation.passage_id) and not citation.work_id:
+            errors.append(f"{citation.id}: locator/passage requires work_id")
+        if citation.work_id and not citation.work_id.startswith("work:"):
+            errors.append(f"{citation.id}: work_id must start 'work:'")
+        if citation.passage_id and not citation.passage_id.startswith(
+            f"{citation.work_id}:"
+        ):
+            errors.append(f"{citation.id}: passage_id does not belong to work_id")
+
     def check_citations(ids: list[str], label: str, minimum: int = 1) -> None:
         if len(ids) < minimum:
             errors.append(f"{label}: needs at least {minimum} citation(s)")

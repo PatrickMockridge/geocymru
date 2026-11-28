@@ -1,0 +1,40 @@
+# Classification of the 1:625k igneous bedrock polygons for the volcanic-host
+# screening criterion. These are interpretive affinities, not probabilities.
+periods:
+  "Tonian To Ediacaran":
+    group: Neoproterozoic
+    volcanic_weight: 0.8
+  Cambrian:
+    group: Cambrian
+    volcanic_weight: 0.9
+  Ordovician:
+    group: Ordovician
+    volcanic_weight: 1.0
+  Silurian:
+    group: Silurian
+    volcanic_weight: 0.9
+  "Ordovician To Silurian":
+    group: Ordovician-Silurian
+    volcanic_weight: 1.0
+
+compositions:
+  felsic:
+    ag_affinity: 1.0
+    au_affinity: 0.8
+  intermediate:
+    ag_affinity: 0.85
+    au_affinity: 0.75
+  mafic:
+    ag_affinity: 0.6
+    au_affinity: 0.5
+  ultramafic:
+    ag_affinity: 0.1
+    au_affinity: 0.1
+
+emplacement:
+  extrusive:
+    host_weight: 1.0
+  volcaniclastic:
+    host_weight: 1.0
+  intrusive:
+    host_weight: 0.55

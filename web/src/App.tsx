@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Map as MlMap } from 'maplibre-gl';
+import { AssetPanel } from './components/AssetPanel';
 import { DetailPanel } from './components/DetailPanel';
 import { DistrictPanel } from './components/DistrictPanel';
 import { EntityPanel } from './components/EntityPanel';
+import { OrgPanel } from './components/OrgPanel';
 import { Sidebar, type SearchEntry } from './components/Sidebar';
 import { ThemePanel } from './components/ThemePanel';
 import { PreciousPanel } from './components/PreciousPanel';
@@ -15,8 +17,14 @@ import {
   preciousSlug,
   type PreciousIndex,
 } from './lib/precious';
+import {
+  loadTenureIndex,
+  tenureSlug,
+  type TenureAsset,
+  type TenureOrganisation,
+} from './lib/tenure';
 import { parseUrl } from './interaction/url';
-import type { Lookups } from './interaction/model';
+import type { Bounds, Lookups } from './interaction/model';
 import { siteFromSearchEntry } from './interaction/selectors';
 import {
   browserUrlPort,
@@ -44,6 +52,11 @@ export default function App() {
   const [themes, setThemes] = useState<HistoryThemeIndex[]>([]);
   const [precious, setPrecious] = useState<PreciousIndex | null>(null);
   const [preciousLoaded, setPreciousLoaded] = useState(false);
+  const [tenure, setTenure] = useState<{
+    organisations: TenureOrganisation[];
+    assets: TenureAsset[];
+  }>({ organisations: [], assets: [] });
+  const [tenureLoaded, setTenureLoaded] = useState(false);
   const [controller, setController] = useState<MapController | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [preciousReady, setPreciousReady] = useState(0);
@@ -63,6 +76,10 @@ export default function App() {
       .then(setPrecious)
       .catch(() => setPrecious(null))
       .finally(() => setPreciousLoaded(true));
+    loadTenureIndex(BASE)
+      .then(setTenure)
+      .catch(() => setTenure({ organisations: [], assets: [] }))
+      .finally(() => setTenureLoaded(true));
   }, []);
 
   const lookups = useMemo<Lookups>(
@@ -88,8 +105,22 @@ export default function App() {
         themes.some((item) => item.id === value || themeSlug(item.id) === value),
       entity: (value) => value.startsWith('hist:'),
       district: (value) => value.trim().length > 0,
+      org: (value) => {
+        const slug = value.replace(/^tenure:org:/, '');
+        const org = tenure.organisations.find(
+          (item) => item.id === value || tenureSlug(item.id) === slug,
+        );
+        return org?.id ?? null;
+      },
+      asset: (value) => {
+        const slug = value.replace(/^tenure:asset:/, '');
+        const asset = tenure.assets.find(
+          (item) => item.id === value || tenureSlug(item.id) === slug,
+        );
+        return asset?.id ?? null;
+      },
     }),
-    [index, precious, themes, initial.view.lat, initial.view.lon],
+    [index, precious, themes, tenure, initial.view.lat, initial.view.lon],
   );
 
   useEffect(() => {
@@ -99,10 +130,10 @@ export default function App() {
 
   useEffect(() => {
     if (hydrated.current) return;
-    if (!index.length || !themes.length || !preciousLoaded) return;
+    if (!index.length || !themes.length || !preciousLoaded || !tenureLoaded) return;
     hydrated.current = true;
     dispatch({ type: 'hydrate', state: initial });
-  }, [index, themes, preciousLoaded, initial, dispatch]);
+  }, [index, themes, preciousLoaded, tenureLoaded, initial, dispatch]);
 
   useEffect(() => {
     const onPop = () => dispatch({ type: 'hydrate', state: parseUrl(window.location.search) });
@@ -175,6 +206,8 @@ export default function App() {
   const selectedTheme = state.focus.kind === 'theme' ? state.focus.themeId : null;
   const selectedEntity = state.focus.kind === 'entity' ? state.focus.entityId : null;
   const selectedUnit = state.focus.kind === 'unit' ? state.focus.unitId : null;
+  const selectedOrg = state.focus.kind === 'org' ? state.focus.orgId : null;
+  const selectedAsset = state.focus.kind === 'asset' ? state.focus.assetId : null;
   const themeStop = state.focus.kind === 'theme' ? state.focus.stopIndex : 0;
   const preciousMode = state.precious.kind !== 'off';
 
@@ -184,6 +217,26 @@ export default function App() {
     dispatch({ type: 'openDistrict', districtId });
   const openEntity = (entityId: string) => dispatch({ type: 'openEntity', entityId });
   const openUnit = (unitId: string) => dispatch({ type: 'openUnit', unitId });
+
+  const locateAsset = (assetId: string, label: string, siteIds: string[]) => {
+    const points = siteIds
+      .map((siteId) => index.find((entry) => entry.i === siteId))
+      .filter(
+        (entry): entry is SearchEntry & { lon: number; lat: number } =>
+          entry !== undefined && entry.lon !== null && entry.lat !== null,
+      )
+      .map((entry) => [entry.lon, entry.lat] as const);
+    if (points.length === 0) return;
+    const lons = points.map((point) => point[0]);
+    const lats = points.map((point) => point[1]);
+    const bounds: Bounds = [
+      Math.min(...lons),
+      Math.min(...lats),
+      Math.max(...lons),
+      Math.max(...lats),
+    ];
+    dispatch({ type: 'showAssetOnMap', assetId, label, siteIds, bounds });
+  };
 
   const locateSite = (siteId: string) => {
     const entry = index.find((item) => item.i === siteId);
@@ -325,6 +378,21 @@ export default function App() {
             onOpenEntity={openEntity}
             onOpenUnit={openUnit}
             onOpenDistrict={openDistrict}
+          />
+        )}
+        {selectedOrg && (
+          <OrgPanel
+            orgId={selectedOrg}
+            base={BASE}
+            onClose={() => dispatch({ type: 'closeFocus' })}
+          />
+        )}
+        {selectedAsset && (
+          <AssetPanel
+            assetId={selectedAsset}
+            base={BASE}
+            onClose={() => dispatch({ type: 'closeFocus' })}
+            onShowAsset={locateAsset}
           />
         )}
       </main>

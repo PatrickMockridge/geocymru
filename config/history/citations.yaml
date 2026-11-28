@@ -2028,3 +2028,244 @@ citations:
     licence: citation-only
     accessed: "2026-11-28"
     note: Classic orogenic-gold placer analogue; gradient and trap-site reasoning.
+  - id: cite-source-wfd
+    tier: 1
+    scope: national
+    title: WFD river waterbodies and catchments Cycle 3
+    publisher: Natural Resources Wales
+    url: https://datamap.gov.wales/layers/geonode:nrw_wfd_c3_2024_interim_rivers
+    licence: OGL-3.0
+    source_id: wfd_rivers
+    accessed: "2026-11-28"
+    note: Named waterbody network and catchment polygons; management units, not geological features.
+
+  - id: cite-murchison-silurian-1839
+    tier: 1
+    scope: national
+    title: The Silurian System
+    authors: Murchison, R. I.
+    year: 1839
+    publisher: John Murray
+    url: https://archive.org/details/b33521839
+    licence: public-domain
+    accessed: "2026-11-28"
+    work_id: work:murchison-silurian-1839
+    locator: "p. 100 para 1"
+    passage_id: "work:murchison-silurian-1839:p100:1"
+    note: Founding stratigraphic work on the Welsh borders and Central Wales.
+
+  - id: cite-ramsay-geology-north-wales-1866
+    tier: 1
+    scope: regional
+    title: The Geology of North Wales
+    authors: Ramsay, A. C.; Salter, J. W.
+    year: 1866
+    publisher: HMSO
+    url: https://archive.org/details/geologynorthwal00saltgoog
+    licence: public-domain
+    accessed: "2026-11-28"
+    work_id: work:ramsay-geology-north-wales-1866
+    locator: "p. 100 para 1"
+    passage_id: "work:ramsay-geology-north-wales-1866:p100:1"
+    note: Memoir of the Geological Survey, volume III.
+
+  - id: cite-de-la-beche-memoirs-1846
+    tier: 1
+    scope: regional
+    title: Memoirs of the Geological Survey of Great Britain, Volume I
+    authors: De la Beche, H. T.; Ramsay, A. C.
+    year: 1846
+    publisher: HMSO
+    url: https://archive.org/details/memoirsofgeologi2218geol
+    licence: public-domain
+    accessed: "2026-11-28"
+    work_id: work:de-la-beche-memoirs-1846
+    note: Includes De la Beche on South Wales rocks and Ramsay on denudation.
+
+  - id: cite-woodward-geology-england-wales-1887
+    tier: 1
+    scope: national
+    title: The Geology of England and Wales
+    authors: Woodward, H. B.
+    year: 1887
+    publisher: George Philip & Son
+    url: https://archive.org/details/thegeologyengla00woodgoog
+    licence: public-domain
+    accessed: "2026-11-28"
+    work_id: work:woodward-geology-england-wales-1887
+    note: Regional synthesis with Welsh examples.
+
+  - id: cite-strahan-south-wales-coalfield-1899
+    tier: 1
+    scope: regional
+    title: The Geology of the South Wales Coalfield
+    authors: Strahan, A.; Gibson, W.; Cantrill, T. C. et al.
+    year: 1899
+    publisher: HMSO
+    url: https://catalog.hathitrust.org/Record/100629615
+    licence: public-domain
+    accessed: "2026-11-28"
+    work_id: work:strahan-south-wales-coalfield-1899
+    note: District memoirs by map sheet, parts 1-12, 1899-1927.
+
+  - id: cite-howells-brg-wales-2007
+    tier: 1
+    scope: national
+    title: "British Regional Geology: Wales"
+    authors: Howells, M. F.
+    year: 2007
+    publisher: British Geological Survey
+    url: https://earthwise.bgs.ac.uk/index.php?title=British_regional_geology:_Wales
+    licence: OGL-3.0
+    licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    accessed: "2026-11-28"
+    work_id: work:howells-brg-wales-2007
+    locator: "p. 1 para 1"
+    passage_id: "work:howells-brg-wales-2007:p1:1"
+    note: Earthwise OGL edition; the print book is not openly licensed.
+
+  - id: cite-bgs-regional-summaries-wales
+    tier: 1
+    scope: national
+    title: "Regional geological summaries: Wales"
+    authors: British Geological Survey
+    year: 2024
+    publisher: British Geological Survey
+    url: https://www.bgs.ac.uk/geology-projects/regional-geological-summaries/
+    licence: OGL-3.0
+    licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    accessed: "2026-11-28"
+    work_id: work:bgs-regional-summaries-wales
+    note: Concise national summary.
+
+  - id: cite-francis-swansea-copper-1881
+    tier: 2
+    scope: regional
+    title: The Smelting of Copper in the Swansea District of South Wales
+    authors: Francis, G. G.
+    year: 1881
+    publisher: H. Sotheran
+    url: https://archive.org/details/smeltingofcopper00franuoft
+    licence: public-domain
+    accessed: "2026-11-28"
+    work_id: work:francis-swansea-copper-1881
+    locator: "p. 100 para 1"
+    passage_id: "work:francis-swansea-copper-1881:p100:1"
+    note: Second edition; Swansea copper smelting from Elizabethan times.
+
+  - id: cite-wilkins-iron-steel-wales-1903
+    tier: 2
+    scope: regional
+    title: The History of the Iron, Steel, Tinplate and other Trades of Wales
+    authors: Wilkins, C.
+    year: 1903
+    publisher: Joseph Williams
+    url: https://archive.org/details/historyofironste00wilkrich
+    licence: public-domain
+    accessed: "2026-11-28"
+    work_id: work:wilkins-iron-steel-wales-1903
+    note: Merthyr, Blaenavon and the Welsh iron and tinplate trades.
+
+  - id: cite-strahan-coals-south-wales-1908
+    tier: 2
+    scope: regional
+    title: The Coals of South Wales, with special reference to anthracite
+    authors: Strahan, A.; Pollard, W.; Radley, E. G.
+    year: 1908
+    publisher: HMSO
+    url: https://archive.org/details/coalssouthwales00radlgoog
+    licence: public-domain
+    accessed: "2026-11-28"
+    work_id: work:strahan-coals-south-wales-1908
+    note: Anthracite origin and distribution in the South Wales coalfield.
+
+  - id: cite-geikie-textbook-geology-1882
+    tier: 3
+    scope: national
+    title: Text-book of Geology
+    authors: Geikie, A.
+    year: 1882
+    publisher: Macmillan
+    url: https://archive.org/details/textbookgeology04geikgoog
+    licence: public-domain
+    accessed: "2026-11-28"
+    work_id: work:geikie-textbook-geology-1882
+    note: Standard nineteenth-century textbook with Welsh examples; supporting only.
+
+  - id: cite-murchison-siluria-1872
+    tier: 2
+    scope: national
+    title: Siluria
+    authors: Murchison, R. I.
+    year: 1872
+    publisher: John Murray
+    url: https://archive.org/details/in.ernet.dli.2015.222653
+    licence: public-domain
+    accessed: "2026-11-28"
+    work_id: work:murchison-siluria-1872
+    note: Popular synthesis of the Silurian system.
+
+  - id: cite-cadw-blaenau-ffestiniog-2016
+    tier: 2
+    scope: regional
+    title: "Blaenau Ffestiniog: Understanding Urban Character"
+    authors: Cadw
+    year: 2016
+    publisher: Welsh Government
+    url: https://cadw.gov.wales/sites/default/files/2019-05/Blaenau%20Ffestiniog-%20Understanding%20Urban%20Character_0.pdf
+    licence: OGL-3.0
+    licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    accessed: "2026-11-28"
+    work_id: work:cadw-blaenau-ffestiniog-2016
+    note: Slate-town characterisation; OGL with third-party image caveats.
+
+  - id: cite-otjones-lead-zinc-1922
+    tier: 2
+    scope: regional
+    title: "Lead and Zinc: the Mining District of North Cardiganshire and West Montgomeryshire"
+    authors: Jones, O. T.
+    year: 1922
+    publisher: HMSO
+    url: https://discover.libraryhub.jisc.ac.uk/search?q=author%3A%20Jones%2C%20O.%20T.
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: >
+      Definitive Central Wales orefield memoir. UK copyright runs to 2038
+      (author died 1967); no verified open scan. Cite only.
+
+  - id: cite-bassett-bibliography-1963
+    tier: 2
+    scope: national
+    title: Bibliography and index of geology and allied sciences for Wales and the Welsh borders, 1536-1896
+    authors: Bassett, D. A.
+    year: 1963
+    publisher: National Museum of Wales
+    url: https://archive.org/details/bibliographyinde0000unse_b2w5
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Bibliographic authority; lending-only scan, never ingested.
+
+
+  - id: cite-burnham-dolaucothi-2004
+    tier: 2
+    scope: regional
+    title: "Dolaucothi-Pumsaint: Survey and Excavations at a Roman Gold-Mining Complex"
+    authors: Burnham, B. C.; Burnham, H.
+    year: 2004
+    publisher: Oxbow Books
+    url: https://www.oxbowbooks.com/
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: In copyright; cite only.
+
+  - id: cite-brenchley-rawson-geology-2006
+    tier: 2
+    scope: national
+    title: The Geology of England and Wales
+    authors: Brenchley, P. J.; Rawson, P. F. (eds)
+    year: 2006
+    publisher: Geological Society of London
+    url: https://www.geolsoc.org.uk/
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: In copyright and paywalled; cite only.

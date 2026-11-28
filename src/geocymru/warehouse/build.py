@@ -28,6 +28,22 @@ def _snapshot_rows() -> list[dict[str, object]]:
                 "content_type": meta.get("content_type", ""),
             }
         )
+    for manifest in sorted(RAW_DIR.glob("tenure/*/snapshots.jsonl")):
+        for line in manifest.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            rows.append(
+                {
+                    "source_id": row.get("source", ""),
+                    "file": f"{row.get('source', '')}/objects/{row.get('sha256', '')}",
+                    "url": row.get("url", ""),
+                    "fetched_at": row.get("fetched_at", ""),
+                    "bytes": row.get("bytes", 0),
+                    "sha256": row.get("sha256", ""),
+                    "content_type": "application/json",
+                }
+            )
     return rows
 
 
@@ -57,6 +73,11 @@ def build() -> Path:
         "site_terrain",
         "site_features",
         "site_inference",
+        "terrain_contours",
+        "wfd_rivers",
+        "wfd_river_catchments",
+        "geology_igneous",
+        "quarry_exposure",
         "site_districts",
         "districts",
         "district_profiles",
@@ -74,6 +95,19 @@ def build() -> Path:
         "precious_validation",
         "precious_grid",
         "precious_tracts",
+        "tenure_organisations",
+        "tenure_assets",
+        "tenure_rights",
+        "tenure_permits",
+        "tenure_status_events",
+        "tenure_status_current",
+        "tenure_filings",
+        "tenure_site_links",
+        "tenure_site_summary",
+        "corpus_works",
+        "corpus_pages",
+        "corpus_passages",
+        "corpus_gazetteer",
     ]
     loaded = []
     for name in optional:
@@ -159,6 +193,27 @@ def build() -> Path:
                LEFT JOIN precious_reporting_units r ON r.unit_id = u.unit_id
                LEFT JOIN precious_estimates e
                       ON e.unit_id = u.unit_id AND e.scope = 'unit'"""
+        )
+    if {"tenure_site_summary", "tenure_assets"} <= set(loaded):
+        con.execute(
+            """CREATE VIEW v_site_tenure AS
+               SELECT s.site_id,
+                      s.canonical_name,
+                      t.asset_id,
+                      t.asset_label,
+                      t.operator_id,
+                      t.operator_label,
+                      t.status,
+                      t.status_detail,
+                      t.status_as_of,
+                      t.status_is_current,
+                      t.status_is_stale,
+                      t.regulatory_status,
+                      t.use_status,
+                      t.right_summary,
+                      t.citation_ids
+               FROM sites s
+               LEFT JOIN tenure_site_summary t USING (site_id)"""
         )
     con.close()
     return db_path

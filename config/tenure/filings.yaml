@@ -1,0 +1,90 @@
+filings:
+  - id: "tenure:filing:anglesey_mining:annual_report_2026"
+    org_id: "tenure:org:anglesey-mining-plc"
+    asset_ids: ["tenure:asset:parys-mountain"]
+    source_id: ""
+    filing_type: annual_report
+    external_id: "ANRP26"
+    title: Anglesey Mining plc Annual Report 2026
+    filed_at: "2026"
+    url: https://www.angleseymining.co.uk/wp-content/uploads/2026/09/ANRP26.pdf
+    jurisdiction: UK
+    citation_id: cite-anglesey-mining-2026-annual-report
+    evidence_class: stated
+    confidence: 0.95
+    basis: "source:anglesey_mining:annual_report"
+    as_of: "2026-11-28"
+    display: true
+    note: Metadata and link only; the filing text is not republished.
+
+  - id: "tenure:filing:anglesey_mining:progress_2026_10"
+    org_id: "tenure:org:anglesey-mining-plc"
+    asset_ids: ["tenure:asset:parys-mountain"]
+    source_id: ""
+    filing_type: other
+    external_id: ""
+    title: Develop, grow and discover — progress at Parys Mountain
+    filed_at: "2026-10-01"
+    url: https://www.angleseymining.co.uk/develop-grow-and-discover-progress-at-parys-mountain/
+    jurisdiction: UK
+    citation_id: cite-anglesey-mining-2026-progress
+    evidence_class: stated
+    confidence: 0.9
+    basis: "source:anglesey_mining:progress"
+    as_of: "2026-11-28"
+    display: true
+    note: Operator update; no commercial production at the date of the statement.
+
+  - id: "tenure:filing:rns:arkadian_2026_06_16"
+    org_id: "tenure:org:arkadian-strategic-metals-plc"
+    asset_ids: ["tenure:asset:clogau"]
+    source_id: ""
+    filing_type: rns
+    external_id: "9464386"
+    title: Operational update, 16 June 2026
+    filed_at: "2026-06-16"
+    url: https://www.investegate.co.uk/announcement/rns/alba-mineral-resources--alba/operational-update/9464386
+    jurisdiction: UK
+    citation_id: cite-arkadian-rns-2026-06-16
+    evidence_class: stated
+    confidence: 0.95
+    basis: "source:rns:operational_update"
+    as_of: "2026-11-28"
+    display: true
+    note: Metadata and link only.
+
+  - id: "tenure:filing:rns:arkadian_2026_05_20"
+    org_id: "tenure:org:arkadian-strategic-metals-plc"
+    asset_ids: ["tenure:asset:clogau"]
+    source_id: ""
+    filing_type: rns
+    external_id: "9576572"
+    title: Change of name to Arkadian Strategic Metals plc
+    filed_at: "2026-05-20"
+    url: https://www.investegate.co.uk/announcement/rns/alba-mineral-resources--alba/change-of-name-to-arkadian-strategic-metals-plc/9576572
+    jurisdiction: UK
+    citation_id: cite-arkadian-rns-2026-05-20
+    evidence_class: stated
+    confidence: 0.95
+    basis: "source:rns:change_of_name"
+    as_of: "2026-11-28"
+    display: true
+    note: Metadata and link only.
+
+  - id: "tenure:filing:companies_house:energybuild"
+    org_id: "tenure:org:energybuild-mining-ltd"
+    asset_ids: ["tenure:asset:aberpergwm"]
+    source_id: companies_house
+    filing_type: other
+    external_id: "04934085"
+    title: Energybuild Mining Ltd company record
+    filed_at: ""
+    url: https://find-and-update.company-information.service.gov.uk/company/04934085
+    jurisdiction: UK
+    citation_id: cite-companies-house-energybuild
+    evidence_class: stated
+    confidence: 0.95
+    basis: "source:companies_house:profile"
+    as_of: "2026-11-28"
+    display: true
+    note: Corporate identity only.

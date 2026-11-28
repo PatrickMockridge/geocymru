@@ -8,6 +8,8 @@ membership:
   fault_proximity_scale_m: 1500
   fault_density_max_km_per_km2: 0.5
   igneous_proximity_scale_m: 3000
+  volcanic_proximity_scale_m: 3000
+  quarry_proximity_scale_m: 2000
   surface_proximity_scale_m: 2500
   occurrence_bandwidth_m: 2000
   occurrence_normalisation_percentile: 95

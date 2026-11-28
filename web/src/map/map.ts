@@ -1,6 +1,7 @@
 import maplibregl, { Map as MlMap, type GeoJSONSource } from 'maplibre-gl';
 import { Protocol } from 'pmtiles';
 import { buildSiteFilter, type FilterState } from '../lib/filters';
+import { attributionHtml } from '../lib/legal';
 import type {
   Bounds,
   FeatureHit,
@@ -11,6 +12,7 @@ import type {
 } from '../interaction/model';
 import { arbitrate, clickableLayerIds } from '../interaction/registry';
 import { normalizeUnitId } from '../lib/precious';
+import { ElevationReadout } from './terrain';
 
 export const SOURCE_ID = 'sites';
 export const CIRCLE_LAYER = 'sites-circles';
@@ -118,7 +120,7 @@ export interface InitialView {
 export interface LayerConfig {
   id: string;
   title: string;
-  kind: 'fill' | 'line' | 'vector' | 'image' | 'raster';
+  kind: 'fill' | 'line' | 'vector' | 'image' | 'raster' | 'circle';
   path?: string;
   pmtiles?: string;
   source_layer?: string;
@@ -127,6 +129,9 @@ export interface LayerConfig {
   default?: boolean;
   available?: boolean;
   colour?: string;
+  dash?: number[];
+  opacity?: number;
+  radius?: number;
 }
 
 const TYPE_COLOURS: maplibregl.ExpressionSpecification = [
@@ -206,7 +211,8 @@ function geologyLayerIds(id: string): string[] {
   if (id === 'faults') return [`geo-${id}-line`, 'geo-faults-hit'];
   if (id === 'districts') return ['districts-fill', 'districts-line', 'districts-label'];
   if (id === 'heritage') return [HERITAGE_LAYER];
-  if (id === 'hillshade') return ['hillshade-raster'];
+  if (id === 'hillshade' || id === 'hypsometric') return [`${id}-raster`];
+  if (id === 'contours') return ['geo-contours-line'];
   if (id === 'gcr' || id === 'rigs') {
     return [`geo-${id}-fill`, `geo-${id}-line`, `geo-${id}-symbol`];
   }
@@ -305,6 +311,42 @@ function addHeritageLayers(map: MlMap, config: LayerConfig, base: string): void 
   });
 }
 
+export const TERRAIN_DEM_SOURCE = 'terrain-dem';
+
+function addRasterLayer(map: MlMap, config: LayerConfig, base: string): void {
+  if (!config.path || config.available === false) return;
+  const sourceId = `${config.id}-source`;
+  const visible = config.default === false ? 'none' : 'visible';
+  map.addSource(sourceId, {
+    type: 'raster',
+    tiles: [`${base}data/${config.path}/{z}/{x}/{y}.png`],
+    tileSize: 256,
+    minzoom: config.min_zoom ?? 6,
+    maxzoom: config.max_zoom ?? 11,
+  });
+  map.addLayer({
+    id: `${config.id}-raster`,
+    type: 'raster',
+    source: sourceId,
+    layout: { visibility: visible },
+    paint: {
+      'raster-opacity': config.opacity ?? (config.id === 'hillshade' ? 0.45 : 0.55),
+      'raster-resampling': 'linear',
+    },
+  });
+}
+
+export function setTerrain3D(map: MlMap, enabled: boolean): void {
+  if (!map.getSource(TERRAIN_DEM_SOURCE)) return;
+  if (enabled) {
+    map.setTerrain({ source: TERRAIN_DEM_SOURCE, exaggeration: 1.2 });
+    if (map.getPitch() < 30) map.easeTo({ pitch: 55, duration: 600 });
+  } else {
+    map.setTerrain(null);
+    if (map.getPitch() > 0) map.easeTo({ pitch: 0, duration: 400 });
+  }
+}
+
 function addGeologyLayers(map: MlMap, config: LayerConfig, base: string): void {
   if (!config.pmtiles || config.available === false) return;
   const sourceId = `geo-${config.id}`;
@@ -350,10 +392,25 @@ function addGeologyLayers(map: MlMap, config: LayerConfig, base: string): void {
       'source-layer': sourceLayer,
       layout: { visibility: visible },
       paint: {
-        'line-color': '#3f3528',
+        'line-color': config.colour ?? '#3f3528',
         'line-width': ['interpolate', ['linear'], ['zoom'], 5, 0.6, 10, 1.6],
-        'line-dasharray': [3, 2],
-        'line-opacity': 0.7,
+        'line-dasharray': config.dash ?? [3, 2],
+        'line-opacity': config.opacity ?? 0.7,
+      },
+    });
+  } else if (config.kind === 'circle') {
+    map.addLayer({
+      id: `geo-${config.id}-circles`,
+      type: 'circle',
+      source: sourceId,
+      'source-layer': sourceLayer,
+      layout: { visibility: visible },
+      paint: {
+        'circle-radius': config.radius ?? ['interpolate', ['linear'], ['zoom'], 6, 2, 11, 5],
+        'circle-color': ['coalesce', ['get', 'colour'], config.colour ?? '#b45309'],
+        'circle-opacity': config.opacity ?? 0.7,
+        'circle-stroke-color': '#fffdf7',
+        'circle-stroke-width': 0.6,
       },
     });
   }
@@ -742,6 +799,8 @@ export function applyHighlight(map: MlMap, state: UiState): void {
     );
   } else if (highlight.kind === 'unit') {
     unitId = highlight.unitId;
+  } else if (highlight.kind === 'asset') {
+    siteIds = [...highlight.siteIds];
   } else if (focus.kind === 'site') {
     siteIds = [focus.site.site_id];
   } else if (focus.kind === 'district') {
@@ -831,6 +890,7 @@ export async function createMap(
     center: [initial.lon, initial.lat],
     zoom: initial.z,
     attributionControl: false,
+    maxPitch: 70,
     maxBounds: [
       [-7.5, 50.5],
       [-1.2, 54.6],
@@ -839,13 +899,11 @@ export async function createMap(
 
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
   map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
+  map.addControl(new ElevationReadout(base), 'bottom-left');
   map.addControl(
     new maplibregl.AttributionControl({
       compact: true,
-      customAttribution:
-        'Mines: Natural Resources Wales · Geology: BGS © UKRI · OSM contributors · <a href="' +
-        base +
-        'data/llms.txt">data notes</a>',
+      customAttribution: attributionHtml(base),
     }),
     'bottom-right',
   );
@@ -854,32 +912,24 @@ export async function createMap(
     .then((result) => (result.ok ? result.json() : null))
     .catch(() => null);
   const configs: LayerConfig[] = response?.layers ?? [];
-  const hillshadeConfig = configs.find((layer) => layer.id === 'hillshade');
 
   return new Promise((resolve) => {
     map.once('load', () => {
       addShapeIcons(map);
-      if (hillshadeConfig) {
-        map.addSource('hillshade', {
-          type: 'raster',
-          tiles: [`${base}data/hillshade_tiles/{z}/{x}/{y}.png`],
-          tileSize: 256,
-          minzoom: hillshadeConfig.min_zoom ?? 6,
-          maxzoom: hillshadeConfig.max_zoom ?? 11,
-        });
-        map.addLayer({
-          id: 'hillshade-raster',
-          type: 'raster',
-          source: 'hillshade',
-          layout: {
-            visibility: hillshadeConfig.default === false ? 'none' : 'visible',
-          },
-          paint: { 'raster-opacity': 0.45, 'raster-resampling': 'linear' },
-        });
+      for (const layer of configs.filter((item) => item.kind === 'raster')) {
+        addRasterLayer(map, layer, base);
       }
+      map.addSource(TERRAIN_DEM_SOURCE, {
+        type: 'raster-dem',
+        tiles: [`${base}data/terrain_rgb_tiles/{z}/{x}/{y}.png`],
+        tileSize: 256,
+        maxzoom: 11,
+        encoding: 'mapbox',
+      });
 
       const geology = configs.filter(
-        (layer) => !['sites', 'districts', 'heritage', 'hillshade'].includes(layer.id),
+        (layer) =>
+          !['sites', 'districts', 'heritage'].includes(layer.id) && layer.kind !== 'raster',
       );
       for (const layer of geology) addGeologyLayers(map, layer, base);
 
@@ -919,6 +969,7 @@ export async function createMap(
             applyFilters(map, state.filters);
             setSiteColour(map, state.colourBy);
             setPreciousVisibility(map, state.precious);
+            setTerrain3D(map, state.terrain3d);
             applyHighlight(map, state);
             setInfoPopover(map, popup, state.popover);
             for (const layer of configs) {

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any, cast
+
 import numpy as np
 
 
@@ -13,7 +15,7 @@ def _parse_hex(value: str) -> tuple[int, int, int]:
 
 
 def _ramp_arrays(ramp: list[list[object]]) -> tuple[np.ndarray, np.ndarray]:
-    stops = np.array([float(item[0]) for item in ramp], dtype="float64")
+    stops = np.array([float(cast(Any, item[0])) for item in ramp], dtype="float64")
     colours = np.array([_parse_hex(str(item[1])) for item in ramp], dtype="float64")
     order = np.argsort(stops)
     return stops[order], colours[order]

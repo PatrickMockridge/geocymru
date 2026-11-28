@@ -283,7 +283,7 @@ export function ThemePanel({
 
       <div className="model-section">
         <h3>Citations</h3>
-        <CitationList citations={detail.citations} />
+        <CitationList citations={detail.citations} base={base} />
       </div>
       <p className="hint">
         Curated prose is GeoCymru synthesis with citations. Documented links are cited; thematic

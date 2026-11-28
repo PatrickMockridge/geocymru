@@ -2,7 +2,9 @@
 
 This is the adversarial audit that motivated the interaction standard in
 [ui-interaction.md](ui-interaction.md). It records the failures found and what
-was changed.
+was changed. The normative render law is in
+[rendering-standard.md](rendering-standard.md); the remaining imperative layer
+gap is recorded there as deviation D2.
 
 ## State and navigation
 
@@ -67,3 +69,16 @@ Gates: `npm run gate:ui`, `npm run gate:e2e`, `make check-all`.
   the next step.
 - Full keyboard access to individual map canvas features is out of scope for
   this pass.
+
+## Tenure and corpus additions (2026-11-28)
+
+| Control | Result |
+|---|---|
+| `?asset=` / `?org=` deep links | Open the asset or stewardship panel; no camera move |
+| `panel.show-asset` | Fits the asset's sites; panel stays open |
+| `panel.open-asset` / `panel.open-org` | Opens the linked tenure panel |
+| `panel.open-passage` / `panel.close-passage` | Opens or closes an OCR passage inline; no camera effect |
+
+The Stewardship section is panel-only and shows an as-of date, never an
+unqualified present-tense owner. The corpus passage view is labelled as OCR and
+never appears for citation-only works.

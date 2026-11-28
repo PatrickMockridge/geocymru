@@ -108,6 +108,9 @@ class Citation(BaseModel):
     accessed: str = ""
     quote: str = ""
     note: str = ""
+    work_id: str = ""
+    locator: str = ""
+    passage_id: str = ""
 
 
 class ImageSpec(BaseModel):

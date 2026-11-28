@@ -42,6 +42,9 @@ export const MAP_LAYER_IDS = [
   'selection-district-halo',
   'selection-unit-halo',
   'hillshade-raster',
+  'hypsometric-raster',
+  'geo-contours-line',
+  'geo-wfd_rivers-line',
 ] as const;
 
 export type MapLayerId = (typeof MAP_LAYER_IDS)[number];
@@ -112,6 +115,9 @@ export const LAYER_KIND: Record<MapLayerId, FeatureKind | 'decorative'> = {
   'selection-district-halo': 'decorative',
   'selection-unit-halo': 'decorative',
   'hillshade-raster': 'decorative',
+  'hypsometric-raster': 'decorative',
+  'geo-contours-line': 'decorative',
+  'geo-wfd_rivers-line': 'decorative',
 };
 
 export const CLICK_PRIORITY: readonly FeatureKind[] = [

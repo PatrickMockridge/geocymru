@@ -12,6 +12,7 @@ import type { LayerConfig } from '../map/map';
 import { commodityLabel, siteTypeLabel } from '../interaction/labels';
 import { highlightLabel, legendSections } from '../interaction/legend';
 import { useDispatch, useUiState } from '../interaction/runtime';
+import { LICENCE_URL, SOURCE_CODE_LABEL, SOURCE_CODE_URL } from '../lib/legal';
 import { MapLegend } from './MapLegend';
 import { ThemeList } from './ThemeList';
 import { PreciousList } from './PreciousList';
@@ -99,6 +100,8 @@ export function Sidebar({
   const visibility = useUiState((value) => value.layers.visibility);
   const colourBy = useUiState((value) => value.colourBy);
   const preciousState = useUiState((value) => value.precious);
+  const terrain3d = useUiState((value) => value.terrain3d);
+  const synthesis = useUiState((value) => value.synthesis);
   const highlight = useUiState((value) => value.highlight);
   const dispatch = useDispatch();
   const [focused, setFocused] = useState(false);
@@ -232,6 +235,43 @@ export function Sidebar({
               {layer.title}
             </label>
           ))}
+        </div>
+      </section>
+
+      <section>
+        <h2>Terrain</h2>
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={terrain3d}
+            data-control="sidebar.terrain3d"
+            onChange={() => dispatch({ type: 'setTerrain3d', value: !terrain3d })}
+          />
+          3D terrain
+        </label>
+      </section>
+
+      <section>
+        <h2>Target synthesis</h2>
+        <div className="button-row">
+          <button
+            className={synthesis === 'gold' ? 'pill active' : 'pill'}
+            data-control="sidebar.synthesis-gold"
+            onClick={() =>
+              dispatch({ type: 'setSynthesis', value: synthesis === 'gold' ? 'off' : 'gold' })
+            }
+          >
+            Gold
+          </button>
+          <button
+            className={synthesis === 'silver' ? 'pill active' : 'pill'}
+            data-control="sidebar.synthesis-silver"
+            onClick={() =>
+              dispatch({ type: 'setSynthesis', value: synthesis === 'silver' ? 'off' : 'silver' })
+            }
+          >
+            Silver
+          </button>
         </div>
       </section>
 
@@ -412,6 +452,14 @@ export function Sidebar({
         <p>
           Not included: disused coal tips (restricted to personal viewing), Mindat localities, BGS
           1:50k and BritPits (premium).
+        </p>
+        <p>
+          Code:{' '}
+          <a href={SOURCE_CODE_URL} data-control="footer.source-code">
+            {SOURCE_CODE_LABEL}
+          </a>{' '}
+          · <a href={LICENCE_URL}>Licence</a> ·{' '}
+          <a href={`${BASE}data/licences.json`}>Data licences</a>
         </p>
       </footer>
     </aside>

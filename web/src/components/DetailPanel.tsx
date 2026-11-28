@@ -23,6 +23,7 @@ import {
 import { EvidenceBadge } from './EvidenceBadge';
 import { SiteHistorySection } from './SiteHistorySection';
 import { PreciousSection } from './PreciousSection';
+import { StewardshipSection } from './StewardshipSection';
 
 let sourcePromise: Promise<Map<string, SourceLink[]>> | null = null;
 
@@ -236,6 +237,8 @@ export function DetailPanel({
       <PreciousSection siteId={site.site_id} base={base} onOpenProvince={onOpenProvince} />
 
       <SiteHistorySection siteId={site.site_id} base={base} />
+
+      <StewardshipSection siteId={site.site_id} base={base} />
 
       <div className="source-block">
         <h3>Source records</h3>

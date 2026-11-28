@@ -1,0 +1,21 @@
+excluded:
+  - work_id: work:brenchley-rawson-geology-2006
+    title: The Geology of England and Wales
+    reason: In copyright and paywalled; cite only.
+    rights_url: https://www.geolsoc.org.uk/
+  - work_id: work:lyell-collection-backrun
+    title: Lyell Collection back-run
+    reason: No date-based free access; do not scrape.
+    rights_url: https://www.geolsoc.org.uk/publishing/lyell-collection/lyell-collection-content/
+  - work_id: work:royal-society-archive
+    title: Royal Society archive
+    reason: Free to read but reuse is limited; citation only.
+    rights_url: https://royalsocietypublishing.org/
+  - work_id: work:nlw-bulk-ocr
+    title: National Library of Wales bulk OCR
+    reason: No OGL/CC licence; per-item rights vary. Do not bulk ingest.
+    rights_url: https://newspapers.library.wales/
+  - work_id: work:google-books-preview
+    title: Google Books previews and snippets
+    reason: Not reusable; metadata only.
+    rights_url: https://books.google.com/

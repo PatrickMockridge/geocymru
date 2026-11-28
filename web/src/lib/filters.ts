@@ -21,6 +21,13 @@ export const LAYER_UNIVERSE: string[] = [
   'districts',
   'heritage',
   'hillshade',
+  'hypsometric',
+  'contours',
+  'wfd_rivers',
+  'alluvial_gold',
+  'gold_targets',
+  'silver_targets',
+  'quarry_exposure',
 ];
 
 export const SITE_TYPE_UNIVERSE: string[] = SITE_TYPES.map((type) => type.id);

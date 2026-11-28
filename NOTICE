@@ -1,0 +1,61 @@
+GeoCymru
+Copyright (C) 2025-2026 Patrick Mockridge
+
+Code licence
+------------
+
+The source code in this repository is free software: you can redistribute it
+and/or modify it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more
+details.
+
+The full licence text is in LICENSE. The SPDX identifier is
+AGPL-3.0-or-later.
+
+Scope: code only
+----------------
+
+The AGPL grant covers this repository's source code and its original
+documentation. It does not relicense any data. Every data file is published
+under the licence of its source, as recorded in config/sources.yaml,
+web/public/data/licences.json, DATA_LICENSE.md and docs/sources.md.
+
+Third-party data attribution
+----------------------------
+
+- Open Government Licence 3.0: British Geological Survey, Natural Resources
+  Wales, Cadw, RCAHMW / Coflein and Welsh Government LiDAR.
+- CC0 1.0: Wikidata.
+- CC BY 4.0: GeoCymru curated history and precious-metal synthesis.
+- ODbL 1.0: OpenStreetMap, published only in the separate `osm/` collection.
+- CC BY-SA 4.0: Wikipedia excerpts, published only as derived display text.
+- Per-file PD, CC0, CC BY or CC BY-SA: Wikimedia Commons images, hotlinked
+  with per-file attribution.
+
+The authoritative attribution strings are in DATA_LICENSE.md. Software
+dependencies retain their own licences; see uv.lock and
+web/package-lock.json. No third-party code is relicensed under the AGPL.
+
+Network use (AGPL section 13)
+-----------------------------
+
+The public map at https://patrickmockridge.github.io/geocymru/ is built from
+this source. Corresponding Source is available at
+https://github.com/PatrickMockridge/geocymru. The deployed application exposes
+a visible "Source code (AGPL-3.0-or-later)" link.
+
+Marks
+-----
+
+The GeoCymru name and project marks are not licensed under the AGPL. Forks may
+use the code but must not imply endorsement by the project owner.
+
+Contact
+-------
+
+patrickmockridge@gmail.com

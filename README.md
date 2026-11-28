@@ -1,5 +1,10 @@
 # GeoCymru
 
+[![License: AGPL-3.0-or-later](https://img.shields.io/badge/licence-AGPL--3.0--or--later-blue.svg)](LICENSE)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](pyproject.toml)
+[![Live map](https://img.shields.io/badge/live-map-brightgreen.svg)](https://patrickmockridge.github.io/geocymru/)
+[![Data licences](https://img.shields.io/badge/data-licences-orange.svg)](DATA_LICENSE.md)
+
 One interactive map and open dataset for the geology and mining history of Wales.
 
 Source: https://github.com/PatrickMockridge/geocymru
@@ -30,6 +35,10 @@ It ships three things from one pipeline:
 - **Positive-selection filters:** All/None per group. No site types checked
   means no sites; all checked means every site. Layer visibility and filter
   selection are separate planes. See `docs/state-model.md`.
+- **Rendering standard:** every pixel and URL is a pure, total, deterministic
+  function of interaction state, with effects as values. See
+  `docs/rendering-standard.md`, `docs/state-model.md` and
+  `docs/ui-interaction.md`.
 - **10,607 NMRW heritage features** joined to sites: adits, shafts, levels,
   spoil, leats, inclines, engine houses and water wheels.
 - **Per-site host rock** from BGS 1:625k, plus superficial cover and nearest
@@ -161,6 +170,26 @@ Published under `web/public/data/`:
 | `datapackage.json` | Frictionless metadata and checksums |
 | `llms.txt` | Notes for AI agents |
 
+## Architecture
+
+The map uses one typed, lambda-calculus-style discipline:
+
+```
+State × Action  ->  State × Effect*      -- docs/ui-interaction.md
+RenderState     ->  Scene                -- docs/rendering-standard.md
+```
+
+- `web/src/interaction/` is the pure interaction core. Components emit a closed
+  `Action`; `reduce` is pure and exhaustive; `effects.ts` is the only camera and
+  URL interpreter.
+- `web/src/map/map.ts` is the only MapLibre boundary. `applyPaint` is an
+  idempotent projection of state onto layers, filters and selection.
+- `config/layers.yaml` is the layer contract. `publish` turns it into
+  `layers.json`; every layer id is registered in the browser.
+- `docs/state-model.md` is the formal filter/layer model,
+  `docs/ui-interaction.md` is the action algebra, and
+  `docs/rendering-standard.md` is the normative standard that binds them.
+
 ## Layout
 
 - `src/geocymru/ingest` — polite cached fetchers, one adapter per source
@@ -171,7 +200,7 @@ Published under `web/public/data/`:
 - `src/geocymru/publish` — static contract, datapackage, SQLite, llms.txt
 - `src/geocymru/mcp` — MCP server
 - `web/` — Vite + React + MapLibre map
-- `docs/` — methodology and source notes (`mdbook build`)
+- `docs/` — methodology, sources and the rendering standard (`mdbook build`)
 
 ## Deployment
 
@@ -179,8 +208,18 @@ The public site is `https://patrickmockridge.github.io/geocymru/`. Create the
 empty public repository once, then run `scripts/deploy_pages.sh`. See
 `docs/deploy.md`.
 
-## Data licence
+## Licence
 
-Code is AGPL-3.0-or-later. Data is published under the licence of its source as
-recorded per record and in `web/public/data/licences.json`. See
-`DATA_LICENSE.md` and `docs/sources.md`.
+**Code:** AGPL-3.0-or-later. Copyright (C) 2025-2026 Patrick Mockridge. See
+[`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). The deployed map offers
+Corresponding Source at https://github.com/PatrickMockridge/geocymru.
+
+**Data:** not relicensed. Each source keeps its own licence, recorded per record
+and in `web/public/data/licences.json`. See [`DATA_LICENSE.md`](DATA_LICENSE.md)
+and [`docs/sources.md`](docs/sources.md).
+
+## Community
+
+- [Contributing](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)

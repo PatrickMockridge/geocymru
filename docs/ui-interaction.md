@@ -2,6 +2,8 @@
 
 The map and sidebar share one interaction algebra. Components and map handlers
 do not mutate selection or move the camera directly; they emit an `Action`.
+The end-to-end render law, the MapLibre boundary and the conformance gates are
+in [rendering-standard.md](rendering-standard.md).
 
 ## Algebra
 
@@ -29,7 +31,7 @@ hidden side effects inside event handlers.
 
 | Class | Features | Result |
 |---|---|---|
-| Selectable | site, district, precious unit, history stop | opens exactly one right-hand panel; never moves the camera |
+| Selectable | site, district, precious unit, history stop, tenure asset/org link | opens exactly one right-hand panel; never moves the camera |
 | Informational | heritage, GCR/RIGS geosite, bedrock, superficial, fault, tract | opens one anchored popover with a record/dataset link |
 | Decorative | hillshade, selection halos | no pointer cursor, no click |
 
@@ -70,8 +72,10 @@ collapsing to a single Dolaucothi point.
 
 ## URL and history
 
-- One focus key is emitted: `site`, `district`, `theme` (+`stop`), `entity`, or
-  `unit`. `province` is accepted as a legacy alias only.
+- One focus key is emitted: `site`, `district`, `theme` (+`stop`), `entity`,
+  `unit`, `org` or `asset`. `province` is accepted as a legacy alias only.
+- Tenure links accept full ids and emit slugs: `?org=anglesey-mining-plc`,
+  `?asset=parys-mountain`.
 - `colour=` and `precious=` carry the colour mode and overlay.
 - Focus changes use `pushState`; map view, filters, layers, colour and overlay
   use `replaceState`; `popstate` hydrates focus and filters without moving the
@@ -85,7 +89,9 @@ Visible labels come from `interaction/labels.ts` and `lib/*_LABELS` tables.
 Raw ids, slugs and snake_case are not used as button text. Verbs are explicit:
 **Open site**, **Open theme**, **Open precious unit**, **Show site on map**,
 **Show theme extent**, **Show stop on map**, **Show precious unit on map**,
-**Clear highlight**, **View record / View dataset**. "Locate" is not used.
+**Open stewardship record**, **Open asset**, **Show asset on map**,
+**Clear highlight**, **View record / View dataset**, **View passage**. "Locate"
+is not used.
 
 ## Gates
 

@@ -15,6 +15,10 @@ counts:
     records: 10607
     exact: false
     tolerance: 0.05
+  wfd_rivers:
+    records: 2616
+    exact: false
+    tolerance: 0.03
 
 # GCR and RIGS are designation layers and are added in Phase 2. Until then they
 # are not part of the counts gate.
@@ -24,3 +28,34 @@ counts:
 #  rigs:
 #    records: 840
 #    exact: true
+
+  # Optional tenure and corpus tables. `required: false` keeps the gate green
+  # before the first build; the counts become drift guards once present.
+  tenure_assets:
+    records: 13
+    exact: true
+    table: tenure_assets.parquet
+    required: false
+  tenure_rights:
+    records: 3
+    exact: true
+    table: tenure_rights.parquet
+    required: false
+  tenure_status_current:
+    records: 13
+    exact: false
+    tolerance: 0.25
+    table: tenure_status_current.parquet
+    required: false
+  corpus_works:
+    records: 16
+    exact: true
+    table: corpus_works.parquet
+    required: false
+  corpus_passages:
+    records: 13790
+    exact: false
+    tolerance: 0.20
+    table: corpus_passages.parquet
+    required: false
+    allow_empty: true

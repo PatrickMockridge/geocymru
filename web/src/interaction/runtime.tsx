@@ -45,6 +45,8 @@ const EMPTY_LOOKUPS: Lookups = {
   theme: () => false,
   entity: () => false,
   district: () => false,
+  org: () => null,
+  asset: () => null,
 };
 
 const InteractionContext = createContext<InteractionPorts>({

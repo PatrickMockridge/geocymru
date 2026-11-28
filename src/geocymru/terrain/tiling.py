@@ -10,6 +10,7 @@ import math
 from collections.abc import Iterator
 from dataclasses import dataclass
 from functools import lru_cache
+from typing import cast
 
 import numpy as np
 import rasterio
@@ -125,7 +126,7 @@ def read_tile(
 
 @lru_cache(maxsize=1)
 def wales_bng_polygon() -> Polygon:
-    return shapely_transform(_TO_BNG.transform, wales_shape())
+    return cast(Polygon, shapely_transform(_TO_BNG.transform, wales_shape()))
 
 
 def wales_mask(tile: TileRef, tile_size: int) -> np.ndarray:
@@ -143,6 +144,8 @@ def wales_mask(tile: TileRef, tile_size: int) -> np.ndarray:
         fill=0,
         dtype="uint8",
     )
+    if mask is None:
+        raise ValueError("could not rasterise the Wales mask")
     return mask.astype(bool)
 
 

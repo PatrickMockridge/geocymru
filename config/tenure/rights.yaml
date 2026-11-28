@@ -1,0 +1,100 @@
+rights:
+  - id: "tenure:right:wales-mines-royal"
+    asset_id: "tenure:asset:wales-mines-royal"
+    right_kind: crown_mines_royal
+    holder:
+      kind: crown
+      org_id: "tenure:org:crown-estate"
+      label: The Crown Estate
+    grantor:
+      kind: crown
+      org_id: "tenure:org:crown-estate"
+      label: The Crown Estate
+    minerals: [AU, AG]
+    mineral_scope: Gold and silver in Wales
+    instrument:
+      kind: unknown
+      reference: Mines Royal prerogative administered by The Crown Estate
+      citation_ids: [cite-crown-estate-mines-royal]
+    tenure_basis: statutory_vesting
+    registration_status: unknown
+    citation_ids: [cite-crown-estate-mines-royal]
+    evidence_class: stated
+    confidence: 0.95
+    basis: "source:crown_estate:mines_royal"
+    as_of: "2026-11-28"
+    review_status: reviewed
+    display: true
+    note: >
+      A mineral right only. It confers no land access, no planning consent and
+      no environmental permit. Individual Crown leases and options are not
+      recorded unless separately cited.
+
+  - id: "tenure:right:wales-coal-vesting"
+    asset_id: "tenure:asset:wales-coal-estate"
+    right_kind: mra_coal_vesting
+    holder:
+      kind: public_body
+      org_id: "tenure:org:mining-remediation-authority"
+      label: Mining Remediation Authority
+    grantor:
+      kind: public_body
+      org_id: "tenure:org:mining-remediation-authority"
+      label: Mining Remediation Authority
+    minerals: [COAL]
+    mineral_scope: Unworked coal and coal mines
+    instrument:
+      kind: vesting
+      reference: Coal Industry Act 1994 section 7
+      citation_ids: [cite-coal-industry-act-1994]
+    valid_from:
+      start_year: 1994
+      start_iso: "1994-12-31"
+      precision: day
+      display: "31 December 1994"
+    tenure_basis: statutory_vesting
+    registration_status: unknown
+    citation_ids: [cite-coal-industry-act-1994, cite-mra-coal-licence-areas]
+    evidence_class: stated
+    confidence: 0.95
+    basis: "source:legislation:coal_industry_act_1994"
+    as_of: "2026-11-28"
+    review_status: reviewed
+    display: true
+    note: >
+      Statutory vesting of unworked coal and coal mines. It does not extend to
+      other minerals, and it is not a statement about any particular site.
+
+  - id: "tenure:right:aberpergwm-coal-licence"
+    asset_id: "tenure:asset:aberpergwm"
+    right_kind: coal_licence
+    holder:
+      kind: organisation
+      org_id: "tenure:org:energybuild-mining-ltd"
+      label: Energybuild Mining Ltd
+    grantor:
+      kind: public_body
+      org_id: "tenure:org:mining-remediation-authority"
+      label: Mining Remediation Authority
+    minerals: [COAL]
+    mineral_scope: Coal mining licence for Aberpergwm
+    instrument:
+      kind: licence
+      reference: Coal mining licence granted 1996, varied 2013
+      citation_ids: [cite-coal-action-network-v-welsh-ministers-2024]
+    valid_from:
+      start_year: 1996
+      precision: year
+      display: "1996"
+    tenure_basis: licence
+    registration_status: unknown
+    citation_ids: [cite-coal-action-network-v-welsh-ministers-2024, cite-nrw-aberpergwm-permit]
+    evidence_class: stated
+    confidence: 0.95
+    basis: "source:court:ewca_civ_2024_168"
+    as_of: "2026-11-28"
+    review_status: reviewed
+    display: true
+    note: >
+      A licence to work coal, not ownership of the coal. The licence history is
+      recorded in the 2024 Court of Appeal judgment.

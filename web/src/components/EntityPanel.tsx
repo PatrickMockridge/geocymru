@@ -238,7 +238,7 @@ export function EntityPanel({
           {nodeCitations.length > 0 && (
             <div className="model-section">
               <h3>Citations</h3>
-              <CitationList citations={nodeCitations} />
+              <CitationList citations={nodeCitations} base={base} />
             </div>
           )}
         </>

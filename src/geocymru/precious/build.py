@@ -10,6 +10,8 @@ import polars as pl
 
 from geocymru.precious.accounting import build_estimates
 from geocymru.precious.config import load_precious_config, require_valid
+from geocymru.precious.exposure import build_quarry_exposure
+from geocymru.precious.igneous import build_igneous
 from geocymru.precious.screening import build_screening
 from geocymru.precious.units import build_units
 from geocymru.settings import NORMALIZED_DIR, REPORTS_DIR
@@ -71,6 +73,8 @@ def build_precious(force: bool = False) -> dict[str, int]:
     site_units = pl.DataFrame(site_unit_rows)
     estimates, validation, anchor_rows = build_estimates(config, site_units)
     production_rows = _production_rows(config)
+    build_igneous()
+    build_quarry_exposure()
     grid, tracts = build_screening(config)
 
     counts = {

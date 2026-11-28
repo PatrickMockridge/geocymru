@@ -1,10 +1,21 @@
+import { useState } from 'react';
 import {
   citationScopeLabel,
   groupCitations,
   type Citation,
 } from '../lib/history';
+import { PassageView } from './PassageView';
 
-export function CitationList({ citations }: { citations: Citation[] }) {
+export function CitationList({
+  citations,
+  base,
+}: {
+  citations: Citation[];
+  base?: string;
+}) {
+  const [active, setActive] = useState<{ workId: string; passageId: string } | null>(
+    null,
+  );
   const groups = groupCitations(citations);
   if (groups.length === 0) return null;
   return (
@@ -27,11 +38,33 @@ export function CitationList({ citations }: { citations: Citation[] }) {
                   {' · '}
                   {citationScopeLabel(citation.scope)}
                 </small>
+                {citation.passage_id && citation.work_id && base && (
+                  <button
+                    className="link-button"
+                    data-control="panel.open-passage"
+                    onClick={() =>
+                      setActive({
+                        workId: citation.work_id,
+                        passageId: citation.passage_id,
+                      })
+                    }
+                  >
+                    View passage
+                  </button>
+                )}
               </li>
             ))}
           </ul>
         </section>
       ))}
+      {active && base && (
+        <PassageView
+          base={base}
+          workId={active.workId}
+          passageId={active.passageId}
+          onClose={() => setActive(null)}
+        />
+      )}
     </div>
   );
 }

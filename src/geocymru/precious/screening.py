@@ -28,9 +28,11 @@ GEOLOGY_CRITERIA = {
     "fault_proximity",
     "fault_density",
     "igneous",
+    "volcanic_host",
     "surface_indicator",
 }
 RECORD_CRITERIA = {"known_occurrence", "pathfinder", "workings"}
+SUPPORT_CRITERIA = {"quarry_exposure"}
 DEPTHS = {
     "surface": "surface_0_30m",
     "shallow": "shallow_0_100m",
@@ -105,6 +107,25 @@ def _surface_points(config: PreciousConfig) -> list[tuple[float, float]]:
             centroid = shape(geometry).centroid
             east, north = _TO_BNG.transform(centroid.x, centroid.y)
             points.append((east, north))
+    return points
+
+
+def _igneous_geosite_points() -> list[tuple[float, float]]:
+    path = NORMALIZED_DIR / "designations_gcr.geojson"
+    if not path.exists():
+        return []
+    payload = orjson.loads(path.read_bytes())
+    points: list[tuple[float, float]] = []
+    for feature in payload.get("features", []):
+        props = feature.get("properties") or {}
+        block = str(props.get("block") or props.get("full_block") or "").casefold()
+        if "igneous" not in block:
+            continue
+        geometry = feature.get("geometry")
+        if not geometry:
+            continue
+        centroid = shape(geometry).centroid
+        points.append(_TO_BNG.transform(centroid.x, centroid.y))
     return points
 
 
@@ -223,6 +244,39 @@ def build_screening(config: PreciousConfig):
     surface_bng = [Point(east, north) for east, north in surface_raw if east is not None]
     surface_tree = STRtree(surface_bng) if surface_bng else None
 
+    # Volcanic-host classification: BGS igneous polygons plus GCR igneous sites.
+    igneous_class = _load("geology_igneous.parquet")
+    volcanic_geoms = []
+    volcanic_ag: list[float] = []
+    volcanic_au: list[float] = []
+    felsic_geoms = []
+    if igneous_class.height:
+        for row in igneous_class.to_dicts():
+            geometry = _to_bng_geom(row["geom_wkt"])
+            volcanic_geoms.append(geometry)
+            volcanic_ag.append(float(row["ag_affinity"]))
+            volcanic_au.append(float(row["au_affinity"]))
+            if row["composition"] == "felsic" and row["is_volcanic"]:
+                felsic_geoms.append(geometry)
+    volcanic_tree = STRtree(volcanic_geoms) if volcanic_geoms else None
+    felsic_tree = STRtree(felsic_geoms) if felsic_geoms else None
+    gcr_igneous = [Point(east, north) for east, north in _igneous_geosite_points()]
+    gcr_igneous_tree = STRtree(gcr_igneous) if gcr_igneous else None
+
+    quarry = _load("quarry_exposure.parquet")
+    quarry_points: list[Point] = []
+    quarry_weights: list[float] = []
+    quarry_classes: list[str] = []
+    if quarry.height:
+        for row in quarry.to_dicts():
+            if row.get("lon") is None or row.get("lat") is None:
+                continue
+            east, north = _TO_BNG.transform(float(row["lon"]), float(row["lat"]))
+            quarry_points.append(Point(east, north))
+            quarry_weights.append(float(row["exposure_weight"]))
+            quarry_classes.append(str(row["exposure_class"]))
+    quarry_tree = STRtree(quarry_points) if quarry_points else None
+
     sites = _load("sites.parquet")
     commodities = _load("site_commodities.parquet")
     groups: dict[str, set[str]] = collections.defaultdict(set)
@@ -247,6 +301,8 @@ def build_screening(config: PreciousConfig):
     pathfinder_points = site_points(
         set().union(*(groups.get(code, set()) for code in ("CU", "PB", "ZN", "AS", "BA")))
     )
+    pb_zn_points = site_points(groups.get("PB", set()) | groups.get("ZN", set()))
+    cu_points = site_points(groups.get("CU", set()))
     nmrw = _load("src_nmrw.parquet")
     workings_points = [
         _TO_BNG.transform(float(row["lon"]), float(row["lat"]))
@@ -256,6 +312,8 @@ def build_screening(config: PreciousConfig):
     au_density = _density_grid(au_points, xs, ys)
     ag_density = _density_grid(ag_points, xs, ys)
     pathfinder_density = _density_grid(pathfinder_points, xs, ys)
+    pb_zn_density = _density_grid(pb_zn_points, xs, ys)
+    cu_density = _density_grid(cu_points, xs, ys)
     workings_density = _density_grid(workings_points, xs, ys)
 
     def normalized(grid_values: np.ndarray) -> np.ndarray:
@@ -266,10 +324,124 @@ def build_screening(config: PreciousConfig):
     au_density = normalized(au_density)
     ag_density = normalized(ag_density)
     pathfinder_density = normalized(pathfinder_density)
+    pb_zn_density = normalized(pb_zn_density)
+    cu_density = normalized(cu_density)
     workings_density = normalized(workings_density)
+
+    volcanic_scale = float(membership.get("volcanic_proximity_scale_m", 3000))
+    quarry_scale = float(membership.get("quarry_proximity_scale_m", 2000))
+    cell_features = []
+    for point in points:
+        host_rows = [
+            bed_props[int(candidate)]
+            for candidate in bed_tree.query(point)
+            if bed_geoms[int(candidate)].contains(point)
+        ]
+        host = host_rows[0] if host_rows else {}
+        period = (host.get("PERIOD") or "").casefold()
+        lithology = (host.get("LITHOLOGY") or "").casefold()
+        nearest_fault = fault_tree.nearest(point) if fault_geoms else None
+        fault_distance = (
+            float(fault_geoms[int(nearest_fault)].distance(point))
+            if nearest_fault is not None
+            else None
+        )
+        fault_buffer = point.buffer(2000)
+        fault_length = sum(
+            fault_geoms[int(candidate)].intersection(fault_buffer).length
+            for candidate in fault_tree.query(fault_buffer)
+        )
+        fault_density = min(
+            1.0,
+            (fault_length / 1000)
+            / (math.pi * 2.0**2)
+            / float(membership.get("fault_density_max_km_per_km2", 0.5)),
+        )
+        igneous_distance = None
+        if igneous_tree is not None:
+            nearest_igneous = igneous_tree.nearest(point)
+            igneous_distance = (
+                float(igneous_geoms[int(nearest_igneous)].distance(point))
+                if nearest_igneous is not None
+                else None
+            )
+        surface_distance = None
+        if surface_tree is not None:
+            nearest_surface = surface_tree.nearest(point)
+            surface_distance = (
+                float(surface_bng[int(nearest_surface)].distance(point))
+                if nearest_surface is not None
+                else None
+            )
+
+        volcanic_ag_value = 0.0
+        volcanic_au_value = 0.0
+        volcanic_distance = None
+        if volcanic_tree is not None:
+            for candidate in volcanic_tree.query(point.buffer(10000)):
+                distance = float(volcanic_geoms[int(candidate)].distance(point))
+                volcanic_distance = (
+                    distance if volcanic_distance is None else min(volcanic_distance, distance)
+                )
+                decay = math.exp(-distance / volcanic_scale)
+                volcanic_ag_value = max(volcanic_ag_value, volcanic_ag[int(candidate)] * decay)
+                volcanic_au_value = max(volcanic_au_value, volcanic_au[int(candidate)] * decay)
+        if gcr_igneous_tree is not None:
+            nearest_geosite = gcr_igneous_tree.nearest(point)
+            if nearest_geosite is not None:
+                distance = float(gcr_igneous[int(nearest_geosite)].distance(point))
+                decay = _proximity(distance, volcanic_scale) or 0.0
+                volcanic_ag_value = max(volcanic_ag_value, decay)
+                volcanic_au_value = max(volcanic_au_value, decay)
+                volcanic_distance = (
+                    distance if volcanic_distance is None else min(volcanic_distance, distance)
+                )
+        felsic_distance = None
+        if felsic_tree is not None:
+            nearest_felsic = felsic_tree.nearest(point)
+            felsic_distance = (
+                float(felsic_geoms[int(nearest_felsic)].distance(point))
+                if nearest_felsic is not None
+                else None
+            )
+
+        quarry_generic = 0.0
+        quarry_volcanic = 0.0
+        quarry_carbonate = 0.0
+        if quarry_tree is not None:
+            for candidate in quarry_tree.query(point.buffer(5000)):
+                distance = float(quarry_points[int(candidate)].distance(point))
+                contribution = quarry_weights[int(candidate)] * math.exp(-distance / quarry_scale)
+                quarry_generic += contribution
+                if quarry_classes[int(candidate)] in {"felsic_volcanic", "mafic_volcanic"}:
+                    quarry_volcanic += contribution
+                elif quarry_classes[int(candidate)] == "carbonate":
+                    quarry_carbonate += contribution
+
+        cell_features.append(
+            {
+                "host": host,
+                "period": period,
+                "lithology": lithology,
+                "fault_distance": fault_distance,
+                "fault_density": fault_density,
+                "igneous_distance": igneous_distance,
+                "surface_distance": surface_distance,
+                "volcanic_ag": min(1.0, volcanic_ag_value),
+                "volcanic_au": min(1.0, volcanic_au_value),
+                "volcanic_distance": volcanic_distance,
+                "felsic_distance": felsic_distance,
+                "quarry_generic": 1.0 - math.exp(-quarry_generic),
+                "quarry_volcanic": 1.0 - math.exp(-quarry_volcanic),
+                "quarry_carbonate": 1.0 - math.exp(-quarry_carbonate),
+                "cell_ix": int((point.x - xs[0]) // resolution),
+                "cell_iy": int((point.y - ys[0]) // resolution),
+            }
+        )
 
     model_scores: dict[str, np.ndarray] = {}
     model_brownfield: dict[str, np.ndarray] = {}
+    model_support: dict[str, np.ndarray] = {}
     model_completeness: dict[str, np.ndarray] = {}
     for model in config.models:
         geo_weights = {
@@ -278,20 +450,26 @@ def build_screening(config: PreciousConfig):
         record_weights = {
             key: weight for key, weight in model.criteria.items() if key in RECORD_CRITERIA
         }
+        support_weights = {
+            key: weight for key, weight in model.criteria.items() if key in SUPPORT_CRITERIA
+        }
         geo_total = sum(geo_weights.values()) or 1.0
         record_total = sum(record_weights.values()) or 1.0
+        use_carbonate = any(
+            term.casefold() in {"limestone", "dolomite"} for term in model.host_lithologies
+        )
+        volcanic_model = "volcanic_host" in model.criteria or any(
+            term.casefold() in {"tuff", "rhyolite", "dacite", "felsic lava", "mafic lava"}
+            for term in model.host_lithologies
+        )
         scores = []
         completeness_values = []
         brownfield = []
-        for point in points:
-            host_rows = [
-                bed_props[int(candidate)]
-                for candidate in bed_tree.query(point)
-                if bed_geoms[int(candidate)].contains(point)
-            ]
-            host = host_rows[0] if host_rows else {}
-            period = (host.get("PERIOD") or "").casefold()
-            lithology = (host.get("LITHOLOGY") or "").casefold()
+        support = []
+        for feature in cell_features:
+            host = feature["host"]
+            period = feature["period"]
+            lithology = feature["lithology"]
             host_match = None
             if host:
                 host_match = (
@@ -302,59 +480,33 @@ def build_screening(config: PreciousConfig):
                     )
                     else 0.0
                 )
-            nearest_fault = fault_tree.nearest(point) if fault_geoms else None
-            fault_distance = (
-                float(fault_geoms[int(nearest_fault)].distance(point))
-                if nearest_fault is not None
-                else None
-            )
-            fault_buffer = point.buffer(2000)
-            fault_length = sum(
-                fault_geoms[int(candidate)].intersection(fault_buffer).length
-                for candidate in fault_tree.query(fault_buffer)
-            )
-            fault_density = min(
-                1.0,
-                (fault_length / 1000)
-                / (math.pi * 2.0**2)
-                / float(membership.get("fault_density_max_km_per_km2", 0.5)),
-            )
-            igneous_distance = None
-            if igneous_tree is not None:
-                nearest_igneous = igneous_tree.nearest(point)
-                igneous_distance = (
-                    float(igneous_geoms[int(nearest_igneous)].distance(point))
-                    if nearest_igneous is not None
-                    else None
-                )
-            surface_distance = None
-            if surface_tree is not None:
-                nearest_surface = surface_tree.nearest(point)
-                surface_distance = (
-                    float(surface_bng[int(nearest_surface)].distance(point))
-                    if nearest_surface is not None
-                    else None
-                )
             values = {
                 "host_match": (host_match, host_match is not None),
                 "fault_proximity": (
                     _proximity(
-                        fault_distance, float(membership.get("fault_proximity_scale_m", 1500))
+                        feature["fault_distance"],
+                        float(membership.get("fault_proximity_scale_m", 1500)),
                     ),
-                    fault_distance is not None,
+                    feature["fault_distance"] is not None,
                 ),
-                "fault_density": (fault_density, bool(fault_geoms)),
+                "fault_density": (feature["fault_density"], bool(fault_geoms)),
                 "igneous": (
                     _proximity(
-                        igneous_distance, float(membership.get("igneous_proximity_scale_m", 3000))
+                        feature["igneous_distance"],
+                        float(membership.get("igneous_proximity_scale_m", 3000)),
                     ),
-                    igneous_distance is not None,
+                    feature["igneous_distance"] is not None,
+                ),
+                "volcanic_host": (
+                    feature["volcanic_ag"] if "AG" in model.targets else feature["volcanic_au"],
+                    volcanic_tree is not None or gcr_igneous_tree is not None,
                 ),
                 "surface_indicator": (
                     _proximity(
-                        surface_distance, float(membership.get("surface_proximity_scale_m", 2500))
+                        feature["surface_distance"],
+                        float(membership.get("surface_proximity_scale_m", 2500)),
                     ),
-                    surface_distance is not None,
+                    feature["surface_distance"] is not None,
                 ),
             }
             known = sum(
@@ -365,44 +517,105 @@ def build_screening(config: PreciousConfig):
                 for key, weight in geo_weights.items()
             ) / max(known, 1e-9)
             # Host is a permit, not just another vote: a model with a defined
-            # host cannot be prospective on the wrong host.
-            if (model.host_periods or model.host_lithologies) and host_match == 0.0:
+            # host cannot be prospective on the wrong host. The volcanic gate
+            # also permits a cell within the stated distance of a volcanic host.
+            if model.host_gate == "strict" and (
+                model.host_periods or model.host_lithologies
+            ) and host_match == 0.0:
                 score = 0.0
+            elif model.host_gate == "volcanic":
+                near_volcanic = (
+                    feature["volcanic_distance"] is not None
+                    and feature["volcanic_distance"] <= model.host_gate_distance_m
+                )
+                if host_match == 0.0 and not near_volcanic:
+                    score = 0.0
             scores.append(score)
             completeness_values.append(known / geo_total)
-            target_density = au_density if "AU" in model.targets else ag_density
-            cell_ix = int((point.x - xs[0]) // resolution)
-            cell_iy = int((point.y - ys[0]) // resolution)
+            target_density = au_density if model.primary_target == "AU" else ag_density
             record_values = {
-                "known_occurrence": target_density[cell_iy, cell_ix],
-                "pathfinder": pathfinder_density[cell_iy, cell_ix],
-                "workings": workings_density[cell_iy, cell_ix],
+                "known_occurrence": target_density[feature["cell_iy"], feature["cell_ix"]],
+                "pathfinder": pathfinder_density[feature["cell_iy"], feature["cell_ix"]],
+                "workings": workings_density[feature["cell_iy"], feature["cell_ix"]],
             }
             brownfield.append(
                 sum(weight * record_values.get(key, 0.0) for key, weight in record_weights.items())
                 / record_total
             )
+            support_value = (
+                feature["quarry_carbonate"]
+                if use_carbonate
+                else feature["quarry_volcanic"]
+                if volcanic_model
+                else feature["quarry_generic"]
+            )
+            support.append(support_value if support_weights else 0.0)
         sigma = float(tract_cfg.get("score_smoothing_cells", 1.5))
         model_scores[model.id] = _smooth_surface(np.array(scores), inside, sigma)
         model_brownfield[model.id] = _smooth_surface(np.array(brownfield), inside, sigma)
+        model_support[model.id] = np.array(support)
         model_completeness[model.id] = np.array(completeness_values)
 
+    ag_models = [model.id for model in config.models if "AG" in model.targets]
+    au_models = [
+        model.id
+        for model in config.models
+        if "AU" in model.targets and model.id != "placer_gold"
+    ]
     grid_rows = []
     for index, row in enumerate(rows):
+        feature = cell_features[index]
+        au_value = float(au_density[row["iy"], row["ix"]])
+        ag_value = float(ag_density[row["iy"], row["ix"]])
+        pathfinder_value = float(pathfinder_density[row["iy"], row["ix"]])
+        workings_value = float(workings_density[row["iy"], row["ix"]])
+        pb_zn_value = float(pb_zn_density[row["iy"], row["ix"]])
+        cu_value = float(cu_density[row["iy"], row["ix"]])
+        ag_geology = max((model_scores[model_id][index] for model_id in ag_models), default=0.0)
+        au_geology = max((model_scores[model_id][index] for model_id in au_models), default=0.0)
+        ag_dominant = max(ag_models, key=lambda model_id: model_scores[model_id][index], default="")
+        au_dominant = max(au_models, key=lambda model_id: model_scores[model_id][index], default="")
+        ag_evidence = (
+            0.45 * ag_value + 0.25 * pb_zn_value + 0.15 * cu_value + 0.15 * workings_value
+        )
+        au_evidence = 0.60 * au_value + 0.20 * pathfinder_value + 0.20 * workings_value
+        ag_support = feature["quarry_generic"]
         payload = {
             "cell_id": f"cell:{int(row['easting'])}:{int(row['northing'])}",
             "easting": row["easting"],
             "northing": row["northing"],
             "lon": round(row["lon"], 5),
             "lat": round(row["lat"], 5),
-            "au_density": round(float(au_density[row["iy"], row["ix"]]), 4),
-            "ag_density": round(float(ag_density[row["iy"], row["ix"]]), 4),
-            "pathfinder_density": round(float(pathfinder_density[row["iy"], row["ix"]]), 4),
-            "workings_density": round(float(workings_density[row["iy"], row["ix"]]), 4),
+            "au_density": round(au_value, 4),
+            "ag_density": round(ag_value, 4),
+            "pathfinder_density": round(pathfinder_value, 4),
+            "pb_zn_density": round(pb_zn_value, 4),
+            "cu_density": round(cu_value, 4),
+            "workings_density": round(workings_value, 4),
+            "volcanic_host_ag": round(feature["volcanic_ag"], 4),
+            "volcanic_host_au": round(feature["volcanic_au"], 4),
+            "volcanic_distance_m": (
+                round(feature["volcanic_distance"], 1)
+                if feature["volcanic_distance"] is not None
+                else None
+            ),
+            "igneous_felsic_distance_m": (
+                round(feature["felsic_distance"], 1)
+                if feature["felsic_distance"] is not None
+                else None
+            ),
+            "quarry_exposure": round(feature["quarry_generic"], 4),
+            "quarry_volcanic": round(feature["quarry_volcanic"], 4),
+            "quarry_carbonate": round(feature["quarry_carbonate"], 4),
+            "ag_synthesis": round(0.68 * ag_geology + 0.20 * ag_evidence + 0.12 * ag_support, 4),
+            "au_synthesis": round(0.78 * au_geology + 0.22 * au_evidence, 4),
+            "ag_dominant_model": ag_dominant,
+            "au_dominant_model": au_dominant,
         }
         for model in config.models:
             payload[f"geology_{model.id}"] = round(float(model_scores[model.id][index]), 4)
             payload[f"brownfield_{model.id}"] = round(float(model_brownfield[model.id][index]), 4)
+            payload[f"support_{model.id}"] = round(float(model_support[model.id][index]), 4)
             payload[f"confidence_{model.id}"] = round(
                 min(
                     0.85,

@@ -1,0 +1,18 @@
+permits:
+  - id: "tenure:permit:aberpergwm-nrw"
+    asset_id: "tenure:asset:aberpergwm"
+    permit_kind: environmental_permit
+    regulator: Natural Resources Wales
+    permit_reference: "NRW public register record 29502"
+    holder:
+      kind: organisation
+      org_id: "tenure:org:energybuild-mining-ltd"
+      label: Energybuild Mining Ltd
+    status: active
+    citation_ids: [cite-nrw-aberpergwm-permit]
+    evidence_class: stated
+    confidence: 0.95
+    basis: "source:nrw:public_register"
+    as_of: "2026-11-28"
+    display: true
+    note: A permit is regulatory evidence only; it is not evidence of mineral ownership.

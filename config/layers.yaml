@@ -1,4 +1,6 @@
 # Map layers. `pmtiles` paths are relative to web/public/data and data/.
+# Render contract: docs/rendering-standard.md. The generated layers.json is not
+# hand-edited; keep the ids in sync with web/src/map/layerPlan.ts.
 layers:
   - id: sites
     title: Mine, quarry and working sites
@@ -116,9 +118,55 @@ layers:
     path: hillshade_tiles
     min_zoom: 6
     max_zoom: 11
-    default: false
+    default: true
     licence: OGL-3.0
     attribution: Welsh Government LiDAR
     description: >
       Regional hillshade from the 1 m Welsh LiDAR DTM at 50 m output resolution.
       A backdrop for the terrain and surface-expression analysis.
+
+  - id: hypsometric
+    title: Elevation tint
+    kind: raster
+    path: hypsometric_tiles
+    min_zoom: 6
+    max_zoom: 11
+    default: false
+    licence: OGL-3.0
+    attribution: Welsh Government LiDAR
+    description: >
+      Hypsometric elevation tint from the Welsh LiDAR DTM. A regional backdrop,
+      not a survey; use the cursor readout for spot elevation.
+
+  - id: wfd_rivers
+    title: Named rivers (WFD)
+    kind: line
+    pmtiles: tiles/wfd_rivers.pmtiles
+    source_layer: wfd_rivers
+    min_zoom: 6
+    max_zoom: 13
+    default: false
+    colour: "#2f6f9f"
+    dash: [1, 0]
+    opacity: 0.6
+    licence: OGL-3.0
+    attribution: Natural Resources Wales / Welsh Government
+    description: >
+      Named WFD river waterbodies. Waterbody-scale geometry, not a full
+      1:25k river network; no flow routing or discharge.
+
+  - id: contours
+    title: Contours (50 m, index 250 m)
+    kind: line
+    pmtiles: tiles/contours.pmtiles
+    source_layer: contours
+    min_zoom: 9
+    max_zoom: 13
+    default: false
+    colour: "#8a6f4d"
+    dash: [2, 2]
+    licence: OGL-3.0
+    attribution: Welsh Government LiDAR
+    description: >
+      Generalised 50 m contours from a 100 m decimated DTM. Regional context
+      only; not an engineering or survey contour map.

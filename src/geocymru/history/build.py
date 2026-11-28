@@ -113,6 +113,9 @@ CITATION_SCHEMA = {
     "accessed": pl.String,
     "quote": pl.String,
     "note": pl.String,
+    "work_id": pl.String,
+    "locator": pl.String,
+    "passage_id": pl.String,
 }
 
 STOP_SCHEMA = {
@@ -1143,6 +1146,9 @@ def build_history(*, force: bool = False) -> dict[str, int]:
             "accessed": citation.accessed,
             "quote": citation.quote,
             "note": citation.note,
+            "work_id": citation.work_id,
+            "locator": citation.locator,
+            "passage_id": citation.passage_id,
         }
         for citation in sorted(config.citations, key=citation_sort_key)
     ]

@@ -6,13 +6,20 @@ constraint": with no site types checked, every site appeared; with all types
 checked, every site appeared again. The reset action set the empty sets, so it
 turned every checkbox off and every site on.
 
-The model below makes the empty set the **bottom** element, not the top.
+The model below makes the empty set the **bottom** element, not the top. The
+end-to-end render law and the imperative boundary are in
+[rendering-standard.md](rendering-standard.md); this document owns the filter
+and layer algebra that the renderer consumes.
 
 ## 1. Universes
 
+`LayerId` is exactly `LAYER_UNIVERSE` in `web/src/lib/filters.ts`; the current
+set is:
+
 ```
 LayerId     = {sites, bedrock, superficial, faults, gcr, rigs, districts,
-               heritage, hillshade}
+               heritage, hillshade, hypsometric, contours, wfd_rivers,
+               alluvial_gold, gold_targets, silver_targets, quarry_exposure}
 TypeId      = {mine_underground, workings, quarry, opencast, mineralisation, unknown}
 CommodityId = {AG, AS, AU, BA, CALCITE, CO, COAL, CU, FE, MN, NI, PB, SB, SLATE,
                STONE, ZN}                 # every code present in the published data
@@ -223,13 +230,17 @@ so `!undefined` is never used.
 &theme=<theme_slug>&stop=<0..20>
 &entity=hist:<kind>:<slug>
 &unit=<unit_slug>
+&org=<organisation_slug>
+&asset=<asset_slug>
 &colour=site_type|access_type|depth_class
 &precious=all|unit:<slug>
 ```
 
 `province=<slug>` is accepted as a legacy alias for `unit` and is never
-emitted. The canonical URL grammar and one-focus codec live in
-`web/src/interaction/url.ts`.
+emitted. Tenure deep links accept a full `tenure:org:`/`tenure:asset:` id and
+emit only the slug. Focus priority is site > theme > entity > district > unit >
+org > asset, so a malformed multi-focus URL still resolves to one focus. The
+canonical URL grammar and one-focus codec live in `web/src/interaction/url.ts`.
 
 Decoding:
 

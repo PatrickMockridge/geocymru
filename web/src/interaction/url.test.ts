@@ -52,6 +52,27 @@ describe('url codec', () => {
     expect(model.focus).toEqual({ kind: 'unit', id: 'dolgellau-gold-belt' });
   });
 
+  it('encodes tenure records as slugs and accepts full ids', () => {
+    const org = toSearchParams({
+      ...DEFAULT_URL_MODEL,
+      focus: { kind: 'org', id: 'tenure:org:anglesey-mining-plc' },
+    });
+    expect(new URLSearchParams(org).get('org')).toBe('anglesey-mining-plc');
+    expect(parseUrl('?org=anglesey-mining-plc').focus).toEqual({
+      kind: 'org',
+      id: 'tenure:org:anglesey-mining-plc',
+    });
+    const asset = toSearchParams({
+      ...DEFAULT_URL_MODEL,
+      focus: { kind: 'asset', id: 'tenure:asset:parys-mountain' },
+    });
+    expect(new URLSearchParams(asset).get('asset')).toBe('parys-mountain');
+    expect(parseUrl('?asset=tenure:asset:parys-mountain').focus).toEqual({
+      kind: 'asset',
+      id: 'tenure:asset:parys-mountain',
+    });
+  });
+
   it('round-trips filters, layers, colour and overlay', () => {
     const model = {
       ...DEFAULT_URL_MODEL,

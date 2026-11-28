@@ -5,10 +5,23 @@
 - Python: `uv run ...` from the repo root.
 - Web: `cd web && npm ...`.
 - Gate: `make check` runs ruff, pyright, pytest and the data checks.
+- Web gate: `make web-check` runs TypeScript, Vitest and `web/scripts/ui-gate.mjs`.
+- E2E: `make web-e2e` builds and drives headless Chromium; it needs data and
+  Chromium.
 - Data chain: `ingest -> normalize -> geology -> designations -> nmrw -> resolve
-  -> lidar -> terrain -> infer -> precious -> history -> build -> tiles ->
-  publish -> validate`.
+  -> lidar -> terrain -> infer -> precious -> history -> tenure -> corpus-index
+  -> build -> tiles -> publish -> validate`.
 - `geocymru lidar` downloads 3.6 GB into `data/raw/lidar/`; never commit it.
+
+## Required reading
+
+- Read `docs/rendering-standard.md` before changing `web/src/map/**`,
+  `web/src/interaction/**`, `web/src/lib/filters.ts`, `config/layers.yaml`, the
+  `layers.json` emission in `src/geocymru/publish/publish.py`,
+  `src/geocymru/tiles/**` or `src/geocymru/terrain/**`.
+- Read `docs/state-model.md` for filter state and `docs/ui-interaction.md` for
+  actions and effects. The rendering standard binds them; it does not replace
+  them.
 
 ## Rules
 
@@ -37,6 +50,44 @@
   per-file attribution.
 - Do not present the 1:625k host rock or the district model as site-scale
   geology.
+- Tenure records are cited, dated assertions, not an ownership register. Never
+  publish individual proprietors, officers or PSCs; never bulk-copy an HMLR
+  title register; a licence, option, permit or operating company is not mineral
+  ownership.
+- Corpus text must be public domain, OGL, CC0, CC BY or CC BY-SA. Never fetch a
+  citation-only or in-copyright work; OCR is not a factual authority and never
+  writes a graph claim.
 - When a source refresh changes a count, update `config/expected_counts.yaml`
   deliberately and say why in the commit message.
 - Do not commit as an agent; the repo owner commits.
+
+## Licence rules
+
+- Code is AGPL-3.0-or-later (`LICENSE`, `NOTICE`). Data keeps its source
+  licences; never relicense data or add code under an incompatible licence.
+- Do not edit `LICENSE`; it is the verbatim FSF text. The copyright line and
+  the "or later" grant live in `NOTICE`.
+- New dependencies must be AGPL-compatible. Update the lockfiles and state the
+  licence impact in the commit or pull request.
+- Keep the AGPL section 13 source link visible when deploying. Deploy a build
+  of this public source.
+
+## Rendering rules
+
+- Rendering is a pure, total, deterministic function of state. The same state
+  produces the same `Scene`. No `fetch`, DOM, MapLibre, clock, random or
+  mutable module state in the pure core.
+- Effects are values interpreted once by `web/src/interaction/effects.ts`.
+  `web/src/map/map.ts` is the only MapLibre mutation boundary.
+- Every `ConfigLayerId` in `config/layers.yaml` must appear in
+  `web/src/map/layerPlan.ts`; every family member must be in `MAP_LAYER_IDS`.
+  Every `MapLayerId` must have a `LAYER_KIND`.
+- New actions and layer specs update `contracts.ts`, labels, legend and
+  conformance tests. Run `make web-check`; run `make web-e2e` when click,
+  camera or URL behaviour changes. Rendering changes without tests are not
+  mergeable.
+
+## Community and security
+
+- Follow `CODE_OF_CONDUCT.md`; contributions follow `CONTRIBUTING.md`; report
+  vulnerabilities privately per `SECURITY.md`.

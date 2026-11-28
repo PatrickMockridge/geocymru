@@ -1,0 +1,18 @@
+# Documented alluvial gold localities used ONLY to validate the reach screen.
+# These are never score inputs. A candidate is included only when the cited
+# source explicitly describes alluvial gold; lode occurrences are excluded.
+localities:
+  - id: alluv:mawddach-estuary
+    name: Mawddach Estuary alluvial gold
+    river_name: Mawddach
+    wb_name_contains: [Mawddach]
+    lon: -3.9718
+    lat: 52.7477
+    setting: estuary
+    evidence: >
+      BGS Minerals in Britain: gold records gold in the extensive alluvial
+      deposits of the Mawddach Estuary, whose catchment contains the Dolgellau
+      Gold Belt. This is a documented alluvial occurrence, not a grade or
+      resource estimate.
+    confidence: 0.8
+    citation_ids: [cite-bgs-gold-in-britain]

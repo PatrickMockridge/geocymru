@@ -1,0 +1,195 @@
+assets:
+  - id: "tenure:asset:parys-mountain"
+    label: Parys Mountain mine complex
+    asset_type: mine_complex
+    site_ids: ["wls:parys-mountain-393517"]
+    district_id: "district:anglesey"
+    operator_id: "tenure:org:anglesey-mining-plc"
+    commodity_focus: [CU, PB, ZN, AU, AG]
+    citation_ids: [cite-anglesey-mining-2026-progress]
+    evidence_class: curated
+    confidence: 0.9
+    basis: "curated:tenure:asset:parys-mountain"
+    as_of: "2026-11-28"
+    review_status: reviewed
+    display: true
+
+  - id: "tenure:asset:clogau"
+    label: Clogau gold mine
+    asset_type: mine
+    site_ids: ["wls:clogau-0a01f8"]
+    district_id: "district:dolgellau_gold_belt"
+    operator_id: "tenure:org:arkadian-strategic-metals-plc"
+    commodity_focus: [AU]
+    citation_ids: [cite-arkadian-rns-2026-06-16]
+    evidence_class: curated
+    confidence: 0.9
+    basis: "curated:tenure:asset:clogau"
+    as_of: "2026-11-28"
+    review_status: reviewed
+    display: true
+
+  - id: "tenure:asset:dolaucothi"
+    label: Dolaucothi gold mines
+    asset_type: mine
+    site_ids: ["wls:dolaucothi-74a4a6"]
+    district_id: "district:dolaucothi"
+    operator_id: "tenure:org:national-trust"
+    commodity_focus: [AU]
+    citation_ids: [cite-national-trust-dolaucothi]
+    evidence_class: curated
+    confidence: 0.9
+    basis: "curated:tenure:asset:dolaucothi"
+    as_of: "2026-11-28"
+    review_status: reviewed
+    display: true
+
+  - id: "tenure:asset:aberpergwm"
+    label: Aberpergwm colliery
+    asset_type: mine
+    site_ids: ["wls:aberpergwm-mine-de9a3d"]
+    district_id: "district:south_wales_coalfield"
+    operator_id: "tenure:org:energybuild-mining-ltd"
+    commodity_focus: [COAL]
+    citation_ids: [cite-nrw-aberpergwm-permit, cite-coal-action-network-v-welsh-ministers-2024]
+    evidence_class: curated
+    confidence: 0.95
+    basis: "curated:tenure:asset:aberpergwm"
+    as_of: "2026-11-28"
+    review_status: reviewed
+    display: true
+
+  - id: "tenure:asset:penrhyn"
+    label: Penrhyn quarry
+    asset_type: quarry
+    site_ids: ["wls:penrhyn-quarry-63d24f"]
+    district_id: "district:slate_belt"
+    operator_id: "tenure:org:breedon-group-plc"
+    commodity_focus: [SLATE]
+    citation_ids: [cite-welsh-slate-2026-penrhyn]
+    evidence_class: curated
+    confidence: 0.9
+    basis: "curated:tenure:asset:penrhyn"
+    as_of: "2026-11-28"
+    review_status: reviewed
+    display: true
+
+  - id: "tenure:asset:dinorwic"
+    label: Dinorwic quarry
+    asset_type: quarry
+    site_ids: ["wls:dinorwic-quarry-9d3b31"]
+    district_id: "district:slate_belt"
+    operator_id: "tenure:org:amgueddfa-cymru"
+    commodity_focus: [SLATE]
+    citation_ids: [cite-unesco-slate-landscape-2019]
+    evidence_class: curated
+    confidence: 0.9
+    basis: "curated:tenure:asset:dinorwic"
+    as_of: "2026-11-28"
+    review_status: reviewed
+    display: true
+
+  - id: "tenure:asset:great-orme"
+    label: Great Orme copper mines
+    asset_type: mine
+    site_ids: ["wls:great-orme-copper-mines-6912e8"]
+    district_id: "district:great_orme"
+    operator_id: ""
+    commodity_focus: [CU]
+    citation_ids: [cite-visit-wales-great-orme]
+    evidence_class: curated
+    confidence: 0.85
+    basis: "curated:tenure:asset:great-orme"
+    as_of: "2026-11-28"
+    review_status: reviewed
+    display: true
+
+  - id: "tenure:asset:dylife"
+    label: Dylife lead-zinc mine
+    asset_type: mine_complex
+    site_ids: ["wls:dylife-adf203"]
+    district_id: "district:central_wales"
+    operator_id: ""
+    commodity_focus: [PB, ZN, AG]
+    citation_ids: [cite-nrw-dylife-boards-2024]
+    evidence_class: curated
+    confidence: 0.9
+    basis: "curated:tenure:asset:dylife"
+    as_of: "2026-11-28"
+    review_status: reviewed
+    display: true
+
+  - id: "tenure:asset:nantymwyn"
+    label: Nant y Mwyn lead mine
+    asset_type: mine_complex
+    site_ids: ["wls:nantymwyn-f9abc4"]
+    district_id: "district:central_wales"
+    operator_id: ""
+    commodity_focus: [PB, ZN]
+    citation_ids: [cite-nrw-nantymwyn-newsletter-2023]
+    evidence_class: curated
+    confidence: 0.9
+    basis: "curated:tenure:asset:nantymwyn"
+    as_of: "2026-11-28"
+    review_status: reviewed
+    display: true
+
+  - id: "tenure:asset:cwmystwyth"
+    label: Cwmystwyth lead-zinc mine
+    asset_type: mine_complex
+    site_ids: ["wls:cwmystwyth-263cbe"]
+    district_id: "district:central_wales"
+    operator_id: ""
+    commodity_focus: [PB, ZN, AG]
+    citation_ids: [cite-nrw-metal-mine-programme-paper]
+    evidence_class: curated
+    confidence: 0.85
+    basis: "curated:tenure:asset:cwmystwyth"
+    as_of: "2026-11-28"
+    review_status: reviewed
+    display: true
+
+  - id: "tenure:asset:van"
+    label: Van lead-zinc mine
+    asset_type: mine_complex
+    site_ids: ["wls:van-c197dd"]
+    district_id: "district:central_wales"
+    operator_id: ""
+    commodity_focus: [PB, ZN, AG]
+    citation_ids: [cite-nrw-metal-mine-programme-paper]
+    evidence_class: curated
+    confidence: 0.85
+    basis: "curated:tenure:asset:van"
+    as_of: "2026-11-28"
+    review_status: reviewed
+    display: true
+
+  - id: "tenure:asset:wales-mines-royal"
+    label: Mines Royal in Wales (gold and silver)
+    asset_type: licence_area
+    site_ids: []
+    district_id: ""
+    operator_id: ""
+    commodity_focus: [AU, AG]
+    citation_ids: [cite-crown-estate-mines-royal]
+    evidence_class: curated
+    confidence: 0.95
+    basis: "curated:tenure:asset:wales-mines-royal"
+    as_of: "2026-11-28"
+    review_status: reviewed
+    display: true
+
+  - id: "tenure:asset:wales-coal-estate"
+    label: Unworked coal in Wales (statutory vesting)
+    asset_type: licence_area
+    site_ids: []
+    district_id: ""
+    operator_id: ""
+    commodity_focus: [COAL]
+    citation_ids: [cite-coal-industry-act-1994, cite-mra-coal-licence-areas]
+    evidence_class: curated
+    confidence: 0.95
+    basis: "curated:tenure:asset:wales-coal-estate"
+    as_of: "2026-11-28"
+    review_status: reviewed
+    display: true

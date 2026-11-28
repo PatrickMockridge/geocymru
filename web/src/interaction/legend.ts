@@ -132,5 +132,7 @@ export function highlightLabel(highlight: Highlight): string | null {
     }
     case 'unit':
       return `Showing precious unit: ${highlight.label}`;
+    case 'asset':
+      return `Showing asset: ${highlight.label}`;
   }
 }

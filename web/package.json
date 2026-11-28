@@ -2,6 +2,21 @@
   "name": "geocymru-web",
   "private": true,
   "version": "0.1.0",
+  "description": "Web client for GeoCymru, an interactive map of Welsh geology and mining history",
+  "license": "AGPL-3.0-or-later",
+  "author": {
+    "name": "Patrick Mockridge",
+    "email": "patrickmockridge@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PatrickMockridge/geocymru.git",
+    "directory": "web"
+  },
+  "homepage": "https://patrickmockridge.github.io/geocymru/",
+  "bugs": {
+    "url": "https://github.com/PatrickMockridge/geocymru/issues"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

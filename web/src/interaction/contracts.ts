@@ -18,12 +18,15 @@ export const ACTION_DOMAIN: { readonly [K in Action['type']]: ActionDomain } = {
   openTheme: 'focus',
   openEntity: 'focus',
   openUnit: 'focus',
+  openOrg: 'focus',
+  openAsset: 'focus',
   selectThemeStop: 'focus',
   closeFocus: 'focus',
   showSiteOnMap: 'show',
   showThemeExtent: 'show',
   showStopOnMap: 'show',
   showUnitOnMap: 'show',
+  showAssetOnMap: 'show',
   clearHighlight: 'show',
   mapFeatureActivated: 'map',
   mapBackgroundClicked: 'map',
@@ -43,6 +46,8 @@ export const ACTION_DOMAIN: { readonly [K in Action['type']]: ActionDomain } = {
   setLayerDefaults: 'layer',
   setColourBy: 'layer',
   setPreciousOverlay: 'overlay',
+  setTerrain3d: 'view',
+  setSynthesis: 'overlay',
   viewChanged: 'view',
   hydrate: 'url',
   notice: 'ui',
@@ -54,6 +59,7 @@ export const CAMERA_ACTIONS: ReadonlySet<Action['type']> = new Set([
   'showThemeExtent',
   'showStopOnMap',
   'showUnitOnMap',
+  'showAssetOnMap',
 ]);
 
 export type ControlResult =
@@ -82,6 +88,9 @@ export const CONTROL_CONTRACTS: readonly ControlContract[] = [
   { id: 'sidebar.theme', label: 'Open theme', actionType: 'openTheme', result: 'panel' },
   { id: 'sidebar.unit', label: 'Open precious unit', actionType: 'openUnit', result: 'panel' },
   { id: 'sidebar.overlay', label: 'Toggle precious overlay', actionType: 'setPreciousOverlay', result: 'toggle' },
+  { id: 'sidebar.terrain3d', label: 'Toggle 3D terrain', actionType: 'setTerrain3d', result: 'toggle' },
+  { id: 'sidebar.synthesis-gold', label: 'Show gold target synthesis', actionType: 'setSynthesis', result: 'toggle' },
+  { id: 'sidebar.synthesis-silver', label: 'Show silver target synthesis', actionType: 'setSynthesis', result: 'toggle' },
   { id: 'sidebar.layer', label: 'Toggle layer', actionType: 'toggleLayer', result: 'toggle' },
   { id: 'sidebar.colour', label: 'Change site colour', actionType: 'setColourBy', result: 'toggle' },
   { id: 'sidebar.filter-type', label: 'Toggle site type', actionType: 'toggleType', result: 'toggle' },
@@ -94,8 +103,14 @@ export const CONTROL_CONTRACTS: readonly ControlContract[] = [
   { id: 'panel.show-stop', label: 'Show stop on map', actionType: 'showStopOnMap', result: 'fly-to' },
   { id: 'panel.show-site', label: 'Show site on map', actionType: 'showSiteOnMap', result: 'fly-to' },
   { id: 'panel.show-unit', label: 'Show precious unit on map', actionType: 'showUnitOnMap', result: 'fit-bounds' },
+  { id: 'panel.open-org', label: 'Open stewardship record', actionType: 'openOrg', result: 'panel' },
+  { id: 'panel.open-asset', label: 'Open asset', actionType: 'openAsset', result: 'panel' },
+  { id: 'panel.show-asset', label: 'Show asset on map', actionType: 'showAssetOnMap', result: 'fit-bounds' },
+  { id: 'panel.open-passage', label: 'View passage', actionType: 'notice', result: 'panel' },
+  { id: 'panel.close-passage', label: 'Close passage', actionType: 'notice', result: 'panel' },
   { id: 'panel.clear-highlight', label: 'Clear highlight', actionType: 'clearHighlight', result: 'toggle' },
   { id: 'popover.record', label: 'View record', actionType: 'notice', result: 'external' },
+  { id: 'footer.source-code', label: 'Source code', actionType: 'notice', result: 'external' },
 ];
 
 export function contractById(id: string): ControlContract | null {

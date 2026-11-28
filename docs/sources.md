@@ -1,5 +1,9 @@
 # Sources and licences
 
+This page covers data only. Source code is licensed under AGPL-3.0-or-later;
+see `LICENSE` and `NOTICE`. A data licence listed here is not a code licence and
+does not relicense any other source's data.
+
 All sources were checked live on 2026-11-28. Counts are the first-build values
 recorded in `config/expected_counts.yaml`.
 
@@ -46,6 +50,31 @@ recorded in `config/expected_counts.yaml`.
 | BGS BritPits | Premium; the open index is WMS-only and does not expose attributes. |
 | BGS Mineral Resources 1:50k | Premium, about £0.14/km². |
 | Coal Authority vector mine entries | Vector data is priced; only raster WMS is free. |
+
+## Tenure and corpus sources
+
+Added for the tenure graph and source corpus; all checked 2026-11-28.
+
+| Source | What is used | Licence / terms | Lane |
+|---|---|---|---|
+| HM Land Registry title register | Individual title facts and title numbers | Not OGL; personal data; £7 digital/£11 paper; no bulk | citation |
+| HM Land Registry INSPIRE | Title extents only | OGL 3.0 since 1 July 2020 | open |
+| Mining Remediation Authority | Coal vesting, coal licence areas, mine water | OGL 3.0; paid vector data excluded | open |
+| The Crown Estate — Mines Royal | Gold and silver rights in Wales | No OGL; cite only; no land access | citation |
+| Companies House | Corporate identity, corporate PSC, charges, filing metadata | Public-register reuse terms; not OGL; no officers or individual PSCs | derived_display |
+| Natural Resources Wales public register | Individual environmental permits | NRW documents OGL; third-party documents not; no API | citation |
+| SEC EDGAR / SEDAR+ / RNS | Filing metadata and links; NI 43-101, JORC, PERC | Public records / restricted feeds; no bulk text | citation |
+| BGS BritPits index | Active/former site index | Index-level OGL; full fields remain premium | derived_display |
+| Internet Archive | Public-domain OCR texts | Per item; PD Mark / NOT_IN_COPYRIGHT | per_item |
+| HathiTrust | Bibliographic rights metadata | Per item; full text only after a verified open path | per_item |
+| BGS Earthwise | Regional geology text | OGL 3.0 with UKRI attribution | open |
+| Cadw | Historic-environment PDFs | OGL 3.0; per-file third-party images | open |
+| Wikisource | Public-domain transcriptions | Underlying text PD; transcription CC BY-SA | per_item |
+| BHL / Google Books | Metadata and PD items only | Per item; no previews | per_item / citation |
+
+The `per_item` lane means a repository is not blanket-published: each work's own
+rights determination in `config/corpus/works.yaml` controls whether text is
+published. Individual proprietors, officers and PSCs are never published.
 
 ## History citations
 

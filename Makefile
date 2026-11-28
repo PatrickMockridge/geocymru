@@ -1,4 +1,4 @@
-.PHONY: sync lint typecheck test check data web web-check check-all clean
+.PHONY: sync lint typecheck test check data web web-check web-e2e check-all clean corpus-fetch tenure-refresh
 
 sync:
 	uv sync --all-groups
@@ -23,6 +23,7 @@ data: sync
 	uv run geocymru geology
 	uv run geocymru designations
 	uv run geocymru catchments
+	uv run geocymru rivers
 	uv run geocymru nmrw
 	uv run geocymru resolve
 	uv run geocymru lidar
@@ -30,6 +31,8 @@ data: sync
 	uv run geocymru infer
 	uv run geocymru precious
 	uv run geocymru history
+	uv run geocymru tenure
+	uv run geocymru corpus-index
 	uv run geocymru build
 	uv run geocymru tiles
 	uv run geocymru publish
@@ -43,6 +46,12 @@ web-check:
 
 web-e2e:
 	cd web && npm run gate:e2e
+
+corpus-fetch:
+	uv run geocymru corpus-fetch
+
+tenure-refresh:
+	uv run geocymru tenure-refresh
 
 check-all: check web-check web-e2e web
 

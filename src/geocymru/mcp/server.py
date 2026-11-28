@@ -824,6 +824,316 @@ def precious_validation() -> list[dict]:
     return _precious_rows("SELECT * FROM precious_validation ORDER BY unit_id")
 
 
+def _has_table(name: str) -> bool:
+    try:
+        row = _connect().execute(
+            "SELECT count(*) FROM information_schema.tables WHERE table_name = ?", [name]
+        ).fetchone()
+    except duckdb.Error:
+        return False
+    return bool(row and row[0])
+
+
+def tenure_for_site(site_id: str) -> dict:
+    """Stewardship summary for one published site."""
+    if not _has_table("v_site_tenure"):
+        raise ValueError("tenure graph not built; run `geocymru tenure`")
+    rows = _rows("SELECT * FROM v_site_tenure WHERE site_id = ?", [site_id])
+    if not rows:
+        raise ValueError(f"no stewardship record for site {site_id!r}")
+    summary = rows[0]
+    asset = tenure_asset(summary["asset_id"]) if summary.get("asset_id") else None
+    return {"site_id": site_id, "summary": summary, "asset": asset}
+
+
+def tenure_asset(asset_id: str) -> dict:
+    """One mining asset with rights, permits, status history and filings."""
+    if not _has_table("tenure_assets"):
+        raise ValueError("tenure graph not built; run `geocymru tenure`")
+    rows = _rows("SELECT * FROM tenure_assets WHERE id = ?", [asset_id])
+    if not rows:
+        raise ValueError(f"no asset {asset_id!r}")
+    asset = rows[0]
+    return {
+        "asset": asset,
+        "rights": _rows(
+            "SELECT * FROM tenure_rights WHERE asset_id = ? ORDER BY id", [asset_id]
+        ),
+        "permits": _rows(
+            "SELECT * FROM tenure_permits WHERE asset_id = ? ORDER BY id", [asset_id]
+        ),
+        "status": _rows(
+            "SELECT * FROM tenure_status_current WHERE asset_id = ? ORDER BY dimension",
+            [asset_id],
+        ),
+        "status_history": _rows(
+            "SELECT * FROM tenure_status_events WHERE asset_id = ? "
+            "ORDER BY dimension, event_from_year",
+            [asset_id],
+        ),
+        "filings": _rows(
+            "SELECT * FROM tenure_filings WHERE list_contains(asset_ids, ?) "
+            "ORDER BY filed_at, id",
+            [asset_id],
+        ),
+    }
+
+
+def tenure_organisation(org_id: str) -> dict:
+    """One organisation with its operated assets, held rights and filings."""
+    if not _has_table("tenure_organisations"):
+        raise ValueError("tenure graph not built; run `geocymru tenure`")
+    rows = _rows("SELECT * FROM tenure_organisations WHERE id = ?", [org_id])
+    if not rows:
+        raise ValueError(f"no organisation {org_id!r}")
+    asset_ids = {
+        row["asset_id"]
+        for row in _rows(
+            "SELECT asset_id FROM tenure_rights WHERE holder_org_id = ?", [org_id]
+        )
+    } | {
+        row["id"]
+        for row in _rows(
+            "SELECT id FROM tenure_assets WHERE operator_id = ?", [org_id]
+        )
+    }
+    assets = [
+        row
+        for asset_id in sorted(asset_ids)
+        for row in _rows("SELECT * FROM tenure_assets WHERE id = ?", [asset_id])
+    ]
+    return {
+        "organisation": rows[0],
+        "assets": assets,
+        "filings": _rows(
+            "SELECT * FROM tenure_filings WHERE org_id = ? ORDER BY filed_at, id",
+            [org_id],
+        ),
+    }
+
+
+def tenure_status(
+    asset_id: str | None = None,
+    status: str | None = None,
+    as_of: str | None = None,
+) -> list[dict]:
+    """Current or last-recorded status, with conflicts and staleness."""
+    if not _has_table("tenure_status_current"):
+        return []
+    clauses: list[str] = []
+    params: list[object] = []
+    if asset_id:
+        clauses.append("c.asset_id = ?")
+        params.append(asset_id)
+    if status:
+        clauses.append("c.status = ?")
+        params.append(status)
+    if as_of:
+        clauses.append("c.as_of = ?")
+        params.append(as_of)
+    where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+    return _rows(
+        f"""SELECT c.*, a.label AS asset_label
+            FROM tenure_status_current c
+            LEFT JOIN tenure_assets a ON a.id = c.asset_id
+            {where}
+            ORDER BY c.asset_id, c.dimension""",
+        params,
+    )
+
+
+def tenure_rights(
+    asset_id: str | None = None,
+    mineral: str | None = None,
+    holder_id: str | None = None,
+) -> list[dict]:
+    """Displayable rights, optionally filtered by asset, mineral or holder."""
+    if not _has_table("tenure_rights"):
+        return []
+    clauses: list[str] = []
+    params: list[object] = []
+    if asset_id:
+        clauses.append("asset_id = ?")
+        params.append(asset_id)
+    if mineral:
+        clauses.append("list_contains(minerals, ?)")
+        params.append(mineral.upper())
+    if holder_id:
+        clauses.append("holder_org_id = ?")
+        params.append(holder_id)
+    where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+    return _rows(f"SELECT * FROM tenure_rights {where} ORDER BY asset_id, id", params)
+
+
+def tenure_search(query: str, limit: int = 20) -> list[dict]:
+    """Search displayable organisations and assets by label or alias."""
+    if not _has_table("tenure_assets"):
+        return []
+    like = f"%{query}%"
+    rows = _rows(
+        """SELECT 'asset' AS kind, id, label, asset_type AS detail
+           FROM tenure_assets
+           WHERE label ILIKE ?
+           ORDER BY label LIMIT ?""",
+        [like, min(max(limit, 1), 100)],
+    )
+    rows.extend(
+        _rows(
+            """SELECT 'organisation' AS kind, id, label, kind AS detail
+               FROM tenure_organisations
+               WHERE label ILIKE ? OR array_to_string(aliases, ' ') ILIKE ?
+               ORDER BY label LIMIT ?""",
+            [like, like, min(max(limit, 1), 100)],
+        )
+    )
+    return rows[: min(max(limit, 1), 100)]
+
+
+def tenure_snapshot_info(source: str | None = None) -> list[dict]:
+    """Snapshot provenance recorded by the tenure refresh, if any."""
+    if not _has_table("source_snapshots"):
+        return []
+    if source:
+        return _rows(
+            "SELECT * FROM source_snapshots WHERE source_id = ? ORDER BY fetched_at",
+            [source],
+        )
+    return _rows("SELECT * FROM source_snapshots ORDER BY source_id, fetched_at")
+
+
+def corpus_search(query: str, work_id: str | None = None, limit: int = 20) -> list[dict]:
+    """Search indexed OCR passages; returns locators and licence metadata."""
+    if not _has_table("corpus_passages"):
+        return []
+    like = f"%{query.casefold()}%"
+    clauses = ["p.text_norm LIKE ?"]
+    params: list[object] = [like]
+    if work_id:
+        clauses.append("p.work_id = ?")
+        params.append(work_id)
+    params.append(min(max(limit, 1), 100))
+    return _rows(
+        f"""SELECT p.passage_id, p.work_id, w.title, p.locator,
+                   substr(p.text, 1, 400) AS snippet, p.citation_id,
+                   w.licence, w.source_url, w.attribution
+            FROM corpus_passages p
+            LEFT JOIN corpus_works w ON w.work_id = p.work_id
+            WHERE {' AND '.join(clauses)}
+            ORDER BY p.work_id, p.page_no, p.para_no
+            LIMIT ?""",
+        params,
+    )
+
+
+def corpus_passage(passage_id: str) -> dict:
+    """One OCR passage with work metadata, locator and licence."""
+    if not _has_table("corpus_passages"):
+        raise ValueError("corpus index not built; run `geocymru corpus-index`")
+    rows = _rows(
+        """SELECT p.*, w.title, w.authors, w.year, w.publisher, w.licence,
+                  w.licence_url, w.source_url, w.attribution
+           FROM corpus_passages p
+           LEFT JOIN corpus_works w ON w.work_id = p.work_id
+           WHERE p.passage_id = ?""",
+        [passage_id],
+    )
+    if not rows:
+        raise ValueError(f"no passage {passage_id!r}")
+    return rows[0]
+
+
+def corpus_work(work_id: str) -> dict:
+    """Bibliographic record, rights and index coverage for one work."""
+    if not _has_table("corpus_works"):
+        raise ValueError("corpus index not built; run `geocymru corpus-index`")
+    rows = _rows("SELECT * FROM corpus_works WHERE work_id = ?", [work_id])
+    if not rows:
+        raise ValueError(f"no corpus work {work_id!r}")
+    work = rows[0]
+    work["passages"] = _rows(
+        "SELECT passage_id, page_no, locator, n_chars FROM corpus_passages "
+        "WHERE work_id = ? ORDER BY passage_id",
+        [work_id],
+    )
+    return work
+
+
+def corpus_citations(citation_id: str) -> list[dict]:
+    """Passages attached to one bibliography citation."""
+    if not _has_table("corpus_passages"):
+        return []
+    return _rows(
+        "SELECT * FROM corpus_passages WHERE citation_id = ? ORDER BY passage_id",
+        [citation_id],
+    )
+
+
+def _corpus_schema() -> str:
+    return """# GeoCymru source corpus schema
+
+Only public-domain, OGL, CC0, CC BY and CC BY-SA works are fetched and indexed.
+In-copyright works remain bibliography entries and are never downloaded.
+
+Work ids are work:<slug>; passage ids are work:<slug>:p<page>:<para>. A passage
+carries the original OCR text, a normalised search text, a page locator, the
+citation id and the work's licence. OCR is not a factual authority: facts remain
+human-curated with a work id and page locator.
+
+Corpus tools: corpus_search, corpus_passage, corpus_work, corpus_citations.
+"""
+
+
+def _corpus_works_resource() -> str:
+    path = WEB_DATA_DIR / "corpus" / "works.json"
+    return path.read_text(encoding="utf-8") if path.exists() else "[]"
+
+
+def _corpus_rights_resource() -> str:
+    path = WEB_DATA_DIR / "corpus" / "rights.json"
+    return path.read_text(encoding="utf-8") if path.exists() else "[]"
+
+
+def _tenure_schema() -> str:
+    return """# GeoCymru tenure and stewardship schema
+
+This is not a mineral-ownership register. It records cited, dated assertions:
+who holds a right, which regulator permits a site, and what the site is doing.
+
+Organisations: tenure:org:<slug>. Assets group one or more wls: sites:
+tenure:asset:<slug>. Rights: tenure:right:<slug>. Permits:
+tenure:permit:<slug>. Status events: tenure:event:<asset>:<date>:<seq>.
+Filings: tenure:filing:<source>:<id>. Snapshots: snap:<source>:<time>:<sha12>.
+
+Right kinds: crown_mines_royal, mra_coal_vesting, freehold_minerals, lease,
+option, exploration_licence, mining_licence, coal_licence, unknown. A licence
+or option is never ownership. Crown Mines Royal covers gold and silver and
+grants no land access. MRA vesting covers unworked coal only.
+
+Status dimensions: operational (producing, development, care_and_maintenance,
+mothballed, dormant_with_support, closed, restoration, unknown), regulatory
+(permit_active, permit_surrendered, permit_expired, remediation, unknown), use
+(heritage_attraction, museum, power_station, visitor_attraction, none, unknown).
+Evidence rank: statutory > regulator > operator_disclosure >
+independent_site_list > press. Same-rank disagreement resolves to unknown plus
+a conflict row. A stale event is labelled "last recorded", never present tense.
+
+Display gate: facts need stated/observed evidence, confidence >= 0.9, a tier-1/2
+citation, an as_of date and no conflict. Individual proprietors, officers and
+PSCs are never published. Permits and operating companies do not establish
+mineral ownership.
+"""
+
+
+def _tenure_display_policy() -> str:
+    path = WEB_DATA_DIR / "tenure" / "coverage.json"
+    return path.read_text(encoding="utf-8") if path.exists() else "{}"
+
+
+def _tenure_index() -> str:
+    path = WEB_DATA_DIR / "tenure" / "index.json"
+    return path.read_text(encoding="utf-8") if path.exists() else "{}"
+
+
 def _precious_schema() -> str:
     return """# GeoCymru gold/silver prospectivity schema
 
@@ -932,6 +1242,17 @@ def build_server():
         history_theme,
         history_timeline,
         history_citations,
+        tenure_for_site,
+        tenure_asset,
+        tenure_organisation,
+        tenure_status,
+        tenure_rights,
+        tenure_search,
+        tenure_snapshot_info,
+        corpus_search,
+        corpus_passage,
+        corpus_work,
+        corpus_citations,
         geology_at,
         sources_for_site,
         sql_query,
@@ -946,6 +1267,12 @@ def build_server():
     server.resource("geocymru://precious/units")(_precious_units_resource)
     server.resource("geocymru://precious/provinces")(_precious_index_resource)
     server.resource("geocymru://precious/assumptions")(_precious_assumptions_resource)
+    server.resource("geocymru://tenure/schema")(_tenure_schema)
+    server.resource("geocymru://tenure/display-policy")(_tenure_display_policy)
+    server.resource("geocymru://tenure/index")(_tenure_index)
+    server.resource("geocymru://corpus/schema")(_corpus_schema)
+    server.resource("geocymru://corpus/works")(_corpus_works_resource)
+    server.resource("geocymru://corpus/rights")(_corpus_rights_resource)
     return server
 
 

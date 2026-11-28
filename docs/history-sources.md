@@ -118,3 +118,11 @@ No citation may be invented. Every record has a resolving ISBN, DOI or URL;
 paywalled and print works are `citation-only`; `note` records the access and the
 claim supported. Where no tier-1/2 source supports a claim, the claim is
 softened or removed rather than propped up by tier 3.
+
+
+## Source corpus
+
+The bibliography now has a rights-gated full-text companion. Public-domain and
+OGL works listed in `config/corpus/works.yaml` are fetched and indexed with page
+locators; in-copyright works remain citations. The evaluation of which works may
+be ingested, and which are citation-only, is in [corpus.md](corpus.md).

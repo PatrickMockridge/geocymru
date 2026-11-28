@@ -1345,3 +1345,120 @@ section h2 {
   background: #f3e8ff;
   color: #6b21a8;
 }
+
+.elevation-readout {
+  background: rgba(255, 253, 247, 0.94);
+  border: 1px solid rgba(120, 104, 80, 0.25);
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(62, 50, 34, 0.18);
+  color: #3b2f22;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0.2rem 0.5rem;
+  pointer-events: none;
+}
+
+.button-row {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.pill {
+  background: #f4efe5;
+  border: 1px solid rgba(120, 104, 80, 0.35);
+  border-radius: 999px;
+  color: #3b2f22;
+  cursor: pointer;
+  font-size: 0.78rem;
+  padding: 0.25rem 0.75rem;
+}
+
+.pill.active {
+  background: #3b2f22;
+  border-color: #3b2f22;
+  color: #fffdf7;
+}
+
+.stewardship-section h4 {
+  margin: 0.85rem 0 0.3rem;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.rights-list,
+.status-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.rights-list li,
+.status-list li {
+  border-left: 2px solid rgba(120, 104, 80, 0.25);
+  padding-left: 0.55rem;
+  font-size: 0.82rem;
+}
+
+.rights-list small,
+.status-list small {
+  color: var(--muted);
+}
+
+.rights-list p,
+.status-list p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.stewardship-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+}
+
+.link-button[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.asset-panel h2,
+.org-panel h2 {
+  margin-bottom: 0.35rem;
+}
+
+.passage-view {
+  background: #fffdf7;
+  border: 1px solid rgba(120, 104, 80, 0.35);
+  border-radius: 6px;
+  margin-top: 0.75rem;
+  padding: 0.85rem 0.95rem;
+  position: relative;
+}
+
+.passage-view h4 {
+  margin: 0.15rem 0 0.25rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.passage-close {
+  position: absolute;
+  right: 0.4rem;
+  top: 0.35rem;
+}
+
+.passage-text {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  max-height: 22rem;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}

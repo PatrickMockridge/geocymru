@@ -30,6 +30,8 @@ const EMPTY_LOOKUPS: Lookups = {
   theme: () => false,
   entity: () => false,
   district: () => false,
+  org: () => null,
+  asset: () => null,
 };
 
 export const INITIAL_STATE: UiState = {
@@ -45,6 +47,8 @@ export const INITIAL_STATE: UiState = {
   layers: { visibility: {}, defaults: {} },
   colourBy: DEFAULT_COLOUR,
   precious: DEFAULT_PRECIOUS,
+  terrain3d: false,
+  synthesis: 'off',
   sidebarOpen: false,
   view: DEFAULT_URL_MODEL.view,
   notice: null,
@@ -119,6 +123,18 @@ export function reduce(state: UiState, action: Action, lookups: Lookups = EMPTY_
       return focusEffects({
         ...state,
         focus: { kind: 'unit', unitId: action.unitId },
+        popover: null,
+      });
+    case 'openOrg':
+      return focusEffects({
+        ...state,
+        focus: { kind: 'org', orgId: action.orgId },
+        popover: null,
+      });
+    case 'openAsset':
+      return focusEffects({
+        ...state,
+        focus: { kind: 'asset', assetId: action.assetId },
         popover: null,
       });
     case 'selectThemeStop': {
@@ -202,6 +218,19 @@ export function reduce(state: UiState, action: Action, lookups: Lookups = EMPTY_
           highlight: { kind: 'unit', unitId: action.unitId, label: action.label },
         },
         [{ kind: 'fitUnit', unitId: action.unitId }],
+      );
+    case 'showAssetOnMap':
+      return plain(
+        {
+          ...state,
+          highlight: {
+            kind: 'asset',
+            assetId: action.assetId,
+            label: action.label,
+            siteIds: action.siteIds,
+          },
+        },
+        [{ kind: 'fitBounds', bounds: action.bounds, padding: 56, maxZoom: 12 }],
       );
     case 'clearHighlight':
       return plain({ ...state, highlight: { kind: 'none' } });
@@ -326,6 +355,10 @@ export function reduce(state: UiState, action: Action, lookups: Lookups = EMPTY_
       return withUrl({ ...state, colourBy: action.value }, 'replace');
     case 'setPreciousOverlay':
       return withUrl({ ...state, precious: action.value }, 'replace');
+    case 'setTerrain3d':
+      return withUrl({ ...state, terrain3d: action.value }, 'replace');
+    case 'setSynthesis':
+      return withUrl({ ...state, synthesis: action.value }, 'replace');
     case 'viewChanged':
       return withUrl({ ...state, view: action.view }, 'replace');
     case 'hydrate': {
@@ -349,6 +382,8 @@ export function reduce(state: UiState, action: Action, lookups: Lookups = EMPTY_
         query: action.state.query,
         layers,
         colourBy: action.state.colourBy,
+        terrain3d: action.state.terrain3d,
+        synthesis: action.state.synthesis,
         view: action.state.view,
         notice: unresolvedFocus ? 'The linked record could not be found.' : state.notice,
       });

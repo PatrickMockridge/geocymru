@@ -84,6 +84,8 @@ export interface Lookups {
   theme(themeId: string): boolean;
   entity(entityId: string): boolean;
   district(districtId: string): boolean;
+  org(orgId: string): string | null;
+  asset(assetId: string): string | null;
 }
 
 export type Focus =
@@ -92,12 +94,16 @@ export type Focus =
   | { readonly kind: 'district'; readonly districtId: string }
   | { readonly kind: 'theme'; readonly themeId: string; readonly stopIndex: number }
   | { readonly kind: 'entity'; readonly entityId: string }
-  | { readonly kind: 'unit'; readonly unitId: string };
+  | { readonly kind: 'unit'; readonly unitId: string }
+  | { readonly kind: 'org'; readonly orgId: string }
+  | { readonly kind: 'asset'; readonly assetId: string };
 
 export type PreciousOverlay =
   | { readonly kind: 'off' }
   | { readonly kind: 'all' }
   | { readonly kind: 'unit'; readonly unitId: string };
+
+export type SynthesisMode = 'off' | 'gold' | 'silver';
 
 export type Highlight =
   | { readonly kind: 'none' }
@@ -119,7 +125,13 @@ export type Highlight =
       readonly stops: readonly StopView[];
       readonly activeIndex: number;
     }
-  | { readonly kind: 'unit'; readonly unitId: string; readonly label: string };
+  | { readonly kind: 'unit'; readonly unitId: string; readonly label: string }
+  | {
+      readonly kind: 'asset';
+      readonly assetId: string;
+      readonly label: string;
+      readonly siteIds: readonly string[];
+    };
 
 export interface UiState {
   readonly focus: Focus;
@@ -130,6 +142,8 @@ export interface UiState {
   readonly layers: LayerState;
   readonly colourBy: ColourMode;
   readonly precious: PreciousOverlay;
+  readonly terrain3d: boolean;
+  readonly synthesis: SynthesisMode;
   readonly sidebarOpen: boolean;
   readonly view: MapView;
   readonly notice: string | null;
@@ -141,7 +155,9 @@ export type UrlFocus =
   | { readonly kind: 'district'; readonly id: string }
   | { readonly kind: 'theme'; readonly id: string; readonly stop: number }
   | { readonly kind: 'entity'; readonly id: string }
-  | { readonly kind: 'unit'; readonly id: string };
+  | { readonly kind: 'unit'; readonly id: string }
+  | { readonly kind: 'org'; readonly id: string }
+  | { readonly kind: 'asset'; readonly id: string };
 
 export interface UrlModel {
   readonly view: MapView;
@@ -150,6 +166,8 @@ export interface UrlModel {
   readonly query: string;
   readonly colourBy: ColourMode;
   readonly precious: PreciousOverlay;
+  readonly terrain3d: boolean;
+  readonly synthesis: SynthesisMode;
   readonly focus: UrlFocus;
 }
 
@@ -160,6 +178,8 @@ export type Action =
   | { readonly type: 'openTheme'; readonly themeId: string; readonly stopIndex?: number }
   | { readonly type: 'openEntity'; readonly entityId: string }
   | { readonly type: 'openUnit'; readonly unitId: string }
+  | { readonly type: 'openOrg'; readonly orgId: string }
+  | { readonly type: 'openAsset'; readonly assetId: string }
   | { readonly type: 'selectThemeStop'; readonly stopIndex: number }
   | { readonly type: 'closeFocus' }
   | {
@@ -177,6 +197,13 @@ export type Action =
       readonly stopIndex: number;
     }
   | { readonly type: 'showUnitOnMap'; readonly unitId: string; readonly label: string }
+  | {
+      readonly type: 'showAssetOnMap';
+      readonly assetId: string;
+      readonly label: string;
+      readonly siteIds: readonly string[];
+      readonly bounds: Bounds;
+    }
   | { readonly type: 'clearHighlight' }
   | { readonly type: 'mapFeatureActivated'; readonly hit: FeatureHit }
   | { readonly type: 'mapBackgroundClicked' }
@@ -199,6 +226,8 @@ export type Action =
     }
   | { readonly type: 'setColourBy'; readonly value: ColourMode }
   | { readonly type: 'setPreciousOverlay'; readonly value: PreciousOverlay }
+  | { readonly type: 'setTerrain3d'; readonly value: boolean }
+  | { readonly type: 'setSynthesis'; readonly value: SynthesisMode }
   | { readonly type: 'viewChanged'; readonly view: MapView }
   | { readonly type: 'hydrate'; readonly state: UrlModel }
   | { readonly type: 'notice'; readonly message: string }

@@ -17,7 +17,7 @@ from shapely import wkt
 from shapely.geometry import mapping
 
 from geocymru.history.models import THEME_SUBJECTS
-from geocymru.history.quality import CITATION_ORDER_SQL, SCOPE_ORDER
+from geocymru.history.quality import CITATION_ORDER_SQL, SCOPE_ORDER, citation_sort_key
 from geocymru.normalize.vocabulary import commodity_key
 from geocymru.settings import (
     CONFIG_DIR,
@@ -87,6 +87,42 @@ def _write_json(path: Path, payload: object) -> None:
 def _load_sources() -> dict:
     with (CONFIG_DIR / "sources.yaml").open(encoding="utf-8") as handle:
         return yaml.safe_load(handle)["sources"]
+
+
+PUBLISHED_LANES = {"open", "open_sharealike", "derived_display", "per_item"}
+NON_PACKAGE_LICENCES = {"per-file", "per-item", "mixed"}
+PUBLIC_DOMAIN = {
+    "name": "public-domain",
+    "path": "https://creativecommons.org/publicdomain/mark/1.0/",
+}
+
+
+def published_licenses(sources: dict) -> list[dict]:
+    """Source licences listed in the package metadata.
+
+    Listing a source licence is attribution, not a relicense: ODbL data stays
+    in ``osm/`` and Wikipedia-derived text stays in ``descriptions/``. Per-file
+    Commons licences are recorded on each image; per-item rights are recorded
+    on each item. Published per-item sources can contribute public-domain
+    items, so the package names that licence once.
+    """
+    seen: dict[str, str] = {}
+    has_per_item = False
+    for meta in sources.values():
+        if meta.get("lane") not in PUBLISHED_LANES:
+            continue
+        if not meta.get("publication_allowed", False):
+            continue
+        if meta.get("lane") == "per_item":
+            has_per_item = True
+        name = meta.get("licence")
+        url = meta.get("licence_url")
+        if not name or name in NON_PACKAGE_LICENCES or not url:
+            continue
+        seen[name] = url
+    if has_per_item:
+        seen.setdefault(PUBLIC_DOMAIN["name"], PUBLIC_DOMAIN["path"])
+    return [{"name": name, "path": url} for name, url in sorted(seen.items())]
 
 
 def _write_sqlite(dest: Path, sites: list[dict], links: list[dict]) -> None:
@@ -511,6 +547,9 @@ def _publish_history(con: duckdb.DuckDBPyConnection, files: list[str]) -> dict[s
                 "accessed": row["accessed"],
                 "quote": row["quote"],
                 "note": row["note"],
+                "work_id": row.get("work_id", ""),
+                "locator": row.get("locator", ""),
+                "passage_id": row.get("passage_id", ""),
             }
             for row in payload["citations"]
         ],
@@ -833,6 +872,441 @@ def _publish_precious(con: duckdb.DuckDBPyConnection, files: list[str]) -> dict[
     }
 
 
+TENURE_TABLES = [
+    "tenure_organisations",
+    "tenure_assets",
+    "tenure_rights",
+    "tenure_permits",
+    "tenure_status_events",
+    "tenure_status_current",
+    "tenure_filings",
+    "tenure_site_links",
+    "tenure_site_summary",
+]
+
+
+def _tenure_citations(config: dict) -> dict:
+    from geocymru.history.models import Citation
+
+    return {row["id"]: Citation.model_validate(row) for row in config.get("citations", [])}
+
+
+def _tenure_citation_payload(citation) -> dict:
+    return {
+        "citation_id": citation.id,
+        "tier": citation.tier,
+        "scope": citation.scope,
+        "title": citation.title,
+        "authors": citation.authors,
+        "year": citation.year,
+        "publisher": citation.publisher,
+        "url": citation.url,
+        "doi": citation.doi,
+        "isbn": citation.isbn,
+        "licence": citation.licence,
+        "licence_url": citation.licence_url,
+        "source_id": citation.source_id,
+        "accessed": citation.accessed,
+        "quote": citation.quote,
+        "note": citation.note,
+        "work_id": citation.work_id,
+        "locator": citation.locator,
+        "passage_id": citation.passage_id,
+    }
+
+
+def _publish_tenure(con: duckdb.DuckDBPyConnection, files: list[str]) -> dict[str, int]:
+    if not _table_exists(con, "tenure_assets"):
+        return {}
+    root = WEB_DATA_DIR / "tenure"
+    root.mkdir(parents=True, exist_ok=True)
+    orgs = _rows(con, "SELECT * FROM tenure_organisations ORDER BY id")
+    assets = _rows(con, "SELECT * FROM tenure_assets ORDER BY id")
+    rights = _rows(con, "SELECT * FROM tenure_rights ORDER BY id")
+    permits = _rows(con, "SELECT * FROM tenure_permits ORDER BY id")
+    events = _rows(
+        con,
+        "SELECT * FROM tenure_status_events "
+        "ORDER BY asset_id, dimension, event_from_year",
+    )
+    current = _rows(con, "SELECT * FROM tenure_status_current ORDER BY asset_id, dimension")
+    filings = _rows(con, "SELECT * FROM tenure_filings ORDER BY filed_at, id")
+    sites = _rows(con, "SELECT * FROM tenure_site_summary ORDER BY site_id")
+    coverage_path = NORMALIZED_DIR / "tenure_coverage.json"
+    coverage = (
+        orjson.loads(coverage_path.read_bytes()) if coverage_path.exists() else {}
+    )
+
+    citation_config = yaml.safe_load(
+        (CONFIG_DIR / "tenure" / "citations.yaml").read_text(encoding="utf-8")
+    )
+    citations = _tenure_citations(citation_config)
+    used: set[str] = set()
+    for rows in (orgs, assets, rights, permits, events, filings):
+        for row in rows:
+            used.update(row.get("citation_ids") or [])
+            if row.get("citation_id"):
+                used.add(row["citation_id"])
+    citation_rows = [
+        citations[citation_id]
+        for citation_id in sorted(
+            used,
+            key=lambda item: citation_sort_key(citations[item])
+            if item in citations
+            else (9, 9, 9999, item),
+        )
+        if citation_id in citations
+    ]
+    _write_json(
+        root / "citations.json",
+        [_tenure_citation_payload(citation) for citation in citation_rows],
+    )
+    files.append("tenure/citations.json")
+
+    org_by_id = {org["id"]: org for org in orgs}
+    asset_by_id = {asset["id"]: asset for asset in assets}
+    rights_by_asset: dict[str, list[dict]] = {}
+    for right in rights:
+        rights_by_asset.setdefault(right["asset_id"], []).append(right)
+    permits_by_asset: dict[str, list[dict]] = {}
+    for permit in permits:
+        permits_by_asset.setdefault(permit["asset_id"], []).append(permit)
+    current_by_asset: dict[str, list[dict]] = {}
+    for row in current:
+        current_by_asset.setdefault(row["asset_id"], []).append(row)
+    events_by_asset: dict[str, list[dict]] = {}
+    for event in events:
+        events_by_asset.setdefault(event["asset_id"], []).append(event)
+    filings_by_asset: dict[str, list[dict]] = {}
+    for filing in filings:
+        for asset_id in filing.get("asset_ids") or []:
+            filings_by_asset.setdefault(asset_id, []).append(filing)
+    filings_by_org: dict[str, list[dict]] = {}
+    for filing in filings:
+        if filing.get("org_id"):
+            filings_by_org.setdefault(filing["org_id"], []).append(filing)
+
+    def compact_org(org: dict) -> dict:
+        return {
+            "id": org["id"],
+            "label": org["label"],
+            "aliases": org.get("aliases") or [],
+            "kind": org["kind"],
+            "company_number": org.get("company_number") or "",
+            "jurisdiction": org.get("jurisdiction") or "",
+            "company_status": org.get("company_status") or "",
+            "history_entity_id": org.get("history_entity_id") or "",
+            "as_of": org.get("as_of") or "",
+            "citation_ids": org.get("citation_ids") or [],
+        }
+
+    def asset_status(asset_id: str) -> dict:
+        rows = current_by_asset.get(asset_id, [])
+        return {
+            row["dimension"]: {
+                "status": row["status"],
+                "detail": row.get("status_detail") or "",
+                "as_of": row.get("as_of") or "",
+                "is_current": bool(row.get("is_current")),
+                "is_stale": bool(row.get("is_stale")),
+                "conflict": bool(row.get("conflict")),
+                "evidence_rank": row.get("evidence_rank") or "",
+                "citation_ids": row.get("citation_ids") or [],
+            }
+            for row in rows
+        }
+
+    def compact_asset(asset: dict) -> dict:
+        operator = org_by_id.get(asset.get("operator_id") or "")
+        return {
+            "id": asset["id"],
+            "label": asset["label"],
+            "asset_type": asset["asset_type"],
+            "site_ids": asset.get("site_ids") or [],
+            "district_id": asset.get("district_id") or "",
+            "operator_id": asset.get("operator_id") or "",
+            "operator_label": operator["label"] if operator else "",
+            "commodity_focus": asset.get("commodity_focus") or [],
+            "status": asset_status(asset["id"]),
+            "as_of": asset.get("as_of") or "",
+            "citation_ids": asset.get("citation_ids") or [],
+        }
+
+    _write_json(root / "organisations.json", [compact_org(org) for org in orgs])
+    _write_json(root / "assets.json", [compact_asset(asset) for asset in assets])
+    _write_json(
+        root / "sites.json",
+        {
+            row["site_id"]: {
+                "asset_id": row["asset_id"],
+                "asset_label": row["asset_label"],
+                "operator_id": row.get("operator_id") or "",
+                "operator_label": row.get("operator_label") or "",
+                "status": row.get("status") or "",
+                "status_detail": row.get("status_detail") or "",
+                "status_as_of": row.get("status_as_of") or "",
+                "status_event_display": row.get("status_event_display") or "",
+                "status_is_current": bool(row.get("status_is_current")),
+                "status_is_stale": bool(row.get("status_is_stale")),
+                "regulatory_status": row.get("regulatory_status") or "",
+                "use_status": row.get("use_status") or "",
+                "rights": row.get("right_summary") or [],
+                "citation_ids": row.get("citation_ids") or [],
+            }
+            for row in sites
+        },
+    )
+    _write_json(root / "status.json", {
+        "taxonomy": coverage.get("status_taxonomy", {}),
+        "counts": coverage.get("status_counts", {}),
+        "conflicts": coverage.get("conflicts", []),
+    })
+    _write_json(root / "coverage.json", coverage)
+    _write_json(
+        root / "index.json",
+        {
+            "generated_at": coverage.get("generated_at", ""),
+            "as_of": coverage.get("as_of", ""),
+            "counts": {
+                "organisations": len(orgs),
+                "assets": len(assets),
+                "rights": len(rights),
+                "permits": len(permits),
+                "status_events": len(events),
+                "sites": len(sites),
+                "filings": len(filings),
+            },
+            "notice": coverage.get("notice", {}),
+            "status": coverage.get("status_counts", {}),
+        },
+    )
+    snapshot_rows = [
+        row
+        for row in _rows(con, "SELECT * FROM source_snapshots ORDER BY source_id")
+        if row.get("source_id") in {"companies_house", "mra"}
+    ]
+    _write_json(root / "snapshots.json", snapshot_rows)
+    for name in (
+        "organisations.json",
+        "assets.json",
+        "sites.json",
+        "status.json",
+        "coverage.json",
+        "index.json",
+        "snapshots.json",
+    ):
+        files.append(f"tenure/{name}")
+
+    orgs_dir = root / "orgs"
+    orgs_dir.mkdir(parents=True, exist_ok=True)
+    for org in orgs:
+        slug = org["id"].split(":")[-1]
+        held_assets = sorted(
+            {
+                right["asset_id"]
+                for right in rights
+                if right.get("holder_org_id") == org["id"]
+            }
+            | {
+                asset["id"]
+                for asset in assets
+                if asset.get("operator_id") == org["id"]
+            }
+        )
+        _write_json(
+            orgs_dir / f"{slug}.json",
+            {
+                "organisation": compact_org(org),
+                "assets": [
+                    compact_asset(asset_by_id[asset_id])
+                    for asset_id in held_assets
+                    if asset_id in asset_by_id
+                ],
+                "filings": filings_by_org.get(org["id"], []),
+                "citation_ids": org.get("citation_ids") or [],
+            },
+        )
+        files.append(f"tenure/orgs/{slug}.json")
+
+    assets_dir = root / "assets"
+    assets_dir.mkdir(parents=True, exist_ok=True)
+    for asset in assets:
+        slug = asset["id"].split(":")[-1]
+        _write_json(
+            assets_dir / f"{slug}.json",
+            {
+                "asset": compact_asset(asset),
+                "rights": rights_by_asset.get(asset["id"], []),
+                "permits": permits_by_asset.get(asset["id"], []),
+                "status": current_by_asset.get(asset["id"], []),
+                "status_history": events_by_asset.get(asset["id"], []),
+                "filings": filings_by_asset.get(asset["id"], []),
+                "citation_ids": asset.get("citation_ids") or [],
+            },
+        )
+        files.append(f"tenure/assets/{slug}.json")
+
+    for name in TENURE_TABLES:
+        _export_table(name, files)
+    _write_sqlite_tables(
+        WEB_DATA_DIR / "sqlite" / "geocymru.sqlite",
+        con,
+        TENURE_TABLES,
+        (
+            "CREATE INDEX IF NOT EXISTS tenure_assets_id_idx ON tenure_assets(id)",
+            "CREATE INDEX IF NOT EXISTS tenure_rights_asset_idx ON tenure_rights(asset_id)",
+            "CREATE INDEX IF NOT EXISTS tenure_status_asset_idx "
+            "ON tenure_status_current(asset_id)",
+        ),
+    )
+    return {
+        "tenure_organisations": len(orgs),
+        "tenure_assets": len(assets),
+        "tenure_rights": len(rights),
+        "tenure_sites": len(sites),
+    }
+
+
+CORPUS_TABLES = ["corpus_works", "corpus_pages", "corpus_passages", "corpus_gazetteer"]
+CORPUS_SQLITE_TABLES = ["corpus_works", "corpus_pages", "corpus_gazetteer"]
+
+
+def _write_corpus_fts(dest: Path, passages: list[dict]) -> None:
+    con = sqlite3.connect(dest)
+    try:
+        con.execute("DROP TABLE IF EXISTS corpus_passages_fts")
+        con.execute(
+            """CREATE VIRTUAL TABLE corpus_passages_fts USING fts5(
+                passage_id UNINDEXED,
+                work_id UNINDEXED,
+                locator UNINDEXED,
+                text,
+                tokenize="unicode61 remove_diacritics 2 tokenchars '-'''"
+            )"""
+        )
+        con.executemany(
+            "INSERT INTO corpus_passages_fts "
+            "(passage_id, work_id, locator, text) VALUES (?,?,?,?)",
+            [
+                (row["passage_id"], row["work_id"], row["locator"], row["text"])
+                for row in passages
+            ],
+        )
+        con.commit()
+    except sqlite3.OperationalError as error:
+        raise RuntimeError(
+            "SQLite FTS5 is required for the corpus passage index"
+        ) from error
+    finally:
+        con.close()
+
+
+def _publish_corpus(con: duckdb.DuckDBPyConnection, files: list[str]) -> dict[str, int]:
+    if not _table_exists(con, "corpus_works"):
+        return {}
+    works = _rows(con, "SELECT * FROM corpus_works ORDER BY work_id")
+    passages = _rows(con, "SELECT * FROM corpus_passages ORDER BY passage_id")
+    pages = _rows(con, "SELECT * FROM corpus_pages ORDER BY work_id, page_no")
+    coverage_path = NORMALIZED_DIR / "corpus_coverage.json"
+    coverage = (
+        orjson.loads(coverage_path.read_bytes()) if coverage_path.exists() else {}
+    )
+    root = WEB_DATA_DIR / "corpus"
+    root.mkdir(parents=True, exist_ok=True)
+
+    def compact_work(row: dict) -> dict:
+        return {
+        "work_id": row["work_id"],
+        "citation_id": row["citation_id"],
+        "title": row["title"],
+        "authors": row["authors"],
+        "year": row["year"],
+        "publisher": row["publisher"],
+        "topics": row.get("topics", []),
+        "relevance": row.get("relevance", []),
+        "rights_status": row["rights_status"],
+        "rights_jurisdiction": row["rights_jurisdiction"],
+        "licence": row["licence"],
+        "licence_url": row["licence_url"],
+        "source_url": row["source_url"],
+        "attribution": row["attribution"],
+        "provider": row["provider"],
+        "access_mode": row["access_mode"],
+        "n_pages": row["n_pages"],
+        "n_passages": row["n_passages"],
+        "curation_status": row["curation_status"],
+        "index_status": row.get("index_status", ""),
+        "tier": row["tier"],
+        "scope": row["scope"],
+        "note": row.get("note", ""),
+        }
+
+    _write_json(root / "works.json", [compact_work(row) for row in works])
+    _write_json(
+        root / "rights.json",
+        [
+            {
+                "work_id": row["work_id"],
+                "status": row["rights_status"],
+                "jurisdiction": row["rights_jurisdiction"],
+                "basis": row["rights_basis"],
+                "licence": row["licence"],
+                "licence_url": row["licence_url"],
+            }
+            for row in works
+        ],
+    )
+    _write_json(root / "coverage.json", coverage)
+    _write_json(root / "takedowns.json", coverage.get("takedowns", []))
+    _write_json(
+        root / "index.json",
+        {
+            "generated_at": coverage.get("generated_at", ""),
+            "counts": {
+                "works": len(works),
+                "indexed": coverage.get("indexed", 0),
+                "citation_only": coverage.get("citation_only", 0),
+                "pages": len(pages),
+                "passages": len(passages),
+            },
+            "rights": coverage.get("rights", {}),
+            "attribution": "OCR text is labelled as OCR and is not a factual authority.",
+        },
+    )
+    for name in ("works.json", "rights.json", "coverage.json", "takedowns.json", "index.json"):
+        files.append(f"corpus/{name}")
+
+    works_dir = root / "works"
+    works_dir.mkdir(parents=True, exist_ok=True)
+    by_work: dict[str, list[dict]] = {}
+    for row in passages:
+        by_work.setdefault(row["work_id"], []).append(row)
+    for row in works:
+        slug = row["work_id"].split(":")[-1]
+        _write_json(
+            works_dir / f"{slug}.json",
+            {
+                "work": compact_work(row),
+                "passages": by_work.get(row["work_id"], []),
+            },
+        )
+        files.append(f"corpus/works/{slug}.json")
+
+    for name in CORPUS_TABLES:
+        _export_table(name, files)
+    _write_sqlite_tables(
+        WEB_DATA_DIR / "sqlite" / "geocymru.sqlite",
+        con,
+        CORPUS_SQLITE_TABLES,
+        (
+            "CREATE INDEX IF NOT EXISTS corpus_works_id_idx ON corpus_works(work_id)",
+            "CREATE INDEX IF NOT EXISTS corpus_pages_work_idx ON corpus_pages(work_id)",
+        ),
+    )
+    _write_corpus_fts(WEB_DATA_DIR / "sqlite" / "geocymru.sqlite", passages)
+    return {"corpus_works": len(works), "corpus_passages": len(passages)}
+
+
 def _site_inference_json() -> dict:
     inference = pl.read_parquet(NORMALIZED_DIR / "site_inference.parquet")
     workings = pl.read_parquet(NORMALIZED_DIR / "site_workings.parquet")
@@ -986,6 +1460,22 @@ Source fields are measured or stated. The underground model is inferred:
 - Host rock comes from BGS 1:625k point-in-polygon; it is regional, not site-scale.
 - A heritage feature that is not recorded is "not recorded", not necessarily absent.
 
+## Stewardship and mineral tenure
+
+`tenure/` records cited, dated assertions, not an ownership register. Rights are
+Crown Mines Royal, MRA coal vesting, freehold minerals, lease, option or licence.
+Status dimensions are operational, regulatory and use. Same-rank conflicts resolve
+to unknown; stale records say "last recorded". Individual proprietors, officers
+and PSCs are never published. MCP: `tenure_for_site`, `tenure_asset`,
+`tenure_organisation`, `tenure_status`, `tenure_rights`, `tenure_search`.
+
+## Source corpus
+
+`corpus/` contains page-level OCR passages for public-domain and openly licensed
+works only. In-copyright works are citation-only and never expose text. A passage
+carries a work id, page locator, licence and attribution; OCR is not a factual
+authority. MCP: `corpus_search`, `corpus_passage`, `corpus_work`.
+
 ## Sources
 """
         + "\n".join(
@@ -1076,6 +1566,7 @@ def publish() -> dict[str, int]:
                 "attribution": meta["attribution"],
                 "lane": meta["lane"],
                 "published": meta["lane"] in {"open", "open_sharealike", "derived_display"},
+                "publication_mode": "per_item" if meta["lane"] == "per_item" else "source",
             }
             for key, meta in sources.items()
         },
@@ -1128,6 +1619,11 @@ def publish() -> dict[str, int]:
         "site_terrain",
         "site_features",
         "site_inference",
+        "terrain_contours",
+        "wfd_rivers",
+        "wfd_river_catchments",
+        "geology_igneous",
+        "quarry_exposure",
         "history_nodes",
         "history_edges",
         "history_citations",
@@ -1153,18 +1649,29 @@ def publish() -> dict[str, int]:
     _write_json(WEB_DATA_DIR / "site_inference.json", _site_inference_json())
     history_counts = _publish_history(con, files)
     precious_counts = _publish_precious(con, files)
+    tenure_counts = _publish_tenure(con, files)
+    corpus_counts = _publish_corpus(con, files)
     con.close()
 
     for stale in ("hillshade.png", "hillshade.json"):
         (WEB_DATA_DIR / stale).unlink(missing_ok=True)
-    tile_source = NORMALIZED_DIR / "hillshade_tiles"
-    tile_dest = WEB_DATA_DIR / "hillshade_tiles"
-    hillshade_stats = {"count": 0, "bytes": 0}
-    if tile_source.exists():
-        shutil.copytree(tile_source, tile_dest, dirs_exist_ok=True)
-        for tile in tile_dest.glob("*/*/*.png"):
-            hillshade_stats["count"] += 1
-            hillshade_stats["bytes"] += tile.stat().st_size
+    terrain_stats: dict[str, dict[str, int]] = {}
+    for tile_name in ("hillshade_tiles", "hypsometric_tiles", "terrain_rgb_tiles"):
+        tile_source = NORMALIZED_DIR / tile_name
+        tile_dest = WEB_DATA_DIR / tile_name
+        stats = {"count": 0, "bytes": 0}
+        if tile_source.exists():
+            shutil.copytree(tile_source, tile_dest, dirs_exist_ok=True)
+            for tile in tile_dest.glob("*/*/*.png"):
+                stats["count"] += 1
+                stats["bytes"] += tile.stat().st_size
+        terrain_stats[tile_name] = stats
+    for name in ("hillshade_tiles.json", "hypsometric_tiles.json",
+                 "terrain_rgb_tiles.json", "terrain_products.json"):
+        source = NORMALIZED_DIR / name
+        if source.exists():
+            shutil.copy2(source, WEB_DATA_DIR / name)
+            files.append(name)
 
     files.extend(
         layer["pmtiles"]
@@ -1183,7 +1690,9 @@ def publish() -> dict[str, int]:
             for name in files
         },
         "source_snapshots": snapshots,
-        "hillshade_tiles": hillshade_stats,
+        "terrain_tiles": terrain_stats,
+        "tenure": tenure_counts,
+        "corpus": corpus_counts,
     }
     _write_json(WEB_DATA_DIR / "manifest.json", manifest)
 
@@ -1204,22 +1713,7 @@ def publish() -> dict[str, int]:
             "name": "geocymru",
             "title": "Consolidated open geology and mining data for Wales",
             "version": "0.1.0",
-            "licenses": [
-                {
-                    "name": "OGL-3.0",
-                    "path": (
-                        "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
-                    ),
-                },
-                {
-                    "name": "CC0-1.0",
-                    "path": "https://creativecommons.org/publicdomain/zero/1.0/",
-                },
-                {
-                    "name": "CC-BY-4.0",
-                    "path": "https://creativecommons.org/licenses/by/4.0/",
-                },
-            ],
+            "licenses": published_licenses(sources),
             "resources": resources,
             "sources": [{"title": meta["name"], "path": meta["url"]} for meta in sources.values()],
         },
@@ -1230,4 +1724,6 @@ def publish() -> dict[str, int]:
         "source_records": len(links),
         **history_counts,
         **precious_counts,
+        **tenure_counts,
+        **corpus_counts,
     }

@@ -1,0 +1,411 @@
+works:
+  - work_id: "work:murchison-silurian-1839"
+    citation_id: cite-murchison-silurian-1839
+    title: The Silurian System
+    authors: ["Murchison, R. I."]
+    year: 1839
+    publisher: John Murray
+    language: en
+    rights:
+      status: public_domain
+      jurisdiction: UK and US
+      basis: Published 1839; author died 1871. Internet Archive item carries a Public Domain Mark.
+      licence: Public domain
+      evidence_url: https://archive.org/metadata/b33521839
+      determined_on: "2026-11-28"
+    repository:
+      provider: internet_archive
+      provider_id: b33521839
+      item_url: https://archive.org/details/b33521839
+      access_mode: full_text
+      text_source: _djvu.xml
+    relevance: [silurian, cambrian, central_wales, stratigraphy]
+    topics: [geology, stratigraphy]
+    tier: 1
+    scope: national
+    curation_status: indexed
+
+  - work_id: "work:ramsay-geology-north-wales-1866"
+    citation_id: cite-ramsay-geology-north-wales-1866
+    title: The Geology of North Wales
+    authors: ["Ramsay, A. C.", "Salter, J. W."]
+    year: 1866
+    publisher: HMSO
+    language: en
+    rights:
+      status: public_domain
+      jurisdiction: UK and US
+      basis: Published 1866; authors died 1891 and 1869. Internet Archive marks NOT_IN_COPYRIGHT.
+      licence: Public domain
+      evidence_url: https://archive.org/metadata/geologynorthwal00saltgoog
+      determined_on: "2026-11-28"
+    repository:
+      provider: internet_archive
+      provider_id: geologynorthwal00saltgoog
+      item_url: https://archive.org/details/geologynorthwal00saltgoog
+      access_mode: full_text
+      text_source: _djvu.xml
+    relevance: [north_wales, glaciation, stratigraphy]
+    topics: [geology]
+    tier: 1
+    scope: regional
+    curation_status: indexed
+
+  - work_id: "work:de-la-beche-memoirs-1846"
+    citation_id: cite-de-la-beche-memoirs-1846
+    title: Memoirs of the Geological Survey of Great Britain, Volume I
+    authors: ["De la Beche, H. T.", "Ramsay, A. C."]
+    year: 1846
+    publisher: HMSO
+    language: en
+    rights:
+      status: public_domain
+      jurisdiction: UK and US
+      basis: Published 1846; authors died 1855 and 1891. Internet Archive full view.
+      licence: Public domain
+      evidence_url: https://archive.org/metadata/memoirsofgeologi2218geol
+      determined_on: "2026-11-28"
+    repository:
+      provider: internet_archive
+      provider_id: memoirsofgeologi2218geol
+      item_url: https://archive.org/details/memoirsofgeologi2218geol
+      access_mode: full_text
+      text_source: _djvu.xml
+    relevance: [south_wales, denudation, stratigraphy]
+    topics: [geology]
+    tier: 1
+    scope: regional
+    curation_status: indexed
+
+  - work_id: "work:woodward-geology-england-wales-1887"
+    citation_id: cite-woodward-geology-england-wales-1887
+    title: The Geology of England and Wales
+    authors: ["Woodward, H. B."]
+    year: 1887
+    publisher: George Philip & Son
+    language: en
+    rights:
+      status: public_domain
+      jurisdiction: UK and US
+      basis: Published 1887; author died 1914. Internet Archive marks NOT_IN_COPYRIGHT.
+      licence: Public domain
+      evidence_url: https://archive.org/metadata/thegeologyengla00woodgoog
+      determined_on: "2026-11-28"
+    repository:
+      provider: internet_archive
+      provider_id: thegeologyengla00woodgoog
+      item_url: https://archive.org/details/thegeologyengla00woodgoog
+      access_mode: full_text
+      text_source: _djvu.xml
+    relevance: [regional_geology, wales]
+    topics: [geology]
+    tier: 1
+    scope: national
+    curation_status: indexed
+
+  - work_id: "work:strahan-south-wales-coalfield-1899"
+    citation_id: cite-strahan-south-wales-coalfield-1899
+    title: The Geology of the South Wales Coalfield, part 10
+    authors: ["Strahan, A.", "Gibson, W.", "Cantrill, T. C."]
+    year: 1909
+    publisher: HMSO
+    language: en
+    rights:
+      status: public_domain
+      jurisdiction: UK and US
+      basis: Published before 1931; Strahan died 1928. Internet Archive marks NOT_IN_COPYRIGHT.
+      licence: Public domain
+      evidence_url: https://archive.org/metadata/geologyofsouthwa10geolrich
+      determined_on: "2026-11-28"
+    repository:
+      provider: internet_archive
+      provider_id: geologyofsouthwa10geolrich
+      item_url: https://archive.org/details/geologyofsouthwa10geolrich
+      access_mode: full_text
+      text_source: _djvu.xml
+    relevance: [south_wales_coalfield, coal, carmarthen]
+    topics: [geology, coal]
+    tier: 1
+    scope: regional
+    curation_status: indexed
+
+  - work_id: "work:howells-brg-wales-2007"
+    citation_id: cite-howells-brg-wales-2007
+    title: "British Regional Geology: Wales"
+    authors: ["Howells, M. F."]
+    year: 2007
+    publisher: British Geological Survey
+    language: en
+    rights:
+      status: ogl
+      jurisdiction: UK
+      basis: BGS Earthwise content is published under the Open Government Licence.
+      licence: OGL-3.0
+      licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+      evidence_url: https://earthwise.bgs.ac.uk/index.php?title=British_regional_geology:_Wales
+      determined_on: "2026-11-28"
+    repository:
+      provider: bgs_earthwise
+      provider_id: British_regional_geology:_Wales
+      item_url: https://earthwise.bgs.ac.uk/index.php?title=British_regional_geology:_Wales
+      access_mode: full_text
+      text_source: action=raw
+    relevance: [wales, regional_geology]
+    topics: [geology]
+    tier: 1
+    scope: national
+    curation_status: indexed
+
+  - work_id: "work:francis-swansea-copper-1881"
+    citation_id: cite-francis-swansea-copper-1881
+    title: The Smelting of Copper in the Swansea District of South Wales
+    authors: ["Francis, G. G."]
+    year: 1881
+    publisher: H. Sotheran
+    language: en
+    rights:
+      status: public_domain
+      jurisdiction: UK and US
+      basis: Published 1881; author died 1882. Internet Archive marks NOT_IN_COPYRIGHT.
+      licence: Public domain
+      evidence_url: https://archive.org/metadata/smeltingofcopper00franuoft
+      determined_on: "2026-11-28"
+    repository:
+      provider: internet_archive
+      provider_id: smeltingofcopper00franuoft
+      item_url: https://archive.org/details/smeltingofcopper00franuoft
+      access_mode: full_text
+      text_source: _djvu.xml
+    relevance: [swansea, copper, smelting]
+    topics: [history, copper]
+    tier: 2
+    scope: regional
+    curation_status: indexed
+
+  - work_id: "work:wilkins-iron-steel-wales-1903"
+    citation_id: cite-wilkins-iron-steel-wales-1903
+    title: The History of the Iron, Steel, Tinplate and other Trades of Wales
+    authors: ["Wilkins, C."]
+    year: 1903
+    publisher: Joseph Williams
+    language: en
+    rights:
+      status: public_domain
+      jurisdiction: UK and US
+      basis: Published 1903; author died 1913. Internet Archive marks NOT_IN_COPYRIGHT.
+      licence: Public domain
+      evidence_url: https://archive.org/metadata/historyofironste00wilkrich
+      determined_on: "2026-11-28"
+    repository:
+      provider: internet_archive
+      provider_id: historyofironste00wilkrich
+      item_url: https://archive.org/details/historyofironste00wilkrich
+      access_mode: full_text
+      text_source: _djvu.xml
+    relevance: [merthyr, blaenavon, iron, steel, tinplate]
+    topics: [history, iron_and_steel]
+    tier: 2
+    scope: regional
+    curation_status: indexed
+
+  - work_id: "work:strahan-coals-south-wales-1908"
+    citation_id: cite-strahan-coals-south-wales-1908
+    title: The Coals of South Wales
+    authors: ["Strahan, A.", "Pollard, W.", "Radley, E. G."]
+    year: 1908
+    publisher: HMSO
+    language: en
+    rights:
+      status: public_domain
+      jurisdiction: UK and US
+      basis: Published 1908; Strahan died 1928. Internet Archive marks NOT_IN_COPYRIGHT.
+      licence: Public domain
+      evidence_url: https://archive.org/metadata/coalssouthwales00radlgoog
+      determined_on: "2026-11-28"
+    repository:
+      provider: internet_archive
+      provider_id: coalssouthwales00radlgoog
+      item_url: https://archive.org/details/coalssouthwales00radlgoog
+      access_mode: full_text
+      text_source: _djvu.xml
+    relevance: [anthracite, south_wales_coalfield, coal]
+    topics: [geology, coal]
+    tier: 2
+    scope: regional
+    curation_status: indexed
+
+  - work_id: "work:geikie-textbook-geology-1882"
+    citation_id: cite-geikie-textbook-geology-1882
+    title: Text-book of Geology
+    authors: ["Geikie, A."]
+    year: 1882
+    publisher: Macmillan
+    language: en
+    rights:
+      status: public_domain
+      jurisdiction: UK and US
+      basis: Published 1882; author died 1924. Internet Archive marks NOT_IN_COPYRIGHT.
+      licence: Public domain
+      evidence_url: https://archive.org/metadata/textbookgeology04geikgoog
+      determined_on: "2026-11-28"
+    repository:
+      provider: internet_archive
+      provider_id: textbookgeology04geikgoog
+      item_url: https://archive.org/details/textbookgeology04geikgoog
+      access_mode: full_text
+      text_source: _djvu.xml
+    relevance: [general_geology]
+    topics: [geology]
+    tier: 3
+    scope: national
+    curation_status: indexed
+
+  - work_id: "work:murchison-siluria-1872"
+    citation_id: cite-murchison-siluria-1872
+    title: Siluria
+    authors: ["Murchison, R. I."]
+    year: 1872
+    publisher: John Murray
+    language: en
+    rights:
+      status: public_domain
+      jurisdiction: UK and US
+      basis: Published 1872; author died 1871. Public domain by date and author death.
+      licence: Public domain
+      evidence_url: https://archive.org/metadata/in.ernet.dli.2015.222653
+      determined_on: "2026-11-28"
+    repository:
+      provider: internet_archive
+      provider_id: in.ernet.dli.2015.222653
+      item_url: https://archive.org/details/in.ernet.dli.2015.222653
+      access_mode: full_text
+      text_source: _djvu.xml
+    relevance: [silurian, wales]
+    topics: [geology]
+    tier: 2
+    scope: national
+    curation_status: indexed
+
+  - work_id: "work:cadw-blaenau-ffestiniog-2016"
+    citation_id: cite-cadw-blaenau-ffestiniog-2016
+    title: "Blaenau Ffestiniog: Understanding Urban Character"
+    authors: ["Cadw"]
+    year: 2016
+    publisher: Welsh Government
+    language: en
+    rights:
+      status: ogl
+      jurisdiction: UK
+      basis: Cadw copyright statement permits reuse under the Open Government Licence.
+      licence: OGL-3.0
+      licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+      evidence_url: https://cadw.gov.wales/copyright-statement
+      determined_on: "2026-11-28"
+    repository:
+      provider: pdf
+      provider_id: cadw-blaenau-ffestiniog-2016
+      item_url: https://cadw.gov.wales/sites/default/files/2019-05/Blaenau%20Ffestiniog-%20Understanding%20Urban%20Character_0.pdf
+      access_mode: full_text
+      text_source: pdftotext
+    relevance: [blaenau_ffestiniog, slate, urban_character]
+    topics: [history, slate]
+    tier: 2
+    scope: regional
+    curation_status: indexed
+
+  - work_id: "work:otjones-lead-zinc-1922"
+    citation_id: cite-otjones-lead-zinc-1922
+    title: "Lead and Zinc: the Mining District of North Cardiganshire and West Montgomeryshire"
+    authors: ["Jones, O. T."]
+    year: 1922
+    publisher: HMSO
+    language: en
+    rights:
+      status: in_copyright
+      jurisdiction: UK
+      basis: Author died 1967; UK copyright runs to 2038. No verified open scan.
+      licence: citation-only
+      evidence_url: https://discover.libraryhub.jisc.ac.uk/search?q=author%3A%20Jones%2C%20O.%20T.
+      determined_on: "2026-11-28"
+    repository:
+      provider: hathitrust
+      provider_id: ""
+      access_mode: citation_only
+    relevance: [central_wales, lead, zinc, silver]
+    topics: [history, geology]
+    tier: 2
+    scope: regional
+    curation_status: citation_only
+    note: Cite only; do not fetch until a rights-verified scan exists.
+
+  - work_id: "work:bassett-bibliography-1963"
+    citation_id: cite-bassett-bibliography-1963
+    title: Bibliography and index of geology and allied sciences for Wales and the Welsh borders, 1536-1896
+    authors: ["Bassett, D. A."]
+    year: 1963
+    publisher: National Museum of Wales
+    language: en
+    rights:
+      status: in_copyright
+      jurisdiction: UK
+      basis: In copyright; Internet Archive copy is controlled digital lending.
+      licence: citation-only
+      evidence_url: https://archive.org/metadata/bibliographyinde0000unse_b2w5
+      determined_on: "2026-11-28"
+    repository:
+      provider: internet_archive
+      provider_id: bibliographyinde0000unse_b2w5
+      access_mode: citation_only
+    relevance: [bibliography]
+    topics: [bibliography]
+    tier: 2
+    scope: national
+    curation_status: citation_only
+
+  - work_id: "work:gwyn-welsh-slate-2015"
+    citation_id: cite-gwyn-welsh-slate-2015
+    title: "Welsh Slate: Archaeology and History of an Industry"
+    authors: ["Gwyn, D."]
+    year: 2015
+    publisher: RCAHMW
+    language: en
+    rights:
+      status: in_copyright
+      jurisdiction: UK
+      basis: In copyright; no official open PDF.
+      licence: citation-only
+      evidence_url: https://www.rcahmw.gov.uk/
+      determined_on: "2026-11-28"
+    repository:
+      provider: google_books
+      provider_id: ""
+      access_mode: citation_only
+    relevance: [slate]
+    topics: [history, slate]
+    tier: 2
+    scope: regional
+    curation_status: citation_only
+
+  - work_id: "work:burnham-dolaucothi-2004"
+    citation_id: cite-burnham-dolaucothi-2004
+    title: "Dolaucothi-Pumsaint: Survey and Excavations at a Roman Gold-Mining Complex"
+    authors: ["Burnham, B. C.", "Burnham, H."]
+    year: 2004
+    publisher: Oxbow Books
+    language: en
+    rights:
+      status: in_copyright
+      jurisdiction: UK
+      basis: In copyright; purchasable.
+      licence: citation-only
+      evidence_url: https://www.oxbowbooks.com/
+      determined_on: "2026-11-28"
+    repository:
+      provider: google_books
+      provider_id: ""
+      access_mode: citation_only
+    relevance: [dolaucothi, roman_gold]
+    topics: [history, gold]
+    tier: 2
+    scope: regional
+    curation_status: citation_only

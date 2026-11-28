@@ -55,6 +55,16 @@ git push -f origin gh-pages
 Then in the repository settings, set **Pages → Build and deployment → Source**
 to **Deploy from a branch**, branch `gh-pages`, folder `/ (root)`.
 
+## AGPL section 13
+
+The deployed map is built from this public source, and the application shows a
+visible "Source code (AGPL-3.0-or-later)" link in the MapLibre attribution and
+the sidebar footer. This is the section 13 offer of Corresponding Source.
+
+Deploy a build of this repository, not an unpublished fork. If the deployment
+is built from a different source tree, that tree must also be public and the
+source link must point to it.
+
 ## Notes
 
 - `web/public/data/` and `web/dist/` are generated and gitignored. The Pages

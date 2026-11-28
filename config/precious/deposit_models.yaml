@@ -80,13 +80,14 @@ models:
     host_lithologies: [Limestone, Dolomite]
     depth_band: moderate_to_deep
     criteria:
-      host_match: 0.28
-      fault_proximity: 0.20
+      host_match: 0.26
+      fault_proximity: 0.18
       fault_density: 0.10
-      known_occurrence: 0.22
+      known_occurrence: 0.20
       pathfinder: 0.08
       workings: 0.08
       surface_indicator: 0.04
+      quarry_exposure: 0.06
     output_prior:
       small_oz: 1200
       medium_oz: 12000
@@ -102,10 +103,11 @@ models:
     host_lithologies: [Mudstone, Siltstone, Sandstone, Slate]
     depth_band: shallow_to_moderate
     criteria:
-      host_match: 0.22
-      fault_proximity: 0.22
-      fault_density: 0.12
-      known_occurrence: 0.20
+      host_match: 0.20
+      fault_proximity: 0.20
+      fault_density: 0.10
+      volcanic_host: 0.08
+      known_occurrence: 0.18
       pathfinder: 0.10
       workings: 0.08
       surface_indicator: 0.06
@@ -124,13 +126,15 @@ models:
     host_lithologies: [Diorite, Microtonalite, Igneous]
     depth_band: moderate
     criteria:
-      host_match: 0.24
-      igneous: 0.24
-      fault_proximity: 0.14
-      known_occurrence: 0.18
+      host_match: 0.22
+      igneous: 0.20
+      fault_proximity: 0.12
+      volcanic_host: 0.08
+      known_occurrence: 0.16
       pathfinder: 0.10
       workings: 0.06
-      surface_indicator: 0.04
+      surface_indicator: 0.03
+      quarry_exposure: 0.03
     output_prior:
       small_oz: 500
       medium_oz: 4000
@@ -146,13 +150,15 @@ models:
     host_lithologies: [Rhyolite, Tuff, Shale, Siltstone]
     depth_band: shallow
     criteria:
-      host_match: 0.20
-      fault_proximity: 0.20
-      igneous: 0.16
-      known_occurrence: 0.20
+      host_match: 0.16
+      fault_proximity: 0.18
+      igneous: 0.12
+      volcanic_host: 0.18
+      known_occurrence: 0.16
       pathfinder: 0.10
-      workings: 0.08
-      surface_indicator: 0.06
+      workings: 0.06
+      surface_indicator: 0.02
+      quarry_exposure: 0.02
     output_prior:
       small_oz: 500
       medium_oz: 5000
@@ -168,18 +174,47 @@ models:
     host_lithologies: [Dolomite, Limestone]
     depth_band: shallow_to_moderate
     criteria:
-      host_match: 0.32
-      fault_proximity: 0.16
-      known_occurrence: 0.20
+      host_match: 0.28
+      fault_proximity: 0.14
+      known_occurrence: 0.18
       pathfinder: 0.14
       workings: 0.10
       surface_indicator: 0.08
+      quarry_exposure: 0.08
     output_prior:
       small_oz: 100
       medium_oz: 800
       large_oz: 4000
       sigma: 1.9
     citation_ids: [cite-gcr-halkyn, cite-gcr-v36-wales]
+
+  - id: volcanic_hosted_ag_au
+    name: Volcanic-hosted silver-gold (epithermal / shallow volcanic)
+    targets: [AG, AU]
+    primary_target: AG
+    associated: [PB, ZN, CU, AS]
+    host_periods: [Ordovician, Silurian, Cambrian, "Tonian To Ediacaran"]
+    host_lithologies: [Rhyolite, Dacite, Tuff, Felsic Lava, Mafic Lava]
+    host_gate: volcanic
+    host_gate_distance_m: 5000
+    depth_band: shallow
+    criteria:
+      host_match: 0.16
+      volcanic_host: 0.26
+      fault_proximity: 0.14
+      fault_density: 0.08
+      known_occurrence: 0.14
+      pathfinder: 0.12
+      surface_indicator: 0.05
+      quarry_exposure: 0.05
+    output_prior:
+      small_oz: 800
+      medium_oz: 6000
+      large_oz: 45000
+      sigma: 1.8
+    citation_ids:
+      [cite-hedenquist-lowenstern-1994, cite-sillitoe-porphyry-2010,
+       cite-megaw-mexico-ag-1988, cite-gcr-v36-wales]
 
   - id: placer_gold
     name: Alluvial / placer gold

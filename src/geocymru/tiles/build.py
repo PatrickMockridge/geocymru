@@ -85,6 +85,30 @@ def _sites_geojson(source: Path, dest: Path) -> int:
     return len(features)
 
 
+def _wkt_geojson(source: Path, dest: Path, columns: list[str]) -> int:
+    frame = pl.read_parquet(source)
+    features = []
+    for row in frame.to_dicts():
+        geometry = row.get("geom_wkt")
+        if not geometry:
+            continue
+        try:
+            shape = wkt.loads(geometry)
+        except Exception:
+            continue
+        if shape.is_empty:
+            continue
+        features.append(
+            {
+                "type": "Feature",
+                "geometry": mapping(shape),
+                "properties": {column: row.get(column) for column in columns},
+            }
+        )
+    dest.write_bytes(orjson.dumps({"type": "FeatureCollection", "features": features}))
+    return len(features)
+
+
 def _heritage_geojson(source: Path, dest: Path) -> int:
     from geocymru.geo import to_lonlat
     from geocymru.infer.heritage import _feature_types
@@ -221,6 +245,41 @@ def build_tiles() -> dict[str, Path]:
         outputs["districts"] = _to_pmtiles(
             local, "districts", TILES_DIR / "districts.pmtiles",
             min_zoom=4, max_zoom=11, polygon=True,
+        )
+
+    contour_source = NORMALIZED_DIR / "terrain_contours.parquet"
+    if contour_source.exists():
+        local = TILES_DIR / "contours.geojson"
+        _wkt_geojson(
+            contour_source,
+            local,
+            ["contour_id", "level_m", "index_contour", "length_km"],
+        )
+        outputs["contours"] = _to_pmtiles(
+            local, "contours", TILES_DIR / "contours.pmtiles", min_zoom=9, max_zoom=13
+        )
+
+    river_source = NORMALIZED_DIR / "wfd_rivers.parquet"
+    if river_source.exists():
+        local = TILES_DIR / "wfd_rivers.geojson"
+        _wkt_geojson(
+            river_source,
+            local,
+            [
+                "river_id",
+                "wb_name",
+                "wb_type",
+                "hm_desig",
+                "length_km",
+                "upstream_area_km2",
+                "area_source",
+                "op_catch",
+                "man_catch",
+                "rbd",
+            ],
+        )
+        outputs["wfd_rivers"] = _to_pmtiles(
+            local, "wfd_rivers", TILES_DIR / "wfd_rivers.pmtiles", min_zoom=6, max_zoom=13
         )
 
     return outputs

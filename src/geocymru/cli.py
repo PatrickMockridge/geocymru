@@ -21,6 +21,7 @@ def ingest(source: str = typer.Option("all", help="source id or 'all'"), force: 
         "metal_mines": partial(datamapwales.fetch_layer, "metal_mines"),
         "wikidata": wikidata.fetch_wikidata,
         "wfd_catchments": partial(datamapwales.fetch_layer, "wfd_catchments"),
+        "wfd_rivers": partial(datamapwales.fetch_layer, "wfd_rivers"),
     }
     targets = fetchers if source == "all" else {source: fetchers[source]}
     for name, fetch in targets.items():
@@ -112,6 +113,14 @@ def catchments(force: bool = False):
 
 
 @app.command()
+def rivers(force: bool = False):
+    """Normalise the WFD named river waterbody network."""
+    from geocymru.normalize.rivers import normalize_rivers
+
+    console.print(f"[green]rivers[/green]: {normalize_rivers(force=force)}")
+
+
+@app.command()
 def resolve():
     """Deduplicate source records into sites."""
     from geocymru.normalize.entity_resolution import resolve as run
@@ -126,6 +135,51 @@ def history(force: bool = False):
     from geocymru.history.build import build_history
 
     console.print(build_history(force=force))
+
+
+@app.command()
+def tenure(as_of: str = typer.Option("", help="as-of date, YYYY-MM-DD")):
+    """Build the mineral tenure and stewardship tables."""
+    from geocymru.tenure.build import build as run
+
+    console.print(run(as_of=as_of or None))
+
+
+@app.command()
+def tenure_refresh():
+    """Refresh public-register metadata for tenure (network)."""
+    from geocymru.tenure.refresh import refresh as run
+
+    console.print(run())
+
+
+@app.command()
+def corpus_fetch(
+    force: bool = False,
+    work: str = typer.Option("all", help="work id, slug or 'all'"),
+):
+    """Fetch rights-cleared corpus works (network)."""
+    from geocymru.corpus.config import load_corpus_config
+    from geocymru.corpus.fetch import fetch_all
+
+    works = load_corpus_config().works
+    if work != "all":
+        works = [
+            item
+            for item in works
+            if item.work_id == work or item.work_id.split(":")[-1] == work
+        ]
+        if not works:
+            raise typer.BadParameter(f"unknown work {work!r}")
+    console.print(fetch_all(works, force=force))
+
+
+@app.command()
+def corpus_index():
+    """Segment and index cached corpus works."""
+    from geocymru.corpus.index import build as run
+
+    console.print(run())
 
 
 @app.command()

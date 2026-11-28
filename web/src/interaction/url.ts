@@ -10,6 +10,7 @@ import type {
   Focus,
   Lookups,
   PreciousOverlay,
+  SynthesisMode,
   UrlFocus,
   UrlModel,
   UiState,
@@ -29,8 +30,15 @@ export const DEFAULT_URL_MODEL: UrlModel = {
   query: '',
   colourBy: DEFAULT_COLOUR,
   precious: DEFAULT_PRECIOUS,
+  terrain3d: false,
+  synthesis: 'off',
   focus: { kind: 'none' },
 };
+
+function decodeSynthesis(value: string | null): SynthesisMode {
+  if (value === 'gold' || value === 'silver') return value;
+  return 'off';
+}
 
 function number(value: string | null, fallback: number): number {
   if (value === null || value === '') return fallback;
@@ -90,6 +98,14 @@ function decodeFocus(params: URLSearchParams): UrlFocus {
   if (district) return { kind: 'district', id: district };
   const unit = params.get('unit') ?? params.get('province');
   if (unit) return { kind: 'unit', id: unit };
+  const org = params.get('org');
+  if (org) {
+    return { kind: 'org', id: org.includes(':') ? org : `tenure:org:${org}` };
+  }
+  const asset = params.get('asset');
+  if (asset) {
+    return { kind: 'asset', id: asset.includes(':') ? asset : `tenure:asset:${asset}` };
+  }
   return { kind: 'none' };
 }
 
@@ -110,12 +126,22 @@ export function parseUrl(search: string): UrlModel {
     query: params.get('q') ?? '',
     colourBy: decodeColour(params.get('colour')),
     precious: decodePrecious(params.get('precious')),
+    terrain3d: params.get('dem3d') === '1',
+    synthesis: decodeSynthesis(params.get('synthesis')),
     focus: decodeFocus(params),
   };
 }
 
 function unitSlug(unitId: string): string {
   return unitId.replace(/^unit:/, '').replace(/^prov:/, '');
+}
+
+function orgSlug(orgId: string): string {
+  return orgId.replace(/^tenure:org:/, '');
+}
+
+function assetSlug(assetId: string): string {
+  return assetId.replace(/^tenure:asset:/, '');
 }
 
 function encodeFocus(focus: UrlFocus): [string, string] | null {
@@ -132,6 +158,10 @@ function encodeFocus(focus: UrlFocus): [string, string] | null {
       return ['district', focus.id];
     case 'unit':
       return ['unit', unitSlug(focus.id)];
+    case 'org':
+      return ['org', orgSlug(focus.id)];
+    case 'asset':
+      return ['asset', assetSlug(focus.id)];
   }
 }
 
@@ -154,6 +184,8 @@ export function toSearchParams(model: UrlModel): string {
   if (model.precious.kind === 'unit') {
     params.set('precious', `unit:${unitSlug(model.precious.unitId)}`);
   }
+  if (model.terrain3d) params.set('dem3d', '1');
+  if (model.synthesis !== 'off') params.set('synthesis', model.synthesis);
 
   const focus = encodeFocus(model.focus);
   if (focus) {
@@ -183,6 +215,12 @@ export function urlModelOf(state: UiState): UrlModel {
     case 'unit':
       focus = { kind: 'unit', id: state.focus.unitId };
       break;
+    case 'org':
+      focus = { kind: 'org', id: state.focus.orgId };
+      break;
+    case 'asset':
+      focus = { kind: 'asset', id: state.focus.assetId };
+      break;
     case 'none':
       focus = { kind: 'none' };
       break;
@@ -194,6 +232,8 @@ export function urlModelOf(state: UiState): UrlModel {
     query: state.query,
     colourBy: state.colourBy,
     precious: state.precious,
+    terrain3d: state.terrain3d,
+    synthesis: state.synthesis,
     focus,
   };
 }
@@ -219,6 +259,14 @@ export function resolveFocus(focus: UrlFocus, lookups: Lookups): Focus {
     case 'unit': {
       const unitId = lookups.unit(focus.id);
       return unitId ? { kind: 'unit', unitId } : { kind: 'none' };
+    }
+    case 'org': {
+      const orgId = lookups.org(focus.id);
+      return orgId ? { kind: 'org', orgId } : { kind: 'none' };
+    }
+    case 'asset': {
+      const assetId = lookups.asset(focus.id);
+      return assetId ? { kind: 'asset', assetId } : { kind: 'none' };
     }
   }
 }

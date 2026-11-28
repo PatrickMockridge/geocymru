@@ -116,6 +116,16 @@ try {
   await waitForSelector('.theme-group');
   await waitForSelector('body[data-map-ready="true"]');
 
+  const sourceHref = await evaluate(
+    `document.querySelector('[data-control="footer.source-code"]')?.getAttribute('href')`,
+  );
+  if (
+    !sourceHref ||
+    !sourceHref.startsWith('https://github.com/PatrickMockridge/geocymru')
+  ) {
+    throw new Error('AGPL source-code link missing or wrong');
+  }
+
   const initial = await search();
   await evaluate(
     `(() => { const group = [...document.querySelectorAll('.theme-group')].find((item) => item.querySelector('summary')?.textContent === 'Gold'); if (group) group.open = true; return Boolean(group); })()`,
@@ -206,6 +216,52 @@ try {
     afterUnit.lon === beforeUnit.lon
   ) {
     throw new Error('Show precious unit on map did not move the camera');
+  }
+
+  await send('Page.navigate', {
+    url: `${URL}?asset=parys-mountain&z=8&lat=52.4&lon=-3.8`,
+  });
+  await waitForSelector('body[data-map-ready="true"]');
+  await waitForSelector('.asset-panel h2');
+  await waitForSelector('[data-control="panel.show-asset"]');
+  const assetOpen = await search();
+  if (assetOpen.asset !== 'parys-mountain') {
+    throw new Error(`asset not opened: ${JSON.stringify(assetOpen)}`);
+  }
+  const beforeAsset = await search();
+  await evaluate(`document.querySelector('[data-control="panel.show-asset"]')?.click()`);
+  await sleep(1400);
+  const afterAsset = await search();
+  if (afterAsset.asset !== 'parys-mountain') {
+    throw new Error('asset panel closed after Show asset on map');
+  }
+  if (
+    afterAsset.z === beforeAsset.z &&
+    afterAsset.lat === beforeAsset.lat &&
+    afterAsset.lon === beforeAsset.lon
+  ) {
+    throw new Error('Show asset on map did not move the camera');
+  }
+
+  await send('Page.navigate', { url: `${URL}?org=anglesey-mining-plc` });
+  await waitForSelector('body[data-map-ready="true"]');
+  await waitForSelector('.org-panel h2');
+  const orgOpen = await search();
+  if (orgOpen.org !== 'anglesey-mining-plc') {
+    throw new Error(`organisation not opened: ${JSON.stringify(orgOpen)}`);
+  }
+
+  await send('Page.navigate', { url: `${URL}?site=wls:parys-mountain-393517` });
+  await waitForSelector('body[data-map-ready="true"]');
+  await waitForSelector('.stewardship-section');
+  const stewardship = await evaluate(
+    `document.querySelector('.stewardship-section')?.textContent ?? ''`,
+  );
+  if (!stewardship.includes('Stewardship')) {
+    throw new Error('stewardship section missing');
+  }
+  if (!/Development|Last recorded/.test(stewardship)) {
+    throw new Error(`stewardship status missing: ${stewardship.slice(0, 120)}`);
   }
 
   if (errors.length > 0) {

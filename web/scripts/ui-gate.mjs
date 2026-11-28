@@ -9,6 +9,7 @@ import ts from 'typescript';
 
 const ROOT = process.cwd();
 const SRC = path.join(ROOT, 'src');
+const REPO_ROOT = path.resolve(ROOT, '..');
 const violations = [];
 
 const contractsText = fs.readFileSync(
@@ -37,6 +38,17 @@ function relative(file) {
 
 const CAMERA = new Set(['flyTo', 'fitBounds', 'easeTo', 'jumpTo', 'setCenter', 'setZoom']);
 const URL_WRITES = new Set(['pushState', 'replaceState']);
+const LAYER_MUTATORS = new Set([
+  'addLayer',
+  'addSource',
+  'removeLayer',
+  'removeSource',
+  'setFilter',
+  'setLayoutProperty',
+  'setPaintProperty',
+]);
+const AMBIENT_READS =
+  /\b(fetch|localStorage|window|document)\b|Math\.random|Date\.now|new\s+Date|performance\.now/;
 const PREFIXES = new Set(['prov:', 'unit:', 'hist:', 'district:']);
 
 for (const file of walk(SRC)) {
@@ -52,6 +64,7 @@ for (const file of walk(SRC)) {
   const inInteraction = rel.startsWith('src/interaction/');
   const inComponents = rel.startsWith('src/components/');
   const inMap = rel.startsWith('src/map/');
+  const isMapEntry = rel === 'src/map/map.ts';
   const isEffects = rel === 'src/interaction/effects.ts';
   const isRuntime = rel === 'src/interaction/runtime.tsx';
   const isApp = rel === 'src/App.tsx';
@@ -64,6 +77,14 @@ for (const file of walk(SRC)) {
   if (inInteraction && /@ts-(ignore|expect-error)/.test(text)) {
     violations.push(`${rel}: @ts-ignore / @ts-expect-error is not allowed in the interaction core`);
   }
+  if (inInteraction && !isEffects && !isRuntime && AMBIENT_READS.test(text)) {
+    violations.push(
+      `${rel}: ambient reads (fetch/window/document/Date/random) are not allowed in the pure interaction core`,
+    );
+  }
+  if ((inMap || inInteraction) && /generated_at/.test(text)) {
+    violations.push(`${rel}: generated_at is publication metadata, not a render input`);
+  }
 
   const visit = (node) => {
     if (inInteraction && node.kind === ts.SyntaxKind.AnyKeyword) {
@@ -72,19 +93,27 @@ for (const file of walk(SRC)) {
     if (inInteraction && ts.isNonNullExpression(node)) {
       report(node, 'non-null assertion is not allowed in the interaction core');
     }
-    if (ts.isImportDeclaration(node) && (inComponents || isApp)) {
+    if (ts.isImportDeclaration(node)) {
       const specifier = node.moduleSpecifier;
-      if (ts.isStringLiteral(specifier) && /(^|\/)store$/.test(specifier.text)) {
+      if (ts.isStringLiteral(specifier) && /(^|\/)store$/.test(specifier.text) && (inComponents || isApp)) {
         report(node, 'components must dispatch actions, not import the legacy store');
+      }
+      if (
+        ts.isStringLiteral(specifier) &&
+        specifier.text === 'maplibre-gl' &&
+        !inMap &&
+        !node.importClause?.isTypeOnly
+      ) {
+        report(node, 'value imports of maplibre-gl are only allowed under src/map/');
       }
     }
     if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)) {
       const name = node.expression.name.text;
-      if (CAMERA.has(name) && !inMap && !isEffects) {
+      if (CAMERA.has(name) && !isMapEntry && !isEffects) {
         report(node, `camera call ${name} is only allowed in map.ts or effects.ts`);
       }
-      if ((name === 'addLayer' || name === 'addSource') && !inMap) {
-        report(node, `${name} is only allowed in the map layer builder`);
+      if (LAYER_MUTATORS.has(name) && !isMapEntry) {
+        report(node, `${name} is only allowed in map.ts`);
       }
       if (URL_WRITES.has(name) && !isRuntime && !isEffects) {
         report(node, `URL write ${name} is only allowed in the interaction runtime`);
@@ -114,6 +143,43 @@ for (const file of walk(SRC)) {
     ts.forEachChild(node, visit);
   };
   visit(source);
+}
+
+// R8: config/layers.yaml and layerPlan.ts must agree, in order.
+try {
+  const layersYaml = fs.readFileSync(path.join(REPO_ROOT, 'config', 'layers.yaml'), 'utf8');
+  const configIds = [...layersYaml.matchAll(/^\s*-\s*id:\s*([A-Za-z0-9_]+)\s*$/gm)].map(
+    (match) => match[1],
+  );
+  const layerPlanText = fs.readFileSync(path.join(SRC, 'map', 'layerPlan.ts'), 'utf8');
+  const block = layerPlanText.match(/CONFIG_LAYER_IDS\s*=\s*\[([\s\S]*?)\]\s*as const/);
+  const planIds = block ? [...block[1].matchAll(/'([^']+)'/g)].map((match) => match[1]) : [];
+  if (!configIds.length || !planIds.length) {
+    violations.push('layer plan: could not read config/layers.yaml or CONFIG_LAYER_IDS');
+  } else if (configIds.join(',') !== planIds.join(',')) {
+    violations.push(
+      `layer plan: config ids [${configIds.join(', ')}] != layerPlan ids [${planIds.join(', ')}]`,
+    );
+  }
+} catch (error) {
+  violations.push(`layer plan: ${error.message}`);
+}
+
+// R14: the AGPL source offer must be present.
+try {
+  const legal = fs.readFileSync(path.join(SRC, 'lib', 'legal.ts'), 'utf8');
+  if (!legal.includes('https://github.com/PatrickMockridge/geocymru')) {
+    violations.push('legal.ts: AGPL source URL missing');
+  }
+  if (!legal.includes('AGPL-3.0-or-later')) {
+    violations.push('legal.ts: AGPL-3.0-or-later missing');
+  }
+  const sidebar = fs.readFileSync(path.join(SRC, 'components', 'Sidebar.tsx'), 'utf8');
+  if (!sidebar.includes('footer.source-code')) {
+    violations.push('Sidebar.tsx: AGPL source-code control missing');
+  }
+} catch (error) {
+  violations.push(`legal chrome: ${error.message}`);
 }
 
 if (violations.length > 0) {

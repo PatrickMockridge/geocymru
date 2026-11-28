@@ -41,10 +41,24 @@ LAYERS: dict[str, dict[str, str]] = {
             "nrw_wfd_river_waterbody_catchments_c3_baseline_classification"
         ),
     },
+    "wfd_rivers": {
+        "type_name": "geonode:nrw_wfd_c3_2024_interim_rivers",
+        "page": "https://datamap.gov.wales/layers/geonode:nrw_wfd_c3_2024_interim_rivers",
+    },
 }
 
+_RIVER_PROPERTIES = (
+    "geom,wbid,wb_name,wb_type,hm_desig,rbd,man_catch,op_catch,nrw_area"
+)
 
-def layer_url(type_name: str) -> str:
+
+def layer_url(type_name: str, *, properties: str | None = None) -> str:
+    if properties:
+        return (
+            f"{WFS_BASE}?service=WFS&version=2.0.0&request=GetFeature"
+            f"&typeName={type_name}&outputFormat=application/json"
+            f"&propertyName={properties}"
+        )
     return (
         f"{WFS_BASE}?service=WFS&version=1.0.0&request=GetFeature"
         f"&typename={type_name}&outputFormat=json"
@@ -55,8 +69,9 @@ def fetch_layer(source_id: str, *, force: bool = False):
     if source_id not in LAYERS:
         raise KeyError(f"unknown DataMapWales layer {source_id!r}")
     dest = RAW_DIR / "datamapwales" / f"{source_id}.geojson"
+    properties = _RIVER_PROPERTIES if source_id == "wfd_rivers" else None
     return fetch(
-        layer_url(LAYERS[source_id]["type_name"]),
+        layer_url(LAYERS[source_id]["type_name"], properties=properties),
         dest,
         ttl_hours=168,
         force=force,

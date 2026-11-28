@@ -4,6 +4,8 @@
 #   derived_display    - only our derived display may be published; never raw
 #   citation           - individual facts may be quoted with attribution; never a
 #                        bulk extract, dataset copy or table republication
+#   per_item           - rights vary by item; publication is allowed only when
+#                        the item's own rights register says so
 #   no_publication     - may be read manually, but never ingested or published
 # `ingest_allowed` is separate from `publication_allowed` on purpose.
 
@@ -251,6 +253,288 @@ sources:
     licence: CC-BY-SA-4.0
     licence_url: https://creativecommons.org/licenses/by-sa/4.0/
     notes: Curated article list only. Extract of at most 500 characters plus a link.
+    last_verified: 2026-11-28
+
+  companies_house:
+    name: Companies House
+    publisher: Companies House
+    lane: derived_display
+    ingest_allowed: true
+    publication_allowed: true
+    required: false
+    capabilities: [company_profile, corporate_psc, charges, filing_history]
+    url: https://api.company-information.service.gov.uk
+    attribution: Companies House
+    licence: Companies House public data
+    licence_url: https://www.gov.uk/government/publications/companies-house-public-data-reuse
+    notes: >
+      Corporate identities only. Never fetch officers or individual PSCs.
+      Raw responses stay in private snapshots; only derived organisation facts
+      are published. Rate limit 600 requests per 5 minutes.
+    last_verified: 2026-11-28
+
+  mra:
+    name: Mining Remediation Authority
+    publisher: Mining Remediation Authority
+    lane: open
+    ingest_allowed: true
+    publication_allowed: true
+    required: false
+    capabilities: [coal_vesting, coal_licences, mine_water, mine_entries]
+    url: https://www.gov.uk/guidance/using-coal-mining-information
+    attribution: Mining Remediation Authority
+    licence: OGL-3.0
+    licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    notes: >
+      Coal licence areas and mine-water metadata. Paid full vector data and mine
+      plans are excluded. Statutory coal vesting is not a statement about other
+      minerals or about any particular site.
+    last_verified: 2026-11-28
+
+  hmlr_inspire:
+    name: HM Land Registry INSPIRE Index Polygons
+    publisher: HM Land Registry
+    lane: open
+    ingest_allowed: true
+    publication_allowed: true
+    required: false
+    capabilities: [title_extents]
+    url: https://use-land-property-data.service.gov.uk/datasets/inspire
+    attribution: Contains HM Land Registry data © Crown copyright and database right
+    licence: OGL-3.0
+    licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    notes: >
+      Registered title extents, not ownership names and not a minerals layer.
+      Never infer a proprietor from a polygon.
+    last_verified: 2026-11-28
+
+  hmlr_title:
+    name: HM Land Registry title register
+    publisher: HM Land Registry
+    lane: citation
+    ingest_allowed: false
+    publication_allowed: false
+    required: false
+    capabilities: [registered_title, mines_and_minerals]
+    url: https://www.gov.uk/government/publications/registration-of-mines-and-minerals-pg65/practice-guide-65-registration-of-mines-and-minerals
+    attribution: HM Land Registry
+    licence: not-open
+    licence_url: ""
+    notes: >
+      Individual official copies only (£7 digital/£11 paper); contains personal
+      data; no bulk access. Record a title number and cited fact, never a
+      proprietor name.
+    last_verified: 2026-11-28
+
+  crown_estate:
+    name: The Crown Estate — Mines Royal
+    publisher: The Crown Estate
+    lane: citation
+    ingest_allowed: false
+    publication_allowed: false
+    required: false
+    capabilities: [mines_royal]
+    url: https://www.thecrownestate.co.uk/our-business/land/commercial-exploration-of-mines-royal
+    attribution: The Crown Estate
+    licence: not-open
+    licence_url: ""
+    notes: >
+      Gold and silver rights in England, Wales and Northern Ireland. A mineral
+      right only; no land access. Cite; do not copy licence or option PDFs.
+    last_verified: 2026-11-28
+
+  nrw_public_register:
+    name: Natural Resources Wales public register
+    publisher: Natural Resources Wales
+    lane: citation
+    ingest_allowed: false
+    publication_allowed: false
+    required: false
+    capabilities: [environmental_permits, mine_water]
+    url: https://publicregister.naturalresources.wales/
+    attribution: Natural Resources Wales
+    licence: mixed
+    licence_url: ""
+    notes: >
+      NRW documents are OGL; third-party documents are not. No API and no bulk
+      scrape. Pre-September-2018 documents are offline. Cite individual permits.
+    last_verified: 2026-11-28
+
+  edgar:
+    name: SEC EDGAR
+    publisher: US Securities and Exchange Commission
+    lane: citation
+    ingest_allowed: false
+    publication_allowed: false
+    required: false
+    capabilities: [technical_reports, company_filings]
+    url: https://www.sec.gov/edgar/search-and-access
+    attribution: US Securities and Exchange Commission
+    licence: public-record
+    licence_url: ""
+    notes: S-K 1300 and annual filings. Metadata and links only; no bulk text.
+    last_verified: 2026-11-28
+
+  sedar_plus:
+    name: SEDAR+
+    publisher: Canadian Securities Administrators
+    lane: citation
+    ingest_allowed: false
+    publication_allowed: false
+    required: false
+    capabilities: [technical_reports, company_filings]
+    url: https://www.sedarplus.ca
+    attribution: Canadian Securities Administrators
+    licence: public-record
+    licence_url: ""
+    notes: NI 43-101 technical reports. No public API; export cap about 2,030 rows.
+    last_verified: 2026-11-28
+
+  rns:
+    name: London Stock Exchange RNS
+    publisher: London Stock Exchange Group
+    lane: citation
+    ingest_allowed: false
+    publication_allowed: false
+    required: false
+    capabilities: [company_announcements]
+    url: https://www.lseg.com/en/ftse-russell/rns
+    attribution: London Stock Exchange Group
+    licence: restricted
+    licence_url: ""
+    notes: >
+      Historical RNS is free to distribute; real-time and delayed feeds are
+      paid. Metadata and links only.
+    last_verified: 2026-11-28
+
+  britpits_index:
+    name: BGS BritPits index
+    publisher: British Geological Survey
+    lane: derived_display
+    ingest_allowed: true
+    publication_allowed: true
+    required: false
+    capabilities: [active_sites, former_sites]
+    url: https://ckan.publishing.service.gov.uk/harvest/object/e90351ac-7f79-4ae7-83f4-a466c1534b21
+    attribution: Contains British Geological Survey materials © UKRI
+    licence: OGL-3.0
+    licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    notes: >
+      Index level only. Full operator and status fields are paid and remain
+      under bgs_premium (no_publication).
+    last_verified: 2026-11-28
+
+  internet_archive:
+    name: Internet Archive
+    publisher: Internet Archive
+    lane: per_item
+    ingest_allowed: true
+    publication_allowed: true
+    required: false
+    capabilities: [public_domain_texts, page_images]
+    url: https://archive.org/advancedsearch.php
+    attribution: Internet Archive and the contributing library
+    licence: per-item
+    licence_url: ""
+    notes: >
+      Only items whose rights register says public domain or an allowed open
+      licence. Lending and access-restricted items are never fetched.
+    last_verified: 2026-11-28
+
+  hathitrust:
+    name: HathiTrust
+    publisher: HathiTrust
+    lane: per_item
+    ingest_allowed: true
+    publication_allowed: true
+    required: false
+    capabilities: [public_domain_texts, rights_metadata]
+    url: https://catalog.hathitrust.org/api/
+    attribution: HathiTrust and the contributing library
+    licence: per-item
+    licence_url: ""
+    notes: >
+      Bibliographic rights metadata first. Full text is fetched only after a
+      verified public-domain/full-view determination and an open download path.
+    last_verified: 2026-11-28
+
+  wikisource:
+    name: Wikisource
+    publisher: Wikimedia Foundation
+    lane: per_item
+    ingest_allowed: true
+    publication_allowed: true
+    required: false
+    capabilities: [transcribed_texts]
+    url: https://en.wikisource.org/w/api.php
+    attribution: Wikisource contributors
+    licence: per-item
+    licence_url: https://wikisource.org/wiki/Wikisource:Copyright_policy
+    notes: >
+      Underlying text must be public domain; the transcription is CC BY-SA.
+      Attribution and share-alike notice required.
+    last_verified: 2026-11-28
+
+  bgs_earthwise:
+    name: BGS Earthwise
+    publisher: British Geological Survey
+    lane: open
+    ingest_allowed: true
+    publication_allowed: true
+    required: false
+    capabilities: [regional_geology_texts]
+    url: https://earthwise.bgs.ac.uk/
+    attribution: Contains British Geological Survey materials © UKRI
+    licence: OGL-3.0
+    licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    notes: >
+      Page-level regional geology content. User-contributed content is CC BY-SA
+      3.0 and must be checked per page.
+    last_verified: 2026-11-28
+
+  bhl:
+    name: Biodiversity Heritage Library
+    publisher: Biodiversity Heritage Library
+    lane: per_item
+    ingest_allowed: true
+    publication_allowed: true
+    required: false
+    capabilities: [public_domain_texts]
+    url: https://www.biodiversitylibrary.org/api3
+    attribution: Biodiversity Heritage Library
+    licence: per-item
+    licence_url: ""
+    notes: Public-domain items only; API key required for some operations.
+    last_verified: 2026-11-28
+
+  google_books:
+    name: Google Books
+    publisher: Google
+    lane: citation
+    ingest_allowed: false
+    publication_allowed: false
+    required: false
+    capabilities: [bibliographic_metadata]
+    url: https://www.googleapis.com/books/v1/volumes
+    attribution: Google Books
+    licence: mixed
+    licence_url: ""
+    notes: Metadata only. Preview and snippet items are never ingested.
+    last_verified: 2026-11-28
+
+  cadw:
+    name: Cadw
+    publisher: Welsh Government
+    lane: open
+    ingest_allowed: true
+    publication_allowed: true
+    required: false
+    capabilities: [historic_environment_texts]
+    url: https://cadw.gov.wales/
+    attribution: © Crown copyright (Cadw)
+    licence: OGL-3.0
+    licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    notes: Most Cadw material is OGL; check each PDF for third-party images.
     last_verified: 2026-11-28
 
   coal_tips:

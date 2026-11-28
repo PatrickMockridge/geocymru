@@ -76,9 +76,57 @@ export function unitLabel(id: string, fallback = 'Precious unit'): string {
   return slug ? titleCase(slug) : fallback;
 }
 
+export function tenureSlug(id: string): string {
+  return id.replace(/^tenure:(org|asset):/, '');
+}
+
 export function recordLabel(id: string, fallback: string): string {
-  const slug = id.replace(/^wls:/, '').replace(/^district:/, '').replace(/^hist:[a-z]+:/, '');
+  const slug = id
+    .replace(/^wls:/, '')
+    .replace(/^district:/, '')
+    .replace(/^hist:[a-z]+:/, '')
+    .replace(/^tenure:(org|asset):/, '');
   return slug ? titleCase(slug) : fallback;
+}
+
+export const STATUS_LABELS: Record<string, string> = {
+  producing: 'Producing',
+  development: 'Development',
+  care_and_maintenance: 'Care and maintenance',
+  mothballed: 'Mothballed',
+  dormant_with_support: 'Dormant with ongoing support',
+  closed: 'Closed',
+  restoration: 'Restoration',
+  unknown: 'Unknown',
+  permit_active: 'Permit active',
+  permit_surrendered: 'Permit surrendered',
+  permit_expired: 'Permit expired',
+  remediation: 'Remediation',
+  heritage_attraction: 'Heritage attraction',
+  museum: 'Museum',
+  power_station: 'Power station',
+  visitor_attraction: 'Visitor attraction',
+  none: 'No after-use recorded',
+};
+
+export const RIGHT_KIND_LABELS: Record<string, string> = {
+  crown_mines_royal: 'Crown Mines Royal',
+  mra_coal_vesting: 'Coal vesting',
+  freehold_minerals: 'Freehold minerals',
+  lease: 'Lease',
+  option: 'Option',
+  exploration_licence: 'Exploration licence',
+  mining_licence: 'Mining licence',
+  coal_licence: 'Coal licence',
+  unknown: 'Right kind not recorded',
+};
+
+export function statusLabel(value: string): string {
+  return STATUS_LABELS[value] ?? titleCase(value || 'Not recorded');
+}
+
+export function rightKindLabel(value: string): string {
+  return RIGHT_KIND_LABELS[value] ?? titleCase(value);
 }
 
 export function focusLabel(focus: Focus): string {
@@ -95,6 +143,10 @@ export function focusLabel(focus: Focus): string {
       return 'History record';
     case 'unit':
       return 'Precious unit';
+    case 'org':
+      return 'Stewardship record';
+    case 'asset':
+      return 'Mining asset';
   }
 }
 
@@ -112,6 +164,10 @@ export function openVerb(focus: Focus): string {
       return 'Open history record';
     case 'unit':
       return 'Open precious unit';
+    case 'org':
+      return 'Open stewardship record';
+    case 'asset':
+      return 'Open asset';
   }
 }
 

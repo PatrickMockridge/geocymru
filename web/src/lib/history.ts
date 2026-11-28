@@ -203,6 +203,9 @@ export interface Citation {
   accessed: string;
   quote: string;
   note: string;
+  work_id: string;
+  locator: string;
+  passage_id: string;
 }
 
 export interface HistoryThemeDetail {

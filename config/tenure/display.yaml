@@ -1,0 +1,32 @@
+display:
+  allowed_evidence: [stated, observed, curated]
+  fact_evidence: [stated, observed]
+  asset_evidence: [stated, observed, curated]
+  min_confidence: 0.9
+  asset_min_confidence: 0.8
+  require_tier_at_most: 2
+  require_tier1_for: [crown_mines_royal, mra_coal_vesting]
+  allowed_right_kinds:
+    - crown_mines_royal
+    - mra_coal_vesting
+    - freehold_minerals
+    - lease
+    - option
+    - exploration_licence
+    - mining_licence
+    - coal_licence
+  forbid_basis_prefixes: [model, rule]
+  forbid_individual_holders: true
+  require_as_of: true
+  freshness_days:
+    statutory: 3650
+    regulator: 730
+    operator_disclosure: 365
+    independent_site_list: 730
+    press: 90
+    curated: 730
+  allow_stale_display: true
+  notice:
+    ownership: >
+      Mineral ownership in England and Wales is not a single register. This is a
+      cited record of rights and status, not a definitive ownership statement.

@@ -99,6 +99,100 @@ describe('interaction reducer', () => {
     expect(transition.effects.some((effect) => effect.kind === 'flyTo')).toBe(true);
   });
 
+  it('opens a tenure record without moving the camera', () => {
+    const org = reduce(state, {
+      type: 'openOrg',
+      orgId: 'tenure:org:anglesey-mining-plc',
+    });
+    expect(org.state.focus).toEqual({
+      kind: 'org',
+      orgId: 'tenure:org:anglesey-mining-plc',
+    });
+    expect(cameraEffects({ type: 'openOrg', orgId: 'tenure:org:anglesey-mining-plc' })).toHaveLength(0);
+    const asset = reduce(state, {
+      type: 'openAsset',
+      assetId: 'tenure:asset:parys-mountain',
+    });
+    expect(asset.state.focus.kind).toBe('asset');
+    expect(cameraEffects({ type: 'openAsset', assetId: 'tenure:asset:parys-mountain' })).toHaveLength(0);
+  });
+
+  it('shows an asset with fitBounds and keeps its focus', () => {
+    const opened = reduce(state, {
+      type: 'openAsset',
+      assetId: 'tenure:asset:parys-mountain',
+    });
+    const shown = reduce(opened.state, {
+      type: 'showAssetOnMap',
+      assetId: 'tenure:asset:parys-mountain',
+      label: 'Parys Mountain',
+      siteIds: ['wls:parys-mountain-393517'],
+      bounds: [-4.36, 53.38, -4.33, 53.4],
+    });
+    expect(shown.state.focus.kind).toBe('asset');
+    expect(shown.state.highlight).toEqual({
+      kind: 'asset',
+      assetId: 'tenure:asset:parys-mountain',
+      label: 'Parys Mountain',
+      siteIds: ['wls:parys-mountain-393517'],
+    });
+    expect(shown.effects.some((effect) => effect.kind === 'fitBounds')).toBe(true);
+    expect(shown.effects.some((effect) => effect.kind === 'flyTo')).toBe(false);
+  });
+
+  it('hydrates a tenure focus through lookups and reports a missing record', () => {
+    const lookups = {
+      site: () => null,
+      unit: () => null,
+      theme: () => false,
+      entity: () => false,
+      district: () => false,
+      org: (value: string) =>
+        value === 'tenure:org:anglesey-mining-plc' ? value : null,
+      asset: () => null,
+    };
+    const hydrated = reduce(
+      state,
+      {
+        type: 'hydrate',
+        state: {
+          view: state.view,
+          filters: state.filters,
+          layers: null,
+          query: '',
+          colourBy: 'site_type',
+          precious: { kind: 'off' },
+          terrain3d: false,
+          synthesis: 'off',
+          focus: { kind: 'org', id: 'tenure:org:anglesey-mining-plc' },
+        },
+      },
+      lookups,
+    );
+    expect(hydrated.state.focus.kind).toBe('org');
+    expect(hydrated.effects).toHaveLength(0);
+    const missing = reduce(
+      state,
+      {
+        type: 'hydrate',
+        state: {
+          view: state.view,
+          filters: state.filters,
+          layers: null,
+          query: '',
+          colourBy: 'site_type',
+          precious: { kind: 'off' },
+          terrain3d: false,
+          synthesis: 'off',
+          focus: { kind: 'asset', id: 'tenure:asset:missing' },
+        },
+      },
+      lookups,
+    );
+    expect(missing.state.focus.kind).toBe('none');
+    expect(missing.state.notice).toBeTruthy();
+  });
+
   it('shows a precious unit with fitUnit and separates overlay from focus', () => {
     const opened = reduce(state, { type: 'openUnit', unitId: 'unit:harlech-gold' });
     expect(opened.state.focus.kind).toBe('unit');

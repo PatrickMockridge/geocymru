@@ -18,7 +18,7 @@ records and source snapshot behind it.
 ## Pipeline
 
 ```
-ingest -> normalize -> resolve -> infer -> precious -> history -> build -> tiles -> publish -> validate
+ingest -> normalize -> resolve -> infer -> precious -> history -> tenure -> corpus-index -> build -> tiles -> publish -> validate
 ```
 
 - **ingest** fetches each source into `data/raw/<source>/` with a `.meta.json`
@@ -29,6 +29,11 @@ ingest -> normalize -> resolve -> infer -> precious -> history -> build -> tiles
 - **infer** builds commodity, access, depth, district and surface inference.
 - **precious** builds geology-only screening tracts, non-overlapping reporting units and Bayesian production estimates.
 - **history** builds the curated history graph from `config/history/`.
+- **tenure** builds cited mineral-rights and operating-status records from
+  `config/tenure/`; see `docs/tenure.md`.
+- **corpus-index** segments cached public-domain/open texts into page passages;
+  fetching is a separate, network-only `geocymru corpus-fetch`; see
+  `docs/corpus.md`.
 - **build** writes the DuckDB warehouse.
 - **tiles** writes PMTiles for the map.
 - **publish** writes the static contract under `web/public/data/`.
@@ -88,8 +93,10 @@ Each source is assigned a lane in `config/sources.yaml`:
 - `open` — may be published, with attribution.
 - `open_sharealike` — may be published only in a separate collection. OSM is
   never merged into the register.
-- `derived_display` — short excerpt and link only.
-- `citation` — link out; no bulk extract.
+- `derived_display` — only our derived display may be published; never raw.
+- `citation` — individual facts with attribution; no bulk extract.
+- `per_item` — rights vary by item; publish only when the item rights register
+  allows it (corpus works).
 - `no_publication` — not ingested.
 
 `geocymru validate` fails if a restricted source appears in a data file, if a
@@ -183,7 +190,9 @@ precious unit changes the panel but does not move the map or select a region.
 their combined bounds; **Show stop on map**, **Show site on map** and **Show
 precious unit on map** are the explicit camera actions. The same typed action
 algebra drives the sidebar, panels and map clicks; see
-`docs/ui-interaction.md`.
+`docs/ui-interaction.md`. The render law that turns that state into layers and
+URL state, and the single MapLibre boundary, are normative in
+`docs/rendering-standard.md`.
 
 ## Gold and silver prospectivity
 
@@ -235,4 +244,8 @@ area share or base-metal control, publishes no geological tract. See
 6. For history citations, add the work to `config/history/citations.yaml` and
    reference it from entities, relations, themes or stops. Curated history data
    does not need a `SourceRecord`.
-7. Run `make check` and inspect `reports/resolution_review.csv`.
+7. For tenure facts, add the record to `config/tenure/` and a citation; see
+   `config/tenure/README.md`.
+8. For corpus text, add the work to `config/corpus/works.yaml` with a verified
+   rights determination and citation; only PD/OGL/CC works may be indexed.
+9. Run `make check` and inspect `reports/resolution_review.csv`.

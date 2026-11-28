@@ -1,0 +1,3 @@
+evidence_ranks: [statutory, regulator, operator_disclosure, independent_site_list, press]
+producing_requires: [statutory, regulator, operator_disclosure]
+conflict_status: unknown

@@ -29,6 +29,9 @@ function citation(
     accessed: '',
     quote: '',
     note: '',
+    work_id: '',
+    locator: '',
+    passage_id: '',
   };
 }
 

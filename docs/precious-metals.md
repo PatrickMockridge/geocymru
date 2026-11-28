@@ -116,7 +116,8 @@ MCP tools: `precious_overview`, `precious_units`, `precious_unit`,
 units or parent regions. Resources: `geocymru://precious/schema`, `/units`,
 `/provinces` (index), `/assumptions`.
 
-The web map draws unit outlines and both tract layers. Deep links use
+Tenure records link precious assets to cited rights and operating status; see
+[tenure.md](tenure.md). The web map draws unit outlines and both tract layers. Deep links use
 `?unit=<slug>`; `?province=` remains an alias for the legacy IDs that have a
 unit successor. Tracts are informational popovers on the map; `?tract=` is not
 yet a focus deep link.

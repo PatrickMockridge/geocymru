@@ -4,6 +4,9 @@ reports/
 .cache/
 .env
 
+# Build output
+dist/
+
 # Python
 __pycache__/
 *.py[cod]

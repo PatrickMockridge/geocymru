@@ -1,7 +1,11 @@
 # Data licence and source terms
 
-Code is AGPL-3.0-or-later. Data is published under the licence of its source, as
-recorded per record and in `web/public/data/licences.json`.
+This document covers data only. Source code is licensed under
+AGPL-3.0-or-later; see `LICENSE` and `NOTICE`. Listing a data licence here does
+not relicense any code or any other source's data.
+
+Data is published under the licence of its source, as recorded per record and
+in `web/public/data/licences.json`.
 
 | Source | Licence | Lane | Publication |
 |---|---|---|---|
@@ -18,7 +22,18 @@ recorded per record and in `web/public/data/licences.json`.
 | Wikipedia | CC BY-SA 4.0 | derived_display | Short excerpt plus link only |
 | Disused Coal Tips in Wales | Restricted: personal viewing only | citation | **No** — link out to GOV.WALES |
 | Mindat | All rights reserved | citation | **No** — link out per site |
-| BGS 1:50k, BritPits, BGS Mineral Resources | Commercial | no_publication | **No** |
+| BGS 1:50k, full BritPits, BGS Mineral Resources | Commercial | no_publication | **No** |
+| BGS BritPits index | OGL 3.0 (index only) | derived_display | Index facts only; full fields unpublished |
+| Mining Remediation Authority | OGL 3.0 | open | Yes, with MRA attribution |
+| HM Land Registry INSPIRE | OGL 3.0 | open | Title extents only; no proprietor names |
+| HM Land Registry title register | Not open; personal data | citation | **No** bulk; cited title facts only |
+| The Crown Estate — Mines Royal | No OGL | citation | Cited rights only; no land access |
+| Companies House | Public-register reuse terms, not OGL | derived_display | Derived corporate facts only; no officers or individual PSCs |
+| NRW public register | Mixed: NRW OGL, third-party not | citation | Individual cited permits only |
+| SEC EDGAR / SEDAR+ / RNS | Public record / restricted feeds | citation | Metadata and links only |
+| Internet Archive / HathiTrust / BHL / Wikisource | Per item | per_item | Only PD/CC/OGL items; per-work rights recorded |
+| BGS Earthwise | OGL 3.0 | open | Yes, with UKRI attribution |
+| Cadw PDFs | OGL 3.0 | open | Yes, per-file third-party images excluded |
 
 ## Attribution strings
 
@@ -33,3 +48,7 @@ recorded per record and in `web/public/data/licences.json`.
 - Prospectivity geometry: `Contains British Geological Survey materials © UKRI 2026; GeoCymru synthesis CC BY 4.0`
 - Commons images: per-file attribution as recorded in `history/graph.json` and
   the theme/entity panels; no NC/ND or fair-use files.
+- Mining Remediation Authority: `Contains Mining Remediation Authority data © Crown copyright and database right 2026`
+- Companies House: `Contains Companies House data`
+- Corpus works: the per-work licence and attribution in `corpus/works.json` and
+  the passage view; OCR text is labelled as OCR.

@@ -9,6 +9,7 @@ import yaml
 from shapely import wkt
 
 from geocymru.history.models import THEME_LENSES, THEME_SUBJECTS
+from geocymru.publish.publish import published_licenses
 from geocymru.settings import (
     CONFIG_DIR,
     NORMALIZED_DIR,
@@ -17,6 +18,7 @@ from geocymru.settings import (
 )
 
 FORBIDDEN = ("coal_tips", "mindat", "bgs_premium")
+LAYER_KINDS = {"fill", "line", "vector", "image", "raster", "circle"}
 
 
 def _expected() -> dict:
@@ -27,11 +29,16 @@ def _expected() -> dict:
 def check_counts() -> list[str]:
     errors: list[str] = []
     for source_id, spec in _expected().items():
-        path = NORMALIZED_DIR / f"src_{source_id}.parquet"
+        table = spec.get("table") or spec.get("path") or f"src_{source_id}.parquet"
+        path = NORMALIZED_DIR / table
         if not path.exists():
+            if not spec.get("required", True):
+                continue
             errors.append(f"{source_id}: normalised table missing")
             continue
         count = pl.read_parquet(path).height
+        if count == 0 and spec.get("allow_empty"):
+            continue
         expected = spec["records"]
         if spec.get("exact"):
             if count != expected:
@@ -686,6 +693,53 @@ def check_licences() -> list[str]:
             meta = payload.get(key)
             if meta and meta.get("published"):
                 errors.append(f"{key}: restricted source marked published")
+    datapackage = WEB_DATA_DIR / "datapackage.json"
+    if not datapackage.exists():
+        errors.append("datapackage.json missing")
+    else:
+        package = json.loads(datapackage.read_text(encoding="utf-8"))
+        sources = yaml.safe_load(
+            (CONFIG_DIR / "sources.yaml").read_text(encoding="utf-8")
+        )["sources"]
+        expected = {item["name"] for item in published_licenses(sources)}
+        listed = {item.get("name") for item in package.get("licenses", [])}
+        missing = sorted(expected - listed)
+        if missing:
+            errors.append(f"datapackage.json: missing licences {', '.join(missing)}")
+        forbidden = {"restricted", "commercial", "all-rights-reserved"} & listed
+        if forbidden:
+            errors.append(
+                f"datapackage.json: restricted licences listed {', '.join(sorted(forbidden))}"
+            )
+    return errors
+
+
+def check_layers() -> list[str]:
+    """The layer contract is closed and matches the generated projection."""
+    errors: list[str] = []
+    path = CONFIG_DIR / "layers.yaml"
+    try:
+        layers = yaml.safe_load(path.read_text(encoding="utf-8"))["layers"]
+    except (OSError, KeyError, TypeError, yaml.YAMLError) as exc:
+        return [f"layers.yaml unreadable: {exc}"]
+    ids: list[str] = []
+    for layer in layers:
+        layer_id = layer.get("id")
+        if not layer_id:
+            errors.append("layers: entry missing id")
+            continue
+        if layer_id in ids:
+            errors.append(f"layers: duplicate id {layer_id}")
+        ids.append(layer_id)
+        kind = layer.get("kind")
+        if kind not in LAYER_KINDS:
+            errors.append(f"layers: {layer_id} has unknown kind {kind!r}")
+    published = WEB_DATA_DIR / "layers.json"
+    if published.exists() and not errors:
+        payload = json.loads(published.read_text(encoding="utf-8"))
+        projected = [layer.get("id") for layer in payload.get("layers", [])]
+        if projected != ids:
+            errors.append("layers.json is stale: run `uv run geocymru publish`")
     return errors
 
 
@@ -875,16 +929,97 @@ def check_precious_coverage() -> list[str]:
     return errors[:100]
 
 
+def check_rivers() -> list[str]:
+    errors: list[str] = []
+    raw_path = NORMALIZED_DIR / "src_wfd_rivers.parquet"
+    path = NORMALIZED_DIR / "wfd_rivers.parquet"
+    if not raw_path.exists() or not path.exists():
+        errors.append("rivers: normalised tables missing")
+        return errors
+    raw = pl.read_parquet(raw_path)
+    rivers = pl.read_parquet(path)
+    if raw.height == 0 or rivers.height == 0:
+        errors.append("rivers: empty table")
+        return errors
+    if rivers["river_id"].n_unique() != rivers.height:
+        errors.append("rivers: duplicate river ids")
+    if rivers.filter(pl.col("wb_type").str.to_lowercase() != "river").height:
+        errors.append("rivers: non-river waterbody in the river table")
+    if rivers.filter(pl.col("length_km") <= 0).height:
+        errors.append("rivers: non-positive length")
+    invalid_area = rivers.filter(
+        pl.col("upstream_area_km2").is_not_null() & (pl.col("upstream_area_km2") <= 0)
+    )
+    if invalid_area.height:
+        errors.append("rivers: non-positive catchment area")
+    for row in rivers.head(100).to_dicts():
+        geometry = wkt.loads(row["geom_wkt"])
+        min_lon, min_lat, max_lon, max_lat = geometry.bounds
+        if not _inside_wales(min_lon, min_lat) or not _inside_wales(max_lon, max_lat):
+            errors.append("rivers: geometry outside Wales")
+            break
+    return errors[:50]
+
+
+def check_terrain_products() -> list[str]:
+    errors: list[str] = []
+    for name in ("hillshade_tiles", "hypsometric_tiles", "terrain_rgb_tiles"):
+        directory = NORMALIZED_DIR / name
+        meta_path = NORMALIZED_DIR / f"{name}.json"
+        if not directory.exists() or not meta_path.exists():
+            errors.append(f"terrain: {name} missing")
+            continue
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        tiles = list(directory.glob("*/*/*.png"))
+        if not tiles:
+            errors.append(f"terrain: {name} has no tiles")
+        if int(meta.get("tiles", 0)) != len(tiles):
+            errors.append(f"terrain: {name} tile count {meta.get('tiles')} != {len(tiles)}")
+    rgb_meta = NORMALIZED_DIR / "terrain_rgb_tiles.json"
+    if rgb_meta.exists():
+        meta = json.loads(rgb_meta.read_text(encoding="utf-8"))
+        if meta.get("encoding") != "mapbox":
+            errors.append("terrain: terrain_rgb encoding must be mapbox")
+
+    contours_path = NORMALIZED_DIR / "terrain_contours.parquet"
+    if contours_path.exists():
+        frame = pl.read_parquet(contours_path)
+        if frame.height == 0:
+            errors.append("terrain: no contours")
+        levels = set(frame["level_m"].to_list())
+        for level in levels:
+            if float(level) % 50.0 != 0.0:
+                errors.append(f"terrain: contour level {level} is not a 50 m interval")
+                break
+        indexed = frame.filter(pl.col("index_contour"))
+        for level in indexed["level_m"].unique().to_list():
+            if float(level) % 250.0 != 0.0:
+                errors.append(f"terrain: index contour at {level} is not a 250 m interval")
+                break
+        if frame["contour_id"].n_unique() != frame.height:
+            errors.append("terrain: duplicate contour ids")
+        for row in frame.head(500).to_dicts():
+            geometry = wkt.loads(row["geom_wkt"])
+            min_lon, min_lat, max_lon, max_lat = geometry.bounds
+            if not _inside_wales(min_lon, min_lat) or not _inside_wales(max_lon, max_lat):
+                errors.append("terrain: contour outside Wales")
+                break
+    return errors[:50]
+
+
 def run_all() -> list[str]:
     errors: list[str] = []
     errors.extend(check_counts())
     errors.extend(check_provenance())
     errors.extend(check_geometry())
     errors.extend(check_licences())
+    errors.extend(check_layers())
     errors.extend(check_inference_coverage())
     errors.extend(check_basis())
     errors.extend(check_separation())
     errors.extend(check_terrain_sanity())
+    errors.extend(check_terrain_products())
+    errors.extend(check_rivers())
     errors.extend(check_districts())
     errors.extend(check_history_ids())
     errors.extend(check_history_endpoints())
@@ -899,4 +1034,9 @@ def run_all() -> list[str]:
     errors.extend(check_precious_confidence())
     errors.extend(check_precious_citations())
     errors.extend(check_precious_coverage())
+    from geocymru.validate.corpus import run_corpus_checks
+    from geocymru.validate.tenure import run_tenure_checks
+
+    errors.extend(run_tenure_checks())
+    errors.extend(run_corpus_checks())
     return errors

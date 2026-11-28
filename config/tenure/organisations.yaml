@@ -1,0 +1,123 @@
+organisations:
+  - id: "tenure:org:anglesey-mining-plc"
+    label: Anglesey Mining plc
+    aliases: [Anglesey Mining]
+    kind: company
+    company_number: "01879499"
+    jurisdiction: England and Wales
+    company_status: active
+    sic_codes: ["0710"]
+    citation_ids: [cite-companies-house-anglesey-mining, cite-anglesey-mining-2026-annual-report]
+    evidence_class: stated
+    confidence: 0.95
+    basis: "source:companies_house:profile"
+    as_of: "2026-11-20"
+    review_status: reviewed
+    display: true
+
+  - id: "tenure:org:arkadian-strategic-metals-plc"
+    label: Arkadian Strategic Metals plc
+    aliases: [Alba Mineral Resources plc, Alba Mineral Resources]
+    kind: company
+    jurisdiction: England and Wales
+    company_status: active
+    sic_codes: ["0710"]
+    citation_ids: [cite-arkadian-rns-2026-05-20, cite-arkadian-rns-2026-06-16]
+    evidence_class: stated
+    confidence: 0.95
+    basis: "source:rns:change_of_name"
+    as_of: "2026-06-16"
+    review_status: reviewed
+    display: true
+
+  - id: "tenure:org:energybuild-mining-ltd"
+    label: Energybuild Mining Ltd
+    aliases: [Energybuild]
+    kind: company
+    company_number: "04934085"
+    jurisdiction: England and Wales
+    company_status: active
+    citation_ids: [cite-companies-house-energybuild, cite-coal-action-network-v-welsh-ministers-2024]
+    evidence_class: stated
+    confidence: 0.95
+    basis: "source:companies_house:profile"
+    as_of: "2026-11-20"
+    review_status: reviewed
+    display: true
+
+  - id: "tenure:org:breedon-group-plc"
+    label: Breedon Group plc
+    aliases: [Welsh Slate, Breedon]
+    kind: company
+    jurisdiction: England and Wales
+    company_status: active
+    citation_ids: [cite-welsh-slate-2026-penrhyn]
+    evidence_class: stated
+    confidence: 0.85
+    basis: "source:welsh_slate:operator_news"
+    as_of: "2026-07-20"
+    review_status: reviewed
+    display: true
+
+  - id: "tenure:org:mining-remediation-authority"
+    label: Mining Remediation Authority
+    aliases: [Coal Authority]
+    kind: public_body
+    jurisdiction: England and Wales
+    citation_ids: [cite-mra-coal-licence-areas, cite-coal-industry-act-1994]
+    evidence_class: stated
+    confidence: 0.95
+    basis: "source:mra:statutory_role"
+    as_of: "2026-11-28"
+    review_status: reviewed
+    display: true
+
+  - id: "tenure:org:crown-estate"
+    label: The Crown Estate
+    kind: crown
+    history_entity_id: "hist:organisation:crown-estate"
+    jurisdiction: England, Wales and Northern Ireland
+    citation_ids: [cite-crown-estate-mines-royal]
+    evidence_class: stated
+    confidence: 0.95
+    basis: "source:crown_estate:mines_royal"
+    as_of: "2026-11-28"
+    review_status: reviewed
+    display: true
+
+  - id: "tenure:org:national-trust"
+    label: National Trust
+    kind: charity
+    jurisdiction: England and Wales
+    citation_ids: [cite-national-trust-dolaucothi]
+    evidence_class: stated
+    confidence: 0.9
+    basis: "source:national_trust:visitor_record"
+    as_of: "2026-11-28"
+    review_status: reviewed
+    display: true
+
+  - id: "tenure:org:natural-resources-wales"
+    label: Natural Resources Wales
+    kind: public_body
+    jurisdiction: Wales
+    citation_ids: [cite-nrw-metal-mine-programme-paper, cite-nrw-aberpergwm-permit]
+    evidence_class: stated
+    confidence: 0.95
+    basis: "source:nrw:programme"
+    as_of: "2026-11-28"
+    review_status: reviewed
+    display: true
+
+  - id: "tenure:org:amgueddfa-cymru"
+    label: Amgueddfa Cymru
+    aliases: [National Museum Wales, National Slate Museum]
+    kind: public_body
+    jurisdiction: Wales
+    citation_ids: [cite-national-slate-museum-dinorwic]
+    evidence_class: stated
+    confidence: 0.9
+    basis: "source:museum:visitor_record"
+    as_of: "2026-11-28"
+    review_status: reviewed
+    display: true

@@ -1,0 +1,282 @@
+events:
+  - id: "tenure:event:parys-mountain:2026-10-01:1"
+    asset_id: "tenure:asset:parys-mountain"
+    dimension: operational
+    status: development
+    status_detail: Pre-production development; no restart and no commercial production.
+    event_from: {start_year: 2026, start_iso: "2026-10-01", precision: day, display: "1 October 2026"}
+    announced: "2026-10-01"
+    evidence_rank: operator_disclosure
+    citation_ids: [cite-anglesey-mining-2026-progress, cite-anglesey-mining-2026-annual-report]
+    evidence_class: stated
+    confidence: 0.95
+    basis: "source:anglesey_mining:progress_2026"
+    as_of: "2026-11-28"
+    display: true
+    note: The 2021 PEA remains the only economic study; technical studies are ongoing.
+
+  - id: "tenure:event:clogau:2026-06-16:1"
+    asset_id: "tenure:asset:clogau"
+    dimension: operational
+    status: development
+    status_detail: Underground development and pilot plant; no commercial gold production.
+    event_from: {start_year: 2026, start_iso: "2026-06-16", precision: day, display: "16 June 2026"}
+    announced: "2026-06-16"
+    evidence_rank: operator_disclosure
+    citation_ids: [cite-arkadian-rns-2026-06-16, cite-arkadian-rns-2026-05-20]
+    evidence_class: stated
+    confidence: 0.95
+    basis: "source:rns:operational_update_2026_06_16"
+    as_of: "2026-11-28"
+    display: true
+    note: Economic gold grades had not yet been intersected at the date of the update.
+
+  - id: "tenure:event:aberpergwm:2026-01-01:1"
+    asset_id: "tenure:asset:aberpergwm"
+    dimension: operational
+    status: producing
+    status_detail: Active underground anthracite mine with a current environmental permit.
+    event_from: {start_year: 2026, precision: year, display: "2026"}
+    announced: "2026-01-01"
+    evidence_rank: regulator
+    citation_ids: [cite-nrw-aberpergwm-permit, cite-coal-action-network-v-welsh-ministers-2024]
+    evidence_class: stated
+    confidence: 0.9
+    basis: "source:nrw:permit_and_licence_record"
+    as_of: "2026-11-28"
+    display: true
+    note: >
+      The permit establishes a live regulated site, not production on its own;
+      the operator and licence history are recorded in the 2024 judgment.
+
+  - id: "tenure:event:dolaucothi:1938-01-01:1"
+    asset_id: "tenure:asset:dolaucothi"
+    dimension: operational
+    status: closed
+    status_detail: Mine closed; no mineral production.
+    event_from: {start_year: 1938, precision: year, display: "1938"}
+    announced: "1938-01-01"
+    evidence_rank: independent_site_list
+    citation_ids: [cite-national-trust-dolaucothi]
+    evidence_class: stated
+    confidence: 0.9
+    basis: "source:national_trust:visitor_record"
+    as_of: "2026-11-28"
+    display: false
+    note: General reference only; a tier-1/2 record is still needed for display.
+
+  - id: "tenure:event:dolaucothi:2026-01-01:2"
+    asset_id: "tenure:asset:dolaucothi"
+    dimension: use
+    status: heritage_attraction
+    status_detail: Guided underground tours run by the National Trust.
+    event_from: {start_year: 2026, precision: year, display: "2026"}
+    announced: "2026-01-01"
+    evidence_rank: independent_site_list
+    citation_ids: [cite-national-trust-dolaucothi]
+    evidence_class: stated
+    confidence: 0.9
+    basis: "source:national_trust:visitor_record"
+    as_of: "2026-11-28"
+    display: false
+    note: General reference only; a tier-1/2 record is still needed for display.
+
+  - id: "tenure:event:penrhyn:2026-07-20:1"
+    asset_id: "tenure:asset:penrhyn"
+    dimension: operational
+    status: producing
+    status_detail: Working slate quarry; new saw line commissioned.
+    event_from: {start_year: 2026, start_iso: "2026-07-20", precision: day, display: "20 July 2026"}
+    announced: "2026-07-20"
+    evidence_rank: operator_disclosure
+    citation_ids: [cite-welsh-slate-2026-penrhyn]
+    evidence_class: stated
+    confidence: 0.85
+    basis: "source:welsh_slate:operator_news"
+    as_of: "2026-11-28"
+    display: false
+    note: Operator news is tier 3; a tier-1/2 record is needed before display.
+
+  - id: "tenure:event:dinorwic:1969-01-01:1"
+    asset_id: "tenure:asset:dinorwic"
+    dimension: operational
+    status: closed
+    status_detail: Quarry closed; no slate production.
+    event_from: {start_year: 1969, precision: year, display: "1969"}
+    announced: "1969-01-01"
+    evidence_rank: independent_site_list
+    citation_ids: [cite-unesco-slate-landscape-2019]
+    evidence_class: stated
+    confidence: 0.9
+    basis: "source:unesco:slate_landscape"
+    as_of: "2026-11-28"
+    display: true
+    note: The power station on part of the site is a separate use and operator.
+
+  - id: "tenure:event:dinorwic:2026-01-01:2"
+    asset_id: "tenure:asset:dinorwic"
+    dimension: use
+    status: museum
+    status_detail: National Slate Museum on part of the former quarry.
+    event_from: {start_year: 2026, precision: year, display: "2026"}
+    announced: "2026-01-01"
+    evidence_rank: independent_site_list
+    citation_ids: [cite-unesco-slate-landscape-2019, cite-national-slate-museum-dinorwic]
+    evidence_class: stated
+    confidence: 0.9
+    basis: "source:museum:visitor_record"
+    as_of: "2026-11-28"
+    display: true
+    note: Museum opening arrangements can change; this records the after-use, not opening hours.
+
+  - id: "tenure:event:great-orme:2026-01-01:1"
+    asset_id: "tenure:asset:great-orme"
+    dimension: operational
+    status: closed
+    status_detail: Ancient copper mine; no mineral production.
+    event_from: {precision: unknown, display: "Ancient"}
+    announced: "2026-01-01"
+    evidence_rank: independent_site_list
+    citation_ids: [cite-visit-wales-great-orme]
+    evidence_class: stated
+    confidence: 0.85
+    basis: "source:visit_wales:visitor_record"
+    as_of: "2026-11-28"
+    display: false
+    note: General reference only; a tier-1/2 record is needed before display.
+
+  - id: "tenure:event:great-orme:2026-01-01:2"
+    asset_id: "tenure:asset:great-orme"
+    dimension: use
+    status: heritage_attraction
+    status_detail: Seasonal visitor attraction.
+    event_from: {start_year: 2026, precision: year, display: "2026"}
+    announced: "2026-01-01"
+    evidence_rank: independent_site_list
+    citation_ids: [cite-visit-wales-great-orme]
+    evidence_class: stated
+    confidence: 0.85
+    basis: "source:visit_wales:visitor_record"
+    as_of: "2026-11-28"
+    display: false
+    note: General reference only; a tier-1/2 record is needed before display.
+
+  - id: "tenure:event:dylife:1920-01-01:1"
+    asset_id: "tenure:asset:dylife"
+    dimension: operational
+    status: closed
+    status_detail: Mine abandoned in the late 1920s.
+    event_from: {start_year: 1920, end_year: 1930, precision: range, circa: true, display: "c. 1920s"}
+    announced: "1920-01-01"
+    evidence_rank: independent_site_list
+    citation_ids: [cite-nrw-dylife-boards-2024]
+    evidence_class: stated
+    confidence: 0.9
+    basis: "source:nrw:dylife_boards"
+    as_of: "2026-11-28"
+    display: true
+
+  - id: "tenure:event:dylife:2024-02-28:2"
+    asset_id: "tenure:asset:dylife"
+    dimension: regulatory
+    status: remediation
+    status_detail: Ongoing mine-water pollution remediation.
+    event_from: {start_year: 2024, start_iso: "2024-02-28", precision: day, display: "28 February 2024"}
+    announced: "2024-02-28"
+    evidence_rank: regulator
+    citation_ids: [cite-nrw-dylife-boards-2024]
+    evidence_class: stated
+    confidence: 0.9
+    basis: "source:nrw:dylife_boards"
+    as_of: "2026-11-28"
+    display: true
+
+  - id: "tenure:event:nantymwyn:1920-01-01:1"
+    asset_id: "tenure:asset:nantymwyn"
+    dimension: operational
+    status: closed
+    status_detail: Lead mine abandoned; no mineral production.
+    event_from: {precision: unknown, display: "Abandoned"}
+    announced: "1920-01-01"
+    evidence_rank: independent_site_list
+    citation_ids: [cite-nrw-nantymwyn-newsletter-2023]
+    evidence_class: stated
+    confidence: 0.9
+    basis: "source:nrw:nantymwyn_newsletter"
+    as_of: "2026-11-28"
+    display: true
+
+  - id: "tenure:event:nantymwyn:2023-11-27:2"
+    asset_id: "tenure:asset:nantymwyn"
+    dimension: regulatory
+    status: remediation
+    status_detail: Monitoring, option studies and erosion-control works.
+    event_from: {start_year: 2023, start_iso: "2023-11-27", precision: day, display: "27 November 2023"}
+    announced: "2023-11-27"
+    evidence_rank: regulator
+    citation_ids: [cite-nrw-nantymwyn-newsletter-2023]
+    evidence_class: stated
+    confidence: 0.9
+    basis: "source:nrw:nantymwyn_newsletter"
+    as_of: "2026-11-28"
+    display: true
+
+  - id: "tenure:event:cwmystwyth:1920-01-01:1"
+    asset_id: "tenure:asset:cwmystwyth"
+    dimension: operational
+    status: closed
+    status_detail: Lead-zinc mine abandoned; no mineral production.
+    event_from: {precision: unknown, display: "Abandoned"}
+    announced: "1920-01-01"
+    evidence_rank: independent_site_list
+    citation_ids: [cite-nrw-metal-mine-programme-paper]
+    evidence_class: stated
+    confidence: 0.9
+    basis: "source:nrw:metal_mine_programme"
+    as_of: "2026-11-28"
+    display: true
+
+  - id: "tenure:event:cwmystwyth:2023-01-01:2"
+    asset_id: "tenure:asset:cwmystwyth"
+    dimension: regulatory
+    status: remediation
+    status_detail: Metal-mine pollution-reduction works and monitoring.
+    event_from: {start_year: 2023, precision: year, display: "2023"}
+    announced: "2023-01-01"
+    evidence_rank: regulator
+    citation_ids: [cite-nrw-metal-mine-programme-paper]
+    evidence_class: stated
+    confidence: 0.9
+    basis: "source:nrw:metal_mine_programme"
+    as_of: "2026-11-28"
+    display: true
+
+  - id: "tenure:event:van:1921-01-01:1"
+    asset_id: "tenure:asset:van"
+    dimension: operational
+    status: closed
+    status_detail: Mine closed in 1921; no mineral production.
+    event_from: {start_year: 1921, precision: year, display: "1921"}
+    announced: "1921-01-01"
+    evidence_rank: independent_site_list
+    citation_ids: [cite-nrw-metal-mine-programme-paper]
+    evidence_class: stated
+    confidence: 0.9
+    basis: "source:nrw:metal_mine_programme"
+    as_of: "2026-11-28"
+    display: true
+
+  - id: "tenure:event:van:2023-01-01:2"
+    asset_id: "tenure:asset:van"
+    dimension: regulatory
+    status: remediation
+    status_detail: Metal-mine pollution-reduction works and monitoring.
+    event_from: {start_year: 2023, precision: year, display: "2023"}
+    announced: "2023-01-01"
+    evidence_rank: regulator
+    citation_ids: [cite-nrw-metal-mine-programme-paper]
+    evidence_class: stated
+    confidence: 0.9
+    basis: "source:nrw:metal_mine_programme"
+    as_of: "2026-11-28"
+    display: true
