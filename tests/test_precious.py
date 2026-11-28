@@ -36,11 +36,9 @@ def test_estimate_outputs_if_built():
         ~((pl.col("p10_oz") <= pl.col("p50_oz")) & (pl.col("p50_oz") <= pl.col("p90_oz")))
     ).height
     assert not frame.filter(pl.col("p50_oz") < pl.col("recorded_oz")).height
-    units = frame.filter(
-        (pl.col("scope") == "accounting_unit") & (pl.col("total_tier") != "scenario")
-    )
-    assert units["accounting_unit"].n_unique() == units.height
-    assert frame.filter(pl.col("scope") == "wales").height >= 1
+    units = frame.filter((pl.col("scope") == "unit") & (pl.col("tier") != "scenario"))
+    assert units["unit_id"].n_unique() == units.height
+    assert frame.filter(pl.col("scope") == "parent_record").height >= 1
 
 
 def test_size_classes():

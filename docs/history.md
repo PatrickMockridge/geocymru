@@ -78,10 +78,27 @@ Dates carry a precision (`day`, `year`, `decade`, `century`, `range`, `circa`,
 `unknown`). Negative years are BCE. `circa` display strings begin “c.”.
 
 `config/history/citations.yaml` is the bibliography. Every entity, relation,
-theme and stop cites at least one record; every theme cites at least two. The
-graph does not republish Wikipedia article text. Wikipedia is a citation/link
-out. Wikidata facts are CC0 and may be used for labels, aliases, dates,
-coordinates and sitelinks.
+theme and stop cites at least one record; every theme cites at least two.
+Citations carry a `tier` and a `scope`:
+
+- tier 1 — foundational: national surveys, statutory/inquiry records, scholarly
+  syntheses and official heritage records.
+- tier 2 — specialist: peer-reviewed or technical studies, catalogues and
+  site/regional histories.
+- tier 3 — general reference: encyclopedia, news, museum and tourism pages.
+  Supporting only; never the sole basis for a curated claim.
+
+Every entity, relation, stop, site link and thematic rule must cite at least one
+tier-1/2 source, and every theme needs a national or regional tier-1 anchor.
+Structural district context, generated commodity provenance and image metadata
+are exempt. Published citations are ordered tier → national/regional/site →
+year → id. The full evaluation is in
+[history-sources.md](history-sources.md); quality audit rows are written to
+`reports/history_source_quality.csv`.
+
+The graph does not republish Wikipedia article text. Wikipedia is a citation and
+link out. Wikidata facts are CC0 and may be used for labels, aliases, dates,
+coordinates and sitelinks, but remain tier 3 for narrative claims.
 
 Images are Wikimedia Commons files chosen by P18 or an explicit curated file.
 The build fetches per-file licence metadata and accepts only public domain, CC0,
@@ -114,5 +131,13 @@ uv run geocymru validate
 ```
 
 Outputs are under `data/normalized/history_*.parquet`,
-`data/normalized/site_history.parquet`, `reports/history_*.csv` and
-`web/public/data/history/`.
+`data/normalized/site_history.parquet`, `reports/history_*.csv` (including
+`history_source_quality.csv`) and `web/public/data/history/`.
+
+## Browsing versus geography
+
+Selecting a theme, stop, entity, site or precious unit changes the panel only.
+It does not move the map or select a region. Each stop, documented site and
+precious unit has an explicit **Show on map** or **Locate** action; only that
+action flies the map and draws a focus overlay. Deep links with `?theme=` or
+`?stop=` restore the panel at the current map view.

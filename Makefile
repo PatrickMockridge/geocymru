@@ -22,6 +22,7 @@ data: sync
 	uv run geocymru normalize
 	uv run geocymru geology
 	uv run geocymru designations
+	uv run geocymru catchments
 	uv run geocymru nmrw
 	uv run geocymru resolve
 	uv run geocymru lidar

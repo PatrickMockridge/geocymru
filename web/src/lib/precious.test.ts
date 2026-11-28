@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { formatInterval, formatOz, preciousSlug } from './precious';
 
 describe('precious helpers', () => {
-  it('uses the province slug in the URL', () => {
-    expect(preciousSlug('prov:dolgellau-gold-belt')).toBe('dolgellau-gold-belt');
+  it('uses the reporting-unit slug in the URL', () => {
+    expect(preciousSlug('unit:dolgellau-gold-belt')).toBe('dolgellau-gold-belt');
     expect(preciousSlug('dolgellau-gold-belt')).toBe('dolgellau-gold-belt');
   });
 

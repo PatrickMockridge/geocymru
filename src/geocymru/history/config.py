@@ -8,6 +8,8 @@ import yaml
 
 from geocymru.history.dates import validate_date
 from geocymru.history.models import (
+    CITATION_SCOPES,
+    CITATION_TIERS,
     HISTORY_KINDS,
     PREDICATES,
     THEME_KINDS,
@@ -64,6 +66,7 @@ def validate_config(
 ) -> list[str]:
     errors: list[str] = []
     citations, entities, themes = _known_ids(config)
+    citations_by_id = {citation.id: citation for citation in config.citations}
 
     def check_citations(ids: list[str], label: str, minimum: int = 1) -> None:
         if len(ids) < minimum:
@@ -71,6 +74,32 @@ def validate_config(
         for citation_id in ids:
             if citation_id not in citations:
                 errors.append(f"{label}: unknown citation {citation_id!r}")
+
+    def check_citation_strength(
+        ids: list[str],
+        label: str,
+        *,
+        require_tier1: bool = False,
+        require_broad_tier1: bool = False,
+    ) -> None:
+        known = [
+            citations_by_id[citation_id]
+            for citation_id in ids
+            if citation_id in citations_by_id
+        ]
+        if not known:
+            return
+        if not any(citation.tier in (1, 2) for citation in known):
+            errors.append(f"{label}: needs at least one tier-1 or tier-2 citation")
+        if require_tier1 and not any(citation.tier == 1 for citation in known):
+            errors.append(f"{label}: needs at least one tier-1 citation")
+        if require_broad_tier1 and not any(
+            citation.tier == 1 and citation.scope in ("national", "regional")
+            for citation in known
+        ):
+            errors.append(
+                f"{label}: needs at least one national or regional tier-1 citation"
+            )
 
     def check_node(node_id: str, label: str) -> None:
         if node_id in entities or node_id in themes:
@@ -99,6 +128,10 @@ def validate_config(
             errors.append(f"{citation.id}: citation needs a title")
         if not (citation.url or citation.doi or citation.isbn):
             errors.append(f"{citation.id}: citation needs a URL, DOI or ISBN")
+        if citation.tier not in CITATION_TIERS:
+            errors.append(f"{citation.id}: unknown citation tier {citation.tier!r}")
+        if citation.scope not in CITATION_SCOPES:
+            errors.append(f"{citation.id}: unknown citation scope {citation.scope!r}")
 
     entity_ids = [entity.id for entity in config.entities]
     if len(entity_ids) != len(set(entity_ids)):
@@ -110,6 +143,7 @@ def validate_config(
         if entity.kind not in HISTORY_KINDS:
             errors.append(f"{entity.id}: unknown kind {entity.kind!r}")
         check_citations(entity.citation_ids, entity.id)
+        check_citation_strength(entity.citation_ids, entity.id)
         if entity.dates:
             errors.extend(validate_date(entity.dates, entity.id))
         if entity.wikidata_qid and not entity.wikidata_qid.startswith("Q"):
@@ -126,6 +160,12 @@ def validate_config(
         if theme.theme_kind not in THEME_KINDS:
             errors.append(f"{theme.id}: unknown theme_kind {theme.theme_kind!r}")
         check_citations(theme.citation_ids, theme.id, minimum=2)
+        check_citation_strength(
+            theme.citation_ids,
+            theme.id,
+            require_tier1=True,
+            require_broad_tier1=True,
+        )
         if theme.period:
             errors.extend(validate_date(theme.period, theme.id))
         if not theme.stops:
@@ -139,6 +179,7 @@ def validate_config(
             label = f"{theme.id}/{stop.id}"
             check_node(stop.node_id, label)
             check_citations(stop.citation_ids, label)
+            check_citation_strength(stop.citation_ids, label)
             if not stop.text:
                 errors.append(f"{label}: stop has no text")
             for site_id in stop.site_ids:
@@ -155,6 +196,7 @@ def validate_config(
         check_node(relation.subject, label)
         check_node(relation.object, label)
         check_citations(relation.citation_ids, label)
+        check_citation_strength(relation.citation_ids, label)
         if not relation.basis:
             errors.append(f"{label}: documented relation needs a basis")
         if not (0.0 <= relation.confidence <= 1.0):
@@ -178,6 +220,7 @@ def validate_config(
         if link.relation not in PREDICATES:
             errors.append(f"{label}: unknown predicate {link.relation!r}")
         check_citations(link.citation_ids, label)
+        check_citation_strength(link.citation_ids, label)
         if not (0.0 <= link.confidence <= 1.0):
             errors.append(f"{label}: confidence outside 0..1")
 
@@ -199,6 +242,7 @@ def validate_config(
         if not (0.0 <= rule.confidence <= 0.85):
             errors.append(f"{label}: thematic confidence must be 0..0.85")
         check_citations(rule.citation_ids, label)
+        check_citation_strength(rule.citation_ids, label)
 
     return errors
 

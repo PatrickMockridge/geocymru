@@ -10,8 +10,28 @@ from geocymru.history.models import (
     SiteLink,
     SiteRef,
     ThemeRule,
+    ThemeSpec,
+    ThemeStop,
 )
+from geocymru.history.quality import audit_rows, citation_sort_key, citation_summary
 from geocymru.history.wikidata import _time_value, licence_allowed
+
+
+def _citation(
+    citation_id: str,
+    *,
+    tier: int,
+    scope: str = "national",
+    year: int | None = None,
+) -> Citation:
+    return Citation(
+        id=citation_id,
+        tier=tier,  # type: ignore[arg-type]
+        scope=scope,  # type: ignore[arg-type]
+        title=citation_id,
+        url="https://example.com",
+        year=year,
+    )
 
 
 def test_curated_config_is_valid():
@@ -25,10 +45,15 @@ def test_curated_config_is_valid():
         "period",
         "thread",
     }
+    rows = audit_rows(config)
+    assert rows
+    assert all(row.status == "strong" for row in rows)
 
 
 def test_config_rejects_duplicate_ids_and_missing_citations():
-    citation = Citation(id="cite-x", title="Example", url="https://example.com")
+    citation = Citation(
+        id="cite-x", tier=1, scope="national", title="Example", url="https://example.com"
+    )
     entity = HistoryEntity(
         id="hist:person:example",
         kind="person",
@@ -47,8 +72,104 @@ def test_config_rejects_duplicate_ids_and_missing_citations():
     assert any("needs at least 1 citation" in error for error in errors)
 
 
+def test_general_only_entity_fails_source_quality():
+    general = _citation("cite-general", tier=3)
+    entity = HistoryEntity(
+        id="hist:person:example",
+        kind="person",
+        label="Example",
+        citation_ids=["cite-general"],
+    )
+    errors = validate_config(HistoryConfig(citations=[general], entities=[entity]))
+    assert any("needs at least one tier-1 or tier-2 citation" in error for error in errors)
+
+
+def test_theme_requires_broad_tier1():
+    specialist = _citation("cite-specialist", tier=2, scope="regional")
+    general = _citation("cite-general", tier=3)
+    entity = HistoryEntity(
+        id="hist:person:example",
+        kind="person",
+        label="Example",
+        citation_ids=["cite-specialist"],
+    )
+    stop = ThemeStop(
+        id="s",
+        title="Stop",
+        node_id="hist:person:example",
+        text=["Text"],
+        citation_ids=["cite-specialist"],
+    )
+    theme = ThemeSpec(
+        id="hist:theme:x",
+        title="X",
+        theme_kind="resource",
+        group="G",
+        summary="S",
+        citation_ids=["cite-specialist", "cite-general"],
+        stops=[stop],
+    )
+    errors = validate_config(
+        HistoryConfig(citations=[specialist, general], entities=[entity], themes=[theme])
+    )
+    assert any("national or regional tier-1 citation" in error for error in errors)
+
+
+def test_theme_with_broad_tier1_passes():
+    foundational = _citation("cite-foundational", tier=1, scope="national")
+    general = _citation("cite-general", tier=3)
+    entity = HistoryEntity(
+        id="hist:person:example",
+        kind="person",
+        label="Example",
+        citation_ids=["cite-foundational"],
+    )
+    stop = ThemeStop(
+        id="s",
+        title="Stop",
+        node_id="hist:person:example",
+        text=["Text"],
+        citation_ids=["cite-foundational"],
+    )
+    theme = ThemeSpec(
+        id="hist:theme:x",
+        title="X",
+        theme_kind="resource",
+        group="G",
+        summary="S",
+        citation_ids=["cite-foundational", "cite-general"],
+        stops=[stop],
+    )
+    assert (
+        validate_config(
+            HistoryConfig(
+                citations=[foundational, general], entities=[entity], themes=[theme]
+            )
+        )
+        == []
+    )
+
+
+def test_citation_quality_helpers():
+    general = _citation("general", tier=3, year=2020)
+    specialist = _citation("specialist", tier=2, scope="site", year=2000)
+    foundational = _citation("foundational", tier=1, scope="national", year=1990)
+    ordered = sorted([general, specialist, foundational], key=citation_sort_key)
+    assert ordered[0].id == "foundational"
+    summary = citation_summary(
+        ["general", "specialist", "foundational"],
+        {citation.id: citation for citation in (general, specialist, foundational)},
+    )
+    assert summary["n_tier1"] == 1
+    assert summary["n_tier2"] == 1
+    assert summary["n_tier3"] == 1
+    assert summary["has_broad_tier1"] is True
+
+
 def test_config_rejects_unknown_predicate():
-    citation = Citation(id="cite-x", title="Example", url="https://example.com")
+    citation = Citation(
+        id="cite-x", tier=1, scope="national", title="Example", url="https://example.com"
+    )
     entity = HistoryEntity(
         id="hist:person:example",
         kind="person",

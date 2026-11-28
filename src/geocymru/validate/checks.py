@@ -251,6 +251,8 @@ def check_districts() -> list[str]:
 
 
 HISTORY_KINDS = {"person", "organisation", "event", "artefact", "place"}
+CITATION_TIERS = {1, 2, 3}
+CITATION_SCOPES = {"national", "regional", "site"}
 HISTORY_PREDICATES = {
     "located_in",
     "has_resource",
@@ -448,6 +450,62 @@ def check_history_citations() -> list[str]:
     return errors[:100]
 
 
+def check_history_source_quality() -> list[str]:
+    """Enforce tier-1/2 sourcing on curated history claims."""
+    frames = _history_frames()
+    if frames is None:
+        return []
+    nodes, edges, citations, stops, site_history = frames
+    errors: list[str] = []
+    if "tier" not in citations.columns or "scope" not in citations.columns:
+        return ["history_citations: missing tier/scope; rebuild history tables"]
+
+    by_id: dict[str, tuple[int, str]] = {}
+    for row in citations.to_dicts():
+        tier = row.get("tier")
+        scope = row.get("scope")
+        citation_id = row["citation_id"]
+        if tier not in CITATION_TIERS:
+            errors.append(f"{citation_id}: unknown citation tier {tier!r}")
+        if scope not in CITATION_SCOPES:
+            errors.append(f"{citation_id}: unknown citation scope {scope!r}")
+        if tier in CITATION_TIERS and scope in CITATION_SCOPES:
+            by_id[citation_id] = (tier, scope)
+
+    def check(label: str, ids: list[str], *, require_broad_tier1: bool = False) -> None:
+        known = [by_id[citation_id] for citation_id in ids if citation_id in by_id]
+        if not known:
+            errors.append(f"{label}: no citations")
+            return
+        if not any(tier in (1, 2) for tier, _scope in known):
+            errors.append(f"{label}: needs at least one tier-1 or tier-2 citation")
+        if require_broad_tier1 and not any(
+            tier == 1 and scope in ("national", "regional") for tier, scope in known
+        ):
+            errors.append(f"{label}: needs at least one national or regional tier-1 citation")
+
+    for row in nodes.filter(pl.col("kind") == "theme").to_dicts():
+        check(row["node_id"], row.get("citation_ids") or [], require_broad_tier1=True)
+    for row in nodes.filter(pl.col("kind").is_in(list(HISTORY_KINDS))).to_dicts():
+        check(row["node_id"], row.get("citation_ids") or [])
+    curated = (pl.col("link_basis") == "documented") & (
+        pl.col("source_id") == "geocymru_curated"
+    )
+    for row in edges.filter(curated).to_dicts():
+        check(row["edge_id"], row.get("citation_ids") or [])
+    for row in stops.to_dicts():
+        check(
+            f"{row['theme_id']}/{row['stop_index']}",
+            row.get("citation_ids") or [],
+        )
+    for row in site_history.filter(pl.col("link_basis") == "documented").to_dicts():
+        check(
+            f"{row['site_id']}/{row['theme_id']}",
+            row.get("citation_ids") or [],
+        )
+    return errors[:100]
+
+
 def check_history_dates() -> list[str]:
     frames = _history_frames()
     if frames is None:
@@ -626,22 +684,21 @@ def check_licences() -> list[str]:
 
 
 PRECIOUS_TABLES = (
-    "precious_provinces",
-    "precious_fairways",
-    "precious_clusters",
-    "precious_indicators",
-    "precious_evidence",
-    "precious_panel",
-    "precious_site_links",
+    "precious_reporting_units",
+    "precious_regions",
+    "precious_site_units",
     "precious_estimates",
+    "precious_site_anchors",
     "precious_production",
     "precious_validation",
+    "precious_grid",
+    "precious_tracts",
 )
 
 
 def _precious_frames():
     paths = {name: NORMALIZED_DIR / f"{name}.parquet" for name in PRECIOUS_TABLES}
-    if not paths["precious_provinces"].exists():
+    if not paths["precious_reporting_units"].exists():
         return None
     missing = [name for name, path in paths.items() if not path.exists()]
     if missing:
@@ -654,46 +711,33 @@ def check_precious_ids() -> list[str]:
     if frames is None:
         return []
     errors: list[str] = []
-    provinces = frames["precious_provinces"]
-    province_ids = set(provinces["province_id"].to_list())
+    units = frames["precious_reporting_units"]
+    unit_ids = set(units["unit_id"].to_list())
     sites_path = NORMALIZED_DIR / "sites.parquet"
     sites = set(pl.read_parquet(sites_path)["site_id"].to_list()) if sites_path.exists() else set()
-    prefixes = {
-        "precious_provinces": ("province_id", "prov:"),
-        "precious_fairways": ("fairway_id", "pfw:"),
-        "precious_clusters": ("cluster_id", "pcl:"),
-        "precious_indicators": ("indicator_id", "pind:"),
-        "precious_estimates": ("estimate_id", "pest:"),
-        "precious_production": ("entry_id", "prod:"),
-    }
-    for table, (column, prefix) in prefixes.items():
+    for table, column, prefix in (
+        ("precious_reporting_units", "unit_id", "unit:"),
+        ("precious_tracts", "tract_id", "tract:"),
+        ("precious_estimates", "estimate_id", "pest:"),
+        ("precious_production", "record_id", "prod:"),
+    ):
         values = frames[table][column].to_list()
         if len(values) != len(set(values)):
             errors.append(f"{table}: duplicate ids")
         for value in values:
             if not str(value).startswith(prefix):
                 errors.append(f"{table}: id {value!r} lacks prefix {prefix!r}")
-    for row in frames["precious_site_links"].to_dicts():
+    for row in frames["precious_site_units"].to_dicts():
         if row["site_id"] not in sites:
-            errors.append(f"precious_site_links: unknown site {row['site_id']}")
-        if row["province_id"] not in province_ids:
-            errors.append(f"precious_site_links: unknown province {row['province_id']}")
-        if row["role"] not in {
-            "known_gold",
-            "known_silver",
-            "known_gold_silver",
-            "pathfinder",
-            "context",
-        }:
-            errors.append(f"precious_site_links: unknown role {row['role']}")
-    links = frames["precious_site_links"].group_by("site_id").len()
+            errors.append(f"precious_site_units: unknown site {row['site_id']}")
+        if row["unit_id"] not in unit_ids and row["unit_id"] != "unit:unassigned":
+            errors.append(f"precious_site_units: unknown unit {row['unit_id']}")
+    links = frames["precious_site_units"].group_by("site_id").len()
     if links.filter(pl.col("len") > 1).height:
-        errors.append("precious_site_links: a site belongs to more than one province")
+        errors.append("precious_site_units: a site has more than one primary unit")
     for row in frames["precious_estimates"].to_dicts():
-        if row["province_id"] and row["province_id"] not in province_ids:
-            errors.append(f"{row['estimate_id']}: unknown province")
-        if row["site_id"] and row["site_id"] not in sites:
-            errors.append(f"{row['estimate_id']}: unknown site")
+        if row["unit_id"] not in unit_ids and not row["parent_record_id"]:
+            errors.append(f"{row['estimate_id']}: unknown unit {row['unit_id']}")
     return errors[:100]
 
 
@@ -708,9 +752,8 @@ def check_precious_geometry() -> list[str]:
         return []
     errors: list[str] = []
     for table, column in (
-        ("precious_provinces", "geom_wkt"),
-        ("precious_fairways", "geom_wkt"),
-        ("precious_clusters", "geom_wkt"),
+        ("precious_reporting_units", "geom_wkt"),
+        ("precious_tracts", "geom_wkt"),
     ):
         for row in frames[table].to_dicts():
             try:
@@ -719,13 +762,14 @@ def check_precious_geometry() -> list[str]:
                 errors.append(f"{table}: invalid WKT")
                 continue
             if not geom.is_valid:
-                errors.append(f"{table}: invalid geometry {row.get('province_id', '')}")
+                errors.append(f"{table}: invalid geometry")
             min_lon, min_lat, max_lon, max_lat = geom.bounds
             if not _inside_wales(min_lon, min_lat) or not _inside_wales(max_lon, max_lat):
                 errors.append(f"{table}: geometry outside Wales")
-    for row in frames["precious_indicators"].to_dicts():
-        if not _inside_wales(float(row["lon"]), float(row["lat"])):
-            errors.append(f"{row['indicator_id']}: point outside Wales")
+    if frames["precious_tracts"].height:
+        for row in frames["precious_tracts"].to_dicts():
+            if row["area_km2"] < 25 or row["area_km2"] > 1500:
+                errors.append(f"{row['tract_id']}: area outside 25..1500 km2")
     return errors[:100]
 
 
@@ -734,27 +778,8 @@ def check_precious_confidence() -> list[str]:
     if frames is None:
         return []
     errors: list[str] = []
-    for table in (
-        "precious_provinces",
-        "precious_fairways",
-        "precious_clusters",
-        "precious_indicators",
-    ):
-        for row in frames[table].to_dicts():
-            confidence = row.get("confidence")
-            if confidence is None:
-                continue
-            if not (0.0 <= float(confidence) <= 1.0):
-                errors.append(f"{table}: confidence outside 0..1")
-            if row.get("evidence_class") == "inferred" and float(confidence) > 0.85:
-                errors.append(f"{table}: inferred confidence above 0.85")
-    for row in frames["precious_provinces"].to_dicts():
-        for key in ("favourability", "evidence_completeness"):
-            value = row.get(key)
-            if value is not None and not (0.0 <= float(value) <= 1.0):
-                errors.append(f"{row['province_id']}: {key} outside 0..1")
-        if not str(row.get("basis") or "").startswith("model:"):
-            errors.append(f"{row['province_id']}: province basis must name a model")
+    allowed_tiers = {"anchored", "grade_based", "prior_only", "scenario"}
+    allowed_scopes = {"unit", "parent_record", "unallocated", "scenario"}
     for row in frames["precious_estimates"].to_dicts():
         values = [row["p10_oz"], row["p50_oz"], row["p90_oz"]]
         if any(value is None for value in values):
@@ -762,24 +787,18 @@ def check_precious_confidence() -> list[str]:
             continue
         if not (0 <= row["p10_oz"] <= row["p50_oz"] <= row["p90_oz"]):
             errors.append(f"{row['estimate_id']}: interval is not ordered")
-        if row.get("p50_oz", 0) < row.get("recorded_oz", 0):
+        if row["p50_oz"] < row["recorded_oz"]:
             errors.append(f"{row['estimate_id']}: P50 below recorded floor")
-        if row["scope"] in {"accounting_unit", "province", "site"} and row["p50_oz"] < 0:
-            errors.append(f"{row['estimate_id']}: negative estimate")
-        if not row.get("method"):
+        if row["tier"] not in allowed_tiers:
+            errors.append(f"{row['estimate_id']}: unknown tier {row['tier']!r}")
+        if row["scope"] not in allowed_scopes:
+            errors.append(f"{row['estimate_id']}: unknown scope {row['scope']!r}")
+        if row["commodity"] not in {"AU", "AG"}:
+            errors.append(f"{row['estimate_id']}: commodity must be AU or AG")
+        if not row["method"]:
             errors.append(f"{row['estimate_id']}: missing method")
-        if row.get("n_draws", 0) <= 0:
+        if row["n_draws"] <= 0:
             errors.append(f"{row['estimate_id']}: missing draws")
-        if row["estimate_kind"] not in {
-            "recorded_total",
-            "recorded_sample",
-            "grade_based",
-            "prior_only",
-            "scenario",
-        }:
-            errors.append(f"{row['estimate_id']}: unknown estimate_kind")
-        if row["total_tier"] not in {"anchored", "grade_based", "prior_only", "scenario"}:
-            errors.append(f"{row['estimate_id']}: unknown total_tier")
     return errors[:100]
 
 
@@ -792,19 +811,14 @@ def check_precious_citations() -> list[str]:
         return ["history_citations.parquet missing"]
     known = set(pl.read_parquet(citations_path)["citation_id"].to_list())
     errors: list[str] = []
-    for table, column in (
-        ("precious_provinces", "citation_ids"),
-        ("precious_fairways", "citation_ids"),
-        ("precious_clusters", "citation_ids"),
-        ("precious_indicators", "citation_ids"),
-        ("precious_evidence", "citation_ids"),
-        ("precious_panel", "citation_ids"),
-        ("precious_site_links", "citation_ids"),
-        ("precious_estimates", "citation_ids"),
-        ("precious_production", "citation_ids"),
+    for table in (
+        "precious_reporting_units",
+        "precious_tracts",
+        "precious_estimates",
+        "precious_production",
     ):
         for row in frames[table].to_dicts():
-            ids = [value for value in str(row.get(column) or "").split(";") if value]
+            ids = [value for value in str(row.get("citation_ids") or "").split(";") if value]
             if not ids:
                 errors.append(f"{table}: missing citations")
             for citation_id in ids:
@@ -812,14 +826,11 @@ def check_precious_citations() -> list[str]:
                     errors.append(f"{table}: unknown citation {citation_id}")
     for row in frames["precious_production"].to_dicts():
         if row["estimate_kind"] in {"recorded_total", "recorded_sample"} and row["ounces"] is None:
-            errors.append(f"{row['entry_id']}: recorded entry has no ounces")
-        if (
-            row["estimate_kind"] == "grade_based"
-            and (row["tonnes_low"] is None or row["grade_mid_g_t"] is None)
+            errors.append(f"{row['record_id']}: recorded entry has no ounces")
+        if row["estimate_kind"] == "grade_based" and (
+            row["tonnes_low"] is None or row["grade_mid_g_t"] is None
         ):
-            errors.append(f"{row['entry_id']}: grade-based entry incomplete")
-        if row["estimate_kind"] == "scenario" and row["ounces"] is None:
-            errors.append(f"{row['entry_id']}: scenario entry has no ounces")
+            errors.append(f"{row['record_id']}: grade-based entry incomplete")
     return errors[:100]
 
 
@@ -828,35 +839,33 @@ def check_precious_coverage() -> list[str]:
     if frames is None:
         return []
     errors: list[str] = []
-    provinces = frames["precious_provinces"]
+    units = frames["precious_reporting_units"]
     estimates = frames["precious_estimates"]
-    units = set(provinces["accounting_unit"].to_list())
-    unit_estimates = estimates.filter(pl.col("scope") == "accounting_unit")
-    present = set(unit_estimates["accounting_unit"].to_list())
-    missing = units - present
-    if missing:
-        errors.append(f"precious: accounting units without estimates: {sorted(missing)}")
-    duplicate = (
-        unit_estimates.filter(pl.col("total_tier") != "scenario").group_by("accounting_unit").len()
+    unit_ids = set(units["unit_id"].to_list())
+    estimated = set(
+        estimates.filter(pl.col("scope").is_in(["unit", "scenario"]))["unit_id"].to_list()
     )
-    if duplicate.filter(pl.col("len") > 1).height:
-        errors.append("precious: more than one non-scenario accounting-unit estimate")
-    for province_id in provinces["province_id"].to_list():
-        if (
-            estimates.filter(
-                (pl.col("scope") == "province") & (pl.col("province_id") == province_id)
-            ).height
-            == 0
-        ):
-            errors.append(f"{province_id}: no province estimate")
-    wales = estimates.filter(pl.col("scope") == "wales")
-    tiers = set(wales["total_tier"].to_list())
-    if not tiers:
-        errors.append("precious: no Wales totals")
-    if len(tiers) != wales.height:
-        errors.append("precious: duplicate Wales total tier")
-    if not (provinces.height and frames["precious_fairways"].height):
-        errors.append("precious: provinces or fairways missing")
+    missing = unit_ids - estimated
+    if missing:
+        errors.append(f"precious: reporting units without estimates: {sorted(missing)}")
+    if "AU+AG" in set(estimates["commodity"].to_list()):
+        errors.append("precious: Au and Ag must not be summed as AU+AG")
+    parents = estimates.filter(pl.col("scope") == "parent_record")
+    for parent in parents.to_dicts():
+        children = estimates.filter(
+            (pl.col("parent_record_id") == parent["parent_record_id"])
+            & (pl.col("scope").is_in(["unit", "unallocated"]))
+        )
+        recorded = float(children["recorded_oz"].sum())
+        if abs(recorded - float(parent["recorded_oz"])) > 1.0:
+            errors.append(
+                f"{parent['parent_record_id']}: child recorded sum {recorded} "
+                f"!= parent {parent['recorded_oz']}"
+            )
+    if frames["precious_tracts"].height == 0:
+        errors.append("precious: no screening tracts")
+    if frames["precious_grid"].height == 0:
+        errors.append("precious: screening grid missing")
     return errors[:100]
 
 
@@ -874,6 +883,7 @@ def run_all() -> list[str]:
     errors.extend(check_history_ids())
     errors.extend(check_history_endpoints())
     errors.extend(check_history_citations())
+    errors.extend(check_history_source_quality())
     errors.extend(check_history_dates())
     errors.extend(check_history_confidence())
     errors.extend(check_history_licences())

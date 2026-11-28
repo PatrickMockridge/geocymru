@@ -81,7 +81,7 @@ export function SiteHistorySection({
                 <button
                   className="link-button"
                   onClick={() =>
-                    row.entity_id.startsWith('prov:')
+                    row.entity_id.startsWith('prov:') || row.entity_id.startsWith('unit:')
                       ? onOpenProvince(row.entity_id)
                       : onOpenEntity(row.entity_id)
                   }

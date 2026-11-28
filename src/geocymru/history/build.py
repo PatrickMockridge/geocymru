@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -14,6 +15,12 @@ from geocymru.history.config import load_history_config, require_valid
 from geocymru.history.dates import date_fields
 from geocymru.history.link import SiteIndex, build_index, resolve_link, rule_matches
 from geocymru.history.models import HistoryEntity, ThemeSpec
+from geocymru.history.quality import (
+    audit_rows,
+    citation_sort_key,
+    citation_summary,
+    sort_citation_ids,
+)
 from geocymru.history.wikidata import enrich_entities, fetch_commons
 from geocymru.settings import NORMALIZED_DIR, REPORTS_DIR, ensure_dirs
 
@@ -91,6 +98,8 @@ EDGE_SCHEMA = {
 
 CITATION_SCHEMA = {
     "citation_id": pl.String,
+    "tier": pl.Int64,
+    "scope": pl.String,
     "title": pl.String,
     "authors": pl.String,
     "year": pl.Int64,
@@ -1162,6 +1171,8 @@ def build_history(*, force: bool = False) -> dict[str, int]:
     citation_rows = [
         {
             "citation_id": citation.id,
+            "tier": citation.tier,
+            "scope": citation.scope,
             "title": citation.title,
             "authors": citation.authors,
             "year": citation.year,
@@ -1176,8 +1187,16 @@ def build_history(*, force: bool = False) -> dict[str, int]:
             "quote": citation.quote,
             "note": citation.note,
         }
-        for citation in config.citations
+        for citation in sorted(config.citations, key=citation_sort_key)
     ]
+
+    # Keep citation lists deterministic and in source-quality order everywhere.
+    citations_by_id = {citation.id: citation for citation in config.citations}
+    for rows in (nodes, edges, stops, site_history):
+        for row in rows:
+            ids = row.get("citation_ids")
+            if ids:
+                row["citation_ids"] = sort_citation_ids(list(ids), citations_by_id)
 
     # Write tables.
     pl.DataFrame(nodes, schema=NODE_SCHEMA, strict=False).write_parquet(
@@ -1212,6 +1231,7 @@ def build_history(*, force: bool = False) -> dict[str, int]:
         context = {
             site_id for site_id in known_sites if index.district(site_id) in theme.focus_districts
         }
+        source_summary = citation_summary(theme.citation_ids, citations_by_id)
         theme_rows.append(
             {
                 "theme_id": theme.id,
@@ -1223,6 +1243,11 @@ def build_history(*, force: bool = False) -> dict[str, int]:
                 "n_sites_context": len(context),
                 "n_stops": len(theme.stops),
                 "n_citations": len(theme.citation_ids),
+                "n_tier1": source_summary["n_tier1"],
+                "n_tier2": source_summary["n_tier2"],
+                "n_tier3": source_summary["n_tier3"],
+                "has_tier1": source_summary["has_tier1"],
+                "has_broad_tier1": source_summary["has_broad_tier1"],
             }
         )
     coverage = {
@@ -1232,6 +1257,14 @@ def build_history(*, force: bool = False) -> dict[str, int]:
         "n_edges": len(edges),
         "n_themes": len(config.themes),
         "n_citations": len(citation_rows),
+        "citations_by_tier": {
+            str(tier): count
+            for tier, count in Counter(
+                citation.tier for citation in config.citations
+            ).items()
+        },
+        "citations_by_scope": dict(Counter(citation.scope for citation in config.citations)),
+        "themes_with_tier1": sum(1 for row in theme_rows if row["has_broad_tier1"]),
         "n_stops": len(stops),
         "documented_site_links": sum(
             1 for row in site_history if row["link_basis"] == "documented"
@@ -1255,6 +1288,30 @@ def build_history(*, force: bool = False) -> dict[str, int]:
             "n_sites_context",
             "n_stops",
             "n_citations",
+            "n_tier1",
+            "n_tier2",
+            "n_tier3",
+            "has_tier1",
+            "has_broad_tier1",
+        ],
+    )
+    quality_rows = audit_rows(config)
+    _write_csv(
+        REPORTS_DIR / "history_source_quality.csv",
+        [row.as_dict() for row in quality_rows],
+        [
+            "row_type",
+            "row_id",
+            "label",
+            "citation_ids",
+            "n_citations",
+            "n_tier1",
+            "n_tier2",
+            "n_tier3",
+            "has_tier1",
+            "has_tier12",
+            "has_broad_tier1",
+            "status",
         ],
     )
     _write_csv(

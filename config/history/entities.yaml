@@ -14,7 +14,7 @@ entities:
     wikidata_qid: Q7795206
     wikipedia_url: https://en.wikipedia.org/wiki/Thomas_Williams_of_Llanidan
     dates: {start_year: 1737, end_year: 1802, precision: year, display: "1737–1802"}
-    citation_ids: [cite-thomas-williams-wikipedia, cite-bnj-2005-williams]
+    citation_ids: [cite-thomas-williams-wikipedia, cite-harris-copper-king-1964]
     review_status: draft
   - id: "hist:person:james-conder"
     kind: person
@@ -26,7 +26,7 @@ entities:
     wikidata_qid: Q6131619
     wikipedia_url: https://en.wikipedia.org/wiki/Conder_token
     dates: {start_year: 1761, end_year: 1823, precision: year, display: "1761–1823"}
-    citation_ids: [cite-conder-token-wikipedia]
+    citation_ids: [cite-conder-token-wikipedia, cite-conder-catalogue-1798]
     review_status: draft
   - id: "hist:person:matthew-boulton"
     kind: person
@@ -38,7 +38,7 @@ entities:
     wikidata_qid: Q469269
     wikipedia_url: https://en.wikipedia.org/wiki/Matthew_Boulton
     dates: {start_year: 1728, end_year: 1809, precision: year, display: "1728–1809"}
-    citation_ids: [cite-conder-token-wikipedia]
+    citation_ids: [cite-conder-token-wikipedia, cite-dykes-provincial-coinage-2004]
     review_status: draft
   - id: "hist:person:thomas-bushell"
     kind: person
@@ -50,7 +50,7 @@ entities:
     wikidata_qid: Q7788086
     wikipedia_url: https://en.wikipedia.org/wiki/Thomas_Bushell
     dates: {start_year: 1594, end_year: 1674, precision: year, display: "1594–1674"}
-    citation_ids: [cite-thomas-bushell-wikipedia, cite-bnj-1913-aberystwyth]
+    citation_ids: [cite-thomas-bushell-wikipedia, cite-morrieson-aberystwith-1913]
     review_status: draft
   - id: "hist:person:charles-i"
     kind: person
@@ -60,7 +60,7 @@ entities:
       Bushell to coin Welsh silver at Aberystwyth Castle.
     wikipedia_url: https://en.wikipedia.org/wiki/Charles_I_of_England
     dates: {start_year: 1600, end_year: 1649, precision: year, display: "1600–1649"}
-    citation_ids: [cite-bnj-1913-aberystwyth, cite-aberystwyth-castle-wikipedia]
+    citation_ids: [cite-morrieson-aberystwith-1913, cite-aberystwyth-castle-wikipedia]
     review_status: draft
   - id: "hist:person:elizabeth-i"
     kind: person
@@ -70,7 +70,7 @@ entities:
       Royal and asserted crown rights over gold and silver bearing ores.
     wikipedia_url: https://en.wikipedia.org/wiki/Elizabeth_I
     dates: {start_year: 1533, end_year: 1603, precision: year, display: "1533–1603"}
-    citation_ids: [cite-mines-royal-graces, cite-mines-royal-national-trust]
+    citation_ids: [cite-mines-royal-graces, cite-mines-royal-national-trust, cite-donald-elizabethan-copper-1955]
     review_status: draft
   - id: "hist:person:rowland-pugh"
     kind: person
@@ -78,7 +78,7 @@ entities:
     description: >
       Miner credited with discovering the Great Lode at Parys Mountain on
       2 March 1768.
-    citation_ids: [cite-parys-wikipedia, cite-bbc-parys]
+    citation_ids: [cite-parys-wikipedia, cite-bbc-parys, cite-coflein-parys]
     review_status: draft
   - id: "hist:person:richard-trevithick"
     kind: person
@@ -88,7 +88,7 @@ entities:
       Merthyr Tydfil, linking iron, coal and steam transport.
     wikipedia_url: https://en.wikipedia.org/wiki/Richard_Trevithick
     dates: {start_year: 1771, end_year: 1833, precision: year, display: "1771–1833"}
-    citation_ids: [cite-trevithick-wikipedia]
+    citation_ids: [cite-trevithick-wikipedia, cite-burton-trevithick-2000]
     review_status: draft
   - id: "hist:person:john-vivian"
     kind: person
@@ -107,7 +107,7 @@ entities:
       Miners' Federation and the early Labour movement.
     wikipedia_url: https://en.wikipedia.org/wiki/William_Abraham
     dates: {start_year: 1842, end_year: 1922, precision: year, display: "1842–1922"}
-    citation_ids: [cite-num-wikipedia]
+    citation_ids: [cite-num-wikipedia, cite-curtis-south-wales-miners-2013]
     review_status: draft
   - id: "hist:person:keir-hardie"
     kind: person
@@ -117,7 +117,7 @@ entities:
       the political organisation of South Wales miners.
     wikipedia_url: https://en.wikipedia.org/wiki/Keir_Hardie
     dates: {start_year: 1856, end_year: 1915, precision: year, display: "1856–1915"}
-    citation_ids: [cite-merthyr-rising-wikipedia, cite-num-wikipedia]
+    citation_ids: [cite-merthyr-rising-wikipedia, cite-num-wikipedia, cite-curtis-south-wales-miners-2013]
     review_status: draft
   - id: "hist:person:henry-de-la-beche"
     kind: person
@@ -127,7 +127,7 @@ entities:
       Geology, the institutional ancestor of the British Geological Survey.
     wikipedia_url: https://en.wikipedia.org/wiki/Henry_De_la_Beche
     dates: {start_year: 1796, end_year: 1855, precision: year, display: "1796–1855"}
-    citation_ids: [cite-bgs-history]
+    citation_ids: [cite-bgs-history, cite-odnb-de-la-beche]
     review_status: draft
   - id: "hist:person:adam-sedgwick"
     kind: person
@@ -137,7 +137,7 @@ entities:
       system and the geological survey tradition.
     wikipedia_url: https://en.wikipedia.org/wiki/Adam_Sedgwick
     dates: {start_year: 1785, end_year: 1873, precision: year, display: "1785–1873"}
-    citation_ids: [cite-bgs-history]
+    citation_ids: [cite-bgs-history, cite-odnb-sedgwick]
     review_status: draft
   - id: "hist:person:roderick-murchison"
     kind: person
@@ -147,7 +147,7 @@ entities:
       successions and who helped shape Victorian geological mapping.
     wikipedia_url: https://en.wikipedia.org/wiki/Roderick_Murchison
     dates: {start_year: 1792, end_year: 1871, precision: year, display: "1792–1871"}
-    citation_ids: [cite-bgs-history]
+    citation_ids: [cite-bgs-history, cite-odnb-murchison]
     review_status: draft
   - id: "hist:person:lord-penrhyn"
     kind: person
@@ -157,7 +157,7 @@ entities:
       Owner of the Penrhyn estate and quarry during the 1900–03 lockout, a
       defining dispute in the North Wales slate industry.
     wikipedia_url: https://en.wikipedia.org/wiki/Penrhyn_Quarry
-    citation_ids: [cite-penrhyn-wikipedia]
+    citation_ids: [cite-penrhyn-wikipedia, cite-jones-quarrymen-1981]
     review_status: draft
 
   # --- organisations --------------------------------------------------------
@@ -170,7 +170,7 @@ entities:
       Druid copper tokens from 1787.
     wikipedia_url: https://en.wikipedia.org/wiki/Parys_Mountain
     dates: {start_year: 1774, end_year: 1800, precision: range, display: "1774–c.1800"}
-    citation_ids: [cite-parys-wikipedia, cite-conder-token-wikipedia]
+    citation_ids: [cite-parys-wikipedia, cite-conder-token-wikipedia, cite-harris-copper-king-1964]
     review_status: draft
   - id: "hist:organisation:mona-mine-company"
     kind: organisation
@@ -178,7 +178,7 @@ entities:
     description: >
       Anglesey copper company associated with the Mona Mine and the broader
       Parys Mountain copper field.
-    citation_ids: [cite-parys-coflein, cite-parys-wikipedia]
+    citation_ids: [cite-coflein-parys, cite-parys-wikipedia]
     review_status: draft
   - id: "hist:organisation:soho-mint"
     kind: organisation
@@ -189,7 +189,7 @@ entities:
     wikidata_qid: Q7554764
     wikipedia_url: https://en.wikipedia.org/wiki/Soho_Mint
     dates: {start_year: 1788, end_year: 1850, precision: range, display: "1788–c.1850"}
-    citation_ids: [cite-conder-token-wikipedia]
+    citation_ids: [cite-conder-token-wikipedia, cite-dykes-provincial-coinage-2004]
     review_status: draft
   - id: "hist:organisation:royal-mint"
     kind: organisation
@@ -198,7 +198,7 @@ entities:
       The crown mint; its 1797 copper coinage and later token suppression
       reshaped the private token economy.
     wikipedia_url: https://en.wikipedia.org/wiki/Royal_Mint
-    citation_ids: [cite-conder-token-wikipedia]
+    citation_ids: [cite-conder-token-wikipedia, cite-dykes-provincial-coinage-2004]
     review_status: draft
   - id: "hist:organisation:company-of-mines-royal"
     kind: organisation
@@ -206,7 +206,7 @@ entities:
     description: >
       Elizabethan mining monopoly incorporated in 1568 to search for and work
       gold, silver, copper and other royal metals, including in Wales.
-    citation_ids: [cite-mines-royal-graces, cite-mines-royal-national-trust]
+    citation_ids: [cite-mines-royal-graces, cite-mines-royal-national-trust, cite-donald-elizabethan-copper-1955]
     review_status: draft
   - id: "hist:organisation:national-coal-board"
     kind: organisation
@@ -216,7 +216,7 @@ entities:
       Aberfan Tribunal of Inquiry blamed it for the 1966 disaster.
     wikipedia_url: https://en.wikipedia.org/wiki/National_Coal_Board
     dates: {start_year: 1947, end_year: 1987, precision: range, display: "1947–1987"}
-    citation_ids: [cite-aberfan-wikipedia, cite-num-wikipedia]
+    citation_ids: [cite-aberfan-wikipedia, cite-num-wikipedia, cite-hbci-vol5-ashworth-1986]
     review_status: draft
   - id: "hist:organisation:num"
     kind: organisation
@@ -226,7 +226,7 @@ entities:
       National miners' union and the central organisation in the 1984–85
       strike.
     wikipedia_url: https://en.wikipedia.org/wiki/National_Union_of_Mineworkers_(Great_Britain)
-    citation_ids: [cite-num-wikipedia]
+    citation_ids: [cite-num-wikipedia, cite-curtis-south-wales-miners-2013]
     review_status: draft
   - id: "hist:organisation:south-wales-miners-federation"
     kind: organisation
@@ -236,7 +236,7 @@ entities:
       Regional miners' union that organised South Wales collieries and
       contributed to the Labour movement.
     wikipedia_url: https://en.wikipedia.org/wiki/South_Wales_Miners%27_Federation
-    citation_ids: [cite-num-wikipedia, cite-merthyr-rising-wikipedia]
+    citation_ids: [cite-num-wikipedia, cite-merthyr-rising-wikipedia, cite-francis-smith-fed-1980]
     review_status: draft
   - id: "hist:organisation:vivian-and-sons"
     kind: organisation
@@ -259,7 +259,7 @@ entities:
     description: >
       Conservation charity that took on the Dolaucothi estate in 1941 and now
       interprets the Roman gold mines.
-    citation_ids: [cite-dolaucothi-national-trust]
+    citation_ids: [cite-dolaucothi-national-trust, cite-gcr-dolaucothi]
     review_status: draft
   - id: "hist:organisation:british-geological-survey"
     kind: organisation
@@ -285,7 +285,7 @@ entities:
     description: >
       Worker-owned company formed to reopen Tower Colliery after the 1994
       closure.
-    citation_ids: [cite-tower-wikipedia, cite-tower-bbc]
+    citation_ids: [cite-tower-wikipedia, cite-tower-bbc, cite-hbci-vol3-church-1986]
     review_status: draft
 
   # --- events ---------------------------------------------------------------
@@ -296,7 +296,7 @@ entities:
       Rowland Pugh's discovery of the Great Lode on 2 March 1768 triggered
       industrial-scale copper mining at Parys Mountain.
     dates: {start_year: 1768, end_year: 1768, precision: day, display: "2 March 1768"}
-    citation_ids: [cite-parys-wikipedia, cite-bbc-parys]
+    citation_ids: [cite-parys-wikipedia, cite-bbc-parys, cite-coflein-parys]
     review_status: draft
   - id: "hist:event:parys-token-issue"
     kind: event
@@ -306,7 +306,7 @@ entities:
       including the hooded-Druid penny, to pay workers amid a shortage of small
       coin.
     dates: {start_year: 1787, end_year: 1787, precision: year, display: "1787"}
-    citation_ids: [cite-conder-token-wikipedia, cite-bnj-2005-williams]
+    citation_ids: [cite-conder-token-wikipedia, cite-harris-copper-king-1964]
     review_status: draft
   - id: "hist:event:conder-token-era"
     kind: event
@@ -316,7 +316,7 @@ entities:
       coinage, followed by suppression; the tokens are named after James
       Conder's 1798 catalogue.
     dates: {start_year: 1787, end_year: 1817, precision: range, display: "1787–1817"}
-    citation_ids: [cite-conder-token-wikipedia]
+    citation_ids: [cite-conder-token-wikipedia, cite-dykes-provincial-coinage-2004]
     review_status: draft
   - id: "hist:event:aberystwyth-mint"
     kind: event
@@ -326,7 +326,7 @@ entities:
       30 July 1637 and operating until 1642, coined Welsh silver with the open
       book privy mark.
     dates: {start_year: 1637, end_year: 1642, precision: range, display: "1637–1642"}
-    citation_ids: [cite-bnj-1913-aberystwyth, cite-aberystwyth-castle-wikipedia]
+    citation_ids: [cite-morrieson-aberystwith-1913, cite-aberystwyth-castle-wikipedia]
     review_status: draft
   - id: "hist:event:roman-dolaucothi"
     kind: event
@@ -335,7 +335,7 @@ entities:
       Roman working of the Dolaucothi gold deposit, associated with the period
       c. AD 75–300 and using water power and hushing.
     dates: {start_year: 75, end_year: 300, precision: circa, circa: true, display: "c. AD 75–300"}
-    citation_ids: [cite-dolaucothi-wikipedia, cite-dolaucothi-national-trust]
+    citation_ids: [cite-dolaucothi-wikipedia, cite-dolaucothi-national-trust, cite-burnham-burnham-dolaucothi-2004]
     review_status: draft
   - id: "hist:event:dolgellau-gold-rush"
     kind: event
@@ -344,7 +344,7 @@ entities:
       The later nineteenth-century gold rush in the Dolgellau Gold Belt, when
       Clogau and Gwynfynydd became major Welsh gold producers.
     dates: {start_year: 1860, end_year: 1911, precision: range, display: "1860–1911"}
-    citation_ids: [cite-clogau-wikipedia, cite-gwynfynydd-wikipedia]
+    citation_ids: [cite-clogau-wikipedia, cite-gwynfynydd-wikipedia, cite-hall-gold-merioneth-1988]
     review_status: draft
   - id: "hist:event:royal-welsh-gold"
     kind: event
@@ -353,7 +353,7 @@ entities:
       The use of Welsh gold for royal wedding rings since 1923, beginning with
       Lady Elizabeth Bowes-Lyon; later ring provenance is not always published.
     dates: {start_year: 1923, end_year: 1923, precision: year, display: "from 1923"}
-    citation_ids: [cite-visitwales-welsh-gold, cite-welsh-gold-wikipedia]
+    citation_ids: [cite-visitwales-welsh-gold, cite-welsh-gold-wikipedia, cite-hansard-1901-welsh-gold-royalties]
     review_status: draft
   - id: "hist:event:aberfan-disaster"
     kind: event
@@ -374,7 +374,7 @@ entities:
       The 1913 explosion at Universal Colliery, Senghenydd, the worst mining
       disaster in British history, killed 439 people.
     dates: {start_year: 1913, end_year: 1913, precision: day, start_iso: "1913-10-14", display: "14 October 1913"}
-    citation_ids: [cite-senghenydd-wikipedia]
+    citation_ids: [cite-senghenydd-wikipedia, cite-senghenydd-report-1914]
     review_status: draft
   - id: "hist:event:gresford-disaster"
     kind: event
@@ -383,7 +383,7 @@ entities:
       The 1934 explosion at Gresford Colliery killed 266 people and became a
       landmark in Welsh mining safety history.
     dates: {start_year: 1934, end_year: 1934, precision: day, start_iso: "1934-09-22", display: "22 September 1934"}
-    citation_ids: [cite-gresford-wikipedia]
+    citation_ids: [cite-gresford-wikipedia, cite-gresford-report-1937]
     review_status: draft
   - id: "hist:event:miners-strike-1984"
     kind: event
@@ -392,7 +392,7 @@ entities:
       National NUM dispute against colliery closures, with strong support in
       South Wales and a lasting effect on coalfield communities.
     dates: {start_year: 1984, end_year: 1985, precision: range, display: "1984–1985"}
-    citation_ids: [cite-num-wikipedia, cite-tower-wikipedia]
+    citation_ids: [cite-num-wikipedia, cite-tower-wikipedia, cite-hansard-1985-coal-dispute]
     review_status: draft
   - id: "hist:event:tower-buyout"
     kind: event
@@ -401,7 +401,7 @@ entities:
       After British Coal closed Tower Colliery in April 1994, a workforce
       buyout reopened it in January 1995; it closed finally in January 2008.
     dates: {start_year: 1994, end_year: 2008, precision: range, display: "1994–2008"}
-    citation_ids: [cite-tower-wikipedia, cite-tower-bbc, cite-tower-guardian]
+    citation_ids: [cite-tower-wikipedia, cite-tower-bbc, cite-tower-guardian, cite-hbci-vol5-ashworth-1986]
     review_status: draft
   - id: "hist:event:merthyr-rising"
     kind: event
@@ -410,7 +410,7 @@ entities:
       The 1831 uprising of ironworkers and miners in Merthyr Tydfil, a
       landmark of Welsh industrial protest.
     dates: {start_year: 1831, end_year: 1831, precision: range, display: "1831"}
-    citation_ids: [cite-merthyr-rising-wikipedia]
+    citation_ids: [cite-merthyr-rising-wikipedia, cite-williams-merthyr-rising-1978]
     review_status: draft
   - id: "hist:event:newport-rising"
     kind: event
@@ -419,7 +419,7 @@ entities:
       The 1839 Chartist march on Newport, linked to the political mobilisation
       of industrial workers in South Wales.
     dates: {start_year: 1839, end_year: 1839, precision: range, display: "1839"}
-    citation_ids: [cite-newport-rising-wikipedia]
+    citation_ids: [cite-newport-rising-wikipedia, cite-jones-last-rising-1985]
     review_status: draft
   - id: "hist:event:penrhyn-lockout"
     kind: event
@@ -428,7 +428,7 @@ entities:
       The 1900–03 lockout at Penrhyn Quarry, one of the longest and most
       important disputes in the North Wales slate industry.
     dates: {start_year: 1900, end_year: 1903, precision: range, display: "1900–1903"}
-    citation_ids: [cite-penrhyn-wikipedia]
+    citation_ids: [cite-penrhyn-wikipedia, cite-jones-quarrymen-1981]
     review_status: draft
   - id: "hist:event:unesco-slate-2021"
     kind: event
@@ -455,7 +455,7 @@ entities:
       The 1568 incorporation of the Company of Mines Royal and the crown's
       assertion of rights over gold and silver bearing ores.
     dates: {start_year: 1568, end_year: 1568, precision: year, display: "1568"}
-    citation_ids: [cite-mines-royal-graces, cite-mines-royal-national-trust]
+    citation_ids: [cite-mines-royal-graces, cite-mines-royal-national-trust, cite-donald-elizabethan-copper-1955]
     review_status: draft
   - id: "hist:event:swansea-copperopolis"
     kind: event
@@ -482,7 +482,7 @@ entities:
       The Geological Survey was founded in 1835, beginning systematic
       geological mapping that underlies modern BGS data.
     dates: {start_year: 1835, end_year: 1835, precision: year, display: "1835"}
-    citation_ids: [cite-bgs-history]
+    citation_ids: [cite-bgs-history, cite-wilson-down-to-earth-1985]
     review_status: draft
 
   # --- artefacts ------------------------------------------------------------
@@ -494,7 +494,7 @@ entities:
       hooded Druid's head and a promise to pay the bearer one penny.
     wikipedia_url: https://en.wikipedia.org/wiki/Conder_token
     dates: {start_year: 1787, end_year: 1787, precision: year, display: "1787"}
-    citation_ids: [cite-conder-token-wikipedia, cite-bnj-2005-williams]
+    citation_ids: [cite-conder-token-wikipedia, cite-harris-copper-king-1964]
     image:
       file: "File:Parys Mine Company penny token 1787.jpg"
       caption: "Parys Mine Company Druid penny token, 1787."
@@ -508,7 +508,7 @@ entities:
     wikidata_qid: Q5159193
     wikipedia_url: https://en.wikipedia.org/wiki/Conder_token
     dates: {start_year: 1787, end_year: 1817, precision: range, display: "1787–1817"}
-    citation_ids: [cite-conder-token-wikipedia]
+    citation_ids: [cite-conder-token-wikipedia, cite-dykes-provincial-coinage-2004]
     review_status: draft
   - id: "hist:artefact:aberystwyth-shilling"
     kind: artefact
@@ -517,7 +517,7 @@ entities:
       Silver shilling struck at Charles I's Aberystwyth mint, distinguished by
       the open-book privy mark and the Prince of Wales's plumes.
     dates: {start_year: 1637, end_year: 1642, precision: range, display: "1637–1642"}
-    citation_ids: [cite-bnj-1913-aberystwyth, cite-bnj-1993-cardiganshire]
+    citation_ids: [cite-morrieson-aberystwith-1913, cite-boon-cardiganshire-1993]
     review_status: draft
   - id: "hist:artefact:gwynfynydd-ingot"
     kind: artefact
@@ -526,7 +526,7 @@ entities:
       A 1 kg Welsh gold ingot produced at Gwynfynydd in 1986, a documented
       artefact of the late twentieth-century gold revival.
     dates: {start_year: 1986, end_year: 1986, precision: year, display: "1986"}
-    citation_ids: [cite-gwynfynydd-wikipedia]
+    citation_ids: [cite-gwynfynydd-wikipedia, cite-bgs-gold-in-britain]
     review_status: draft
   - id: "hist:artefact:royal-welsh-ring"
     kind: artefact
@@ -535,7 +535,7 @@ entities:
       Welsh gold wedding rings used by the royal family since 1923; later ring
       provenance is not always published, so the link is associative.
     dates: {start_year: 1923, end_year: 1923, precision: year, display: "from 1923"}
-    citation_ids: [cite-visitwales-welsh-gold, cite-welsh-gold-wikipedia]
+    citation_ids: [cite-visitwales-welsh-gold, cite-welsh-gold-wikipedia, cite-hansard-1901-welsh-gold-royalties]
     review_status: draft
 
   # --- places ---------------------------------------------------------------
@@ -550,7 +550,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Parys_Mountain
     lat: 53.389
     lon: -4.348
-    citation_ids: [cite-parys-wikipedia, cite-parys-coflein]
+    citation_ids: [cite-parys-wikipedia, cite-coflein-parys]
     review_status: draft
   - id: "hist:place:amlwch"
     kind: place
@@ -561,7 +561,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Amlwch
     lat: 53.409
     lon: -4.347
-    citation_ids: [cite-parys-wikipedia]
+    citation_ids: [cite-parys-wikipedia, cite-coflein-parys]
     review_status: draft
   - id: "hist:place:great-orme"
     kind: place
@@ -583,7 +583,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Dolaucothi_Gold_Mines
     lat: 52.045
     lon: -3.95
-    citation_ids: [cite-dolaucothi-wikipedia, cite-dolaucothi-national-trust]
+    citation_ids: [cite-dolaucothi-wikipedia, cite-dolaucothi-national-trust, cite-burnham-burnham-dolaucothi-2004]
     review_status: draft
   - id: "hist:place:pumsaint"
     kind: place
@@ -594,7 +594,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Pumsaint
     lat: 52.045
     lon: -3.95
-    citation_ids: [cite-dolaucothi-wikipedia]
+    citation_ids: [cite-dolaucothi-wikipedia, cite-coflein-pumsaint-complex]
     review_status: draft
   - id: "hist:place:dolgellau-gold-belt"
     kind: place
@@ -605,7 +605,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Welsh_gold
     lat: 52.75
     lon: -3.9
-    citation_ids: [cite-welsh-gold-wikipedia, cite-visitwales-welsh-gold]
+    citation_ids: [cite-welsh-gold-wikipedia, cite-visitwales-welsh-gold, cite-gcr-dolgellau]
     review_status: draft
   - id: "hist:place:clogau"
     kind: place
@@ -616,7 +616,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Clogau_Gold_Mine
     lat: 52.76
     lon: -3.94
-    citation_ids: [cite-clogau-wikipedia]
+    citation_ids: [cite-clogau-wikipedia, cite-hall-gold-merioneth-1988]
     review_status: draft
   - id: "hist:place:gwynfynydd"
     kind: place
@@ -627,7 +627,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Gwynfynydd_Gold_Mine
     lat: 52.80
     lon: -3.90
-    citation_ids: [cite-gwynfynydd-wikipedia]
+    citation_ids: [cite-gwynfynydd-wikipedia, cite-hall-gold-merioneth-1988]
     review_status: draft
   - id: "hist:place:cwmystwyth"
     kind: place
@@ -661,7 +661,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Aberystwyth_Castle
     lat: 52.413
     lon: -4.089
-    citation_ids: [cite-aberystwyth-castle-wikipedia, cite-bnj-1913-aberystwyth]
+    citation_ids: [cite-aberystwyth-castle-wikipedia, cite-morrieson-aberystwith-1913]
     image:
       file: "Aberystwyth Castle in backlight.jpg"
       caption: "Aberystwyth Castle."
@@ -675,7 +675,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/South_Wales_Coalfield
     lat: 51.7
     lon: -3.5
-    citation_ids: [cite-aberfan-wikipedia, cite-tower-wikipedia]
+    citation_ids: [cite-aberfan-wikipedia, cite-tower-wikipedia, cite-hbci-vol3-church-1986]
     review_status: draft
   - id: "hist:place:aberfan"
     kind: place
@@ -685,7 +685,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Aberfan
     lat: 51.688
     lon: -3.342
-    citation_ids: [cite-aberfan-wikipedia]
+    citation_ids: [cite-aberfan-wikipedia, cite-aberfan-tribunal-1967]
     review_status: draft
   - id: "hist:place:lower-swansea-valley"
     kind: place
@@ -737,7 +737,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Halkyn_Mountain
     lat: 53.23
     lon: -3.19
-    citation_ids: [cite-halkyn-wikipedia]
+    citation_ids: [cite-halkyn-wikipedia, cite-smith-north-wales-lead-zinc-1921]
     review_status: draft
   - id: "hist:place:minera"
     kind: place
@@ -748,7 +748,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Minera_Lead_Mines
     lat: 53.05
     lon: -3.08
-    citation_ids: [cite-minera-wikipedia]
+    citation_ids: [cite-minera-wikipedia, cite-coflein-minera-33932]
     review_status: draft
   - id: "hist:place:blaenavon"
     kind: place
@@ -770,7 +770,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Merthyr_Tydfil
     lat: 51.749
     lon: -3.381
-    citation_ids: [cite-cyfarthfa-wikipedia, cite-dowlais-wikipedia]
+    citation_ids: [cite-cyfarthfa-wikipedia, cite-dowlais-wikipedia, cite-cadw-merthyr-uuc-2015]
     review_status: draft
   - id: "hist:place:penrhyn"
     kind: place
@@ -781,7 +781,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Penrhyn_Quarry
     lat: 53.17
     lon: -4.06
-    citation_ids: [cite-penrhyn-wikipedia]
+    citation_ids: [cite-penrhyn-wikipedia, cite-coflein-penrhyn]
     review_status: draft
   - id: "hist:place:dinorwic"
     kind: place
@@ -792,7 +792,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Dinorwic_Quarry
     lat: 53.12
     lon: -4.12
-    citation_ids: [cite-dinorwic-wikipedia]
+    citation_ids: [cite-dinorwic-wikipedia, cite-coflein-dinorwic]
     review_status: draft
   - id: "hist:place:blaenau-ffestiniog"
     kind: place
@@ -814,7 +814,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Cardiff_Docks
     lat: 51.45
     lon: -3.16
-    citation_ids: [cite-cardiff-docks-wikipedia]
+    citation_ids: [cite-cardiff-docks-wikipedia, cite-chappell-port-cardiff-1939]
     review_status: draft
   - id: "hist:place:barry-docks"
     kind: place
@@ -825,7 +825,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Barry_Docks
     lat: 51.40
     lon: -3.27
-    citation_ids: [cite-barry-docks-wikipedia]
+    citation_ids: [cite-barry-docks-wikipedia, cite-hodge-barry-2018]
     review_status: draft
   - id: "hist:place:swansea-canal"
     kind: place
@@ -836,7 +836,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Swansea_Canal
     lat: 51.66
     lon: -3.90
-    citation_ids: [cite-swansea-canal-wikipedia]
+    citation_ids: [cite-swansea-canal-wikipedia, cite-hadfield-canals-south-wales-1960]
     review_status: draft
   - id: "hist:place:ffestiniog-railway"
     kind: place
@@ -847,7 +847,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Ffestiniog_Railway
     lat: 52.98
     lon: -3.94
-    citation_ids: [cite-ffestiniog-railway-wikipedia]
+    citation_ids: [cite-ffestiniog-railway-wikipedia, cite-boyd-festiniog-1975]
     review_status: draft
   - id: "hist:place:penydarren-tramroad"
     kind: place
@@ -857,7 +857,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Penydarren
     lat: 51.75
     lon: -3.38
-    citation_ids: [cite-trevithick-wikipedia]
+    citation_ids: [cite-trevithick-wikipedia, cite-coflein-merthyr-tramroad]
     review_status: draft
   - id: "hist:place:llanharry"
     kind: place
@@ -898,7 +898,7 @@ entities:
       the company's own mint or Boulton's Soho Mint.
     lat: 52.486
     lon: -1.890
-    citation_ids: [cite-conder-token-wikipedia, cite-bnj-2005-williams]
+    citation_ids: [cite-conder-token-wikipedia, cite-harris-copper-king-1964]
     review_status: draft
   - id: "hist:place:cyfarthfa-ironworks"
     kind: place
@@ -909,7 +909,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Cyfarthfa_Ironworks
     lat: 51.75
     lon: -3.40
-    citation_ids: [cite-cyfarthfa-wikipedia]
+    citation_ids: [cite-cyfarthfa-wikipedia, cite-coflein-cyfarthfa]
     review_status: draft
   - id: "hist:place:dowlais-ironworks"
     kind: place
@@ -920,7 +920,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Dowlais_Ironworks
     lat: 51.76
     lon: -3.35
-    citation_ids: [cite-dowlais-wikipedia]
+    citation_ids: [cite-dowlais-wikipedia, cite-coflein-dowlais]
     review_status: draft
   - id: "hist:place:penydarren-ironworks"
     kind: place
@@ -931,7 +931,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Penydarren_Ironworks
     lat: 51.75
     lon: -3.38
-    citation_ids: [cite-trevithick-wikipedia]
+    citation_ids: [cite-trevithick-wikipedia, cite-coflein-merthyr-tramroad]
     review_status: draft
   - id: "hist:place:blaenavon-ironworks"
     kind: place
@@ -952,7 +952,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Newport,_Wales
     lat: 51.588
     lon: -2.997
-    citation_ids: [cite-newport-rising-wikipedia]
+    citation_ids: [cite-newport-rising-wikipedia, cite-jones-last-rising-1985]
     review_status: draft
   - id: "hist:place:wales"
     kind: place
@@ -962,7 +962,7 @@ entities:
       describes.
     lat: 52.3
     lon: -3.7
-    citation_ids: [cite-geocymru-districts]
+    citation_ids: [cite-geocymru-districts, cite-lewis-lead-mining-1967]
     review_status: draft
   - id: "hist:artefact:penydarren-locomotive"
     kind: artefact
@@ -971,7 +971,7 @@ entities:
       The 1804 steam locomotive built by Richard Trevithick at Penydarren and
       run on the Penydarren Tramroad.
     dates: {start_year: 1804, end_year: 1804, precision: year, display: "1804"}
-    citation_ids: [cite-trevithick-wikipedia]
+    citation_ids: [cite-trevithick-wikipedia, cite-burton-trevithick-2000]
     review_status: draft
   - id: "hist:event:copa-hill-bronze-age"
     kind: event
@@ -988,7 +988,7 @@ entities:
     description: >
       National museum service that operates Big Pit National Coal Museum and
       other industrial heritage sites.
-    citation_ids: [cite-big-pit-wikipedia]
+    citation_ids: [cite-big-pit-wikipedia, cite-coflein-big-pit]
     review_status: draft
   - id: "hist:place:taff-vale-railway"
     kind: place
@@ -999,7 +999,7 @@ entities:
     wikipedia_url: https://en.wikipedia.org/wiki/Taff_Vale_Railway
     lat: 51.60
     lon: -3.35
-    citation_ids: [cite-taff-vale-wikipedia]
+    citation_ids: [cite-taff-vale-wikipedia, cite-barrie-taff-vale-1950]
     review_status: draft
   - id: "hist:organisation:rheidol-united-mines"
     kind: organisation
@@ -1020,7 +1020,7 @@ entities:
       silver, without a per-mine supply claim.
     lat: 52.35
     lon: -3.85
-    citation_ids: [cite-bnj-1993-cardiganshire, cite-walesher-rheidol]
+    citation_ids: [cite-boon-cardiganshire-1993, cite-walesher-rheidol]
     review_status: draft
 
   - id: "hist:organisation:crown-estate"
@@ -1040,7 +1040,7 @@ entities:
       break-up of Boulton's Soho Mint. It is a later organisation than the Soho
       Mint and must not be conflated with it.
     dates: {start_year: 1850, end_year: 2003, precision: range, display: "1850–2003"}
-    citation_ids: [cite-graces-birmingham-mint]
+    citation_ids: [cite-graces-birmingham-mint, cite-dykes-provincial-coinage-2004]
     review_status: draft
   - id: "hist:event:case-of-mines"
     kind: event

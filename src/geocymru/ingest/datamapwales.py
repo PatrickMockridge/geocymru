@@ -32,6 +32,15 @@ LAYERS: dict[str, dict[str, str]] = {
         "type_name": "inspire-nrw:NRW_RIG_SITES",
         "page": "https://datamap.gov.wales/layers/inspire-nrw:NRW_RIG_SITES",
     },
+    "wfd_catchments": {
+        "type_name": (
+            "geonode:nrw_wfd_river_waterbody_catchments_c3_baseline_classification"
+        ),
+        "page": (
+            "https://datamap.gov.wales/layers/geonode:"
+            "nrw_wfd_river_waterbody_catchments_c3_baseline_classification"
+        ),
+    },
 }
 
 

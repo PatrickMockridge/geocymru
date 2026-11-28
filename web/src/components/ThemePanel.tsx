@@ -9,6 +9,7 @@ import {
   type HistoryThemeIndex,
 } from '../lib/history';
 import type { HistoryFocusPoint } from '../map/map';
+import { CitationList } from './CitationList';
 import { EvidenceBadge } from './EvidenceBadge';
 
 interface ThemePanelProps {
@@ -19,11 +20,12 @@ interface ThemePanelProps {
   onChangeStop: (stop: number) => void;
   onOpenSite: (siteId: string) => void;
   onOpenEntity: (entityId: string) => void;
-  onFocusStop: (
+  onLocateStop: (
     points: HistoryFocusPoint[],
     siteIds: string[],
     activeIndex: number,
   ) => void;
+  onLocateSite: (siteId: string) => void;
 }
 
 export function ThemePanel({
@@ -34,7 +36,8 @@ export function ThemePanel({
   onChangeStop,
   onOpenSite,
   onOpenEntity,
-  onFocusStop,
+  onLocateStop,
+  onLocateSite,
 }: ThemePanelProps) {
   const [detail, setDetail] = useState<HistoryThemeDetail | null>(null);
   const [indexTheme, setIndexTheme] = useState<HistoryThemeIndex | null>(null);
@@ -62,22 +65,6 @@ export function ThemePanel({
     };
   }, [base, themeId]);
 
-  useEffect(() => {
-    if (!detail || detail.stops.length === 0) return;
-    const safeStop = Math.min(activeStop, detail.stops.length - 1);
-    const points = detail.stops
-      .filter((stop) => stop.lat != null && stop.lon != null)
-      .map((stop) => ({
-        lon: stop.lon as number,
-        lat: stop.lat as number,
-        label: stop.title,
-        index: stop.stop_index,
-        zoom: stop.zoom ?? 12,
-      }));
-    const siteIds = detail.documented_sites.map((site) => site.site_id);
-    onFocusStop(points, siteIds, safeStop);
-  }, [detail, activeStop, onFocusStop]);
-
   if (error) {
     return (
       <section className="detail theme-panel">
@@ -103,6 +90,16 @@ export function ThemePanel({
   const stops = detail.stops;
   const safeStop = Math.min(activeStop, Math.max(0, stops.length - 1));
   const stop = stops[safeStop];
+  const focusPoints = stops
+    .filter((item) => item.lat != null && item.lon != null)
+    .map((item) => ({
+      lon: item.lon as number,
+      lat: item.lat as number,
+      label: item.title,
+      index: item.stop_index,
+      zoom: item.zoom ?? 12,
+    }));
+  const documentedSiteIds = detail.documented_sites.map((site) => site.site_id);
   const entityLabels = new Map(
     (graph?.nodes ?? [])
       .filter((node) => node.kind !== 'site')
@@ -190,6 +187,12 @@ export function ThemePanel({
           {stop.text.split(/\n\n+/).map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
           ))}
+          <button
+            className="link-button locate-button"
+            onClick={() => onLocateStop(focusPoints, documentedSiteIds, safeStop)}
+          >
+            Show on map
+          </button>
           {(stop.site_ids.length > 0 || stop.entity_ids.length > 0) && (
             <div className="chip-row">
               {stop.site_ids.map((siteId) => (
@@ -232,6 +235,12 @@ export function ThemePanel({
                 {site.name}
               </button>
               <small>{site.site_type?.replaceAll('_', ' ')}</small>
+              <button
+                className="link-button locate-button"
+                onClick={() => onLocateSite(site.site_id)}
+              >
+                Locate
+              </button>
             </li>
           ))}
         </ul>
@@ -251,22 +260,7 @@ export function ThemePanel({
 
       <div className="model-section">
         <h3>Citations</h3>
-        <ul className="citation-list">
-          {detail.citations.map((citation) => (
-            <li key={citation.citation_id}>
-              {citation.url ? (
-                <a href={citation.url} target="_blank" rel="noreferrer">
-                  {citation.title}
-                </a>
-              ) : (
-                <span>{citation.title}</span>
-              )}
-              <small>
-                {[citation.publisher, citation.year].filter(Boolean).join(', ')}
-              </small>
-            </li>
-          ))}
-        </ul>
+        <CitationList citations={detail.citations} />
       </div>
       <p className="hint">
         Curated prose is GeoCymru synthesis with citations. Documented links are cited; thematic

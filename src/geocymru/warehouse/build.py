@@ -65,16 +65,15 @@ def build() -> Path:
         "history_citations",
         "history_stops",
         "site_history",
-        "precious_provinces",
-        "precious_fairways",
-        "precious_clusters",
-        "precious_indicators",
-        "precious_evidence",
-        "precious_panel",
-        "precious_site_links",
+        "precious_reporting_units",
+        "precious_regions",
+        "precious_site_units",
         "precious_estimates",
+        "precious_site_anchors",
         "precious_production",
         "precious_validation",
+        "precious_grid",
+        "precious_tracts",
     ]
     loaded = []
     for name in optional:
@@ -138,31 +137,28 @@ def build() -> Path:
                LEFT JOIN history_nodes t ON t.node_id = h.theme_id
                LEFT JOIN history_nodes n ON n.node_id = h.entity_id"""
         )
-    if {"precious_site_links", "precious_provinces", "precious_estimates"} <= set(loaded):
+    if {"precious_site_units", "precious_reporting_units", "precious_estimates"} <= set(loaded):
         con.execute(
             """CREATE VIEW v_site_precious AS
                SELECT s.site_id,
                       s.canonical_name,
-                      l.province_id,
-                      p.name AS province_name,
-                      p.deposit_model,
-                      l.role,
-                      l.target_commodity,
-                      l.confidence AS link_confidence,
+                      u.unit_id,
+                      r.name AS unit_name,
+                      r.parent_region,
                       e.commodity,
-                      e.estimate_kind,
-                      e.total_tier,
+                      e.tier,
                       e.recorded_oz,
                       e.p10_oz,
                       e.p50_oz,
                       e.p90_oz,
                       e.prior_only,
+                      e.unallocated,
                       e.citation_ids
                FROM sites s
-               LEFT JOIN precious_site_links l USING (site_id)
-               LEFT JOIN precious_provinces p ON p.province_id = l.province_id
+               LEFT JOIN precious_site_units u USING (site_id)
+               LEFT JOIN precious_reporting_units r ON r.unit_id = u.unit_id
                LEFT JOIN precious_estimates e
-                      ON e.site_id = s.site_id AND e.scope = 'site'"""
+                      ON e.unit_id = u.unit_id AND e.scope = 'unit'"""
         )
     con.close()
     return db_path

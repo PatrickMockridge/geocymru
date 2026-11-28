@@ -5,50 +5,49 @@
 links:
   - site: "wls:parys-33be29"
     theme: "hist:theme:conder-tokens"
-    citation_ids: [cite-parys-wikipedia, cite-parys-coflein]
+    citation_ids: [cite-parys-wikipedia, cite-coflein-parys]
     note: Parys Mountain copper mine.
   - site: "wls:parys-south-0da105"
     theme: "hist:theme:conder-tokens"
-    citation_ids: [cite-parys-wikipedia]
+    citation_ids: [cite-parys-wikipedia, cite-harris-copper-king-1964]
     note: Parys Mountain copper mine.
   - site: "wls:parys-new-2ac0bc"
     theme: "hist:theme:conder-tokens"
-    citation_ids: [cite-parys-wikipedia]
+    citation_ids: [cite-parys-wikipedia, cite-harris-copper-king-1964]
     note: Parys Mountain copper mine.
   - site: "wls:mona-mine-kilns-and-sublimation-chambers-mynydd--f9f484"
     theme: "hist:theme:conder-tokens"
-    citation_ids: [cite-parys-coflein, cite-parys-wikipedia]
+    citation_ids: [cite-coflein-parys, cite-parys-wikipedia]
     note: Mona Mine processing remains at Parys Mountain.
   - site: "wls:mona-f6dd18"
     theme: "hist:theme:conder-tokens"
-    citation_ids: [cite-parys-wikipedia]
+    citation_ids: [cite-parys-wikipedia, cite-harris-copper-king-1964]
     note: Mona Mine, Anglesey copper field.
 
   - site: "wls:dolaucothi-74a4a6"
     theme: "hist:theme:roman-mining"
-    citation_ids: [cite-dolaucothi-wikipedia, cite-dolaucothi-national-trust]
+    citation_ids: [cite-dolaucothi-wikipedia, cite-dolaucothi-national-trust, cite-burnham-burnham-dolaucothi-2004]
   - site: "wls:dolaucothi-ogofau-9a9461"
     theme: "hist:theme:roman-mining"
-    citation_ids: [cite-dolaucothi-wikipedia]
+    citation_ids: [cite-dolaucothi-wikipedia, cite-burnham-burnham-dolaucothi-2004]
   - site: "wls:clogau-0a01f8"
     theme: "hist:theme:welsh-gold"
-    citation_ids: [cite-clogau-wikipedia, cite-welsh-gold-wikipedia]
+    citation_ids: [cite-clogau-wikipedia, cite-welsh-gold-wikipedia, cite-bgs-gold-in-britain]
   - site: "wls:gwynfynydd-c42979"
     theme: "hist:theme:welsh-gold"
-    citation_ids: [cite-gwynfynydd-wikipedia]
+    citation_ids: [cite-gwynfynydd-wikipedia, cite-bgs-gold-in-britain]
   - site: "wls:gwynfynydd-east-2506fd"
     theme: "hist:theme:welsh-gold"
-    citation_ids: [cite-gwynfynydd-wikipedia]
-
+    citation_ids: [cite-gwynfynydd-wikipedia, cite-bgs-gold-in-britain]
   - site: "wls:cwmystwyth-263cbe"
     theme: "hist:theme:rheidol-silver"
     citation_ids: [cite-cwmystwyth-wikipedia, cite-nerc-cwmystwyth]
   - site: "wls:cwmystwyth-west-8041bd"
     theme: "hist:theme:rheidol-silver"
-    citation_ids: [cite-cwmystwyth-wikipedia]
+    citation_ids: [cite-cwmystwyth-wikipedia, cite-jones-1922]
   - site: "wls:cwmystwyth-south-d4f8b2"
     theme: "hist:theme:rheidol-silver"
-    citation_ids: [cite-cwmystwyth-wikipedia]
+    citation_ids: [cite-cwmystwyth-wikipedia, cite-jones-1922]
   - site: "wls:cwm-rheidol-b8f1eb"
     theme: "hist:theme:rheidol-silver"
     citation_ids: [cite-walesher-rheidol, cite-nerc-cwmystwyth]
@@ -64,7 +63,7 @@ links:
 
   - site: "wls:tower-colliery-f19932"
     theme: "hist:theme:coal"
-    citation_ids: [cite-tower-wikipedia, cite-tower-bbc]
+    citation_ids: [cite-tower-wikipedia, cite-tower-bbc, cite-hbci-vol3-church-1986]
   - site: "wls:big-pit-coal-mine-4cc13b"
     theme: "hist:theme:coal"
     citation_ids: [cite-big-pit-wikipedia, cite-blaenavon-unesco]
@@ -76,11 +75,10 @@ links:
     citation_ids: [cite-source-metal-mines]
   - site: "wls:gresford-colliery-4f13bf"
     theme: "hist:theme:coal"
-    citation_ids: [cite-gresford-wikipedia]
+    citation_ids: [cite-gresford-wikipedia, cite-hbci-vol3-church-1986]
   - site: "wls:universal-colliery-senghenydd-ea0f8d"
     theme: "hist:theme:coal"
-    citation_ids: [cite-senghenydd-wikipedia]
-
+    citation_ids: [cite-senghenydd-wikipedia, cite-hbci-vol3-church-1986]
   - site: "wls:penrhyn-quarry-63d24f"
     theme: "hist:theme:slate"
     citation_ids: [cite-penrhyn-wikipedia, cite-unesco-slate]
@@ -99,7 +97,7 @@ links:
     citation_ids: [cite-source-metal-mines, cite-geocymru-districts]
   - site: "wls:dowlais-top-mine-955e0f"
     theme: "hist:theme:iron-and-steel"
-    citation_ids: [cite-dowlais-wikipedia]
+    citation_ids: [cite-dowlais-wikipedia, cite-blaenavon-nomination-1999]
   - site: "wls:coal-and-iron-ore-workings-west-of-abergavenny-r-9414e9"
     theme: "hist:theme:iron-and-steel"
     citation_ids: [cite-blaenavon-unesco]
@@ -112,24 +110,23 @@ links:
     citation_ids: [cite-great-orme-bbc, cite-great-orme-antiquity]
   - site: "wls:adits-great-orme-be57a0"
     theme: "hist:theme:great-orme"
-    citation_ids: [cite-great-orme-bbc]
+    citation_ids: [cite-great-orme-bbc, cite-gcr-v36-wales]
   - site: "wls:copa-hill-1e74c3"
     theme: "hist:theme:great-orme"
     citation_ids: [cite-copa-hill]
 
   - site: "wls:milwr-074465"
     theme: "hist:theme:halkyn-minera"
-    citation_ids: [cite-halkyn-wikipedia]
+    citation_ids: [cite-halkyn-wikipedia, cite-smith-north-wales-lead-zinc-1921]
   - site: "wls:bagillt-milwr-level-4cae2d"
     theme: "hist:theme:halkyn-minera"
-    citation_ids: [cite-halkyn-wikipedia]
+    citation_ids: [cite-halkyn-wikipedia, cite-smith-north-wales-lead-zinc-1921]
   - site: "wls:minera-lead-mines-ee4472"
     theme: "hist:theme:halkyn-minera"
-    citation_ids: [cite-minera-wikipedia]
+    citation_ids: [cite-minera-wikipedia, cite-smith-north-wales-lead-zinc-1921]
   - site: "wls:minera-central-3a4958"
     theme: "hist:theme:halkyn-minera"
-    citation_ids: [cite-minera-wikipedia]
-
+    citation_ids: [cite-minera-wikipedia, cite-smith-north-wales-lead-zinc-1921]
   - site: "wls:benallt-b55c40"
     theme: "hist:theme:stone-and-industrial-minerals"
     citation_ids: [cite-source-metal-mines, cite-geocymru-districts]
@@ -139,20 +136,19 @@ links:
 
   - site: "wls:big-pit-coal-mine-4cc13b"
     theme: "hist:theme:environment-and-legacy"
-    citation_ids: [cite-big-pit-wikipedia]
+    citation_ids: [cite-big-pit-wikipedia, cite-law-commission-coal-tips-2022]
   - site: "wls:penrhyn-quarry-63d24f"
     theme: "hist:theme:environment-and-legacy"
     citation_ids: [cite-unesco-slate]
   - site: "wls:tower-colliery-f19932"
     theme: "hist:theme:labour-and-community"
-    citation_ids: [cite-tower-wikipedia, cite-tower-bbc]
+    citation_ids: [cite-tower-wikipedia, cite-tower-bbc, cite-jones-last-rising-1985]
   - site: "wls:gresford-colliery-4f13bf"
     theme: "hist:theme:labour-and-community"
-    citation_ids: [cite-gresford-wikipedia]
+    citation_ids: [cite-gresford-wikipedia, cite-jones-last-rising-1985]
   - site: "wls:universal-colliery-senghenydd-ea0f8d"
     theme: "hist:theme:labour-and-community"
-    citation_ids: [cite-senghenydd-wikipedia]
-
+    citation_ids: [cite-senghenydd-wikipedia, cite-jones-last-rising-1985]
   - site: "wls:parys-mountain-393517"
     theme: "hist:theme:swansea-smelting"
     citation_ids: [cite-cadw-hafod]
@@ -163,19 +159,19 @@ links:
     note: Anglesey copper was part of the wider ore trade; no per-mine supply chain is asserted.
   - site: "wls:cwmystwyth-263cbe"
     theme: "hist:theme:mines-royal"
-    citation_ids: [cite-bnj-1993-cardiganshire]
+    citation_ids: [cite-boon-cardiganshire-1993]
     note: Cardiganshire lead–silver district; not a documented supplier of a specific Aberystwyth coinage.
   - site: "wls:tower-colliery-f19932"
     theme: "hist:theme:transport-and-ports"
-    citation_ids: [cite-taff-vale-wikipedia, cite-cardiff-docks-wikipedia]
+    citation_ids: [cite-taff-vale-wikipedia, cite-cardiff-docks-wikipedia, cite-davies-cardiff-bute-1981]
     note: Representative coal-export link through the South Wales railway and port system.
   - site: "wls:penrhyn-quarry-63d24f"
     theme: "hist:theme:transport-and-ports"
-    citation_ids: [cite-penrhyn-wikipedia]
+    citation_ids: [cite-penrhyn-wikipedia, cite-davies-cardiff-bute-1981]
     note: Slate quarry with its own transport system; representative of the slate export trade.
   - site: "wls:dinorwic-quarry-9d3b31"
     theme: "hist:theme:transport-and-ports"
-    citation_ids: [cite-dinorwic-wikipedia]
+    citation_ids: [cite-dinorwic-wikipedia, cite-davies-cardiff-bute-1981]
     note: Slate quarry and narrow-gauge railway; representative of the slate export trade.
   - site: "wls:copa-hill-1e74c3"
     theme: "hist:theme:science-and-survey"

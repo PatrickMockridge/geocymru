@@ -2,6 +2,7 @@ import maplibregl, { Map as MlMap, type GeoJSONSource } from 'maplibre-gl';
 import { Protocol } from 'pmtiles';
 import { normaliseFeature, type SiteFeature } from '../lib/data';
 import { buildSiteFilter, type FilterState } from '../lib/filters';
+import { normalizeUnitId } from '../lib/precious';
 
 export const SOURCE_ID = 'sites';
 export const CIRCLE_LAYER = 'sites-circles';
@@ -12,15 +13,25 @@ export const HISTORY_SOURCE = 'history-focus';
 export const HISTORY_CIRCLES = 'history-focus-circles';
 export const HISTORY_LABELS = 'history-focus-labels';
 export const HISTORY_SITE_HIGHLIGHT = 'history-site-highlight';
-export const PRECIOUS_PROVINCES_SOURCE = 'precious-provinces';
-export const PRECIOUS_FAIRWAYS_SOURCE = 'precious-fairways';
-export const PRECIOUS_CLUSTERS_SOURCE = 'precious-clusters';
-export const PRECIOUS_INDICATORS_SOURCE = 'precious-indicators';
+export const PRECIOUS_UNITS_SOURCE = 'precious-units';
+export const PRECIOUS_TRACTS_SOURCE = 'precious-tracts';
 export const PRECIOUS_SITES_SOURCE = 'precious-sites';
-const PRECIOUS_FILL_LAYERS = ['precious-provinces-fill', 'precious-fairways-fill'];
-const PRECIOUS_LINE_LAYERS = ['precious-provinces-line', 'precious-fairways-line', 'precious-clusters-line'];
-const PRECIOUS_POINT_LAYERS = ['precious-indicators-points', 'precious-sites-circles'];
-const PRECIOUS_ALL_LAYERS = [...PRECIOUS_FILL_LAYERS, ...PRECIOUS_LINE_LAYERS, ...PRECIOUS_POINT_LAYERS];
+const PRECIOUS_FILL_LAYERS = [
+  'precious-units-fill',
+  'precious-tracts-geology-fill',
+  'precious-tracts-brownfield-fill',
+];
+const PRECIOUS_LINE_LAYERS = [
+  'precious-units-line',
+  'precious-tracts-geology-line',
+  'precious-tracts-brownfield-line',
+];
+const PRECIOUS_POINT_LAYERS = ['precious-sites-circles'];
+const PRECIOUS_ALL_LAYERS = [
+  ...PRECIOUS_FILL_LAYERS,
+  ...PRECIOUS_LINE_LAYERS,
+  ...PRECIOUS_POINT_LAYERS,
+];
 const preciousBounds = new Map<string, [[number, number], [number, number]]>();
 export let preciousLayersReady: Promise<void> = Promise.resolve();
 
@@ -400,15 +411,13 @@ export async function addPreciousLayers(
   base: string,
   onSelectProvince?: (provinceId: string) => void,
 ): Promise<void> {
-  const [provinces, fairways, clusters, indicators, sites] = await Promise.all([
-    fetch(`${base}data/precious/provinces.geojson`).then((r) => (r.ok ? r.json() : null)),
-    fetch(`${base}data/precious/fairways.geojson`).then((r) => (r.ok ? r.json() : null)),
-    fetch(`${base}data/precious/clusters.geojson`).then((r) => (r.ok ? r.json() : null)),
-    fetch(`${base}data/precious/indicators.geojson`).then((r) => (r.ok ? r.json() : null)),
+  const [units, tracts, sites] = await Promise.all([
+    fetch(`${base}data/precious/units.geojson`).then((r) => (r.ok ? r.json() : null)),
+    fetch(`${base}data/precious/tracts.geojson`).then((r) => (r.ok ? r.json() : null)),
     fetch(`${base}data/precious/sites.geojson`).then((r) => (r.ok ? r.json() : null)),
-  ]).catch(() => [null, null, null, null, null]);
-  if (!provinces) return;
-  for (const feature of provinces.features ?? []) {
+  ]).catch(() => [null, null, null]);
+  if (!units) return;
+  for (const feature of units.features ?? []) {
     const id = String(feature.properties?.id ?? '');
     const bounds = _boundsFromFeature(feature);
     if (id && bounds) preciousBounds.set(id, bounds);
@@ -417,127 +426,90 @@ export async function addPreciousLayers(
     if (map.getSource(id)) return;
     map.addSource(id, { type: 'geojson', data: data as never });
   };
-  addSource(PRECIOUS_PROVINCES_SOURCE, provinces);
-  if (fairways) addSource(PRECIOUS_FAIRWAYS_SOURCE, fairways);
-  if (clusters) addSource(PRECIOUS_CLUSTERS_SOURCE, clusters);
-  if (indicators) addSource(PRECIOUS_INDICATORS_SOURCE, indicators);
+  addSource(PRECIOUS_UNITS_SOURCE, units);
+  if (tracts) addSource(PRECIOUS_TRACTS_SOURCE, tracts);
   if (sites) addSource(PRECIOUS_SITES_SOURCE, sites);
 
   const hidden = { visibility: 'none' as const };
   map.addLayer(
     {
-      id: 'precious-provinces-fill',
+      id: 'precious-units-fill',
       type: 'fill',
-      source: PRECIOUS_PROVINCES_SOURCE,
+      source: PRECIOUS_UNITS_SOURCE,
       layout: hidden,
       paint: {
         'fill-color': [
-          'interpolate',
-          ['linear'],
-          ['get', 'confidence'],
-          0.2,
-          '#f5f0e6',
-          0.5,
-          '#fbbf24',
-          0.85,
-          '#b45309',
+          'match',
+          ['get', 'commodity'],
+          'AU',
+          '#d97706',
+          'AG',
+          '#64748b',
+          '#9ca3af',
         ],
-        'fill-opacity': 0.22,
+        'fill-opacity': 0.12,
       },
     },
     CIRCLE_LAYER,
   );
   map.addLayer(
     {
-      id: 'precious-provinces-line',
+      id: 'precious-units-line',
       type: 'line',
-      source: PRECIOUS_PROVINCES_SOURCE,
+      source: PRECIOUS_UNITS_SOURCE,
       layout: hidden,
       paint: {
-        'line-color': '#92400e',
-        'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1, 10, 2],
-        'line-dasharray': [3, 2],
+        'line-color': '#475569',
+        'line-width': ['interpolate', ['linear'], ['zoom'], 5, 0.8, 10, 1.8],
+        'line-dasharray': [4, 2],
         'line-opacity': 0.8,
       },
     },
     CIRCLE_LAYER,
   );
-  if (fairways) {
-    map.addLayer(
-      {
-        id: 'precious-fairways-fill',
-        type: 'fill',
-        source: PRECIOUS_FAIRWAYS_SOURCE,
-        layout: hidden,
-        paint: {
-          'fill-color': '#b45309',
-          'fill-opacity': ['interpolate', ['linear'], ['get', 'confidence'], 0.2, 0.05, 0.85, 0.35],
+  if (tracts) {
+    for (const [layer, colour] of [
+      ['geology', '#b45309'],
+      ['brownfield', '#0f766e'],
+    ] as const) {
+      map.addLayer(
+        {
+          id: `precious-tracts-${layer}-fill`,
+          type: 'fill',
+          source: PRECIOUS_TRACTS_SOURCE,
+          filter: ['==', ['get', 'layer'], layer],
+          layout: hidden,
+          paint: {
+            'fill-color': colour,
+            'fill-opacity': [
+              'interpolate',
+              ['linear'],
+              ['get', 'capture'],
+              0.1,
+              0.05,
+              0.8,
+              0.35,
+            ],
+          },
         },
-      },
-      CIRCLE_LAYER,
-    );
-    map.addLayer(
-      {
-        id: 'precious-fairways-line',
-        type: 'line',
-        source: PRECIOUS_FAIRWAYS_SOURCE,
-        layout: hidden,
-        paint: { 'line-color': '#7c2d12', 'line-width': 1.2, 'line-opacity': 0.8 },
-      },
-      CIRCLE_LAYER,
-    );
-  }
-  if (clusters) {
-    map.addLayer(
-      {
-        id: 'precious-clusters-line',
-        type: 'line',
-        source: PRECIOUS_CLUSTERS_SOURCE,
-        layout: hidden,
-        paint: {
-          'line-color': '#0f766e',
-          'line-width': 1.4,
-          'line-dasharray': [2, 2],
-          'line-opacity': 0.9,
+        CIRCLE_LAYER,
+      );
+      map.addLayer(
+        {
+          id: `precious-tracts-${layer}-line`,
+          type: 'line',
+          source: PRECIOUS_TRACTS_SOURCE,
+          filter: ['==', ['get', 'layer'], layer],
+          layout: hidden,
+          paint: {
+            'line-color': colour,
+            'line-width': 1.2,
+            'line-opacity': 0.8,
+          },
         },
-      },
-      CIRCLE_LAYER,
-    );
-  }
-  if (indicators) {
-    map.addLayer({
-      id: 'precious-indicators-points',
-      type: 'circle',
-      source: PRECIOUS_INDICATORS_SOURCE,
-      layout: hidden,
-      paint: {
-        'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 2.5, 12, 4.5],
-        'circle-color': [
-          'match',
-          ['get', 'kind'],
-          'quartz_vein',
-          '#eab308',
-          'gossan',
-          '#b45309',
-          'basalt_lava',
-          '#7c3aed',
-          'rhyolite_tuff',
-          '#db2777',
-          'felsic_intrusion',
-          '#dc2626',
-          'mafic_intrusion',
-          '#4c1d95',
-          'geosite',
-          '#0f766e',
-          'mineralised_fault',
-          '#475569',
-          '#9ca3af',
-        ],
-        'circle-opacity': 0.8,
-        'circle-stroke-color': '#fffdf7',
-        'circle-stroke-width': 0.5,
-      },
-    });
+        CIRCLE_LAYER,
+      );
+    }
   }
   if (sites) {
     map.addLayer({
@@ -549,7 +521,7 @@ export async function addPreciousLayers(
         'circle-radius': [
           'interpolate',
           ['linear'],
-          ['get', 'p50_oz'],
+          ['get', 'recorded_oz'],
           0,
           2,
           10000,
@@ -566,46 +538,68 @@ export async function addPreciousLayers(
           '#d97706',
           'AG',
           '#64748b',
-          'AU+AG',
-          '#7c3aed',
           '#9ca3af',
         ],
-        'circle-opacity': 0.8,
+        'circle-opacity': 0.85,
         'circle-stroke-color': '#fffdf7',
         'circle-stroke-width': 0.5,
       },
     });
   }
   if (onSelectProvince) {
-    map.on('click', 'precious-provinces-fill', (event) => {
+    map.on('click', 'precious-units-fill', (event) => {
       const id = event.features?.[0]?.properties?.id;
       if (id) onSelectProvince(String(id));
     });
-    map.on('mouseenter', 'precious-provinces-fill', () => {
+    map.on('mouseenter', 'precious-units-fill', () => {
       map.getCanvas().style.cursor = 'pointer';
     });
-    map.on('mouseleave', 'precious-provinces-fill', () => {
+    map.on('mouseleave', 'precious-units-fill', () => {
       map.getCanvas().style.cursor = '';
     });
   }
 }
 
+export function clearPreciousFocus(map: MlMap): void {
+  setPreciousFocus(map, false, null);
+}
+
+export function focusPreciousProvince(map: MlMap, provinceId: string): void {
+  setPreciousFocus(map, true, provinceId);
+}
+
+export function setPreciousVisibility(
+  map: MlMap,
+  enabled: boolean,
+  provinceId: string | null,
+): void {
+  setPreciousFocus(map, enabled, provinceId);
+}
+
 export function setPreciousFocus(map: MlMap, enabled: boolean, provinceId: string | null): void {
+  const unitId = provinceId ? normalizeUnitId(provinceId) : null;
   for (const layer of PRECIOUS_ALL_LAYERS) {
     if (!map.getLayer(layer)) continue;
     map.setLayoutProperty(layer, 'visibility', enabled ? 'visible' : 'none');
   }
   if (!enabled) return;
-  const provinceFilter = provinceId ? ['==', ['get', 'id'], provinceId] : null;
-  if (map.getLayer('precious-provinces-fill')) {
-    map.setFilter('precious-provinces-fill', provinceFilter as never);
-    map.setFilter('precious-provinces-line', provinceFilter as never);
+  if (map.getLayer('precious-units-fill')) {
+    map.setFilter(
+      'precious-units-fill',
+      unitId ? ['==', ['get', 'id'], unitId] : null,
+    );
+    map.setFilter(
+      'precious-units-line',
+      unitId ? ['==', ['get', 'id'], unitId] : null,
+    );
   }
-  for (const layer of ['precious-fairways-fill', 'precious-fairways-line', 'precious-clusters-line', 'precious-indicators-points', 'precious-sites-circles']) {
-    if (!map.getLayer(layer)) continue;
-    map.setFilter(layer, provinceId ? ['==', ['get', 'province_id'], provinceId] : null);
+  if (map.getLayer('precious-sites-circles')) {
+    map.setFilter(
+      'precious-sites-circles',
+      unitId ? ['==', ['get', 'unit_id'], unitId] : null,
+    );
   }
-  const bounds = provinceId ? preciousBounds.get(provinceId) : null;
+  const bounds = unitId ? preciousBounds.get(unitId) : null;
   if (bounds) map.fitBounds(bounds, { padding: 48, duration: 900, maxZoom: 11 });
 }
 
@@ -924,6 +918,24 @@ export function clearHistoryFocus(map: MlMap): void {
 export function flyToHistoryStop(map: MlMap, point: HistoryFocusPoint, zoom = 12): void {
   map.flyTo({
     center: [point.lon, point.lat],
+    zoom: Math.max(map.getZoom(), zoom),
+    duration: 900,
+  });
+}
+
+export function focusSiteOnMap(
+  map: MlMap,
+  site: { lon: number; lat: number },
+  zoom = 12,
+): void {
+  setHistoryFocus(
+    map,
+    [{ lon: site.lon, lat: site.lat, label: '', index: 0, zoom }],
+    [],
+    0,
+  );
+  map.flyTo({
+    center: [site.lon, site.lat],
     zoom: Math.max(map.getZoom(), zoom),
     duration: 900,
   });

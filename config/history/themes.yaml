@@ -15,7 +15,7 @@ themes:
     period: {start_year: 1768, end_year: 1817, precision: range, display: "1768–1817"}
     focus_districts: [anglesey]
     focus_commodities: [CU]
-    citation_ids: [cite-parys-wikipedia, cite-conder-token-wikipedia, cite-bnj-2005-williams]
+    citation_ids: [cite-parys-wikipedia, cite-conder-token-wikipedia, cite-harris-copper-king-1964]
     review_status: draft
     stops:
       - id: great-lode
@@ -35,7 +35,7 @@ themes:
         lon: -4.348
         lat: 53.389
         zoom: 12
-        citation_ids: [cite-parys-wikipedia, cite-parys-coflein, cite-bbc-parys]
+        citation_ids: [cite-parys-wikipedia, cite-coflein-parys, cite-bbc-parys]
       - id: copper-king
         title: The Copper King
         node_id: "hist:person:thomas-williams-llanidan"
@@ -54,7 +54,7 @@ themes:
         lon: -4.348
         lat: 53.389
         zoom: 11
-        citation_ids: [cite-thomas-williams-wikipedia, cite-bnj-2005-williams]
+        citation_ids: [cite-thomas-williams-wikipedia, cite-harris-copper-king-1964]
       - id: token-shortage
         title: A shortage of small coin
         node_id: "hist:event:parys-token-issue"
@@ -75,7 +75,7 @@ themes:
         lon: -4.348
         lat: 53.389
         zoom: 10
-        citation_ids: [cite-conder-token-wikipedia, cite-bnj-2005-williams]
+        citation_ids: [cite-conder-token-wikipedia, cite-harris-copper-king-1964]
       - id: druid-penny
         title: The Druid penny
         node_id: "hist:artefact:parys-druid-penny"
@@ -94,7 +94,7 @@ themes:
         lon: -4.348
         lat: 53.389
         zoom: 11
-        citation_ids: [cite-conder-token-wikipedia, cite-bnj-2005-williams]
+        citation_ids: [cite-conder-token-wikipedia, cite-harris-copper-king-1964]
       - id: conder-craze
         title: Conder tokens and the wider craze
         node_id: "hist:event:conder-token-era"
@@ -116,8 +116,7 @@ themes:
         lon: -4.348
         lat: 53.389
         zoom: 9
-        citation_ids: [cite-conder-token-wikipedia]
-
+        citation_ids: [cite-conder-token-wikipedia, cite-dykes-provincial-coinage-2004]
   - id: "hist:theme:welsh-gold"
     title: Welsh gold
     subtitle: Roman mines, the Dolgellau rush and the royal ring
@@ -132,7 +131,7 @@ themes:
     period: {start_year: 75, end_year: 1998, precision: range, display: "Roman period–1998"}
     focus_districts: [dolaucothi, dolgellau_gold_belt, coed_y_brenin]
     focus_commodities: [AU]
-    citation_ids: [cite-welsh-gold-wikipedia, cite-dolaucothi-wikipedia, cite-clogau-wikipedia, cite-gwynfynydd-wikipedia]
+    citation_ids: [cite-welsh-gold-wikipedia, cite-dolaucothi-wikipedia, cite-clogau-wikipedia, cite-gwynfynydd-wikipedia, cite-bgs-gold-in-britain]
     image:
       file: "Dolaucothi Gold Mine - geograph.org.uk - 41481.jpg"
       caption: "Dolaucothi gold mine."
@@ -144,9 +143,9 @@ themes:
         text:
           - >
             Dolaucothi, in the Cothi valley, is the best-known Roman gold mining
-            complex in Britain. Roman working is associated with the period
-            c. AD 75–300 and used water channels, tanks and hushing to expose and
-            wash the ore.
+            complex in Britain. The well-attested Roman phase is c. AD 75–150/200,
+            with later reworking; the miners used water channels, tanks and
+            hushing to expose and wash the ore.
           - >
             Mining continued intermittently long after Rome. The site closed in
             1938 and the estate was given to the National Trust in 1941.
@@ -155,7 +154,7 @@ themes:
         lon: -3.95
         lat: 52.045
         zoom: 12
-        citation_ids: [cite-dolaucothi-wikipedia, cite-dolaucothi-national-trust]
+        citation_ids: [cite-dolaucothi-wikipedia, cite-dolaucothi-national-trust, cite-burnham-burnham-dolaucothi-2004]
       - id: clogau
         title: Clogau St David's
         node_id: "hist:place:clogau"
@@ -174,7 +173,7 @@ themes:
         lon: -3.94
         lat: 52.76
         zoom: 12
-        citation_ids: [cite-clogau-wikipedia, cite-welsh-gold-wikipedia]
+        citation_ids: [cite-clogau-wikipedia, cite-welsh-gold-wikipedia, cite-hall-gold-merioneth-1988]
       - id: gwynfynydd
         title: Gwynfynydd
         node_id: "hist:place:gwynfynydd"
@@ -191,7 +190,7 @@ themes:
         lon: -3.90
         lat: 52.80
         zoom: 12
-        citation_ids: [cite-gwynfynydd-wikipedia]
+        citation_ids: [cite-gwynfynydd-wikipedia, cite-hall-gold-merioneth-1988]
       - id: gold-belt
         title: The Dolgellau Gold Belt
         node_id: "hist:place:dolgellau-gold-belt"
@@ -210,7 +209,7 @@ themes:
         lon: -3.90
         lat: 52.75
         zoom: 10
-        citation_ids: [cite-welsh-gold-wikipedia, cite-visitwales-welsh-gold]
+        citation_ids: [cite-welsh-gold-wikipedia, cite-visitwales-welsh-gold, cite-gcr-dolgellau]
       - id: royal-ring
         title: The royal ring
         node_id: "hist:event:royal-welsh-gold"
@@ -231,8 +230,7 @@ themes:
         lon: -3.94
         lat: 52.76
         zoom: 8
-        citation_ids: [cite-visitwales-welsh-gold, cite-welsh-gold-wikipedia]
-
+        citation_ids: [cite-visitwales-welsh-gold, cite-welsh-gold-wikipedia, cite-hansard-1901-welsh-gold-royalties]
   - id: "hist:theme:rheidol-silver"
     title: "Rheidol and Ystwyth valleys: lead, zinc and silver"
     subtitle: Cwmystwyth, the Rheidol mines and the Aberystwyth mint
@@ -247,7 +245,7 @@ themes:
     period: {start_year: 1637, end_year: 1933, precision: range, display: "1637–1933"}
     focus_districts: [central_wales]
     focus_commodities: [PB, ZN, AG]
-    citation_ids: [cite-cwmystwyth-wikipedia, cite-nerc-cwmystwyth, cite-bnj-1913-aberystwyth]
+    citation_ids: [cite-cwmystwyth-wikipedia, cite-nerc-cwmystwyth, cite-morrieson-aberystwith-1913, cite-jones-1922]
     image:
       file: "Aberystwyth Castle in backlight.jpg"
       caption: "Aberystwyth Castle, site of Charles I's silver mint."
@@ -307,7 +305,7 @@ themes:
         lon: -4.089
         lat: 52.413
         zoom: 14
-        citation_ids: [cite-bnj-1913-aberystwyth, cite-aberystwyth-castle-wikipedia]
+        citation_ids: [cite-morrieson-aberystwith-1913, cite-aberystwyth-castle-wikipedia]
       - id: bushell
         title: Bushell and the open book
         node_id: "hist:person:thomas-bushell"
@@ -324,7 +322,7 @@ themes:
         lon: -4.089
         lat: 52.413
         zoom: 12
-        citation_ids: [cite-thomas-bushell-wikipedia, cite-bnj-1913-aberystwyth, cite-bnj-1993-cardiganshire]
+        citation_ids: [cite-thomas-bushell-wikipedia, cite-morrieson-aberystwith-1913, cite-boon-cardiganshire-1993]
       - id: cardiganshire-silver
         title: Silver from Cardiganshire
         node_id: "hist:place:cardiganshire-orefield"
@@ -342,7 +340,7 @@ themes:
         lon: -3.85
         lat: 52.35
         zoom: 9
-        citation_ids: [cite-bnj-1993-cardiganshire, cite-nerc-cwmystwyth]
+        citation_ids: [cite-boon-cardiganshire-1993, cite-nerc-cwmystwyth]
 
   - id: "hist:theme:coal"
     title: Coal
@@ -357,7 +355,7 @@ themes:
     period: {start_year: 1800, end_year: 2008, precision: range, display: "19th century–2008"}
     focus_districts: [south_wales_coalfield, pembrokeshire_anthracite]
     focus_commodities: [COAL]
-    citation_ids: [cite-aberfan-wikipedia, cite-tower-wikipedia, cite-num-wikipedia]
+    citation_ids: [cite-aberfan-wikipedia, cite-tower-wikipedia, cite-num-wikipedia, cite-hbci-vol3-church-1986]
     image:
       file: "Tower Colliery - geograph.org.uk - 1707943.jpg"
       caption: "Tower Colliery, the last deep coal mine in Wales."
@@ -380,7 +378,7 @@ themes:
         lon: -3.5
         lat: 51.7
         zoom: 9
-        citation_ids: [cite-aberfan-wikipedia, cite-tower-wikipedia]
+        citation_ids: [cite-aberfan-wikipedia, cite-tower-wikipedia, cite-hbci-vol3-church-1986]
       - id: aberfan
         title: Aberfan
         node_id: "hist:event:aberfan-disaster"
@@ -415,7 +413,7 @@ themes:
         lon: -3.27
         lat: 51.61
         zoom: 10
-        citation_ids: [cite-senghenydd-wikipedia, cite-gresford-wikipedia]
+        citation_ids: [cite-senghenydd-wikipedia, cite-gresford-wikipedia, cite-senghenydd-report-1914]
       - id: strike
         title: The 1984–85 strike
         node_id: "hist:event:miners-strike-1984"
@@ -431,14 +429,16 @@ themes:
         lon: -3.5
         lat: 51.7
         zoom: 9
-        citation_ids: [cite-num-wikipedia, cite-tower-wikipedia]
+        citation_ids: [cite-num-wikipedia, cite-tower-wikipedia, cite-hansard-1985-coal-dispute]
       - id: tower
         title: Tower Colliery and the worker buyout
         node_id: "hist:event:tower-buyout"
         text:
           - >
             Tower Colliery closed on 22 April 1994. A workforce buyout reopened
-            it in January 1995, and it closed finally on 25 January 2008.
+            it in January 1995, and it closed finally on 25 January 2008. The
+            buyout chronology rests on contemporary news reports; no independent
+            monograph was located.
           - >
             Tower was the last deep coal mine in Wales and a symbol of
             worker-owned industry. The deep mine is a separate site from the
@@ -448,8 +448,7 @@ themes:
         lon: -3.51
         lat: 51.72
         zoom: 13
-        citation_ids: [cite-tower-wikipedia, cite-tower-bbc, cite-tower-guardian]
-
+        citation_ids: [cite-tower-wikipedia, cite-tower-bbc, cite-tower-guardian, cite-hbci-vol5-ashworth-1986]
   - id: "hist:theme:slate"
     title: Slate
     subtitle: Penrhyn, Dinorwic and the quarry communities of North Wales
@@ -536,7 +535,7 @@ themes:
         lon: -4.06
         lat: 53.17
         zoom: 12
-        citation_ids: [cite-penrhyn-wikipedia]
+        citation_ids: [cite-penrhyn-wikipedia, cite-jones-quarrymen-1981]
       - id: unesco
         title: The UNESCO Slate Landscape
         node_id: "hist:event:unesco-slate-2021"
@@ -593,7 +592,7 @@ themes:
         lon: -3.381
         lat: 51.749
         zoom: 12
-        citation_ids: [cite-cyfarthfa-wikipedia, cite-dowlais-wikipedia]
+        citation_ids: [cite-cyfarthfa-wikipedia, cite-dowlais-wikipedia, cite-cadw-merthyr-uuc-2015]
       - id: blaenavon
         title: Blaenavon
         node_id: "hist:place:blaenavon"
@@ -627,7 +626,7 @@ themes:
         lon: -3.38
         lat: 51.75
         zoom: 13
-        citation_ids: [cite-trevithick-wikipedia]
+        citation_ids: [cite-trevithick-wikipedia, cite-burton-trevithick-2000]
       - id: llanharry
         title: Llanharry iron ore
         node_id: "hist:place:llanharry"
@@ -660,8 +659,7 @@ themes:
         lon: -3.381
         lat: 51.749
         zoom: 12
-        citation_ids: [cite-merthyr-rising-wikipedia]
-
+        citation_ids: [cite-merthyr-rising-wikipedia, cite-williams-merthyr-rising-1978]
   - id: "hist:theme:great-orme"
     title: Great Orme and prehistoric copper
     subtitle: The Bronze Age mine under Llandudno
@@ -669,13 +667,13 @@ themes:
     group: Copper
     region: North Wales
     summary: >
-      Great Orme is the largest known Bronze Age copper mine. Its workings date
-      from roughly 1800–1700 BC, with a boom around 1600–1400 BC, and its copper
-      was traded across Bronze Age Europe.
-    period: {start_year: -1800, end_year: -1400, precision: circa, circa: true, display: "c. 1800–1400 BC"}
+      Great Orme is the largest known Bronze Age copper mine. Its workings are
+      Bronze Age, with the strongest production evidence around 1600–1400 BC,
+      and its copper was traded across Bronze Age Europe.
+    period: {start_year: -1600, end_year: -1400, precision: circa, circa: true, display: "c. 1600–1400 BC"}
     focus_districts: [great_orme]
     focus_commodities: [CU]
-    citation_ids: [cite-great-orme-bbc, cite-great-orme-antiquity, cite-copa-hill]
+    citation_ids: [cite-great-orme-bbc, cite-great-orme-antiquity, cite-copa-hill, cite-gcr-v36-wales]
     image:
       file: "Mwyngloddiau Copr y Gogarth - Great Orme Copper Mines; Mehefin - June 2023 01.jpg"
       caption: "Great Orme copper mines."
@@ -687,8 +685,8 @@ themes:
         text:
           - >
             Great Orme's copper workings are the largest known Bronze Age copper
-            mine. Mining began around 1800–1700 BC, and production boomed around
-            1600–1400 BC.
+            mine. The strongest production evidence is around 1600–1400 BC; the
+            earlier dating is less secure.
           - >
             The mine is prehistoric, not Roman. Its copper reached communities
             across Britain and Europe.
@@ -713,15 +711,16 @@ themes:
         lon: -3.854
         lat: 53.336
         zoom: 12
-        citation_ids: [cite-great-orme-bbc]
+        citation_ids: [cite-great-orme-bbc, cite-coflein-great-orme-33779]
       - id: copa-hill
         title: Copa Hill
         node_id: "hist:event:copa-hill-bronze-age"
         text:
           - >
-            Copa Hill at Cwmystwyth has evidence of Bronze Age lead working.
-            The dates and scale are debated, so the graph presents it as
-            prehistoric activity with uncertainty.
+            Copa Hill at Cwmystwyth has evidence of Bronze Age copper working,
+            with only minor and possibly incidental lead. The dates and scale
+            are debated, so the graph presents it as prehistoric activity with
+            uncertainty.
           - >
             Copa Hill links the deep-time story to the Central Wales orefield and
             the later lead–zinc mines.
@@ -761,7 +760,7 @@ themes:
     period: {start_year: 1700, end_year: 1950, precision: range, display: "18th–20th centuries"}
     focus_districts: [halkyn_minera]
     focus_commodities: [PB, ZN]
-    citation_ids: [cite-halkyn-wikipedia, cite-minera-wikipedia]
+    citation_ids: [cite-halkyn-wikipedia, cite-minera-wikipedia, cite-smith-north-wales-lead-zinc-1921]
     image:
       file: "Minera Lead Mines - geograph.org.uk - 310965.jpg"
       caption: "Minera Lead Mines."
@@ -783,7 +782,7 @@ themes:
         lon: -3.19
         lat: 53.23
         zoom: 11
-        citation_ids: [cite-halkyn-wikipedia]
+        citation_ids: [cite-halkyn-wikipedia, cite-coflein-halkyn-33941]
       - id: minera
         title: Minera Lead Mines
         node_id: "hist:place:minera"
@@ -800,7 +799,7 @@ themes:
         lon: -3.08
         lat: 53.05
         zoom: 12
-        citation_ids: [cite-minera-wikipedia]
+        citation_ids: [cite-minera-wikipedia, cite-coflein-minera-33932]
       - id: milwr
         title: The Milwr drainage system
         node_id: "wls:milwr-074465"
@@ -817,7 +816,7 @@ themes:
         lon: -3.19
         lat: 53.23
         zoom: 12
-        citation_ids: [cite-halkyn-wikipedia]
+        citation_ids: [cite-halkyn-wikipedia, cite-smith-north-wales-lead-zinc-1921]
       - id: lead-zinc
         title: Lead, zinc and silver
         node_id: "hist:place:halkyn-mountain"
@@ -833,8 +832,7 @@ themes:
         lon: -3.15
         lat: 53.15
         zoom: 9
-        citation_ids: [cite-halkyn-wikipedia, cite-minera-wikipedia]
-
+        citation_ids: [cite-halkyn-wikipedia, cite-minera-wikipedia, cite-gcr-halkyn]
   - id: "hist:theme:swansea-smelting"
     title: Swansea Copperopolis
     subtitle: The world centre of copper smelting
@@ -849,7 +847,7 @@ themes:
     period: {start_year: 1700, end_year: 1980, precision: range, display: "18th century–1980"}
     focus_districts: [south_wales_coalfield]
     focus_commodities: [CU]
-    citation_ids: [cite-swansea-copperopolis, cite-cadw-hafod]
+    citation_ids: [cite-swansea-copperopolis, cite-cadw-hafod, cite-evans-miskell-swansea-copper-2020]
     image:
       file: "Morfa Copper Works - geograph-2733099-by-vectorkraft.jpg"
       caption: "Remains of Morfa Copperworks, Swansea."
@@ -861,8 +859,8 @@ themes:
         text:
           - >
             By the end of the eighteenth century the lower Swansea Valley was
-            the world centre of copper smelting. In the nineteenth century
-            around 90% of the world's copper was smelted there.
+            the world centre of copper smelting. In the nineteenth century it
+            held a dominant share of the world's copper smelting.
           - >
             Swansea's advantage was fuel, water transport and ore-blending
             skill. The industry gave the town the name Copperopolis.
@@ -871,7 +869,7 @@ themes:
         lon: -3.93
         lat: 51.64
         zoom: 13
-        citation_ids: [cite-swansea-copperopolis, cite-cadw-hafod]
+        citation_ids: [cite-swansea-copperopolis, cite-cadw-hafod, cite-evans-miskell-swansea-copper-2020]
       - id: hafod
         title: Hafod Copperworks
         node_id: "hist:place:hafod-copperworks"
@@ -1037,10 +1035,10 @@ themes:
       The Roman gold mines at Dolaucothi are the best-known Roman mining
       complex in Britain. Water channels, tanks and hushing enabled large-scale
       extraction of gold-bearing rock.
-    period: {start_year: 75, end_year: 300, precision: circa, circa: true, display: "c. AD 75–300"}
+    period: {start_year: 75, end_year: 200, precision: circa, circa: true, display: "c. AD 75–200"}
     focus_districts: [dolaucothi]
     focus_commodities: [AU]
-    citation_ids: [cite-dolaucothi-wikipedia, cite-dolaucothi-national-trust]
+    citation_ids: [cite-dolaucothi-wikipedia, cite-dolaucothi-national-trust, cite-burnham-burnham-dolaucothi-2004]
     image:
       file: "Dolaucothi gold mine - geograph.org.uk - 390668.jpg"
       caption: "Dolaucothi gold mine."
@@ -1052,8 +1050,8 @@ themes:
         text:
           - >
             Roman mining at Dolaucothi is associated with the period c. AD
-            75–300. The site is the best-known Roman gold mining complex in
-            Britain.
+            75–150/200, with later reworking. The site is the best-known Roman
+            gold mining complex in Britain.
           - >
             The mines were worked again in later centuries and finally closed in
             1938. The National Trust took on the estate in 1941.
@@ -1062,7 +1060,7 @@ themes:
         lon: -3.95
         lat: 52.045
         zoom: 12
-        citation_ids: [cite-dolaucothi-wikipedia, cite-dolaucothi-national-trust]
+        citation_ids: [cite-dolaucothi-wikipedia, cite-dolaucothi-national-trust, cite-burnham-burnham-dolaucothi-2004]
       - id: water-power
         title: Water power and hushing
         node_id: "hist:place:dolaucothi"
@@ -1079,15 +1077,15 @@ themes:
         lon: -3.95
         lat: 52.045
         zoom: 13
-        citation_ids: [cite-dolaucothi-wikipedia]
+        citation_ids: [cite-dolaucothi-wikipedia, cite-burnham-burnham-dolaucothi-2004]
       - id: pumsaint
         title: Pumsaint and Luentinum
         node_id: "hist:place:pumsaint"
         text:
           - >
             The village of Pumsaint lies beside the gold mines. The Roman fort
-            at Luentinum was part of the military and administrative presence in
-            the area.
+            there is traditionally identified with Luentinum and was part of the
+            military and administrative presence in the area.
           - >
             The fort and mines together show how a remote mineral resource was
             integrated into the Roman province.
@@ -1096,7 +1094,7 @@ themes:
         lon: -3.95
         lat: 52.045
         zoom: 12
-        citation_ids: [cite-dolaucothi-wikipedia]
+        citation_ids: [cite-dolaucothi-wikipedia, cite-coflein-pumsaint-complex]
       - id: legacy
         title: Roman legacy
         node_id: "hist:event:roman-dolaucothi"
@@ -1113,8 +1111,7 @@ themes:
         lon: -3.95
         lat: 52.045
         zoom: 9
-        citation_ids: [cite-dolaucothi-wikipedia, cite-dolaucothi-national-trust]
-
+        citation_ids: [cite-dolaucothi-wikipedia, cite-dolaucothi-national-trust, cite-burnham-burnham-dolaucothi-2004]
   - id: "hist:theme:mines-royal"
     title: Mines Royal and the Aberystwyth mint
     subtitle: Crown mineral rights from Elizabeth I to Charles I
@@ -1128,7 +1125,7 @@ themes:
     period: {start_year: 1568, end_year: 1642, precision: range, display: "1568–1642"}
     focus_districts: [central_wales, halkyn_minera]
     focus_commodities: [PB, AG]
-    citation_ids: [cite-mines-royal-graces, cite-mines-royal-national-trust, cite-bnj-1913-aberystwyth]
+    citation_ids: [cite-mines-royal-graces, cite-mines-royal-national-trust, cite-morrieson-aberystwith-1913, cite-case-of-mines-1568]
     image:
       file: "Aberystwyth Castle (4806621).jpg"
       caption: "Aberystwyth Castle."
@@ -1149,7 +1146,7 @@ themes:
         lon: -3.7
         lat: 52.4
         zoom: 8
-        citation_ids: [cite-mines-royal-graces, cite-mines-royal-national-trust]
+        citation_ids: [cite-mines-royal-graces, cite-mines-royal-national-trust, cite-donald-elizabethan-copper-1955]
       - id: wales
         title: Mineral rights in Wales
         node_id: "hist:place:wales"
@@ -1165,7 +1162,7 @@ themes:
         lon: -3.7
         lat: 52.3
         zoom: 7
-        citation_ids: [cite-mines-royal-graces, cite-mines-royal-national-trust]
+        citation_ids: [cite-mines-royal-graces, cite-mines-royal-national-trust, cite-lewis-lead-mining-1967]
       - id: bushell
         title: Bushell and the Aberystwyth mint
         node_id: "hist:person:thomas-bushell"
@@ -1181,7 +1178,7 @@ themes:
         lon: -4.089
         lat: 52.413
         zoom: 13
-        citation_ids: [cite-thomas-bushell-wikipedia, cite-bnj-1913-aberystwyth]
+        citation_ids: [cite-thomas-bushell-wikipedia, cite-morrieson-aberystwith-1913]
       - id: open-book
         title: The open-book shilling
         node_id: "hist:artefact:aberystwyth-shilling"
@@ -1197,7 +1194,7 @@ themes:
         lon: -4.089
         lat: 52.413
         zoom: 13
-        citation_ids: [cite-bnj-1913-aberystwyth, cite-bnj-1993-cardiganshire]
+        citation_ids: [cite-morrieson-aberystwith-1913, cite-boon-cardiganshire-1993]
 
   - id: "hist:theme:labour-and-community"
     title: Labour, disaster and community
@@ -1212,7 +1209,7 @@ themes:
     period: {start_year: 1831, end_year: 2008, precision: range, display: "1831–2008"}
     focus_districts: [south_wales_coalfield, slate_belt, central_wales]
     focus_commodities: []
-    citation_ids: [cite-merthyr-rising-wikipedia, cite-newport-rising-wikipedia, cite-num-wikipedia, cite-aberfan-wikipedia]
+    citation_ids: [cite-merthyr-rising-wikipedia, cite-newport-rising-wikipedia, cite-num-wikipedia, cite-aberfan-wikipedia, cite-jones-last-rising-1985]
     image:
       file: "Tower Colliery - geograph.org.uk - 363032.jpg"
       caption: "Tower Colliery."
@@ -1234,7 +1231,7 @@ themes:
         lon: -3.381
         lat: 51.749
         zoom: 12
-        citation_ids: [cite-merthyr-rising-wikipedia]
+        citation_ids: [cite-merthyr-rising-wikipedia, cite-williams-merthyr-rising-1978]
       - id: newport
         title: Newport Rising
         node_id: "hist:event:newport-rising"
@@ -1250,7 +1247,7 @@ themes:
         lon: -2.997
         lat: 51.588
         zoom: 12
-        citation_ids: [cite-newport-rising-wikipedia]
+        citation_ids: [cite-newport-rising-wikipedia, cite-jones-last-rising-1985]
       - id: disasters
         title: Senghenydd and Gresford
         node_id: "hist:event:senghenydd-disaster"
@@ -1267,7 +1264,7 @@ themes:
         lon: -3.27
         lat: 51.61
         zoom: 10
-        citation_ids: [cite-senghenydd-wikipedia, cite-gresford-wikipedia]
+        citation_ids: [cite-senghenydd-wikipedia, cite-gresford-wikipedia, cite-senghenydd-report-1914]
       - id: strike
         title: The 1984–85 strike
         node_id: "hist:event:miners-strike-1984"
@@ -1282,7 +1279,7 @@ themes:
         lon: -3.5
         lat: 51.7
         zoom: 9
-        citation_ids: [cite-num-wikipedia]
+        citation_ids: [cite-num-wikipedia, cite-hansard-1985-coal-dispute]
       - id: community
         title: Communities and language
         node_id: "hist:place:south-wales-coalfield"
@@ -1298,8 +1295,7 @@ themes:
         lon: -3.5
         lat: 51.7
         zoom: 8
-        citation_ids: [cite-num-wikipedia, cite-aberfan-wikipedia]
-
+        citation_ids: [cite-num-wikipedia, cite-aberfan-wikipedia, cite-gilbert-class-community-1992]
   - id: "hist:theme:transport-and-ports"
     title: Transport, ports and export
     subtitle: Tramroads, canals, railways and the sea
@@ -1313,7 +1309,7 @@ themes:
     period: {start_year: 1796, end_year: 1914, precision: range, display: "1790s–1914"}
     focus_districts: [south_wales_coalfield, slate_belt]
     focus_commodities: [COAL, SLATE, CU]
-    citation_ids: [cite-trevithick-wikipedia, cite-ffestiniog-railway-wikipedia, cite-taff-vale-wikipedia, cite-cardiff-docks-wikipedia]
+    citation_ids: [cite-trevithick-wikipedia, cite-ffestiniog-railway-wikipedia, cite-taff-vale-wikipedia, cite-cardiff-docks-wikipedia, cite-davies-cardiff-bute-1981]
     image:
       file: "Ffestiniog Railway (1519936).jpg"
       caption: "The Ffestiniog Railway."
@@ -1334,7 +1330,7 @@ themes:
         lon: -3.38
         lat: 51.75
         zoom: 13
-        citation_ids: [cite-trevithick-wikipedia]
+        citation_ids: [cite-trevithick-wikipedia, cite-coflein-merthyr-tramroad]
       - id: swansea-canal
         title: The Swansea Canal
         node_id: "hist:place:swansea-canal"
@@ -1356,15 +1352,15 @@ themes:
         text:
           - >
             The Ffestiniog Railway opened in 1836 to carry slate from Blaenau
-            Ffestiniog to Porthmadog. It became a model for narrow-gauge
-            railways around the world.
+            Ffestiniog to Porthmadog. It became one of the most influential
+            narrow-gauge railways.
           - >
             Slate, like coal, depended on transport to reach global markets.
         entity_ids: ["hist:place:ffestiniog-railway", "hist:place:blaenau-ffestiniog"]
         lon: -3.94
         lat: 52.98
         zoom: 11
-        citation_ids: [cite-ffestiniog-railway-wikipedia]
+        citation_ids: [cite-ffestiniog-railway-wikipedia, cite-boyd-festiniog-1975]
       - id: ports
         title: Cardiff, Barry and the coal ports
         node_id: "hist:place:cardiff-docks"
@@ -1380,8 +1376,7 @@ themes:
         lon: -3.16
         lat: 51.45
         zoom: 11
-        citation_ids: [cite-taff-vale-wikipedia, cite-cardiff-docks-wikipedia, cite-barry-docks-wikipedia]
-
+        citation_ids: [cite-taff-vale-wikipedia, cite-cardiff-docks-wikipedia, cite-barry-docks-wikipedia, cite-chappell-port-cardiff-1939]
   - id: "hist:theme:environment-and-legacy"
     title: Environment, heritage and the future
     subtitle: Mine water, spoil, museums and the post-mining landscape
@@ -1391,7 +1386,7 @@ themes:
     summary: >
       Welsh mining left a landscape of spoil, mine water, subsidence and
       contaminated land. It also left museums, World Heritage sites and a
-      growing interest in mine water heat and critical minerals.
+      growing interest in mine water heat.
     period: {start_year: 1966, end_year: 2026, precision: range, display: "1966–present"}
     focus_districts: []
     focus_commodities: []
@@ -1433,7 +1428,7 @@ themes:
         lon: -3.95
         lat: 52.045
         zoom: 13
-        citation_ids: [cite-dolaucothi-national-trust]
+        citation_ids: [cite-dolaucothi-national-trust, cite-gcr-dolaucothi]
       - id: slate-heritage
         title: Slate heritage
         node_id: "hist:event:unesco-slate-2021"
@@ -1466,17 +1461,18 @@ themes:
         lon: -3.5
         lat: 51.7
         zoom: 8
-        citation_ids: [cite-gov-wales-coal-tips, cite-aberfan-wikipedia]
+        citation_ids: [cite-gov-wales-coal-tips, cite-aberfan-wikipedia, cite-law-commission-coal-tips-2022]
       - id: future
-        title: Mine water heat and critical minerals
+        title: Mine water heat
         node_id: "hist:place:lower-swansea-valley"
         text:
           - >
-            Former mines are being investigated for mine-water heat and for
-            critical minerals. The transition story is still being written.
+            Former mines are being investigated for mine-water heat. The
+            transition story is still being written.
           - >
-            The graph records these as contemporary context, not as production
-            or reserves.
+            The graph records this as contemporary context, not as production or
+            reserves. Earlier hopes of critical-mineral recovery are not treated
+            here as a proven resource.
         entity_ids: ["hist:place:lower-swansea-valley"]
         lon: -3.93
         lat: 51.64
@@ -1508,8 +1504,10 @@ themes:
         text:
           - >
             The Geological Survey was founded in 1835. Its mapping of Wales
-            helped establish the Cambrian and Silurian systems and created the
-            foundation for modern BGS data.
+            created the foundation for modern BGS data. The Cambrian and
+            Silurian systems were established by Adam Sedgwick and Roderick
+            Murchison through Welsh and Welsh-border fieldwork, not by the
+            Survey alone.
           - >
             The 1:625k geology used by GeoCymru is a regional overview, not a
             site-scale survey.
@@ -1517,7 +1515,7 @@ themes:
         lon: -3.7
         lat: 52.4
         zoom: 7
-        citation_ids: [cite-bgs-history, cite-source-bgs625k]
+        citation_ids: [cite-bgs-history, cite-source-bgs625k, cite-wilson-down-to-earth-1985, cite-secord-cambrian-silurian-1986]
       - id: geologists
         title: De la Beche, Sedgwick and Murchison
         node_id: "hist:person:henry-de-la-beche"
@@ -1533,7 +1531,7 @@ themes:
         lon: -3.7
         lat: 52.4
         zoom: 7
-        citation_ids: [cite-bgs-history]
+        citation_ids: [cite-bgs-history, cite-secord-cambrian-silurian-1986]
       - id: heritage-records
         title: Heritage records
         node_id: "hist:organisation:rcahmw"
@@ -1629,7 +1627,7 @@ themes:
         lon: -4.08
         lat: 52.415
         zoom: 12
-        citation_ids: [cite-bnj-1913-aberystwyth, cite-bnj-1993-cardiganshire, cite-aberystwyth-castle-wikipedia]
+        citation_ids: [cite-morrieson-aberystwith-1913, cite-boon-cardiganshire-1993, cite-aberystwyth-castle-wikipedia]
       - id: copper-coin
         title: Copper, coin and the Conder revolution
         node_id: "hist:event:conder-token-era"
@@ -1653,7 +1651,7 @@ themes:
         lon: -4.347
         lat: 53.386
         zoom: 12
-        citation_ids: [cite-conder-token-wikipedia, cite-bnj-2005-williams, cite-tokens-act-1817, cite-graces-birmingham-mint]
+        citation_ids: [cite-conder-token-wikipedia, cite-harris-copper-king-1964, cite-tokens-act-1817, cite-graces-birmingham-mint]
       - id: record-loss
         title: What the record lost
         node_id: "hist:event:ag-v-morgan"

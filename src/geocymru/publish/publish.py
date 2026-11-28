@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import shutil
 import sqlite3
+from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -15,6 +16,7 @@ import yaml
 from shapely import wkt
 from shapely.geometry import mapping
 
+from geocymru.history.quality import CITATION_ORDER_SQL, SCOPE_ORDER
 from geocymru.normalize.vocabulary import commodity_key
 from geocymru.settings import (
     CONFIG_DIR,
@@ -174,7 +176,7 @@ def _history_payloads(con: duckdb.DuckDBPyConnection) -> dict:
     nodes = _rows(con, "SELECT * FROM history_nodes ORDER BY node_id")
     edges = _rows(con, "SELECT * FROM history_edges ORDER BY edge_id")
     stops = _rows(con, "SELECT * FROM history_stops ORDER BY theme_id, stop_index")
-    citations = _rows(con, "SELECT * FROM history_citations ORDER BY citation_id")
+    citations = _rows(con, f"SELECT * FROM history_citations ORDER BY {CITATION_ORDER_SQL}")
     site_history = _rows(con, "SELECT * FROM site_history ORDER BY site_id, theme_id, entity_id")
     return {
         "nodes": nodes,
@@ -200,6 +202,25 @@ def _history_index(payload: dict) -> dict:
         coverage = orjson.loads(coverage_path.read_bytes())
         for row in coverage.get("themes", []):
             context[row["theme_id"]] = row.get("n_sites_context", 0)
+    citations_by_id = {row["citation_id"]: row for row in payload["citations"]}
+
+    def citation_tiers(node: dict) -> dict:
+        known = [
+            citations_by_id[citation_id]
+            for citation_id in node["citation_ids"]
+            if citation_id in citations_by_id
+        ]
+        return {
+            "tier1": sum(1 for citation in known if citation["tier"] == 1),
+            "tier2": sum(1 for citation in known if citation["tier"] == 2),
+            "tier3": sum(1 for citation in known if citation["tier"] == 3),
+            "has_broad_tier1": any(
+                citation["tier"] == 1 and citation["scope"] in ("national", "regional")
+                for citation in known
+            ),
+        }
+
+    theme_tiers = {node["node_id"]: citation_tiers(node) for node in themes}
     return {
         "generated_at": datetime.now(UTC).replace(microsecond=0).isoformat(),
         "counts": {
@@ -208,6 +229,14 @@ def _history_index(payload: dict) -> dict:
             "edges": len(payload["edges"]),
             "stops": len(payload["stops"]),
             "citations": len(payload["citations"]),
+            "citations_by_tier": {
+                str(tier): count
+                for tier, count in Counter(row["tier"] for row in payload["citations"]).items()
+            },
+            "citations_by_scope": dict(Counter(row["scope"] for row in payload["citations"])),
+            "themes_with_tier1": sum(
+                1 for value in theme_tiers.values() if value["has_broad_tier1"]
+            ),
             "documented_site_links": sum(
                 1 for row in payload["site_history"] if row["link_basis"] == "documented"
             ),
@@ -231,6 +260,7 @@ def _history_index(payload: dict) -> dict:
                     "display": node["date_display"],
                 },
                 "citation_ids": node["citation_ids"],
+                "citation_tiers": theme_tiers[node["node_id"]],
                 "image_url": node["image_url"],
                 "image_page_url": node["image_page_url"],
                 "image_title": node["image_title"],
@@ -369,9 +399,19 @@ def _theme_payload(node: dict, payload: dict) -> dict:
         "documented_sites": site_rows(documented),
         "thematic_sites": site_rows(thematic),
         "context_sites": [],
-        "citations": [
-            citation for citation in payload["citations"] if citation["citation_id"] in citation_ids
-        ],
+        "citations": sorted(
+            [
+                citation
+                for citation in payload["citations"]
+                if citation["citation_id"] in citation_ids
+            ],
+            key=lambda citation: (
+                citation["tier"],
+                SCOPE_ORDER.get(citation["scope"], 3),
+                citation["year"] if citation["year"] is not None else 9999,
+                citation["citation_id"],
+            ),
+        ),
     }
 
 
@@ -445,6 +485,8 @@ def _publish_history(con: duckdb.DuckDBPyConnection, files: list[str]) -> dict[s
         [
             {
                 "citation_id": row["citation_id"],
+                "tier": row["tier"],
+                "scope": row["scope"],
                 "title": row["title"],
                 "authors": row["authors"],
                 "year": row["year"],
@@ -484,21 +526,20 @@ def _publish_history(con: duckdb.DuckDBPyConnection, files: list[str]) -> dict[s
 
 
 PRECIOUS_TABLES = [
-    "precious_provinces",
-    "precious_fairways",
-    "precious_clusters",
-    "precious_indicators",
-    "precious_evidence",
-    "precious_panel",
-    "precious_site_links",
+    "precious_reporting_units",
+    "precious_regions",
+    "precious_site_units",
     "precious_estimates",
+    "precious_site_anchors",
     "precious_production",
     "precious_validation",
+    "precious_grid",
+    "precious_tracts",
 ]
 
 
 def _precious_payloads(con: duckdb.DuckDBPyConnection) -> dict:
-    if not _table_exists(con, "precious_provinces"):
+    if not _table_exists(con, "precious_reporting_units"):
         return {}
     return {name: _rows(con, f"SELECT * FROM {name}") for name in PRECIOUS_TABLES}
 
@@ -511,8 +552,8 @@ def _wkt_feature(row: dict, properties: dict) -> dict:
     }
 
 
-def _precious_province_slug(province_id: str) -> str:
-    return province_id.split(":", 1)[-1]
+def _unit_slug(unit_id: str) -> str:
+    return unit_id.split(":", 1)[-1]
 
 
 def _write_sqlite_tables(
@@ -561,132 +602,89 @@ def _publish_precious(con: duckdb.DuckDBPyConnection, files: list[str]) -> dict[
         return {}
     root = WEB_DATA_DIR / "precious"
     root.mkdir(parents=True, exist_ok=True)
-    provinces = payload["precious_provinces"]
-    fairways = payload["precious_fairways"]
-    clusters = payload["precious_clusters"]
-    indicators = payload["precious_indicators"]
-    evidence = payload["precious_evidence"]
-    panel = payload["precious_panel"]
-    site_links = payload["precious_site_links"]
+    units = payload["precious_reporting_units"]
+    regions = payload["precious_regions"]
+    site_units = payload["precious_site_units"]
     estimates = payload["precious_estimates"]
+    anchors = payload["precious_site_anchors"]
     production = payload["precious_production"]
     validation = payload["precious_validation"]
-    sites = _rows(con, "SELECT site_id, canonical_name, lon, lat FROM sites WHERE is_published")
-    site_by_id = {row["site_id"]: row for row in sites}
+    tracts = payload["precious_tracts"]
 
-    province_props = [
+    site_rows = _rows(con, "SELECT site_id, canonical_name, lon, lat FROM sites WHERE is_published")
+    region_by_id = {row["region_id"]: row for row in regions}
+    unit_by_id = {row["unit_id"]: row for row in units}
+    unit_estimate = {row["unit_id"]: row for row in estimates if row["scope"] == "unit"}
+    anchor_by_site = {row["site_id"]: row for row in anchors}
+    unit_by_site = {row["site_id"]: row["unit_id"] for row in site_units}
+
+    unit_props = [
         {
-            "id": row["province_id"],
+            "id": row["unit_id"],
             "name": row["name"],
+            "parent_region": row["parent_region"],
+            "region_name": region_by_id.get(row["parent_region"], {}).get("name", ""),
+            "commodity": row["commodity"],
             "deposit_model": row["deposit_model"],
-            "targets": row["targets"],
-            "accounting_unit": row["accounting_unit"],
-            "confidence": row["confidence"],
-            "confidence_band": row["confidence_band"],
-            "favourability": row["favourability"],
-            "evidence_completeness": row["evidence_completeness"],
-            "n_candidate_sites": row["n_candidate_sites"],
-            "n_known_au": row["n_known_au"],
-            "n_known_ag": row["n_known_ag"],
-            "reporting_bias": row["reporting_bias"],
-            "crown_interest": row["crown_interest"],
+            "boundary_source": row["boundary_source"],
+            "boundary_basis": row["boundary_basis"],
+            "area_km2": row["area_km2"],
+            "recorded_oz": unit_estimate.get(row["unit_id"], {}).get("recorded_oz"),
+            "p50_oz": unit_estimate.get(row["unit_id"], {}).get("p50_oz"),
+            "p90_oz": unit_estimate.get(row["unit_id"], {}).get("p90_oz"),
+            "prior_only": unit_estimate.get(row["unit_id"], {}).get("prior_only"),
         }
-        for row in provinces
+        for row in units
     ]
     _write_json(
-        root / "provinces.geojson",
+        root / "units.geojson",
         {
             "type": "FeatureCollection",
             "features": [
-                _wkt_feature(row, props)
-                for row, props in zip(provinces, province_props, strict=False)
+                _wkt_feature(row, props) for row, props in zip(units, unit_props, strict=False)
             ],
         },
     )
-    files.append("precious/provinces.geojson")
+    files.append("precious/units.geojson")
 
     _write_json(
-        root / "fairways.geojson",
+        root / "tracts.geojson",
         {
             "type": "FeatureCollection",
             "features": [
                 _wkt_feature(
                     row,
                     {
-                        "id": row["fairway_id"],
-                        "province_id": row["province_id"],
-                        "name": row["name"],
-                        "confidence": row["confidence"],
-                        "confidence_band": row["confidence_band"],
-                        "favourability": row["favourability"],
-                        "depth_class": row["depth_class"],
+                        "id": row["tract_id"],
+                        "layer": row["layer"],
+                        "model_id": row["model_id"],
+                        "label": row["label"],
                         "area_km2": row["area_km2"],
-                        "n_known_sites": row["n_known_sites"],
+                        "threshold": row["threshold"],
+                        "capture": row["capture"],
+                        "area_share": row["area_share"],
+                        "lift": row["lift"],
+                        "control_capture": row["control_capture"],
+                        "discrimination": row["discrimination"],
+                        "calibration_status": row["calibration_status"],
+                        "depth_class": row["depth_class"],
                     },
                 )
-                for row in fairways
+                for row in tracts
             ],
         },
     )
-    files.append("precious/fairways.geojson")
+    files.append("precious/tracts.geojson")
 
-    _write_json(
-        root / "clusters.geojson",
-        {
-            "type": "FeatureCollection",
-            "features": [
-                _wkt_feature(
-                    row,
-                    {
-                        "id": row["cluster_id"],
-                        "province_id": row["province_id"],
-                        "name": row["name"],
-                        "n_sites": row["n_sites"],
-                        "cluster_sparsity": row["cluster_sparsity"],
-                        "underreporting_score": row["underreporting_score"],
-                        "confidence": row["confidence"],
-                    },
-                )
-                for row in clusters
-            ],
-        },
-    )
-    files.append("precious/clusters.geojson")
-
-    _write_json(
-        root / "indicators.geojson",
-        {
-            "type": "FeatureCollection",
-            "features": [
-                {
-                    "type": "Feature",
-                    "geometry": {"type": "Point", "coordinates": [row["lon"], row["lat"]]},
-                    "properties": {
-                        "id": row["indicator_id"],
-                        "province_id": row["province_id"],
-                        "kind": row["kind"],
-                        "name": row["name"],
-                        "description": row["description"],
-                        "confidence": row["confidence"],
-                        "resolution": row["resolution"],
-                    },
-                }
-                for row in indicators
-            ],
-        },
-    )
-    files.append("precious/indicators.geojson")
-
-    estimates_by_site = {
-        row["site_id"]: row for row in estimates if row["scope"] == "site" and row["site_id"]
-    }
-    link_by_site = {row["site_id"]: row for row in site_links}
     site_features = []
-    for site_id, estimate in estimates_by_site.items():
-        site = site_by_id.get(site_id)
-        if not site or site.get("lon") is None or site.get("lat") is None:
+    for site in site_rows:
+        site_id = site["site_id"]
+        unit_id = unit_by_site.get(site_id, "unit:unassigned")
+        unit = unit_by_id.get(unit_id, {})
+        estimate = unit_estimate.get(unit_id, {})
+        anchor = anchor_by_site.get(site_id, {})
+        if site.get("lon") is None or site.get("lat") is None:
             continue
-        link = link_by_site.get(site_id, {})
         site_features.append(
             {
                 "type": "Feature",
@@ -694,17 +692,16 @@ def _publish_precious(con: duckdb.DuckDBPyConnection, files: list[str]) -> dict[
                 "properties": {
                     "site_id": site_id,
                     "name": site["canonical_name"],
-                    "province_id": link.get("province_id") or estimate["province_id"],
-                    "role": link.get("role") or "",
-                    "commodity": estimate["commodity"],
-                    "estimate_kind": estimate["estimate_kind"],
-                    "total_tier": estimate["total_tier"],
-                    "recorded_oz": estimate["recorded_oz"],
-                    "p10_oz": estimate["p10_oz"],
-                    "p50_oz": estimate["p50_oz"],
-                    "p90_oz": estimate["p90_oz"],
-                    "prior_only": estimate["prior_only"],
-                    "confidence": estimate["confidence"],
+                    "unit_id": unit_id,
+                    "unit_name": unit.get("name", ""),
+                    "parent_region": unit.get("parent_region", ""),
+                    "commodity": estimate.get("commodity") or anchor.get("commodity") or "",
+                    "tier": estimate.get("tier", ""),
+                    "recorded_oz": anchor.get("recorded_oz", 0.0),
+                    "unit_p10_oz": estimate.get("p10_oz"),
+                    "unit_p50_oz": estimate.get("p50_oz"),
+                    "unit_p90_oz": estimate.get("p90_oz"),
+                    "prior_only": estimate.get("prior_only"),
                 },
             }
         )
@@ -714,75 +711,28 @@ def _publish_precious(con: duckdb.DuckDBPyConnection, files: list[str]) -> dict[
     )
     files.append("precious/sites.geojson")
 
-    accounting: dict[str, list[dict]] = {}
-    for estimate in estimates:
-        if estimate["scope"] == "accounting_unit":
-            accounting.setdefault(estimate["accounting_unit"], []).append(estimate)
-    province_estimates = {
-        row["province_id"]: row
-        for row in estimates
-        if row["scope"] == "province" and row["total_tier"] != "scenario"
-    }
-    unit_province_count: dict[str, int] = {}
-    for row in provinces:
-        unit_province_count[row["accounting_unit"]] = (
-            unit_province_count.get(row["accounting_unit"], 0) + 1
-        )
-    province_index = []
-    for row, props in zip(provinces, province_props, strict=False):
-        unit_rows = accounting.get(row["accounting_unit"], [])
-        if len(unit_rows) > 1:
-            source = {}
-            scenario = True
-        elif unit_province_count.get(row["accounting_unit"], 0) > 1:
-            source = province_estimates.get(row["province_id"], {})
-            scenario = False
-        else:
-            source = unit_rows[0] if unit_rows else {}
-            scenario = False
-        province_index.append(
-            {
-                **props,
-                "p10_oz": source.get("p10_oz"),
-                "p50_oz": source.get("p50_oz"),
-                "p90_oz": source.get("p90_oz"),
-                "recorded_oz": source.get("recorded_oz"),
-                "total_tier": "scenario" if scenario else source.get("total_tier"),
-                "prior_only": source.get("prior_only"),
-            }
-        )
-    wales = [row for row in estimates if row["scope"] == "wales"]
     _write_json(
         root / "index.json",
         {
             "generated_at": datetime.now(UTC).replace(microsecond=0).isoformat(),
-            "method": "evidence-weighted prospectivity; Bayesian historical production",
-            "provinces": province_index,
+            "method": "geology-only screening tracts; reconciled unit production records",
+            "regions": regions,
+            "units": unit_props,
             "counts": {
-                "provinces": len(provinces),
-                "fairways": len(fairways),
-                "clusters": len(clusters),
-                "indicators": len(indicators),
-                "candidate_sites": len(site_links),
-                "known_sites": sum(1 for row in site_links if str(row["role"]).startswith("known")),
+                "regions": len(regions),
+                "units": len(units),
+                "tracts": len(tracts),
+                "grid_cells": len(payload["precious_grid"]),
+                "site_links": len(site_units),
+                "anchors": len(anchors),
                 "estimates": len(estimates),
             },
-            "wales_totals": [
-                {
-                    "tier": row["total_tier"],
-                    "p10_oz": row["p10_oz"],
-                    "p50_oz": row["p50_oz"],
-                    "p90_oz": row["p90_oz"],
-                    "recorded_oz": row["recorded_oz"],
-                    "prior_only": row["prior_only"],
-                }
-                for row in wales
-            ],
             "caveats": [
-                "Prospectivity is a screening judgement, not a resource estimate.",
-                "Modelled production is historical output, not remaining resources.",
-                "80% credible intervals; prior-only rows are not measurements.",
-                "No grade, reserve or investment advice.",
+                "Screening tracts are favourability judgements, not resources.",
+                "Capture is descriptive; area-capped tracts are marked uncalibrated.",
+                "Production is modelled historical output, not remaining resources.",
+                "Parent records are not summed with child units.",
+                "Au and Ag are separate ledgers.",
             ],
         },
     )
@@ -795,7 +745,7 @@ def _publish_precious(con: duckdb.DuckDBPyConnection, files: list[str]) -> dict[
             citation_rows = yaml.safe_load(handle).get("citations", [])
     used = {
         citation
-        for row in [*production, *provinces, *panel, *evidence]
+        for row in [*units, *tracts, *estimates, *production]
         for citation in str(row.get("citation_ids") or "").split(";")
         if citation
     }
@@ -806,15 +756,17 @@ def _publish_precious(con: duckdb.DuckDBPyConnection, files: list[str]) -> dict[
     files.append("precious/citations.json")
 
     assumptions_path = CONFIG_DIR / "precious" / "assumptions.yaml"
+    screening_path = CONFIG_DIR / "precious" / "screening.yaml"
     assumptions = {}
-    if assumptions_path.exists():
-        with assumptions_path.open(encoding="utf-8") as handle:
-            assumptions = yaml.safe_load(handle)
+    for path in (assumptions_path, screening_path):
+        if path.exists():
+            with path.open(encoding="utf-8") as handle:
+                assumptions[path.stem] = yaml.safe_load(handle)
     assumptions["method"] = {
-        "prospectivity": "expert-lens weighted criteria; confidence capped at 0.85",
-        "production": "Bayesian Monte Carlo; 80% credible interval P10-P90",
-        "recorded_floor": "recorded output is a floor, not a total",
-        "accounting_units": "overlapping gold provinces share one accounting unit",
+        "screening": "geology-only membership model; record-derived brownfield layer separate",
+        "production": "Bayesian Monte Carlo at parent-record and unit level",
+        "recorded_floor": "recorded output is a floor; unallocated residual is explicit",
+        "intervals": "80% credible interval P10-P90",
     }
     _write_json(root / "assumptions.json", assumptions)
     files.append("precious/assumptions.json")
@@ -826,78 +778,47 @@ def _publish_precious(con: duckdb.DuckDBPyConnection, files: list[str]) -> dict[
         shutil.copy2(coverage_path, root / "coverage.json")
         files.append("precious/coverage.json")
 
-    provinces_dir = root / "provinces"
-    provinces_dir.mkdir(parents=True, exist_ok=True)
-    for row in provinces:
-        province_id = row["province_id"]
-        slug = _precious_province_slug(province_id)
-        province_estimates = [
+    units_dir = root / "units"
+    units_dir.mkdir(parents=True, exist_ok=True)
+    for row in units:
+        unit_id = row["unit_id"]
+        slug = _unit_slug(unit_id)
+        unit_estimates = [
             estimate
             for estimate in estimates
-            if estimate["province_id"] == province_id
-            or (
-                estimate["scope"] == "accounting_unit"
-                and estimate["accounting_unit"] == row["accounting_unit"]
-            )
+            if estimate["unit_id"] == unit_id
+            or estimate["parent_record_id"]
+            in {item["parent_record_id"] for item in estimates if item["unit_id"] == unit_id}
         ]
-        site_estimates = sorted(
-            [
-                estimate
-                for estimate in estimates
-                if estimate["scope"] == "site" and estimate["province_id"] == province_id
-            ],
-            key=lambda item: item["p50_oz"] or 0,
-            reverse=True,
-        )[:100]
-        known_sites = [
-            {
-                **link,
-                "name": site_by_id.get(link["site_id"], {}).get("canonical_name", ""),
-                "lat": site_by_id.get(link["site_id"], {}).get("lat"),
-                "lon": site_by_id.get(link["site_id"], {}).get("lon"),
-            }
-            for link in site_links
-            if link["province_id"] == province_id and str(link["role"]).startswith("known")
-        ]
+        unit_anchors = [anchor for anchor in anchors if anchor["unit_id"] == unit_id]
+        unit_tracts = [tract for tract in tracts if row["name"] in tract["label"]]
         _write_json(
-            provinces_dir / f"{slug}.json",
+            units_dir / f"{slug}.json",
             {
-                "province": row,
-                "estimates": province_estimates,
-                "site_estimates": site_estimates,
-                "known_sites": known_sites,
-                "evidence": [item for item in evidence if item["province_id"] == province_id],
-                "panel": [item for item in panel if item["province_id"] == province_id],
-                "clusters": [item for item in clusters if item["province_id"] == province_id],
-                "indicators": [item for item in indicators if item["province_id"] == province_id],
-                "fairways": [item for item in fairways if item["province_id"] == province_id],
+                "unit": row,
+                "region": region_by_id.get(row["parent_region"], {}),
+                "estimates": unit_estimates,
+                "anchors": unit_anchors,
+                "tracts": unit_tracts,
             },
         )
-        files.append(f"precious/provinces/{slug}.json")
+        files.append(f"precious/units/{slug}.json")
 
     _write_sqlite_tables(
         WEB_DATA_DIR / "sqlite" / "geocymru.sqlite",
         con,
         PRECIOUS_TABLES,
         (
-            "CREATE INDEX IF NOT EXISTS precious_estimates_province_idx "
-            "ON precious_estimates(province_id)",
-            "CREATE INDEX IF NOT EXISTS precious_estimates_site_idx "
-            "ON precious_estimates(site_id)",
-            "CREATE INDEX IF NOT EXISTS precious_estimates_commodity_idx "
-            "ON precious_estimates(commodity)",
-            "CREATE INDEX IF NOT EXISTS precious_site_links_province_idx "
-            "ON precious_site_links(province_id)",
-            "CREATE INDEX IF NOT EXISTS precious_fairways_province_idx "
-            "ON precious_fairways(province_id)",
+            "CREATE INDEX IF NOT EXISTS precious_estimates_unit_idx ON precious_estimates(unit_id)",
+            "CREATE INDEX IF NOT EXISTS precious_site_units_site_idx "
+            "ON precious_site_units(site_id)",
+            "CREATE INDEX IF NOT EXISTS precious_tracts_model_idx ON precious_tracts(model_id)",
         ),
     )
     return {
-        "precious_provinces": len(provinces),
-        "precious_fairways": len(fairways),
-        "precious_clusters": len(clusters),
-        "precious_indicators": len(indicators),
-        "precious_estimates": len(estimates),
+        "units": len(units),
+        "tracts": len(tracts),
+        "estimates": len(estimates),
     }
 
 
@@ -1201,16 +1122,15 @@ def publish() -> dict[str, int]:
         "history_citations",
         "history_stops",
         "site_history",
-        "precious_provinces",
-        "precious_fairways",
-        "precious_clusters",
-        "precious_indicators",
-        "precious_evidence",
-        "precious_panel",
-        "precious_site_links",
+        "precious_reporting_units",
+        "precious_regions",
+        "precious_site_units",
         "precious_estimates",
+        "precious_site_anchors",
         "precious_production",
         "precious_validation",
+        "precious_grid",
+        "precious_tracts",
     ):
         _export_table(name, files)
 

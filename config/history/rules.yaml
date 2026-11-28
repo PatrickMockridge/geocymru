@@ -5,13 +5,13 @@ rules:
     theme: "hist:theme:coal"
     district_in: [south_wales_coalfield, pembrokeshire_anthracite]
     confidence: 0.8
-    citation_ids: [cite-aberfan-wikipedia, cite-num-wikipedia]
+    citation_ids: [cite-aberfan-wikipedia, cite-num-wikipedia, cite-hbci-vol3-church-1986]
     note: District context for coal history; not every site is a colliery.
   - id: coal-commodity
     theme: "hist:theme:coal"
     stated_commodity: COAL
     confidence: 0.85
-    citation_ids: [cite-aberfan-wikipedia, cite-tower-wikipedia]
+    citation_ids: [cite-aberfan-wikipedia, cite-tower-wikipedia, cite-hbci-vol3-church-1986]
   - id: slate-commodity
     theme: "hist:theme:slate"
     stated_commodity: SLATE
@@ -34,18 +34,18 @@ rules:
     district_in: [halkyn_minera]
     stated_commodity_in: [PB, ZN]
     confidence: 0.8
-    citation_ids: [cite-halkyn-wikipedia, cite-minera-wikipedia]
+    citation_ids: [cite-halkyn-wikipedia, cite-minera-wikipedia, cite-smith-north-wales-lead-zinc-1921]
   - id: welsh-gold
     theme: "hist:theme:welsh-gold"
     stated_commodity: AU
     confidence: 0.85
-    citation_ids: [cite-welsh-gold-wikipedia]
+    citation_ids: [cite-welsh-gold-wikipedia, cite-bgs-gold-in-britain]
   - id: copper-anglesey
     theme: "hist:theme:conder-tokens"
     district_in: [anglesey]
     stated_commodity: CU
     confidence: 0.7
-    citation_ids: [cite-parys-wikipedia, cite-bnj-2005-williams]
+    citation_ids: [cite-parys-wikipedia, cite-harris-copper-king-1964]
   - id: copper-great-orme
     theme: "hist:theme:great-orme"
     district_in: [great_orme]

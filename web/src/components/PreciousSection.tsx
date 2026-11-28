@@ -10,7 +10,7 @@ import { PreciousEstimateBar } from './PreciousEstimateBar';
 interface PreciousSectionProps {
   siteId: string;
   base: string;
-  onOpenProvince: (provinceId: string) => void;
+  onOpenProvince: (unitId: string) => void;
 }
 
 export function PreciousSection({ siteId, base, onOpenProvince }: PreciousSectionProps) {
@@ -33,36 +33,37 @@ export function PreciousSection({ siteId, base, onOpenProvince }: PreciousSectio
   if (!row) {
     return (
       <div className="model-section precious-section">
-        <h3>Gold &amp; silver prospectivity</h3>
-        <p className="hint">No precious-metal province link for this site.</p>
+        <h3>Gold &amp; silver</h3>
+        <p className="hint">No precious-metal unit link for this site.</p>
       </div>
     );
   }
 
   return (
     <div className="model-section precious-section">
-      <h3>Gold &amp; silver prospectivity</h3>
+      <h3>Gold &amp; silver</h3>
       <div className="chip-row">
-        <button className="chip" onClick={() => onOpenProvince(row.province_id)}>
-          {row.province_id.split(':').pop()?.replaceAll('-', ' ')}
+        <button className="chip" onClick={() => onOpenProvince(row.unit_id)}>
+          {row.unit_name || row.unit_id.split(':').pop()?.replaceAll('-', ' ')}
         </button>
-        <span className="chip">{row.role.replaceAll('_', ' ')}</span>
-        <span className="chip">{row.total_tier.replaceAll('_', ' ')}</span>
+        <span className="chip">{row.commodity}</span>
+        <span className="chip">{row.tier.replaceAll('_', ' ')}</span>
         {row.prior_only && <span className="badge prior-only">prior only</span>}
       </div>
-      <PreciousEstimateBar
-        p10={row.p10_oz}
-        p50={row.p50_oz}
-        p90={row.p90_oz}
-        recorded={row.recorded_oz}
-        label={`${row.commodity} modelled historical output`}
-      />
+      {row.unit_p50_oz != null && (
+        <PreciousEstimateBar
+          p10={row.unit_p10_oz ?? 0}
+          p50={row.unit_p50_oz}
+          p90={row.unit_p90_oz ?? row.unit_p50_oz}
+          recorded={row.recorded_oz}
+          label={`${row.commodity} unit-level modelled output`}
+        />
+      )}
       <p className="hint">
-        {formatInterval(row)} · 80% interval · {row.estimate_kind.replaceAll('_', ' ')}
-        {row.recorded_oz > 0 ? ` · recorded floor ${formatOz(row.recorded_oz)}` : ''}
-      </p>
-      <p className="hint">
-        Modelled historical production, not a remaining resource. See the province for assumptions.
+        {row.unit_p50_oz != null
+          ? `${formatInterval({ p10_oz: row.unit_p10_oz ?? 0, p50_oz: row.unit_p50_oz, p90_oz: row.unit_p90_oz ?? row.unit_p50_oz })} · unit estimate, not a site measurement`
+          : 'No unit interval.'}
+        {row.recorded_oz > 0 ? ` · this mine's cited floor ${formatOz(row.recorded_oz)}` : ''}
       </p>
     </div>
   );

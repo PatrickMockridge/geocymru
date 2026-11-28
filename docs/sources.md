@@ -58,9 +58,17 @@ The history graph has two provenance layers:
    or books.
 
 Every entity, relation, theme and stop cites at least one bibliography record;
-every theme cites at least two. Wikipedia is cited and linked, never copied.
-Wikidata QIDs are verified at build time; mismatches go to
-`reports/history_wikidata_suggestions.csv`.
+every theme cites at least two. Each record has an authority `tier` (1
+foundational, 2 specialist, 3 general reference) and a `scope` (national,
+regional, site). Tier 3 is supporting only; every curated theme, entity,
+relation, stop, site link and rule needs a tier-1/2 source, and every theme
+needs a national or regional tier-1 anchor. The `lane` in `config/sources.yaml`
+remains a licence/permission axis and is not the authority tier.
+
+Wikipedia is cited and linked, never copied. Wikidata QIDs are verified at build
+time; mismatches go to `reports/history_wikidata_suggestions.csv`. The full
+evaluation and foundational corpus are in
+[history-sources.md](history-sources.md).
 
 ## Precious-metals citations
 

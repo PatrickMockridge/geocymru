@@ -9,14 +9,14 @@ relations:
     confidence: 0.95
     basis: curated:history:parys-company
     dates: {start_year: 1774, end_year: 1800, precision: range, display: "1774–c.1800"}
-    citation_ids: [cite-parys-wikipedia, cite-parys-coflein]
+    citation_ids: [cite-parys-wikipedia, cite-coflein-parys]
   - subject: "hist:organisation:mona-mine-company"
     predicate: associated_with
     object: "hist:place:parys-mountain"
     label: Anglesey copper company
     confidence: 0.85
     basis: curated:history:mona-company
-    citation_ids: [cite-parys-coflein]
+    citation_ids: [cite-coflein-parys]
   - subject: "hist:person:thomas-williams-llanidan"
     predicate: managed
     object: "hist:organisation:parys-mine-company"
@@ -24,13 +24,13 @@ relations:
     confidence: 0.95
     basis: curated:history:thomas-williams
     dates: {start_year: 1778, end_year: 1802, precision: range, display: "1778–1802"}
-    citation_ids: [cite-thomas-williams-wikipedia, cite-bnj-2005-williams]
+    citation_ids: [cite-thomas-williams-wikipedia, cite-harris-copper-king-1964]
   - subject: "hist:person:thomas-williams-llanidan"
     predicate: worked_at
     object: "hist:place:parys-mountain"
     confidence: 0.9
     basis: curated:history:thomas-williams
-    citation_ids: [cite-thomas-williams-wikipedia]
+    citation_ids: [cite-thomas-williams-wikipedia, cite-harris-copper-king-1964]
   - subject: "hist:organisation:parys-mine-company"
     predicate: issued
     object: "hist:artefact:parys-druid-penny"
@@ -38,66 +38,66 @@ relations:
     confidence: 0.95
     basis: curated:history:parys-token
     dates: {start_year: 1787, end_year: 1787, precision: year, display: "1787"}
-    citation_ids: [cite-conder-token-wikipedia, cite-bnj-2005-williams]
+    citation_ids: [cite-conder-token-wikipedia, cite-harris-copper-king-1964]
   - subject: "hist:organisation:parys-mine-company"
     predicate: issued
     object: "hist:artefact:conder-token"
     label: Early Conder token issuer
     confidence: 0.9
     basis: curated:history:parys-token
-    citation_ids: [cite-conder-token-wikipedia]
+    citation_ids: [cite-conder-token-wikipedia, cite-harris-copper-king-1964]
   - subject: "hist:event:great-lode-discovery"
     predicate: occurred_at
     object: "hist:place:parys-mountain"
     confidence: 0.95
     basis: curated:history:great-lode
-    citation_ids: [cite-parys-wikipedia, cite-bbc-parys]
+    citation_ids: [cite-parys-wikipedia, cite-bbc-parys, cite-coflein-parys]
   - subject: "hist:event:parys-token-issue"
     predicate: occurred_at
     object: "hist:place:parys-mountain"
     confidence: 0.95
     basis: curated:history:parys-token
-    citation_ids: [cite-conder-token-wikipedia]
+    citation_ids: [cite-conder-token-wikipedia, cite-dykes-provincial-coinage-2004]
   - subject: "hist:event:parys-token-issue"
     predicate: part_of
     object: "hist:event:conder-token-era"
     confidence: 0.95
     basis: curated:history:conder-era
-    citation_ids: [cite-conder-token-wikipedia]
+    citation_ids: [cite-conder-token-wikipedia, cite-dykes-provincial-coinage-2004]
   - subject: "hist:person:james-conder"
     predicate: associated_with
     object: "hist:artefact:conder-token"
     label: Catalogued the tokens
     confidence: 0.9
     basis: curated:history:conder-catalogue
-    citation_ids: [cite-conder-token-wikipedia]
+    citation_ids: [cite-conder-token-wikipedia, cite-conder-catalogue-1798]
   - subject: "hist:person:matthew-boulton"
     predicate: founded
     object: "hist:organisation:soho-mint"
     confidence: 0.95
     basis: curated:history:soho
-    citation_ids: [cite-conder-token-wikipedia]
+    citation_ids: [cite-conder-token-wikipedia, cite-dykes-provincial-coinage-2004]
   - subject: "hist:organisation:soho-mint"
     predicate: associated_with
     object: "hist:artefact:conder-token"
     label: Wider token production
     confidence: 0.85
     basis: curated:history:soho-tokens
-    citation_ids: [cite-conder-token-wikipedia]
+    citation_ids: [cite-conder-token-wikipedia, cite-dykes-provincial-coinage-2004]
   - subject: "hist:organisation:royal-mint"
     predicate: associated_with
     object: "hist:event:conder-token-era"
     label: 1797 regal copper coinage
     confidence: 0.9
     basis: curated:history:royal-mint
-    citation_ids: [cite-conder-token-wikipedia]
+    citation_ids: [cite-conder-token-wikipedia, cite-dykes-provincial-coinage-2004]
   - subject: "hist:artefact:parys-druid-penny"
     predicate: minted_at
     object: "hist:place:birmingham"
     label: Struck in Birmingham (attribution disputed)
     confidence: 0.85
     basis: curated:history:parys-mint-attribution
-    citation_ids: [cite-bnj-2005-williams, cite-conder-token-wikipedia]
+    citation_ids: [cite-harris-copper-king-1964, cite-conder-token-wikipedia]
     note: Sources differ between the Parys company's own Birmingham mint and Boulton's Soho Mint.
 
   - subject: "hist:person:rowland-pugh"
@@ -106,28 +106,27 @@ relations:
     label: Discovered the Great Lode
     confidence: 0.9
     basis: curated:history:rowland-pugh
-    citation_ids: [cite-parys-wikipedia, cite-bbc-parys]
+    citation_ids: [cite-parys-wikipedia, cite-bbc-parys, cite-coflein-parys]
   - subject: "hist:place:amlwch"
     predicate: associated_with
     object: "hist:place:parys-mountain"
     label: Copper port and town
     confidence: 0.85
     basis: curated:history:amlwch
-    citation_ids: [cite-parys-wikipedia]
-
+    citation_ids: [cite-parys-wikipedia, cite-coflein-parys]
   # --- Welsh gold ----------------------------------------------------------
   - subject: "hist:event:roman-dolaucothi"
     predicate: occurred_at
     object: "hist:place:dolaucothi"
     confidence: 0.95
     basis: curated:history:dolaucothi-roman
-    citation_ids: [cite-dolaucothi-wikipedia, cite-dolaucothi-national-trust]
+    citation_ids: [cite-dolaucothi-wikipedia, cite-dolaucothi-national-trust, cite-burnham-burnham-dolaucothi-2004]
   - subject: "hist:place:dolaucothi"
     predicate: located_in
     object: "hist:place:wales"
     confidence: 0.95
     basis: curated:history:dolaucothi-place
-    citation_ids: [cite-dolaucothi-wikipedia]
+    citation_ids: [cite-dolaucothi-wikipedia, cite-burnham-burnham-dolaucothi-2004]
   - subject: "hist:organisation:national-trust"
     predicate: owned
     object: "hist:place:dolaucothi"
@@ -135,52 +134,52 @@ relations:
     confidence: 0.9
     basis: curated:history:dolaucothi-national-trust
     dates: {start_year: 1941, end_year: 1941, precision: year, display: "1941"}
-    citation_ids: [cite-dolaucothi-national-trust]
+    citation_ids: [cite-dolaucothi-national-trust, cite-gcr-dolaucothi]
   - subject: "hist:place:clogau"
     predicate: located_in
     object: "hist:place:dolgellau-gold-belt"
     confidence: 0.95
     basis: curated:history:clogau
-    citation_ids: [cite-clogau-wikipedia, cite-welsh-gold-wikipedia]
+    citation_ids: [cite-clogau-wikipedia, cite-welsh-gold-wikipedia, cite-hall-gold-merioneth-1988]
   - subject: "hist:place:gwynfynydd"
     predicate: located_in
     object: "hist:place:dolgellau-gold-belt"
     confidence: 0.95
     basis: curated:history:gwynfynydd
-    citation_ids: [cite-gwynfynydd-wikipedia, cite-welsh-gold-wikipedia]
+    citation_ids: [cite-gwynfynydd-wikipedia, cite-welsh-gold-wikipedia, cite-hall-gold-merioneth-1988]
   - subject: "hist:event:dolgellau-gold-rush"
     predicate: occurred_at
     object: "hist:place:dolgellau-gold-belt"
     confidence: 0.9
     basis: curated:history:dolgellau-rush
-    citation_ids: [cite-clogau-wikipedia, cite-gwynfynydd-wikipedia]
+    citation_ids: [cite-clogau-wikipedia, cite-gwynfynydd-wikipedia, cite-hall-gold-merioneth-1988]
   - subject: "hist:place:clogau"
     predicate: produced
     object: "commodity:AU"
     label: Gold production
     confidence: 0.9
     basis: curated:history:clogau-gold
-    citation_ids: [cite-clogau-wikipedia]
+    citation_ids: [cite-clogau-wikipedia, cite-hall-gold-merioneth-1988]
   - subject: "hist:place:gwynfynydd"
     predicate: produced
     object: "commodity:AU"
     label: Gold production
     confidence: 0.9
     basis: curated:history:gwynfynydd-gold
-    citation_ids: [cite-gwynfynydd-wikipedia]
+    citation_ids: [cite-gwynfynydd-wikipedia, cite-hall-gold-merioneth-1988]
   - subject: "hist:place:gwynfynydd"
     predicate: produced
     object: "hist:artefact:gwynfynydd-ingot"
     confidence: 0.9
     basis: curated:history:gwynfynydd-ingot
-    citation_ids: [cite-gwynfynydd-wikipedia]
+    citation_ids: [cite-gwynfynydd-wikipedia, cite-hall-gold-merioneth-1988]
   - subject: "hist:event:royal-welsh-gold"
     predicate: associated_with
     object: "hist:place:clogau"
     label: Royal wedding-ring association
     confidence: 0.85
     basis: curated:history:royal-gold-clogau
-    citation_ids: [cite-visitwales-welsh-gold, cite-welsh-gold-wikipedia]
+    citation_ids: [cite-visitwales-welsh-gold, cite-welsh-gold-wikipedia, cite-hansard-1901-welsh-gold-royalties]
     note: The 1923 tradition began with Clogau gold; later ring provenance is not always published.
   - subject: "hist:event:royal-welsh-gold"
     predicate: associated_with
@@ -188,29 +187,27 @@ relations:
     label: Later royal gold stocks
     confidence: 0.8
     basis: curated:history:royal-gold-gwynfynydd
-    citation_ids: [cite-visitwales-welsh-gold, cite-welsh-gold-wikipedia]
+    citation_ids: [cite-visitwales-welsh-gold, cite-welsh-gold-wikipedia, cite-hansard-1901-welsh-gold-royalties]
     note: Gwynfynydd is associated with later royal gold supplies; exact ring provenance is uncertain.
   - subject: "hist:event:royal-welsh-gold"
     predicate: associated_with
     object: "hist:artefact:royal-welsh-ring"
     confidence: 0.9
     basis: curated:history:royal-ring
-    citation_ids: [cite-visitwales-welsh-gold]
-
+    citation_ids: [cite-visitwales-welsh-gold, cite-hansard-1901-welsh-gold-royalties]
   - subject: "hist:place:pumsaint"
     predicate: located_in
     object: "hist:place:dolaucothi"
     confidence: 0.9
     basis: curated:history:pumsaint
-    citation_ids: [cite-dolaucothi-wikipedia]
-
+    citation_ids: [cite-dolaucothi-wikipedia, cite-coflein-pumsaint-complex]
   # --- Rheidol, Ystwyth and Aberystwyth mint ------------------------------
   - subject: "hist:place:cwmystwyth"
     predicate: located_in
     object: "district:central_wales"
     confidence: 0.9
     basis: curated:history:cwmystwyth-district
-    citation_ids: [cite-cwmystwyth-wikipedia, cite-geocymru-districts]
+    citation_ids: [cite-cwmystwyth-wikipedia, cite-geocymru-districts, cite-jones-1922]
   - subject: "hist:place:cwmystwyth"
     predicate: produced
     object: "commodity:PB"
@@ -249,32 +246,32 @@ relations:
     label: Established and ran the mint
     confidence: 0.95
     basis: curated:history:bushell-mint
-    citation_ids: [cite-thomas-bushell-wikipedia, cite-bnj-1913-aberystwyth]
+    citation_ids: [cite-thomas-bushell-wikipedia, cite-morrieson-aberystwith-1913]
   - subject: "hist:person:charles-i"
     predicate: involved
     object: "hist:event:aberystwyth-mint"
     label: Licensed the mint
     confidence: 0.95
     basis: curated:history:charles-mint
-    citation_ids: [cite-bnj-1913-aberystwyth, cite-aberystwyth-castle-wikipedia]
+    citation_ids: [cite-morrieson-aberystwith-1913, cite-aberystwyth-castle-wikipedia]
   - subject: "hist:event:aberystwyth-mint"
     predicate: occurred_at
     object: "hist:place:aberystwyth-castle"
     confidence: 0.95
     basis: curated:history:mint-castle
-    citation_ids: [cite-bnj-1913-aberystwyth, cite-aberystwyth-castle-wikipedia]
+    citation_ids: [cite-morrieson-aberystwith-1913, cite-aberystwyth-castle-wikipedia]
   - subject: "hist:event:aberystwyth-mint"
     predicate: produced
     object: "hist:artefact:aberystwyth-shilling"
     confidence: 0.95
     basis: curated:history:mint-shilling
-    citation_ids: [cite-bnj-1913-aberystwyth]
+    citation_ids: [cite-morrieson-aberystwith-1913]
   - subject: "hist:artefact:aberystwyth-shilling"
     predicate: minted_at
     object: "hist:place:aberystwyth-castle"
     confidence: 0.95
     basis: curated:history:shilling-mint
-    citation_ids: [cite-bnj-1913-aberystwyth]
+    citation_ids: [cite-morrieson-aberystwith-1913]
   - subject: "hist:place:cardiganshire-orefield"
     predicate: supplied
     object: "hist:event:aberystwyth-mint"
@@ -282,7 +279,7 @@ relations:
     commodity: AG
     confidence: 0.85
     basis: curated:history:cardiganshire-silver
-    citation_ids: [cite-bnj-1993-cardiganshire, cite-nerc-cwmystwyth]
+    citation_ids: [cite-boon-cardiganshire-1993, cite-nerc-cwmystwyth]
     note: The mint's silver is documented as coming from Cardiganshire lead–silver mines generally, not a specific mine.
 
   # --- Coal ----------------------------------------------------------------
@@ -304,57 +301,57 @@ relations:
     object: "hist:place:wales"
     confidence: 0.95
     basis: curated:history:coalfield-place
-    citation_ids: [cite-aberfan-wikipedia]
+    citation_ids: [cite-aberfan-wikipedia, cite-hbci-vol3-church-1986]
   - subject: "hist:event:tower-buyout"
     predicate: occurred_at
     object: "wls:tower-colliery-f19932"
     confidence: 0.95
     basis: curated:history:tower
-    citation_ids: [cite-tower-wikipedia, cite-tower-bbc]
+    citation_ids: [cite-tower-wikipedia, cite-tower-bbc, cite-hbci-vol5-ashworth-1986]
   - subject: "hist:event:tower-buyout"
     predicate: involved
     object: "hist:organisation:tower-colliery-ltd"
     confidence: 0.95
     basis: curated:history:tower-company
-    citation_ids: [cite-tower-wikipedia, cite-tower-bbc]
+    citation_ids: [cite-tower-wikipedia, cite-tower-bbc, cite-hbci-vol5-ashworth-1986]
   - subject: "hist:event:tower-buyout"
     predicate: involved
     object: "hist:organisation:num"
     label: Union support for the buyout
     confidence: 0.85
     basis: curated:history:tower-num
-    citation_ids: [cite-tower-wikipedia]
+    citation_ids: [cite-tower-wikipedia, cite-hbci-vol5-ashworth-1986]
   - subject: "hist:event:miners-strike-1984"
     predicate: involved
     object: "hist:organisation:num"
     confidence: 0.95
     basis: curated:history:strike-num
-    citation_ids: [cite-num-wikipedia]
+    citation_ids: [cite-num-wikipedia, cite-hansard-1985-coal-dispute]
   - subject: "hist:event:miners-strike-1984"
     predicate: involved
     object: "hist:organisation:national-coal-board"
     confidence: 0.9
     basis: curated:history:strike-ncb
-    citation_ids: [cite-num-wikipedia]
+    citation_ids: [cite-num-wikipedia, cite-hansard-1985-coal-dispute]
   - subject: "hist:event:miners-strike-1984"
     predicate: occurred_at
     object: "hist:place:south-wales-coalfield"
     label: Strong South Wales support
     confidence: 0.85
     basis: curated:history:strike-south-wales
-    citation_ids: [cite-num-wikipedia, cite-tower-wikipedia]
+    citation_ids: [cite-num-wikipedia, cite-tower-wikipedia, cite-hansard-1985-coal-dispute]
   - subject: "hist:event:senghenydd-disaster"
     predicate: occurred_at
     object: "wls:universal-colliery-senghenydd-ea0f8d"
     confidence: 0.95
     basis: curated:history:senghenydd
-    citation_ids: [cite-senghenydd-wikipedia]
+    citation_ids: [cite-senghenydd-wikipedia, cite-senghenydd-report-1914]
   - subject: "hist:event:gresford-disaster"
     predicate: occurred_at
     object: "wls:gresford-colliery-4f13bf"
     confidence: 0.95
     basis: curated:history:gresford
-    citation_ids: [cite-gresford-wikipedia]
+    citation_ids: [cite-gresford-wikipedia, cite-gresford-report-1937]
   - subject: "wls:big-pit-coal-mine-4cc13b"
     predicate: located_in
     object: "hist:place:blaenavon"
@@ -367,7 +364,7 @@ relations:
     label: National Coal Museum
     confidence: 0.95
     basis: curated:history:big-pit-museum
-    citation_ids: [cite-big-pit-wikipedia]
+    citation_ids: [cite-big-pit-wikipedia, cite-coflein-big-pit]
   - subject: "wls:six-bells-colliery-c656c5"
     predicate: located_in
     object: "hist:place:south-wales-coalfield"
@@ -381,25 +378,25 @@ relations:
     object: "hist:place:penrhyn"
     confidence: 0.95
     basis: curated:history:penrhyn-place
-    citation_ids: [cite-penrhyn-wikipedia]
+    citation_ids: [cite-penrhyn-wikipedia, cite-coflein-penrhyn]
   - subject: "wls:penrhyn-quarry-63d24f"
     predicate: located_in
     object: "district:slate_belt"
     confidence: 0.9
     basis: curated:history:penrhyn-district
-    citation_ids: [cite-penrhyn-wikipedia, cite-geocymru-districts]
+    citation_ids: [cite-penrhyn-wikipedia, cite-geocymru-districts, cite-coflein-penrhyn]
   - subject: "wls:dinorwic-quarry-9d3b31"
     predicate: located_in
     object: "hist:place:dinorwic"
     confidence: 0.95
     basis: curated:history:dinorwic-place
-    citation_ids: [cite-dinorwic-wikipedia]
+    citation_ids: [cite-dinorwic-wikipedia, cite-coflein-dinorwic]
   - subject: "wls:dinorwic-quarry-9d3b31"
     predicate: located_in
     object: "district:slate_belt"
     confidence: 0.9
     basis: curated:history:dinorwic-district
-    citation_ids: [cite-dinorwic-wikipedia, cite-geocymru-districts]
+    citation_ids: [cite-dinorwic-wikipedia, cite-geocymru-districts, cite-coflein-dinorwic]
   - subject: "wls:llechwedd-quarry-549f50"
     predicate: located_in
     object: "hist:place:blaenau-ffestiniog"
@@ -411,13 +408,13 @@ relations:
     object: "wls:penrhyn-quarry-63d24f"
     confidence: 0.95
     basis: curated:history:penrhyn-lockout
-    citation_ids: [cite-penrhyn-wikipedia]
+    citation_ids: [cite-penrhyn-wikipedia, cite-jones-quarrymen-1981]
   - subject: "hist:event:penrhyn-lockout"
     predicate: involved
     object: "hist:person:lord-penrhyn"
     confidence: 0.9
     basis: curated:history:penrhyn-owner
-    citation_ids: [cite-penrhyn-wikipedia]
+    citation_ids: [cite-penrhyn-wikipedia, cite-jones-quarrymen-1981]
   - subject: "hist:event:unesco-slate-2021"
     predicate: associated_with
     object: "wls:penrhyn-quarry-63d24f"
@@ -436,27 +433,26 @@ relations:
     label: Slate export railway
     confidence: 0.9
     basis: curated:history:ffestiniog-railway
-    citation_ids: [cite-ffestiniog-railway-wikipedia]
-
+    citation_ids: [cite-ffestiniog-railway-wikipedia, cite-boyd-festiniog-1975]
   # --- Iron and steel ------------------------------------------------------
   - subject: "hist:place:cyfarthfa-ironworks"
     predicate: located_in
     object: "hist:place:merthyr-tydfil"
     confidence: 0.95
     basis: curated:history:cyfarthfa-place
-    citation_ids: [cite-cyfarthfa-wikipedia]
+    citation_ids: [cite-cyfarthfa-wikipedia, cite-coflein-cyfarthfa]
   - subject: "hist:place:dowlais-ironworks"
     predicate: located_in
     object: "hist:place:merthyr-tydfil"
     confidence: 0.95
     basis: curated:history:dowlais-place
-    citation_ids: [cite-dowlais-wikipedia]
+    citation_ids: [cite-dowlais-wikipedia, cite-coflein-dowlais]
   - subject: "hist:place:penydarren-ironworks"
     predicate: located_in
     object: "hist:place:merthyr-tydfil"
     confidence: 0.95
     basis: curated:history:penydarren-place
-    citation_ids: [cite-trevithick-wikipedia]
+    citation_ids: [cite-trevithick-wikipedia, cite-coflein-merthyr-tramroad]
   - subject: "hist:place:blaenavon-ironworks"
     predicate: located_in
     object: "hist:place:blaenavon"
@@ -468,31 +464,31 @@ relations:
     object: "commodity:FE"
     confidence: 0.9
     basis: curated:history:cyfarthfa-iron
-    citation_ids: [cite-cyfarthfa-wikipedia]
+    citation_ids: [cite-cyfarthfa-wikipedia, cite-coflein-cyfarthfa]
   - subject: "hist:place:dowlais-ironworks"
     predicate: produced
     object: "commodity:FE"
     confidence: 0.9
     basis: curated:history:dowlais-iron
-    citation_ids: [cite-dowlais-wikipedia]
+    citation_ids: [cite-dowlais-wikipedia, cite-coflein-dowlais]
   - subject: "hist:person:richard-trevithick"
     predicate: worked_at
     object: "hist:place:penydarren-ironworks"
     confidence: 0.95
     basis: curated:history:trevithick-penydarren
-    citation_ids: [cite-trevithick-wikipedia]
+    citation_ids: [cite-trevithick-wikipedia, cite-burton-trevithick-2000]
   - subject: "hist:person:richard-trevithick"
     predicate: produced
     object: "hist:artefact:penydarren-locomotive"
     confidence: 0.95
     basis: curated:history:trevithick-locomotive
-    citation_ids: [cite-trevithick-wikipedia]
+    citation_ids: [cite-trevithick-wikipedia, cite-burton-trevithick-2000]
   - subject: "hist:artefact:penydarren-locomotive"
     predicate: associated_with
     object: "hist:place:penydarren-tramroad"
     confidence: 0.95
     basis: curated:history:penydarren-tramroad
-    citation_ids: [cite-trevithick-wikipedia]
+    citation_ids: [cite-trevithick-wikipedia, cite-burton-trevithick-2000]
   - subject: "wls:llanharry-fefedf"
     predicate: located_in
     object: "hist:place:llanharry"
@@ -504,15 +500,14 @@ relations:
     object: "hist:place:merthyr-tydfil"
     confidence: 0.95
     basis: curated:history:merthyr-rising
-    citation_ids: [cite-merthyr-rising-wikipedia]
+    citation_ids: [cite-merthyr-rising-wikipedia, cite-williams-merthyr-rising-1978]
   - subject: "hist:event:merthyr-rising"
     predicate: associated_with
     object: "hist:place:cyfarthfa-ironworks"
     label: Ironworkers' uprising
     confidence: 0.85
     basis: curated:history:merthyr-cyfarthfa
-    citation_ids: [cite-merthyr-rising-wikipedia]
-
+    citation_ids: [cite-merthyr-rising-wikipedia, cite-williams-merthyr-rising-1978]
   # --- Great Orme and prehistoric copper ----------------------------------
   - subject: "hist:event:great-orme-bronze-age"
     predicate: occurred_at
@@ -531,7 +526,7 @@ relations:
     object: "hist:place:great-orme"
     confidence: 0.95
     basis: curated:history:great-orme-site
-    citation_ids: [cite-great-orme-bbc]
+    citation_ids: [cite-great-orme-bbc, cite-coflein-great-orme-33779]
   - subject: "hist:event:copa-hill-bronze-age"
     predicate: occurred_at
     object: "hist:place:cwmystwyth"
@@ -551,38 +546,37 @@ relations:
     object: "district:halkyn_minera"
     confidence: 0.9
     basis: curated:history:halkyn-district
-    citation_ids: [cite-halkyn-wikipedia, cite-geocymru-districts]
+    citation_ids: [cite-halkyn-wikipedia, cite-geocymru-districts, cite-smith-north-wales-lead-zinc-1921]
   - subject: "hist:place:minera"
     predicate: located_in
     object: "district:halkyn_minera"
     confidence: 0.9
     basis: curated:history:minera-district
-    citation_ids: [cite-minera-wikipedia, cite-geocymru-districts]
+    citation_ids: [cite-minera-wikipedia, cite-geocymru-districts, cite-coflein-minera-33932]
   - subject: "wls:milwr-074465"
     predicate: located_in
     object: "hist:place:halkyn-mountain"
     confidence: 0.9
     basis: curated:history:milwr
-    citation_ids: [cite-halkyn-wikipedia]
+    citation_ids: [cite-halkyn-wikipedia, cite-smith-north-wales-lead-zinc-1921]
   - subject: "wls:minera-lead-mines-ee4472"
     predicate: located_in
     object: "hist:place:minera"
     confidence: 0.95
     basis: curated:history:minera-site
-    citation_ids: [cite-minera-wikipedia]
+    citation_ids: [cite-minera-wikipedia, cite-coflein-minera-33932]
   - subject: "hist:place:halkyn-mountain"
     predicate: associated_with
     object: "commodity:PB"
     confidence: 0.85
     basis: curated:history:halkyn-lead
-    citation_ids: [cite-halkyn-wikipedia]
+    citation_ids: [cite-halkyn-wikipedia, cite-smith-north-wales-lead-zinc-1921]
   - subject: "hist:place:halkyn-mountain"
     predicate: associated_with
     object: "commodity:ZN"
     confidence: 0.85
     basis: curated:history:halkyn-zinc
-    citation_ids: [cite-halkyn-wikipedia]
-
+    citation_ids: [cite-halkyn-wikipedia, cite-smith-north-wales-lead-zinc-1921]
   - subject: "hist:person:john-vivian"
     predicate: founded
     object: "hist:organisation:vivian-and-sons"
@@ -594,14 +588,13 @@ relations:
     object: "district:west_wales"
     confidence: 0.7
     basis: curated:history:benallt-district
-    citation_ids: [cite-geocymru-districts]
+    citation_ids: [cite-geocymru-districts, cite-bgs-mrp102-manganese-1989]
   - subject: "hist:place:dylife"
     predicate: located_in
     object: "district:central_wales"
     confidence: 0.7
     basis: curated:history:dylife-district
-    citation_ids: [cite-geocymru-districts]
-
+    citation_ids: [cite-geocymru-districts, cite-collins-barium-minerals-1972]
   # --- Swansea smelting ----------------------------------------------------
   - subject: "hist:place:hafod-copperworks"
     predicate: located_in
@@ -644,7 +637,7 @@ relations:
     object: "commodity:CU"
     confidence: 0.9
     basis: curated:history:copperopolis-copper
-    citation_ids: [cite-swansea-copperopolis]
+    citation_ids: [cite-swansea-copperopolis, cite-evans-miskell-swansea-copper-2020]
   - subject: "hist:event:hafod-morfa-closure"
     predicate: occurred_at
     object: "hist:place:hafod-copperworks"
@@ -664,28 +657,28 @@ relations:
     object: "hist:organisation:company-of-mines-royal"
     confidence: 0.9
     basis: curated:history:mines-royal
-    citation_ids: [cite-mines-royal-graces, cite-mines-royal-national-trust]
+    citation_ids: [cite-mines-royal-graces, cite-mines-royal-national-trust, cite-donald-elizabethan-copper-1955]
   - subject: "hist:event:mines-royal-grant"
     predicate: occurred_at
     object: "hist:place:wales"
     label: Mineral rights asserted in Wales
     confidence: 0.85
     basis: curated:history:mines-royal-wales
-    citation_ids: [cite-mines-royal-graces, cite-mines-royal-national-trust]
+    citation_ids: [cite-mines-royal-graces, cite-mines-royal-national-trust, cite-donald-elizabethan-copper-1955]
   - subject: "hist:person:thomas-bushell"
     predicate: associated_with
     object: "hist:organisation:company-of-mines-royal"
     label: Royal mines lessee
     confidence: 0.85
     basis: curated:history:bushell-royal-mines
-    citation_ids: [cite-thomas-bushell-wikipedia, cite-mines-royal-graces]
+    citation_ids: [cite-thomas-bushell-wikipedia, cite-mines-royal-graces, cite-morrieson-aberystwith-1913]
   - subject: "hist:event:aberystwyth-mint"
     predicate: associated_with
     object: "hist:organisation:company-of-mines-royal"
     label: Crown mineral rights context
     confidence: 0.8
     basis: curated:history:mint-royal-context
-    citation_ids: [cite-bnj-1913-aberystwyth, cite-mines-royal-graces]
+    citation_ids: [cite-morrieson-aberystwith-1913, cite-mines-royal-graces]
 
   # --- Labour and community ------------------------------------------------
   - subject: "hist:person:mabon"
@@ -694,35 +687,34 @@ relations:
     label: Miners' leader
     confidence: 0.9
     basis: curated:history:mabon
-    citation_ids: [cite-num-wikipedia]
+    citation_ids: [cite-num-wikipedia, cite-curtis-south-wales-miners-2013]
   - subject: "hist:person:keir-hardie"
     predicate: associated_with
     object: "hist:place:merthyr-tydfil"
     label: MP for Merthyr Tydfil
     confidence: 0.9
     basis: curated:history:hardie
-    citation_ids: [cite-num-wikipedia, cite-merthyr-rising-wikipedia]
+    citation_ids: [cite-num-wikipedia, cite-merthyr-rising-wikipedia, cite-curtis-south-wales-miners-2013]
   - subject: "hist:organisation:south-wales-miners-federation"
     predicate: part_of
     object: "hist:organisation:num"
     label: Affiliated union
     confidence: 0.85
     basis: curated:history:swmf-num
-    citation_ids: [cite-num-wikipedia]
+    citation_ids: [cite-num-wikipedia, cite-francis-smith-fed-1980]
   - subject: "hist:event:newport-rising"
     predicate: occurred_at
     object: "hist:place:newport"
     confidence: 0.95
     basis: curated:history:newport-rising
-    citation_ids: [cite-newport-rising-wikipedia]
+    citation_ids: [cite-newport-rising-wikipedia, cite-jones-last-rising-1985]
   - subject: "hist:event:miners-strike-1984"
     predicate: involved
     object: "hist:organisation:south-wales-miners-federation"
     label: South Wales support
     confidence: 0.85
     basis: curated:history:strike-swmf
-    citation_ids: [cite-num-wikipedia]
-
+    citation_ids: [cite-num-wikipedia, cite-hansard-1985-coal-dispute]
   # --- Transport and ports -------------------------------------------------
   - subject: "hist:place:taff-vale-railway"
     predicate: associated_with
@@ -730,29 +722,28 @@ relations:
     label: Coal export railway
     confidence: 0.9
     basis: curated:history:taff-vale
-    citation_ids: [cite-taff-vale-wikipedia]
+    citation_ids: [cite-taff-vale-wikipedia, cite-barrie-taff-vale-1950]
   - subject: "hist:place:cardiff-docks"
     predicate: associated_with
     object: "hist:place:south-wales-coalfield"
     label: Coal export port
     confidence: 0.9
     basis: curated:history:cardiff-docks
-    citation_ids: [cite-cardiff-docks-wikipedia]
+    citation_ids: [cite-cardiff-docks-wikipedia, cite-chappell-port-cardiff-1939]
   - subject: "hist:place:barry-docks"
     predicate: associated_with
     object: "hist:place:south-wales-coalfield"
     label: Coal export port
     confidence: 0.9
     basis: curated:history:barry-docks
-    citation_ids: [cite-barry-docks-wikipedia]
+    citation_ids: [cite-barry-docks-wikipedia, cite-hodge-barry-2018]
   - subject: "hist:place:penydarren-tramroad"
     predicate: associated_with
     object: "hist:place:merthyr-tydfil"
     label: Early industrial tramroad
     confidence: 0.9
     basis: curated:history:penydarren-tramroad-place
-    citation_ids: [cite-trevithick-wikipedia]
-
+    citation_ids: [cite-trevithick-wikipedia, cite-coflein-merthyr-tramroad]
   - subject: "hist:organisation:rcahmw"
     predicate: associated_with
     object: "hist:place:wales"
@@ -767,28 +758,28 @@ relations:
     object: "hist:organisation:british-geological-survey"
     confidence: 0.95
     basis: curated:history:survey-bgs
-    citation_ids: [cite-bgs-history]
+    citation_ids: [cite-bgs-history, cite-wilson-down-to-earth-1985]
   - subject: "hist:person:henry-de-la-beche"
     predicate: managed
     object: "hist:organisation:british-geological-survey"
     label: Directed the Geological Survey
     confidence: 0.9
     basis: curated:history:de-la-beche
-    citation_ids: [cite-bgs-history]
+    citation_ids: [cite-bgs-history, cite-odnb-de-la-beche]
   - subject: "hist:person:adam-sedgwick"
     predicate: associated_with
     object: "hist:organisation:british-geological-survey"
     label: Geological survey tradition
     confidence: 0.85
     basis: curated:history:sedgwick
-    citation_ids: [cite-bgs-history]
+    citation_ids: [cite-bgs-history, cite-odnb-sedgwick]
   - subject: "hist:person:roderick-murchison"
     predicate: associated_with
     object: "hist:organisation:british-geological-survey"
     label: Geological survey tradition
     confidence: 0.85
     basis: curated:history:murchison
-    citation_ids: [cite-bgs-history]
+    citation_ids: [cite-bgs-history, cite-odnb-murchison]
   - subject: "hist:organisation:british-geological-survey"
     predicate: associated_with
     object: "hist:place:wales"
@@ -853,5 +844,5 @@ relations:
     label: Later Birmingham minting tradition
     confidence: 0.75
     basis: curated:history:birmingham-mint
-    citation_ids: [cite-graces-birmingham-mint, cite-conder-token-wikipedia]
+    citation_ids: [cite-graces-birmingham-mint, cite-conder-token-wikipedia, cite-dykes-provincial-coinage-2004]
     note: Heaton bought Soho equipment in 1850; the firms are distinct.

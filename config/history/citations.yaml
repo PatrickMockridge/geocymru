@@ -1,492 +1,251 @@
-# Bibliographic citations for the curated history graph.
-# These are citation records, not bulk-ingested datasets. Wikipedia is cited and
-# linked, never copied. External works are citation-only unless marked OGL/CC.
+# Tiered bibliography for the curated history graph.
+#
+# tier 1 = foundational: national surveys, statutory/inquiry records, scholarly
+#          syntheses, official heritage records.
+# tier 2 = specialist: peer-reviewed or technical studies, learned-society
+#          transactions, catalogues, site/regional histories.
+# tier 3 = general reference: encyclopaedic, news, museum/tourism, popular web
+#          pages. Supporting only; never the sole basis for a curated claim.
+#
+# scope = national | regional | site. Publish order is tier, then
+# national -> regional -> site, then year, then id.
+#
+# Every record needs a resolving URL, DOI or ISBN. Paywalled and print works are
+# citation-only. Where a claim cannot be supported by tier 1/2, the claim is
+# softened or removed rather than propped up by tier 3.
 citations:
+  # ------------------------------------------------------------------
+  # Tier 1 - foundational national corpus
+  # ------------------------------------------------------------------
   - id: cite-source-minescan
+    tier: 1
+    scope: national
     title: MINESCAN mine sites
     publisher: Natural Resources Wales
     url: https://datamap.gov.wales/layers/geonode:nrw_minescan
     licence: OGL-3.0
     source_id: minescan
     accessed: "2026-11-28"
+    note: Foundational site dataset; provenance for site existence and commodity.
   - id: cite-source-metal-mines
+    tier: 1
+    scope: national
     title: NRW Metal Mines
     publisher: Natural Resources Wales
     url: https://datamap.gov.wales/layers/geonode:nrw_metal_mines
     licence: OGL-3.0
     source_id: metal_mines
     accessed: "2026-11-28"
-  - id: cite-source-wikidata
-    title: Wikidata
-    publisher: Wikimedia Foundation
-    url: https://www.wikidata.org/
-    licence: CC0-1.0
-    source_id: wikidata
-    accessed: "2026-11-28"
+    note: Foundational site dataset; provenance for metal mine records.
   - id: cite-source-nmrw
+    tier: 1
+    scope: national
     title: National Monuments Record of Wales
     publisher: RCAHMW / Coflein
     url: https://coflein.gov.uk/
     licence: OGL-3.0
     source_id: nmrw
     accessed: "2026-11-28"
+    note: Foundational heritage-asset dataset; national coverage.
   - id: cite-source-bgs625k
+    tier: 1
+    scope: national
     title: "BGS Geology 1:625,000"
     publisher: British Geological Survey
     url: https://www.bgs.ac.uk/datasets/bgs-geology/
     licence: OGL-3.0
     source_id: bgs_625k
     accessed: "2026-11-28"
-  - id: cite-source-wikipedia
-    title: Wikipedia
-    publisher: Wikimedia Foundation
-    url: https://en.wikipedia.org/
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-source-commons
-    title: Wikimedia Commons
-    publisher: Wikimedia Foundation
-    url: https://commons.wikimedia.org/
-    licence: per-file
-    source_id: wikimedia_commons
-    accessed: "2026-11-28"
-  - id: cite-geocymru-districts
-    title: GeoCymru approximate mining districts
-    publisher: GeoCymru contributors
-    url: https://github.com/PatrickMockridge/geocymru
-    licence: CC-BY-4.0
-    source_id: geocymru_curated
-    accessed: "2026-11-28"
-
-  - id: cite-parys-coflein
-    title: Parys Mountain copper mine
-    publisher: RCAHMW / Coflein
-    url: https://coflein.gov.uk/en/sites/41173
-    licence: OGL-3.0
-    source_id: nmrw
-    accessed: "2026-11-28"
-  - id: cite-parys-wikipedia
-    title: Parys Mountain
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Parys_Mountain
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-thomas-williams-wikipedia
-    title: Thomas Williams of Llanidan
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Thomas_Williams_of_Llanidan
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-conder-token-wikipedia
-    title: Conder token
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Conder_token
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-bnj-2005-williams
-    title: Thomas Williams and the copper trade
-    publisher: British Numismatic Journal 75
-    url: https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/2005_BNJ_75_8.pdf
-    licence: citation-only
-    accessed: "2026-11-28"
-  - id: cite-bbc-parys
-    title: Copper kingdom at Parys Mountain
-    publisher: BBC Wales
-    url: https://www.bbc.co.uk/blogs/waleshistory/2012/02/copper_kingdom_parys_mountain_amlwch.html
-    licence: citation-only
-    accessed: "2026-11-28"
-
-  - id: cite-welsh-gold-wikipedia
-    title: Welsh gold
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Welsh_gold
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-dolaucothi-wikipedia
-    title: Dolaucothi Gold Mines
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Dolaucothi_Gold_Mines
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-dolaucothi-national-trust
-    title: Dolaucothi
-    publisher: National Trust
-    url: https://www.nationaltrust.org.uk/visit/wales/dolaucothi
-    licence: citation-only
-    accessed: "2026-11-28"
-  - id: cite-clogau-wikipedia
-    title: Clogau Gold Mine
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Clogau_Gold_Mine
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-gwynfynydd-wikipedia
-    title: Gwynfynydd Gold Mine
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Gwynfynydd_Gold_Mine
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-visitwales-welsh-gold
-    title: Welsh precious metal mines
-    publisher: Visit Wales
-    url: https://www.visitwales.com/en-us/things-do/attractions/underground-mining-attractions/welsh-precious-metal-mines-visit
-    licence: citation-only
-    accessed: "2026-11-28"
-
-  - id: cite-cwmystwyth-wikipedia
-    title: Cwmystwyth Mines
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Cwmystwyth_Mines
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-nerc-cwmystwyth
-    title: Cwmystwyth and Rheidol valley mining
-    publisher: NERC / Welsh Metal Mines
-    url: https://nora.nerc.ac.uk/id/eprint/10020/1/WFMR76005.pdf
-    licence: citation-only
-    accessed: "2026-11-28"
-  - id: cite-walesher-rheidol
-    title: Rheidol valley mining record
-    publisher: Wales Historic Environment Record
-    url: http://www.walesher1974.org/her/app/php/herumd.php?group=DAT&level=3&docid=301378394
-    licence: citation-only
-    accessed: "2026-11-28"
-  - id: cite-aberystwyth-castle-wikipedia
-    title: Aberystwyth Castle
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Aberystwyth_Castle
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-thomas-bushell-wikipedia
-    title: Thomas Bushell
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Thomas_Bushell
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-bnj-1913-aberystwyth
-    title: The coinage of Aberystwith, 1637-42
-    publisher: British Numismatic Journal 10
-    url: https://britnumsoc.org/publications/Digital%20BNJ/pdfs/1913_BNJ_10_12.pdf
-    licence: citation-only
-    accessed: "2026-11-28"
-  - id: cite-bnj-1993-cardiganshire
-    title: "A case-history of British bullion: Cardiganshire"
-    publisher: British Numismatic Journal 63
-    url: https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/1993_BNJ_63_7.pdf
-    licence: citation-only
-    accessed: "2026-11-28"
-
-  - id: cite-aberfan-wikipedia
-    title: Aberfan disaster
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Aberfan_disaster
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-aberfan-british-academy
-    title: Lessons from the Aberfan disaster
-    publisher: British Academy Review
-    url: https://www.thebritishacademy.ac.uk/publishing/review/12/lessons-aberfan-disaster-and-its-aftermath/
-    licence: citation-only
-    accessed: "2026-11-28"
-  - id: cite-tower-wikipedia
-    title: Tower Colliery
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Tower_Colliery
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-tower-bbc
-    title: Coal mine closes with celebration
-    publisher: BBC News
-    url: http://news.bbc.co.uk/2/mobile/uk_news/wales/7200432.stm
-    licence: citation-only
-    accessed: "2026-11-28"
-  - id: cite-tower-guardian
-    title: When the coal finally ran out
-    publisher: The Guardian
-    url: https://www.theguardian.com/uk/2008/jan/26/mining.uknews4
-    licence: citation-only
-    accessed: "2026-11-28"
-  - id: cite-num-wikipedia
-    title: National Union of Mineworkers
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/National_Union_of_Mineworkers_(Great_Britain)
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-
-  - id: cite-unesco-slate
-    title: The Slate Landscape of Northwest Wales
-    publisher: UNESCO World Heritage Centre
-    url: https://whc.unesco.org/en/list/1633/
-    licence: citation-only
-    accessed: "2026-11-28"
-  - id: cite-penrhyn-wikipedia
-    title: Penrhyn Quarry
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Penrhyn_Quarry
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-dinorwic-wikipedia
-    title: Dinorwic Quarry
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Dinorwic_Quarry
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-blaenavon-unesco
-    title: Blaenavon Industrial Landscape
-    publisher: UNESCO World Heritage Centre
-    url: https://whc.unesco.org/en/list/984/
-    licence: citation-only
-    accessed: "2026-11-28"
-  - id: cite-trevithick-wikipedia
-    title: Richard Trevithick
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Richard_Trevithick
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-cyfarthfa-wikipedia
-    title: Cyfarthfa Ironworks
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Cyfarthfa_Ironworks
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-dowlais-wikipedia
-    title: Dowlais Ironworks
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Dowlais_Ironworks
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-
-  - id: cite-great-orme-bbc
-    title: Great Orme copper mine traded widely in Bronze Age
-    publisher: BBC News
-    url: https://www.bbc.com/news/uk-wales-50213846
-    licence: citation-only
-    accessed: "2026-11-28"
-  - id: cite-great-orme-antiquity
-    title: Boom and bust in Bronze Age Britain
-    publisher: Antiquity
-    url: https://www.cambridge.org/core/journals/antiquity/article/boom-and-bust-in-bronze-age-britain-major-copper-production-from-the-great-orme-mine-and-european-trade-c-16001400-bc/356E30145B1F6597D8AAA0DDBE69BD51
-    licence: citation-only
-    accessed: "2026-11-28"
-  - id: cite-copa-hill
-    title: Bronze Age lead mining at Copa Hill, Cwmystwyth
-    publisher: Historical Metallurgy Society
-    url: https://hmsjournal.org/index.php/home/article/download/291/280
-    licence: citation-only
-    accessed: "2026-11-28"
-
-  - id: cite-halkyn-wikipedia
-    title: Halkyn Mountain
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Halkyn_Mountain
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-minera-wikipedia
-    title: Minera Lead Mines
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Minera_Lead_Mines
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-swansea-copperopolis
-    title: Copperopolis
-    publisher: Swansea Museum
-    url: https://www.swanseamuseum.co.uk/whats-on/past-exhibitions/copperopolis/
-    licence: citation-only
-    accessed: "2026-11-28"
-  - id: cite-cadw-hafod
-    title: Hafod and the Lower Swansea Valley
-    publisher: Cadw
-    url: https://cadw.gov.wales/sites/default/files/2019-05/Hafod%20and%20the%20Lower%20Swansea%20Valley-%20Understanding%20Urban%20Character_0.pdf
-    licence: citation-only
-    accessed: "2026-11-28"
-
-  - id: cite-mines-royal-graces
-    title: Mines Royal Co
-    publisher: Grace's Guide to British Industrial History
-    url: https://www.gracesguide.co.uk/Mines_Royal_Co
-    licence: citation-only
-    accessed: "2026-11-28"
-  - id: cite-mines-royal-national-trust
-    title: The Elizabethan miners
-    publisher: National Trust
-    url: https://www.nationaltrust.org.uk/borrowdale-and-derwent-water/documents/elizabethan-miners.pdf
-    licence: citation-only
-    accessed: "2026-11-28"
-
-  - id: cite-merthyr-rising-wikipedia
-    title: Merthyr Rising
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Merthyr_Rising
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-newport-rising-wikipedia
-    title: Newport Rising
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Newport_Rising
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-senghenydd-wikipedia
-    title: Universal Colliery, Senghenydd
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Universal_Colliery
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-gresford-wikipedia
-    title: Gresford disaster
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Gresford_disaster
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-
-  - id: cite-ffestiniog-railway-wikipedia
-    title: Ffestiniog Railway
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Ffestiniog_Railway
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-taff-vale-wikipedia
-    title: Taff Vale Railway
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Taff_Vale_Railway
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-swansea-canal-wikipedia
-    title: Swansea Canal
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Swansea_Canal
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-cardiff-docks-wikipedia
-    title: Cardiff Docks
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Cardiff_Docks
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-barry-docks-wikipedia
-    title: Barry Docks
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Barry_Docks
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-
-  - id: cite-big-pit-wikipedia
-    title: Big Pit National Coal Museum
-    publisher: Wikipedia
-    url: https://en.wikipedia.org/wiki/Big_Pit_National_Coal_Museum
-    licence: CC-BY-SA-4.0
-    source_id: wikipedia
-    accessed: "2026-11-28"
-  - id: cite-gov-wales-coal-tips
-    title: Find disused coal tips
-    publisher: Welsh Government
-    url: https://www.gov.wales/find-disused-coal-tips
-    licence: restricted-view-only
-    accessed: "2026-11-28"
-  - id: cite-bgs-history
-    title: Our history
-    publisher: British Geological Survey
-    url: https://www.bgs.ac.uk/about-bgs/our-history/
-    licence: citation-only
-    accessed: "2026-11-28"
+    note: Regional geology dataset, not a site-scale survey.
   - id: cite-welsh-lidar
-    title: Welsh Government LiDAR
+    tier: 1
+    scope: national
+    title: Welsh Government LiDAR data download
     publisher: Welsh Government
-    url: https://datamap.gov.wales/
+    url: https://datamap.gov.wales/maps/lidar-data-download/
     licence: OGL-3.0
     accessed: "2026-11-28"
-
-  # --- Gold and silver prospectivity, Crown rights and production anchors ---
-  - id: cite-case-of-mines-1568
-    title: Case of Mines (1568) 1 Plowden 310; 75 ER 472
-    publisher: Court of Exchequer Chamber; discussed in Cadia Holdings v NSW
-    url: https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/nsw/NSWSC/2008/528.html
+    note: Modern survey layer; not a historical source.
+  - id: cite-gcr-v36-wales
+    tier: 1
+    scope: national
+    title: Mineralization of England and Wales
+    authors: Bevins, R.E., Young, B., Mason, J.S., Manning, D.A.C. and Symes, R.F.
+    year: 2010
+    publisher: Geological Conservation Review Series No. 36, JNCC
+    url: https://data.jncc.gov.uk/data/b007d9e3-a803-4464-bc61-85f4a1d5dd3f/gcr-v36-mineralization-england-wales-c5.pdf
+    isbn: "9781861075666"
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: National synthesis; anchors the mineralisation themes.
+  - id: cite-lewis-lead-mining-1967
+    tier: 1
+    scope: national
+    title: Lead Mining in Wales
+    authors: Lewis, W.J.
+    year: 1967
+    publisher: University of Wales Press, Cardiff
+    url: https://openlibrary.org/search?q=Lead+Mining+in+Wales+Lewis
     licence: citation-only
     accessed: "2026-11-28"
-  - id: cite-royal-mines-act-1688
-    title: Royal Mines Act 1688 (1 Will. & Mar. c. 30)
-    publisher: legislation.gov.uk
-    url: https://www.legislation.gov.uk/aep/WillandMar/1/30
-    licence: OGL-3.0
-    accessed: "2026-11-28"
-  - id: cite-royal-mines-act-1693
-    title: Royal Mines Act 1693 (5 & 6 Will. & Mar. c. 6)
-    publisher: legislation.gov.uk
-    url: https://www.legislation.gov.uk/aep/WillandMar/5-6/6
-    licence: OGL-3.0
-    accessed: "2026-11-28"
-  - id: cite-ag-v-morgan-1891
-    title: Attorney-General v Morgan (1891)
-    publisher: Court of Appeal, Chancery Division
-    url: http://www.commonlii.org/uk/cases/UKLawRpCh/1891/8.pdf
+    note: Standard national monograph on Welsh lead mining.
+  - id: cite-harris-copper-king-1964
+    tier: 1
+    scope: national
+    title: "The Copper King: A Biography of Thomas Williams of Llanidan"
+    authors: Harris, J.R.
+    year: 1964
+    publisher: Liverpool University Press
+    url: https://openlibrary.org/search?q=The+Copper+King+Harris
     licence: citation-only
     accessed: "2026-11-28"
-  - id: cite-hansard-1891-gold-silver-wales
-    title: Gold and silver mines in Wales
-    publisher: Hansard, 5 February 1891
-    url: https://api.parliament.uk/historic-hansard/commons/1891/feb/05/gold-and-silver-mines-in-wales
-    licence: OGL-3.0
-    accessed: "2026-11-28"
-  - id: cite-hansard-1889-mining-royalties
-    title: Mining royalties
-    publisher: Hansard, 15 March 1889
-    url: https://api.parliament.uk/historic-hansard/commons/1889/mar/15/mining-royalties
-    licence: OGL-3.0
-    accessed: "2026-11-28"
-  - id: cite-hansard-1901-welsh-gold-royalties
-    title: Welsh gold-mining royalties
-    publisher: Hansard, 23 May 1901
-    url: https://api.parliament.uk/historic-hansard/commons/1901/may/23/welsh-gold-mining-royalties
-    licence: OGL-3.0
-    accessed: "2026-11-28"
-  - id: cite-crown-estate-mines-royal
-    title: Commercial exploration of Mines Royal
-    publisher: The Crown Estate
-    url: https://www.thecrownestate.co.uk/our-business/land/commercial-exploration-of-mines-royal
+    note: University-press biography; anchors Parys, Anglesey copper and Swansea links.
+  - id: cite-gwyn-welsh-slate-2015
+    tier: 1
+    scope: national
+    title: "Welsh Slate: Archaeology and History of an Industry"
+    authors: Gwyn, David
+    year: 2015
+    publisher: Royal Commission on the Ancient and Historical Monuments of Wales
+    isbn: "9781871184518"
     licence: citation-only
     accessed: "2026-11-28"
-  - id: cite-crown-estate-wales-2019
-    title: The Crown Estate in Wales
-    publisher: The Crown Estate
-    url: https://www-cd-prod.thecrownestate.co.uk/media/3187/22668_crown-estate_wales-brochure_en.pdf
+    note: RCAHMW national synthesis; anchors the slate theme.
+  - id: cite-hbci-vol3-church-1986
+    tier: 1
+    scope: national
+    title: "The History of the British Coal Industry, vol. 3: 1830-1913, Victorian Pre-eminence"
+    authors: Church, Roy, with Hall, Alan and Kanefsky, John
+    year: 1986
+    publisher: Clarendon Press / Oxford University Press
+    isbn: "0198282842"
     licence: citation-only
     accessed: "2026-11-28"
-  - id: cite-bbc-crown-estate-devolution
-    title: Petition seeks control of Wales' Crown Estate land
-    publisher: BBC News
-    url: https://news-app.api.bbc.co.uk/news/uk-wales-60096958
+    note: National coal-industry synthesis; steam coal, trade and labour.
+  - id: cite-hbci-vol4-supple-1987
+    tier: 1
+    scope: national
+    title: "The History of the British Coal Industry, vol. 4: 1913-1946, The Political Economy of Decline"
+    authors: Supple, Barry
+    year: 1987
+    publisher: Clarendon Press / Oxford University Press
+    isbn: "019828294X"
     licence: citation-only
     accessed: "2026-11-28"
+    note: National coal-industry synthesis; interwar decline and labour.
+  - id: cite-hbci-vol5-ashworth-1986
+    tier: 1
+    scope: national
+    title: "The History of the British Coal Industry, vol. 5: 1946-1982, The Nationalized Industry"
+    authors: Ashworth, William, with Pegg, Mark
+    year: 1986
+    publisher: Clarendon Press / Oxford University Press
+    isbn: "0198282958"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: National coal-industry synthesis; NCB era and closures.
+  - id: cite-aberfan-tribunal-1967
+    tier: 1
+    scope: national
+    title: Report of the Tribunal Appointed to Inquire into the Disaster at Aberfan on October 21st, 1966
+    authors: Davies, Edmund, Harding, Harold and Lawrence, Vernon
+    year: 1967
+    publisher: HMSO, London
+    url: https://www.dmm.org.uk/ukreport/553-04.htm
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Official inquiry; HC 553 (1966-67). Primary authority for Aberfan.
+  - id: cite-senghenydd-report-1914
+    tier: 1
+    scope: national
+    title: Report on the Circumstances attending an Explosion at the Senghenydd Colliery, Glamorganshire, on 14th October 1913
+    authors: Redmayne, R.A.S., Williams, Evan and Smillie, Robert
+    year: 1914
+    publisher: HMSO, London
+    url: https://icon.iom3.org/cgi-bin/koha/opac-detail.pl?biblionumber=187721
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Official inquiry; Cd. 7346. Primary authority for Senghenydd.
+  - id: cite-gresford-report-1937
+    tier: 1
+    scope: national
+    title: "Explosion at Gresford Colliery, Denbighshire: reports on the causes of and circumstances attending the explosion"
+    authors: Walker, Henry, Brass, John and Jones, Joseph
+    year: 1937
+    publisher: HMSO, London
+    url: https://icon.iom3.org/cgi-bin/koha/opac-detail.pl?biblionumber=187721
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Official inquiry; Cmd. 5358. Primary authority for Gresford.
+  - id: cite-burnham-burnham-dolaucothi-2004
+    tier: 1
+    scope: national
+    title: "Dolaucothi-Pumsaint: Survey and Excavations at a Roman Gold-Mining Complex, 1987-1999"
+    authors: Burnham, Barry C. and Burnham, Helen
+    year: 2004
+    publisher: Oxbow Books, Oxford
+    isbn: "1842171127"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Standard archaeological monograph; anchors Roman mining.
+  - id: cite-wilson-down-to-earth-1985
+    tier: 1
+    scope: national
+    title: "Down to Earth: One Hundred and Fifty Years of the British Geological Survey"
+    authors: Wilson, H.E.
+    year: 1985
+    publisher: Scottish Academic Press
+    url: https://earthwise.bgs.ac.uk/index.php?title=Down_to_earth_-_one_hundred_and_fifty_years_of_the_British_Geological_Survey
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: BGS history; open full text on Earthwise.
+  - id: cite-secord-cambrian-silurian-1986
+    tier: 1
+    scope: national
+    title: "Controversy in Victorian Geology: The Cambrian-Silurian Dispute"
+    authors: Secord, James A.
+    year: 1986
+    publisher: Princeton University Press
+    isbn: "0691084173"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Scholarly account of Sedgwick, Murchison and the Cambrian-Silurian dispute.
+  - id: cite-davies-history-wales-2007
+    tier: 1
+    scope: national
+    title: A History of Wales
+    authors: Davies, John
+    year: 2007
+    publisher: Penguin
+    isbn: "9780140284751"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: National context; used only for broad framing.
+  - id: cite-law-commission-coal-tips-2022
+    tier: 1
+    scope: national
+    title: Regulating Coal Tip Safety in Wales
+    authors: Law Commission
+    year: 2022
+    publisher: Law Commission (Law Com No. 406)
+    url: https://www.lawcom.gov.uk/project/regulating-coal-tip-safety-in-wales/
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: Official law-reform report; anchors the coal-tip safety claim.
+  - id: cite-gov-wales-mine-water-heat-2024
+    tier: 1
+    scope: national
+    title: Wales's Mine Water Heat Opportunity Map
+    authors: Welsh Government and Coal Authority
+    year: 2024
+    publisher: Welsh Government
+    url: https://www.gov.wales/written-statement-publication-waless-mine-water-heat-opportunity-map
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: Official technical/policy output; anchors the mine-water-heat claim.
   - id: cite-bgs-or1014
+    tier: 1
+    scope: national
     title: The nature of waste associated with closed mines in England and Wales
     authors: Palumbo-Roe, B. and Colman, T.
     year: 2010
@@ -494,89 +253,1036 @@ citations:
     url: http://nora.nerc.ac.uk/id/eprint/10083/1/OR10014.pdf
     licence: OGL-3.0
     accessed: "2026-11-28"
+    note: National technical report; mine waste and production context.
   - id: cite-bgs-gold-in-britain
+    tier: 1
+    scope: national
     title: "Minerals in Britain: gold"
-    publisher: British Geological Survey
+    authors: British Geological Survey
     year: 1999
+    publisher: British Geological Survey
     url: https://nora.nerc.ac.uk/id/eprint/534494/1/mins_in_britain_gold.pdf
     licence: OGL-3.0
     accessed: "2026-11-28"
-  - id: cite-bgs-harlech-mrp29
-    title: Mineral exploration in the Harlech Dome, North Wales
-    publisher: British Geological Survey Mineral Reconnaissance Programme Report 29
-    url: https://nora.nerc.ac.uk/id/eprint/11869/1/WFMR79029.pdf
-    licence: OGL-3.0
-    accessed: "2026-11-28"
-  - id: cite-gcr-dolgellau
-    title: Dolgellau Gold-Belt
-    publisher: Geological Conservation Review, Volume 36
-    url: https://geoguide.scottishgeologytrust.org/p/gcr36/gcr36_dolgellaugold
-    licence: OGL-3.0
-    accessed: "2026-11-28"
-  - id: cite-gcr-halkyn
-    title: Mississippi valley-type lead-zinc-fluorite and copper-dolomite associations in North-East Wales
-    publisher: Geological Conservation Review, Volume 36
-    url: https://geoguide.scottishgeologytrust.org/p/gcr/gcr36/gcr36_mississippivalley
-    licence: OGL-3.0
-    accessed: "2026-11-28"
-  - id: cite-gcr-dolaucothi
-    title: Dolaucothi Mine
-    publisher: Geological Conservation Review, Volume 36
-    url: https://geoguide.scottishgeologytrust.org/p/gcr/gcr36/gcr36_dolaucothimine
-    licence: OGL-3.0
-    accessed: "2026-11-28"
-  - id: cite-gcr-parys
-    title: Parys Mountain
-    publisher: Geological Conservation Review, Volume 36
-    url: https://geoguide.scottishgeologytrust.org/p/gcr/gcr36/gcr36_parysmountain
-    licence: OGL-3.0
-    accessed: "2026-11-28"
-  - id: cite-gcr-v36-wales
-    title: Mineralization of England and Wales
-    authors: Bevins, R.E., Young, T.P., Mason, J.S., Manning, D.A.C. and Symes, R.F.
-    year: 2010
-    publisher: Geological Conservation Review Series No. 36, JNCC
-    url: https://data.jncc.gov.uk/data/b007d9e3-a803-4464-bc61-85f4a1d5dd3f/gcr-v36-mineralization-england-wales-c5.pdf
-    licence: OGL-3.0
-    accessed: "2026-11-28"
-  - id: cite-platten-dominy-1999
-    title: Re-evaluation of quartz vein history in the Dolgellau Gold-Belt, North Wales
-    authors: Platten, I.M. and Dominy, S.C.
-    year: 1999
-    publisher: Geological Journal 34
-    url: https://onlinelibrary.wiley.com/doi/abs/10.1002/(SICI)1099-1034(199911/12)34:4%3C369::AID-GJ832%3E3.0.CO;2-G
-    licence: citation-only
-    accessed: "2026-11-28"
-  - id: cite-coed-y-brenin-porphyry
-    title: Precious metal mineralization associated with the Coed-y-Brenin porphyry copper system, North Wales
-    publisher: University of South Wales research repository
-    url: https://pure.southwales.ac.uk/files/31495022/Jordan_Read_MRes_thesis.pdf
-    licence: citation-only
-    accessed: "2026-11-28"
-  - id: cite-burt-mineral-statistics-1983
-    title: An introduction to the Mineral Statistics of the United Kingdom 1845-1913
-    authors: Burt, R., Waite, P. and Atkinson, M.
-    year: 1983
-    publisher: British Mining No. 23, Northern Mine Research Society
-    url: https://www.nmrs.org.uk/assets/pdf/BM23/BM23-40-58-statistics.pdf
-    licence: citation-only
-    accessed: "2026-11-28"
+    note: National gold synthesis; anchors Welsh gold.
   - id: cite-ridgway-silver-1983
+    tier: 1
+    scope: national
     title: Silver
     authors: Ridgway, J.M.
     year: 1983
     publisher: Mineral Dossier No. 25, HMSO
     url: https://nora.nerc.ac.uk/id/eprint/540032/1/B02707.pdf
+    isbn: "0115136975"
     licence: OGL-3.0
     accessed: "2026-11-28"
-  - id: cite-cpr-dolgellau-2016
-    title: Competent Person's Report on the Dolgellau Gold Belt
-    publisher: Primorus Investments / Investegate
-    year: 2016
-    url: https://www.investegate.co.uk/announcement/rns/primorus-investments--prim/competent-person-s-report-on-dolgellau-gold-belt/4676166
+    note: National mineral dossier; silver by-product statistics.
+  - id: cite-bgs-limestone-factsheet-2006
+    tier: 1
+    scope: national
+    title: "Mineral Planning Factsheet: Limestone"
+    authors: Harrison, D., Highley, D., Bloodworth, A. and Bate, R.
+    year: 2006
+    publisher: British Geological Survey
+    url: https://nora.nerc.ac.uk/id/eprint/534436/
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: National factsheet; limestone and lime uses.
+  - id: cite-collins-barium-minerals-1972
+    tier: 1
+    scope: national
+    title: Barium minerals
+    authors: Collins, R.S.
+    year: 1972
+    publisher: Mineral Dossier No. 2, HMSO
+    url: https://nora.nerc.ac.uk/id/eprint/539890/1/B02684.pdf
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: National dossier; barytes occurrence and uses.
+  - id: cite-bgs-silica-sand-2020
+    tier: 1
+    scope: national
+    title: "Mineral Planning Factsheet: Silica sand"
+    authors: Bide, T., Brown, T.J., Idoine, N. and Mankelow, J.M.
+    year: 2020
+    publisher: British Geological Survey
+    url: https://nora.nerc.ac.uk/id/eprint/527215/
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: National factsheet; silica sand uses.
+  - id: cite-blaenavon-nomination-1999
+    tier: 1
+    scope: national
+    title: Nomination of the Blaenavon Industrial Landscape for inclusion in the World Heritage List
+    authors: Torfaen County Borough Council, Cadw and RCAHMW
+    year: 1999
+    publisher: Torfaen County Borough Council
+    url: https://visitblaenavon.co.uk/assets/documents/world-heritage-site/NominationDocument.pdf
     licence: citation-only
     accessed: "2026-11-28"
+    note: Official nomination dossier; anchors Blaenavon iron/coal/transport.
+  - id: cite-unesco-slate-icomos
+    tier: 1
+    scope: national
+    title: ICOMOS evaluation of "The Slate Landscape of Northwest Wales"
+    authors: ICOMOS
+    year: 2021
+    publisher: UNESCO World Heritage Centre
+    url: https://whc.unesco.org/document/189266
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Official evaluation; anchors the slate landscape.
+  - id: cite-case-of-mines-1568
+    tier: 1
+    scope: national
+    title: "Case of Mines (1568) 1 Plowden 310; 75 ER 472"
+    authors: Court of Exchequer Chamber
+    year: 1568
+    publisher: Court of Exchequer Chamber
+    url: https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/nsw/NSWSC/2008/528.html
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Primary citation is 1 Plowden 310; the URL is a modern discussion of the case.
+  - id: cite-royal-mines-act-1688
+    tier: 1
+    scope: national
+    title: Royal Mines Act 1688 (1 Will. & Mar. c. 30)
+    authors: Parliament of England
+    year: 1688
+    publisher: legislation.gov.uk
+    url: https://www.legislation.gov.uk/aep/WillandMar/1/30
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: Statutory record; s. III addresses base-metal mines and precious metals.
+  - id: cite-royal-mines-act-1693
+    tier: 1
+    scope: national
+    title: Royal Mines Act 1693 (5 & 6 Will. & Mar. c. 6)
+    authors: Parliament of England
+    year: 1693
+    publisher: legislation.gov.uk
+    url: https://www.legislation.gov.uk/aep/WillandMar/5-6/6
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: Statutory record; settled the royal-mines settlement.
+  - id: cite-ag-v-morgan-1891
+    tier: 1
+    scope: national
+    title: Attorney-General v Morgan (1891)
+    authors: Court of Appeal, Chancery Division
+    year: 1891
+    publisher: Court of Appeal
+    url: http://www.commonlii.org/uk/cases/UKLawRpCh/1891/8.pdf
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Law report; [1891] 1 Ch 432. Primary authority for Gwynfynydd as a royal mine.
+  - id: cite-hansard-1891-gold-silver-wales
+    tier: 1
+    scope: national
+    title: Gold and silver mines in Wales
+    authors: Hansard
+    year: 1891
+    publisher: Hansard, 5 February 1891
+    url: https://api.parliament.uk/historic-hansard/commons/1891/feb/05/gold-and-silver-mines-in-wales
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: Parliamentary record; 447 leases and royalties figures.
+  - id: cite-hansard-1889-mining-royalties
+    tier: 1
+    scope: national
+    title: Mining royalties
+    authors: Hansard
+    year: 1889
+    publisher: Hansard, 15 March 1889
+    url: https://api.parliament.uk/historic-hansard/commons/1889/mar/15/mining-royalties
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: Parliamentary record; royal-mines royalties context.
+  - id: cite-hansard-1901-welsh-gold-royalties
+    tier: 1
+    scope: national
+    title: Welsh gold-mining royalties
+    authors: Hansard
+    year: 1901
+    publisher: Hansard, 23 May 1901
+    url: https://api.parliament.uk/historic-hansard/commons/1901/may/23/welsh-gold-mining-royalties
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: Parliamentary record; Welsh gold royalties.
+  - id: cite-tokens-act-1817
+    tier: 1
+    scope: national
+    title: Tokens Act 1817 (57 Geo. 3 c. 46)
+    authors: Parliament of the United Kingdom
+    year: 1817
+    publisher: The National Archives
+    url: https://discovery.nationalarchives.gov.uk/details/r/9479fe0c-4087-477d-a5cf-bfc0bef3a8cc
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: Statutory record; suppressed private token coinage.
+  - id: cite-jones-last-rising-1985
+    tier: 1
+    scope: national
+    title: "The Last Rising: The Newport Insurrection of 1839"
+    authors: Jones, David J.V.
+    year: 1985
+    publisher: Clarendon Press, Oxford
+    isbn: "0198200765"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: University-press monograph; anchors the Newport Rising claim.
+  - id: cite-hansard-1985-coal-dispute
+    tier: 1
+    scope: national
+    title: Coal Industry Dispute
+    authors: Hansard
+    year: 1985
+    publisher: House of Commons, 29 January 1985
+    url: https://hansard.parliament.uk/Commons/1985-01-29/debates/2ed4619f-8667-43fd-94fb-9442ae414bdf/CoalIndustryDispute
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: Parliamentary record; 1984-85 dispute.
+  - id: cite-gilbert-class-community-1992
+    tier: 1
+    scope: national
+    title: "Class, Community and Collective Action: Social Change in Two British Coalfields, 1850-1926"
+    authors: Gilbert, David
+    year: 1992
+    publisher: Clarendon Press, Oxford
+    isbn: "0198273649"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: University-press comparative coalfield study; communities.
+  - id: cite-williams-merthyr-rising-1978
+    tier: 1
+    scope: national
+    title: The Merthyr Rising
+    authors: Williams, Gwyn A.
+    year: 1978
+    publisher: Croom Helm, London
+    isbn: "0856644935"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Standard scholarly monograph; Merthyr Rising.
+  - id: cite-curtis-south-wales-miners-2013
+    tier: 1
+    scope: regional
+    title: "The South Wales Miners, 1964-1985"
+    authors: Curtis, Ben
+    year: 2013
+    publisher: University of Wales Press
+    isbn: "9780708326114"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: University-press monograph; closures and the 1984-85 strike.
+
+  # ------------------------------------------------------------------
+  # Tier 1 - foundational regional / site records
+  # ------------------------------------------------------------------
+  - id: cite-jones-1922
+    tier: 1
+    scope: regional
+    title: "Lead and Zinc: The Mining District of North Cardiganshire and West Montgomeryshire"
+    authors: Jones, O.T.
+    year: 1922
+    publisher: Memoirs of the Geological Survey, Special Reports on Mineral Resources 20
+    url: https://libcat.nms.ac.uk/cgi-bin/koha/opac-ISBDdetail.pl?biblionumber=163400
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Regional survey; Cwmystwyth, Copa Hill and Central Wales.
+  - id: cite-smith-north-wales-lead-zinc-1921
+    tier: 1
+    scope: regional
+    title: Lead and Zinc Ores in the Carboniferous Rocks of North Wales
+    authors: Smith, B.
+    year: 1921
+    publisher: Memoirs of the Geological Survey, Special Report Vol. XIX, HMSO
+    url: https://openlibrary.org/search?q=Lead+and+Zinc+Ores+Carboniferous+North+Wales+Smith
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Regional survey; Halkyn-Minera and Milwr.
+  - id: cite-evans-miskell-swansea-copper-2020
+    tier: 1
+    scope: regional
+    title: "Swansea Copper: A Global History"
+    authors: Evans, Chris and Miskell, Louise
+    year: 2020
+    publisher: Johns Hopkins University Press
+    isbn: "9781421439112"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: University-press synthesis; anchors Swansea smelting.
+  - id: cite-jones-quarrymen-1981
+    tier: 1
+    scope: regional
+    title: "The North Wales Quarrymen, 1874-1922"
+    authors: Jones, R. Merfyn
+    year: 1981
+    publisher: University of Wales Press
+    url: https://openlibrary.org/search?q=The+North+Wales+Quarrymen+Jones
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: University-press labour history; Penrhyn lockout.
+  - id: cite-morris-williams-coal-1958
+    tier: 1
+    scope: regional
+    title: "The South Wales Coal Industry, 1841-1875"
+    authors: Morris, J.H. and Williams, L.J.
+    year: 1958
+    publisher: University of Wales Press, Cardiff
+    isbn: "0708308287"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Regional coal monograph; steam coal and export trade.
+  - id: cite-davies-cardiff-bute-1981
+    tier: 1
+    scope: regional
+    title: Cardiff and the Marquesses of Bute
+    authors: Davies, John
+    year: 1981
+    publisher: University of Wales Press
+    isbn: "0708307612"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: University-press monograph; Cardiff docks and coal export.
+  - id: cite-cadw-merthyr-uuc-2015
+    tier: 1
+    scope: regional
+    title: "Merthyr Tydfil: Understanding Urban Character"
+    authors: Cadw
+    year: 2015
+    publisher: Cadw / Welsh Government
+    url: https://cadw.gov.wales/sites/default/files/2019-05/Merthyr%20Tydfil-%20Understanding%20Urban%20Character_1.pdf
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: National heritage assessment; tramroads, ironworks and town.
+  - id: cite-bick-mid-wales
+    tier: 2
+    scope: regional
+    title: "The Old Metal Mines of Mid-Wales (5 parts)"
+    authors: Bick, D.
+    year: 1974
+    publisher: Pound House
+    url: https://www.pbfa.org/books/the-old-metal-mines-of-mid-wales-volumes-i-v
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Specialist regional mine history.
+  - id: cite-ball-nutt-1976
+    tier: 2
+    scope: regional
+    title: Preliminary mineral reconnaissance of Central Wales
+    authors: Ball, T.K. and Nutt, M.J.C.
+    year: 1976
+    publisher: Institute of Geological Sciences Report 75/14
+    url: https://nora.nerc.ac.uk/id/eprint/10020/1/WFMR76005.pdf
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: Regional technical report.
+  - id: cite-cadw-hafod
+    tier: 1
+    scope: site
+    title: Hafod and the Lower Swansea Valley
+    authors: Cadw
+    publisher: Cadw
+    url: https://cadw.gov.wales/sites/default/files/2019-05/Hafod%20and%20the%20Lower%20Swansea%20Valley-%20Understanding%20Urban%20Character_0.pdf
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: National heritage assessment; Hafod, Morfa and the Lower Swansea Valley.
+  - id: cite-coflein-parys
+    tier: 1
+    scope: site
+    title: Parys Mountain copper mine
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/41173/
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: NPRN 41173; Rowland Pugh's Great Lode, 2 March 1768.
+  - id: cite-coflein-cwmystwyth-115
+    tier: 1
+    scope: site
+    title: Cwmystwyth Mines
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/115/
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: NPRN 115; Cwmystwyth and Copa Hill.
+  - id: cite-coflein-great-orme-33779
+    tier: 1
+    scope: site
+    title: Great Orme copper mine
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/33779/
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: NPRN 33779; Great Orme.
+  - id: cite-coflein-minera-33932
+    tier: 1
+    scope: site
+    title: Minera Lead Mines
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/33932/
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: NPRN 33932; Minera.
+  - id: cite-coflein-halkyn-33941
+    tier: 1
+    scope: site
+    title: Pen-y-bryn mine and Halkyn District United Mines
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/33941/
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: NPRN 33941; Halkyn.
+  - id: cite-coflein-penrhyn
+    tier: 1
+    scope: site
+    title: Penrhyn Quarry
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/40564/
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: NPRN 40564; Penrhyn.
+  - id: cite-coflein-dinorwic
+    tier: 1
+    scope: site
+    title: Dinorwic Quarry
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/40559/
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: NPRN 40559; Dinorwic.
+  - id: cite-coflein-llechwedd
+    tier: 1
+    scope: site
+    title: Llechwedd Quarry
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/40597/
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: NPRN 40597; Llechwedd.
+  - id: cite-coflein-blaenavon-ironworks
+    tier: 1
+    scope: site
+    title: Blaenavon Ironworks
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/34134/
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: NPRN 34134; Blaenavon.
+  - id: cite-coflein-cyfarthfa
+    tier: 1
+    scope: site
+    title: Cyfarthfa Ironworks
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/34122/
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: NPRN 34122; Cyfarthfa.
+  - id: cite-coflein-dowlais
+    tier: 1
+    scope: site
+    title: Dowlais Ironworks
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/34084/
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: NPRN 34084; Dowlais.
+  - id: cite-coflein-merthyr-tramroad
+    tier: 1
+    scope: site
+    title: Merthyr (Penydarren) Tramroad
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/91513/
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: NPRN 91513; Penydarren Tramroad.
+  - id: cite-coflein-senghenydd
+    tier: 1
+    scope: site
+    title: Universal Colliery, Senghenydd
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/85091/
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: NPRN 85091; Senghenydd.
+  - id: cite-coflein-gresford
+    tier: 1
+    scope: site
+    title: Gresford Colliery
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/301580/
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: NPRN 301580; Gresford.
+  - id: cite-coflein-big-pit
+    tier: 1
+    scope: site
+    title: Big Pit Coal Mine, Blaenavon
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/433/
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: NPRN 433; Big Pit.
+  - id: cite-coflein-pumsaint-complex
+    tier: 1
+    scope: site
+    title: Dolaucothi-Pumsaint Roman Settlement and Mining Complex
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/402260/
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: NPRN 402260; Pumsaint.
+  - id: cite-coflein-luentinum-fort
+    tier: 1
+    scope: site
+    title: Luentinum Roman Fort
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/303908/
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: NPRN 303908; Pumsaint fort.
+  - id: cite-coflein-dolaucothi-mine
+    tier: 1
+    scope: site
+    title: Dolaucothi Gold Mine
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/95141/
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: NPRN 95141; Dolaucothi mine workings.
+  - id: cite-unesco-slate
+    tier: 1
+    scope: national
+    title: The Slate Landscape of Northwest Wales
+    authors: UNESCO World Heritage Centre
+    publisher: UNESCO World Heritage Centre
+    url: https://whc.unesco.org/en/list/1633/
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Official designation record.
+  - id: cite-blaenavon-unesco
+    tier: 1
+    scope: national
+    title: Blaenavon Industrial Landscape
+    authors: UNESCO World Heritage Centre
+    publisher: UNESCO World Heritage Centre
+    url: https://whc.unesco.org/en/list/984/
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Official designation record.
+
+  # ------------------------------------------------------------------
+  # Tier 2 - specialist studies
+  # ------------------------------------------------------------------
+  - id: cite-dykes-provincial-coinage-2004
+    tier: 2
+    scope: national
+    title: "Some reflections on provincial coinage 1787-1797"
+    authors: Dykes, D.W.
+    year: 2004
+    publisher: British Numismatic Journal 74
+    url: https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/2004_BNJ_74_13.pdf
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Correct replacement for the phantom 2005 Williams article.
+  - id: cite-dwb-thomas-williams
+    tier: 2
+    scope: national
+    title: "Williams, Thomas (1737-1802)"
+    authors: Dictionary of Welsh Biography
+    publisher: National Library of Wales
+    url: https://biography.wales/article/s-WILL-THO-1737
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: National biographical dictionary; Thomas Williams.
+  - id: cite-lord-rich-mountains-2018
+    tier: 2
+    scope: site
+    title: "'Rich Mountains of Lead': The Metal Mining Industry of Cwm Rheidol and Ystumtuen"
+    authors: Lord, I.
+    year: 2018
+    publisher: Vale of Rheidol Railway
+    isbn: "9780954454630"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Site-specific Rheidol study.
+  - id: cite-fostersmith-cardiganshire-1979
+    tier: 2
+    scope: regional
+    title: The Mines of Cardiganshire
+    authors: Foster-Smith, J.R.
+    year: 1979
+    publisher: Northern Mine Research Society, British Mining No. 12
+    isbn: "0901450146"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Regional mine survey.
+  - id: cite-williams-2023-great-orme
+    tier: 2
+    scope: site
+    title: "Boom and Bust in Bronze Age Britain: The Great Orme Copper Mine and European Trade"
+    authors: Williams, R.A.
+    year: 2023
+    publisher: Archaeopress
+    isbn: "9781803273785"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Specialist monograph; Great Orme.
+  - id: cite-crew-early-mining-1990
+    tier: 2
+    scope: national
+    title: Early Mining in the British Isles
+    authors: Crew, P. and Crew, S. (eds.)
+    year: 1990
+    publisher: Plas Tan y Bwlch Occasional Paper No. 1
+    isbn: "0951237373"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Specialist conference volume; includes Great Orme chapters.
+  - id: cite-miskell-intelligent-town-2006
+    tier: 2
+    scope: regional
+    title: "Intelligent Town: An Urban History of Swansea, 1780-1855"
+    authors: Miskell, Louise
+    year: 2006
+    publisher: University of Wales Press
+    isbn: "9780708319055"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Regional urban history; Swansea copper context.
+  - id: cite-donald-elizabethan-copper-1955
+    tier: 2
+    scope: national
+    title: "Elizabethan Copper: The History of the Company of Mines Royal, 1568-1605"
+    authors: Donald, M.B.
+    year: 1955
+    publisher: Pergamon Press
+    url: https://openlibrary.org/search?q=Elizabethan+Copper+Donald
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Standard Company of Mines Royal history.
+  - id: cite-bgs-mrp102-manganese-1989
+    tier: 2
+    scope: site
+    title: Geophysical and geochemical investigations of the manganese deposits of Rhiw, western Llyn, North Wales
+    authors: Brown, M.J. and Evans, A.D.
+    year: 1989
+    publisher: British Geological Survey Mineral Reconnaissance Programme Report 102
+    url: https://nora.nerc.ac.uk/id/eprint/534552/1/MRP102_WF89014.pdf
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: Technical report; Benallt/Rhiw manganese.
+  - id: cite-gcr-mynydd-nodol
+    tier: 2
+    scope: site
+    title: Mynydd Nodol Mine
+    authors: Geological Conservation Review
+    publisher: GCR Volume 36
+    url: https://gcrseries.scottishgeologytrust.org/p/gcr/gcr36/gcr36_mynyddnodolmine.pdf
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: GCR site chapter; manganese.
+  - id: cite-ukcm-manganese-2023
+    tier: 2
+    scope: national
+    title: The potential for manganese in the UK
+    authors: UK Critical Minerals Intelligence Centre
+    year: 2023
+    publisher: UKCMIC
+    url: https://ukcmic.org/downloads/reports/the-potential-for-manganese-in-the-uk-2023.pdf
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: Technical report; manganese uses and steelmaking.
+  - id: cite-bgs-limestone-dossier-1982
+    tier: 2
+    scope: national
+    title: Limestone and Dolomite
+    authors: British Geological Survey
+    year: 1982
+    publisher: Mineral Dossier No. 23, HMSO
+    isbn: "9780115121012"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: National dossier; limestone and dolomite.
+  - id: cite-annels-burnham-dolaucothi-1995
+    tier: 2
+    scope: site
+    title: "The Dolaucothi Gold Mines: Geology and Mining History"
+    authors: Annels, A.E. and Burnham, B.C. (eds.)
+    year: 1995
+    publisher: University of Wales, Cardiff
+    isbn: "9780905285542"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Specialist site study; geology and mining history.
+  - id: cite-rib-luentinum-4854
+    tier: 2
+    scope: site
+    title: "4854 - Pumsaint [Luentinum]"
+    authors: Roman Inscriptions of Britain
+    publisher: Roman Inscriptions of Britain Online
+    url: https://romaninscriptionsofbritain.org/place/4854
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Epigraphic record; traditional identification of Luentinum.
+  - id: cite-wakelin-blaenavon-2006
+    tier: 2
+    scope: site
+    title: Blaenavon Ironworks and World Heritage Landscape
+    authors: Wakelin, Peter
+    year: 2006
+    publisher: Cadw
+    isbn: "9781857601237"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Site study; Blaenavon ironworks.
+  - id: cite-rchs-penydarren-tramroad-2003
+    tier: 2
+    scope: site
+    title: The Penydarren Tramroad
+    authors: Railway and Canal Historical Society
+    year: 2003
+    publisher: Railway and Canal Historical Society Journal 185
+    url: https://rchs.org.uk/wp-content/uploads/2020/12/Journal-185-Jul-2003.pdf
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Specialist railway-history article.
+  - id: cite-sibly-haematites-1927
+    tier: 2
+    scope: regional
+    title: "Iron Ores (contd.): The Haematites of the Forest of Dean and South Wales"
+    authors: Sibly, T. Franklin
+    year: 1927
+    publisher: Special Reports on the Mineral Resources of Great Britain, vol. X, HMSO
+    url: https://openlibrary.org/search?q=The+Haematites+of+the+Forest+of+Dean+and+South+Wales
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Technical report; Llanharry haematite.
+  - id: cite-ggat-llanharry-ironmine
+    tier: 2
+    scope: site
+    title: Llanharry ironstone mine (GGAT HER PRN 01550m)
+    authors: Glamorgan-Gwent Archaeological Trust
+    publisher: Archwilio
+    url: https://archwilio.org.uk/her/chi3/report/page.php?watprn=GGAT01550m
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: Regional HER record; Llanharry.
+  - id: cite-richards-slate-quarrying-2007
+    tier: 2
+    scope: national
+    title: Slate Quarrying in Wales
+    authors: Richards, Alun John
+    year: 2007
+    publisher: Gwasg Carreg Gwalch
+    isbn: "9781845270261"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Specialist survey; 2nd revised edition (1st 1995).
+  - id: cite-m-williams-slate-industry
+    tier: 2
+    scope: national
+    title: The Slate Industry
+    authors: Williams, Merfyn
+    year: 1991
+    publisher: Shire Publications (Shire Album 268)
+    isbn: "9780747801245"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Short specialist introduction.
+  - id: cite-gwyn-williams-ia-nw-wales-1996
+    tier: 2
+    scope: regional
+    title: A Guide to the Industrial Archaeology of North West Wales
+    authors: Gwyn, David and Williams, Merfyn C.
+    year: 1996
+    publisher: Association for Industrial Archaeology
+    url: https://search.worldcat.org/title/35831861
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Regional industrial-archaeology gazetteer.
+  - id: cite-lindsay-penrhyn-strike-1987
+    tier: 2
+    scope: site
+    title: "The Great Strike: A History of the Penrhyn Quarry Dispute of 1900-1903"
+    authors: Lindsay, Jean
+    year: 1987
+    publisher: David & Charles
+    url: https://catalog.hathitrust.org/Record/000908276
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Specialist dispute history.
+  - id: cite-jones-before-rebecca-1973
+    tier: 2
+    scope: regional
+    title: "Before Rebecca: Popular Protests in Wales, 1793-1835"
+    authors: Jones, David J.V.
+    year: 1973
+    publisher: Allen Lane
+    isbn: "0713904623"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Regional protest history.
+  - id: cite-mclean-johnes-aberfan-2000
+    tier: 2
+    scope: national
+    title: "Aberfan: Government and Disasters"
+    authors: McLean, Iain and Johnes, Martin
+    year: 2000
+    publisher: Welsh Academic Press, Cardiff
+    isbn: "9781860570339"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Scholarly Aberfan study; replaces Wikipedia-only support.
+  - id: cite-francis-smith-fed-1980
+    tier: 2
+    scope: regional
+    title: "The Fed: A History of the South Wales Miners in the Twentieth Century"
+    authors: Francis, Hywel and Smith, Dai
+    year: 1980
+    publisher: Lawrence & Wishart
+    isbn: "0853154899"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Regional union history.
+  - id: cite-francis-history-on-our-side-2009
+    tier: 2
+    scope: regional
+    title: "History on Our Side: Wales and the 1984-85 Miners' Strike"
+    authors: Francis, Hywel
+    year: 2009
+    publisher: Iconau, Ferryside
+    isbn: "9781905762453"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Regional strike history.
+  - id: cite-swml
+    tier: 2
+    scope: regional
+    title: South Wales Miners' Library / South Wales Coalfield Collection
+    authors: Swansea University
+    publisher: Swansea University
+    url: https://www.swansea.ac.uk/library/south-wales-miners-library/
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Archive collection; oral history, banners, community records.
+  - id: cite-barrie-taff-vale-1950
+    tier: 2
+    scope: regional
+    title: The Taff Vale Railway
+    authors: Barrie, D.S.M.
+    year: 1950
+    publisher: Oakwood Press
+    isbn: "9780853610274"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Railway history; Taff Vale.
+  - id: cite-boyd-festiniog-1975
+    tier: 2
+    scope: regional
+    title: "The Festiniog Railway 1800-1974"
+    authors: Boyd, James I.C.
+    year: 1975
+    publisher: Oakwood Press
+    isbn: "085361167X"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Standard railway history; Ffestiniog.
+  - id: cite-chappell-port-cardiff-1939
+    tier: 2
+    scope: regional
+    title: History of the Port of Cardiff
+    authors: Chappell, Edgar L.
+    year: 1939
+    publisher: Priory Press
+    isbn: "189893701X"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Port history; Cardiff.
+  - id: cite-hodge-barry-2018
+    tier: 2
+    scope: regional
+    title: "Barry, Its Railway and Port: Before and After Woodham's Scrapyard"
+    authors: Hodge, John
+    year: 2018
+    publisher: Pen & Sword Transport
+    isbn: "9781526723833"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Port and railway history; Barry.
+  - id: cite-burton-trevithick-2000
+    tier: 2
+    scope: national
+    title: "Richard Trevithick: Giant of Steam"
+    authors: Burton, Anthony
+    year: 2000
+    publisher: Aurum Press
+    isbn: "1854107283"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Biography; Trevithick and Penydarren.
+  - id: cite-hadfield-canals-south-wales-1960
+    tier: 2
+    scope: regional
+    title: The Canals of South Wales and the Border
+    authors: Hadfield, Charles
+    year: 1960
+    publisher: University of Wales Press
+    isbn: "0715340271"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Canal history; Swansea Canal.
+  - id: cite-hilton-lower-swansea-1967
+    tier: 2
+    scope: regional
+    title: The Lower Swansea Valley Project
+    authors: Hilton, K.J. (ed.)
+    year: 1967
+    publisher: Longmans
+    url: https://search.worldcat.org/title/4753355
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Classic reclamation study; Lower Swansea Valley.
+  - id: cite-odnb-de-la-beche
+    tier: 2
+    scope: national
+    title: "De la Beche, Sir Henry Thomas (1796-1855), geologist"
+    authors: Secord, James A.
+    year: 2004
+    publisher: Oxford Dictionary of National Biography
+    doi: 10.1093/ref:odnb/1891
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: National biographical dictionary.
+  - id: cite-odnb-sedgwick
+    tier: 2
+    scope: national
+    title: "Sedgwick, Adam (1785-1873), geologist"
+    authors: Secord, James A.
+    year: 2004
+    publisher: Oxford Dictionary of National Biography
+    doi: 10.1093/ref:odnb/9780198614128.013.25011
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: National biographical dictionary.
+  - id: cite-odnb-murchison
+    tier: 2
+    scope: national
+    title: "Murchison, Sir Roderick Impey, baronet (1792-1871), geologist and geographer"
+    authors: Bonney, T.G., revised by Stafford, R.A.
+    year: 2004
+    publisher: Oxford Dictionary of National Biography
+    doi: 10.1093/ref:odnb/9780198614128.001.0001/odnb-9780198614128-e-19555
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: National biographical dictionary.
+  - id: cite-bgs-earthwise-murchison
+    tier: 2
+    scope: national
+    title: Geological Survey under Sir Roderick Impey Murchison, 1855-1871
+    authors: British Geological Survey
+    publisher: BGS Earthwise
+    url: https://earthwise.bgs.ac.uk/index.php?title=Geological_Survey_under_Sir_Roderick_Impey_Murchison,_1855%E2%80%931871
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Institutional history.
+  - id: cite-dib-de-la-beche
+    tier: 2
+    scope: national
+    title: "De la Beche, Henry Thomas"
+    authors: Dictionary of Irish Biography
+    publisher: Royal Irish Academy
+    url: https://www.dib.ie/biography/de-la-beche-henry-thomas-a2464
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Open biographical entry.
+  - id: cite-berrcr-parys-1960
+    tier: 2
+    scope: site
+    title: The Parys and Mona Copper Mines
+    authors: Cockshutt, E.
+    year: 1960
+    publisher: Transactions of the Anglesey Antiquarian Society & Field Club
+    url: https://openlibrary.org/search?q=The+Parys+and+Mona+Copper+Mines+Cockshutt
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Site history of Parys and Mona.
+  - id: cite-dodd-parys-1926
+    tier: 2
+    scope: site
+    title: Parys Mountain
+    authors: Dodd, A.H.
+    year: 1926
+    publisher: Transactions of the Anglesey Antiquarian Society & Field Club
+    url: https://openlibrary.org/search?q=Parys+Mountain+Dodd
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Early site history.
+  - id: cite-hall-gold-merioneth-1988
+    tier: 2
+    scope: regional
+    title: The Gold Mines of Merioneth / Gweithfeydd Aur Meirionnydd
+    authors: Hall, G.W.
+    year: 1988
+    publisher: Griffin Publications
+    url: https://openlibrary.org/search?q=The+Gold+Mines+of+Merioneth+Hall
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Regional gold-mine history; Clogau and Gwynfynydd.
+  - id: cite-hughes-cwmystwyth-1981
+    tier: 2
+    scope: site
+    title: The Cwmystwyth Mines
+    authors: Hughes, S.J.S.
+    year: 1981
+    publisher: Northern Mine Research Society, British Mining No. 17
+    url: https://openlibrary.org/search?q=The+Cwmystwyth+Mines+Hughes
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Site history; lead then zinc.
+  - id: cite-boon-cardiganshire-1993
+    tier: 2
+    scope: national
+    title: "A case-history of British bullion: Cardiganshire silver and the Feathers coinage, 1671-1731"
+    authors: Boon, G.C.
+    year: 1993
+    publisher: British Numismatic Journal 63
+    url: https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/1993_BNJ_63_7.pdf
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Corrected metadata for the former cite-bnj-1993-cardiganshire record.
+  - id: cite-morrieson-aberystwith-1913
+    tier: 2
+    scope: site
+    title: "The coinage of Aberystwith, 1637-42"
+    authors: Morrieson, H.W.
+    year: 1913
+    publisher: British Numismatic Journal 10
+    url: https://britnumsoc.org/publications/Digital%20BNJ/pdfs/1913_BNJ_10_12.pdf
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Corrected metadata for the former cite-bnj-1913-aberystwyth record.
   - id: cite-bnj-1911-aberystwyth
+    tier: 2
+    scope: site
     title: A glance inside the mint of Aberystwyth in the reign of Charles I
     authors: Symonds, H.
     year: 1911
@@ -584,19 +1290,10 @@ citations:
     url: http://britnumsoc.org/publications/Digital%20BNJ/pdfs/1911_BNJ_8_13.pdf
     licence: citation-only
     accessed: "2026-11-28"
-  - id: cite-graces-birmingham-mint
-    title: Birmingham Mint
-    publisher: Grace's Guide to British Industrial History
-    url: https://www.gracesguide.co.uk/Birmingham_Mint
-    licence: citation-only
-    accessed: "2026-11-28"
-  - id: cite-tokens-act-1817
-    title: Tokens Act 1817 (57 Geo. 3 c. 46)
-    publisher: The National Archives
-    url: https://discovery.nationalarchives.gov.uk/details/r/9479fe0c-4087-477d-a5cf-bfc0bef3a8cc
-    licence: OGL-3.0
-    accessed: "2026-11-28"
+    note: Supporting mint account.
   - id: cite-conder-catalogue-1798
+    tier: 2
+    scope: national
     title: An arrangement of provincial coins, tokens and medalets
     authors: Conder, J.
     year: 1798
@@ -604,7 +1301,10 @@ citations:
     url: https://archive.org/details/bim_eighteenth-century_an-arrangement-of-provin_condor-james_1798_1
     licence: citation-only
     accessed: "2026-11-28"
+    note: Primary catalogue of the Conder series.
   - id: cite-usgs-b1693
+    tier: 2
+    scope: national
     title: Mineral deposit models
     authors: Cox, D.P. and Singer, D.A. (eds.)
     year: 1986
@@ -612,11 +1312,628 @@ citations:
     url: https://pubs.usgs.gov/publication/b1693
     licence: citation-only
     accessed: "2026-11-28"
+    note: Deposit-model reference for prospectivity.
   - id: cite-bonham-carter-1994
+    tier: 2
+    scope: national
     title: "Geographic Information Systems for Geoscientists: Modelling with GIS"
     authors: Bonham-Carter, G.F.
     year: 1994
     publisher: Pergamon
     isbn: "978-0080418674"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Prospectivity method reference.
+  - id: cite-bgs-harlech-mrp29
+    tier: 2
+    scope: regional
+    title: Mineral exploration in the Harlech Dome, North Wales
+    authors: British Geological Survey
+    publisher: British Geological Survey Mineral Reconnaissance Programme Report 29
+    url: https://nora.nerc.ac.uk/id/eprint/11869/1/WFMR79029.pdf
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: Regional technical report; Dolgellau and Coed y Brenin.
+  - id: cite-gcr-dolgellau
+    tier: 2
+    scope: site
+    title: Dolgellau Gold-Belt
+    authors: Geological Conservation Review
+    publisher: Geological Conservation Review, Volume 36
+    url: https://geoguide.scottishgeologytrust.org/p/gcr36/gcr36_dolgellaugold
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: GCR site chapter.
+  - id: cite-gcr-halkyn
+    tier: 2
+    scope: site
+    title: Mississippi valley-type lead-zinc-fluorite and copper-dolomite associations in North-East Wales
+    authors: Geological Conservation Review
+    publisher: Geological Conservation Review, Volume 36
+    url: https://geoguide.scottishgeologytrust.org/p/gcr/gcr36/gcr36_mississippivalley
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: GCR site chapter; Halkyn MVT.
+  - id: cite-gcr-dolaucothi
+    tier: 2
+    scope: site
+    title: Dolaucothi Mine
+    authors: Geological Conservation Review
+    publisher: Geological Conservation Review, Volume 36
+    url: https://geoguide.scottishgeologytrust.org/p/gcr/gcr36/gcr36_dolaucothimine
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: GCR site chapter.
+  - id: cite-gcr-parys
+    tier: 2
+    scope: site
+    title: Parys Mountain
+    authors: Geological Conservation Review
+    publisher: Geological Conservation Review, Volume 36
+    url: https://geoguide.scottishgeologytrust.org/p/gcr/gcr36/gcr36_parysmountain
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+    note: GCR site chapter.
+  - id: cite-platten-dominy-1999
+    tier: 2
+    scope: site
+    title: Re-evaluation of quartz vein history in the Dolgellau Gold-Belt, North Wales
+    authors: Platten, I.M. and Dominy, S.C.
+    year: 1999
+    publisher: Geological Journal 34(4)
+    doi: "10.1002/(SICI)1099-1034(199911/12)34:4<369::AID-GJ832>3.0.CO;2-G"
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Peer-reviewed; Dolgellau quartz veins.
+  - id: cite-coed-y-brenin-porphyry
+    tier: 2
+    scope: site
+    title: Precious metal mineralization associated with the Coed-y-Brenin porphyry copper system, North Wales
+    authors: University of South Wales
+    publisher: University of South Wales research repository
+    url: https://pure.southwales.ac.uk/files/31495022/Jordan_Read_MRes_thesis.pdf
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Specialist thesis; Coed y Brenin.
+  - id: cite-burt-mineral-statistics-1983
+    tier: 2
+    scope: national
+    title: An introduction to the Mineral Statistics of the United Kingdom 1845-1913
+    authors: Burt, R. and Waite, P.
+    year: 1983
+    publisher: British Mining No. 23, Northern Mine Research Society
+    url: https://www.nmrs.org.uk/assets/pdf/BM23/BM23-40-58-statistics.pdf
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Corrected authors; silver-return under-recording.
+  - id: cite-crown-estate-mines-royal
+    tier: 2
+    scope: national
+    title: Commercial exploration of Mines Royal
+    authors: The Crown Estate
+    publisher: The Crown Estate
+    url: https://www.thecrownestate.co.uk/our-business/land/commercial-exploration-of-mines-royal
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Institutional record; current Mines Royal leases.
+  - id: cite-crown-estate-wales-2019
+    tier: 2
+    scope: national
+    title: The Crown Estate in Wales
+    authors: The Crown Estate
+    year: 2019
+    publisher: The Crown Estate
+    url: https://www-cd-prod.thecrownestate.co.uk/media/3187/22668_crown-estate_wales-brochure_en.pdf
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Institutional report; Wales leases and options.
+  - id: cite-aberfan-british-academy
+    tier: 2
+    scope: national
+    title: Lessons from the Aberfan disaster
+    authors: British Academy
+    publisher: British Academy Review
+    url: https://www.thebritishacademy.ac.uk/publishing/review/12/lessons-aberfan-disaster-and-its-aftermath/
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Supporting scholarly note; the Tribunal report remains the primary authority.
+  - id: cite-nerc-cwmystwyth
+    tier: 2
+    scope: regional
+    title: Cwmystwyth and Rheidol valley mining
+    authors: NERC
+    publisher: NERC / Welsh Metal Mines
+    url: https://nora.nerc.ac.uk/id/eprint/10020/1/WFMR76005.pdf
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Regional technical report.
+  - id: cite-walesher-rheidol
+    tier: 2
+    scope: site
+    title: Rheidol valley mining record
+    authors: Wales Historic Environment Record
+    publisher: Wales Historic Environment Record
+    url: http://www.walesher1974.org/her/app/php/herumd.php?group=DAT&level=3&docid=301378394
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Regional HER record.
+
+  # ------------------------------------------------------------------
+  # Tier 3 - general reference / link-out (supporting only)
+  # ------------------------------------------------------------------
+  - id: cite-source-wikidata
+    tier: 3
+    scope: national
+    title: Wikidata
+    publisher: Wikimedia Foundation
+    url: https://www.wikidata.org/
+    licence: CC0-1.0
+    source_id: wikidata
+    accessed: "2026-11-28"
+    note: Crowd-sourced metadata; not a basis for curated claims.
+  - id: cite-source-wikipedia
+    tier: 3
+    scope: national
+    title: Wikipedia
+    publisher: Wikimedia Foundation
+    url: https://en.wikipedia.org/
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+    note: Link-out and supporting only; no article text is copied.
+  - id: cite-source-commons
+    tier: 3
+    scope: national
+    title: Wikimedia Commons
+    publisher: Wikimedia Foundation
+    url: https://commons.wikimedia.org/
+    licence: per-file
+    source_id: wikimedia_commons
+    accessed: "2026-11-28"
+    note: Image provenance; per-file licence checked at build time.
+  - id: cite-geocymru-districts
+    tier: 3
+    scope: national
+    title: GeoCymru approximate mining districts
+    publisher: GeoCymru contributors
+    url: https://github.com/PatrickMockridge/geocymru
+    licence: CC-BY-4.0
+    source_id: geocymru_curated
+    accessed: "2026-11-28"
+    note: Project synthesis; structural context only, never a tier-1/2 anchor.
+  - id: cite-parys-wikipedia
+    tier: 3
+    scope: site
+    title: Parys Mountain
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Parys_Mountain
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-thomas-williams-wikipedia
+    tier: 3
+    scope: site
+    title: Thomas Williams of Llanidan
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Thomas_Williams_of_Llanidan
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-conder-token-wikipedia
+    tier: 3
+    scope: national
+    title: Conder token
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Conder_token
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-bbc-parys
+    tier: 3
+    scope: site
+    title: Copper kingdom at Parys Mountain
+    publisher: BBC Wales
+    url: https://www.bbc.co.uk/blogs/waleshistory/2012/02/copper_kingdom_parys_mountain_amlwch.html
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-welsh-gold-wikipedia
+    tier: 3
+    scope: national
+    title: Welsh gold
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Welsh_gold
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-dolaucothi-wikipedia
+    tier: 3
+    scope: site
+    title: Dolaucothi Gold Mines
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Dolaucothi_Gold_Mines
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-dolaucothi-national-trust
+    tier: 3
+    scope: site
+    title: Dolaucothi
+    publisher: National Trust
+    url: https://www.nationaltrust.org.uk/visit/wales/dolaucothi
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Visitor/closure context only.
+  - id: cite-clogau-wikipedia
+    tier: 3
+    scope: site
+    title: Clogau Gold Mine
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Clogau_Gold_Mine
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-gwynfynydd-wikipedia
+    tier: 3
+    scope: site
+    title: Gwynfynydd Gold Mine
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Gwynfynydd_Gold_Mine
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-visitwales-welsh-gold
+    tier: 3
+    scope: national
+    title: Welsh precious metal mines
+    publisher: Visit Wales
+    url: https://www.visitwales.com/en-us/things-do/attractions/underground-mining-attractions/welsh-precious-metal-mines-visit
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-cwmystwyth-wikipedia
+    tier: 3
+    scope: site
+    title: Cwmystwyth Mines
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Cwmystwyth_Mines
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-aberystwyth-castle-wikipedia
+    tier: 3
+    scope: site
+    title: Aberystwyth Castle
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Aberystwyth_Castle
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-thomas-bushell-wikipedia
+    tier: 3
+    scope: site
+    title: Thomas Bushell
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Thomas_Bushell
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-aberfan-wikipedia
+    tier: 3
+    scope: site
+    title: Aberfan disaster
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Aberfan_disaster
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-tower-wikipedia
+    tier: 3
+    scope: site
+    title: Tower Colliery
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Tower_Colliery
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-tower-bbc
+    tier: 3
+    scope: site
+    title: Coal mine closes with celebration
+    publisher: BBC News
+    url: http://news.bbc.co.uk/2/mobile/uk_news/wales/7200432.stm
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-tower-guardian
+    tier: 3
+    scope: site
+    title: When the coal finally ran out
+    publisher: The Guardian
+    url: https://www.theguardian.com/uk/2008/jan/26/mining.uknews4
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-num-wikipedia
+    tier: 3
+    scope: national
+    title: National Union of Mineworkers
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/National_Union_of_Mineworkers_(Great_Britain)
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-penrhyn-wikipedia
+    tier: 3
+    scope: site
+    title: Penrhyn Quarry
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Penrhyn_Quarry
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-dinorwic-wikipedia
+    tier: 3
+    scope: site
+    title: Dinorwic Quarry
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Dinorwic_Quarry
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-trevithick-wikipedia
+    tier: 3
+    scope: site
+    title: Richard Trevithick
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Richard_Trevithick
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-cyfarthfa-wikipedia
+    tier: 3
+    scope: site
+    title: Cyfarthfa Ironworks
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Cyfarthfa_Ironworks
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-dowlais-wikipedia
+    tier: 3
+    scope: site
+    title: Dowlais Ironworks
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Dowlais_Ironworks
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-great-orme-bbc
+    tier: 3
+    scope: site
+    title: Great Orme copper mine traded widely in Bronze Age
+    publisher: BBC News
+    url: https://www.bbc.com/news/uk-wales-50213846
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-great-orme-antiquity
+    tier: 2
+    scope: site
+    title: "Boom and bust in Bronze Age Britain: major copper production from the Great Orme mine and European trade, c. 1600-1400 BC"
+    authors: Williams, R.A. and Le Carlier de Veslud, C.
+    year: 2019
+    publisher: Antiquity 93(371)
+    url: https://doi.org/10.15184/aqy.2019.130
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Corrected metadata; Great Orme production and trade.
+  - id: cite-copa-hill
+    tier: 2
+    scope: site
+    title: "Bronze Age lead mining at Copa Hill, Cwmystwyth - fact or fantasy?"
+    authors: Mighall, T.M., Timberlake, S., Grattan, J.P. and Forsyth, S.
+    year: 2000
+    publisher: Historical Metallurgy 34(1)
+    url: https://hmsjournal.org/index.php/home/article/download/291/280
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: The paper concludes the Bronze Age target was principally copper, with minor lead.
+  - id: cite-halkyn-wikipedia
+    tier: 3
+    scope: site
+    title: Halkyn Mountain
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Halkyn_Mountain
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-minera-wikipedia
+    tier: 3
+    scope: site
+    title: Minera Lead Mines
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Minera_Lead_Mines
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-swansea-copperopolis
+    tier: 3
+    scope: regional
+    title: Copperopolis
+    publisher: Swansea Museum
+    url: https://www.swanseamuseum.co.uk/whats-on/past-exhibitions/copperopolis/
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-mines-royal-graces
+    tier: 3
+    scope: national
+    title: Mines Royal Co
+    publisher: Grace's Guide to British Industrial History
+    url: https://www.gracesguide.co.uk/Mines_Royal_Co
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-mines-royal-national-trust
+    tier: 3
+    scope: national
+    title: The Elizabethan miners
+    publisher: National Trust
+    url: https://www.nationaltrust.org.uk/borrowdale-and-derwent-water/documents/elizabethan-miners.pdf
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Borrowdale context; tangential to Welsh Mines Royal.
+  - id: cite-merthyr-rising-wikipedia
+    tier: 3
+    scope: site
+    title: Merthyr Rising
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Merthyr_Rising
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-newport-rising-wikipedia
+    tier: 3
+    scope: site
+    title: Newport Rising
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Newport_Rising
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-senghenydd-wikipedia
+    tier: 3
+    scope: site
+    title: Universal Colliery, Senghenydd
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Universal_Colliery
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-gresford-wikipedia
+    tier: 3
+    scope: site
+    title: Gresford disaster
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Gresford_disaster
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-ffestiniog-railway-wikipedia
+    tier: 3
+    scope: regional
+    title: Ffestiniog Railway
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Ffestiniog_Railway
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-taff-vale-wikipedia
+    tier: 3
+    scope: regional
+    title: Taff Vale Railway
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Taff_Vale_Railway
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-swansea-canal-wikipedia
+    tier: 3
+    scope: regional
+    title: Swansea Canal
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Swansea_Canal
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-cardiff-docks-wikipedia
+    tier: 3
+    scope: regional
+    title: Cardiff Docks
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Cardiff_Docks
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-barry-docks-wikipedia
+    tier: 3
+    scope: regional
+    title: Barry Docks
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Barry_Docks
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-vale-of-rheidol
+    tier: 3
+    scope: regional
+    title: Vale of Rheidol Railway
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Vale_of_Rheidol
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-van-railway
+    tier: 3
+    scope: regional
+    title: Van Railway
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Van_Railway
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-cambrian-railways
+    tier: 3
+    scope: regional
+    title: Cambrian Railways
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Cambrian_Railways
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-big-pit-wikipedia
+    tier: 3
+    scope: site
+    title: Big Pit National Coal Museum
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Big_Pit_National_Coal_Museum
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-gov-wales-coal-tips
+    tier: 3
+    scope: national
+    title: Find disused coal tips
+    publisher: Welsh Government
+    url: https://www.gov.wales/find-disused-coal-tips
+    licence: restricted-view-only
+    accessed: "2026-11-28"
+    note: Link-out only; restricted viewer. Never a basis for a curated claim.
+  - id: cite-bgs-history
+    tier: 3
+    scope: national
+    title: Our history
+    publisher: British Geological Survey
+    url: https://www.bgs.ac.uk/about-bgs/our-history/
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-cpr-dolgellau-2016
+    tier: 3
+    scope: regional
+    title: Competent Person's Report on the Dolgellau Gold Belt
+    publisher: Primorus Investments / Investegate
+    year: 2016
+    url: https://www.investegate.co.uk/announcement/rns/primorus-investments--prim/competent-person-s-report-on-dolgellau-gold-belt/4676166
+    licence: citation-only
+    accessed: "2026-11-28"
+    note: Company investor document; promotional, not peer-reviewed.
+  - id: cite-bbc-crown-estate-devolution
+    tier: 3
+    scope: national
+    title: Petition seeks control of Wales' Crown Estate land
+    publisher: BBC News
+    url: https://news-app.api.bbc.co.uk/news/uk-wales-60096958
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-graces-birmingham-mint
+    tier: 3
+    scope: national
+    title: Birmingham Mint
+    publisher: Grace's Guide to British Industrial History
+    url: https://www.gracesguide.co.uk/Birmingham_Mint
     licence: citation-only
     accessed: "2026-11-28"

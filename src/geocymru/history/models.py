@@ -10,6 +10,10 @@ HISTORY_KINDS = ("person", "organisation", "event", "artefact", "place")
 THEME_KINDS = ("resource", "place", "period", "thread")
 EVIDENCE_CLASSES = ("stated", "observed", "inferred", "curated")
 LINK_BASES = ("documented", "thematic", "structural")
+CITATION_TIERS = (1, 2, 3)
+CITATION_SCOPES = ("national", "regional", "site")
+CitationTier = Literal[1, 2, 3]
+CitationScope = Literal["national", "regional", "site"]
 
 PREDICATES = {
     "located_in",
@@ -41,15 +45,15 @@ class HistoricalDate(BaseModel):
     end_year: int | None = None
     start_iso: str | None = None
     end_iso: str | None = None
-    precision: Literal[
-        "day", "year", "decade", "century", "range", "circa", "unknown"
-    ] = "unknown"
+    precision: Literal["day", "year", "decade", "century", "range", "circa", "unknown"] = "unknown"
     circa: bool = False
     display: str = ""
 
 
 class Citation(BaseModel):
     id: str
+    tier: CitationTier = 3
+    scope: CitationScope = "regional"
     title: str
     authors: str = ""
     year: int | None = None

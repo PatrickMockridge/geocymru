@@ -26,7 +26,15 @@ def _read(path: Path) -> dict:
 
 def load_citations(path: Path | None = None) -> list[Citation]:
     source = path or (CONFIG_DIR / "history" / "citations.yaml")
-    return [Citation.model_validate(row) for row in _read(source).get("citations", [])]
+    rows = []
+    for raw in _read(source).get("citations", []):
+        row = dict(raw)
+        # The shared bibliography is migrating to tier/scope metadata. Keep the
+        # precious stage buildable while that curation is in progress.
+        row.setdefault("tier", 3)
+        row.setdefault("scope", "regional")
+        rows.append(Citation.model_validate(row))
+    return rows
 
 
 def load_precious_config(config_dir: Path | None = None) -> PreciousConfig:
@@ -39,6 +47,8 @@ def load_precious_config(config_dir: Path | None = None) -> PreciousConfig:
             "lenses": _read(root / "specialist_lenses.yaml").get("lenses", []),
             "production": _read(root / "production.yaml").get("entries", []),
             "indicators": _read(root / "surface_indicators.yaml").get("indicators", []),
+            "units": _read(root / "reporting_units.yaml").get("units", []),
+            "regions": _read(root / "reporting_units.yaml").get("regions", []),
             "assumptions": _read(root / "assumptions.yaml"),
         }
     )
@@ -168,6 +178,27 @@ def validate_config(
             errors.append(f"{indicator.id}: confidence outside 0..1")
         check_citations(indicator.citation_ids, indicator.id)
 
+    unit_ids = [unit.id for unit in config.units]
+    if len(unit_ids) != len(set(unit_ids)):
+        errors.append("duplicate reporting unit ids")
+    region_ids = {region.id for region in config.regions}
+    for unit in config.units:
+        if not unit.id.startswith("unit:"):
+            errors.append(f"{unit.id}: reporting unit id must start with 'unit:'")
+        if unit.parent_region not in region_ids:
+            errors.append(f"{unit.id}: unknown parent region {unit.parent_region!r}")
+        if unit.deposit_model not in models:
+            errors.append(f"{unit.id}: unknown deposit model {unit.deposit_model!r}")
+        check_citations(unit.citation_ids, unit.id)
+        boundary = unit.boundary
+        if boundary.type == "wfd_op_catch" and not boundary.name:
+            errors.append(f"{unit.id}: wfd_op_catch needs a name")
+        if boundary.type == "wfd_wb_name" and not (boundary.op_catch and boundary.name_contains):
+            errors.append(f"{unit.id}: wfd_wb_name needs op_catch and name_contains")
+        if boundary.type == "site_envelope" and not boundary.bbox:
+            errors.append(f"{unit.id}: site_envelope needs bbox")
+        if boundary.type == "polygon" and not boundary.polygon:
+            errors.append(f"{unit.id}: polygon boundary needs coordinates")
     if not config.citations:
         errors.append("no citations loaded")
     return errors

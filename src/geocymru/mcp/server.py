@@ -19,6 +19,7 @@ from shapely.geometry import Point
 from shapely.strtree import STRtree
 
 from geocymru.geo import to_bng
+from geocymru.history.quality import CITATION_ORDER_SQL
 from geocymru.settings import NORMALIZED_DIR, WAREHOUSE_DIR, WEB_DATA_DIR
 
 DB_PATH = WAREHOUSE_DIR / "geocymru.duckdb"
@@ -357,10 +358,10 @@ def history_get(entity_id: str) -> dict:
     """Return one history node with citations and its immediate relations."""
     node = _history_node_row(entity_id)
     node["citations"] = _history_rows(
-        """SELECT * FROM history_citations
+        f"""SELECT * FROM history_citations
            WHERE citation_id IN (
                SELECT unnest(citation_ids) FROM history_nodes WHERE node_id = ?
-           ) ORDER BY citation_id""",
+           ) ORDER BY {CITATION_ORDER_SQL}""",
         [entity_id],
     )
     node["outgoing"] = _history_rows(
@@ -481,12 +482,12 @@ def history_theme(theme_id: str) -> dict:
     )
     node["site_links"] = site_history_for_theme(theme_id)
     node["citations"] = _history_rows(
-        """SELECT * FROM history_citations
+        f"""SELECT * FROM history_citations
            WHERE citation_id IN (
                SELECT unnest(citation_ids) FROM history_nodes WHERE node_id = ?
                UNION
                SELECT unnest(citation_ids) FROM history_stops WHERE theme_id = ?
-           ) ORDER BY citation_id""",
+           ) ORDER BY {CITATION_ORDER_SQL}""",
         [theme_id, theme_id],
     )
     return node
@@ -530,12 +531,12 @@ def history_timeline(start_year: int, end_year: int, theme_id: str | None = None
 def history_citations(entity_id: str) -> list[dict]:
     """Citations attached to a history node or edge."""
     return _history_rows(
-        """SELECT * FROM history_citations
+        f"""SELECT * FROM history_citations
            WHERE citation_id IN (
                SELECT unnest(citation_ids) FROM history_nodes WHERE node_id = ?
                UNION
                SELECT unnest(citation_ids) FROM history_edges WHERE edge_id = ?
-           ) ORDER BY citation_id""",
+           ) ORDER BY {CITATION_ORDER_SQL}""",
         [entity_id, entity_id],
     )
 
@@ -600,209 +601,227 @@ def _precious_rows(sql: str, params: Sequence[object] | None = None) -> list[dic
 
 
 def precious_overview() -> dict:
-    """Counts, method and caveats for the gold/silver prospectivity layer."""
+    """Counts, method and caveats for the gold/silver screening and accounting layers."""
     counts = {}
     for table in (
-        "precious_provinces",
-        "precious_fairways",
-        "precious_clusters",
-        "precious_indicators",
+        "precious_reporting_units",
+        "precious_tracts",
+        "precious_grid",
         "precious_estimates",
     ):
         counts[table] = _precious_rows(f"SELECT count(*) AS n FROM {table}")[0]["n"]
     return {
         "counts": counts,
-        "method": "evidence-weighted prospectivity; Bayesian historical production",
+        "method": "geology-only screening tracts; reconciled unit production records",
         "caveats": [
-            "Prospectivity is a screening judgement, not a resource estimate.",
-            "Modelled production is historical output, not remaining resources.",
-            "80% credible intervals; prior-only rows are not measurements.",
-        ],
-        "tools": [
-            "precious_provinces",
-            "precious_province",
-            "precious_for_site",
-            "precious_estimates",
-            "precious_evidence",
-            "precious_clusters",
-            "precious_validation",
+            "Tracts are screening judgements, not resource estimates.",
+            "Production is modelled historical output, not remaining resources.",
+            "Reporting units do not carry independent totals; parent records do.",
+            "Capture is descriptive and may be marked uncalibrated.",
         ],
     }
 
 
-def precious_provinces(model: str | None = None, commodity: str | None = None) -> list[dict]:
-    """List gold/silver prospectivity provinces."""
+def precious_units(parent: str | None = None, commodity: str | None = None) -> list[dict]:
+    """List documented reporting units."""
     clauses: list[str] = []
     params: list[object] = []
-    if model:
-        clauses.append("deposit_model = ?")
-        params.append(model)
-    if commodity:
-        clauses.append("targets ILIKE ?")
-        params.append(f"%{commodity.upper()}%")
-    where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
-    return _precious_rows(
-        f"""SELECT province_id, name, deposit_model, targets, accounting_unit,
-                   n_candidate_sites, n_known_au, n_known_ag, favourability,
-                   evidence_completeness, confidence, confidence_band,
-                   reporting_bias, crown_interest, area_km2
-            FROM precious_provinces {where}
-            ORDER BY confidence DESC, name""",
-        params,
-    )
-
-
-def precious_province(province_id: str) -> dict:
-    """Full prospectivity record for one province."""
-    province_id = province_id if province_id.startswith("prov:") else f"prov:{province_id}"
-    rows = _precious_rows("SELECT * FROM precious_provinces WHERE province_id = ?", [province_id])
-    if not rows:
-        raise ValueError(f"no precious province {province_id!r}")
-    province = rows[0]
-    province["evidence"] = _precious_rows(
-        "SELECT * FROM precious_evidence WHERE province_id = ? ORDER BY weight DESC",
-        [province_id],
-    )
-    province["panel"] = _precious_rows(
-        "SELECT * FROM precious_panel WHERE province_id = ? ORDER BY vote DESC",
-        [province_id],
-    )
-    province["estimates"] = _precious_rows(
-        """SELECT * FROM precious_estimates
-           WHERE province_id = ? OR (scope = 'accounting_unit' AND accounting_unit = ?)
-           ORDER BY scope, p50_oz DESC""",
-        [province_id, province["accounting_unit"]],
-    )
-    province["clusters"] = _precious_rows(
-        "SELECT * FROM precious_clusters WHERE province_id = ?", [province_id]
-    )
-    province["indicators"] = _precious_rows(
-        "SELECT * FROM precious_indicators WHERE province_id = ?", [province_id]
-    )
-    province["fairways"] = _precious_rows(
-        "SELECT * FROM precious_fairways WHERE province_id = ?", [province_id]
-    )
-    province["known_sites"] = _precious_rows(
-        """SELECT l.site_id, s.canonical_name, l.role, l.target_commodity,
-                  l.confidence, l.note
-           FROM precious_site_links l
-           JOIN sites s USING (site_id)
-           WHERE l.province_id = ? AND l.role LIKE 'known%'
-           ORDER BY s.canonical_name""",
-        [province_id],
-    )
-    return province
-
-
-def precious_for_site(site_id: str) -> dict | None:
-    """Province link and modelled output for one site."""
-    rows = _precious_rows("""SELECT * FROM v_site_precious WHERE site_id = ?""", [site_id])
-    if not rows:
-        return None
-    row = rows[0]
-    return {
-        "site_id": row["site_id"],
-        "province_id": row["province_id"],
-        "province_name": row["province_name"],
-        "deposit_model": row["deposit_model"],
-        "role": row["role"],
-        "commodity": row["commodity"],
-        "estimate_kind": row["estimate_kind"],
-        "total_tier": row["total_tier"],
-        "recorded_oz": row["recorded_oz"],
-        "p10_oz": row["p10_oz"],
-        "p50_oz": row["p50_oz"],
-        "p90_oz": row["p90_oz"],
-        "prior_only": row["prior_only"],
-        "link_confidence": row["link_confidence"],
-    }
-
-
-def precious_estimates(
-    province_id: str | None = None,
-    commodity: str | None = None,
-    min_p50: float | None = None,
-    scope: str | None = None,
-) -> list[dict]:
-    """Modelled historical output with intervals."""
-    clauses: list[str] = []
-    params: list[object] = []
-    if province_id:
-        province_id = province_id if province_id.startswith("prov:") else f"prov:{province_id}"
-        clauses.append(
-            "(province_id = ? OR accounting_unit = "
-            "(SELECT accounting_unit FROM precious_provinces WHERE province_id = ?))"
-        )
-        params.extend([province_id, province_id])
+    if parent:
+        clauses.append("parent_region = ?")
+        params.append(parent)
     if commodity:
         clauses.append("commodity = ?")
         params.append(commodity.upper())
-    if min_p50 is not None:
-        clauses.append("p50_oz >= ?")
-        params.append(min_p50)
-    if scope:
-        if scope not in {"site", "province", "accounting_unit", "wales"}:
-            raise ValueError("scope must be site, province, accounting_unit or wales")
-        clauses.append("scope = ?")
-        params.append(scope)
     where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
     return _precious_rows(
-        f"""SELECT estimate_id, scope, site_id, province_id, accounting_unit,
-                   commodity, estimate_kind, total_tier, recorded_oz,
-                   p10_oz, p50_oz, p90_oz, mean_oz, n_draws, prior_only,
-                   anchors, source_variants, assumptions, confidence, citation_ids, basis
-            FROM precious_estimates {where}
-            ORDER BY p50_oz DESC LIMIT 1000""",
+        f"""SELECT unit_id, name, parent_region, commodity, deposit_model,
+                   boundary_source, source_feature_id, boundary_basis, priority,
+                   area_km2, citation_ids, notes
+            FROM precious_reporting_units {where}
+            ORDER BY parent_region, name""",
         params,
     )
 
 
-def precious_evidence(province_id: str) -> list[dict]:
-    """Evidence criteria and weights for one province."""
-    province_id = province_id if province_id.startswith("prov:") else f"prov:{province_id}"
+def precious_provinces(model: str | None = None, commodity: str | None = None) -> list[dict]:
+    """Compatibility alias for the documented reporting units."""
+    if model:
+        return [row for row in precious_units(commodity=commodity) if row["deposit_model"] == model]
+    return precious_units(commodity=commodity)
+
+
+def precious_unit(unit_id: str) -> dict:
+    """One reporting unit with its estimates and cited anchors."""
+    unit_id = unit_id if unit_id.startswith("unit:") else f"unit:{unit_id}"
+    rows = _precious_rows("SELECT * FROM precious_reporting_units WHERE unit_id = ?", [unit_id])
+    if not rows:
+        raise ValueError(f"no reporting unit {unit_id!r}")
+    unit = rows[0]
+    unit["estimates"] = _precious_rows(
+        """SELECT * FROM precious_estimates
+           WHERE unit_id = ? OR parent_record_id = (
+               SELECT parent_record_id FROM precious_estimates
+               WHERE unit_id = ? AND scope = 'unit' LIMIT 1
+           )
+           ORDER BY scope, p50_oz DESC""",
+        [unit_id, unit_id],
+    )
+    unit["anchors"] = _precious_rows(
+        "SELECT * FROM precious_site_anchors WHERE unit_id = ? ORDER BY recorded_oz DESC",
+        [unit_id],
+    )
+    unit["tracts"] = _precious_rows(
+        """SELECT tract_id, layer, model_id, label, area_km2, threshold,
+                  capture, area_share, lift, control_capture, calibration_status,
+                  depth_class, citation_ids
+           FROM precious_tracts
+           WHERE label ILIKE ? OR label ILIKE ?
+           ORDER BY layer, model_id, area_km2 DESC""",
+        [f"%{unit['name']}%", "%unnamed%"],
+    )
+    return unit
+
+
+def precious_province(province_id: str) -> dict:
+    """Compatibility alias for a reporting unit; legacy province ids map to units."""
+    if province_id.startswith("prov:"):
+        legacy = {
+            "prov:dolgellau-gold-belt": "unit:harlech-gold",
+            "prov:coed-y-brenin": "unit:harlech-gold",
+            "prov:harlech-dome": "unit:harlech-gold",
+            "prov:central-wales": "unit:central-wales",
+            "prov:halkyn-minera": "unit:ne-wales",
+            "prov:anglesey-parys": "unit:parys",
+            "prov:dolaucothi": "unit:dolaucothi",
+            "prov:great-orme": "unit:great-orme",
+            "prov:llangynog": "unit:llangynog",
+            "prov:llanrwst": "unit:llanrwst",
+        }
+        province_id = legacy.get(province_id, province_id)
+    return precious_unit(province_id)
+
+
+def precious_tracts(
+    layer: str | None = None,
+    model: str | None = None,
+    min_capture: float | None = None,
+) -> list[dict]:
+    """List screening tracts."""
+    clauses: list[str] = []
+    params: list[object] = []
+    if layer:
+        if layer not in {"geology", "brownfield"}:
+            raise ValueError("layer must be geology or brownfield")
+        clauses.append("layer = ?")
+        params.append(layer)
+    if model:
+        clauses.append("model_id = ?")
+        params.append(model)
+    if min_capture is not None:
+        clauses.append("capture >= ?")
+        params.append(min_capture)
+    where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
     return _precious_rows(
-        "SELECT * FROM precious_evidence WHERE province_id = ? ORDER BY weight DESC",
-        [province_id],
+        f"""SELECT tract_id, layer, model_id, label, area_km2, threshold,
+                   capture, area_share, lift, control_capture, discrimination,
+                   calibration_status, mean_score, depth_class, citation_ids
+            FROM precious_tracts {where}
+            ORDER BY layer, model_id, area_km2 DESC""",
+        params,
     )
 
 
-def precious_clusters(province_id: str | None = None) -> list[dict]:
-    """Under-recorded site clusters."""
-    if province_id:
-        province_id = province_id if province_id.startswith("prov:") else f"prov:{province_id}"
-        return _precious_rows(
-            "SELECT * FROM precious_clusters WHERE province_id = ? "
-            "ORDER BY underreporting_score DESC",
-            [province_id],
+def precious_tract(tract_id: str) -> dict:
+    rows = _precious_rows("SELECT * FROM precious_tracts WHERE tract_id = ?", [tract_id])
+    if not rows:
+        raise ValueError(f"no tract {tract_id!r}")
+    return rows[0]
+
+
+def precious_for_site(site_id: str) -> dict | None:
+    """Reporting unit and modelled output for one site."""
+    rows = _precious_rows("SELECT * FROM v_site_precious WHERE site_id = ?", [site_id])
+    if not rows:
+        return None
+    return rows[0]
+
+
+def precious_estimates(
+    unit_id: str | None = None,
+    commodity: str | None = None,
+) -> list[dict]:
+    """Reconciled production estimates by unit, parent record and unallocated residual."""
+    clauses: list[str] = []
+    params: list[object] = []
+    if unit_id:
+        unit_id = unit_id if unit_id.startswith("unit:") else f"unit:{unit_id}"
+        clauses.append(
+            "(unit_id = ? OR parent_record_id = "
+            "(SELECT parent_record_id FROM precious_estimates "
+            "WHERE unit_id = ? LIMIT 1))"
         )
+        params.extend([unit_id, unit_id])
+    if commodity:
+        clauses.append("commodity = ?")
+        params.append(commodity.upper())
+    where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
     return _precious_rows(
-        "SELECT * FROM precious_clusters ORDER BY underreporting_score DESC LIMIT 200"
+        f"""SELECT estimate_id, scope, unit_id, parent_record_id, region_id,
+                   commodity, tier, recorded_oz, p10_oz, p50_oz, p90_oz,
+                   mean_oz, n_draws, prior_only, allocation_share, unallocated,
+                   anchors, assumptions, confidence, citation_ids, basis
+            FROM precious_estimates {where}
+            ORDER BY unit_id, scope, p50_oz DESC LIMIT 1000""",
+        params,
     )
+
+
+def precious_evidence(unit_id: str) -> dict:
+    """Cited anchors, estimates and screening tracts for one reporting unit."""
+    unit = precious_unit(unit_id)
+    return {
+        "unit_id": unit_id,
+        "anchors": unit.get("anchors", []),
+        "estimates": unit.get("estimates", []),
+        "tracts": unit.get("tracts", []),
+        "notes": unit.get("notes", ""),
+    }
+
+
+def precious_clusters(unit_id: str | None = None) -> list[dict]:
+    """Compatibility placeholder; sparsity clusters are not yet published."""
+    del unit_id
+    return []
 
 
 def precious_validation() -> list[dict]:
-    """Internal coherence and anchor diagnostics."""
-    return _precious_rows("SELECT * FROM precious_validation ORDER BY accounting_unit")
+    return _precious_rows("SELECT * FROM precious_validation ORDER BY unit_id")
 
 
 def _precious_schema() -> str:
     return """# GeoCymru gold/silver prospectivity schema
 
-Node ids: prov:<slug> for provinces; pfw:/pcl:/pind: for fairways, clusters and
-indicators; pest:<scope>:<...> for estimates. Accounting units group overlapping
-provinces so the same historical gold population is counted once.
+Three separate entities:
+- unit:<slug>  non-overlapping reporting units for site assignment and shares;
+               a unit carries no independent production total.
+- tract:<...>  geology-only screening tracts, plus a separate brownfield layer.
+- rec:<slug>   documented accounting records; parent records hold totals.
 
-Scopes: site, province, accounting_unit, wales.
-estimate_kind: recorded_total, recorded_sample, grade_based, prior_only, scenario.
-total_tier: anchored, grade_based, prior_only, scenario.
-Intervals are 80% credible intervals (P10-P90). `recorded_oz` is a floor, not a
-total. `prior_only` means no cited production anchor. All outputs are screening
-estimates, not reserves, resources, grades or investment advice.
+Scopes: unit, parent_record, unallocated, scenario.
+interval: 80% credible interval (P10-P90) around modelled historical output.
+`recorded_oz` is a floor, not a total. `prior_only` means no cited production
+anchor. Au and Ag are separate ledgers and are never summed. All outputs are
+screening estimates, not reserves, resources, grades or investment advice.
 """
 
 
-def _precious_provinces_resource() -> str:
+def _precious_index_resource() -> str:
     path = WEB_DATA_DIR / "precious" / "index.json"
+    return path.read_text(encoding="utf-8") if path.exists() else "{}"
+
+
+def _precious_units_resource() -> str:
+    path = WEB_DATA_DIR / "precious" / "units.geojson"
     return path.read_text(encoding="utf-8") if path.exists() else "{}"
 
 
@@ -826,6 +845,10 @@ preceded_by, succeeded_by.
 evidence_class: stated | observed | inferred | curated.
 link_basis: documented (cited) | thematic (rule-based, inferred, confidence
 <= 0.85) | structural (district context, not a site-level historical claim).
+citation tier: 1 foundational (national surveys, statutory records, scholarly
+syntheses), 2 specialist (peer-reviewed/technical studies, catalogues), 3
+general reference (encyclopedia/news/tourism; supporting only). citation scope:
+national | regional | site. Citations are ordered tier, then scope, then year.
 Curated prose is project-authored synthesis with citations. No Wikipedia article
 text, no coal-tip geometry, and no Mindat bulk data are published.
 """
@@ -859,6 +882,10 @@ def build_server():
         commodity_summary,
         timeline,
         precious_overview,
+        precious_units,
+        precious_unit,
+        precious_tracts,
+        precious_tract,
         precious_provinces,
         precious_province,
         precious_for_site,
@@ -886,7 +913,8 @@ def build_server():
     server.resource("geocymru://history/themes")(_history_themes_resource)
     server.resource("geocymru://history/citations")(_history_citations_resource)
     server.resource("geocymru://precious/schema")(_precious_schema)
-    server.resource("geocymru://precious/provinces")(_precious_provinces_resource)
+    server.resource("geocymru://precious/units")(_precious_units_resource)
+    server.resource("geocymru://precious/provinces")(_precious_index_resource)
     server.resource("geocymru://precious/assumptions")(_precious_assumptions_resource)
     return server
 

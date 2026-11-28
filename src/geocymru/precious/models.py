@@ -79,6 +79,35 @@ class ProductionEntry(BaseModel):
     note: str = ""
 
 
+class BoundarySpec(BaseModel):
+    type: Literal["wfd_op_catch", "wfd_wb_name", "site_envelope", "polygon"]
+    name: str | None = None
+    op_catch: str | None = None
+    name_contains: list[str] = Field(default_factory=list)
+    bbox: list[float] | None = None
+    buffer_km: float = 0.0
+    commodity: str | None = None
+    polygon: list[list[float]] | None = None
+
+
+class ReportingUnitSpec(BaseModel):
+    id: str
+    name: str
+    parent_region: str
+    commodity: Literal["AU", "AG"]
+    deposit_model: str
+    priority: int = 0
+    boundary: BoundarySpec
+    citation_ids: list[str] = Field(default_factory=list)
+    notes: str = ""
+
+
+class RegionSpec(BaseModel):
+    id: str
+    name: str
+    citation_ids: list[str] = Field(default_factory=list)
+
+
 class SurfaceIndicator(BaseModel):
     id: str
     province_id: str
@@ -144,4 +173,6 @@ class PreciousConfig(BaseModel):
     lenses: list[LensSpec] = Field(default_factory=list)
     production: list[ProductionEntry] = Field(default_factory=list)
     indicators: list[SurfaceIndicator] = Field(default_factory=list)
+    units: list[ReportingUnitSpec] = Field(default_factory=list)
+    regions: list[RegionSpec] = Field(default_factory=list)
     assumptions: Assumptions

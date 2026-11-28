@@ -1,74 +1,78 @@
 import { describe, expect, it } from 'vitest';
 import {
-  documentedFirst,
-  neighbours,
-  themeSlug,
-  type HistoryGraph,
-  type SiteHistoryRow,
+  citationScopeLabel,
+  groupCitations,
+  sortCitations,
+  type Citation,
 } from './history';
 
-const graph: HistoryGraph = {
-  generated_at: '',
-  nodes: [
-    { id: 'hist:theme:coal', kind: 'theme', label: 'Coal', evidence_class: 'curated' },
-    { id: 'hist:person:mabon', kind: 'person', label: 'Mabon', evidence_class: 'curated' },
-    { id: 'wls:tower', kind: 'site', label: 'Tower', evidence_class: 'stated' },
-  ],
-  edges: [
-    {
-      id: 'edge:1',
-      subject: 'wls:tower',
-      predicate: 'in_theme',
-      object: 'hist:theme:coal',
-      evidence_class: 'curated',
-      link_basis: 'documented',
-    },
-    {
-      id: 'edge:2',
-      subject: 'hist:person:mabon',
-      predicate: 'associated_with',
-      object: 'wls:tower',
-      evidence_class: 'curated',
-      link_basis: 'documented',
-    },
-  ],
-};
-
-function row(overrides: Partial<SiteHistoryRow>): SiteHistoryRow {
+function citation(
+  citation_id: string,
+  tier: 1 | 2 | 3 | undefined,
+  scope: 'national' | 'regional' | 'site' | undefined,
+  year: number | null = null,
+): Citation {
   return {
-    site_id: 'wls:tower',
-    theme_id: '',
-    entity_id: '',
-    relation: 'in_theme',
-    evidence_class: 'curated',
-    link_basis: 'thematic',
-    confidence: 0.6,
-    basis: '',
-    citation_ids: [],
-    source_id: 'geocymru_curated',
+    citation_id,
+    tier,
+    scope,
+    title: citation_id,
+    authors: '',
+    year,
+    publisher: '',
+    url: '',
+    doi: '',
+    isbn: '',
+    licence: '',
+    licence_url: '',
+    source_id: '',
+    accessed: '',
+    quote: '',
     note: '',
-    ...overrides,
   };
 }
 
-describe('history helpers', () => {
-  it('filters neighbours by predicate and direction', () => {
-    expect(neighbours(graph, 'wls:tower')).toHaveLength(2);
-    expect(neighbours(graph, 'wls:tower', 'in_theme')).toHaveLength(1);
-    expect(neighbours(graph, 'hist:theme:coal', undefined, 'in')).toHaveLength(1);
-    expect(neighbours(graph, 'hist:theme:coal', undefined, 'out')).toHaveLength(0);
-  });
-
-  it('sorts documented links before thematic links', () => {
-    const rows = [
-      row({ link_basis: 'thematic', confidence: 0.8 }),
-      row({ link_basis: 'documented', confidence: 0.9 }),
+describe('citation ordering', () => {
+  it('sorts by tier, then broad-to-specific scope, then year', () => {
+    const citations = [
+      citation('general', 3, 'national', 1990),
+      citation('site-specialist', 2, 'site', 2000),
+      citation('national-foundational', 1, 'national', 2010),
+      citation('regional-foundational', 1, 'regional', 2001),
+      citation('regional-specialist', 2, 'regional', 1999),
     ];
-    expect(documentedFirst(rows)[0].link_basis).toBe('documented');
+    expect(sortCitations(citations).map((item) => item.citation_id)).toEqual([
+      'national-foundational',
+      'regional-foundational',
+      'regional-specialist',
+      'site-specialist',
+      'general',
+    ]);
   });
 
-  it('uses the theme slug in the published path', () => {
-    expect(themeSlug('hist:theme:coal')).toBe('coal');
-    expect(themeSlug('coal')).toBe('coal');
+  it('groups into tier headings with general reference last', () => {
+    const groups = groupCitations([
+      citation('general', 3, 'national'),
+      citation('foundational', 1, 'national'),
+      citation('specialist', 2, 'regional'),
+    ]);
+    expect(groups.map((group) => group.heading)).toEqual([
+      'Foundational sources',
+      'Specialist studies',
+      'General reference',
+    ]);
+  });
+
+  it('treats a missing tier as general reference', () => {
+    const groups = groupCitations([citation('legacy', undefined, undefined)]);
+    expect(groups).toHaveLength(1);
+    expect(groups[0].tier).toBe(3);
+  });
+
+  it('labels scopes for display', () => {
+    expect(citationScopeLabel('national')).toBe('National');
+    expect(citationScopeLabel('regional')).toBe('Regional');
+    expect(citationScopeLabel('site')).toBe('Site');
+    expect(citationScopeLabel(undefined)).toBe('National');
   });
 });

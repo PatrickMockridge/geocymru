@@ -20,6 +20,7 @@ def ingest(source: str = typer.Option("all", help="source id or 'all'"), force: 
         "minescan": partial(datamapwales.fetch_layer, "minescan"),
         "metal_mines": partial(datamapwales.fetch_layer, "metal_mines"),
         "wikidata": wikidata.fetch_wikidata,
+        "wfd_catchments": partial(datamapwales.fetch_layer, "wfd_catchments"),
     }
     targets = fetchers if source == "all" else {source: fetchers[source]}
     for name, fetch in targets.items():
@@ -100,6 +101,14 @@ def designations(force: bool = False):
     counts = normalize_designations(force=force)
     for name, count in counts.items():
         console.print(f"[green]{name}[/green]: {count} features")
+
+
+@app.command()
+def catchments(force: bool = False):
+    """Normalise the NRW WFD river catchments used as valley reporting units."""
+    from geocymru.normalize.catchments import normalize_catchments
+
+    console.print(f"[green]catchments[/green]: {normalize_catchments(force=force)} records")
 
 
 @app.command()

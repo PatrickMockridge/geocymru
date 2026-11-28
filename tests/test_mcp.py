@@ -8,7 +8,6 @@ from geocymru.mcp.server import (
     history_themes,
     precious_clusters,
     precious_estimates,
-    precious_evidence,
     precious_for_site,
     precious_overview,
     precious_province,
@@ -58,18 +57,16 @@ def test_precious_tools_when_warehouse_is_built():
     if not DB_PATH.exists():
         pytest.skip("precious warehouse not built")
     overview = precious_overview()
-    assert overview["counts"]["precious_provinces"] >= 13
-    provinces = precious_provinces()
-    assert len(provinces) >= 13
-    province = precious_province("prov:dolgellau-gold-belt")
-    assert province["evidence"]
-    assert province["panel"]
-    assert province["estimates"]
+    assert overview["counts"]["precious_reporting_units"] >= 13
+    units = precious_provinces()
+    assert len(units) >= 13
+    unit = precious_province("unit:harlech-gold")
+    assert unit["estimates"]
+    assert unit["anchors"]
     site = precious_for_site("wls:clogau-0a01f8")
-    assert site and site["province_id"] == "prov:dolgellau-gold-belt"
-    rows = precious_estimates(province_id="prov:central-wales", commodity="AG")
+    assert site and site["unit_id"] == "unit:harlech-gold"
+    rows = precious_estimates(unit_id="unit:central-wales", commodity="AG")
     assert rows
     assert all(row["p10_oz"] <= row["p50_oz"] <= row["p90_oz"] for row in rows)
-    assert precious_evidence("prov:central-wales")
-    assert precious_clusters("prov:halkyn-minera") is not None
+    assert isinstance(precious_clusters("unit:ne-wales"), list)
     assert precious_validation()

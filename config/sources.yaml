@@ -65,6 +65,24 @@ sources:
       SPOIL, HEAP, INCLINE, LEAT, TRAM, ENGINE, WATER WHEEL, HUSH.
     last_verified: 2026-11-28
 
+  wfd_catchments:
+    name: WFD River Waterbody Catchments Cycle 3
+    publisher: Natural Resources Wales
+    lane: open
+    ingest_allowed: true
+    publication_allowed: true
+    required: false
+    capabilities: [river_catchments, reporting_units]
+    type_name: geonode:nrw_wfd_river_waterbody_catchments_c3_baseline_classification
+    url: https://datamap.gov.wales/geoserver/ows
+    attribution: Natural Resources Wales / Welsh Government
+    licence: OGL-3.0
+    licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    notes: >
+      Polygon catchment boundaries used only as reporting-unit boundaries for
+      valley production units; not a geological or mining-district claim.
+    last_verified: 2026-11-28
+
   wikidata:
     name: Wikidata
     publisher: Wikimedia Foundation

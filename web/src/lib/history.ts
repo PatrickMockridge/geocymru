@@ -119,8 +119,61 @@ export interface HistorySiteLink {
   citation_ids: string[];
 }
 
+export type CitationTier = 1 | 2 | 3;
+export type CitationScope = 'national' | 'regional' | 'site';
+
+export const CITATION_TIER_HEADINGS: Record<CitationTier, string> = {
+  1: 'Foundational sources',
+  2: 'Specialist studies',
+  3: 'General reference',
+};
+
+const SCOPE_RANK: Record<CitationScope, number> = {
+  national: 0,
+  regional: 1,
+  site: 2,
+};
+
+export function citationScopeLabel(scope: CitationScope | undefined): string {
+  if (scope === 'regional') return 'Regional';
+  if (scope === 'site') return 'Site';
+  return 'National';
+}
+
+export function citationSortKey(citation: Citation): [number, number, number, string] {
+  const tier = citation.tier ?? 3;
+  const scope = citation.scope ?? 'national';
+  return [tier, SCOPE_RANK[scope], citation.year ?? 9999, citation.citation_id];
+}
+
+export function sortCitations(citations: Citation[]): Citation[] {
+  return [...citations].sort((left, right) => {
+    const a = citationSortKey(left);
+    const b = citationSortKey(right);
+    if (a[0] !== b[0]) return a[0] - b[0];
+    if (a[1] !== b[1]) return a[1] - b[1];
+    if (a[2] !== b[2]) return a[2] - b[2];
+    return a[3].localeCompare(b[3]);
+  });
+}
+
+export function groupCitations(
+  citations: Citation[],
+): { tier: CitationTier; heading: string; citations: Citation[] }[] {
+  const sorted = sortCitations(citations);
+  return ([1, 2, 3] as CitationTier[])
+    .map((tier) => ({
+      tier,
+      heading: CITATION_TIER_HEADINGS[tier],
+      citations: sorted.filter((citation) => (citation.tier ?? 3) === tier),
+    }))
+    .filter((group) => group.citations.length > 0);
+}
+
 export interface Citation {
   citation_id: string;
+  tier?: CitationTier;
+  scope?: CitationScope;
   title: string;
   authors: string;
   year: number | null;

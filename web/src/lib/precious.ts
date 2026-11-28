@@ -1,36 +1,34 @@
-export interface PreciousProvinceIndex {
+export interface PreciousUnit {
   id: string;
   name: string;
+  parent_region: string;
+  region_name: string;
+  commodity: string;
   deposit_model: string;
-  targets: string;
-  accounting_unit: string;
-  confidence: number;
-  confidence_band: string;
-  favourability: number;
-  evidence_completeness: number;
-  n_candidate_sites: number;
-  n_known_au: number;
-  n_known_ag: number;
-  reporting_bias: string;
-  crown_interest: boolean;
-  p10_oz: number | null;
+  boundary_source: string;
+  boundary_basis: string;
+  area_km2: number;
+  recorded_oz: number | null;
   p50_oz: number | null;
   p90_oz: number | null;
-  recorded_oz: number | null;
-  total_tier: string | null;
   prior_only: boolean | null;
+  citation_ids?: string;
+}
+
+export interface PreciousRegion {
+  region_id: string;
+  name: string;
+  citation_ids: string;
 }
 
 export interface PreciousEstimate {
   estimate_id: string;
-  scope: 'site' | 'province' | 'accounting_unit' | 'wales';
-  site_id: string;
-  province_id: string;
-  accounting_unit: string;
+  scope: 'unit' | 'parent_record' | 'unallocated' | 'scenario';
+  unit_id: string;
+  parent_record_id: string;
+  region_id: string;
   commodity: string;
-  unit: string;
-  estimate_kind: string;
-  total_tier: string;
+  tier: string;
   recorded_oz: number;
   p10_oz: number;
   p50_oz: number;
@@ -39,160 +37,85 @@ export interface PreciousEstimate {
   n_draws: number;
   method: string;
   prior_only: boolean;
+  allocation_share: number;
+  unallocated: boolean;
   anchors: number;
-  source_variants: string;
+  source_variants?: string;
   assumptions: string;
   confidence: number;
   citation_ids: string;
   basis: string;
 }
 
-export interface PreciousEvidence {
-  evidence_id: string;
-  province_id: string;
-  criterion: string;
-  layer: string;
-  value: number;
-  value_text: string;
-  present: boolean;
-  weight: number;
-  contribution: number;
-  known: boolean;
-  resolution: string;
-  source_id: string;
-  citation_ids: string;
-  note: string;
-  basis: string;
-}
-
-export interface PreciousPanelVote {
-  province_id: string;
-  lens_id: string;
-  lens_name: string;
-  deposit_model: string;
-  vote: number;
-  confidence: number;
-  rationale: string;
-  citation_ids: string;
-  dissent: string;
-}
-
-export interface PreciousCluster {
-  cluster_id: string;
-  province_id: string;
-  name: string;
-  n_sites: number;
-  n_small: number;
-  n_recorded: number;
-  recorded_fraction: number;
-  data_completeness: number;
-  cluster_sparsity: number;
-  underreporting_score: number;
-  confidence: number;
-  citation_ids: string;
-  geom_wkt: string;
-}
-
-export interface PreciousIndicator {
-  indicator_id: string;
-  province_id: string;
-  kind: string;
-  name: string;
-  description: string;
-  lon: number;
-  lat: number;
-  evidence_class: string;
-  confidence: number;
-  resolution: string;
-  source_id: string;
-  citation_ids: string;
-  basis: string;
-}
-
-export interface PreciousFairway {
-  fairway_id: string;
-  province_id: string;
-  name: string;
-  confidence: number;
-  confidence_band: string;
-  favourability: number;
-  depth_class: string;
-  area_km2: number;
-  n_known_sites: number;
-  citation_ids: string;
-  geom_wkt: string;
-}
-
-export interface PreciousKnownSite {
+export interface PreciousAnchor {
   site_id: string;
-  province_id: string;
-  role: string;
-  target_commodity: string;
-  confidence: number;
-  note: string;
-  name: string;
-  lat: number | null;
-  lon: number | null;
+  unit_id: string;
+  parent_record_id: string;
+  commodity: string;
+  recorded_oz: number;
+  period_start: number | null;
+  period_end: number | null;
+  quality: string;
+  citation_ids: string;
 }
 
-export interface PreciousDetail {
-  province: PreciousProvinceIndex & {
-    district_ids: string;
-    host_periods: string;
-    host_lithologies: string;
-    n_clusters: number;
-    area_km2: number;
-    citation_ids: string;
-    basis: string;
-    method: string;
-  };
+export interface PreciousTract {
+  tract_id: string;
+  layer: 'geology' | 'brownfield';
+  model_id: string;
+  label: string;
+  area_km2: number;
+  threshold: number;
+  capture: number;
+  area_share: number;
+  lift: number;
+  control_capture: number;
+  discrimination: string;
+  calibration_status: string;
+  mean_score: number;
+  depth_class: string;
+  citation_ids: string;
+  geom_wkt?: string;
+}
+
+export interface PreciousUnitDetail {
+  unit: PreciousUnit;
+  region: PreciousRegion;
   estimates: PreciousEstimate[];
-  site_estimates: PreciousEstimate[];
-  known_sites: PreciousKnownSite[];
-  evidence: PreciousEvidence[];
-  panel: PreciousPanelVote[];
-  clusters: PreciousCluster[];
-  indicators: PreciousIndicator[];
-  fairways: PreciousFairway[];
+  anchors: PreciousAnchor[];
+  tracts: PreciousTract[];
 }
 
 export interface PreciousIndex {
   generated_at: string;
-  provinces: PreciousProvinceIndex[];
+  method: string;
+  regions: PreciousRegion[];
+  units: PreciousUnit[];
   counts: {
-    provinces: number;
-    fairways: number;
-    clusters: number;
-    indicators: number;
-    candidate_sites: number;
-    known_sites: number;
+    regions: number;
+    units: number;
+    tracts: number;
+    grid_cells: number;
+    site_links: number;
+    anchors: number;
     estimates: number;
   };
-  wales_totals: {
-    tier: string;
-    p10_oz: number;
-    p50_oz: number;
-    p90_oz: number;
-    recorded_oz: number;
-    prior_only: boolean;
-  }[];
   caveats: string[];
 }
 
 export interface PreciousSiteEstimate {
   site_id: string;
   name: string;
-  province_id: string;
-  role: string;
+  unit_id: string;
+  unit_name: string;
+  parent_region: string;
   commodity: string;
-  estimate_kind: string;
-  total_tier: string;
+  tier: string;
   recorded_oz: number;
-  p10_oz: number;
-  p50_oz: number;
-  p90_oz: number;
-  prior_only: boolean;
-  confidence: number;
+  unit_p10_oz: number | null;
+  unit_p50_oz: number | null;
+  unit_p90_oz: number | null;
+  prior_only: boolean | null;
 }
 
 export interface PreciousCitation {
@@ -210,8 +133,29 @@ let indexPromise: Promise<PreciousIndex | null> | null = null;
 let sitesPromise: Promise<Map<string, PreciousSiteEstimate>> | null = null;
 let citationsPromise: Promise<PreciousCitation[]> | null = null;
 
+const LEGACY_UNITS: Record<string, string> = {
+  'prov:dolgellau-gold-belt': 'unit:harlech-gold',
+  'prov:coed-y-brenin': 'unit:harlech-gold',
+  'prov:harlech-dome': 'unit:harlech-gold',
+  'prov:central-wales': 'unit:central-wales',
+  'prov:halkyn-minera': 'unit:ne-wales',
+  'prov:anglesey-parys': 'unit:parys',
+  'prov:dolaucothi': 'unit:dolaucothi',
+  'prov:great-orme': 'unit:great-orme',
+  'prov:llangynog': 'unit:llangynog',
+  'prov:llanrwst': 'unit:llanrwst',
+};
+
+export function normalizeUnitId(id: string): string {
+  return LEGACY_UNITS[id] ?? id;
+}
+
+export function unitSlug(id: string): string {
+  return normalizeUnitId(id).replace(/^unit:/, '');
+}
+
 export function preciousSlug(id: string): string {
-  return id.replace(/^prov:/, '');
+  return unitSlug(id);
 }
 
 export function loadPreciousIndex(base: string): Promise<PreciousIndex | null> {
@@ -221,10 +165,10 @@ export function loadPreciousIndex(base: string): Promise<PreciousIndex | null> {
   return indexPromise;
 }
 
-export function loadPreciousDetail(base: string, id: string): Promise<PreciousDetail> {
-  return fetch(`${base}data/precious/provinces/${preciousSlug(id)}.json`).then((response) => {
-    if (!response.ok) throw new Error('precious province not found');
-    return response.json() as Promise<PreciousDetail>;
+export function loadPreciousUnit(base: string, id: string): Promise<PreciousUnitDetail> {
+  return fetch(`${base}data/precious/units/${unitSlug(id)}.json`).then((response) => {
+    if (!response.ok) throw new Error('precious unit not found');
+    return response.json() as Promise<PreciousUnitDetail>;
   });
 }
 
@@ -250,6 +194,17 @@ export function loadPreciousCitations(base: string): Promise<PreciousCitation[]>
     .then((response) => (response.ok ? response.json() : []))
     .catch(() => []);
   return citationsPromise;
+}
+
+export function loadPreciousTracts(base: string): Promise<PreciousTract[]> {
+  return fetch(`${base}data/precious/tracts.geojson`)
+    .then((response) => (response.ok ? response.json() : { features: [] }))
+    .then((payload: { features?: { properties?: PreciousTract }[] }) =>
+      (payload.features ?? [])
+        .map((feature) => feature.properties)
+        .filter((value): value is PreciousTract => Boolean(value?.tract_id)),
+    )
+    .catch(() => []);
 }
 
 export function formatOz(value: number | null | undefined): string {

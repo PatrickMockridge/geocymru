@@ -167,6 +167,21 @@ records, then a unique exact name within a district. There is no fuzzy matching.
 The graph does not republish Wikipedia article text; Wikipedia is a citation and
 link-out. Commons images are hotlinked with per-file licence and attribution.
 
+Citations are tiered: tier 1 foundational (national surveys, statutory/inquiry
+records, scholarly syntheses, official heritage records), tier 2 specialist
+(peer-reviewed/technical studies, catalogues), tier 3 general reference
+(encyclopedia/news/tourism; supporting only). Every curated theme, entity,
+relation, stop, site link and rule must cite a tier-1/2 source; every theme
+needs a national or regional tier-1 anchor. Structural district context,
+generated commodity provenance and image metadata are exempt. The validator
+enforces this and writes `reports/history_source_quality.csv`. See
+`docs/history-sources.md` for the evaluation and foundational corpus.
+
+History navigation is knowledge-first. Selecting a theme, stop, entity, site or
+precious unit changes the panel but does not move the map or select a region.
+An explicit **Show on map** or **Locate** action is the only thing that flies
+the map and draws a focus overlay.
+
 ## Gold and silver prospectivity
 
 `geocymru precious` builds interpretive provinces and confidence fairways from

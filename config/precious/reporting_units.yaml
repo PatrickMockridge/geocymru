@@ -1,0 +1,223 @@
+# Non-overlapping reporting units used for site assignment and production shares.
+# These are NOT screening tracts and NOT geological boundaries.
+#
+# Boundary sources:
+#   wfd_op_catch   - NRW WFD operational catchment name (management unit)
+#   wfd_wb_name    - WFD waterbody catchments within an operational catchment
+#   site_envelope  - convex hull of documented sites in a bbox, buffered
+#   polygon        - curated published/approximate district polygon
+#
+# priority resolves overlaps: higher priority wins. Every site gets at most one
+# primary reporting unit. See docs/precious-metals.md.
+units:
+  - id: unit:rheidol-valley
+    name: Rheidol Valley
+    parent_region: central-wales
+    commodity: AG
+    deposit_model: polymetallic_vein_ag_au
+    priority: 30
+    boundary:
+      type: wfd_op_catch
+      name: Rheidol and Clarach
+    citation_ids: [cite-gcr-v36-wales, cite-walesher-rheidol, cite-bick-mid-wales]
+    notes: >
+      WFD operational catchment "Rheidol and Clarach", excluding the Melindwr
+      sub-catchments assigned to Goginan. A management catchment, not a mining
+      claim; the Rheidol valley mines and Aberystwyth harbour/mint are the
+      historical context.
+
+  - id: unit:goginan-melindwr
+    name: Goginan and Melindwr
+    parent_region: central-wales
+    commodity: AG
+    deposit_model: polymetallic_vein_ag_au
+    priority: 35
+    boundary:
+      type: wfd_wb_name
+      op_catch: Rheidol and Clarach
+      name_contains: [Melindwr]
+    citation_ids: [cite-gcr-v36-wales, cite-bick-mid-wales]
+    notes: >
+      Silver-rich Melindwr/Goginan band between Talybont and Goginan. WFD
+      waterbody catchments named Melindwr within the Rheidol operational
+      catchment.
+
+  - id: unit:ystwyth-valley
+    name: Ystwyth Valley
+    parent_region: central-wales
+    commodity: AG
+    deposit_model: polymetallic_vein_ag_au
+    priority: 30
+    boundary:
+      type: wfd_op_catch
+      name: Ystwth
+    citation_ids: [cite-gcr-v36-wales, cite-bgs-or1014, cite-bick-mid-wales]
+    notes: >
+      WFD operational catchment "Ystwth" (NRW spelling). Cwmystwyth, Copa Hill,
+      Esgairmwyn, Logaulas, Frongoch and Grogwynion are the principal mines.
+
+  - id: unit:dylife
+    name: Dylife and Dyfngwm
+    parent_region: central-wales
+    commodity: AG
+    deposit_model: polymetallic_vein_ag_au
+    priority: 32
+    boundary:
+      type: site_envelope
+      bbox: [-3.72, 52.50, -3.64, 52.56]
+      buffer_km: 2.0
+    citation_ids: [cite-gcr-v36-wales, cite-bick-mid-wales]
+    notes: Documented Dylife/Dyfngwm mine envelope, upland west Montgomeryshire.
+
+  - id: unit:van-llanidloes
+    name: Van and Llanidloes
+    parent_region: central-wales
+    commodity: AG
+    deposit_model: polymetallic_vein_ag_au
+    priority: 32
+    boundary:
+      type: site_envelope
+      bbox: [-3.72, 52.40, -3.48, 52.52]
+      buffer_km: 2.0
+    citation_ids: [cite-gcr-v36-wales, cite-bick-mid-wales]
+    notes: Van inlier and Llanidloes mines; Van was the largest producer.
+
+  - id: unit:nantymwyn
+    name: Nantymwyn
+    parent_region: central-wales
+    commodity: AG
+    deposit_model: polymetallic_vein_ag_au
+    priority: 34
+    boundary:
+      type: site_envelope
+      bbox: [-3.85, 52.04, -3.60, 52.16]
+      buffer_km: 2.0
+    citation_ids: [cite-gcr-v36-wales, cite-bick-mid-wales]
+    notes: Southern Central Wales outlier near Rhandirmwyn/Llandovery.
+
+  - id: unit:harlech-gold
+    name: Harlech Dome Gold
+    parent_region: harlech-dome
+    commodity: AU
+    deposit_model: orogenic_gold
+    priority: 40
+    boundary:
+      type: site_envelope
+      bbox: [-4.12, 52.68, -3.68, 52.95]
+      buffer_km: 2.0
+      commodity: AU
+    citation_ids: [cite-gcr-dolgellau, cite-bgs-harlech-mrp29, cite-platten-dominy-1999]
+    notes: >
+      Single gold accounting unit for the Dolgellau/Harlech/Mawddach population.
+      Sub-areas Clogau/Bontddu and Gwynfynydd/Mawddach are labels, not separate
+      totals. Coed y Brenin is a separate porphyry/epithermal system inside the
+      same population.
+
+  - id: unit:ne-wales
+    name: North-East Wales Orefield
+    parent_region: north-east-wales
+    commodity: AG
+    deposit_model: mvt_pb_zn_ag
+    priority: 40
+    boundary:
+      type: site_envelope
+      bbox: [-3.42, 52.95, -2.90, 53.32]
+      buffer_km: 2.0
+    citation_ids: [cite-gcr-halkyn, cite-bgs-or1014]
+    notes: >
+      One orefield accounting unit. Halkyn Mountain and Minera are blocks either
+      side of the Llanelidan Fault; the 1.9 Mt lead-concentrate figure is for the
+      orefield, not each block.
+
+  - id: unit:parys
+    name: Parys Mountain
+    parent_region: anglesey
+    commodity: AG
+    deposit_model: vms_cu_pb_zn_ag
+    priority: 45
+    boundary:
+      type: site_envelope
+      bbox: [-4.40, 53.34, -4.27, 53.43]
+      buffer_km: 1.0
+    citation_ids: [cite-gcr-parys]
+    notes: Parys/Mona VMS hill; silver is prior-only, not a recorded total.
+
+  - id: unit:great-orme
+    name: Great Orme
+    parent_region: north-wales-coast
+    commodity: AG
+    deposit_model: carbonate_hosted_cu_ag
+    priority: 45
+    boundary:
+      type: site_envelope
+      bbox: [-3.90, 53.31, -3.81, 53.37]
+      buffer_km: 1.0
+    citation_ids: [cite-gcr-v36-wales]
+    notes: Dolomite-hosted copper; silver only as a trace; prior-only.
+
+  - id: unit:dolaucothi
+    name: Dolaucothi
+    parent_region: west-wales
+    commodity: AU
+    deposit_model: stratabound_au_as
+    priority: 45
+    boundary:
+      type: site_envelope
+      bbox: [-4.00, 52.01, -3.89, 52.08]
+      buffer_km: 1.0
+    citation_ids: [cite-gcr-dolaucothi]
+    notes: Roman/later gold complex; published as scenarios, not a single total.
+
+  - id: unit:llangynog
+    name: Llangynog
+    parent_region: berwyn
+    commodity: AG
+    deposit_model: polymetallic_vein_ag_au
+    priority: 45
+    boundary:
+      type: site_envelope
+      bbox: [-3.47, 52.78, -3.38, 52.85]
+      buffer_km: 2.0
+    citation_ids: [cite-gcr-v36-wales]
+    notes: Berwyn/Tanat silver-lead field; not Central Wales.
+
+  - id: unit:llanrwst
+    name: Llanrwst and Gwydir
+    parent_region: snowdonia
+    commodity: AG
+    deposit_model: polymetallic_vein_ag_au
+    priority: 45
+    boundary:
+      type: site_envelope
+      bbox: [-3.88, 53.08, -3.75, 53.16]
+      buffer_km: 2.0
+    citation_ids: [cite-gcr-v36-wales]
+    notes: Conwy/Gwydir lead-zinc field in Snowdonia; not Central Wales.
+
+# Parent regions group units for display and historical context. They carry no
+# independent production total.
+regions:
+  - id: central-wales
+    name: Central Wales Orefield
+    citation_ids: [cite-gcr-v36-wales, cite-bgs-or1014]
+  - id: harlech-dome
+    name: Harlech Dome
+    citation_ids: [cite-gcr-dolgellau, cite-bgs-harlech-mrp29]
+  - id: north-east-wales
+    name: North-East Wales Orefield
+    citation_ids: [cite-gcr-halkyn]
+  - id: anglesey
+    name: Anglesey
+    citation_ids: [cite-gcr-parys]
+  - id: snowdonia
+    name: Snowdonia
+    citation_ids: [cite-gcr-v36-wales]
+  - id: berwyn
+    name: Berwyn and Tanat
+    citation_ids: [cite-gcr-v36-wales]
+  - id: north-wales-coast
+    name: North Wales coast
+    citation_ids: [cite-gcr-v36-wales]
+  - id: west-wales
+    name: West Wales
+    citation_ids: [cite-gcr-v36-wales]

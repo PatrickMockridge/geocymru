@@ -8,6 +8,7 @@ import {
   type HistoryEdge,
   type HistoryGraph,
 } from '../lib/history';
+import { CitationList } from './CitationList';
 import { EvidenceBadge } from './EvidenceBadge';
 
 interface EntityPanelProps {
@@ -15,6 +16,7 @@ interface EntityPanelProps {
   base: string;
   onClose: () => void;
   onOpenSite: (siteId: string) => void;
+  onLocateSite: (siteId: string) => void;
   onOpenTheme: (themeId: string) => void;
   onOpenEntity: (entityId: string) => void;
 }
@@ -24,6 +26,7 @@ export function EntityPanel({
   base,
   onClose,
   onOpenSite,
+  onLocateSite,
   onOpenTheme,
   onOpenEntity,
 }: EntityPanelProps) {
@@ -176,6 +179,14 @@ export function EntityPanel({
                           {neighbour?.label ?? neighbourId}
                         </button>
                         {neighbour && <small>{neighbour.kind}</small>}
+                        {neighbour?.kind === 'site' && (
+                          <button
+                            className="link-button locate-button"
+                            onClick={() => onLocateSite(neighbourId)}
+                          >
+                            Locate
+                          </button>
+                        )}
                         <EvidenceBadge
                           kind={
                             edge.evidence_class === 'inferred'
@@ -199,20 +210,7 @@ export function EntityPanel({
           {nodeCitations.length > 0 && (
             <div className="model-section">
               <h3>Citations</h3>
-              <ul className="citation-list">
-                {nodeCitations.map((citation) => (
-                  <li key={citation.citation_id}>
-                    {citation.url ? (
-                      <a href={citation.url} target="_blank" rel="noreferrer">
-                        {citation.title}
-                      </a>
-                    ) : (
-                      <span>{citation.title}</span>
-                    )}
-                    <small>{[citation.publisher, citation.year].filter(Boolean).join(', ')}</small>
-                  </li>
-                ))}
-              </ul>
+              <CitationList citations={nodeCitations} />
             </div>
           )}
         </>

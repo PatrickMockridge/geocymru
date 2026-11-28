@@ -9,17 +9,20 @@ import { PreciousPanel } from './components/PreciousPanel';
 import type { LegendItem, SiteFeature } from './lib/data';
 import { siteMatches } from './lib/filters';
 import { loadHistoryIndex, themeSlug, type HistoryThemeIndex } from './lib/history';
-import { loadPreciousIndex, preciousSlug, type PreciousIndex } from './lib/precious';
+import { loadPreciousIndex, normalizeUnitId, preciousSlug, type PreciousIndex } from './lib/precious';
 import { parseUrl, toSearchParams } from './lib/urlState';
 import {
   applyFilters,
   clearHistoryFocus,
+  clearPreciousFocus,
   createMap,
   flyToHistoryStop,
   flyToSite,
+  focusPreciousProvince,
+  focusSiteOnMap,
   preciousLayersReady,
-  setPreciousFocus,
   setHistoryFocus,
+  setPreciousVisibility,
   setLayerVisibility as setMapLayerVisibility,
   setSiteColour,
   type HistoryFocusPoint,
@@ -43,6 +46,7 @@ export default function App() {
   const [hydrated, setHydrated] = useState(false);
   const [preciousReady, setPreciousReady] = useState(0);
   const focusHydrated = useRef(false);
+  const locating = useRef(false);
 
   const {
     filters,
@@ -239,8 +243,9 @@ export default function App() {
     }
     if (initial.province) {
       if (!precious) return;
-      const province = precious.provinces.find(
-        (item) => item.id === initial.province || preciousSlug(item.id) === initial.province,
+      const wanted = normalizeUnitId(initial.province);
+      const province = precious.units.find(
+        (item) => normalizeUnitId(item.id) === wanted || preciousSlug(item.id) === initial.province,
       );
       if (province) {
         selectProvince(province.id);
@@ -273,14 +278,24 @@ export default function App() {
     (siteId: string) => {
       const entry = index.find((item) => item.i === siteId);
       if (!entry) return;
+      select(entryToSite(entry));
+    },
+    [index, entryToSite, select],
+  );
+
+  const locateSiteById = useCallback(
+    (siteId: string) => {
+      const entry = index.find((item) => item.i === siteId);
+      if (!entry) return;
       const site = entryToSite(entry);
+      locating.current = true;
       select(site);
-      if (map) flyToSite(map, site);
+      if (map) focusSiteOnMap(map, site);
     },
     [index, entryToSite, map, select],
   );
 
-  const focusHistory = useCallback(
+  const locateHistoryStop = useCallback(
     (points: HistoryFocusPoint[], siteIds: string[], activeIndex: number) => {
       if (!map) return;
       const point = points.find((item) => item.index === activeIndex) ?? points[0];
@@ -291,9 +306,21 @@ export default function App() {
     [map],
   );
 
+  const locateProvince = useCallback(
+    (provinceId: string) => {
+      if (map) focusPreciousProvince(map, provinceId);
+    },
+    [map],
+  );
+
   useEffect(() => {
-    if (map && !selectedTheme) clearHistoryFocus(map);
-  }, [map, selectedTheme]);
+    if (!map) return;
+    if (locating.current) {
+      locating.current = false;
+      return;
+    }
+    clearHistoryFocus(map);
+  }, [map, selected, selectedDistrict, selectedTheme, selectedEntity, selectedProvince]);
 
   useEffect(() => {
     if (!map) return;
@@ -302,7 +329,11 @@ export default function App() {
 
   useEffect(() => {
     if (!map) return;
-    setPreciousFocus(map, preciousMode, selectedProvince);
+    if (!preciousMode) {
+      clearPreciousFocus(map);
+      return;
+    }
+    setPreciousVisibility(map, true, selectedProvince);
   }, [map, preciousMode, selectedProvince, preciousReady]);
 
   const onPick = (entry: SearchEntry) => {
@@ -395,7 +426,8 @@ export default function App() {
             onChangeStop={setThemeStop}
             onOpenSite={openSiteById}
             onOpenEntity={selectEntity}
-            onFocusStop={focusHistory}
+            onLocateStop={locateHistoryStop}
+            onLocateSite={locateSiteById}
           />
         )}
         {selectedProvince && (
@@ -405,6 +437,7 @@ export default function App() {
             onClose={() => selectProvince(null)}
             onOpenSite={openSiteById}
             onOpenTheme={(themeId) => selectTheme(themeId, 0)}
+            onLocateProvince={locateProvince}
           />
         )}
         {selectedEntity && (
@@ -413,6 +446,7 @@ export default function App() {
             base={BASE}
             onClose={() => selectEntity(null)}
             onOpenSite={openSiteById}
+            onLocateSite={locateSiteById}
             onOpenTheme={(themeId) => selectTheme(themeId, 0)}
             onOpenEntity={selectEntity}
           />

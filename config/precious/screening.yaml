@@ -1,0 +1,32 @@
+# Geological screening parameters. The 1 km grid is a sampling frame, not a
+# claim of 1 km model resolution.
+grid:
+  resolution_m: 1000
+  crs: EPSG:27700
+
+membership:
+  fault_proximity_scale_m: 1500
+  fault_density_max_km_per_km2: 0.5
+  igneous_proximity_scale_m: 3000
+  surface_proximity_scale_m: 2500
+  occurrence_bandwidth_m: 2000
+  occurrence_normalisation_percentile: 95
+  workings_bandwidth_m: 1500
+
+tracts:
+  capture_target: 0.80
+  area_cap: 0.25
+  min_area_km2: 25
+  max_area_km2: 1500
+  min_width_m: 2000
+  max_tracts_per_model: 8
+  thresholds: [0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80]
+
+validation:
+  calibration_fraction: 0.70
+  seed: 20261128
+  spatial_cv: false
+  note: >
+    Capture is reported descriptively. Grouped spatial cross-validation and
+    nested threshold selection are the target; if not implemented for a model,
+    the output is marked uncalibrated.
