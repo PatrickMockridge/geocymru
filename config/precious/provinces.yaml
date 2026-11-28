@@ -1,0 +1,198 @@
+# Interpretive gold and silver provinces. Geometry is the existing approximate
+# district polygon, clipped to Wales. Provinces are screening areas, not
+# statutory or site-scale boundaries.
+#
+# `accounting_unit` prevents double counting where map provinces overlap:
+# Dolgellau, Harlech and Coed y Brenin share the Harlech/Dolgellau gold
+# population and therefore share `au-harlech-dome`.
+provinces:
+  - id: prov:dolgellau-gold-belt
+    name: Dolgellau Gold Belt
+    district_ids: [dolgellau_gold_belt]
+    accounting_unit: au-harlech-dome
+    deposit_models: [orogenic_gold, placer_gold]
+    targets: [AU]
+    theme_ids: [hist:theme:welsh-gold, hist:theme:precious-metals-and-the-crown]
+    entity_ids: [hist:organisation:crown-estate]
+    crown_interest: true
+    reporting_bias: crown_and_incomplete_records
+    citation_ids: [cite-gcr-dolgellau, cite-cpr-dolgellau-2016, cite-gcr-v36-wales]
+    notes: >
+      Cambrian metasediments and greenstones of the Harlech Dome; E-W to
+      ENE-WSW quartz veins. The 131,000 oz belt total is shared with Harlech
+      and Coed y Brenin.
+
+  - id: prov:coed-y-brenin
+    name: Coed y Brenin
+    district_ids: [coed_y_brenin]
+    accounting_unit: au-harlech-dome
+    deposit_models: [porphyry_cu_au_mo, epithermal_au_ag, orogenic_gold]
+    targets: [AU, AG]
+    theme_ids: [hist:theme:welsh-gold, hist:theme:precious-metals-and-the-crown]
+    entity_ids: [hist:organisation:crown-estate]
+    crown_interest: true
+    reporting_bias: incomplete_records
+    citation_ids: [cite-coed-y-brenin-porphyry, cite-gcr-dolgellau, cite-bgs-harlech-mrp29]
+    notes: >
+      Tremadoc diorite/microtonalite porphyry with epithermal overprint; the
+      historical Mawddach gold figures are part of the Harlech accounting unit.
+
+  - id: prov:harlech-dome
+    name: Harlech Dome
+    district_ids: [harlech_dome]
+    accounting_unit: au-harlech-dome
+    deposit_models: [orogenic_gold, polymetallic_vein_ag_au]
+    targets: [AU, AG]
+    theme_ids: [hist:theme:welsh-gold, hist:theme:precious-metals-and-the-crown]
+    entity_ids: [hist:organisation:crown-estate]
+    crown_interest: true
+    reporting_bias: crown_and_incomplete_records
+    citation_ids: [cite-bgs-harlech-mrp29, cite-gcr-dolgellau, cite-gcr-v36-wales]
+    notes: >
+      About 70 named old mines, production records for 26; 130,000 oz Au from
+      1850. Shared accounting unit with Dolgellau and Coed y Brenin.
+
+  - id: prov:dolaucothi
+    name: Dolaucothi
+    district_ids: [dolaucothi]
+    accounting_unit: au-dolaucothi
+    deposit_models: [stratabound_au_as]
+    targets: [AU]
+    theme_ids: [hist:theme:welsh-gold, hist:theme:roman-mining, hist:theme:precious-metals-and-the-crown]
+    entity_ids: [hist:organisation:crown-estate]
+    crown_interest: true
+    reporting_bias: ancient_and_incomplete_records
+    citation_ids: [cite-gcr-dolaucothi, cite-gcr-v36-wales]
+    notes: >
+      Upper Ordovician pyritic turbidites, thrust-controlled quartz reef,
+      pyrite-arsenopyrite gold. Roman production estimates vary from 830 kg to
+      1 million oz; published as scenarios, not a single total.
+
+  - id: prov:central-wales
+    name: Central Wales Orefield
+    district_ids: [central_wales]
+    accounting_unit: ag-central-wales
+    deposit_models: [polymetallic_vein_ag_au]
+    targets: [AG, AU]
+    theme_ids: [hist:theme:rheidol-silver, hist:theme:mines-royal, hist:theme:precious-metals-and-the-crown]
+    entity_ids: [hist:organisation:crown-estate, hist:event:aberystwyth-mint]
+    crown_interest: true
+    reporting_bias: crown_silver_not_recorded
+    citation_ids: [cite-bgs-or1014, cite-gcr-v36-wales, cite-ridgway-silver-1983]
+    notes: >
+      Ordovician-Silurian quartz-sulphide veins, ENE-WSW fractures. Recorded
+      output 2.5 Moz Ag from >250 mines; 486,296 t lead concentrates and
+      153,193 t zinc concentrates.
+
+  - id: prov:halkyn-minera
+    name: Halkyn-Minera
+    district_ids: [halkyn_minera]
+    accounting_unit: ag-halkyn-minera
+    deposit_models: [mvt_pb_zn_ag]
+    targets: [AG]
+    theme_ids: [hist:theme:halkyn-minera, hist:theme:precious-metals-and-the-crown]
+    entity_ids: [hist:organisation:crown-estate]
+    crown_interest: true
+    reporting_bias: crown_silver_not_recorded
+    citation_ids: [cite-gcr-halkyn, cite-bgs-or1014, cite-gcr-v36-wales]
+    notes: >
+      Carboniferous Limestone MVT; N-S and E-W faults, E-W richest. 1.9 Mt lead
+      concentrates and 346,500 t zinc concentrates; silver up to 550 mg/kg in
+      galena, but no recorded total silver.
+
+  - id: prov:anglesey-parys
+    name: Anglesey and Parys Mountain
+    district_ids: [anglesey]
+    accounting_unit: ag-anglesey-parys
+    deposit_models: [vms_cu_pb_zn_ag]
+    targets: [AG, AU]
+    theme_ids: [hist:theme:conder-tokens, hist:theme:swansea-smelting, hist:theme:precious-metals-and-the-crown]
+    entity_ids: [hist:organisation:crown-estate]
+    crown_interest: true
+    reporting_bias: copper_dominant_silver_unrecorded
+    citation_ids: [cite-gcr-parys, cite-gcr-v36-wales]
+    notes: >
+      Silurian rhyolite/dacite-hosted VMS with gossan; >130,000 t Cu from
+      2.6-3.7 Mt ore. Historical silver was not recorded; silver is
+      grade-based/prior-only.
+
+  - id: prov:snowdonia
+    name: Snowdonia
+    district_ids: [snowdonia]
+    accounting_unit: ag-snowdonia
+    deposit_models: [polymetallic_vein_ag_au, vms_cu_pb_zn_ag]
+    targets: [AG]
+    theme_ids: [hist:theme:precious-metals-and-the-crown]
+    entity_ids: [hist:organisation:crown-estate]
+    crown_interest: true
+    reporting_bias: incomplete_records
+    citation_ids: [cite-gcr-v36-wales, cite-bgs-or1014]
+    notes: >
+      Ordovician igneous-associated veins; minor silver by-product. Prior-only.
+
+  - id: prov:great-orme
+    name: Great Orme
+    district_ids: [great_orme]
+    accounting_unit: ag-great-orme
+    deposit_models: [carbonate_hosted_cu_ag]
+    targets: [AG]
+    theme_ids: [hist:theme:great-orme, hist:theme:precious-metals-and-the-crown]
+    entity_ids: [hist:organisation:crown-estate]
+    crown_interest: true
+    reporting_bias: silver_trace_only
+    citation_ids: [cite-gcr-v36-wales]
+    notes: >
+      Dolomite-hosted copper; silver is a trace constituent. No quantitative
+      silver grade or production anchor.
+
+  - id: prov:west-wales
+    name: West Wales metal mines
+    district_ids: [west_wales]
+    accounting_unit: ag-west-wales
+    deposit_models: [polymetallic_vein_ag_au]
+    targets: [AG, AU]
+    theme_ids: [hist:theme:precious-metals-and-the-crown]
+    entity_ids: [hist:organisation:crown-estate]
+    crown_interest: true
+    reporting_bias: incomplete_records
+    citation_ids: [cite-gcr-v36-wales, cite-bgs-or1014]
+    notes: Broad area; prior-only.
+
+  - id: prov:north-east-wales
+    name: North-East Wales metal mines
+    district_ids: [north_east_wales]
+    accounting_unit: ag-north-east-wales
+    deposit_models: [polymetallic_vein_ag_au, mvt_pb_zn_ag]
+    targets: [AG]
+    theme_ids: [hist:theme:precious-metals-and-the-crown]
+    entity_ids: [hist:organisation:crown-estate]
+    crown_interest: true
+    reporting_bias: incomplete_records
+    citation_ids: [cite-gcr-v36-wales, cite-bgs-or1014]
+    notes: Broad area; prior-only.
+
+  - id: prov:mid-wales
+    name: Mid Wales metal mines
+    district_ids: [mid_wales]
+    accounting_unit: ag-mid-wales
+    deposit_models: [polymetallic_vein_ag_au]
+    targets: [AG, AU]
+    theme_ids: [hist:theme:precious-metals-and-the-crown]
+    entity_ids: [hist:organisation:crown-estate]
+    crown_interest: true
+    reporting_bias: incomplete_records
+    citation_ids: [cite-gcr-v36-wales, cite-bgs-or1014]
+    notes: Broad area; prior-only.
+
+  - id: prov:welsh-borderland
+    name: Welsh Borderland
+    district_ids: [welsh_borderland]
+    accounting_unit: ag-welsh-borderland
+    deposit_models: [polymetallic_vein_ag_au]
+    targets: [AG]
+    theme_ids: [hist:theme:precious-metals-and-the-crown]
+    entity_ids: [hist:organisation:crown-estate]
+    crown_interest: true
+    reporting_bias: incomplete_records
+    citation_ids: [cite-gcr-v36-wales, cite-bgs-or1014]
+    notes: Broad area; prior-only.

@@ -65,6 +65,16 @@ def build() -> Path:
         "history_citations",
         "history_stops",
         "site_history",
+        "precious_provinces",
+        "precious_fairways",
+        "precious_clusters",
+        "precious_indicators",
+        "precious_evidence",
+        "precious_panel",
+        "precious_site_links",
+        "precious_estimates",
+        "precious_production",
+        "precious_validation",
     ]
     loaded = []
     for name in optional:
@@ -127,6 +137,32 @@ def build() -> Path:
                LEFT JOIN site_history h USING (site_id)
                LEFT JOIN history_nodes t ON t.node_id = h.theme_id
                LEFT JOIN history_nodes n ON n.node_id = h.entity_id"""
+        )
+    if {"precious_site_links", "precious_provinces", "precious_estimates"} <= set(loaded):
+        con.execute(
+            """CREATE VIEW v_site_precious AS
+               SELECT s.site_id,
+                      s.canonical_name,
+                      l.province_id,
+                      p.name AS province_name,
+                      p.deposit_model,
+                      l.role,
+                      l.target_commodity,
+                      l.confidence AS link_confidence,
+                      e.commodity,
+                      e.estimate_kind,
+                      e.total_tier,
+                      e.recorded_oz,
+                      e.p10_oz,
+                      e.p50_oz,
+                      e.p90_oz,
+                      e.prior_only,
+                      e.citation_ids
+               FROM sites s
+               LEFT JOIN precious_site_links l USING (site_id)
+               LEFT JOIN precious_provinces p ON p.province_id = l.province_id
+               LEFT JOIN precious_estimates e
+                      ON e.site_id = s.site_id AND e.scope = 'site'"""
         )
     con.close()
     return db_path

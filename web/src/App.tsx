@@ -5,9 +5,11 @@ import { DistrictPanel } from './components/DistrictPanel';
 import { EntityPanel } from './components/EntityPanel';
 import { Sidebar, type SearchEntry } from './components/Sidebar';
 import { ThemePanel } from './components/ThemePanel';
+import { PreciousPanel } from './components/PreciousPanel';
 import type { LegendItem, SiteFeature } from './lib/data';
 import { siteMatches } from './lib/filters';
 import { loadHistoryIndex, themeSlug, type HistoryThemeIndex } from './lib/history';
+import { loadPreciousIndex, preciousSlug, type PreciousIndex } from './lib/precious';
 import { parseUrl, toSearchParams } from './lib/urlState';
 import {
   applyFilters,
@@ -15,6 +17,8 @@ import {
   createMap,
   flyToHistoryStop,
   flyToSite,
+  preciousLayersReady,
+  setPreciousFocus,
   setHistoryFocus,
   setLayerVisibility as setMapLayerVisibility,
   setSiteColour,
@@ -33,9 +37,11 @@ export default function App() {
   const [layers, setLayers] = useState<LayerConfig[]>([]);
   const [legend, setLegend] = useState<LegendItem[]>([]);
   const [themes, setThemes] = useState<HistoryThemeIndex[]>([]);
+  const [precious, setPrecious] = useState<PreciousIndex | null>(null);
   const [view, setView] = useState({ z: initial.z, lat: initial.lat, lon: initial.lon });
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [hydrated, setHydrated] = useState(false);
+  const [preciousReady, setPreciousReady] = useState(0);
   const focusHydrated = useRef(false);
 
   const {
@@ -45,12 +51,16 @@ export default function App() {
     selectedDistrict,
     selectedTheme,
     selectedEntity,
+    selectedProvince,
+    preciousMode,
     themeStop,
     colourBy,
     select,
     selectDistrict,
     selectTheme,
     selectEntity,
+    selectProvince,
+    setPreciousMode,
     setThemeStop,
     hydrateFromUrl,
     layerVisibility,
@@ -77,6 +87,7 @@ export default function App() {
       .then((rows: LegendItem[]) => setLegend(rows))
       .catch(() => setLegend([]));
     loadHistoryIndex(BASE).then(setThemes).catch(() => setThemes([]));
+    loadPreciousIndex(BASE).then(setPrecious).catch(() => setPrecious(null));
   }, [hydrateFromUrl, initial]);
 
   useEffect(() => {
@@ -94,6 +105,10 @@ export default function App() {
       (districtId) => {
         select(null);
         selectDistrict(districtId);
+      },
+      (provinceId) => {
+        selectProvince(provinceId);
+        setSidebarOpen(false);
       },
     ).then(({ map: instance, layers: configs }) => {
         if (disposed) {
@@ -149,6 +164,7 @@ export default function App() {
       district: selectedDistrict,
       theme: selectedTheme ? themeSlug(selectedTheme) : null,
       entity: selectedEntity,
+      province: selectedProvince ? preciousSlug(selectedProvince) : null,
       stop: selectedTheme ? themeStop : null,
     };
     const search = toSearchParams(state);
@@ -163,6 +179,8 @@ export default function App() {
     selectedDistrict,
     selectedTheme,
     selectedEntity,
+    selectedProvince,
+    preciousMode,
     themeStop,
   ]);
 
@@ -219,6 +237,17 @@ export default function App() {
       focusHydrated.current = true;
       return;
     }
+    if (initial.province) {
+      if (!precious) return;
+      const province = precious.provinces.find(
+        (item) => item.id === initial.province || preciousSlug(item.id) === initial.province,
+      );
+      if (province) {
+        selectProvince(province.id);
+        focusHydrated.current = true;
+      }
+      return;
+    }
     if (!index.length) return;
     if (initial.site) {
       const entry = index.find((item) => item.i === initial.site);
@@ -231,6 +260,7 @@ export default function App() {
   }, [
     index,
     themes,
+    precious,
     initial,
     entryToSite,
     select,
@@ -264,6 +294,16 @@ export default function App() {
   useEffect(() => {
     if (map && !selectedTheme) clearHistoryFocus(map);
   }, [map, selectedTheme]);
+
+  useEffect(() => {
+    if (!map) return;
+    void preciousLayersReady.then(() => setPreciousReady((value) => value + 1));
+  }, [map]);
+
+  useEffect(() => {
+    if (!map) return;
+    setPreciousFocus(map, preciousMode, selectedProvince);
+  }, [map, preciousMode, selectedProvince, preciousReady]);
 
   const onPick = (entry: SearchEntry) => {
     const site = entryToSite(entry);
@@ -311,6 +351,14 @@ export default function App() {
             selectTheme(themeId, 0);
             setSidebarOpen(false);
           }}
+          precious={precious}
+          selectedProvince={selectedProvince}
+          preciousMode={preciousMode}
+          onSelectProvince={(provinceId) => {
+            selectProvince(provinceId);
+            setSidebarOpen(false);
+          }}
+          onTogglePrecious={() => setPreciousMode(!preciousMode)}
         />
       </div>
 
@@ -327,6 +375,7 @@ export default function App() {
             }}
             onOpenTheme={(themeId) => selectTheme(themeId, 0)}
             onOpenEntity={selectEntity}
+            onOpenProvince={(provinceId) => selectProvince(provinceId)}
           />
         )}
         {selectedDistrict && (
@@ -347,6 +396,15 @@ export default function App() {
             onOpenSite={openSiteById}
             onOpenEntity={selectEntity}
             onFocusStop={focusHistory}
+          />
+        )}
+        {selectedProvince && (
+          <PreciousPanel
+            provinceId={selectedProvince}
+            base={BASE}
+            onClose={() => selectProvince(null)}
+            onOpenSite={openSiteById}
+            onOpenTheme={(themeId) => selectTheme(themeId, 0)}
           />
         )}
         {selectedEntity && (

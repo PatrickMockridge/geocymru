@@ -18,7 +18,7 @@ records and source snapshot behind it.
 ## Pipeline
 
 ```
-ingest -> normalize -> resolve -> infer -> history -> build -> tiles -> publish -> validate
+ingest -> normalize -> resolve -> infer -> precious -> history -> build -> tiles -> publish -> validate
 ```
 
 - **ingest** fetches each source into `data/raw/<source>/` with a `.meta.json`
@@ -27,6 +27,7 @@ ingest -> normalize -> resolve -> infer -> history -> build -> tiles -> publish 
   status, commodities, dates, coordinates, region, geology and provenance.
 - **resolve** merges records that describe the same site.
 - **infer** builds commodity, access, depth, district and surface inference.
+- **precious** builds gold/silver provinces, confidence fairways and Bayesian production estimates.
 - **history** builds the curated history graph from `config/history/`.
 - **build** writes the DuckDB warehouse.
 - **tiles** writes PMTiles for the map.
@@ -165,6 +166,20 @@ Site links use explicit IDs first, then Wikidata/Metal Mines/MINESCAN source
 records, then a unique exact name within a district. There is no fuzzy matching.
 The graph does not republish Wikipedia article text; Wikipedia is a citation and
 link-out. Commons images are hotlinked with per-file licence and attribution.
+
+## Gold and silver prospectivity
+
+`geocymru precious` builds interpretive provinces and confidence fairways from
+the same 1:625k geology, faults, LiDAR terrain, heritage features, geosites and
+stated/observed occurrences. Deposit models and expert lenses are encoded in
+`config/precious/`. `confidence` is capped at 0.85 and `basis` names the model.
+
+Production is a Bayesian Monte Carlo estimate, not a resource estimate. Recorded
+figures are floors; unrecorded mines add a modelled component. Small mines and
+sparse clusters lower the reporting-probability prior, encoding the documented
+under-recording of Crown gold and silver. Intervals are 80% credible intervals.
+Overlapping gold provinces share an accounting unit so the same historical
+population is counted once. See `docs/precious-metals.md`.
 
 ## Known limits
 

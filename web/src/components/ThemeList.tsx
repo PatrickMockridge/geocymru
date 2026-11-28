@@ -4,6 +4,7 @@ import type { HistoryThemeIndex } from '../lib/history';
 const GROUP_ORDER = [
   'Copper',
   'Gold',
+  'Precious',
   'Lead–zinc–silver',
   'Coal',
   'Slate',

@@ -796,3 +796,62 @@ relations:
     confidence: 0.9
     basis: curated:history:bgs-wales
     citation_ids: [cite-bgs-history, cite-source-bgs625k]
+
+  # --- Crown rights, mints and the precious-metal record ------------------
+  - subject: "hist:event:case-of-mines"
+    predicate: associated_with
+    object: "hist:organisation:company-of-mines-royal"
+    label: Crown mineral rights context
+    confidence: 0.85
+    basis: curated:history:case-of-mines
+    citation_ids: [cite-case-of-mines-1568, cite-mines-royal-graces]
+  - subject: "hist:event:royal-mines-act-1688"
+    predicate: preceded_by
+    object: "hist:event:case-of-mines"
+    label: Statutory response to the royal-mines doctrine
+    confidence: 0.9
+    basis: curated:history:royal-mines-act-1688
+    citation_ids: [cite-royal-mines-act-1688, cite-case-of-mines-1568]
+  - subject: "hist:event:royal-mines-act-1693"
+    predicate: preceded_by
+    object: "hist:event:royal-mines-act-1688"
+    label: Clarifying Act
+    confidence: 0.9
+    basis: curated:history:royal-mines-act-1693
+    citation_ids: [cite-royal-mines-act-1693]
+  - subject: "hist:event:ag-v-morgan"
+    predicate: associated_with
+    object: "hist:place:gwynfynydd"
+    label: Gwynfynydd held to be a royal gold mine
+    confidence: 0.9
+    basis: curated:history:ag-v-morgan
+    citation_ids: [cite-ag-v-morgan-1891, cite-hansard-1901-welsh-gold-royalties]
+  - subject: "hist:organisation:crown-estate"
+    predicate: associated_with
+    object: "hist:place:gwynfynydd"
+    label: Mines Royal interest
+    confidence: 0.8
+    basis: curated:history:crown-estate-gwynfynydd
+    citation_ids: [cite-crown-estate-mines-royal, cite-crown-estate-wales-2019]
+  - subject: "hist:organisation:crown-estate"
+    predicate: associated_with
+    object: "hist:place:clogau"
+    label: Mines Royal interest
+    confidence: 0.8
+    basis: curated:history:crown-estate-clogau
+    citation_ids: [cite-crown-estate-mines-royal, cite-crown-estate-wales-2019]
+  - subject: "hist:organisation:crown-estate"
+    predicate: associated_with
+    object: "hist:place:dolgellau-gold-belt"
+    label: Mines Royal option area
+    confidence: 0.8
+    basis: curated:history:crown-estate-dolgellau
+    citation_ids: [cite-crown-estate-mines-royal, cite-crown-estate-wales-2019]
+  - subject: "hist:organisation:birmingham-mint"
+    predicate: associated_with
+    object: "hist:organisation:soho-mint"
+    label: Later Birmingham minting tradition
+    confidence: 0.75
+    basis: curated:history:birmingham-mint
+    citation_ids: [cite-graces-birmingham-mint, cite-conder-token-wikipedia]
+    note: Heaton bought Soho equipment in 1850; the firms are distinct.

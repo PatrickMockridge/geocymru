@@ -222,6 +222,7 @@ so `!undefined` is never used.
 &district=<district_id>
 &theme=<theme_slug>&stop=<0..20>
 &entity=hist:<kind>:<slug>
+&province=<province_slug>
 ```
 
 Decoding:
@@ -251,11 +252,13 @@ site=<id>                  → site detail panel
 district=<district_id>     → district panel
 theme=<theme_slug>&stop=n  → history theme panel at stop n
 entity=hist:<kind>:<slug>  → history entity panel
+province=<slug>            → precious-metals province panel
 ```
 
 `theme` uses the slug form (`conder-tokens`), not the full graph id
-(`hist:theme:conder-tokens`). The encoder writes only the active focus, preferring
-site, then theme, then entity, then district. A missing `stop` is 0; values are
+(`hist:theme:conder-tokens`). `province` uses the slug form
+(`dolgellau-gold-belt`), not `prov:...`. The encoder writes only the active focus,
+preferring site, then theme, then entity, then district, then province. A missing `stop` is 0; values are
 clamped to 0..20. A theme without a `theme` parameter ignores `stop`. Selecting a
 history theme never changes the site filters or layer visibility.
 

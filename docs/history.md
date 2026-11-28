@@ -2,7 +2,8 @@
 
 GeoCymru publishes a curated history graph alongside the site register. It links
 every published site to its district and stated commodities, and links documented
-sites, people, organisations, events, artefacts and places into 16 themes.
+sites, people, organisations, events, artefacts and places into 17 themes, and links gold/silver prospectivity provinces to
+districts, commodities, Crown entities and mines.
 
 The graph is a static artifact, not a graph database. It is built from
 `config/history/*.yaml`, the site warehouse and optional Wikidata/Commons
@@ -28,8 +29,11 @@ metadata, then published as JSON, CSV, Parquet, SQLite and MCP tools.
 | Transport, ports and export | Work | Tramroads, canals, railways, Cardiff and Barry |
 | Environment, heritage and the future | Legacy | Mine water, reclamation, museums, critical minerals |
 | Science, survey and geology | Legacy | Geological Survey, BGS, RCAHMW, LiDAR |
+| Gold, silver and the Crown | Precious | Royal mines, mints, record loss, Crown Estate |
 
 Themes are lenses, not partitions. A site or entity can appear in several themes.
+`prov:` nodes are precious-metal provinces generated from
+`config/precious/provinces.yaml`; they are screening areas, not districts.
 
 ## Evidence and links
 

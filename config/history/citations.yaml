@@ -424,3 +424,199 @@ citations:
     url: https://datamap.gov.wales/
     licence: OGL-3.0
     accessed: "2026-11-28"
+
+  # --- Gold and silver prospectivity, Crown rights and production anchors ---
+  - id: cite-case-of-mines-1568
+    title: Case of Mines (1568) 1 Plowden 310; 75 ER 472
+    publisher: Court of Exchequer Chamber; discussed in Cadia Holdings v NSW
+    url: https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/nsw/NSWSC/2008/528.html
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-royal-mines-act-1688
+    title: Royal Mines Act 1688 (1 Will. & Mar. c. 30)
+    publisher: legislation.gov.uk
+    url: https://www.legislation.gov.uk/aep/WillandMar/1/30
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+  - id: cite-royal-mines-act-1693
+    title: Royal Mines Act 1693 (5 & 6 Will. & Mar. c. 6)
+    publisher: legislation.gov.uk
+    url: https://www.legislation.gov.uk/aep/WillandMar/5-6/6
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+  - id: cite-ag-v-morgan-1891
+    title: Attorney-General v Morgan (1891)
+    publisher: Court of Appeal, Chancery Division
+    url: http://www.commonlii.org/uk/cases/UKLawRpCh/1891/8.pdf
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-hansard-1891-gold-silver-wales
+    title: Gold and silver mines in Wales
+    publisher: Hansard, 5 February 1891
+    url: https://api.parliament.uk/historic-hansard/commons/1891/feb/05/gold-and-silver-mines-in-wales
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+  - id: cite-hansard-1889-mining-royalties
+    title: Mining royalties
+    publisher: Hansard, 15 March 1889
+    url: https://api.parliament.uk/historic-hansard/commons/1889/mar/15/mining-royalties
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+  - id: cite-hansard-1901-welsh-gold-royalties
+    title: Welsh gold-mining royalties
+    publisher: Hansard, 23 May 1901
+    url: https://api.parliament.uk/historic-hansard/commons/1901/may/23/welsh-gold-mining-royalties
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+  - id: cite-crown-estate-mines-royal
+    title: Commercial exploration of Mines Royal
+    publisher: The Crown Estate
+    url: https://www.thecrownestate.co.uk/our-business/land/commercial-exploration-of-mines-royal
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-crown-estate-wales-2019
+    title: The Crown Estate in Wales
+    publisher: The Crown Estate
+    url: https://www-cd-prod.thecrownestate.co.uk/media/3187/22668_crown-estate_wales-brochure_en.pdf
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-bbc-crown-estate-devolution
+    title: Petition seeks control of Wales' Crown Estate land
+    publisher: BBC News
+    url: https://news-app.api.bbc.co.uk/news/uk-wales-60096958
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-bgs-or1014
+    title: The nature of waste associated with closed mines in England and Wales
+    authors: Palumbo-Roe, B. and Colman, T.
+    year: 2010
+    publisher: British Geological Survey Open Report OR/10/14
+    url: http://nora.nerc.ac.uk/id/eprint/10083/1/OR10014.pdf
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+  - id: cite-bgs-gold-in-britain
+    title: "Minerals in Britain: gold"
+    publisher: British Geological Survey
+    year: 1999
+    url: https://nora.nerc.ac.uk/id/eprint/534494/1/mins_in_britain_gold.pdf
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+  - id: cite-bgs-harlech-mrp29
+    title: Mineral exploration in the Harlech Dome, North Wales
+    publisher: British Geological Survey Mineral Reconnaissance Programme Report 29
+    url: https://nora.nerc.ac.uk/id/eprint/11869/1/WFMR79029.pdf
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+  - id: cite-gcr-dolgellau
+    title: Dolgellau Gold-Belt
+    publisher: Geological Conservation Review, Volume 36
+    url: https://geoguide.scottishgeologytrust.org/p/gcr36/gcr36_dolgellaugold
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+  - id: cite-gcr-halkyn
+    title: Mississippi valley-type lead-zinc-fluorite and copper-dolomite associations in North-East Wales
+    publisher: Geological Conservation Review, Volume 36
+    url: https://geoguide.scottishgeologytrust.org/p/gcr/gcr36/gcr36_mississippivalley
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+  - id: cite-gcr-dolaucothi
+    title: Dolaucothi Mine
+    publisher: Geological Conservation Review, Volume 36
+    url: https://geoguide.scottishgeologytrust.org/p/gcr/gcr36/gcr36_dolaucothimine
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+  - id: cite-gcr-parys
+    title: Parys Mountain
+    publisher: Geological Conservation Review, Volume 36
+    url: https://geoguide.scottishgeologytrust.org/p/gcr/gcr36/gcr36_parysmountain
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+  - id: cite-gcr-v36-wales
+    title: Mineralization of England and Wales
+    authors: Bevins, R.E., Young, T.P., Mason, J.S., Manning, D.A.C. and Symes, R.F.
+    year: 2010
+    publisher: Geological Conservation Review Series No. 36, JNCC
+    url: https://data.jncc.gov.uk/data/b007d9e3-a803-4464-bc61-85f4a1d5dd3f/gcr-v36-mineralization-england-wales-c5.pdf
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+  - id: cite-platten-dominy-1999
+    title: Re-evaluation of quartz vein history in the Dolgellau Gold-Belt, North Wales
+    authors: Platten, I.M. and Dominy, S.C.
+    year: 1999
+    publisher: Geological Journal 34
+    url: https://onlinelibrary.wiley.com/doi/abs/10.1002/(SICI)1099-1034(199911/12)34:4%3C369::AID-GJ832%3E3.0.CO;2-G
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-coed-y-brenin-porphyry
+    title: Precious metal mineralization associated with the Coed-y-Brenin porphyry copper system, North Wales
+    publisher: University of South Wales research repository
+    url: https://pure.southwales.ac.uk/files/31495022/Jordan_Read_MRes_thesis.pdf
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-burt-mineral-statistics-1983
+    title: An introduction to the Mineral Statistics of the United Kingdom 1845-1913
+    authors: Burt, R., Waite, P. and Atkinson, M.
+    year: 1983
+    publisher: British Mining No. 23, Northern Mine Research Society
+    url: https://www.nmrs.org.uk/assets/pdf/BM23/BM23-40-58-statistics.pdf
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-ridgway-silver-1983
+    title: Silver
+    authors: Ridgway, J.M.
+    year: 1983
+    publisher: Mineral Dossier No. 25, HMSO
+    url: https://nora.nerc.ac.uk/id/eprint/540032/1/B02707.pdf
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+  - id: cite-cpr-dolgellau-2016
+    title: Competent Person's Report on the Dolgellau Gold Belt
+    publisher: Primorus Investments / Investegate
+    year: 2016
+    url: https://www.investegate.co.uk/announcement/rns/primorus-investments--prim/competent-person-s-report-on-dolgellau-gold-belt/4676166
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-bnj-1911-aberystwyth
+    title: A glance inside the mint of Aberystwyth in the reign of Charles I
+    authors: Symonds, H.
+    year: 1911
+    publisher: British Numismatic Journal 8
+    url: http://britnumsoc.org/publications/Digital%20BNJ/pdfs/1911_BNJ_8_13.pdf
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-graces-birmingham-mint
+    title: Birmingham Mint
+    publisher: Grace's Guide to British Industrial History
+    url: https://www.gracesguide.co.uk/Birmingham_Mint
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-tokens-act-1817
+    title: Tokens Act 1817 (57 Geo. 3 c. 46)
+    publisher: The National Archives
+    url: https://discovery.nationalarchives.gov.uk/details/r/9479fe0c-4087-477d-a5cf-bfc0bef3a8cc
+    licence: OGL-3.0
+    accessed: "2026-11-28"
+  - id: cite-conder-catalogue-1798
+    title: An arrangement of provincial coins, tokens and medalets
+    authors: Conder, J.
+    year: 1798
+    publisher: Ipswich
+    url: https://archive.org/details/bim_eighteenth-century_an-arrangement-of-provin_condor-james_1798_1
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-usgs-b1693
+    title: Mineral deposit models
+    authors: Cox, D.P. and Singer, D.A. (eds.)
+    year: 1986
+    publisher: U.S. Geological Survey Bulletin 1693
+    url: https://pubs.usgs.gov/publication/b1693
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-bonham-carter-1994
+    title: "Geographic Information Systems for Geoscientists: Modelling with GIS"
+    authors: Bonham-Carter, G.F.
+    year: 1994
+    publisher: Pergamon
+    isbn: "978-0080418674"
+    licence: citation-only
+    accessed: "2026-11-28"

@@ -1566,3 +1566,160 @@ themes:
         lat: 52.4
         zoom: 7
         citation_ids: [cite-welsh-lidar, cite-source-bgs625k]
+
+  - id: "hist:theme:precious-metals-and-the-crown"
+    title: Gold, silver and the Crown
+    subtitle: Royal mines, lost records and the politics of Welsh precious metals
+    theme_kind: thread
+    group: Precious
+    region: Wales
+    summary: >
+      Gold and silver have a different legal history from coal, slate and base
+      metals. The Crown's Mines Royal, the 1688 and 1693 Acts, the Aberystwyth
+      mint and the Gwynfynydd litigation connect the geology to coinage, record
+      loss and the present question of who owns Wales's gold.
+    period: {start_year: 1568, end_year: 2026, precision: range, display: "1568–present"}
+    focus_districts: [dolaucothi, dolgellau_gold_belt, central_wales, halkyn_minera, anglesey]
+    focus_commodities: [AU, AG]
+    citation_ids: [cite-case-of-mines-1568, cite-royal-mines-act-1688, cite-ag-v-morgan-1891, cite-hansard-1891-gold-silver-wales, cite-bgs-or1014, cite-crown-estate-mines-royal]
+    stops:
+      - id: royal-mines
+        title: Royal mines
+        node_id: "hist:event:case-of-mines"
+        text:
+          - >
+            In 1568 the Case of Mines held that mines of gold and silver belonged
+            to the Crown by prerogative, even where they lay in a subject's land.
+            The decision shaped how precious-metal discoveries were treated for
+            centuries.
+          - >
+            The 1688 Act provided that no copper, tin, iron or lead mine should be
+            treated as a royal mine merely because gold or silver might be
+            extracted. The 1693 Act clarified the settlement and preserved the
+            Crown's gold and silver rights and a pre-emption regime.
+          - >
+            The common shorthand that a mine becomes Crown property above a value
+            or percentage threshold is not the statutory rule. The cited position
+            is more nuanced: base-metal mines were protected, true gold mines
+            could still be royal, and the Crown Estate now administers Mines
+            Royal.
+        entity_ids: ["hist:event:case-of-mines", "hist:event:royal-mines-act-1688", "hist:event:royal-mines-act-1693", "hist:organisation:crown-estate"]
+        lon: -3.8
+        lat: 52.6
+        zoom: 7
+        citation_ids: [cite-case-of-mines-1568, cite-royal-mines-act-1688, cite-royal-mines-act-1693, cite-crown-estate-mines-royal]
+      - id: aberystwyth-mint
+        title: Silver for the king's mint
+        node_id: "hist:event:aberystwyth-mint"
+        text:
+          - >
+            Charles I licensed Thomas Bushell in 1637 to coin Welsh silver at
+            Aberystwyth Castle. The mint used the open-book privy mark and coined
+            halfcrowns, shillings and smaller silver until 1642.
+          - >
+            The surviving account records 4,052 lb of silver delivered to the
+            moneyers between January 1638 and September 1642, producing £13,069
+            at 64s. 6d. per pound. The pound unit is not stated as troy in the
+            summary, so the modern ounce conversion is a range.
+          - >
+            The silver is documented as Cardiganshire lead-silver production
+            generally. Do not attach the mint to one mine without a direct
+            supply record.
+        entity_ids: ["hist:event:aberystwyth-mint", "hist:person:thomas-bushell", "hist:person:charles-i", "hist:place:aberystwyth-castle", "hist:place:cardiganshire-orefield"]
+        lon: -4.08
+        lat: 52.415
+        zoom: 12
+        citation_ids: [cite-bnj-1913-aberystwyth, cite-bnj-1993-cardiganshire, cite-aberystwyth-castle-wikipedia]
+      - id: copper-coin
+        title: Copper, coin and the Conder revolution
+        node_id: "hist:event:conder-token-era"
+        text:
+          - >
+            Parys Mountain's copper made the Parys Mine Company a monetary as
+            well as a mining power. From 1787 it issued private copper tokens,
+            including the Druid penny, to pay workers amid a national shortage of
+            small coin.
+          - >
+            The tokens are named after James Conder, whose 1798 catalogue described
+            the series. Boulton's Soho Mint struck large numbers of tokens and the
+            1797 regal copper coinage; the later Birmingham Mint of Ralph Heaton &
+            Sons is a distinct organisation, founded in 1850.
+          - >
+            The token era ended with the 1817 Act. It is a copper and monetary
+            story, not a silver one, but it explains why Welsh copper and Welsh
+            precious-metal history are entangled.
+        entity_ids: ["hist:organisation:parys-mine-company", "hist:person:thomas-williams-llanidan", "hist:person:james-conder", "hist:organisation:soho-mint", "hist:organisation:birmingham-mint", "hist:artefact:parys-druid-penny"]
+        site_ids: ["wls:parys-mountain-393517"]
+        lon: -4.347
+        lat: 53.386
+        zoom: 12
+        citation_ids: [cite-conder-token-wikipedia, cite-bnj-2005-williams, cite-tokens-act-1817, cite-graces-birmingham-mint]
+      - id: record-loss
+        title: What the record lost
+        node_id: "hist:event:ag-v-morgan"
+        text:
+          - >
+            In 1891 the Crown answered that 447 leases and licences for gold and
+            silver in Wales had been granted since 1885, but royalties were paid
+            on only five, totalling £1,578. The Crown had not found it expedient
+            to insist on pre-emption, so it could not state the exact royalty.
+          - >
+            The Mineral Statistics admitted that silver returns were not exact and
+            did not record silver at 3 oz per ton of ore or less. The BGS record
+            for Central Wales warns that recorded mine outputs may not be the true
+            total.
+          - >
+            The model treats this as structural under-recording, not deliberate
+            concealment. Small mines and sparse clusters lower the
+            reporting-probability prior; recorded output is a floor, not a total.
+        entity_ids: ["hist:event:ag-v-morgan", "hist:place:gwynfynydd", "hist:organisation:crown-estate"]
+        site_ids: ["wls:gwynfynydd-c42979", "wls:cwmystwyth-263cbe"]
+        lon: -3.878
+        lat: 52.836
+        zoom: 11
+        citation_ids: [cite-hansard-1891-gold-silver-wales, cite-hansard-1901-welsh-gold-royalties, cite-burt-mineral-statistics-1983, cite-ridgway-silver-1983, cite-bgs-or1014]
+      - id: reading-ground
+        title: Reading the ground today
+        node_id: "hist:place:dolgellau-gold-belt"
+        text:
+          - >
+            The prospectivity layer groups the Welsh occurrences into deposit
+            provinces: orogenic gold in the Dolgellau belt, stratabound gold at
+            Dolaucothi, polymetallic silver veins in Central Wales, MVT silver at
+            Halkyn–Minera, VMS copper-silver at Parys and porphyry-epithermal
+            gold at Coed y Brenin.
+          - >
+            Surface indicators include mapped faults, mafic and felsic igneous
+            units, recorded workings and geosites. Quartz veins are not mapped at
+            1:625k; they are recorded where documented, not inferred everywhere.
+          - >
+            The fairways and per-mine estimates are screening outputs with
+            uncertainty intervals. They are not reserves, resources, grades or
+            investment advice.
+        entity_ids: ["hist:place:dolgellau-gold-belt", "hist:place:dolaucothi", "hist:place:rheidol-valley"]
+        site_ids: ["wls:clogau-0a01f8", "wls:dolaucothi-74a4a6", "wls:cwmystwyth-263cbe", "wls:parys-mountain-393517"]
+        lon: -3.9
+        lat: 52.7
+        zoom: 8
+        citation_ids: [cite-gcr-dolgellau, cite-gcr-dolaucothi, cite-gcr-halkyn, cite-gcr-parys, cite-bgs-or1014]
+      - id: who-owns
+        title: Who owns the gold now?
+        node_id: "hist:organisation:crown-estate"
+        text:
+          - >
+            The Crown Estate owns the Mines Royal in England, Wales and Northern
+            Ireland. Its 2018/19 Wales report records two Mines Royal leases and
+            three option agreements. A lease is separate from land access,
+            planning permission and environmental permits.
+          - >
+            Mineral planning is local; Natural Resources Wales regulates
+            environmental permits; the Crown Estate grants Mines Royal options and
+            leases. The Crown Estate is not devolved, and devolution is a live
+            political campaign. Re-check the current status before relying on it.
+          - >
+            This is historical and political context, not legal advice.
+        entity_ids: ["hist:organisation:crown-estate", "hist:event:royal-mines-act-1688", "hist:organisation:birmingham-mint"]
+        lon: -3.6
+        lat: 52.4
+        zoom: 7
+        citation_ids: [cite-crown-estate-mines-royal, cite-crown-estate-wales-2019, cite-bbc-crown-estate-devolution, cite-hansard-1891-gold-silver-wales]

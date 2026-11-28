@@ -26,6 +26,7 @@ describe('url state', () => {
       district: null,
       theme: null,
       entity: null,
+      province: null,
       stop: null,
     };
     expect(parseUrl(`?${toSearchParams(state)}`)).toEqual({
@@ -80,6 +81,12 @@ describe('url state', () => {
     const entity = parseUrl('?entity=hist:person:thomas-williams-llanidan');
     expect(entity.entity).toBe('hist:person:thomas-williams-llanidan');
     expect(toSearchParams(entity)).toContain('entity=hist%3Aperson%3Athomas-williams-llanidan');
+  });
+
+  it('round-trips a province focus', () => {
+    const province = parseUrl('?province=dolgellau-gold-belt');
+    expect(province.province).toBe('dolgellau-gold-belt');
+    expect(toSearchParams(province)).toContain('province=dolgellau-gold-belt');
   });
 
   it('round-trips a district focus and clamps stop', () => {

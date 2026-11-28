@@ -441,6 +441,46 @@ def _no_date() -> dict[str, object]:
     }
 
 
+def _province_node(row: dict) -> dict:
+    targets = [value for value in str(row.get("targets") or "").split(";") if value]
+    citations = [value for value in str(row.get("citation_ids") or "").split(";") if value]
+    return {
+        "node_id": row["province_id"],
+        "kind": "province",
+        "label": row["name"],
+        "subtitle": row.get("accounting_unit") or "",
+        "description": (
+            f"{row.get('deposit_model') or 'unclassified'} province; "
+            f"targets {', '.join(targets) or 'none'}. Inferred screening area, "
+            "not a resource estimate."
+        ),
+        "aliases": [],
+        "wikidata_qid": "",
+        "wikipedia_url": "",
+        "lat": None,
+        "lon": None,
+        **_no_date(),
+        "district_id": str(row.get("district_ids") or "").split(";")[0],
+        "site_type": "",
+        "commodities": targets,
+        "n_sources": 0,
+        "first_year": None,
+        "last_year": None,
+        "theme_kind": "",
+        "theme_group": "",
+        "parent_theme_id": "",
+        "region": "",
+        **_image_fields(None),
+        "evidence_class": "inferred",
+        "confidence": float(row.get("confidence") or 0.0),
+        "basis": f"model:{row.get('deposit_model') or 'unknown'}",
+        "citation_ids": citations,
+        "source_id": "geocymru_curated",
+        "licence_lane": "open",
+        "review_status": "reviewed",
+    }
+
+
 def _commodity_nodes(codes: set[str]) -> list[dict]:
     rows = []
     for code in sorted(codes):
@@ -528,9 +568,7 @@ def _merge_edges(edges: list[dict]) -> list[dict]:
         else:
             existing = set(current["citation_ids"])
             current["citation_ids"] = current["citation_ids"] + [
-                citation
-                for citation in edge["citation_ids"]
-                if citation not in existing
+                citation for citation in edge["citation_ids"] if citation not in existing
             ]
     return sorted(merged.values(), key=lambda row: row["edge_id"])
 
@@ -582,6 +620,14 @@ def build_history(*, force: bool = False) -> dict[str, int]:
     site_districts = pl.read_parquet(NORMALIZED_DIR / "site_districts.parquet")
     districts = pl.read_parquet(NORMALIZED_DIR / "districts.parquet")
     commodities = pl.read_parquet(NORMALIZED_DIR / "site_commodities.parquet")
+    precious_path = NORMALIZED_DIR / "precious_provinces.parquet"
+    precious_links_path = NORMALIZED_DIR / "precious_site_links.parquet"
+    precious_provinces = (
+        pl.read_parquet(precious_path) if precious_path.exists() else pl.DataFrame()
+    )
+    precious_site_links = (
+        pl.read_parquet(precious_links_path) if precious_links_path.exists() else pl.DataFrame()
+    )
 
     published = sites.filter(pl.col("is_published"))
     known_sites = set(published["site_id"].to_list())
@@ -627,6 +673,8 @@ def build_history(*, force: bool = False) -> dict[str, int]:
             )
         )
     nodes.extend(_district_nodes(districts))
+    if precious_provinces.height:
+        nodes.extend(_province_node(row) for row in precious_provinces.to_dicts())
     stated_codes = {
         row["commodity"]
         for row in commodities.filter(pl.col("evidence_class") == "stated").to_dicts()
@@ -636,10 +684,18 @@ def build_history(*, force: bool = False) -> dict[str, int]:
         for relation in config.relations
         if relation.object.startswith("commodity:")
     }
-    theme_codes = {
-        code for theme in config.themes for code in theme.focus_commodities
-    }
-    nodes.extend(_commodity_nodes(stated_codes | relation_codes | theme_codes))
+    theme_codes = {code for theme in config.themes for code in theme.focus_commodities}
+    province_codes = (
+        {
+            code
+            for row in precious_provinces.to_dicts()
+            for code in str(row.get("targets") or "").split(";")
+            if code
+        }
+        if precious_provinces.height
+        else set()
+    )
+    nodes.extend(_commodity_nodes(stated_codes | relation_codes | theme_codes | province_codes))
     nodes.extend(_theme_node(theme, images) for theme in config.themes)
     nodes.extend(
         _entity_node(entity, enrichment.get(entity.id, {}), images) for entity in config.entities
@@ -747,6 +803,72 @@ def build_history(*, force: bool = False) -> dict[str, int]:
                 )
             )
 
+    # Precious-metal provinces: structural and documented context.
+    if precious_provinces.height:
+        for row in precious_provinces.to_dicts():
+            province_id = row["province_id"]
+            citations = [value for value in str(row.get("citation_ids") or "").split(";") if value]
+            confidence = float(row.get("confidence") or 0.4)
+            for code in str(row.get("targets") or "").split(";"):
+                if not code:
+                    continue
+                edges.append(
+                    _edge(
+                        province_id,
+                        "has_resource",
+                        f"commodity:{code}",
+                        label=f"{code} target",
+                        evidence_class="inferred",
+                        link_basis="documented",
+                        confidence=min(0.85, confidence),
+                        basis=f"model:{row.get('deposit_model') or 'unknown'}",
+                        citation_ids=citations,
+                    )
+                )
+            for district_id in str(row.get("district_ids") or "").split(";"):
+                if not district_id or district_id not in known_districts:
+                    continue
+                edges.append(
+                    _edge(
+                        province_id,
+                        "part_of",
+                        f"district:{district_id}",
+                        evidence_class="curated",
+                        link_basis="structural",
+                        confidence=0.8,
+                        basis="curated:precious_province",
+                        citation_ids=citations,
+                    )
+                )
+            for theme_id in str(row.get("theme_ids") or "").split(";"):
+                if theme_id and theme_id in node_by_id:
+                    edges.append(
+                        _edge(
+                            province_id,
+                            "in_theme",
+                            theme_id,
+                            evidence_class="curated",
+                            link_basis="documented",
+                            confidence=min(0.85, confidence),
+                            basis="curated:precious_theme",
+                            citation_ids=citations,
+                        )
+                    )
+            for entity_id in str(row.get("entity_ids") or "").split(";"):
+                if entity_id and entity_id in node_by_id:
+                    edges.append(
+                        _edge(
+                            province_id,
+                            "associated_with",
+                            entity_id,
+                            evidence_class="curated",
+                            link_basis="documented",
+                            confidence=min(0.85, confidence),
+                            basis="curated:precious_entity",
+                            citation_ids=citations,
+                        )
+                    )
+
     # Curated documented relations.
     for relation in config.relations:
         if relation.subject not in node_by_id or relation.object not in node_by_id:
@@ -776,6 +898,45 @@ def build_history(*, force: bool = False) -> dict[str, int]:
     review: list[dict] = []
     link_errors: list[str] = []
     theme_links: dict[tuple[str, str], dict] = {}
+
+    # Site-to-province links from the precious-metal model.
+    if precious_site_links.height:
+        for row in precious_site_links.to_dicts():
+            site_id = str(row.get("site_id") or "")
+            province_id = str(row.get("province_id") or "")
+            if site_id not in known_sites or province_id not in node_by_id:
+                continue
+            role = str(row.get("role") or "context")
+            citations = [value for value in str(row.get("citation_ids") or "").split(";") if value]
+            link_basis = "documented" if role.startswith("known") else "structural"
+            edges.append(
+                _edge(
+                    site_id,
+                    "associated_with",
+                    province_id,
+                    label=role.replace("_", " "),
+                    evidence_class="curated",
+                    link_basis=link_basis,
+                    confidence=float(row.get("confidence") or 0.4),
+                    basis=f"precious:{role}",
+                    citation_ids=citations,
+                )
+            )
+            site_history.append(
+                {
+                    "site_id": site_id,
+                    "theme_id": "",
+                    "entity_id": province_id,
+                    "relation": "associated_with",
+                    "evidence_class": "curated",
+                    "link_basis": link_basis,
+                    "confidence": float(row.get("confidence") or 0.4),
+                    "basis": f"precious:{role}",
+                    "citation_ids": citations,
+                    "source_id": "geocymru_curated",
+                    "note": role.replace("_", " "),
+                }
+            )
 
     def add_theme_link(
         site_id: str,
@@ -1049,9 +1210,7 @@ def build_history(*, force: bool = False) -> dict[str, int]:
             if row["theme_id"] == theme.id and row["link_basis"] == "thematic"
         }
         context = {
-            site_id
-            for site_id in known_sites
-            if index.district(site_id) in theme.focus_districts
+            site_id for site_id in known_sites if index.district(site_id) in theme.focus_districts
         }
         theme_rows.append(
             {
@@ -1077,9 +1236,7 @@ def build_history(*, force: bool = False) -> dict[str, int]:
         "documented_site_links": sum(
             1 for row in site_history if row["link_basis"] == "documented"
         ),
-        "thematic_site_links": sum(
-            1 for row in site_history if row["link_basis"] == "thematic"
-        ),
+        "thematic_site_links": sum(1 for row in site_history if row["link_basis"] == "thematic"),
         "themes": theme_rows,
     }
     (NORMALIZED_DIR / "history_coverage.json").write_bytes(
@@ -1139,9 +1296,7 @@ def build_history(*, force: bool = False) -> dict[str, int]:
         if edge["subject_id"] not in node_ids or edge["object_id"] not in node_ids
     ]
     if dangling:
-        raise HistoryBuildError(
-            [f"dangling edge {edge['edge_id']}" for edge in dangling[:20]]
-        )
+        raise HistoryBuildError([f"dangling edge {edge['edge_id']}" for edge in dangling[:20]])
     for site_id in known_sites:
         count = sum(
             1

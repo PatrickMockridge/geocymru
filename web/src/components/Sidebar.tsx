@@ -7,9 +7,11 @@ import {
 } from '../lib/data';
 import { COMMODITY_UNIVERSE, SITE_TYPE_UNIVERSE } from '../lib/filters';
 import type { HistoryThemeIndex } from '../lib/history';
+import type { PreciousIndex } from '../lib/precious';
 import type { LayerConfig } from '../map/map';
 import { useMapStore } from '../store';
 import { ThemeList } from './ThemeList';
+import { PreciousList } from './PreciousList';
 
 export interface SearchEntry {
   i: string;
@@ -40,6 +42,11 @@ interface SidebarProps {
   themes: HistoryThemeIndex[];
   selectedTheme: string | null;
   onSelectTheme: (themeId: string) => void;
+  precious: PreciousIndex | null;
+  selectedProvince: string | null;
+  preciousMode: boolean;
+  onSelectProvince: (provinceId: string) => void;
+  onTogglePrecious: () => void;
 }
 
 function SectionHead({
@@ -84,6 +91,11 @@ export function Sidebar({
   themes,
   selectedTheme,
   onSelectTheme,
+  precious,
+  selectedProvince,
+  preciousMode,
+  onSelectProvince,
+  onTogglePrecious,
 }: SidebarProps) {
   const {
     filters,
@@ -184,6 +196,14 @@ export function Sidebar({
         themes={themes}
         selectedTheme={selectedTheme}
         onSelectTheme={onSelectTheme}
+      />
+
+      <PreciousList
+        index={precious}
+        selectedProvince={selectedProvince}
+        preciousMode={preciousMode}
+        onSelectProvince={onSelectProvince}
+        onToggle={onTogglePrecious}
       />
 
       <section>
@@ -349,6 +369,15 @@ export function Sidebar({
           </li>
           <li>
             <a href="data/site_history.csv">Site history</a>
+          </li>
+          <li>
+            <a href="data/precious/index.json">Precious-metals index</a>
+          </li>
+          <li>
+            <a href="data/precious_provinces.csv">Prospectivity provinces</a>
+          </li>
+          <li>
+            <a href="data/precious_estimates.csv">Modelled production</a>
           </li>
           <li>
             <a href="data/llms.txt">Agent notes</a>

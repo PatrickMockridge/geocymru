@@ -1,0 +1,201 @@
+# Interpretive deposit models for Welsh gold and silver.
+#
+# These are screening lenses, not resource estimates. Criteria weights sum to
+# 1.0 within each model. `output_prior` is a prior for recorded historical
+# output per producer in troy ounces, by site-size class; it is updated from
+# cited production anchors in production.yaml.
+models:
+  - id: orogenic_gold
+    name: Orogenic (mesothermal) gold
+    targets: [AU]
+    associated: [AS, CU, PB, ZN]
+    host_periods: [Cambrian, Ordovician, Silurian]
+    host_lithologies: [Mudstone, Siltstone, Sandstone, Greenstone]
+    depth_band: shallow_to_moderate
+    criteria:
+      host_match: 0.24
+      fault_proximity: 0.24
+      fault_density: 0.12
+      known_occurrence: 0.20
+      pathfinder: 0.08
+      workings: 0.08
+      surface_indicator: 0.04
+    output_prior:
+      small_oz: 700
+      medium_oz: 6000
+      large_oz: 45000
+      sigma: 1.6
+    citation_ids: [cite-gcr-dolgellau, cite-platten-dominy-1999, cite-gcr-v36-wales]
+
+  - id: stratabound_au_as
+    name: Stratabound / turbidite-hosted gold-arsenic
+    targets: [AU]
+    associated: [AS, PB, ZN]
+    host_periods: [Ordovician, Silurian]
+    host_lithologies: [Mudstone, Siltstone, Pyritic]
+    depth_band: shallow_to_moderate
+    criteria:
+      host_match: 0.30
+      fault_proximity: 0.20
+      fault_density: 0.08
+      known_occurrence: 0.22
+      pathfinder: 0.10
+      workings: 0.06
+      surface_indicator: 0.04
+    output_prior:
+      small_oz: 500
+      medium_oz: 4000
+      large_oz: 25000
+      sigma: 1.7
+    citation_ids: [cite-gcr-dolaucothi, cite-gcr-v36-wales]
+
+  - id: vms_cu_pb_zn_ag
+    name: Volcanogenic massive sulphide (Cu-Pb-Zn ± Ag-Au)
+    targets: [AG, AU]
+    associated: [CU, PB, ZN]
+    host_periods: [Ordovician, Silurian]
+    host_lithologies: [Rhyolite, Dacite, Tuff, Shale]
+    depth_band: shallow
+    criteria:
+      host_match: 0.28
+      fault_proximity: 0.14
+      igneous: 0.20
+      known_occurrence: 0.18
+      pathfinder: 0.10
+      workings: 0.06
+      surface_indicator: 0.04
+    output_prior:
+      small_oz: 1000
+      medium_oz: 8000
+      large_oz: 60000
+      sigma: 1.7
+    citation_ids: [cite-gcr-parys, cite-gcr-v36-wales]
+
+  - id: mvt_pb_zn_ag
+    name: Mississippi Valley-type lead-zinc-silver
+    targets: [AG]
+    associated: [PB, ZN, BA, F]
+    host_periods: [Carboniferous]
+    host_lithologies: [Limestone, Dolomite]
+    depth_band: moderate_to_deep
+    criteria:
+      host_match: 0.28
+      fault_proximity: 0.20
+      fault_density: 0.10
+      known_occurrence: 0.22
+      pathfinder: 0.08
+      workings: 0.08
+      surface_indicator: 0.04
+    output_prior:
+      small_oz: 1200
+      medium_oz: 12000
+      large_oz: 90000
+      sigma: 1.6
+    citation_ids: [cite-gcr-halkyn, cite-gcr-v36-wales]
+
+  - id: polymetallic_vein_ag_au
+    name: Polymetallic quartz-sulphide veins (Pb-Zn-Ag ± Au)
+    targets: [AG, AU]
+    associated: [PB, ZN, CU, AS]
+    host_periods: [Ordovician, Silurian]
+    host_lithologies: [Mudstone, Siltstone, Sandstone, Slate]
+    depth_band: shallow_to_moderate
+    criteria:
+      host_match: 0.22
+      fault_proximity: 0.22
+      fault_density: 0.12
+      known_occurrence: 0.20
+      pathfinder: 0.10
+      workings: 0.08
+      surface_indicator: 0.06
+    output_prior:
+      small_oz: 800
+      medium_oz: 6000
+      large_oz: 50000
+      sigma: 1.7
+    citation_ids: [cite-gcr-v36-wales, cite-bgs-or1014]
+
+  - id: porphyry_cu_au_mo
+    name: Porphyry copper-molybdenum-gold
+    targets: [AU]
+    associated: [CU, MO, AG]
+    host_periods: [Cambrian, Ordovician]
+    host_lithologies: [Diorite, Microtonalite, Igneous]
+    depth_band: moderate
+    criteria:
+      host_match: 0.24
+      igneous: 0.24
+      fault_proximity: 0.14
+      known_occurrence: 0.18
+      pathfinder: 0.10
+      workings: 0.06
+      surface_indicator: 0.04
+    output_prior:
+      small_oz: 500
+      medium_oz: 4000
+      large_oz: 25000
+      sigma: 1.8
+    citation_ids: [cite-coed-y-brenin-porphyry, cite-gcr-v36-wales]
+
+  - id: epithermal_au_ag
+    name: Epithermal gold-silver
+    targets: [AU, AG]
+    associated: [CU, AS, PB, ZN]
+    host_periods: [Cambrian, Ordovician, Silurian]
+    host_lithologies: [Rhyolite, Tuff, Shale, Siltstone]
+    depth_band: shallow
+    criteria:
+      host_match: 0.20
+      fault_proximity: 0.20
+      igneous: 0.16
+      known_occurrence: 0.20
+      pathfinder: 0.10
+      workings: 0.08
+      surface_indicator: 0.06
+    output_prior:
+      small_oz: 500
+      medium_oz: 5000
+      large_oz: 30000
+      sigma: 1.8
+    citation_ids: [cite-coed-y-brenin-porphyry, cite-gcr-v36-wales]
+
+  - id: carbonate_hosted_cu_ag
+    name: Carbonate-hosted copper with trace silver
+    targets: [AG]
+    associated: [CU]
+    host_periods: [Carboniferous]
+    host_lithologies: [Dolomite, Limestone]
+    depth_band: shallow_to_moderate
+    criteria:
+      host_match: 0.32
+      fault_proximity: 0.16
+      known_occurrence: 0.20
+      pathfinder: 0.14
+      workings: 0.10
+      surface_indicator: 0.08
+    output_prior:
+      small_oz: 100
+      medium_oz: 800
+      large_oz: 4000
+      sigma: 1.9
+    citation_ids: [cite-gcr-halkyn, cite-gcr-v36-wales]
+
+  - id: placer_gold
+    name: Alluvial / placer gold
+    targets: [AU]
+    associated: []
+    host_periods: [Quaternary]
+    host_lithologies: [Alluvium, Gravel, Sand]
+    depth_band: surface
+    criteria:
+      host_match: 0.28
+      known_occurrence: 0.24
+      workings: 0.10
+      terrain: 0.18
+      surface_indicator: 0.20
+    output_prior:
+      small_oz: 100
+      medium_oz: 1000
+      large_oz: 6000
+      sigma: 1.9
+    citation_ids: [cite-gcr-dolgellau, cite-bgs-harlech-mrp29]

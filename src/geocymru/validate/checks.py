@@ -6,6 +6,7 @@ import json
 
 import polars as pl
 import yaml
+from shapely import wkt
 
 from geocymru.settings import (
     CONFIG_DIR,
@@ -119,18 +120,18 @@ def check_inference_coverage() -> list[str]:
     if not districts.exists():
         errors.append("site_districts.parquet missing")
     else:
-        assigned = pl.read_parquet(districts).filter(
-            pl.col("district_id") != "unassigned"
-        ).height
+        assigned = pl.read_parquet(districts).filter(pl.col("district_id") != "unassigned").height
         coverage = assigned / total
         if coverage < 0.85:
             errors.append(f"district coverage {coverage:.1%} < 85%")
     if not commodities.exists():
         errors.append("site_commodities.parquet missing")
     else:
-        stated = pl.read_parquet(commodities).filter(
-            pl.col("evidence_class") == "stated"
-        )["site_id"].n_unique()
+        stated = (
+            pl.read_parquet(commodities)
+            .filter(pl.col("evidence_class") == "stated")["site_id"]
+            .n_unique()
+        )
         if stated < 1084:
             errors.append(f"stated commodity sites fell to {stated} (was 1,084)")
     return errors
@@ -154,9 +155,12 @@ def check_basis() -> list[str]:
         if inferred.filter(pl.col("confidence") > 0.85).height:
             errors.append(f"{name}: inferred confidence above 0.85")
         needs_model = inferred.filter(pl.col("basis").str.contains("model:"))
-        if "model_ref" in inferred.columns and needs_model.filter(
-            pl.col("model_ref").is_null() | (pl.col("model_ref") == "")
-        ).height:
+        if (
+            "model_ref" in inferred.columns
+            and needs_model.filter(
+                pl.col("model_ref").is_null() | (pl.col("model_ref") == "")
+            ).height
+        ):
             errors.append(f"{name}: model basis without model_ref")
     return errors
 
@@ -182,9 +186,7 @@ def check_separation() -> list[str]:
         actual = set(site.get("commodities") or [])
         expected = stated.get(site["site_id"], set())
         if actual != expected:
-            errors.append(
-                f"{site['site_id']}: sites.commodities differs from stated evidence"
-            )
+            errors.append(f"{site['site_id']}: sites.commodities differs from stated evidence")
         leaked = actual & inferred.get(site["site_id"], set())
         if leaked:
             errors.append(f"{site['site_id']}: inferred commodity in sites.commodities")
@@ -241,8 +243,7 @@ def check_districts() -> list[str]:
             errors.append(f"{row['district_id']}: invalid district geometry")
         cx, cy = geometry.centroid.x, geometry.centroid.y
         inside = (
-            min_lon - guard <= cx <= max_lon + guard
-            and min_lat - guard <= cy <= max_lat + guard
+            min_lon - guard <= cx <= max_lon + guard and min_lat - guard <= cy <= max_lat + guard
         )
         if not inside:
             errors.append(f"{row['district_id']}: district centroid outside Wales")
@@ -251,10 +252,27 @@ def check_districts() -> list[str]:
 
 HISTORY_KINDS = {"person", "organisation", "event", "artefact", "place"}
 HISTORY_PREDICATES = {
-    "located_in", "has_resource", "in_theme", "operated", "managed", "owned",
-    "founded", "worked_at", "issued", "minted_at", "minted_by", "depicts",
-    "commemorates", "occurred_at", "involved", "produced", "supplied", "part_of",
-    "associated_with", "preceded_by", "succeeded_by",
+    "located_in",
+    "has_resource",
+    "in_theme",
+    "operated",
+    "managed",
+    "owned",
+    "founded",
+    "worked_at",
+    "issued",
+    "minted_at",
+    "minted_by",
+    "depicts",
+    "commemorates",
+    "occurred_at",
+    "involved",
+    "produced",
+    "supplied",
+    "part_of",
+    "associated_with",
+    "preceded_by",
+    "succeeded_by",
 }
 HISTORY_SOURCE_CITATION = {
     "minescan": "cite-source-minescan",
@@ -298,6 +316,8 @@ def _node_prefix_ok(kind: str, node_id: str) -> bool:
         return node_id.startswith("commodity:")
     if kind == "theme":
         return node_id.startswith("hist:theme:")
+    if kind == "province":
+        return node_id.startswith("prov:")
     if kind in HISTORY_KINDS:
         return node_id.startswith(f"hist:{kind}:")
     return False
@@ -312,7 +332,14 @@ def check_history_ids() -> list[str]:
     if nodes["node_id"].n_unique() != nodes.height:
         errors.append("history_nodes: node_id is not unique")
     for row in nodes.to_dicts():
-        if row["kind"] not in {"site", "district", "commodity", "theme", *HISTORY_KINDS}:
+        if row["kind"] not in {
+            "site",
+            "district",
+            "commodity",
+            "theme",
+            "province",
+            *HISTORY_KINDS,
+        }:
             errors.append(f"{row['node_id']}: unknown kind {row['kind']!r}")
         elif not _node_prefix_ok(row["kind"], row["node_id"]):
             errors.append(f"{row['node_id']}: id does not match kind {row['kind']!r}")
@@ -327,13 +354,9 @@ def check_history_ids() -> list[str]:
     sites_path = NORMALIZED_DIR / "sites.parquet"
     if sites_path.exists():
         published = set(
-            pl.read_parquet(sites_path)
-            .filter(pl.col("is_published"))["site_id"]
-            .to_list()
+            pl.read_parquet(sites_path).filter(pl.col("is_published"))["site_id"].to_list()
         )
-        site_nodes = set(
-            nodes.filter(pl.col("kind") == "site")["node_id"].to_list()
-        )
+        site_nodes = set(nodes.filter(pl.col("kind") == "site")["node_id"].to_list())
         missing = site_nodes - published
         if missing:
             errors.append(f"history_nodes: {len(missing)} site nodes are not published sites")
@@ -366,11 +389,15 @@ def check_history_endpoints() -> list[str]:
         if row["predicate"] not in HISTORY_PREDICATES:
             errors.append(f"{row['edge_id']}: unknown predicate {row['predicate']}")
     sites = nodes.filter(pl.col("kind") == "site")["node_id"].to_list()
-    structural = edges.filter(
-        (pl.col("predicate") == "located_in")
-        & (pl.col("link_basis") == "structural")
-        & pl.col("object_id").str.starts_with("district:")
-    ).group_by("subject_id").len()
+    structural = (
+        edges.filter(
+            (pl.col("predicate") == "located_in")
+            & (pl.col("link_basis") == "structural")
+            & pl.col("object_id").str.starts_with("district:")
+        )
+        .group_by("subject_id")
+        .len()
+    )
     counts = dict(
         zip(
             structural["subject_id"].to_list(),
@@ -381,8 +408,7 @@ def check_history_endpoints() -> list[str]:
     for site_id in sites:
         if counts.get(site_id, 0) != 1:
             errors.append(
-                f"{site_id}: expected one structural district edge, "
-                f"found {counts.get(site_id, 0)}"
+                f"{site_id}: expected one structural district edge, found {counts.get(site_id, 0)}"
             )
     return errors[:100]
 
@@ -441,9 +467,11 @@ def check_history_dates() -> list[str]:
                 errors.append(f"{label}: date_end outside range")
             if start is not None and end is not None and start > end:
                 errors.append(f"{label}: date_start after date_end")
-            if row["date_precision"] == "circa" and row["date_display"] and not str(
-                row["date_display"]
-            ).lower().startswith(("c.", "c ", "circa")):
+            if (
+                row["date_precision"] == "circa"
+                and row["date_display"]
+                and not str(row["date_display"]).lower().startswith(("c.", "c ", "circa"))
+            ):
                 errors.append(f"{label}: circa display should begin 'c.'")
     return errors[:100]
 
@@ -495,9 +523,7 @@ def check_history_licences() -> list[str]:
     allowed_licences = ("public domain", "cc0", "cc by", "cc-by", "cc by-sa", "cc-by-sa", "pd")
     for row in nodes.filter(pl.col("image_url") != "").to_dicts():
         licence = str(row.get("image_licence") or "").casefold()
-        forbidden = any(
-            token in licence for token in ("nc", "nd", "noncommercial", "no-deriv")
-        )
+        forbidden = any(token in licence for token in ("nc", "nd", "noncommercial", "no-deriv"))
         if not licence or forbidden:
             errors.append(f"{row['node_id']}: incompatible or missing image licence")
         elif not any(token in licence for token in allowed_licences):
@@ -529,12 +555,15 @@ def check_history_coverage() -> list[str]:
         documented = site_history.filter(
             (pl.col("theme_id") == theme_id) & (pl.col("link_basis") == "documented")
         ).height
-        has_place = edges.filter(
-            (pl.col("subject_id") == theme_id) | (pl.col("object_id") == theme_id)
-        ).height > 0
+        has_place = (
+            edges.filter(
+                (pl.col("subject_id") == theme_id) | (pl.col("object_id") == theme_id)
+            ).height
+            > 0
+        )
         if documented == 0 and not has_place:
             errors.append(f"{theme_id}: no documented site or representative place")
-    history_nodes = nodes.filter(pl.col("kind").is_in([*list(HISTORY_KINDS), "theme"]))
+    history_nodes = nodes.filter(pl.col("kind").is_in([*list(HISTORY_KINDS), "theme", "province"]))
     for node in history_nodes.to_dicts():
         connected = edges.filter(
             (pl.col("subject_id") == node["node_id"]) | (pl.col("object_id") == node["node_id"])
@@ -564,9 +593,15 @@ def check_licences() -> list[str]:
     scan = set(DATA_FILES)
     for path in WEB_DATA_DIR.glob("history_*.csv"):
         scan.add(path.name)
+    for path in WEB_DATA_DIR.glob("precious_*.csv"):
+        scan.add(path.name)
     history_dir = WEB_DATA_DIR / "history"
     if history_dir.exists():
         for path in history_dir.rglob("*.json"):
+            scan.add(str(path.relative_to(WEB_DATA_DIR)))
+    precious_dir = WEB_DATA_DIR / "precious"
+    if precious_dir.exists():
+        for path in precious_dir.rglob("*.json"):
             scan.add(str(path.relative_to(WEB_DATA_DIR)))
     for name in scan:
         path = WEB_DATA_DIR / name
@@ -590,6 +625,241 @@ def check_licences() -> list[str]:
     return errors
 
 
+PRECIOUS_TABLES = (
+    "precious_provinces",
+    "precious_fairways",
+    "precious_clusters",
+    "precious_indicators",
+    "precious_evidence",
+    "precious_panel",
+    "precious_site_links",
+    "precious_estimates",
+    "precious_production",
+    "precious_validation",
+)
+
+
+def _precious_frames():
+    paths = {name: NORMALIZED_DIR / f"{name}.parquet" for name in PRECIOUS_TABLES}
+    if not paths["precious_provinces"].exists():
+        return None
+    missing = [name for name, path in paths.items() if not path.exists()]
+    if missing:
+        raise ValueError(f"precious tables missing: {', '.join(missing)}")
+    return {name: pl.read_parquet(path) for name, path in paths.items()}
+
+
+def check_precious_ids() -> list[str]:
+    frames = _precious_frames()
+    if frames is None:
+        return []
+    errors: list[str] = []
+    provinces = frames["precious_provinces"]
+    province_ids = set(provinces["province_id"].to_list())
+    sites_path = NORMALIZED_DIR / "sites.parquet"
+    sites = set(pl.read_parquet(sites_path)["site_id"].to_list()) if sites_path.exists() else set()
+    prefixes = {
+        "precious_provinces": ("province_id", "prov:"),
+        "precious_fairways": ("fairway_id", "pfw:"),
+        "precious_clusters": ("cluster_id", "pcl:"),
+        "precious_indicators": ("indicator_id", "pind:"),
+        "precious_estimates": ("estimate_id", "pest:"),
+        "precious_production": ("entry_id", "prod:"),
+    }
+    for table, (column, prefix) in prefixes.items():
+        values = frames[table][column].to_list()
+        if len(values) != len(set(values)):
+            errors.append(f"{table}: duplicate ids")
+        for value in values:
+            if not str(value).startswith(prefix):
+                errors.append(f"{table}: id {value!r} lacks prefix {prefix!r}")
+    for row in frames["precious_site_links"].to_dicts():
+        if row["site_id"] not in sites:
+            errors.append(f"precious_site_links: unknown site {row['site_id']}")
+        if row["province_id"] not in province_ids:
+            errors.append(f"precious_site_links: unknown province {row['province_id']}")
+        if row["role"] not in {
+            "known_gold",
+            "known_silver",
+            "known_gold_silver",
+            "pathfinder",
+            "context",
+        }:
+            errors.append(f"precious_site_links: unknown role {row['role']}")
+    links = frames["precious_site_links"].group_by("site_id").len()
+    if links.filter(pl.col("len") > 1).height:
+        errors.append("precious_site_links: a site belongs to more than one province")
+    for row in frames["precious_estimates"].to_dicts():
+        if row["province_id"] and row["province_id"] not in province_ids:
+            errors.append(f"{row['estimate_id']}: unknown province")
+        if row["site_id"] and row["site_id"] not in sites:
+            errors.append(f"{row['estimate_id']}: unknown site")
+    return errors[:100]
+
+
+def _inside_wales(lon: float, lat: float) -> bool:
+    min_lon, min_lat, max_lon, max_lat = WALES_BBOX
+    return min_lon - 0.2 <= lon <= max_lon + 0.2 and min_lat - 0.2 <= lat <= max_lat + 0.2
+
+
+def check_precious_geometry() -> list[str]:
+    frames = _precious_frames()
+    if frames is None:
+        return []
+    errors: list[str] = []
+    for table, column in (
+        ("precious_provinces", "geom_wkt"),
+        ("precious_fairways", "geom_wkt"),
+        ("precious_clusters", "geom_wkt"),
+    ):
+        for row in frames[table].to_dicts():
+            try:
+                geom = wkt.loads(row[column])
+            except Exception:
+                errors.append(f"{table}: invalid WKT")
+                continue
+            if not geom.is_valid:
+                errors.append(f"{table}: invalid geometry {row.get('province_id', '')}")
+            min_lon, min_lat, max_lon, max_lat = geom.bounds
+            if not _inside_wales(min_lon, min_lat) or not _inside_wales(max_lon, max_lat):
+                errors.append(f"{table}: geometry outside Wales")
+    for row in frames["precious_indicators"].to_dicts():
+        if not _inside_wales(float(row["lon"]), float(row["lat"])):
+            errors.append(f"{row['indicator_id']}: point outside Wales")
+    return errors[:100]
+
+
+def check_precious_confidence() -> list[str]:
+    frames = _precious_frames()
+    if frames is None:
+        return []
+    errors: list[str] = []
+    for table in (
+        "precious_provinces",
+        "precious_fairways",
+        "precious_clusters",
+        "precious_indicators",
+    ):
+        for row in frames[table].to_dicts():
+            confidence = row.get("confidence")
+            if confidence is None:
+                continue
+            if not (0.0 <= float(confidence) <= 1.0):
+                errors.append(f"{table}: confidence outside 0..1")
+            if row.get("evidence_class") == "inferred" and float(confidence) > 0.85:
+                errors.append(f"{table}: inferred confidence above 0.85")
+    for row in frames["precious_provinces"].to_dicts():
+        for key in ("favourability", "evidence_completeness"):
+            value = row.get(key)
+            if value is not None and not (0.0 <= float(value) <= 1.0):
+                errors.append(f"{row['province_id']}: {key} outside 0..1")
+        if not str(row.get("basis") or "").startswith("model:"):
+            errors.append(f"{row['province_id']}: province basis must name a model")
+    for row in frames["precious_estimates"].to_dicts():
+        values = [row["p10_oz"], row["p50_oz"], row["p90_oz"]]
+        if any(value is None for value in values):
+            errors.append(f"{row['estimate_id']}: missing interval")
+            continue
+        if not (0 <= row["p10_oz"] <= row["p50_oz"] <= row["p90_oz"]):
+            errors.append(f"{row['estimate_id']}: interval is not ordered")
+        if row.get("p50_oz", 0) < row.get("recorded_oz", 0):
+            errors.append(f"{row['estimate_id']}: P50 below recorded floor")
+        if row["scope"] in {"accounting_unit", "province", "site"} and row["p50_oz"] < 0:
+            errors.append(f"{row['estimate_id']}: negative estimate")
+        if not row.get("method"):
+            errors.append(f"{row['estimate_id']}: missing method")
+        if row.get("n_draws", 0) <= 0:
+            errors.append(f"{row['estimate_id']}: missing draws")
+        if row["estimate_kind"] not in {
+            "recorded_total",
+            "recorded_sample",
+            "grade_based",
+            "prior_only",
+            "scenario",
+        }:
+            errors.append(f"{row['estimate_id']}: unknown estimate_kind")
+        if row["total_tier"] not in {"anchored", "grade_based", "prior_only", "scenario"}:
+            errors.append(f"{row['estimate_id']}: unknown total_tier")
+    return errors[:100]
+
+
+def check_precious_citations() -> list[str]:
+    frames = _precious_frames()
+    if frames is None:
+        return []
+    citations_path = NORMALIZED_DIR / "history_citations.parquet"
+    if not citations_path.exists():
+        return ["history_citations.parquet missing"]
+    known = set(pl.read_parquet(citations_path)["citation_id"].to_list())
+    errors: list[str] = []
+    for table, column in (
+        ("precious_provinces", "citation_ids"),
+        ("precious_fairways", "citation_ids"),
+        ("precious_clusters", "citation_ids"),
+        ("precious_indicators", "citation_ids"),
+        ("precious_evidence", "citation_ids"),
+        ("precious_panel", "citation_ids"),
+        ("precious_site_links", "citation_ids"),
+        ("precious_estimates", "citation_ids"),
+        ("precious_production", "citation_ids"),
+    ):
+        for row in frames[table].to_dicts():
+            ids = [value for value in str(row.get(column) or "").split(";") if value]
+            if not ids:
+                errors.append(f"{table}: missing citations")
+            for citation_id in ids:
+                if citation_id not in known:
+                    errors.append(f"{table}: unknown citation {citation_id}")
+    for row in frames["precious_production"].to_dicts():
+        if row["estimate_kind"] in {"recorded_total", "recorded_sample"} and row["ounces"] is None:
+            errors.append(f"{row['entry_id']}: recorded entry has no ounces")
+        if (
+            row["estimate_kind"] == "grade_based"
+            and (row["tonnes_low"] is None or row["grade_mid_g_t"] is None)
+        ):
+            errors.append(f"{row['entry_id']}: grade-based entry incomplete")
+        if row["estimate_kind"] == "scenario" and row["ounces"] is None:
+            errors.append(f"{row['entry_id']}: scenario entry has no ounces")
+    return errors[:100]
+
+
+def check_precious_coverage() -> list[str]:
+    frames = _precious_frames()
+    if frames is None:
+        return []
+    errors: list[str] = []
+    provinces = frames["precious_provinces"]
+    estimates = frames["precious_estimates"]
+    units = set(provinces["accounting_unit"].to_list())
+    unit_estimates = estimates.filter(pl.col("scope") == "accounting_unit")
+    present = set(unit_estimates["accounting_unit"].to_list())
+    missing = units - present
+    if missing:
+        errors.append(f"precious: accounting units without estimates: {sorted(missing)}")
+    duplicate = (
+        unit_estimates.filter(pl.col("total_tier") != "scenario").group_by("accounting_unit").len()
+    )
+    if duplicate.filter(pl.col("len") > 1).height:
+        errors.append("precious: more than one non-scenario accounting-unit estimate")
+    for province_id in provinces["province_id"].to_list():
+        if (
+            estimates.filter(
+                (pl.col("scope") == "province") & (pl.col("province_id") == province_id)
+            ).height
+            == 0
+        ):
+            errors.append(f"{province_id}: no province estimate")
+    wales = estimates.filter(pl.col("scope") == "wales")
+    tiers = set(wales["total_tier"].to_list())
+    if not tiers:
+        errors.append("precious: no Wales totals")
+    if len(tiers) != wales.height:
+        errors.append("precious: duplicate Wales total tier")
+    if not (provinces.height and frames["precious_fairways"].height):
+        errors.append("precious: provinces or fairways missing")
+    return errors[:100]
+
+
 def run_all() -> list[str]:
     errors: list[str] = []
     errors.extend(check_counts())
@@ -608,4 +878,9 @@ def run_all() -> list[str]:
     errors.extend(check_history_confidence())
     errors.extend(check_history_licences())
     errors.extend(check_history_coverage())
+    errors.extend(check_precious_ids())
+    errors.extend(check_precious_geometry())
+    errors.extend(check_precious_confidence())
+    errors.extend(check_precious_citations())
+    errors.extend(check_precious_coverage())
     return errors

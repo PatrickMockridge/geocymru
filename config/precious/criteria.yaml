@@ -1,0 +1,36 @@
+# How each evidence criterion is normalised to 0-1 before the model weights are
+# applied. Values are screening heuristics, not calibrated probabilities.
+criteria:
+  host_match:
+    description: Share of candidate sites whose BGS host period or lithology matches the model.
+    known_when: site_geology host row exists
+  fault_proximity:
+    description: Distance from candidate sites to the nearest mapped fault.
+    distance_scores:
+      - [0, 1.0]
+      - [500, 0.75]
+      - [1000, 0.5]
+      - [2000, 0.2]
+      - [5000, 0.0]
+  fault_density:
+    description: Mapped fault length per square kilometre in the province.
+    range: [0.0, 0.8]
+  igneous:
+    description: Share of the province under igneous bedrock, or share of sites with an igneous host.
+    range: [0.0, 0.5]
+  known_occurrence:
+    description: Stated/observed target-commodity sites per 100 square kilometres.
+    range: [0.0, 8.0]
+  pathfinder:
+    description: Share of candidate sites with a stated/observed pathfinder commodity.
+    commodities: [CU, PB, ZN, AS, BA]
+  workings:
+    description: Share of candidate sites with a recorded adit, shaft, spoil, leat or incline.
+    feature_types: [adit, shaft, spoil, leat, incline]
+  surface_indicator:
+    description: Presence of a mapped or curated surface indicator (igneous unit, fault, geosite, quartz, gossan).
+    known_when: indicator layer exists for the province
+  terrain:
+    description: Slope and relief setting; weak setting criterion only.
+    slope_range: [0.0, 20.0]
+    relief_range: [0.0, 150.0]

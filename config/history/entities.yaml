@@ -1022,3 +1022,61 @@ entities:
     lon: -3.85
     citation_ids: [cite-bnj-1993-cardiganshire, cite-walesher-rheidol]
     review_status: draft
+
+  - id: "hist:organisation:crown-estate"
+    kind: organisation
+    label: The Crown Estate
+    description: >
+      Manager of the Crown's Mines Royal — naturally occurring gold and silver —
+      in England, Wales and Northern Ireland. Commercial exploration requires a
+      Crown Estate option or lease and separate land access.
+    citation_ids: [cite-crown-estate-mines-royal, cite-crown-estate-wales-2019]
+    review_status: draft
+  - id: "hist:organisation:birmingham-mint"
+    kind: organisation
+    label: Birmingham Mint
+    description: >
+      Ralph Heaton & Sons' private mint, founded in Birmingham in 1850 after the
+      break-up of Boulton's Soho Mint. It is a later organisation than the Soho
+      Mint and must not be conflated with it.
+    dates: {start_year: 1850, end_year: 2003, precision: range, display: "1850–2003"}
+    citation_ids: [cite-graces-birmingham-mint]
+    review_status: draft
+  - id: "hist:event:case-of-mines"
+    kind: event
+    label: Case of Mines
+    description: >
+      The 1568 Exchequer Chamber decision that gold and silver mines in England
+      and Wales belonged to the Crown by prerogative, including in subjects'
+      land.
+    dates: {start_year: 1568, end_year: 1568, precision: year, display: "1568"}
+    citation_ids: [cite-case-of-mines-1568]
+    review_status: draft
+  - id: "hist:event:royal-mines-act-1688"
+    kind: event
+    label: Royal Mines Act 1688
+    description: >
+      The Act provided that no mine of copper, tin, iron or lead should be
+      adjudged a royal mine merely because gold or silver might be extracted.
+    dates: {start_year: 1688, end_year: 1689, precision: range, display: "1688–89"}
+    citation_ids: [cite-royal-mines-act-1688]
+    review_status: draft
+  - id: "hist:event:royal-mines-act-1693"
+    kind: event
+    label: Royal Mines Act 1693
+    description: >
+      The Act clarified the 1688 settlement, allowed owners to work base-metal
+      mines and preserved the Crown's gold/silver rights and pre-emption.
+    dates: {start_year: 1693, end_year: 1693, precision: year, display: "1693"}
+    citation_ids: [cite-royal-mines-act-1693]
+    review_status: draft
+  - id: "hist:event:ag-v-morgan"
+    kind: event
+    label: Attorney-General v Morgan
+    description: >
+      The 1891 case in which Gwynfynydd was held to be a royal gold mine because
+      it was worked for gold and the base metals were commercially
+      inconsiderable.
+    dates: {start_year: 1891, end_year: 1891, precision: year, display: "1891"}
+    citation_ids: [cite-ag-v-morgan-1891, cite-hansard-1901-welsh-gold-royalties]
+    review_status: draft

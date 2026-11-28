@@ -15,6 +15,8 @@ interface MapStore {
   selectedDistrict: string | null;
   selectedTheme: string | null;
   selectedEntity: string | null;
+  selectedProvince: string | null;
+  preciousMode: boolean;
   themeStop: number;
   colourBy: 'site_type' | 'access_type' | 'depth_class';
   layerVisibility: Record<string, boolean>;
@@ -47,6 +49,8 @@ interface MapStore {
   selectDistrict: (districtId: string | null) => void;
   selectTheme: (themeId: string | null, stop?: number) => void;
   selectEntity: (entityId: string | null) => void;
+  selectProvince: (provinceId: string | null) => void;
+  setPreciousMode: (value: boolean) => void;
   setThemeStop: (stop: number) => void;
   setColourBy: (value: 'site_type' | 'access_type' | 'depth_class') => void;
 }
@@ -66,6 +70,8 @@ export const useMapStore = create<MapStore>((set) => ({
   selectedDistrict: null,
   selectedTheme: null,
   selectedEntity: null,
+  selectedProvince: null,
+  preciousMode: false,
   themeStop: 0,
   colourBy: 'site_type',
   layerVisibility: {},
@@ -164,6 +170,7 @@ export const useMapStore = create<MapStore>((set) => ({
       selectedDistrict: null,
       selectedTheme: null,
       selectedEntity: null,
+      selectedProvince: null,
     }),
   selectDistrict: (districtId) =>
     set({
@@ -171,6 +178,7 @@ export const useMapStore = create<MapStore>((set) => ({
       selectedDistrict: districtId,
       selectedTheme: null,
       selectedEntity: null,
+      selectedProvince: null,
     }),
   selectTheme: (themeId, stop = 0) =>
     set({
@@ -178,6 +186,7 @@ export const useMapStore = create<MapStore>((set) => ({
       selectedDistrict: null,
       selectedTheme: themeId,
       selectedEntity: null,
+      selectedProvince: null,
       themeStop: Math.min(20, Math.max(0, Math.round(stop))),
     }),
   selectEntity: (entityId) =>
@@ -186,7 +195,22 @@ export const useMapStore = create<MapStore>((set) => ({
       selectedDistrict: null,
       selectedTheme: null,
       selectedEntity: entityId,
+      selectedProvince: null,
     }),
+  selectProvince: (provinceId) =>
+    set({
+      selected: null,
+      selectedDistrict: null,
+      selectedTheme: null,
+      selectedEntity: null,
+      selectedProvince: provinceId,
+      preciousMode: provinceId !== null,
+    }),
+  setPreciousMode: (value) =>
+    set((state) => ({
+      preciousMode: value,
+      selectedProvince: value ? state.selectedProvince : null,
+    })),
   setThemeStop: (stop) =>
     set({ themeStop: Math.min(20, Math.max(0, Math.round(stop))) }),
   setColourBy: (value) => set({ colourBy: value }),

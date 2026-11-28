@@ -173,7 +173,7 @@ sources:
     ingest_allowed: false
     publication_allowed: true
     required: false
-    capabilities: [curated_history, citations]
+    capabilities: [curated_history, citations, precious_prospectivity]
     url: https://github.com/PatrickMockridge/geocymru
     attribution: GeoCymru contributors
     licence: CC-BY-4.0

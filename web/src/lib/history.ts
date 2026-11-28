@@ -7,7 +7,8 @@ export type HistoryKind =
   | 'organisation'
   | 'event'
   | 'artefact'
-  | 'place';
+  | 'place'
+  | 'province';
 
 export interface HistoryPeriod {
   start_year: number | null;

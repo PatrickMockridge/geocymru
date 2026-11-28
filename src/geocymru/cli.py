@@ -60,6 +60,14 @@ def infer():
 
 
 @app.command()
+def precious(force: bool = False):
+    """Build gold and silver prospectivity and modelled production."""
+    from geocymru.precious.build import build_precious
+
+    console.print(build_precious(force=force))
+
+
+@app.command()
 def lidar(force: bool = False):
     """Download the 3.6 GB Welsh 1 m LiDAR DTM."""
     from geocymru.terrain.lidar import download_dtm

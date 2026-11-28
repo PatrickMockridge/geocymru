@@ -12,6 +12,17 @@ export const HISTORY_SOURCE = 'history-focus';
 export const HISTORY_CIRCLES = 'history-focus-circles';
 export const HISTORY_LABELS = 'history-focus-labels';
 export const HISTORY_SITE_HIGHLIGHT = 'history-site-highlight';
+export const PRECIOUS_PROVINCES_SOURCE = 'precious-provinces';
+export const PRECIOUS_FAIRWAYS_SOURCE = 'precious-fairways';
+export const PRECIOUS_CLUSTERS_SOURCE = 'precious-clusters';
+export const PRECIOUS_INDICATORS_SOURCE = 'precious-indicators';
+export const PRECIOUS_SITES_SOURCE = 'precious-sites';
+const PRECIOUS_FILL_LAYERS = ['precious-provinces-fill', 'precious-fairways-fill'];
+const PRECIOUS_LINE_LAYERS = ['precious-provinces-line', 'precious-fairways-line', 'precious-clusters-line'];
+const PRECIOUS_POINT_LAYERS = ['precious-indicators-points', 'precious-sites-circles'];
+const PRECIOUS_ALL_LAYERS = [...PRECIOUS_FILL_LAYERS, ...PRECIOUS_LINE_LAYERS, ...PRECIOUS_POINT_LAYERS];
+const preciousBounds = new Map<string, [[number, number], [number, number]]>();
+export let preciousLayersReady: Promise<void> = Promise.resolve();
 
 const ACCESS_COLOURS: maplibregl.ExpressionSpecification = [
   'match',
@@ -365,12 +376,246 @@ export function flyToSite(map: MlMap, site: { lat: number; lon: number }): void 
   map.flyTo({ center: [site.lon, site.lat], zoom: Math.max(map.getZoom(), 12), duration: 900 });
 }
 
+function _boundsFromFeature(feature: { geometry?: { coordinates?: unknown }; properties?: Record<string, unknown> }): [[number, number], [number, number]] | null {
+  const geometry = feature.geometry;
+  if (!geometry || !geometry.coordinates) return null;
+  const coords: number[][] = [];
+  const walk = (value: unknown) => {
+    if (!Array.isArray(value)) return;
+    if (typeof value[0] === 'number' && typeof value[1] === 'number') coords.push(value as number[]);
+    else value.forEach(walk);
+  };
+  walk(geometry.coordinates);
+  if (!coords.length) return null;
+  const xs = coords.map((point) => point[0]);
+  const ys = coords.map((point) => point[1]);
+  return [
+    [Math.min(...xs), Math.min(...ys)],
+    [Math.max(...xs), Math.max(...ys)],
+  ];
+}
+
+export async function addPreciousLayers(
+  map: MlMap,
+  base: string,
+  onSelectProvince?: (provinceId: string) => void,
+): Promise<void> {
+  const [provinces, fairways, clusters, indicators, sites] = await Promise.all([
+    fetch(`${base}data/precious/provinces.geojson`).then((r) => (r.ok ? r.json() : null)),
+    fetch(`${base}data/precious/fairways.geojson`).then((r) => (r.ok ? r.json() : null)),
+    fetch(`${base}data/precious/clusters.geojson`).then((r) => (r.ok ? r.json() : null)),
+    fetch(`${base}data/precious/indicators.geojson`).then((r) => (r.ok ? r.json() : null)),
+    fetch(`${base}data/precious/sites.geojson`).then((r) => (r.ok ? r.json() : null)),
+  ]).catch(() => [null, null, null, null, null]);
+  if (!provinces) return;
+  for (const feature of provinces.features ?? []) {
+    const id = String(feature.properties?.id ?? '');
+    const bounds = _boundsFromFeature(feature);
+    if (id && bounds) preciousBounds.set(id, bounds);
+  }
+  const addSource = (id: string, data: unknown) => {
+    if (map.getSource(id)) return;
+    map.addSource(id, { type: 'geojson', data: data as never });
+  };
+  addSource(PRECIOUS_PROVINCES_SOURCE, provinces);
+  if (fairways) addSource(PRECIOUS_FAIRWAYS_SOURCE, fairways);
+  if (clusters) addSource(PRECIOUS_CLUSTERS_SOURCE, clusters);
+  if (indicators) addSource(PRECIOUS_INDICATORS_SOURCE, indicators);
+  if (sites) addSource(PRECIOUS_SITES_SOURCE, sites);
+
+  const hidden = { visibility: 'none' as const };
+  map.addLayer(
+    {
+      id: 'precious-provinces-fill',
+      type: 'fill',
+      source: PRECIOUS_PROVINCES_SOURCE,
+      layout: hidden,
+      paint: {
+        'fill-color': [
+          'interpolate',
+          ['linear'],
+          ['get', 'confidence'],
+          0.2,
+          '#f5f0e6',
+          0.5,
+          '#fbbf24',
+          0.85,
+          '#b45309',
+        ],
+        'fill-opacity': 0.22,
+      },
+    },
+    CIRCLE_LAYER,
+  );
+  map.addLayer(
+    {
+      id: 'precious-provinces-line',
+      type: 'line',
+      source: PRECIOUS_PROVINCES_SOURCE,
+      layout: hidden,
+      paint: {
+        'line-color': '#92400e',
+        'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1, 10, 2],
+        'line-dasharray': [3, 2],
+        'line-opacity': 0.8,
+      },
+    },
+    CIRCLE_LAYER,
+  );
+  if (fairways) {
+    map.addLayer(
+      {
+        id: 'precious-fairways-fill',
+        type: 'fill',
+        source: PRECIOUS_FAIRWAYS_SOURCE,
+        layout: hidden,
+        paint: {
+          'fill-color': '#b45309',
+          'fill-opacity': ['interpolate', ['linear'], ['get', 'confidence'], 0.2, 0.05, 0.85, 0.35],
+        },
+      },
+      CIRCLE_LAYER,
+    );
+    map.addLayer(
+      {
+        id: 'precious-fairways-line',
+        type: 'line',
+        source: PRECIOUS_FAIRWAYS_SOURCE,
+        layout: hidden,
+        paint: { 'line-color': '#7c2d12', 'line-width': 1.2, 'line-opacity': 0.8 },
+      },
+      CIRCLE_LAYER,
+    );
+  }
+  if (clusters) {
+    map.addLayer(
+      {
+        id: 'precious-clusters-line',
+        type: 'line',
+        source: PRECIOUS_CLUSTERS_SOURCE,
+        layout: hidden,
+        paint: {
+          'line-color': '#0f766e',
+          'line-width': 1.4,
+          'line-dasharray': [2, 2],
+          'line-opacity': 0.9,
+        },
+      },
+      CIRCLE_LAYER,
+    );
+  }
+  if (indicators) {
+    map.addLayer({
+      id: 'precious-indicators-points',
+      type: 'circle',
+      source: PRECIOUS_INDICATORS_SOURCE,
+      layout: hidden,
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 2.5, 12, 4.5],
+        'circle-color': [
+          'match',
+          ['get', 'kind'],
+          'quartz_vein',
+          '#eab308',
+          'gossan',
+          '#b45309',
+          'basalt_lava',
+          '#7c3aed',
+          'rhyolite_tuff',
+          '#db2777',
+          'felsic_intrusion',
+          '#dc2626',
+          'mafic_intrusion',
+          '#4c1d95',
+          'geosite',
+          '#0f766e',
+          'mineralised_fault',
+          '#475569',
+          '#9ca3af',
+        ],
+        'circle-opacity': 0.8,
+        'circle-stroke-color': '#fffdf7',
+        'circle-stroke-width': 0.5,
+      },
+    });
+  }
+  if (sites) {
+    map.addLayer({
+      id: 'precious-sites-circles',
+      type: 'circle',
+      source: PRECIOUS_SITES_SOURCE,
+      layout: hidden,
+      paint: {
+        'circle-radius': [
+          'interpolate',
+          ['linear'],
+          ['get', 'p50_oz'],
+          0,
+          2,
+          10000,
+          4,
+          100000,
+          8,
+          1000000,
+          14,
+        ],
+        'circle-color': [
+          'match',
+          ['get', 'commodity'],
+          'AU',
+          '#d97706',
+          'AG',
+          '#64748b',
+          'AU+AG',
+          '#7c3aed',
+          '#9ca3af',
+        ],
+        'circle-opacity': 0.8,
+        'circle-stroke-color': '#fffdf7',
+        'circle-stroke-width': 0.5,
+      },
+    });
+  }
+  if (onSelectProvince) {
+    map.on('click', 'precious-provinces-fill', (event) => {
+      const id = event.features?.[0]?.properties?.id;
+      if (id) onSelectProvince(String(id));
+    });
+    map.on('mouseenter', 'precious-provinces-fill', () => {
+      map.getCanvas().style.cursor = 'pointer';
+    });
+    map.on('mouseleave', 'precious-provinces-fill', () => {
+      map.getCanvas().style.cursor = '';
+    });
+  }
+}
+
+export function setPreciousFocus(map: MlMap, enabled: boolean, provinceId: string | null): void {
+  for (const layer of PRECIOUS_ALL_LAYERS) {
+    if (!map.getLayer(layer)) continue;
+    map.setLayoutProperty(layer, 'visibility', enabled ? 'visible' : 'none');
+  }
+  if (!enabled) return;
+  const provinceFilter = provinceId ? ['==', ['get', 'id'], provinceId] : null;
+  if (map.getLayer('precious-provinces-fill')) {
+    map.setFilter('precious-provinces-fill', provinceFilter as never);
+    map.setFilter('precious-provinces-line', provinceFilter as never);
+  }
+  for (const layer of ['precious-fairways-fill', 'precious-fairways-line', 'precious-clusters-line', 'precious-indicators-points', 'precious-sites-circles']) {
+    if (!map.getLayer(layer)) continue;
+    map.setFilter(layer, provinceId ? ['==', ['get', 'province_id'], provinceId] : null);
+  }
+  const bounds = provinceId ? preciousBounds.get(provinceId) : null;
+  if (bounds) map.fitBounds(bounds, { padding: 48, duration: 900, maxZoom: 11 });
+}
+
 export async function createMap(
   container: HTMLElement,
   base: string,
   initial: InitialView,
   onSelect: (site: SiteFeature | null) => void,
   onSelectDistrict: (districtId: string) => void,
+  onSelectProvince?: (provinceId: string) => void,
 ): Promise<{ map: MlMap; layers: LayerConfig[] }> {
   ensureProtocol();
   const map = new maplibregl.Map({
@@ -449,6 +694,7 @@ export async function createMap(
           .then((geojson) => {
             map.addSource(SOURCE_ID, { type: 'geojson', data: geojson });
             addSiteLayers(map, false);
+            preciousLayersReady = addPreciousLayers(map, base, onSelectProvince);
             resolve({ map, layers: configs });
           });
         return;
@@ -539,6 +785,7 @@ export async function createMap(
             ...(districtConfig ? [DISTRICT_LAYER] : []),
             ...(heritageConfig ? [HERITAGE_LAYER] : []),
             ...geology.flatMap((layer) => geologyLayerIds(layer.id)),
+            ...PRECIOUS_ALL_LAYERS,
           ].filter((id) => map.getLayer(id)),
         });
         if (!hits.length) {
@@ -553,6 +800,8 @@ export async function createMap(
       map.on('mouseleave', CIRCLE_LAYER, () => {
         map.getCanvas().style.cursor = '';
       });
+
+      preciousLayersReady = addPreciousLayers(map, base, onSelectProvince);
 
       resolve({ map, layers: configs });
     });

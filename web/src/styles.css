@@ -963,3 +963,240 @@ section h2 {
     max-height: 52%;
   }
 }
+
+/* Gold and silver prospectivity */
+.precious-list {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+
+.precious-totals {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.6rem 0;
+}
+
+.precious-totals > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 0.6rem;
+  padding: 0.45rem 0.55rem;
+  background: #f7f3ea;
+  border-radius: 6px;
+  font-size: 0.78rem;
+}
+
+.precious-totals span {
+  color: var(--muted);
+  text-transform: capitalize;
+}
+
+.precious-totals small {
+  grid-column: 1 / -1;
+  color: var(--muted);
+}
+
+.precious-buttons {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.precious-button {
+  text-align: left;
+  border: 1px solid var(--line);
+  background: #fffdf7;
+  border-radius: 6px;
+  padding: 0.5rem 0.6rem;
+  cursor: pointer;
+}
+
+.precious-button span {
+  display: block;
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.precious-button small {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.precious-button:hover,
+.precious-button.active {
+  border-color: #b45309;
+  background: #fff7ed;
+}
+
+.precious-panel {
+  overflow-y: auto;
+}
+
+.precious-caveat {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 6px;
+  padding: 0.6rem 0.7rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  margin: 0.7rem 0;
+}
+
+.precious-section .estimate-bar-block {
+  margin-top: 0.5rem;
+}
+
+.estimate-row {
+  margin: 0.7rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.estimate-row.compact {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 0;
+  margin: 0.2rem 0;
+}
+
+.estimate-head {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin-bottom: 0.3rem;
+}
+
+.estimate-bar-block {
+  font-size: 0.76rem;
+}
+
+.estimate-label {
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+
+.estimate-bar {
+  position: relative;
+  height: 10px;
+  background: #ece5d8;
+  border-radius: 999px;
+  margin: 0.45rem 0 0.25rem;
+}
+
+.estimate-range {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #f59e0b;
+  opacity: 0.55;
+  border-radius: 999px;
+}
+
+.estimate-median {
+  position: absolute;
+  top: -3px;
+  width: 3px;
+  height: 16px;
+  background: #b45309;
+  transform: translateX(-1px);
+}
+
+.estimate-floor {
+  position: absolute;
+  top: -1px;
+  width: 1px;
+  height: 12px;
+  background: #0f766e;
+}
+
+.estimate-values {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+}
+
+.estimate-values strong {
+  color: var(--ink);
+}
+
+.estimate-recorded {
+  color: #0f766e;
+  font-size: 0.72rem;
+}
+
+.precious-evidence {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+.precious-evidence th,
+.precious-evidence td {
+  text-align: left;
+  padding: 0.2rem 0.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.precious-evidence th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.panel-list,
+.cluster-list,
+.indicator-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.3rem 0;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+}
+
+.panel-list li,
+.cluster-list li,
+.indicator-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.25rem;
+}
+
+.panel-list em {
+  color: #b91c1c;
+  font-style: normal;
+  font-size: 0.7rem;
+}
+
+.cluster-list small,
+.indicator-list small {
+  color: var(--muted);
+}
+
+.precious-details summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.badge.prior-only,
+.badge.prior_only {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge.anchored {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge.grade_based {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge.scenario {
+  background: #f3e8ff;
+  color: #6b21a8;
+}

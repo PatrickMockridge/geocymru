@@ -74,6 +74,22 @@ describe('filter store', () => {
     expect(useMapStore.getState().layerVisibility.sites).toBe(false);
   });
 
+  it('province focus is mutually exclusive with other panels', () => {
+    useMapStore.getState().selectProvince('prov:central-wales');
+    let state = useMapStore.getState();
+    expect(state.selectedProvince).toBe('prov:central-wales');
+    expect(state.preciousMode).toBe(true);
+    expect(state.selected).toBeNull();
+    expect(state.selectedDistrict).toBeNull();
+    expect(state.selectedTheme).toBeNull();
+    expect(state.selectedEntity).toBeNull();
+
+    useMapStore.getState().selectTheme('hist:theme:coal');
+    state = useMapStore.getState();
+    expect(state.selectedProvince).toBeNull();
+    expect(state.selectedTheme).toBe('hist:theme:coal');
+  });
+
   it('All/None layers set every known layer', () => {
     useMapStore.getState().setLayerDefaults([
       { id: 'sites', default: true },

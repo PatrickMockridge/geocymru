@@ -6,6 +6,14 @@ from geocymru.mcp.server import (
     history_search,
     history_theme,
     history_themes,
+    precious_clusters,
+    precious_estimates,
+    precious_evidence,
+    precious_for_site,
+    precious_overview,
+    precious_province,
+    precious_provinces,
+    precious_validation,
     site_history,
 )
 
@@ -44,3 +52,24 @@ def test_history_tools_when_warehouse_is_built():
     assert theme["stops"]
     rows = site_history("wls:dolaucothi-74a4a6")
     assert any(row["link_basis"] == "documented" for row in rows)
+
+
+def test_precious_tools_when_warehouse_is_built():
+    if not DB_PATH.exists():
+        pytest.skip("precious warehouse not built")
+    overview = precious_overview()
+    assert overview["counts"]["precious_provinces"] >= 13
+    provinces = precious_provinces()
+    assert len(provinces) >= 13
+    province = precious_province("prov:dolgellau-gold-belt")
+    assert province["evidence"]
+    assert province["panel"]
+    assert province["estimates"]
+    site = precious_for_site("wls:clogau-0a01f8")
+    assert site and site["province_id"] == "prov:dolgellau-gold-belt"
+    rows = precious_estimates(province_id="prov:central-wales", commodity="AG")
+    assert rows
+    assert all(row["p10_oz"] <= row["p50_oz"] <= row["p90_oz"] for row in rows)
+    assert precious_evidence("prov:central-wales")
+    assert precious_clusters("prov:halkyn-minera") is not None
+    assert precious_validation()

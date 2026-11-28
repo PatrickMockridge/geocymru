@@ -1,0 +1,103 @@
+# Curated surface indicators that cannot be derived at 1:625k. These are
+# documented localities, not a regional survey. BGS igneous units, faults,
+# GCR/RIG geosites and NMRW workings are generated from the datasets.
+indicators:
+  - id: pind:parys-gossan
+    province_id: prov:anglesey-parys
+    kind: gossan
+    name: Parys Mountain gossan
+    lon: -4.3471
+    lat: 53.3855
+    description: >
+      Gossan capping to the Great Lode, with abundant anglesite; Parys is the
+      type locality for anglesite.
+    confidence: 0.9
+    citation_ids: [cite-gcr-parys]
+  - id: pind:parys-rhyolite
+    province_id: prov:anglesey-parys
+    kind: igneous_host
+    name: Parys rhyolite and shale host
+    lon: -4.35
+    lat: 53.39
+    description: >
+      Silicic volcanic host at the Ordovician-Silurian shale/rhyolite contact;
+      massive sulphide lenses and copper stockwork.
+    confidence: 0.8
+    citation_ids: [cite-gcr-parys]
+  - id: pind:clogau-quartz
+    province_id: prov:dolgellau-gold-belt
+    kind: quartz_vein
+    name: Clogau quartz reef
+    lon: -3.9636
+    lat: 52.7622
+    description: >
+      Branched, discordant E-W to ENE-WSW gold-bearing quartz veins in Cambrian
+      metasediments; quartz reefs and adits.
+    confidence: 0.9
+    citation_ids: [cite-gcr-dolgellau, cite-platten-dominy-1999]
+  - id: pind:dolgellau-greenstone
+    province_id: prov:dolgellau-gold-belt
+    kind: igneous_host
+    name: Dolgellau greenstone host
+    lon: -3.9
+    lat: 52.75
+    description: >
+      Cambrian greenstones and graphitic horizons associated with gold-bearing
+      veins in the Dolgellau belt.
+    confidence: 0.75
+    citation_ids: [cite-gcr-dolgellau]
+  - id: pind:cwmystwyth-quartz
+    province_id: prov:central-wales
+    kind: quartz_vein
+    name: Cwmystwyth quartz-sulphide veins
+    lon: -3.7605
+    lat: 52.3563
+    description: >
+      Narrow quartz-sulphide veins with galena and sphalerite in Ordovician and
+      Silurian sediments; recorded silver 33,509 oz.
+    confidence: 0.9
+    citation_ids: [cite-bgs-or1014, cite-gcr-v36-wales]
+  - id: pind:dolaucothi-reef
+    province_id: prov:dolaucothi
+    kind: quartz_vein
+    name: Dolaucothi Roman lode
+    lon: -3.9509
+    lat: 52.0449
+    description: >
+      Thrust-controlled auriferous quartz reef up to 6 m thick, with pyrite and
+      arsenopyrite in pyritised shale bands.
+    confidence: 0.9
+    citation_ids: [cite-gcr-dolaucothi]
+  - id: pind:halkyn-galena
+    province_id: prov:halkyn-minera
+    kind: geosite
+    name: Halkyn Mountain galena-sphalerite
+    lon: -3.18
+    lat: 53.22
+    description: >
+      Carboniferous Limestone-hosted MVT veins along N-S and E-W faults;
+      galena and sphalerite with silver in galena.
+    confidence: 0.85
+    citation_ids: [cite-gcr-halkyn, cite-bgs-or1014]
+  - id: pind:minera-quartz
+    province_id: prov:halkyn-minera
+    kind: mineralised_fault
+    name: Minera quartz-rich veins
+    lon: -3.07
+    lat: 53.05
+    description: >
+      Quartz-rich veins in the Minera block, in contrast to the quartz-poor
+      Halkyn Mountain veins; galena and sphalerite.
+    confidence: 0.75
+    citation_ids: [cite-gcr-halkyn]
+  - id: pind:great-orme-dolomite
+    province_id: prov:great-orme
+    kind: igneous_host
+    name: Great Orme copper-dolomite
+    lon: -3.85
+    lat: 53.33
+    description: >
+      Dolomite-hosted copper veins with malachite, goethite and chalcopyrite;
+      silver is a trace constituent only.
+    confidence: 0.7
+    citation_ids: [cite-gcr-v36-wales]

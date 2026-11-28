@@ -6,8 +6,8 @@
 - Web: `cd web && npm ...`.
 - Gate: `make check` runs ruff, pyright, pytest and the data checks.
 - Data chain: `ingest -> normalize -> geology -> designations -> nmrw -> resolve
-  -> lidar -> terrain -> infer -> history -> build -> tiles -> publish ->
-  validate`.
+  -> lidar -> terrain -> infer -> precious -> history -> build -> tiles ->
+  publish -> validate`.
 - `geocymru lidar` downloads 3.6 GB into `data/raw/lidar/`; never commit it.
 
 ## Rules
@@ -22,6 +22,12 @@
   observed evidence goes in `site_commodities`; inferred rows stay flagged.
 - Every inferred row needs `basis` and `confidence`; inferred confidence is
   capped at 0.85. Depth is a class, never a point measurement.
+- Precious-metal estimates are modelled historical output with 80% intervals,
+  never reserves or resources. Recorded output is a floor. Keep accounting units
+  distinct so overlapping gold provinces are not double counted.
+- Small mines and sparse clusters lower the reporting-probability prior; state
+  the assumption and publish the sensitivity. Do not present a prior-only row as
+  a measurement.
 - Every history entity, relation, theme and stop needs a citation in
   `config/history/citations.yaml`; every theme needs at least two. `curated`
   history never enters the stated site tables. Documented site links must be

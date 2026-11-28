@@ -16,7 +16,7 @@ from geocymru.history.wikidata import _time_value, licence_allowed
 
 def test_curated_config_is_valid():
     config = load_history_config()
-    assert len(config.themes) == 16
+    assert len(config.themes) == 17
     assert len(config.entities) >= 60
     assert validate_config(config) == []
     assert {theme.theme_kind for theme in config.themes} == {
@@ -82,12 +82,8 @@ def test_date_validation():
     assert validate_date(
         HistoricalDate(start_year=-5000, end_year=-5000, precision="year", display="5000 BC")
     )
-    assert validate_date(
-        HistoricalDate(precision="circa", display="1900", circa=False)
-    )
-    assert not validate_date(
-        HistoricalDate(precision="circa", display="c. 1900", circa=True)
-    )
+    assert validate_date(HistoricalDate(precision="circa", display="1900", circa=False))
+    assert not validate_date(HistoricalDate(precision="circa", display="c. 1900", circa=True))
 
 
 def test_link_precedence_and_ambiguity():

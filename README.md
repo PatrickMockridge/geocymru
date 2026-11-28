@@ -40,13 +40,18 @@ It ships three things from one pipeline:
   and surface-expression class, each with a rule basis and confidence.
 - **18 district profiles** (Central Wales, Dolgellau, Parys Mountain,
   Halkyn–Minera, South Wales Coalfield, Slate Belt and others).
-- **A curated history graph** with 16 themes covering copper and Conder tokens,
+- **A curated history graph** with 17 themes covering copper and Conder tokens,
   Welsh gold, Rheidol lead–zinc–silver and the Aberystwyth mint, coal, slate,
   iron, Halkyn–Minera, Great Orme, Swansea smelting, stone and industrial
   minerals, Roman mining, Mines Royal, labour and community, transport and ports,
   environment and heritage, and science and survey. Every published site is a
   graph node with district and stated-commodity context; documented people,
   organisations, events, artefacts and places are cited.
+- **Gold and silver prospectivity**: 13 deposit provinces, confidence fairways,
+  under-recorded clusters, surface indicators and a Bayesian historical
+  production model with 80% intervals. Recorded output is a floor; small mines
+  and sparse clusters lower the reporting prior. The history theme
+  `precious-metals-and-the-crown` links the law, mints, coinage and record loss.
 - BGS bedrock, superficial deposits and faults; 474 GCR sites and 840 RIGS.
 
 **Measured vs inferred.** Everything from a source is `stated` or `observed`.
@@ -76,6 +81,7 @@ uv run geocymru resolve
 uv run geocymru lidar            # 3.6 GB Welsh 1 m DTM
 uv run geocymru terrain
 uv run geocymru infer
+uv run geocymru precious         # gold/silver prospectivity + estimates
 uv run geocymru history          # curated history graph
 uv run geocymru tiles            # needs Docker
 uv run geocymru build
@@ -109,13 +115,17 @@ Example client configuration:
 
 Tools: `search_sites`, `get_site`, `get_site_inference`, `commodity_evidence`,
 `list_districts`, `district_profile`, `districts_near`, `inference_explain`,
-`nearby`, `sites_in_bbox`, `commodity_summary`, `timeline`, `history_search`,
+`nearby`, `sites_in_bbox`, `commodity_summary`, `timeline`, `precious_overview`,
+`precious_provinces`, `precious_province`, `precious_for_site`,
+`precious_estimates`, `precious_evidence`, `precious_clusters`,
+`precious_validation`, `history_search`,
 `history_get`, `history_relations`, `history_neighbourhood`, `site_history`,
 `history_themes`, `history_theme`, `history_timeline`, `history_citations`,
 `geology_at`, `sources_for_site`, and a guarded read-only `sql_query`. Resources:
 `geocymru://datapackage`, `geocymru://sources`,
 `geocymru://history/schema`, `geocymru://history/themes`,
-`geocymru://history/citations`.
+`geocymru://history/citations`, `geocymru://precious/schema`,
+`geocymru://precious/provinces`, `geocymru://precious/assumptions`.
 
 ## Downloads
 

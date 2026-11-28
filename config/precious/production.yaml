@@ -1,0 +1,389 @@
+# Cited production anchors. Individual facts with attribution only; no bulk
+# extract from citation-only sources.
+#
+# quality: recorded | partial | aggregate | grade_based | scenario
+# estimate_kind: recorded_total | recorded_sample | grade_based | prior_only | scenario
+entries:
+  # --- Harlech / Dolgellau gold accounting unit ---------------------------
+  - id: prod:au-harlech-dome
+    scope: accounting_unit
+    accounting_unit: au-harlech-dome
+    province_id: prov:dolgellau-gold-belt
+    commodity: AU
+    ounces: 131000
+    period_start: 1800
+    period_end: 1998
+    quality: aggregate
+    estimate_kind: recorded_total
+    source_variants: "BGS 1999: about 4 t since 1861, ~90% from Dolgellau; CPR 2016: 131,000 oz"
+    citation_ids: [cite-cpr-dolgellau-2016, cite-bgs-gold-in-britain, cite-gcr-dolgellau]
+    note: >
+      Belt total for the Dolgellau/Harlech population. Dolgellau, Harlech and
+      Coed y Brenin share this accounting unit and must not be summed.
+
+  - id: prod:clogau
+    scope: site
+    site_id: wls:clogau-0a01f8
+    accounting_unit: au-harlech-dome
+    province_id: prov:dolgellau-gold-belt
+    commodity: AU
+    ounces: 81000
+    period_start: 1854
+    period_end: 1998
+    quality: recorded
+    estimate_kind: recorded_total
+    source_variants: "CPR 2016: ~81,000 oz; some literature gives ~100,000 oz"
+    citation_ids: [cite-cpr-dolgellau-2016, cite-gcr-dolgellau]
+    note: Clogau St David's, Bontddu.
+
+  - id: prod:gwynfynydd
+    scope: site
+    site_id: wls:gwynfynydd-c42979
+    accounting_unit: au-harlech-dome
+    province_id: prov:coed-y-brenin
+    commodity: AU
+    ounces: 45000
+    period_start: 1860
+    period_end: 1998
+    quality: recorded
+    estimate_kind: recorded_total
+    source_variants: "CPR 2016: ~45,000 oz; some literature gives ~50,000 oz"
+    citation_ids: [cite-cpr-dolgellau-2016, cite-bgs-harlech-mrp29]
+    note: Gwynfynydd, Mawddach; processing mill in Coed y Brenin.
+
+  - id: prod:cefn-coch
+    scope: site
+    site_id: wls:cefn-coch-073ed4
+    accounting_unit: au-harlech-dome
+    province_id: prov:coed-y-brenin
+    commodity: AU
+    ounces: 666
+    period_start: 1844
+    period_end: 1866
+    quality: recorded
+    estimate_kind: recorded_total
+    source_variants: "1844-1866 table: 478 oz; table to 1865: 666 oz"
+    citation_ids: [cite-bgs-harlech-mrp29]
+    note: Coed y Brenin quartz lodes.
+
+  - id: prod:berthllwyd
+    scope: site
+    site_id: wls:berthllwyd-7ca651
+    accounting_unit: au-harlech-dome
+    province_id: prov:coed-y-brenin
+    commodity: AU
+    ounces: 282.5
+    period_start: 1844
+    period_end: 1866
+    quality: recorded
+    estimate_kind: recorded_total
+    citation_ids: [cite-bgs-harlech-mrp29]
+
+  - id: prod:tyddyn-gwladys
+    scope: site
+    site_id: wls:tyddyn-gwladys-bf567c
+    accounting_unit: au-harlech-dome
+    province_id: prov:coed-y-brenin
+    commodity: AU
+    ounces: 7
+    period_start: 1860
+    period_end: 1899
+    quality: recorded
+    estimate_kind: recorded_total
+    citation_ids: [cite-bgs-harlech-mrp29]
+
+  - id: prod:dolfrwynog
+    scope: site
+    site_id: wls:dolfrwynog-ee58de
+    accounting_unit: au-harlech-dome
+    province_id: prov:coed-y-brenin
+    commodity: AU
+    ounces: 167.25
+    period_start: 1844
+    period_end: 1865
+    quality: recorded
+    estimate_kind: recorded_total
+    citation_ids: [cite-bgs-harlech-mrp29]
+
+  - id: prod:castell-carn-dochan
+    scope: site
+    site_id: wls:castell-carn-dochan-bc00be
+    accounting_unit: au-harlech-dome
+    province_id: prov:dolgellau-gold-belt
+    commodity: AU
+    ounces: 1606
+    period_start: 1844
+    period_end: 1898
+    quality: recorded
+    estimate_kind: recorded_total
+    source_variants: "1844-1866 table: 1,104 oz; table to 1865: 1,606 oz"
+    citation_ids: [cite-bgs-harlech-mrp29]
+
+  # --- Dolaucothi: scenarios, not part of the Wales total -----------------
+  - id: prod:dolaucothi-low
+    scope: accounting_unit
+    accounting_unit: au-dolaucothi
+    province_id: prov:dolaucothi
+    commodity: AU
+    ounces: 26700
+    period_start: 75
+    period_end: 300
+    quality: scenario
+    estimate_kind: scenario
+    source_variants: "Annels & Burnham: 830 kg; rounded to 26,700 oz"
+    citation_ids: [cite-gcr-dolaucothi]
+    note: Conservative Roman-era estimate; not a production total.
+
+  - id: prod:dolaucothi-high
+    scope: accounting_unit
+    accounting_unit: au-dolaucothi
+    province_id: prov:dolaucothi
+    commodity: AU
+    ounces: 1000000
+    period_start: 75
+    period_end: 300
+    quality: scenario
+    estimate_kind: scenario
+    source_variants: "Mitchell: 1 million oz from 4 Mt rock; older high estimate"
+    citation_ids: [cite-gcr-dolaucothi]
+    note: High scenario only; do not present as a central estimate.
+
+  # --- Central Wales silver ----------------------------------------------
+  - id: prod:ag-central-wales
+    scope: accounting_unit
+    accounting_unit: ag-central-wales
+    province_id: prov:central-wales
+    commodity: AG
+    ounces: 2500000
+    period_start: 1840
+    period_end: 1920
+    quality: aggregate
+    estimate_kind: recorded_total
+    source_variants: "BGS Table 11: 19 largest mines sum ~2.39 Moz; orefield recorded total >2.5 Moz"
+    citation_ids: [cite-bgs-or1014, cite-ridgway-silver-1983]
+    note: >
+      Recorded orefield total. The BGS report warns that recorded outputs may
+      not be the true total; the model adds a separate unrecorded component.
+
+  - id: prod:van
+    scope: site
+    site_id: wls:van-c197dd
+    accounting_unit: ag-central-wales
+    province_id: prov:central-wales
+    commodity: AG
+    ounces: 756142
+    period_start: 1845
+    period_end: 1920
+    quality: recorded
+    estimate_kind: recorded_total
+    citation_ids: [cite-bgs-or1014]
+
+  - id: prod:frongoch
+    scope: site
+    site_id: wls:frongoch-e97451
+    accounting_unit: ag-central-wales
+    province_id: prov:central-wales
+    commodity: AG
+    ounces: 20153
+    quality: recorded
+    estimate_kind: recorded_total
+    citation_ids: [cite-bgs-or1014]
+
+  - id: prod:logaulas
+    scope: site
+    site_id: wls:logaulas-db4542
+    accounting_unit: ag-central-wales
+    province_id: prov:central-wales
+    commodity: AG
+    ounces: 19668
+    quality: recorded
+    estimate_kind: recorded_total
+    citation_ids: [cite-bgs-or1014]
+
+  - id: prod:dylife
+    scope: site
+    site_id: wls:dylife-adf203
+    accounting_unit: ag-central-wales
+    province_id: prov:central-wales
+    commodity: AG
+    ounces: 126286
+    quality: recorded
+    estimate_kind: recorded_total
+    citation_ids: [cite-bgs-or1014]
+
+  - id: prod:cwmystwyth
+    scope: site
+    site_id: wls:cwmystwyth-263cbe
+    accounting_unit: ag-central-wales
+    province_id: prov:central-wales
+    commodity: AG
+    ounces: 33509
+    period_start: 1848
+    period_end: 1916
+    quality: recorded
+    estimate_kind: recorded_total
+    citation_ids: [cite-bgs-or1014, cite-nerc-cwmystwyth]
+    note: 32,912 t Pb and 19,913 t Zn recorded; about 3.3 oz Ag/t lead ore.
+
+  - id: prod:goginan
+    scope: site
+    site_id: wls:goginan-e8bd91
+    accounting_unit: ag-central-wales
+    province_id: prov:central-wales
+    commodity: AG
+    ounces: 170120
+    quality: recorded
+    estimate_kind: recorded_total
+    citation_ids: [cite-bgs-or1014]
+
+  - id: prod:esgairmwyn
+    scope: site
+    site_id: wls:esgairmwyn-320108
+    accounting_unit: ag-central-wales
+    province_id: prov:central-wales
+    commodity: AG
+    ounces: 64317
+    quality: recorded
+    estimate_kind: recorded_total
+    citation_ids: [cite-bgs-or1014]
+
+  - id: prod:cwmerfin
+    scope: site
+    site_id: wls:cwmerfin-d84d52
+    accounting_unit: ag-central-wales
+    province_id: prov:central-wales
+    commodity: AG
+    ounces: 122075
+    quality: recorded
+    estimate_kind: recorded_total
+    citation_ids: [cite-bgs-or1014]
+
+  - id: prod:glogfach
+    scope: site
+    site_id: wls:glogfach-b53171
+    accounting_unit: ag-central-wales
+    province_id: prov:central-wales
+    commodity: AG
+    ounces: 182594
+    quality: recorded
+    estimate_kind: recorded_total
+    citation_ids: [cite-bgs-or1014]
+
+  - id: prod:grogwynion
+    scope: site
+    site_id: wls:grogwynion-1496e1
+    accounting_unit: ag-central-wales
+    province_id: prov:central-wales
+    commodity: AG
+    ounces: 132568
+    quality: recorded
+    estimate_kind: recorded_total
+    citation_ids: [cite-bgs-or1014]
+
+  - id: prod:llanerchyraur
+    scope: site
+    site_id: wls:llanerchyraur-5046b6
+    accounting_unit: ag-central-wales
+    province_id: prov:central-wales
+    commodity: AG
+    ounces: 1047
+    quality: recorded
+    estimate_kind: recorded_total
+    citation_ids: [cite-bgs-or1014]
+
+  - id: prod:bronfloyd
+    scope: site
+    site_id: wls:bronfloyd-15bb23
+    accounting_unit: ag-central-wales
+    province_id: prov:central-wales
+    commodity: AG
+    ounces: 29322
+    quality: recorded
+    estimate_kind: recorded_total
+    citation_ids: [cite-bgs-or1014]
+
+  - id: prod:cwmbrwyno
+    scope: site
+    site_id: wls:cwmbrwyno-675504
+    accounting_unit: ag-central-wales
+    province_id: prov:central-wales
+    commodity: AG
+    ounces: 74784
+    quality: recorded
+    estimate_kind: recorded_total
+    citation_ids: [cite-bgs-or1014]
+
+  - id: prod:brynyrafr
+    scope: site
+    site_id: wls:brynyrafr-37ab56
+    accounting_unit: ag-central-wales
+    province_id: prov:central-wales
+    commodity: AG
+    ounces: 36423
+    quality: recorded
+    estimate_kind: recorded_total
+    citation_ids: [cite-bgs-or1014]
+
+  - id: prod:dyfngwm
+    scope: site
+    site_id: wls:dyfngwm-d91cab
+    accounting_unit: ag-central-wales
+    province_id: prov:central-wales
+    commodity: AG
+    ounces: 35024
+    quality: recorded
+    estimate_kind: recorded_total
+    citation_ids: [cite-bgs-or1014]
+
+  - id: prod:bwlch
+    scope: site
+    site_id: wls:bwlch-consols-94a1f7
+    accounting_unit: ag-central-wales
+    province_id: prov:central-wales
+    commodity: AG
+    ounces: 173527
+    quality: recorded
+    estimate_kind: recorded_total
+    citation_ids: [cite-bgs-or1014]
+    note: BGS Table 11 "Bwlch" matched to Bwlch Consols; name variant.
+
+  # --- Halkyn-Minera: grade-based silver, no recorded total ---------------
+  - id: prod:ag-halkyn-minera
+    scope: accounting_unit
+    accounting_unit: ag-halkyn-minera
+    province_id: prov:halkyn-minera
+    commodity: AG
+    ounces: null
+    quality: grade_based
+    estimate_kind: grade_based
+    tonnes_low: 1900000
+    tonnes_high: 1900000
+    grade_low_g_t: 50
+    grade_mid_g_t: 100
+    grade_high_g_t: 275
+    grade_max_g_t: 550
+    citation_ids: [cite-bgs-or1014, cite-gcr-halkyn]
+    note: >
+      1.9 Mt lead concentrates at 75-80% Pb and 346,500 t zinc concentrates.
+      Galena carries up to 550 mg/kg Ag; no total silver was recorded. Silver
+      estimate is a grade-based model, not a reported output.
+
+  # --- Parys: copper documented, silver prior-only -----------------------
+  - id: prod:ag-anglesey-parys
+    scope: accounting_unit
+    accounting_unit: ag-anglesey-parys
+    province_id: prov:anglesey-parys
+    commodity: AG
+    ounces: null
+    quality: grade_based
+    estimate_kind: grade_based
+    tonnes_low: 2600000
+    tonnes_high: 3700000
+    grade_low_g_t: 5
+    grade_mid_g_t: 10
+    grade_high_g_t: 50
+    grade_max_g_t: 78
+    citation_ids: [cite-gcr-parys]
+    note: >
+      >130,000 t Cu from 2.6-3.7 Mt ore; a local intersection assayed 78 g/t Ag.
+      Historical silver was not recorded. Treat as grade-based prior only.

@@ -27,6 +27,7 @@ data: sync
 	uv run geocymru lidar
 	uv run geocymru terrain
 	uv run geocymru infer
+	uv run geocymru precious
 	uv run geocymru history
 	uv run geocymru build
 	uv run geocymru tiles

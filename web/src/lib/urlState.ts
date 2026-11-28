@@ -19,6 +19,7 @@ export interface ViewState {
   district?: string | null;
   theme?: string | null;
   entity?: string | null;
+  province?: string | null;
   stop?: number | null;
 }
 
@@ -35,6 +36,7 @@ export const DEFAULT_STATE: ViewState = {
   district: null,
   theme: null,
   entity: null,
+  province: null,
   stop: null,
 };
 
@@ -80,6 +82,7 @@ export function parseUrl(search: string): ViewState {
     district: params.get('district'),
     theme: params.get('theme'),
     entity: params.get('entity'),
+    province: params.get('province'),
     stop: params.get('theme')
       ? Math.min(20, Math.max(0, Math.round(number(params.get('stop'), 0))))
       : null,
@@ -110,6 +113,8 @@ export function toSearchParams(state: ViewState): string {
     params.set('entity', state.entity);
   } else if (state.district) {
     params.set('district', state.district);
+  } else if (state.province) {
+    params.set('province', state.province);
   }
   return params.toString();
 }

@@ -17,6 +17,7 @@ interface SiteHistorySectionProps {
   base: string;
   onOpenTheme: (themeId: string) => void;
   onOpenEntity: (entityId: string) => void;
+  onOpenProvince: (provinceId: string) => void;
 }
 
 export function SiteHistorySection({
@@ -24,6 +25,7 @@ export function SiteHistorySection({
   base,
   onOpenTheme,
   onOpenEntity,
+  onOpenProvince,
 }: SiteHistorySectionProps) {
   const [rows, setRows] = useState<SiteHistoryRow[]>([]);
   const [themes, setThemes] = useState<HistoryThemeIndex[]>([]);
@@ -76,7 +78,14 @@ export function SiteHistorySection({
                   {labelFor(row)}
                 </button>
               ) : (
-                <button className="link-button" onClick={() => onOpenEntity(row.entity_id)}>
+                <button
+                  className="link-button"
+                  onClick={() =>
+                    row.entity_id.startsWith('prov:')
+                      ? onOpenProvince(row.entity_id)
+                      : onOpenEntity(row.entity_id)
+                  }
+                >
                   {labelFor(row)}
                 </button>
               )}

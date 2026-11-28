@@ -18,7 +18,7 @@ recorded in `config/expected_counts.yaml`.
 | Natural Resources Wales | RIGS | 840 | OGL 3.0 | open |
 | Office for National Statistics | Wales country boundary | 1 | OGL 3.0 | open |
 | OpenStreetMap | Quarries, shafts, adits | not yet ingested | ODbL 1.0 | open_sharealike |
-| GeoCymru contributors | Curated history narratives and relations | `config/history/` | CC BY 4.0 | open |
+| GeoCymru contributors | Curated history narratives, relations and precious-metal synthesis | `config/history/`, `config/precious/` | CC BY 4.0 | open |
 | Wikimedia Commons | Allowlisted history images | per-file | per-file (PD/CC0/CC BY/CC BY-SA) | open |
 
 ## Endpoints
@@ -61,6 +61,27 @@ Every entity, relation, theme and stop cites at least one bibliography record;
 every theme cites at least two. Wikipedia is cited and linked, never copied.
 Wikidata QIDs are verified at build time; mismatches go to
 `reports/history_wikidata_suggestions.csv`.
+
+## Precious-metals citations
+
+The gold/silver layer uses the same bibliography in
+`config/history/citations.yaml`. Key additions:
+
+- BGS Open Report OR/10/14 (Palumbo-Roe & Colman, 2010) for Central Wales and
+  Halkyn–Minera production and geology.
+- BGS Mineral Reconnaissance Programme Report 29 for the Harlech Dome.
+- GCR Volume 36 site descriptions for Dolgellau, Dolaucothi, Parys and
+  Halkyn–Minera.
+- Competent Person's Report (2016) for the 131,000 oz Dolgellau total.
+- Hansard (1889, 1891, 1901), *Attorney-General v Morgan* (1891), Royal Mines
+  Acts 1688 and 1693, and the Crown Estate Mines Royal pages for the legal and
+  record-loss context.
+- BNJ 1911 for the Aberystwyth mint account.
+- USGS Bulletin 1693 and Bonham-Carter (1994) for deposit models and
+  prospectivity screening.
+
+Production figures are individual cited facts, not bulk extracts. Halkyn's
+silver is a grade-based model, not a recorded total.
 
 ## Attribution
 
