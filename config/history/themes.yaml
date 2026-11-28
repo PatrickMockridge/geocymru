@@ -5,8 +5,8 @@ themes:
   - id: "hist:theme:conder-tokens"
     title: The Conder token revolution
     subtitle: Anglesey copper, Parys Mountain and the money that filled a void
-    theme_kind: resource
-    group: Copper
+    subject: "Copper"
+    lenses: [money, place]
     region: Anglesey
     summary: >
       Parys Mountain became one of the industrial revolution's great copper
@@ -120,8 +120,8 @@ themes:
   - id: "hist:theme:welsh-gold"
     title: Welsh gold
     subtitle: Roman mines, the Dolgellau rush and the royal ring
-    theme_kind: resource
-    group: Gold
+    subject: "Gold"
+    lenses: [resource]
     region: Wales
     summary: >
       Welsh gold comes from a small number of quartz-vein and stratabound
@@ -234,8 +234,8 @@ themes:
   - id: "hist:theme:rheidol-silver"
     title: "Rheidol and Ystwyth valleys: lead, zinc and silver"
     subtitle: Cwmystwyth, the Rheidol mines and the Aberystwyth mint
-    theme_kind: resource
-    group: Lead–zinc–silver
+    subject: "Lead, zinc and silver"
+    lenses: [place]
     region: Ceredigion
     summary: >
       The Rheidol and Ystwyth valleys were part of the Central Wales orefield.
@@ -345,8 +345,8 @@ themes:
   - id: "hist:theme:coal"
     title: Coal
     subtitle: The South Wales Coalfield, its communities and its disasters
-    theme_kind: resource
-    group: Coal
+    subject: "Coal"
+    lenses: [resource, labour]
     region: South Wales
     summary: >
       Coal dominated the South Wales economy for two centuries. The coalfield
@@ -452,8 +452,8 @@ themes:
   - id: "hist:theme:slate"
     title: Slate
     subtitle: Penrhyn, Dinorwic and the quarry communities of North Wales
-    theme_kind: resource
-    group: Slate
+    subject: "Slate"
+    lenses: [resource, labour]
     region: North Wales
     summary: >
       The North Wales Slate Belt supplied roofing slate to the world. Penrhyn
@@ -559,8 +559,8 @@ themes:
   - id: "hist:theme:iron-and-steel"
     title: Iron and steel
     subtitle: Merthyr, Blaenavon and the steam age
-    theme_kind: resource
-    group: Iron
+    subject: "Iron and steel"
+    lenses: [resource, labour]
     region: South Wales
     summary: >
       South Wales ironworks turned local ore and coal into iron for rails,
@@ -663,8 +663,8 @@ themes:
   - id: "hist:theme:great-orme"
     title: Great Orme and prehistoric copper
     subtitle: The Bronze Age mine under Llandudno
-    theme_kind: place
-    group: Copper
+    subject: "Copper"
+    lenses: [place, period]
     region: North Wales
     summary: >
       Great Orme is the largest known Bronze Age copper mine. Its workings are
@@ -750,8 +750,8 @@ themes:
   - id: "hist:theme:halkyn-minera"
     title: Halkyn–Minera lead and zinc
     subtitle: Flintshire's underground orefield
-    theme_kind: place
-    group: Lead–zinc–silver
+    subject: "Lead, zinc and silver"
+    lenses: [place]
     region: North-east Wales
     summary: >
       Halkyn Mountain and Minera were major lead–zinc districts. The Milwr
@@ -836,8 +836,8 @@ themes:
   - id: "hist:theme:swansea-smelting"
     title: Swansea Copperopolis
     subtitle: The world centre of copper smelting
-    theme_kind: place
-    group: Copper
+    subject: "Copper"
+    lenses: [place]
     region: South Wales
     summary: >
       The lower Swansea Valley became the world centre of copper smelting. Ore
@@ -940,8 +940,8 @@ themes:
   - id: "hist:theme:stone-and-industrial-minerals"
     title: Stone, lime and industrial minerals
     subtitle: Limestone, manganese, barytes and the quieter quarries
-    theme_kind: resource
-    group: Stone
+    subject: "Industrial minerals"
+    lenses: [resource]
     region: Wales
     summary: >
       Welsh mining was not only metals and coal. Limestone supplied lime kilns,
@@ -1026,10 +1026,10 @@ themes:
         citation_ids: [cite-source-metal-mines, cite-geocymru-districts]
 
   - id: "hist:theme:roman-mining"
-    title: Roman mining
+    title: Roman gold at Dolaucothi
     subtitle: Dolaucothi and the technology of Roman gold
-    theme_kind: period
-    group: Deep time
+    subject: "Gold"
+    lenses: [period]
     region: Wales
     summary: >
       The Roman gold mines at Dolaucothi are the best-known Roman mining
@@ -1115,8 +1115,8 @@ themes:
   - id: "hist:theme:mines-royal"
     title: Mines Royal and the Aberystwyth mint
     subtitle: Crown mineral rights from Elizabeth I to Charles I
-    theme_kind: period
-    group: Lead–zinc–silver
+    subject: "Cross-cutting"
+    lenses: [law]
     region: Wales
     summary: >
       The crown claimed rights over gold and silver bearing ores. Elizabeth I's
@@ -1199,8 +1199,8 @@ themes:
   - id: "hist:theme:labour-and-community"
     title: Labour, disaster and community
     subtitle: The people who worked the mines
-    theme_kind: thread
-    group: Work
+    subject: "Cross-cutting"
+    lenses: [labour]
     region: Wales
     summary: >
       Mining history is labour history. Unions, strikes, disasters, company
@@ -1299,8 +1299,8 @@ themes:
   - id: "hist:theme:transport-and-ports"
     title: Transport, ports and export
     subtitle: Tramroads, canals, railways and the sea
-    theme_kind: thread
-    group: Work
+    subject: "Cross-cutting"
+    lenses: [transport]
     region: Wales
     summary: >
       Welsh minerals moved by tramroad, canal, railway and sea. Transport
@@ -1380,8 +1380,8 @@ themes:
   - id: "hist:theme:environment-and-legacy"
     title: Environment, heritage and the future
     subtitle: Mine water, spoil, museums and the post-mining landscape
-    theme_kind: thread
-    group: Legacy
+    subject: "Cross-cutting"
+    lenses: [environment]
     region: Wales
     summary: >
       Welsh mining left a landscape of spoil, mine water, subsidence and
@@ -1482,8 +1482,8 @@ themes:
   - id: "hist:theme:science-and-survey"
     title: Science, survey and geology
     subtitle: How Wales was mapped
-    theme_kind: thread
-    group: Legacy
+    subject: "Cross-cutting"
+    lenses: [science]
     region: Wales
     summary: >
       Geological survey, mine plans and heritage records turned Welsh mining
@@ -1568,8 +1568,8 @@ themes:
   - id: "hist:theme:precious-metals-and-the-crown"
     title: Gold, silver and the Crown
     subtitle: Royal mines, lost records and the politics of Welsh precious metals
-    theme_kind: thread
-    group: Precious
+    subject: "Cross-cutting"
+    lenses: [law]
     region: Wales
     summary: >
       Gold and silver have a different legal history from coal, slate and base

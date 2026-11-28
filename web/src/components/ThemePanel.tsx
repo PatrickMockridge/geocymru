@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  lensLabel,
   loadHistoryGraph,
   loadHistoryIndex,
   loadTheme,
@@ -127,8 +128,8 @@ export function ThemePanel({
         ×
       </button>
       <p className="eyebrow">
-        {detail.theme.theme_kind} · {detail.theme.theme_group}
-        {detail.theme.region ? ` · ${detail.theme.region}` : ''}
+        {detail.theme.subject}
+        {(detail.theme.lenses ?? []).map((lens) => ` · ${lensLabel(lens)}`).join('')}
       </p>
       <h2>{detail.theme.label}</h2>
       {(detail.theme.subtitle || indexTheme?.subtitle) && (

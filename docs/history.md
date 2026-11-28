@@ -11,28 +11,29 @@ metadata, then published as JSON, CSV, Parquet, SQLite and MCP tools.
 
 ## What is in it
 
-| Theme | Group | Focus |
-|---|---|---|
-| Conder token revolution | Copper | Parys/Mona copper, Thomas Williams, 1787 tokens |
-| Great Orme and prehistoric copper | Copper | Bronze Age copper mining and Copa Hill |
-| Swansea Copperopolis | Copper | Hafod, Morfa and the world copper trade |
-| Welsh gold | Gold | Dolaucothi, Clogau, Gwynfynydd, royal rings |
-| Rheidol and Ystwyth valleys | Lead–zinc–silver | Cwmystwyth, Rheidol mines, Aberystwyth mint |
-| Halkyn–Minera lead and zinc | Lead–zinc–silver | Flintshire orefield and Milwr drainage |
-| Mines Royal | Lead–zinc–silver | Crown mineral rights and the Aberystwyth mint |
-| Coal | Coal | South Wales Coalfield, Aberfan, Tower, 1984–85 strike |
-| Slate | Slate | Penrhyn, Dinorwic, Blaenau Ffestiniog, UNESCO landscape |
-| Iron and steel | Iron | Merthyr, Blaenavon, Trevithick, Llanharry |
-| Stone, lime and industrial minerals | Stone | Limestone, manganese, barytes, silica |
-| Roman mining | Deep time | Dolaucothi and Roman water power |
-| Labour, disaster and community | Work | Unions, strikes, disasters, communities |
-| Transport, ports and export | Work | Tramroads, canals, railways, Cardiff and Barry |
-| Environment, heritage and the future | Legacy | Mine water, reclamation, museums, critical minerals |
-| Science, survey and geology | Legacy | Geological Survey, BGS, RCAHMW, LiDAR |
-| Gold, silver and the Crown | Precious | Royal mines, mints, record loss, Crown Estate |
+| Theme | Subject | Lenses | Focus |
+|---|---|---|---|
+| The Conder token revolution | Copper | money, place | Parys/Mona copper, Thomas Williams, 1787 tokens |
+| Great Orme and prehistoric copper | Copper | place, period | Bronze Age copper mining and Copa Hill |
+| Swansea Copperopolis | Copper | place | Hafod, Morfa and the world copper trade |
+| Welsh gold | Gold | resource | Dolaucothi, Clogau, Gwynfynydd, royal rings |
+| Roman gold at Dolaucothi | Gold | period | Dolaucothi and Roman water power |
+| Rheidol and Ystwyth valleys | Lead, zinc and silver | place | Cwmystwyth, Rheidol mines, Aberystwyth mint |
+| Halkyn–Minera lead and zinc | Lead, zinc and silver | place | Flintshire orefield and Milwr drainage |
+| Coal | Coal | resource, labour | South Wales Coalfield, Aberfan, Tower, 1984–85 strike |
+| Slate | Slate | resource, labour | Penrhyn, Dinorwic, Blaenau Ffestiniog, UNESCO landscape |
+| Iron and steel | Iron and steel | resource, labour | Merthyr, Blaenavon, Trevithick, Llanharry |
+| Stone, lime and industrial minerals | Industrial minerals | resource | Limestone, manganese, barytes, silica |
+| Mines Royal and the Aberystwyth mint | Cross-cutting | law | Crown mineral rights and the Aberystwyth mint |
+| Labour, disaster and community | Cross-cutting | labour | Unions, strikes, disasters, communities |
+| Transport, ports and export | Cross-cutting | transport | Tramroads, canals, railways, Cardiff and Barry |
+| Environment, heritage and the future | Cross-cutting | environment | Mine water, reclamation, museums, critical minerals |
+| Science, survey and geology | Cross-cutting | science | Geological Survey, BGS, RCAHMW, LiDAR |
+| Gold, silver and the Crown | Cross-cutting | law | Royal mines, mints, record loss, Crown Estate |
 
 Themes are lenses, not partitions. A site or entity can appear in several themes.
-`prov:` nodes are precious-metal provinces generated from
+The `subject` is the sidebar grouping; `lenses` describe the angle and are not
+mutually exclusive. `prov:` nodes are precious-metal provinces generated from
 `config/precious/provinces.yaml`; they are screening areas, not districts.
 
 ## Evidence and links

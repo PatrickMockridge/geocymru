@@ -39,12 +39,17 @@ def test_curated_config_is_valid():
     assert len(config.themes) == 17
     assert len(config.entities) >= 60
     assert validate_config(config) == []
-    assert {theme.theme_kind for theme in config.themes} == {
-        "resource",
-        "place",
-        "period",
-        "thread",
+    assert {theme.subject for theme in config.themes} == {
+        "Copper",
+        "Gold",
+        "Lead, zinc and silver",
+        "Coal",
+        "Slate",
+        "Iron and steel",
+        "Industrial minerals",
+        "Cross-cutting",
     }
+    assert all(theme.lenses for theme in config.themes)
     rows = audit_rows(config)
     assert rows
     assert all(row.status == "strong" for row in rows)
@@ -103,8 +108,8 @@ def test_theme_requires_broad_tier1():
     theme = ThemeSpec(
         id="hist:theme:x",
         title="X",
-        theme_kind="resource",
-        group="G",
+        subject="Gold",
+        lenses=["resource"],
         summary="S",
         citation_ids=["cite-specialist", "cite-general"],
         stops=[stop],
@@ -134,8 +139,8 @@ def test_theme_with_broad_tier1_passes():
     theme = ThemeSpec(
         id="hist:theme:x",
         title="X",
-        theme_kind="resource",
-        group="G",
+        subject="Gold",
+        lenses=["resource"],
         summary="S",
         citation_ids=["cite-foundational", "cite-general"],
         stops=[stop],

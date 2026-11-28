@@ -12,7 +12,8 @@ from geocymru.history.models import (
     CITATION_TIERS,
     HISTORY_KINDS,
     PREDICATES,
-    THEME_KINDS,
+    THEME_LENSES,
+    THEME_SUBJECTS,
     HistoryConfig,
 )
 from geocymru.settings import CONFIG_DIR
@@ -157,8 +158,15 @@ def validate_config(
     for theme in config.themes:
         if not theme.id.startswith("hist:theme:"):
             errors.append(f"{theme.id}: theme id must start with 'hist:theme:'")
-        if theme.theme_kind not in THEME_KINDS:
-            errors.append(f"{theme.id}: unknown theme_kind {theme.theme_kind!r}")
+        if theme.subject not in THEME_SUBJECTS:
+            errors.append(f"{theme.id}: unknown theme subject {theme.subject!r}")
+        if not theme.lenses:
+            errors.append(f"{theme.id}: theme needs at least one lens")
+        if len(set(theme.lenses)) != len(theme.lenses):
+            errors.append(f"{theme.id}: duplicate theme lenses")
+        for lens in theme.lenses:
+            if lens not in THEME_LENSES:
+                errors.append(f"{theme.id}: unknown theme lens {lens!r}")
         check_citations(theme.citation_ids, theme.id, minimum=2)
         check_citation_strength(
             theme.citation_ids,

@@ -17,13 +17,29 @@ export interface HistoryPeriod {
   display: string;
 }
 
+export const LENS_LABELS: Record<string, string> = {
+  resource: 'Resource story',
+  place: 'Place story',
+  period: 'Period story',
+  money: 'Money and coinage',
+  labour: 'Labour history',
+  transport: 'Transport and trade',
+  environment: 'Environment and legacy',
+  science: 'Science and survey',
+  law: 'Law and Crown',
+};
+
+export function lensLabel(lens: string): string {
+  return LENS_LABELS[lens] ?? lens;
+}
+
 export interface HistoryThemeIndex {
   id: string;
   title: string;
   subtitle: string;
   summary: string;
-  theme_kind: 'resource' | 'place' | 'period' | 'thread';
-  group: string;
+  subject: string;
+  lenses: string[];
   region: string;
   period: HistoryPeriod;
   citation_ids: string[];
@@ -55,8 +71,8 @@ export interface HistoryNode {
   district_id?: string;
   site_type?: string;
   commodities?: string[];
-  theme_kind?: string;
-  theme_group?: string;
+  subject?: string;
+  lenses?: string[];
   region?: string;
   wikidata_qid?: string;
   wikipedia_url?: string;

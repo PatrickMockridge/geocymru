@@ -345,7 +345,7 @@ def history_search(query: str, kind: str | None = None, limit: int = 20) -> list
     params.append(limit)
     return _history_rows(
         f"""SELECT node_id, kind, label, description, date_start, date_end,
-                   date_display, district_id, theme_kind, theme_group, region
+                   date_display, district_id, theme_subject, theme_lenses, region
             FROM history_nodes
             WHERE (label ILIKE ? OR array_to_string(aliases, ' ') ILIKE ?
                    OR description ILIKE ?) {clause}
@@ -453,21 +453,21 @@ def site_history(site_id: str) -> list[dict]:
     )
 
 
-def history_themes(kind: str | None = None, group: str | None = None) -> list[dict]:
-    """Curated history themes, optionally filtered by kind or group."""
+def history_themes(subject: str | None = None, lens: str | None = None) -> list[dict]:
+    """Curated history themes, optionally filtered by subject or lens."""
     clauses = ["kind = 'theme'"]
     params: list[object] = []
-    if kind:
-        clauses.append("theme_kind = ?")
-        params.append(kind)
-    if group:
-        clauses.append("theme_group = ?")
-        params.append(group)
+    if subject:
+        clauses.append("theme_subject = ?")
+        params.append(subject)
+    if lens:
+        clauses.append("list_contains(theme_lenses, ?)")
+        params.append(lens)
     return _history_rows(
-        f"""SELECT node_id, label, description, theme_kind, theme_group, region,
+        f"""SELECT node_id, label, description, theme_subject, theme_lenses, region,
                    date_start, date_end, date_display, citation_ids
             FROM history_nodes WHERE {" AND ".join(clauses)}
-            ORDER BY theme_group, label""",
+            ORDER BY theme_subject, label""",
         params,
     )
 
@@ -518,7 +518,7 @@ def history_timeline(start_year: int, end_year: int, theme_id: str | None = None
         params.append(_theme_id(theme_id))
     return _history_rows(
         f"""SELECT node_id, kind, label, description, date_start, date_end,
-                   date_display, theme_kind, theme_group
+                   date_display, theme_subject, theme_lenses
             FROM history_nodes
             WHERE date_start IS NOT NULL
               AND date_start <= ?
@@ -836,6 +836,10 @@ def _history_schema() -> str:
 Node kinds: site, district, commodity, theme, person, organisation, event,
 artefact, place, province. Site ids are the existing wls:... ids. History nodes use
 hist:<kind>:<slug>; districts use district:<id>; commodities use commodity:<CODE>.
+
+Themes carry a subject (Copper, Gold, Lead, zinc and silver, Coal, Slate,
+Iron and steel, Industrial minerals, Cross-cutting) and one or more lenses
+(resource, place, period, money, labour, transport, environment, science, law).
 
 Predicates: located_in, has_resource, in_theme, operated, managed, owned,
 founded, worked_at, issued, minted_at, minted_by, depicts, commemorates,

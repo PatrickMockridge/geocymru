@@ -8,6 +8,7 @@ import polars as pl
 import yaml
 from shapely import wkt
 
+from geocymru.history.models import THEME_LENSES, THEME_SUBJECTS
 from geocymru.settings import (
     CONFIG_DIR,
     NORMALIZED_DIR,
@@ -603,8 +604,13 @@ def check_history_coverage() -> list[str]:
     theme_ids = {theme["node_id"] for theme in themes}
     for theme in themes:
         theme_id = theme["node_id"]
-        if not theme["theme_kind"] or not theme["theme_group"]:
-            errors.append(f"{theme_id}: missing theme_kind or group")
+        if not theme["theme_subject"] or not theme["theme_lenses"]:
+            errors.append(f"{theme_id}: missing theme subject or lenses")
+        if theme["theme_subject"] not in THEME_SUBJECTS:
+            errors.append(f"{theme_id}: unknown theme subject {theme['theme_subject']!r}")
+        for lens in theme["theme_lenses"] or []:
+            if lens not in THEME_LENSES:
+                errors.append(f"{theme_id}: unknown theme lens {lens!r}")
         theme_stops = stops.filter(pl.col("theme_id") == theme_id)
         if theme_stops.height == 0:
             errors.append(f"{theme_id}: no stops")

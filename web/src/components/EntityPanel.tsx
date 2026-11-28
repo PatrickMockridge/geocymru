@@ -91,9 +91,7 @@ export function EntityPanel({
       )}
       {node && (
         <>
-          <p className="eyebrow">
-            {node.kind} {node.theme_kind ? `· ${node.theme_kind}` : ''}
-          </p>
+          <p className="eyebrow">{node.kind}</p>
           <h2>{node.label}</h2>
           {node.aliases && node.aliases.length > 0 && (
             <p className="aliases">Also known as {node.aliases.join(', ')}</p>

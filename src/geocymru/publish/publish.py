@@ -16,6 +16,7 @@ import yaml
 from shapely import wkt
 from shapely.geometry import mapping
 
+from geocymru.history.models import THEME_SUBJECTS
 from geocymru.history.quality import CITATION_ORDER_SQL, SCOPE_ORDER
 from geocymru.normalize.vocabulary import commodity_key
 from geocymru.settings import (
@@ -188,7 +189,14 @@ def _history_payloads(con: duckdb.DuckDBPyConnection) -> dict:
 
 
 def _history_index(payload: dict) -> dict:
-    themes = [node for node in payload["nodes"] if node["kind"] == "theme"]
+    subject_order = {subject: index for index, subject in enumerate(THEME_SUBJECTS)}
+    themes = sorted(
+        [node for node in payload["nodes"] if node["kind"] == "theme"],
+        key=lambda node: (
+            subject_order.get(node["theme_subject"], len(THEME_SUBJECTS)),
+            node["label"],
+        ),
+    )
     documented: dict[str, int] = {}
     thematic: dict[str, int] = {}
     context: dict[str, int] = {}
@@ -250,8 +258,8 @@ def _history_index(payload: dict) -> dict:
                 "title": node["label"],
                 "subtitle": node["subtitle"],
                 "summary": node["description"],
-                "theme_kind": node["theme_kind"],
-                "group": node["theme_group"],
+                "subject": node["theme_subject"],
+                "lenses": node["theme_lenses"],
                 "region": node["region"],
                 "period": {
                     "start_year": node["date_start"],
@@ -313,9 +321,12 @@ def _compact_node(node: dict) -> dict:
             payload[key] = node[key]
     if node["date_display"]:
         payload["date_display"] = node["date_display"]
-    for key in ("district_id", "site_type", "theme_kind", "theme_group", "region"):
+    for key in ("district_id", "site_type", "region"):
         if node[key]:
             payload[key] = node[key]
+    if node["kind"] == "theme":
+        payload["subject"] = node["theme_subject"]
+        payload["lenses"] = node["theme_lenses"]
     if node["commodities"]:
         payload["commodities"] = node["commodities"]
     for key in (

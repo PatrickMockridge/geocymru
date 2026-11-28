@@ -1,19 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { HistoryThemeIndex } from '../lib/history';
-
-const GROUP_ORDER = [
-  'Copper',
-  'Gold',
-  'Precious',
-  'Lead–zinc–silver',
-  'Coal',
-  'Slate',
-  'Iron',
-  'Stone',
-  'Deep time',
-  'Work',
-  'Legacy',
-];
 
 interface ThemeListProps {
   themes: HistoryThemeIndex[];
@@ -22,18 +8,21 @@ interface ThemeListProps {
 }
 
 export function ThemeList({ themes, selectedTheme, onSelectTheme }: ThemeListProps) {
-  const [openGroups, setOpenGroups] = useState<Set<string>>(() => new Set(['Copper']));
+  const [openGroups, setOpenGroups] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    if (themes.length > 0) {
+      setOpenGroups((current) => (current.size > 0 ? current : new Set([themes[0].subject])));
+    }
+  }, [themes]);
   const groups = new Map<string, HistoryThemeIndex[]>();
   for (const theme of themes) {
-    const list = groups.get(theme.group) ?? [];
+    const list = groups.get(theme.subject) ?? [];
     list.push(theme);
-    groups.set(theme.group, list);
+    groups.set(theme.subject, list);
   }
-  const ordered = [...groups.keys()].sort((left, right) => {
-    const leftIndex = GROUP_ORDER.indexOf(left);
-    const rightIndex = GROUP_ORDER.indexOf(right);
-    return (leftIndex === -1 ? 99 : leftIndex) - (rightIndex === -1 ? 99 : rightIndex);
-  });
+  // The published index is ordered by subject, so encounter order is the
+  // canonical sidebar order. Do not duplicate that order here.
+  const ordered = [...groups.keys()];
   if (themes.length === 0) return null;
   return (
     <section className="theme-list">

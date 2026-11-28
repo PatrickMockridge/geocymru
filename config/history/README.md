@@ -5,6 +5,10 @@ not generated; review changes here before rebuilding.
 
 - `citation_ids` must resolve in `citations.yaml`. Every entity, relation, theme
   and stop needs at least one citation; themes need at least two.
+- Every theme declares one controlled `subject` (the sidebar grouping) and at
+  least one `lens` (the angle). Lenses are not mutually exclusive. The
+  vocabularies are in `src/geocymru/history/models.py` and
+  `docs/history-vocabulary.md`.
 - Every citation declares `tier` (1 foundational, 2 specialist, 3 general) and
   `scope` (national, regional, site). A missing tier is treated as general
   reference.

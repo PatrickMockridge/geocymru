@@ -7,7 +7,48 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 HISTORY_KINDS = ("person", "organisation", "event", "artefact", "place")
-THEME_KINDS = ("resource", "place", "period", "thread")
+THEME_SUBJECTS = (
+    "Copper",
+    "Gold",
+    "Lead, zinc and silver",
+    "Coal",
+    "Slate",
+    "Iron and steel",
+    "Industrial minerals",
+    "Cross-cutting",
+)
+THEME_LENSES = (
+    "resource",
+    "place",
+    "period",
+    "money",
+    "labour",
+    "transport",
+    "environment",
+    "science",
+    "law",
+)
+ThemeSubject = Literal[
+    "Copper",
+    "Gold",
+    "Lead, zinc and silver",
+    "Coal",
+    "Slate",
+    "Iron and steel",
+    "Industrial minerals",
+    "Cross-cutting",
+]
+ThemeLens = Literal[
+    "resource",
+    "place",
+    "period",
+    "money",
+    "labour",
+    "transport",
+    "environment",
+    "science",
+    "law",
+]
 EVIDENCE_CLASSES = ("stated", "observed", "inferred", "curated")
 LINK_BASES = ("documented", "thematic", "structural")
 CITATION_TIERS = (1, 2, 3)
@@ -122,8 +163,8 @@ class ThemeSpec(BaseModel):
     id: str
     title: str
     subtitle: str = ""
-    theme_kind: Literal["resource", "place", "period", "thread"]
-    group: str
+    subject: ThemeSubject
+    lenses: list[ThemeLens] = Field(min_length=1)
     summary: str
     period: HistoricalDate | None = None
     parent_theme_id: str | None = None
