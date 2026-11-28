@@ -31,6 +31,7 @@ import {
 const EMPTY_LOOKUPS: Lookups = {
   site: () => null,
   unit: () => null,
+  reach: () => null,
   theme: () => false,
   entity: () => false,
   district: () => false,
@@ -172,6 +173,12 @@ export function reduce(state: UiState, action: Action, lookups: Lookups = EMPTY_
         focus: { kind: 'unit', unitId: action.unitId },
         popover: null,
       });
+    case 'openReach':
+      return focusEffects({
+        ...state,
+        focus: { kind: 'reach', wbid: action.wbid },
+        popover: null,
+      });
     case 'openOrg':
       return focusEffects({
         ...state,
@@ -272,6 +279,18 @@ export function reduce(state: UiState, action: Action, lookups: Lookups = EMPTY_
           highlight: { kind: 'unit', unitId: action.unitId, label: action.label },
         },
         [{ kind: 'fitUnit', unitId: action.unitId }],
+      );
+    case 'showReachOnMap':
+      return withUrl(
+        {
+          ...state,
+          layers: {
+            ...state.layers,
+            visibility: { ...state.layers.visibility, alluvial_gold: true },
+          },
+        },
+        'replace',
+        [{ kind: 'fitBounds', bounds: action.bounds, padding: 48, maxZoom: 12 }],
       );
     case 'showAssetOnMap':
       return plain(

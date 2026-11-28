@@ -66,9 +66,23 @@ describe('url codec', () => {
     });
     const params = new URLSearchParams(search);
     expect(params.get('unit')).toBe('harlech-gold');
-    for (const key of ['site', 'theme', 'entity', 'district', 'province']) {
+    for (const key of ['site', 'theme', 'entity', 'district', 'province', 'reach']) {
       expect(params.get(key)).toBeNull();
     }
+  });
+
+  it('round-trips an alluvial reach focus', () => {
+    expect(parseUrl('?reach=GB109054044840').focus).toEqual({
+      kind: 'reach',
+      id: 'GB109054044840',
+    });
+    const search = toSearchParams({
+      ...DEFAULT_URL_MODEL,
+      focus: { kind: 'reach', id: 'GB109054044840' },
+    });
+    const params = new URLSearchParams(search);
+    expect(params.get('reach')).toBe('GB109054044840');
+    expect(params.get('unit')).toBeNull();
   });
 
   it('accepts legacy province links as units', () => {

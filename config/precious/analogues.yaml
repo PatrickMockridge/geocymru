@@ -1,0 +1,141 @@
+# Analogue provinces used to justify the screening heuristics.
+#
+# These are conceptual comparisons, not fitted transfers. `transfer_weight` is
+# the share of the analogue's reasoning that is allowed to inform a Welsh
+# target; the numeric thresholds in the screening config remain heuristics.
+# Every entry names a model id and a cited source. Witwatersrand is explicitly
+# not transferable to Welsh placers.
+analogues:
+  - id: analogue:sierra-nevada-mother-lode
+    name: Sierra Nevada Mother Lode
+    region: North America
+    country: United States
+    model_ids: [orogenic_gold, placer_gold]
+    transfer_status: partial
+    transfer_weight: 0.50
+    transfers:
+      - orogenic gold in slate-greenstone belts with a strong structural control
+      - placer concentration downstream of lode gold in steep, incised valleys
+    does_not_transfer:
+      - Mesozoic batholith setting and Pacific-margin magmatism
+      - the scale of the Sierra Nevada uplift and gravel thickness
+    citation_ids: [cite-groves-orogenic-1998, cite-lindgren-sierra-1911]
+
+  - id: analogue:barberton-belt
+    name: Barberton Greenstone Belt
+    region: Southern Africa
+    country: South Africa
+    model_ids: [orogenic_gold]
+    transfer_status: partial
+    transfer_weight: 0.45
+    transfers:
+      - shear-zone-hosted orogenic gold in deformed volcanic-sedimentary sequences
+      - gold transport as bisulphide complexes at moderate temperatures
+    does_not_transfer:
+      - Archaean komatiite-tholeiite stratigraphy
+      - the much higher metamorphic grade and deformation intensity
+    citation_ids: [cite-groves-orogenic-1998, cite-goldfarb-orogenic-2001]
+
+  - id: analogue:zimbabwe-craton
+    name: Zimbabwe Craton
+    region: Southern Africa
+    country: Zimbabwe
+    model_ids: [orogenic_gold, placer_gold]
+    transfer_status: partial
+    transfer_weight: 0.45
+    transfers:
+      - orogenic gold associated with Archaean greenstone belts
+      - alluvial gold in braided and steep-valley settings downstream of lodes
+    does_not_transfer:
+      - cratonic granite-greenstone architecture
+      - the semi-arid weathering and transport regime
+    citation_ids: [cite-goldfarb-orogenic-2001, cite-groves-orogenic-1998]
+
+  - id: analogue:witwatersrand
+    name: Witwatersrand Basin
+    region: Southern Africa
+    country: South Africa
+    model_ids: [placer_gold]
+    transfer_status: not_transferable
+    transfer_weight: 0.0
+    transfers: []
+    does_not_transfer:
+      - palaeoplacer quartz-pebble conglomerate reefs
+      - uranium-bearing Archaean fluvial systems and their basin-scale sorting
+    citation_ids: [cite-robb-witwatersrand-1995]
+
+  - id: analogue:butte
+    name: Butte Porphyry District
+    region: North America
+    country: United States
+    model_ids: [porphyry_cu_au_mo]
+    transfer_status: partial
+    transfer_weight: 0.40
+    transfers:
+      - porphyry Cu-Au-Mo zoning around a felsic intrusive centre
+      - distal epithermal and carbonate-hosted silver overprint
+    does_not_transfer:
+      - Laramide porphyry copper geology and large intrusive volume
+      - the district-scale vein swarm and depth extent
+    citation_ids: [cite-sillitoe-porphyry-2010]
+
+  - id: analogue:andean-porphyry-belt
+    name: Andean Porphyry Belt
+    region: South America
+    country: Chile and Peru
+    model_ids: [porphyry_cu_au_mo, epithermal_au_ag]
+    transfer_status: partial
+    transfer_weight: 0.35
+    transfers:
+      - porphyry-epithermal transitions in calc-alkaline arcs
+      - fault-controlled high-sulphidation overprints
+    does_not_transfer:
+      - subduction-arc scale and the thickness of the Andean crust
+      - hyperarid supergene enrichment
+    citation_ids: [cite-sillitoe-porphyry-2010, cite-hedenquist-lowenstern-1994]
+
+  - id: analogue:mexican-silver-belt
+    name: Sierra Madre Occidental silver belt
+    region: Central America
+    country: Mexico
+    model_ids: [epithermal_au_ag, carbonate_hosted_cu_ag, volcanic_hosted_ag_au]
+    transfer_status: partial
+    transfer_weight: 0.45
+    transfers:
+      - epithermal Ag-Au in felsic volcanic rocks
+      - carbonate-hosted Ag-Pb-Zn(Cu) mantos and chimneys
+      - volcanic-host and fault control for silver-bearing systems
+    does_not_transfer:
+      - the Tertiary Sierra Madre Occidental volcanic field
+      - the enormous carbonate platform and skarn setting
+    citation_ids: [cite-megaw-mexico-ag-1988, cite-hedenquist-lowenstern-1994]
+
+  - id: analogue:cerro-de-pasco
+    name: Cerro de Pasco
+    region: South America
+    country: Peru
+    model_ids: [polymetallic_vein_ag_au, epithermal_au_ag]
+    transfer_status: partial
+    transfer_weight: 0.35
+    transfers:
+      - polymetallic Ag-Pb-Zn(-Cu) veins around a intrusive centre
+      - epithermal and replacement overprints on carbonate host rocks
+    does_not_transfer:
+      - the Andean cordillera structural setting and hydrothermal scale
+      - the high-grade replacement pipe geometry
+    citation_ids: [cite-hedenquist-lowenstern-1994, cite-sillitoe-porphyry-2010]
+
+  - id: analogue:coeur-dalene
+    name: Coeur d'Alene Silver District
+    region: North America
+    country: United States
+    model_ids: [mvt_pb_zn_ag, polymetallic_vein_ag_au]
+    transfer_status: partial
+    transfer_weight: 0.30
+    transfers:
+      - silver-rich Pb-Zn veins with structural control
+      - base-metal sulphide association as an Ag pathfinder
+    does_not_transfer:
+      - Belt-Purcell metasedimentary host sequence
+      - the district's structural history and vein density
+    citation_ids: [cite-leach-mvt-2010]

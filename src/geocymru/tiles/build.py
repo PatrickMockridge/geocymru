@@ -116,6 +116,50 @@ def _wkt_geojson(source: Path, dest: Path, columns: list[str]) -> int:
     return len(features)
 
 
+def _alluvial_geojson(source: Path, dest: Path) -> int:
+    """Generalise the alluvial screening reaches to their sampling resolution."""
+    frame = pl.read_parquet(source)
+    features = []
+    for row in frame.to_dicts():
+        value = row.get("geom_wkt")
+        if not value:
+            continue
+        try:
+            shape = wkt.loads(value)
+        except Exception:
+            continue
+        if shape.is_empty:
+            continue
+        # ~200 m at Welsh latitudes, matching the 250 m DTM sampling.
+        simplified = shape.simplify(0.002, preserve_topology=True)
+        if simplified.is_empty:
+            continue
+        features.append(
+            {
+                "type": "Feature",
+                "geometry": mapping(simplified),
+                "properties": {
+                    "wbid": row.get("wbid") or "",
+                    "wb_name": row.get("wb_name") or "",
+                    "class": row.get("class") or "",
+                    "length_km": row.get("length_km"),
+                    "upstream_area_km2": row.get("upstream_area_km2"),
+                    "concavity": row.get("concavity"),
+                    "geology_score": row.get("geology_score"),
+                    "evidence_score": row.get("evidence_score"),
+                    "confidence": row.get("confidence"),
+                    "rank_geology": row.get("rank_geology"),
+                    "rank_evidence": row.get("rank_evidence"),
+                    "op_catch": row.get("op_catch") or "",
+                    "calibration_status": row.get("calibration_status") or "",
+                    "basis": row.get("basis") or "",
+                },
+            }
+        )
+    dest.write_bytes(orjson.dumps({"type": "FeatureCollection", "features": features}))
+    return len(features)
+
+
 def _heritage_geojson(source: Path, dest: Path) -> int:
     from geocymru.geo import to_lonlat
     from geocymru.infer.heritage import _feature_types
@@ -287,6 +331,18 @@ def build_tiles() -> dict[str, Path]:
         )
         outputs["wfd_rivers"] = _to_pmtiles(
             local, "wfd_rivers", TILES_DIR / "wfd_rivers.pmtiles", min_zoom=6, max_zoom=13
+        )
+
+    alluvial_source = NORMALIZED_DIR / "precious_watercourses.parquet"
+    if alluvial_source.exists():
+        local = TILES_DIR / "alluvial_gold.geojson"
+        _alluvial_geojson(alluvial_source, local)
+        outputs["alluvial_gold"] = _to_pmtiles(
+            local,
+            "alluvial_gold",
+            TILES_DIR / "alluvial_gold.pmtiles",
+            min_zoom=7,
+            max_zoom=13,
         )
 
     return outputs

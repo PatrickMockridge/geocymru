@@ -15,6 +15,12 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
   the documentation book and packaging.
 - Per-file SPDX headers on first-party code and scripts, with a pytest check.
 - `CHANGELOG.md` and `AUTHORS.md`.
+- `geocymru precious --workers` and the `GEOCYMRU_WORKERS` override, with a
+  bounded GDAL cache budget (four threads by default).
+- Alluvial gold estimate map layer, featured sidebar card and per-reach panel,
+  with `?reach=<wbid>` deep links, a generalised screening tile and
+  `precious/alluvial.json`. The layer is off by default and explicitly
+  uncalibrated.
 
 ### Changed
 
@@ -26,6 +32,15 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
   and the sidebar.
 - `selection-site-halo` is a derived layer, not part of the `sites` config
   family.
+
+### Fixed
+
+- Alluvial reach scoring no longer references the removed `catchment` local,
+  which raised `NameError` after the per-catchment feature hoist.
+- Reaches are dissolved and line-merged before sampling, so the documented
+  250 m spacing is applied to the connected waterbody rather than every noded
+  WFD sliver. This changes some reach gradients, concavities, scores and
+  classes relative to earlier builds.
 
 ## [0.1.0] - 2026-11-28
 

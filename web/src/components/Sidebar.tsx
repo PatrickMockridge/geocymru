@@ -9,6 +9,7 @@ import {
   SITE_TYPES,
 } from '../lib/data';
 import { COMMODITY_UNIVERSE, SITE_TYPE_UNIVERSE } from '../lib/filters';
+import type { AlluvialIndex } from '../lib/alluvial';
 import type { HistoryThemeIndex } from '../lib/history';
 import type { PreciousIndex } from '../lib/precious';
 import type { LayerConfig } from '../map/map';
@@ -17,6 +18,7 @@ import { highlightLabel, legendSections } from '../interaction/legend';
 import { useDispatch, useUiState } from '../interaction/runtime';
 import { layerVisible } from '../interaction/selectors';
 import { LICENCE_URL, SOURCE_CODE_LABEL, SOURCE_CODE_URL } from '../lib/legal';
+import { AlluvialCard } from './AlluvialCard';
 import { MapLegend } from './MapLegend';
 import { ThemeList } from './ThemeList';
 import { PreciousList } from './PreciousList';
@@ -58,6 +60,10 @@ interface SidebarProps {
   preciousMode: boolean;
   onSelectProvince: (provinceId: string) => void;
   onTogglePrecious: () => void;
+  alluvial: AlluvialIndex | null;
+  alluvialOn: boolean;
+  alluvialAvailable: boolean;
+  onToggleAlluvial: () => void;
 }
 
 function SectionHead({
@@ -103,6 +109,10 @@ export function Sidebar({
   preciousMode,
   onSelectProvince,
   onTogglePrecious,
+  alluvial,
+  alluvialOn,
+  alluvialAvailable,
+  onToggleAlluvial,
 }: SidebarProps) {
   const filters = useUiState((value) => value.filters);
   const query = useUiState((value) => value.query);
@@ -129,7 +139,8 @@ export function Sidebar({
 
   const metals = COMMODITIES.filter((commodity) => commodity.group === 'metal');
   const industrial = COMMODITIES.filter((commodity) => commodity.group === 'industrial');
-  const layersOn = layers.filter((layer) =>
+  const genericLayers = layers.filter((layer) => layer.id !== 'alluvial_gold');
+  const layersOn = genericLayers.filter((layer) =>
     layerVisible(visibility, defaults, layer.id, layer.default === true),
   ).length;
 
@@ -226,15 +237,22 @@ export function Sidebar({
         onToggle={onTogglePrecious}
       />
 
+      <AlluvialCard
+        index={alluvial}
+        enabled={alluvialOn}
+        available={alluvialAvailable}
+        onToggle={onToggleAlluvial}
+      />
+
       <section>
         <SectionHead
           title="Layers"
           onAll={() => dispatch({ type: 'allLayers' })}
           onNone={() => dispatch({ type: 'noLayers' })}
-          summary={`${layersOn}/${layers.length}`}
+          summary={`${layersOn}/${genericLayers.length}`}
         />
         <div className="check-list">
-          {layers.map((layer) => (
+          {genericLayers.map((layer) => (
             <label key={layer.id} className="check">
               <input
                 type="checkbox"

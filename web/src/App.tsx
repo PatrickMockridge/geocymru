@@ -9,10 +9,12 @@ import { DistrictPanel } from './components/DistrictPanel';
 import { EntityPanel } from './components/EntityPanel';
 import { OrgPanel } from './components/OrgPanel';
 import { PinChoicePanel } from './components/PinChoicePanel';
+import { ReachPanel } from './components/ReachPanel';
 import { Sidebar, type SearchEntry } from './components/Sidebar';
 import { StopPanel } from './components/StopPanel';
 import { ThemePanel } from './components/ThemePanel';
 import { PreciousPanel } from './components/PreciousPanel';
+import { loadAlluvial, type AlluvialIndex, type AlluvialReach } from './lib/alluvial';
 import type { LegendItem } from './lib/data';
 import { siteMatches } from './lib/filters';
 import { loadHistoryIndex, themeSlug, type HistoryThemeIndex } from './lib/history';
@@ -30,7 +32,7 @@ import {
 } from './lib/tenure';
 import { parseUrl } from './interaction/url';
 import type { Bounds, Lookups } from './interaction/model';
-import { siteFromSearchEntry } from './interaction/selectors';
+import { layerVisible, siteFromSearchEntry } from './interaction/selectors';
 import {
   browserUrlPort,
   setInteractionPorts,
@@ -57,6 +59,8 @@ export default function App() {
   const [themes, setThemes] = useState<HistoryThemeIndex[]>([]);
   const [precious, setPrecious] = useState<PreciousIndex | null>(null);
   const [preciousLoaded, setPreciousLoaded] = useState(false);
+  const [alluvial, setAlluvial] = useState<AlluvialIndex | null>(null);
+  const [alluvialLoaded, setAlluvialLoaded] = useState(false);
   const [tenure, setTenure] = useState<{
     organisations: TenureOrganisation[];
     assets: TenureAsset[];
@@ -81,6 +85,10 @@ export default function App() {
       .then(setPrecious)
       .catch(() => setPrecious(null))
       .finally(() => setPreciousLoaded(true));
+    loadAlluvial(BASE)
+      .then(setAlluvial)
+      .catch(() => setAlluvial(null))
+      .finally(() => setAlluvialLoaded(true));
     loadTenureIndex(BASE)
       .then(setTenure)
       .catch(() => setTenure({ organisations: [], assets: [] }))
@@ -106,6 +114,10 @@ export default function App() {
         );
         return unit?.id ?? null;
       },
+      reach: (value) => {
+        if (!alluvial) return null;
+        return alluvial.reaches.some((item) => item.wbid === value) ? value : null;
+      },
       theme: (value) =>
         themes.some((item) => item.id === value || themeSlug(item.id) === value),
       entity: (value) => value.startsWith('hist:'),
@@ -125,7 +137,7 @@ export default function App() {
         return asset?.id ?? null;
       },
     }),
-    [index, precious, themes, tenure, initial.view.lat, initial.view.lon],
+    [index, precious, alluvial, themes, tenure, initial.view.lat, initial.view.lon],
   );
 
   useEffect(() => {
@@ -136,10 +148,11 @@ export default function App() {
   useEffect(() => {
     if (!controller) return;
     if (hydrated.current) return;
-    if (!index.length || !themes.length || !preciousLoaded || !tenureLoaded) return;
+    if (!index.length || !themes.length || !preciousLoaded || !alluvialLoaded || !tenureLoaded)
+      return;
     hydrated.current = true;
     dispatch({ type: 'hydrate', state: initial });
-  }, [controller, index, themes, preciousLoaded, tenureLoaded, initial, dispatch]);
+  }, [controller, index, themes, preciousLoaded, alluvialLoaded, tenureLoaded, initial, dispatch]);
 
   useEffect(() => {
     const onPop = () => dispatch({ type: 'hydrate', state: parseUrl(window.location.search) });
@@ -220,10 +233,19 @@ export default function App() {
   const selectedPinChoice = state.focus.kind === 'pin-choice' ? state.focus.choices : null;
   const selectedEntity = state.focus.kind === 'entity' ? state.focus.entityId : null;
   const selectedUnit = state.focus.kind === 'unit' ? state.focus.unitId : null;
+  const selectedReach = state.focus.kind === 'reach' ? state.focus.wbid : null;
   const selectedOrg = state.focus.kind === 'org' ? state.focus.orgId : null;
   const selectedAsset = state.focus.kind === 'asset' ? state.focus.assetId : null;
   const themeStop = state.focus.kind === 'theme' ? state.focus.stopIndex : 0;
   const preciousMode = state.precious.kind !== 'off';
+  const alluvialLayer = layers.find((layer) => layer.id === 'alluvial_gold');
+  const alluvialOn = layerVisible(
+    state.layers.visibility,
+    state.layers.defaults,
+    'alluvial_gold',
+    alluvialLayer?.default === true,
+  );
+  const alluvialAvailable = alluvialLayer !== undefined && alluvialLayer.available !== false;
 
   const openSite = (siteId: string) => dispatch({ type: 'openSiteRef', siteId });
   const openTheme = (themeId: string, stopIndex?: number) =>
@@ -232,6 +254,13 @@ export default function App() {
     dispatch({ type: 'openDistrict', districtId });
   const openEntity = (entityId: string) => dispatch({ type: 'openEntity', entityId });
   const openUnit = (unitId: string) => dispatch({ type: 'openUnit', unitId });
+  const locateReach = (reach: AlluvialReach) =>
+    dispatch({
+      type: 'showReachOnMap',
+      wbid: reach.wbid,
+      label: reach.wb_name,
+      bounds: reach.bounds,
+    });
 
   const locateAsset = (assetId: string, label: string, siteIds: string[]) => {
     const points = siteIds
@@ -329,6 +358,10 @@ export default function App() {
               value: preciousMode ? { kind: 'off' } : { kind: 'all' },
             })
           }
+          alluvial={alluvial}
+          alluvialOn={alluvialOn}
+          alluvialAvailable={alluvialAvailable}
+          onToggleAlluvial={() => dispatch({ type: 'toggleLayer', id: 'alluvial_gold' })}
         />
       </div>
 
@@ -398,6 +431,14 @@ export default function App() {
             onOpenSite={openSite}
             onOpenTheme={openTheme}
             onLocateProvince={locateUnit}
+          />
+        )}
+        {selectedReach && (
+          <ReachPanel
+            wbid={selectedReach}
+            base={BASE}
+            onClose={() => dispatch({ type: 'closeFocus' })}
+            onShow={locateReach}
           />
         )}
         {selectedEntity && (

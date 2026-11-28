@@ -68,6 +68,62 @@ knowledge-driven surface: 1:625k geology and 490 faults, with no geochemistry or
 geophysics. Capture/area/lift are descriptive; grouped spatial cross-validation
 is not yet implemented and the affected tracts say so.
 
+## Alluvial gold reaches
+
+`geocymru precious` also scores the named WFD waterbody network. A reach is a
+single WFD river waterbody; elevations are sampled every 250 m from the 1 m
+LiDAR DTM. The **geology/terrain** score uses host-rock fraction in the
+catchment, alluvium fraction within 250 m, gradient, concavity, fault density,
+catchment area and confluence. The **evidence** score uses Au occurrence
+density in the same operational catchment, distance to the nearest Au
+occurrence and NMRW workings within 1 km. The evidence score never changes the
+geology class.
+
+Before sampling, the WFD slivers for a reach are dissolved and line-merged into
+connected lines, so the 250 m samples follow the waterbody rather than each
+noded segment. That changes gradient and concavity, and therefore some reach
+scores, classes and suppression outcomes, relative to builds made before the
+merge; the documented 250 m spacing itself is unchanged.
+
+On the map, reaches are a config layer (`alluvial_gold`) built from a tile
+generalised to the ~200 m screening resolution. The layer is off by default and
+revealed from the sidebar's alluvial estimate card. A reach panel shows the
+component scores, model weights, rank, calibration status and caveats. The
+estimate is uncalibrated and is never a resource estimate or a panning guide.
+
+Reaches below 0.35, shorter than 0.5 km, with neither a catchment link nor Au
+evidence, or with no host or alluvium support are suppressed. Classes are high
+(≥0.62), moderate (0.48–0.62) and low (0.35–0.48). Confidence is capped at
+0.85. Catchment area is a WFD management proxy, not DEM flow accumulation, and
+the reach layer is not a resource estimate.
+
+Validation uses `config/precious/alluvial_localities.yaml`. Localities are
+never score inputs; each must be documented as alluvial (not lode) and is
+snapped to the nearest reach. With fewer than five documented localities the
+output is `uncalibrated_insufficient_validation` and no capture or lift claim
+is made.
+
+## Synthesis targets
+
+The screening grid carries `ag_synthesis` and `au_synthesis` per 1 km cell.
+They are **integrative rankings**, not the geology-only headline: the
+geology-only tract layers remain the headline, and every target publishes
+`score_geology`, `score_evidence` and `score_support` separately.
+
+Silver synthesis is `0.68*ag_geology + 0.20*ag_evidence + 0.12*support`, where
+`ag_geology` is the maximum over Ag-bearing models and support is quarry
+exposure. Gold synthesis is `0.78*au_geology + 0.22*au_evidence`; placer gold is
+the separate reach layer above and is excluded from the cell model. Models are
+combined by `max`, never by summing, and Au and Ag are separate tables.
+
+Targets are aggregated to reporting units and published tracts. A target needs
+a mean synthesis score of at least 0.45 and at least one supporting model above
+that threshold. Each row carries its dominant model, the list and count of
+supporting models, both rank orders, confidence (≤0.85), components, analogue
+ids, `why`, caveats and citations. `precious_gold_targets` and
+`precious_silver_targets` are rankings and carry no ounces; they never add a
+primary score to an alluvial reach score.
+
 ## Reporting units
 
 `config/precious/reporting_units.yaml` defines 13 non-overlapping units in eight
@@ -108,7 +164,9 @@ parent-record reconciliation plus an explicit unallocated row.
   `validation.json`, `coverage.json`
 - Flat `precious_reporting_units`, `precious_regions`, `precious_site_units`,
   `precious_estimates`, `precious_site_anchors`, `precious_production`,
-  `precious_validation`, `precious_grid`, `precious_tracts`
+  `precious_validation`, `precious_grid`, `precious_tracts`,
+  `precious_watercourses`, `precious_watercourse_validation`,
+  `precious_gold_targets`, `precious_silver_targets`, `precious_analogues`
 
 MCP tools: `precious_overview`, `precious_units`, `precious_unit`,
 `precious_tracts`, `precious_tract`, `precious_for_site`, `precious_estimates`,
@@ -125,6 +183,10 @@ yet a focus deep link.
 ## Limits
 
 - Screening, not a resource assessment. No grades, tonnages or 3D vein model.
+- Alluvial reaches cover named WFD waterbodies only; unnamed headwaters and DEM
+  flow accumulation are out of scope, and catchment area is a management proxy.
+- Gold and silver synthesis targets are rankings, not geology-only tracts; they
+  are never added to accounting records or to each other.
 - The geology layer is 1:625k; it is not site-scale mapping.
 - Tract overlap between models is real and is not forced into a partition.
 - WFD catchments and GCR polygons are management/conservation units, not

@@ -99,6 +99,8 @@ function decodeFocus(params: URLSearchParams): UrlFocus {
   if (district) return { kind: 'district', id: district };
   const unit = params.get('unit') ?? params.get('province');
   if (unit) return { kind: 'unit', id: unit };
+  const reach = params.get('reach');
+  if (reach) return { kind: 'reach', id: reach };
   const org = params.get('org');
   if (org) {
     return { kind: 'org', id: org.includes(':') ? org : `tenure:org:${org}` };
@@ -160,6 +162,8 @@ function encodeFocus(focus: UrlFocus): [string, string] | null {
       return ['district', focus.id];
     case 'unit':
       return ['unit', unitSlug(focus.id)];
+    case 'reach':
+      return ['reach', focus.id];
     case 'org':
       return ['org', orgSlug(focus.id)];
     case 'asset':
@@ -227,6 +231,9 @@ export function urlModelOf(state: UiState): UrlModel {
     case 'unit':
       focus = { kind: 'unit', id: state.focus.unitId };
       break;
+    case 'reach':
+      focus = { kind: 'reach', id: state.focus.wbid };
+      break;
     case 'org':
       focus = { kind: 'org', id: state.focus.orgId };
       break;
@@ -275,6 +282,10 @@ export function resolveFocus(focus: UrlFocus, lookups: Lookups): Focus {
     case 'unit': {
       const unitId = lookups.unit(focus.id);
       return unitId ? { kind: 'unit', unitId } : { kind: 'none' };
+    }
+    case 'reach': {
+      const wbid = lookups.reach(focus.id);
+      return wbid ? { kind: 'reach', wbid } : { kind: 'none' };
     }
     case 'org': {
       const orgId = lookups.org(focus.id);

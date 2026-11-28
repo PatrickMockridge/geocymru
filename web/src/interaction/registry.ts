@@ -48,6 +48,8 @@ export const MAP_LAYER_IDS = [
   'hypsometric-raster',
   'geo-contours-line',
   'geo-wfd_rivers-line',
+  'geo-alluvial_gold-line',
+  'geo-alluvial_gold-hit',
 ] as const;
 
 export type MapLayerId = (typeof MAP_LAYER_IDS)[number];
@@ -138,6 +140,8 @@ export const LAYER_KIND: Record<MapLayerId, FeatureKind | 'decorative'> = {
   'hypsometric-raster': 'decorative',
   'geo-contours-line': 'decorative',
   'geo-wfd_rivers-line': 'decorative',
+  'geo-alluvial_gold-line': 'alluvial-reach',
+  'geo-alluvial_gold-hit': 'alluvial-reach',
 };
 
 export const CLICK_PRIORITY: readonly FeatureKind[] = [
@@ -148,6 +152,7 @@ export const CLICK_PRIORITY: readonly FeatureKind[] = [
   'geosite-gcr',
   'geosite-rigs',
   'fault',
+  'alluvial-reach',
   'district',
   'precious-unit',
   'tract',
@@ -215,6 +220,11 @@ export function recordKey(
     return `tract:${
       text(properties.tract_id ?? properties.model_id ?? properties.label) || fallback
     }`;
+  }
+  if (kind === 'alluvial-reach') {
+    const wbid = text(properties.wbid);
+    if (!wbid) return '';
+    return `reach:${wbid}`;
   }
   return `${kind}:${fallback}`;
 }
@@ -406,6 +416,14 @@ export const FEATURE_SPECS: { readonly [K in FeatureKind]: FeatureSpec & { kind:
         ],
       ),
     legend: { group: 'marks', label: 'Screening tract', shape: 'outline', colour: '#b45309' },
+  },
+  'alluvial-reach': {
+    kind: 'alluvial-reach',
+    click: 'select',
+    layers: ['geo-alluvial_gold-line', 'geo-alluvial_gold-hit'],
+    cursor: 'pointer',
+    toAction: (hit) => ({ type: 'openReach', wbid: text(hit.properties.wbid) }),
+    legend: { group: 'marks', label: 'Alluvial gold estimate', shape: 'line', colour: '#b8860b' },
   },
   bedrock: {
     kind: 'bedrock',

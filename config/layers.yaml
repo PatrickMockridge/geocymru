@@ -170,3 +170,28 @@ layers:
     description: >
       Generalised 50 m contours from a 100 m decimated DTM. Regional context
       only; not an engineering or survey contour map.
+
+  - id: alluvial_gold
+    title: Alluvial gold screening (estimate)
+    kind: line
+    pmtiles: tiles/alluvial_gold.pmtiles
+    source_layer: alluvial_gold
+    min_zoom: 7
+    max_zoom: 13
+    default: false
+    colour: "#b8860b"
+    colour_by: class
+    colours:
+      high: "#b8860b"
+      moderate: "#d4a72c"
+      low: "#9a8a63"
+    dash: [2, 2]
+    opacity: 0.85
+    licence: OGL-3.0
+    attribution: Natural Resources Wales; British Geological Survey; Welsh Government LiDAR
+    description: >
+      Estimated alluvial gold prospectivity on named WFD waterbodies. Direct
+      deposit information is not available as a public layer; this is inferred
+      from open geology, faults, LiDAR terrain, catchment and recorded
+      occurrences. A screening surface, uncalibrated, never a resource estimate
+      or a guide to panning. Lines are generalised to the screening resolution.

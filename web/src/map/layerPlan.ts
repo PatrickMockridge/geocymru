@@ -24,6 +24,8 @@ export interface LayerConfig {
   default?: boolean;
   available?: boolean;
   colour?: string;
+  colour_by?: string;
+  colours?: Record<string, string>;
   dash?: number[];
   opacity?: number;
   radius?: number;
@@ -42,6 +44,7 @@ export const CONFIG_LAYER_IDS = [
   'hypsometric',
   'wfd_rivers',
   'contours',
+  'alluvial_gold',
 ] as const;
 
 export type ConfigLayerId = (typeof CONFIG_LAYER_IDS)[number];
@@ -59,6 +62,7 @@ export const CONFIG_LAYER_FAMILY: Record<ConfigLayerId, readonly MapLayerId[]> =
   hypsometric: ['hypsometric-raster'],
   wfd_rivers: ['geo-wfd_rivers-line'],
   contours: ['geo-contours-line'],
+  alluvial_gold: ['geo-alluvial_gold-line', 'geo-alluvial_gold-hit'],
 };
 
 export const PRECIOUS_UNIT_LAYER_IDS = [

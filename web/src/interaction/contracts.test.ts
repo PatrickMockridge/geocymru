@@ -23,6 +23,8 @@ describe('interaction contracts', () => {
     expect(byId.get('sidebar.search-result')?.actionType).toBe('openSiteRef');
     expect(byId.get('panel.choose-pin')?.actionType).toBe('choosePin');
     expect(byId.get('panel.open-theme')?.actionType).toBe('openTheme');
+    expect(byId.get('sidebar.alluvial')?.actionType).toBe('toggleLayer');
+    expect(byId.get('panel.show-reach')?.actionType).toBe('showReachOnMap');
   });
 
   it('does not use the ambiguous Locate verb', () => {

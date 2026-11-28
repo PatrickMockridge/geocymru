@@ -200,8 +200,9 @@ URL state, and the single MapLibre boundary, are normative in
 faults, geosites and stated/observed occurrences: a geology-only screening grid
 with thresholded tracts, a separate record-derived brownfield extension, and
 non-overlapping reporting units used only for site assignment and production
-shares. No district circle or known-site density is used to draw the headline
-tracts. Deposit models and expert lenses are encoded in `config/precious/`;
+shares. It also scores named WFD waterbodies for alluvial gold and publishes a
+separate, non-additive gold/silver synthesis ranking over units and tracts. No
+district circle or known-site density is used to draw the headline tracts. Deposit models and expert lenses are encoded in `config/precious/`;
 `confidence` is capped at 0.85 and `basis` names the model and threshold.
 
 Production is a Bayesian Monte Carlo estimate, not a resource estimate. Recorded

@@ -46,6 +46,7 @@ export interface InteractionPorts {
 const EMPTY_LOOKUPS: Lookups = {
   site: () => null,
   unit: () => null,
+  reach: () => null,
   theme: () => false,
   entity: () => false,
   district: () => false,

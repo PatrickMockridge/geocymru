@@ -33,6 +33,7 @@ const MARK_KINDS: readonly FeatureKind[] = [
   'precious-unit',
   'tract',
   'fault',
+  'alluvial-reach',
   'bedrock',
   'superficial',
 ];

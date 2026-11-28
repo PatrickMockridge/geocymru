@@ -20,20 +20,22 @@ from typing import Any
 
 import numpy as np
 import polars as pl
+import shapely
 import yaml
 from pyproj import Transformer
 from shapely import wkt
-from shapely.geometry import LineString, MultiLineString, Point
+from shapely.errors import GEOSException
+from shapely.geometry import GeometryCollection, LineString, MultiLineString, Point
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import transform as shapely_transform
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
+from geocymru import resources
 from geocymru.settings import CONFIG_DIR, NORMALIZED_DIR
 from geocymru.terrain.sampling import sample_elevations
 
 _TO_BNG = Transformer.from_crs("EPSG:4326", "EPSG:27700", always_xy=True)
-DEFAULT_WORKERS = 12
 
 GEOLOGY_WEIGHTS = {
     "host_fraction": 0.24,
@@ -72,11 +74,42 @@ def _bng(value: str) -> BaseGeometry:
     return shapely_transform(_TO_BNG.transform, wkt.loads(value))
 
 
+def _bng_many(values: list[str]) -> list[BaseGeometry]:
+    """Project many WGS84 WKTs with one pyproj call per geometry."""
+    geoms = shapely.from_wkt(values)
+
+    def _project(coords: np.ndarray) -> np.ndarray:
+        east, north = _TO_BNG.transform(coords[:, 0], coords[:, 1])
+        return np.column_stack((east, north))
+
+    return list(shapely.transform(geoms, _project))
+
+
+def _merge_parts(parts: list[LineString]) -> BaseGeometry:
+    """Dissolve noded contiguous slivers into connected lines."""
+    if not parts:
+        return LineString()
+    try:
+        merged = shapely.line_merge(shapely.union_all(parts))
+    except GEOSException:
+        merged = shapely.line_merge(
+            shapely.union_all([shapely.make_valid(part) for part in parts])
+        )
+    if merged.is_empty:
+        return LineString()
+    return merged if merged.is_valid else shapely.make_valid(merged)
+
+
 def _parts(geometry: BaseGeometry) -> list[LineString]:
     if isinstance(geometry, LineString):
         return [geometry] if geometry.length > 0 else []
     if isinstance(geometry, MultiLineString):
         return [part for part in geometry.geoms if part.length > 0]
+    if isinstance(geometry, GeometryCollection):
+        result: list[LineString] = []
+        for child in geometry.geoms:
+            result.extend(_parts(child))
+        return result
     return []
 
 
@@ -113,19 +146,15 @@ def _confluence_scores(river_geoms: list[BaseGeometry], workers: int) -> list[fl
     """Score proximity to a different WFD waterbody line (a likely junction)."""
     if not river_geoms:
         return []
-    tree = STRtree(river_geoms)
+    geoms = np.asarray(river_geoms, dtype=object)
 
     def score(index: int) -> float:
-        geometry = river_geoms[index]
-        best = 0.0
-        for candidate in tree.query(geometry.buffer(100)):
-            other = int(candidate)
-            if other == index:
-                continue
-            distance = geometry.distance(river_geoms[other])
-            if distance <= 100:
-                best = max(best, math.exp(-distance / 1000.0))
-        return best
+        mask = shapely.dwithin(geoms[index], geoms, 100.0)
+        mask[index] = False
+        if not mask.any():
+            return 0.0
+        distances = shapely.distance(geoms[index], geoms[mask])
+        return float(np.max(np.exp(-distances / 1000.0)))
 
     with ThreadPoolExecutor(max_workers=max(1, min(workers, len(river_geoms)))) as executor:
         return list(executor.map(score, range(len(river_geoms))))
@@ -138,7 +167,9 @@ def _load_alluvial_localities() -> list[dict[str, Any]]:
     return yaml.safe_load(path.read_text(encoding="utf-8")).get("localities", [])
 
 
-def build_watercourses(workers: int = DEFAULT_WORKERS) -> tuple[int, int]:
+def build_watercourses(workers: int | None = None) -> tuple[int, int]:
+    worker_count = resources.resolve_workers(workers)
+    gdal_cache_mb = resources.gdal_cachemax_mb(worker_count)
     rivers = _load("wfd_rivers.parquet")
     if rivers.height == 0:
         return (0, 0)
@@ -209,17 +240,63 @@ def build_watercourses(workers: int = DEFAULT_WORKERS) -> tuple[int, int]:
         for row in sites.filter(pl.col("site_id").is_in(au_ids)).to_dicts()
         if row.get("lon") is not None
     ]
-    workings_points = [
-        Point(*_TO_BNG.transform(float(row["lon"]), float(row["lat"])))
+    workings_xy = [
+        _TO_BNG.transform(float(row["lon"]), float(row["lat"]))
         for row in nmrw.to_dicts()
         if row.get("lon") is not None and row.get("lat") is not None
     ]
-    workings_tree = STRtree(workings_points) if workings_points else None
+    workings_geoms = (
+        shapely.points(np.asarray(workings_xy, dtype=float)) if workings_xy else None
+    )
+
+    au_bng_points = [Point(east, north) for east, north in au_points]
+    au_geoms = (
+        shapely.points(np.asarray(au_points, dtype=float)) if au_points else None
+    )
+
+    def catchment_features(key: str) -> tuple[float | None, float, float]:
+        """Host, fault and Au density are shared by every reach in a catchment."""
+        catchment = op_union.get(key)
+        area = op_area.get(key)
+        host_fraction = None
+        fault_density = 0.0
+        if catchment is not None and favourable_union is not None:
+            host_fraction = min(
+                1.0,
+                favourable_union.intersection(catchment).area / max(catchment.area, 1e-9),
+            )
+        if catchment is not None and fault_tree is not None and area:
+            fault_length = sum(
+                fault_geoms[int(candidate)].intersection(catchment).length
+                for candidate in fault_tree.query(catchment)
+            )
+            fault_density = min(1.0, (fault_length / 1000.0) / area / 0.5)
+        au_in_catchment = 0
+        if catchment is not None:
+            au_in_catchment = sum(
+                1 for point in au_bng_points if catchment.contains(point)
+            )
+        au_catchment_density = (
+            min(1.0, (au_in_catchment / area * 100.0) / 8.0)
+            if area and area > 0
+            else 0.0
+        )
+        return host_fraction, fault_density, au_catchment_density
+
+    per_catchment = {key: catchment_features(key) for key in op_union}
 
     rows = rivers.to_dicts()
-    river_parts = [_parts(_bng(row["geom_wkt"])) for row in rows]
-    river_geoms = [unary_union(parts) if parts else LineString() for parts in river_parts]
-    junctions = _confluence_scores(river_geoms, workers)
+    if "geom_bng_wkt" in rivers.columns and rivers["geom_bng_wkt"].null_count() == 0:
+        source_geoms = list(shapely.from_wkt(rivers["geom_bng_wkt"].to_list()))
+    else:
+        source_geoms = _bng_many([row["geom_wkt"] for row in rows])
+    river_geoms: list[BaseGeometry] = []
+    river_parts: list[list[LineString]] = []
+    for geometry in source_geoms:
+        merged = _merge_parts(_parts(geometry))
+        river_geoms.append(merged)
+        river_parts.append(_parts(merged))
+    junctions = _confluence_scores(river_geoms, worker_count)
 
     sample_coords: list[tuple[float, float]] = []
     sample_ranges: list[tuple[int, int]] = []
@@ -228,7 +305,23 @@ def build_watercourses(workers: int = DEFAULT_WORKERS) -> tuple[int, int]:
         for part in parts:
             sample_coords.extend(_sample_points(part))
         sample_ranges.append((start, len(sample_coords)))
-    elevations = sample_elevations(sample_coords, workers=workers)
+    # Sort by a coarse BNG tile so the COG is read in blocks, then restore the
+    # per-reach order the scorer expects.
+    order = sorted(
+        range(len(sample_coords)),
+        key=lambda index: (
+            int(sample_coords[index][1] // 2000),
+            int(sample_coords[index][0] // 2000),
+        ),
+    )
+    sampled = sample_elevations(
+        [sample_coords[index] for index in order],
+        workers=worker_count,
+        gdal_cachemax_mb=gdal_cache_mb,
+    )
+    elevations: list[float | None] = [None] * len(sample_coords)
+    for position, index in enumerate(order):
+        elevations[index] = sampled[position]
 
     def score_river(index: int, row: dict[str, Any]) -> dict[str, Any] | None:
         parts = river_parts[index]
@@ -260,46 +353,24 @@ def build_watercourses(workers: int = DEFAULT_WORKERS) -> tuple[int, int]:
             alluvium = min(1.0, weighted / buffer.area)
 
         op_key = str(row.get("op_catch") or "").casefold()
-        catchment = op_union.get(op_key)
         catchment_area = op_area.get(op_key)
-        host_fraction = None
-        fault_density = 0.0
-        if catchment is not None and favourable_union is not None:
-            host_fraction = min(
-                1.0,
-                favourable_union.intersection(catchment).area / max(catchment.area, 1e-9),
-            )
-        if catchment is not None and fault_tree is not None and catchment_area:
-            fault_length = sum(
-                fault_geoms[int(candidate)].intersection(catchment).length
-                for candidate in fault_tree.query(catchment)
-            )
-            fault_density = min(1.0, (fault_length / 1000.0) / catchment_area / 0.5)
+        host_fraction, fault_density, au_catchment_density = per_catchment.get(
+            op_key, (None, 0.0, 0.0)
+        )
 
-        au_in_catchment = 0
-        if catchment is not None:
-            au_in_catchment = sum(
-                1 for east, north in au_points if catchment.contains(Point(east, north))
-            )
-        if catchment_area and catchment_area > 0:
-            au_catchment_density = min(1.0, (au_in_catchment / catchment_area * 100.0) / 8.0)
-        else:
-            au_catchment_density = 0.0
-
-        source_distance = min(
-            (float(river_geom.distance(Point(east, north))) for east, north in au_points),
-            default=None,
+        source_distance = (
+            float(np.min(shapely.distance(river_geom, au_geoms)))
+            if au_geoms is not None
+            else None
         )
         source_proximity = (
             math.exp(-source_distance / 5000.0) if source_distance is not None else 0.0
         )
-        workings_count = 0
-        if workings_tree is not None:
-            workings_count = sum(
-                1
-                for candidate in workings_tree.query(river_geom.buffer(1000))
-                if workings_points[int(candidate)].distance(river_geom) <= 1000
-            )
+        workings_count = (
+            int(np.count_nonzero(shapely.dwithin(river_geom, workings_geoms, 1000.0)))
+            if workings_geoms is not None
+            else 0
+        )
         workings_nearby = 1.0 - math.exp(-workings_count)
 
         values_map = {
@@ -336,7 +407,7 @@ def build_watercourses(workers: int = DEFAULT_WORKERS) -> tuple[int, int]:
             return None
         if host_fraction in (0.0, None) and alluvium in (0.0, None):
             return None
-        if catchment is None and evidence_score < 0.20:
+        if op_key not in op_union and evidence_score < 0.20:
             return None
 
         if geology_score >= 0.62:
@@ -361,6 +432,7 @@ def build_watercourses(workers: int = DEFAULT_WORKERS) -> tuple[int, int]:
                 round(mean_elevation, 2) if mean_elevation is not None else None
             ),
             "gradient_m_per_km": round(gradient, 3),
+            "concavity": round(concavity, 4),
             "host_fraction": round(host_fraction, 4) if host_fraction is not None else None,
             "alluvium_fraction": round(alluvium, 4) if alluvium is not None else None,
             "fault_density": round(fault_density, 4),
@@ -380,7 +452,7 @@ def build_watercourses(workers: int = DEFAULT_WORKERS) -> tuple[int, int]:
             "geom_wkt": row["geom_wkt"],
         }
 
-    with ThreadPoolExecutor(max_workers=workers) as executor:
+    with ThreadPoolExecutor(max_workers=worker_count) as executor:
         results = list(executor.map(lambda item: score_river(*item), enumerate(rows)))
     output = [result for result in results if result is not None]
 

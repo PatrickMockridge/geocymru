@@ -63,11 +63,13 @@ symbols. Pins obey one rule, whatever their layer.
 | Selectable pin | site, precious occurrence, history stop | one point-specific right-hand panel; never moves the camera |
 | Informational pin | heritage, GCR/RIGS geosite | one anchored popover for that record |
 | Selectable area | district, precious unit | one area panel, only from area geometry |
+| Selectable line | alluvial gold estimate | one reach panel, only from reach geometry |
 | Informational area | tract, bedrock, superficial, fault | one anchored popover |
 | Decorative | hillshade, selection halos | no pointer cursor, no click |
 
 Priority is point-first: history stop > precious site > site > heritage >
-GCR > RIGS > fault > district > precious unit > tract > superficial > bedrock.
+GCR > RIGS > fault > alluvial reach > district > precious unit > tract >
+superficial > bedrock.
 Labels are in the same feature spec as their pins.
 
 Clicking empty map closes a popover only. A detail panel closes via its × or
@@ -122,8 +124,9 @@ collapsing to a single Dolaucothi point.
 Visible labels come from `interaction/labels.ts` and `lib/*_LABELS` tables.
 Raw ids, slugs and snake_case are not used as button text. Verbs are explicit:
 **Open site**, **Open theme**, **Open history stop**, **Open precious unit**,
-**Show site on map**, **Show theme extent**, **Show stop on map**,
-**Show precious unit on map**, **Open stewardship record**, **Open asset**,
+**Open alluvial estimate**, **Show site on map**, **Show theme extent**,
+**Show stop on map**, **Show precious unit on map**, **Show alluvial reach on map**,
+**Open stewardship record**, **Open asset**,
 **Show asset on map**, **Choose record**, **Clear highlight**,
 **View record / View dataset**, **View passage**. "Locate" is not used.
 

@@ -43,6 +43,7 @@ export const FEATURE_KIND_LABELS: Record<FeatureKind, string> = {
   superficial: 'Superficial deposit',
   fault: 'Mapped fault',
   'history-stop': 'History stop',
+  'alluvial-reach': 'Alluvial gold estimate',
 };
 
 export function featureKindLabel(kind: FeatureKind): string {
@@ -169,6 +170,8 @@ export function focusLabel(focus: Focus): string {
       return 'History record';
     case 'unit':
       return 'Precious unit';
+    case 'reach':
+      return 'Alluvial gold estimate';
     case 'org':
       return 'Stewardship record';
     case 'asset':
@@ -194,6 +197,8 @@ export function openVerb(focus: Focus): string {
       return 'Open history record';
     case 'unit':
       return 'Open precious unit';
+    case 'reach':
+      return 'Open alluvial estimate';
     case 'org':
       return 'Open stewardship record';
     case 'asset':

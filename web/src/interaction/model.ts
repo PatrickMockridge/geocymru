@@ -69,6 +69,7 @@ export const FEATURE_KINDS = [
   'superficial',
   'fault',
   'history-stop',
+  'alluvial-reach',
 ] as const;
 
 export type FeatureKind = (typeof FEATURE_KINDS)[number];
@@ -91,6 +92,7 @@ export interface PinChoice extends FeatureHit {
 export interface Lookups {
   site(siteId: string): SiteFeature | null;
   unit(unitId: string): string | null;
+  reach(wbid: string): string | null;
   theme(themeId: string): boolean;
   entity(entityId: string): boolean;
   district(districtId: string): boolean;
@@ -107,6 +109,7 @@ export type Focus =
   | { readonly kind: 'pin-choice'; readonly choices: readonly PinChoice[] }
   | { readonly kind: 'entity'; readonly entityId: string }
   | { readonly kind: 'unit'; readonly unitId: string }
+  | { readonly kind: 'reach'; readonly wbid: string }
   | { readonly kind: 'org'; readonly orgId: string }
   | { readonly kind: 'asset'; readonly assetId: string };
 
@@ -169,6 +172,7 @@ export type UrlFocus =
   | { readonly kind: 'stop'; readonly id: string; readonly stop: number }
   | { readonly kind: 'entity'; readonly id: string }
   | { readonly kind: 'unit'; readonly id: string }
+  | { readonly kind: 'reach'; readonly id: string }
   | { readonly kind: 'org'; readonly id: string }
   | { readonly kind: 'asset'; readonly id: string };
 
@@ -194,6 +198,7 @@ export type Action =
   | { readonly type: 'choosePin'; readonly choice: PinChoice }
   | { readonly type: 'openEntity'; readonly entityId: string }
   | { readonly type: 'openUnit'; readonly unitId: string }
+  | { readonly type: 'openReach'; readonly wbid: string }
   | { readonly type: 'openOrg'; readonly orgId: string }
   | { readonly type: 'openAsset'; readonly assetId: string }
   | { readonly type: 'selectThemeStop'; readonly stopIndex: number }
@@ -213,6 +218,12 @@ export type Action =
       readonly stopIndex: number;
     }
   | { readonly type: 'showUnitOnMap'; readonly unitId: string; readonly label: string }
+  | {
+      readonly type: 'showReachOnMap';
+      readonly wbid: string;
+      readonly label: string;
+      readonly bounds: Bounds;
+    }
   | {
       readonly type: 'showAssetOnMap';
       readonly assetId: string;

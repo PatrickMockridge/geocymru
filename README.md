@@ -92,6 +92,7 @@ uv run geocymru lidar            # 3.6 GB Welsh 1 m DTM
 uv run geocymru terrain
 uv run geocymru infer
 uv run geocymru precious         # gold/silver prospectivity + estimates
+                                 # --workers N or GEOCYMRU_WORKERS (default 4)
 uv run geocymru history          # curated history graph
 uv run geocymru tiles            # needs Docker
 uv run geocymru build

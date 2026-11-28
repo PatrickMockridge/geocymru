@@ -238,6 +238,7 @@ and is implemented once as `layerVisible` in
 &theme=<theme_slug>&stop=<0..20>&view=stop
 &entity=hist:<kind>:<slug>
 &unit=<unit_slug>
+&reach=<wbid>
 &org=<organisation_slug>
 &asset=<asset_slug>
 &colour=site_type|access_type|depth_class
@@ -247,7 +248,8 @@ and is implemented once as `layerVisible` in
 `province=<slug>` is accepted as a legacy alias for `unit` and is never
 emitted. Tenure deep links accept a full `tenure:org:`/`tenure:asset:` id and
 emit only the slug. Focus priority is site > theme/stop > entity > district >
-unit > org > asset, so a malformed multi-focus URL still resolves to one focus.
+unit > reach > org > asset, so a malformed multi-focus URL still resolves to one
+focus.
 The canonical URL grammar and one-focus codec live in
 `web/src/interaction/url.ts`.
 
@@ -281,6 +283,7 @@ theme=<theme_slug>&stop=n          → history theme panel at stop n
 theme=<theme_slug>&stop=n&view=stop → history stop panel
 entity=hist:<kind>:<slug>          → history entity panel
 unit=<slug>                        → precious-metal reporting-unit panel
+reach=<wbid>                       → alluvial gold estimate panel
 ```
 
 A transient `pin-choice` focus lists records at one point. It is state-only,
@@ -289,7 +292,8 @@ closed.
 
 `theme` uses the slug form (`conder-tokens`), not the full graph id
 (`hist:theme:conder-tokens`). `unit` uses the slug form (`harlech-gold`), not
-`unit:...`; `province` is accepted only as a legacy alias. The encoder writes
+`unit:...`; `province` is accepted only as a legacy alias. `reach` uses the WFD
+waterbody id unchanged (`GB109054044840`). The encoder writes
 exactly one focus key, because the state has exactly one focus. A missing `stop`
 is 0; values are clamped to 0..20. A theme without a `theme` parameter ignores
 `stop`. `view=stop` selects the stop panel; without it, a theme-at-stop link

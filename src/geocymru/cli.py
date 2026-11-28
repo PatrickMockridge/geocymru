@@ -65,11 +65,19 @@ def infer():
 
 
 @app.command()
-def precious(force: bool = False):
+def precious(
+    force: bool = False,
+    workers: int = typer.Option(
+        0,
+        "--workers",
+        "-w",
+        help="worker threads; 0 uses GEOCYMRU_WORKERS or the default of 4",
+    ),
+):
     """Build gold and silver prospectivity and modelled production."""
     from geocymru.precious.build import build_precious
 
-    console.print(build_precious(force=force))
+    console.print(build_precious(force=force, workers=workers or None))
 
 
 @app.command()

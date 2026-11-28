@@ -9,6 +9,7 @@
   --line: #dcd3c2;
   --accent: #b45309;
   --accent-dark: #7c2d12;
+  --gold: #b8860b;
   --shadow: 0 18px 50px rgba(45, 35, 20, 0.16);
   --sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
@@ -1503,4 +1504,163 @@ section h2 {
   max-height: 22rem;
   overflow-y: auto;
   white-space: pre-wrap;
+}
+
+/* Alluvial gold estimate */
+.alluvial-card {
+  margin: 18px 0;
+  padding: 14px 16px;
+  border: 1px solid #e5c466;
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fffdf5 0%, #fdf6e3 100%);
+}
+
+.alluvial-card h2 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  margin: 2px 0 6px;
+}
+
+.alluvial-card .lede {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.alluvial-counts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.alluvial-counts div {
+  display: flex;
+  flex-direction: column;
+  background: #fffaf0;
+  border: 1px solid #ead9a8;
+  border-radius: 6px;
+  padding: 5px 6px;
+}
+
+.alluvial-counts strong {
+  font-size: 0.95rem;
+  color: var(--gold);
+}
+
+.alluvial-counts span {
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.alluvial-note {
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--muted);
+  margin: 6px 0 10px;
+}
+
+.alluvial-toggle {
+  width: 100%;
+}
+
+.class-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.class-badge.high {
+  background: #f6e3b8;
+  color: #6b4a00;
+  border: 1px solid #d4a72c;
+}
+
+.class-badge.moderate {
+  background: #fbf1d0;
+  color: #7a5a12;
+  border: 1px solid #dfc26a;
+}
+
+.class-badge.low {
+  background: #f1eee6;
+  color: #6f6558;
+  border: 1px solid #cfc6b4;
+}
+
+.reach-panel {
+  overflow-y: auto;
+}
+
+.alluvial-caveat {
+  background: #fffbeb;
+  border-color: #e9cf8a;
+}
+
+.score-row {
+  margin: 8px 0;
+}
+
+.score-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--ink);
+}
+
+.score-head span:last-child {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.score-bar {
+  height: 5px;
+  background: #eee6d3;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 3px;
+}
+
+.score-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #d4a72c, #b8860b);
+}
+
+.score-row small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+
+.reach-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  margin: 10px 0;
+}
+
+.reach-facts div {
+  display: flex;
+  flex-direction: column;
+}
+
+.reach-facts dt {
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.reach-facts dd {
+  margin: 0;
+  font-size: 0.78rem;
 }

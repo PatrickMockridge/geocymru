@@ -618,6 +618,11 @@ PRECIOUS_TABLES = [
     "precious_validation",
     "precious_grid",
     "precious_tracts",
+    "precious_watercourses",
+    "precious_watercourse_validation",
+    "precious_gold_targets",
+    "precious_silver_targets",
+    "precious_analogues",
 ]
 
 
@@ -693,6 +698,8 @@ def _publish_precious(con: duckdb.DuckDBPyConnection, files: list[str]) -> dict[
     production = payload["precious_production"]
     validation = payload["precious_validation"]
     tracts = payload["precious_tracts"]
+    watercourses = payload["precious_watercourses"]
+    watercourse_validation = payload["precious_watercourse_validation"]
 
     site_rows = _rows(con, "SELECT site_id, canonical_name, lon, lat FROM sites WHERE is_published")
     region_by_id = {row["region_id"]: row for row in regions}
@@ -828,7 +835,7 @@ def _publish_precious(con: duckdb.DuckDBPyConnection, files: list[str]) -> dict[
             citation_rows = yaml.safe_load(handle).get("citations", [])
     used = {
         citation
-        for row in [*units, *tracts, *estimates, *production]
+        for row in [*units, *tracts, *estimates, *production, *watercourses]
         for citation in str(row.get("citation_ids") or "").split(";")
         if citation
     }
@@ -860,6 +867,93 @@ def _publish_precious(con: duckdb.DuckDBPyConnection, files: list[str]) -> dict[
     if coverage_path.exists():
         shutil.copy2(coverage_path, root / "coverage.json")
         files.append("precious/coverage.json")
+
+    class_counts = {"high": 0, "moderate": 0, "low": 0}
+    reach_records = []
+    for row in watercourses:
+        try:
+            min_lon, min_lat, max_lon, max_lat = wkt.loads(row["geom_wkt"]).bounds
+        except Exception:
+            continue
+        river_class = row["class"]
+        class_counts[river_class] = class_counts.get(river_class, 0) + 1
+        reach_records.append(
+            {
+                "reach_id": row["reach_id"],
+                "wbid": row["wbid"],
+                "wb_name": row["wb_name"],
+                "class": river_class,
+                "length_km": row["length_km"],
+                "upstream_area_km2": row.get("upstream_area_km2"),
+                "mean_elevation_m": row.get("mean_elevation_m"),
+                "gradient_m_per_km": row.get("gradient_m_per_km"),
+                "concavity": row.get("concavity"),
+                "host_fraction": row.get("host_fraction"),
+                "alluvium_fraction": row.get("alluvium_fraction"),
+                "fault_density": row.get("fault_density"),
+                "confluence": row.get("confluence"),
+                "au_catchment_density": row.get("au_catchment_density"),
+                "au_source_distance_m": row.get("au_source_distance_m"),
+                "workings_within_1km": row.get("workings_within_1km"),
+                "geology_score": row["geology_score"],
+                "evidence_score": row["evidence_score"],
+                "confidence": row["confidence"],
+                "rank_geology": row.get("rank_geology"),
+                "rank_evidence": row.get("rank_evidence"),
+                "op_catch": row.get("op_catch") or "",
+                "calibration_status": row.get("calibration_status") or "",
+                "basis": row.get("basis") or "",
+                "citation_ids": row.get("citation_ids") or "",
+                "bounds": [min_lon, min_lat, max_lon, max_lat],
+            }
+        )
+    calibration = sorted({row.get("calibration_status") or "" for row in watercourses})
+    localities = [
+        {
+            "locality_id": row["locality_id"],
+            "name": row["name"],
+            "wb_name": row.get("wb_name") or "",
+            "snap_distance_km": row.get("snap_distance_km"),
+            "class": row.get("class") or "",
+            "citation_ids": row.get("citation_ids") or "",
+        }
+        for row in watercourse_validation
+    ]
+    _write_json(
+        root / "alluvial.json",
+        {
+            "method": (
+                "Named WFD waterbody reaches. Geology/terrain score: host-rock fraction, "
+                "alluvium within 250 m, 250 m DTM gradient and concavity, fault density, "
+                "catchment area and confluence. Evidence score: Au occurrence density in "
+                "the catchment, distance to the nearest Au occurrence and NMRW workings "
+                "within 1 km."
+            ),
+            "calibration_status": calibration[0] if len(calibration) == 1 else "mixed",
+            "counts": {
+                "reaches": len(reach_records),
+                "high": class_counts.get("high", 0),
+                "moderate": class_counts.get("moderate", 0),
+                "low": class_counts.get("low", 0),
+                "documented_localities": len(localities),
+            },
+            "localities": localities,
+            "caveats": [
+                "A screening estimate, not a resource estimate.",
+                "Direct alluvial gold deposit information is not available as a public "
+                "layer; the score is inferred from open geology, terrain, catchment and "
+                "recorded occurrences.",
+                "Uncalibrated: fewer than five documented alluvial localities, so no "
+                "capture or lift claim is made.",
+                "Absence of a high class is not evidence of absence.",
+                "Not a guide to panning: access needs the landowner's permission and "
+                "protected sites and river rules apply.",
+                "Never added to a cell or unit score; Au and Ag remain separate.",
+            ],
+            "reaches": reach_records,
+        },
+    )
+    files.append("precious/alluvial.json")
 
     units_dir = root / "units"
     units_dir.mkdir(parents=True, exist_ok=True)
@@ -902,6 +996,7 @@ def _publish_precious(con: duckdb.DuckDBPyConnection, files: list[str]) -> dict[
         "units": len(units),
         "tracts": len(tracts),
         "estimates": len(estimates),
+        "alluvial_reaches": len(reach_records),
     }
 
 
@@ -1659,6 +1754,11 @@ def publish() -> dict[str, int]:
         "precious_validation",
         "precious_grid",
         "precious_tracts",
+        "precious_watercourses",
+        "precious_watercourse_validation",
+        "precious_gold_targets",
+        "precious_silver_targets",
+        "precious_analogues",
     ):
         _export_table(name, files)
 

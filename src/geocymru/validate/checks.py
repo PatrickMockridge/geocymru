@@ -756,6 +756,11 @@ PRECIOUS_TABLES = (
     "precious_validation",
     "precious_grid",
     "precious_tracts",
+    "precious_watercourses",
+    "precious_watercourse_validation",
+    "precious_gold_targets",
+    "precious_silver_targets",
+    "precious_analogues",
 )
 
 
@@ -932,6 +937,93 @@ def check_precious_coverage() -> list[str]:
     return errors[:100]
 
 
+def check_precious_watercourses() -> list[str]:
+    frames = _precious_frames()
+    if frames is None:
+        return []
+    frame = frames["precious_watercourses"]
+    validation = frames["precious_watercourse_validation"]
+    errors: list[str] = []
+    if frame.height == 0:
+        return ["precious: no alluvial reaches"]
+    if frame["reach_id"].n_unique() != frame.height:
+        errors.append("precious_watercourses: duplicate reach ids")
+    for row in frame.head(500).to_dicts():
+        if not str(row["reach_id"]).startswith("reach:"):
+            errors.append(f"{row['reach_id']}: reach id must start with 'reach:'")
+        if row["class"] not in {"high", "moderate", "low"}:
+            errors.append(f"{row['reach_id']}: unknown class {row['class']!r}")
+        for column in ("geology_score", "evidence_score", "confidence"):
+            if not (0.0 <= row[column] <= 1.0):
+                errors.append(f"{row['reach_id']}: {column} outside 0..1")
+        if row["confidence"] > 0.85:
+            errors.append(f"{row['reach_id']}: confidence above 0.85")
+        if row["length_km"] <= 0:
+            errors.append(f"{row['reach_id']}: non-positive length")
+        try:
+            geometry = wkt.loads(row["geom_wkt"])
+        except Exception:
+            errors.append(f"{row['reach_id']}: invalid WKT")
+            continue
+        min_lon, min_lat, max_lon, max_lat = geometry.bounds
+        if not _inside_wales(min_lon, min_lat) or not _inside_wales(max_lon, max_lat):
+            errors.append(f"{row['reach_id']}: geometry outside Wales")
+    if validation.height < 5:
+        claimed = frame.filter(
+            pl.col("calibration_status") != "uncalibrated_insufficient_validation"
+        )
+        if claimed.height:
+            errors.append("precious_watercourses: capture claim without five documented localities")
+    return errors[:100]
+
+
+def check_precious_targets() -> list[str]:
+    frames = _precious_frames()
+    if frames is None:
+        return []
+    errors: list[str] = []
+    for table, commodity in (
+        ("precious_gold_targets", "gold"),
+        ("precious_silver_targets", "silver"),
+    ):
+        frame = frames[table]
+        if frame["target_id"].n_unique() != frame.height:
+            errors.append(f"{table}: duplicate target ids")
+        for row in frame.to_dicts():
+            if not str(row["target_id"]).startswith("target:"):
+                errors.append(f"{row['target_id']}: target id lacks 'target:' prefix")
+            if row["synthesis"] != commodity:
+                errors.append(f"{row['target_id']}: synthesis is not {commodity}")
+            model_ids = [value for value in str(row["model_ids"]).split(";") if value]
+            if not model_ids:
+                errors.append(f"{row['target_id']}: no supporting model")
+            if row["n_models"] != len(model_ids):
+                errors.append(f"{row['target_id']}: n_models does not match model_ids")
+            if row["dominant_model"] not in model_ids:
+                errors.append(f"{row['target_id']}: dominant model is not supporting")
+            for column in (
+                "score",
+                "score_max",
+                "score_geology",
+                "score_evidence",
+                "score_support",
+                "confidence",
+            ):
+                if not (0.0 <= row[column] <= 1.0):
+                    errors.append(f"{row['target_id']}: {column} outside 0..1")
+            if row["confidence"] > 0.85:
+                errors.append(f"{row['target_id']}: confidence above 0.85")
+            try:
+                geometry = wkt.loads(row["geom_wkt"])
+            except Exception:
+                errors.append(f"{row['target_id']}: invalid WKT")
+                continue
+            min_lon, min_lat, max_lon, max_lat = geometry.bounds
+            if not _inside_wales(min_lon, min_lat) or not _inside_wales(max_lon, max_lat):
+                errors.append(f"{row['target_id']}: geometry outside Wales")
+    return errors[:100]
+
+
 def check_rivers() -> list[str]:
     errors: list[str] = []
     raw_path = NORMALIZED_DIR / "src_wfd_rivers.parquet"
@@ -1037,6 +1129,8 @@ def run_all() -> list[str]:
     errors.extend(check_precious_confidence())
     errors.extend(check_precious_citations())
     errors.extend(check_precious_coverage())
+    errors.extend(check_precious_watercourses())
+    errors.extend(check_precious_targets())
     from geocymru.validate.corpus import run_corpus_checks
     from geocymru.validate.tenure import run_tenure_checks
 

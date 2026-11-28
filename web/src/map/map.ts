@@ -3,6 +3,7 @@
 
 import maplibregl, {
   Map as MlMap,
+  type ExpressionSpecification,
   type GeoJSONSource,
   type MapGeoJSONFeature,
 } from 'maplibre-gl';
@@ -356,6 +357,15 @@ function addGeologyLayers(map: MlMap, config: LayerConfig, base: string): void {
       },
     });
   } else if (config.kind === 'line') {
+    const lineColour: string | ExpressionSpecification =
+      config.colours && config.colour_by
+        ? ([
+            'match',
+            ['get', config.colour_by],
+            ...Object.entries(config.colours).flatMap(([key, value]) => [key, value]),
+            config.colour ?? '#3f3528',
+          ] as unknown as ExpressionSpecification)
+        : config.colour ?? '#3f3528';
     map.addLayer({
       id: `geo-${config.id}-line`,
       type: 'line',
@@ -363,7 +373,7 @@ function addGeologyLayers(map: MlMap, config: LayerConfig, base: string): void {
       'source-layer': sourceLayer,
       layout: { visibility: visible },
       paint: {
-        'line-color': config.colour ?? '#3f3528',
+        'line-color': lineColour,
         'line-width': ['interpolate', ['linear'], ['zoom'], 5, 0.6, 10, 1.6],
         'line-dasharray': config.dash ?? [3, 2],
         'line-opacity': config.opacity ?? 0.7,
@@ -404,16 +414,16 @@ function addGeologyLayers(map: MlMap, config: LayerConfig, base: string): void {
       },
     });
   }
-  if (config.id === 'faults') {
+  if (config.id === 'faults' || config.id === 'alluvial_gold') {
     map.addLayer({
-      id: 'geo-faults-hit',
+      id: `geo-${config.id}-hit`,
       type: 'line',
       source: sourceId,
       'source-layer': sourceLayer,
       layout: { visibility: visible },
       paint: {
         'line-color': 'rgba(0, 0, 0, 0)',
-        'line-width': 8,
+        'line-width': config.id === 'alluvial_gold' ? 12 : 8,
       },
     });
   }

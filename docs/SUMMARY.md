@@ -7,6 +7,7 @@
 - [Mineral tenure and site stewardship](tenure.md)
 - [Source corpus](corpus.md)
 - [Gold and silver prospectivity](precious-metals.md)
+- [Gold and silver analogues](precious-analogues.md)
 - [Map state model](state-model.md)
 - [Map rendering standard](rendering-standard.md)
 - [UI interaction standard](ui-interaction.md)

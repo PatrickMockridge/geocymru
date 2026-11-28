@@ -66,6 +66,7 @@ describe('interaction reducer', () => {
     const lookups = {
       site: () => null,
       unit: () => null,
+      reach: () => null,
       theme: () => true,
       entity: () => false,
       district: () => false,
@@ -236,6 +237,7 @@ describe('interaction reducer', () => {
     const lookups = {
       site: () => null,
       unit: () => null,
+      reach: () => null,
       theme: () => false,
       entity: () => false,
       district: () => false,
@@ -298,6 +300,31 @@ describe('interaction reducer', () => {
     expect(shown.effects.some((effect) => effect.kind === 'fitUnit')).toBe(true);
   });
 
+  it('opens an alluvial reach without camera movement and fits its bounds', () => {
+    const opened = reduce(state, { type: 'openReach', wbid: 'GB109054044840' });
+    expect(opened.state.focus).toEqual({ kind: 'reach', wbid: 'GB109054044840' });
+    expect(cameraEffects({ type: 'openReach', wbid: 'GB109054044840' })).toHaveLength(0);
+    const shown = reduce(opened.state, {
+      type: 'showReachOnMap',
+      wbid: 'GB109054044840',
+      label: 'Afon Cerist',
+      bounds: [-3.8, 52.4, -3.7, 52.5],
+    });
+    expect(shown.effects.some((effect) => effect.kind === 'fitBounds')).toBe(true);
+    expect(shown.state.layers.visibility.alluvial_gold).toBe(true);
+  });
+
+  it('routes an alluvial reach map hit to the estimate panel', () => {
+    const hit: FeatureHit = {
+      kind: 'alluvial-reach',
+      layerId: 'geo-alluvial_gold-line',
+      lngLat: [-3.8, 52.4],
+      properties: { wbid: 'GB109054044840' },
+    };
+    const transition = reduce(state, { type: 'mapFeatureActivated', hit });
+    expect(transition.state.focus).toEqual({ kind: 'reach', wbid: 'GB109054044840' });
+  });
+
   it('routes a map site hit to the site panel without camera effects', () => {
     const hit: FeatureHit = {
       kind: 'site',
@@ -319,6 +346,7 @@ describe('interaction reducer', () => {
     const lookups = {
       site: () => null,
       unit: () => null,
+      reach: () => null,
       theme: () => true,
       entity: () => false,
       district: () => false,

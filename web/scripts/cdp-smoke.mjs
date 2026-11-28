@@ -264,6 +264,53 @@ try {
   }
 
   await send('Page.navigate', {
+    url: `${URL}?e2e=1&reach=GB109054044840&layers=alluvial_gold&z=9&lat=52.51&lon=-3.447`,
+  });
+  await waitForSelector('body[data-map-ready="true"]');
+  await waitForSelector('.reach-panel h2');
+  await waitForSelector('[data-control="panel.show-reach"]');
+  const reachTitle = await evaluate(
+    'document.querySelector(".reach-panel h2")?.textContent ?? ""',
+  );
+  if (!reachTitle.includes('Afon Cerist')) {
+    throw new Error(`alluvial reach panel did not open: ${reachTitle}`);
+  }
+  const alluvialPressed = await evaluate(
+    'document.querySelector(\'[data-control="sidebar.alluvial"]\')?.getAttribute("aria-pressed")',
+  );
+  if (alluvialPressed !== 'true') {
+    throw new Error('alluvial estimate did not start visible from the URL');
+  }
+  const alluvialVisibility = await evaluate(`(() => {
+    const map = window.__geocymruMap;
+    if (!map || !map.getLayer('geo-alluvial_gold-line')) return 'missing';
+    return map.getLayoutProperty('geo-alluvial_gold-line', 'visibility');
+  })()`);
+  if (alluvialVisibility !== 'visible') {
+    throw new Error(`alluvial estimate layer is not visible: ${alluvialVisibility}`);
+  }
+  const beforeReach = await search();
+  await evaluate(`document.querySelector('[data-control="panel.show-reach"]')?.click()`);
+  await sleep(1200);
+  const afterReach = await search();
+  if (afterReach.reach !== 'GB109054044840') {
+    throw new Error('alluvial reach panel did not stay open');
+  }
+  if (
+    afterReach.z === beforeReach.z &&
+    afterReach.lat === beforeReach.lat &&
+    afterReach.lon === beforeReach.lon
+  ) {
+    throw new Error('Show alluvial reach on map did not move the camera');
+  }
+  await evaluate(`document.querySelector('[data-control="sidebar.alluvial"]')?.click()`);
+  await sleep(600);
+  const toggledReach = await search();
+  if (String(toggledReach.layers ?? '').includes('alluvial_gold')) {
+    throw new Error('alluvial estimate did not toggle off');
+  }
+
+  await send('Page.navigate', {
     url: `${URL}?asset=parys-mountain&z=8&lat=52.4&lon=-3.8`,
   });
   await waitForSelector('body[data-map-ready="true"]');
