@@ -2,7 +2,7 @@
 
 GeoCymru publishes a curated history graph alongside the site register. It links
 every published site to its district and stated commodities, and links documented
-sites, people, organisations, events, artefacts and places into 17 themes, and links gold/silver prospectivity provinces to
+sites, people, organisations, events, artefacts and places into 17 themes, and links gold/silver reporting units to
 districts, commodities, Crown entities and mines.
 
 The graph is a static artifact, not a graph database. It is built from
@@ -33,8 +33,8 @@ metadata, then published as JSON, CSV, Parquet, SQLite and MCP tools.
 
 Themes are lenses, not partitions. A site or entity can appear in several themes.
 The `subject` is the sidebar grouping; `lenses` describe the angle and are not
-mutually exclusive. `prov:` nodes are precious-metal provinces generated from
-`config/precious/provinces.yaml`; they are screening areas, not districts.
+mutually exclusive. `unit:` nodes are non-overlapping precious-metal reporting units generated
+from `config/precious/reporting_units.yaml`; they are management units, not districts.
 
 ## Evidence and links
 

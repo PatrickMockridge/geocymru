@@ -27,7 +27,7 @@ ingest -> normalize -> resolve -> infer -> precious -> history -> build -> tiles
   status, commodities, dates, coordinates, region, geology and provenance.
 - **resolve** merges records that describe the same site.
 - **infer** builds commodity, access, depth, district and surface inference.
-- **precious** builds gold/silver provinces, confidence fairways and Bayesian production estimates.
+- **precious** builds geology-only screening tracts, non-overlapping reporting units and Bayesian production estimates.
 - **history** builds the curated history graph from `config/history/`.
 - **build** writes the DuckDB warehouse.
 - **tiles** writes PMTiles for the map.
@@ -184,17 +184,22 @@ the map and draws a focus overlay.
 
 ## Gold and silver prospectivity
 
-`geocymru precious` builds interpretive provinces and confidence fairways from
-the same 1:625k geology, faults, LiDAR terrain, heritage features, geosites and
-stated/observed occurrences. Deposit models and expert lenses are encoded in
-`config/precious/`. `confidence` is capped at 0.85 and `basis` names the model.
+`geocymru precious` builds three separate things from the same 1:625k geology,
+faults, geosites and stated/observed occurrences: a geology-only screening grid
+with thresholded tracts, a separate record-derived brownfield extension, and
+non-overlapping reporting units used only for site assignment and production
+shares. No district circle or known-site density is used to draw the headline
+tracts. Deposit models and expert lenses are encoded in `config/precious/`;
+`confidence` is capped at 0.85 and `basis` names the model and threshold.
 
 Production is a Bayesian Monte Carlo estimate, not a resource estimate. Recorded
-figures are floors; unrecorded mines add a modelled component. Small mines and
-sparse clusters lower the reporting-probability prior, encoding the documented
-under-recording of Crown gold and silver. Intervals are 80% credible intervals.
-Overlapping gold provinces share an accounting unit so the same historical
-population is counted once. See `docs/precious-metals.md`.
+figures are floors; unrecorded mines add a modelled component. Parent accounting
+records hold the total; child units receive explicit shares and any residual is
+published as `unallocated`. Parent and child rows are never summed together, and
+Au and Ag are separate ledgers. Intervals are 80% credible intervals. A model
+with fewer than five documented target sites, or with capture no better than its
+area share or base-metal control, publishes no geological tract. See
+`docs/precious-metals.md`.
 
 ## Known limits
 

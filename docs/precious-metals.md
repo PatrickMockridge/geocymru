@@ -1,188 +1,132 @@
-# Gold and silver prospectivity
+# Gold and silver
 
-GeoCymru's precious-metals layer is a screening synthesis, not a resource
-estimate. It combines the existing 1:625k geology, mapped faults, LiDAR terrain,
-heritage features, geosites and stated/observed gold and silver occurrences into
-deposit provinces and confidence fairways, then models historical production with
-explicit uncertainty.
+Gold and silver are modelled in three separate layers. They are never conflated:
 
-## What it is not
+| Layer | What it is | Carries production? |
+|---|---|---|
+| **Screening tract** | A geology-only favourability zone, plus a separate record-derived brownfield extension | No |
+| **Reporting unit** | A non-overlapping spatial unit used for site assignment and shares | No independent total |
+| **Accounting record** | A cited production total or mine output | Yes, once |
 
-- Not a reserve, resource, grade or tonnage estimate.
-- Not a 3D vein model. Depth is a class, not a measurement.
-- Not based on geochemistry, geophysics, boreholes or mine plans that are not in
-  the open record.
-- Not legal, planning, safety or investment advice.
+The v1 release failed because it used unclipped district circles as both the
+screening geometry and the accounting unit. See `docs/audit-precious-v1.md` for
+the measured audit, including the 5,015 km² Central Wales circle, the 1.27
+sum/union overlap ratio and the 522,441 oz reconciliation gap.
 
-## Provinces
+## Screening
 
-| Province | Model | Targets | Anchor |
-|---|---|---|---|
-| `prov:dolgellau-gold-belt` | orogenic gold | Au | Harlech/Dolgellau 131,000 oz Au |
-| `prov:coed-y-brenin` | porphyry Cu–Mo–Au + epithermal Au–Ag | Au, Ag | shared Harlech accounting unit |
-| `prov:harlech-dome` | orogenic / polymetallic | Au, Ag | shared Harlech accounting unit |
-| `prov:dolaucothi` | stratabound Au–As | Au | Roman scenarios, 26,700–1,000,000 oz |
-| `prov:central-wales` | polymetallic Ag–Pb–Zn veins | Ag, Au | 2.5 Moz recorded Ag |
-| `prov:halkyn-minera` | MVT Pb–Zn–Ag | Ag | grade-based from 1.9 Mt Pb concentrate |
-| `prov:anglesey-parys` | VMS Cu–Pb–Zn–Ag | Ag, Au | grade-based prior only |
-| `prov:snowdonia` | polymetallic / VMS | Ag | prior only |
-| `prov:great-orme` | carbonate-hosted Cu–Ag | Ag | prior only; silver is a trace |
-| `prov:west-wales` | polymetallic veins | Ag, Au | prior only |
-| `prov:north-east-wales` | polymetallic / MVT | Ag | prior only |
-| `prov:mid-wales` | polymetallic veins | Ag, Au | prior only |
-| `prov:welsh-borderland` | polymetallic veins | Ag | prior only |
+`geocymru precious` samples a 1 km BNG grid clipped to the ONS Wales land
+polygon. The grid is a sampling frame, not a claim of 1 km model resolution.
+Each cell receives, per deposit model:
 
-`dolgellau-gold-belt`, `harlech-dome` and `coed-y-brenin` share the
-`au-harlech-dome` accounting unit because their historical gold populations
-overlap. Their totals must not be summed.
+- host-rock membership from the 1:625k bedrock (a host gate, not just a vote);
+- fault proximity and fault density from the mapped faults;
+- igneous proximity where the model uses it;
+- proximity to mapped surface indicators (GCR/RIG and curated quartz/gossan
+  localities).
 
-## Evidence
+Missing criteria are renormalised over what is available; completeness is
+published separately from favourability. The headline **geology** score uses no
+known-site density. The **brownfield** score is built separately from Au/Ag
+occurrence density, pathfinder density and NMRW workings, and is labelled as an
+extension of the known record.
 
-Reused inputs:
+The cell score is Gaussian-smoothed at 1.5 cells before thresholding. Known
+camps are smaller than the sampling frame; without smoothing they fragment into
+components below the minimum tract area and are silently dropped.
 
-- Stated/observed Au, Ag, Cu, Pb, Zn, As and Ba in `site_commodities`.
-- BGS 1:625k bedrock host period/lithology, igneous units and 490 mapped faults.
-- 1 m LiDAR DTM metrics: slope, relief, TPI, roughness and landform.
-- NMRW adits, shafts, spoil, leats and inclines.
-- GCR and RIG geosites.
-- Curated quartz, gossan and igneous-host localities.
+Thresholds are searched from 0.30 to 0.80. The chosen threshold is the lowest
+that keeps the published area within the 25% cap and every tract within
+1,500 km². Tracts are four-connected components, at least 25 km², ranked by mean
+score, and capped at eight per model. Metrics are recomputed on the **published**
+tracts, not on the pre-filter selection. Naming requires at least 50% overlap
+with a reporting unit of the same commodity; otherwise the tract is unnamed.
 
-Inferred Au/Ag rows are never used as known anchors. A feature that is not
-recorded is "not recorded", not absent.
+A geological tract is published only when the model has at least five
+documented target sites and its published capture beats both its area share and
+the Pb/Zn/Cu control. Models that fail are concept-only and publish no tract.
 
-## Surface indicators
+Current output (2026-11-28):
 
-- **Basalt / mafic lava** and **rhyolite / tuff**: BGS igneous units.
-- **Volcanic plugs / stocks**: felsic and intermediate intrusions. The 1:625k
-  layer cannot distinguish a plug from a larger intrusion; the label says
-  "possible plug/stock".
-- **Faults**: mapped traces and density; orientation is a trend statistic, not a
-  kinematic claim.
-- **Quartz veins**: not mapped at 1:625k. Recorded only where documented.
-- **Gossan**: curated documented localities, notably Parys Mountain.
-- **Geosites and workings**: GCR/RIG and NMRW records.
+| Model | Sites | Capture | Area | Lift | Status |
+|---|---:|---:|---:|---:|---|
+| MVT Pb–Zn–Ag | 112 | 84.8% | 10.1% | 8.4 | capture target met |
+| Orogenic gold | 73 | 50.7% | 10.9% | 4.6 | area-capped, uncalibrated |
+| Porphyry Au–Cu–Mo | 83 | 51.8% | 9.1% | 5.7 | area-capped, uncalibrated |
+| Carbonate-hosted Cu–Ag | 241 | 36.1% | 7.3% | 4.9 | area-capped, uncalibrated |
+| Polymetallic Ag–Au veins | 87 | 25.3% | 13.3% | 1.9 | area-capped, uncalibrated |
+| Epithermal Au–Ag | 320 | 15.6% | 11.2% | 1.4 | area-capped, uncalibrated |
 
-## Expert lenses
+VMS (three documented sites), stratabound Au–As (two) and placer gold (lift below
+1) publish no geological tract. VMS and stratabound still appear in the
+brownfield layer, which is descriptive of the known record.
 
-The panel is a set of published screening models encoded in
-`config/precious/specialist_lenses.yaml`: orogenic gold, stratabound Au–As, VMS,
-MVT, polymetallic veins, porphyry, epithermal, carbonate-hosted, placer,
-structural geologist, mining historian and records sceptic. It is not a claim to
-have consulted named individuals.
+Validation targets are the sites assigned to reporting units with that deposit
+model, not every silver site in Wales. Capture is therefore reported against the
+documented population the model claims to screen. This is still a
+knowledge-driven surface: 1:625k geology and 490 faults, with no geochemistry or
+geophysics. Capture/area/lift are descriptive; grouped spatial cross-validation
+is not yet implemented and the affected tracts say so.
 
-Each lens votes on each province. The output records the vote, spread and
-dissent.
+## Reporting units
 
-## Production model
+`config/precious/reporting_units.yaml` defines 13 non-overlapping units in eight
+parent regions. Boundaries are WFD operational or waterbody catchments (NRW,
+OGL), site envelopes, or curated polygons; the boundary basis is published with
+each unit. Priority resolves overlaps. Units include Rheidol Valley and Ystwyth
+Valley separately, Goginan/Melindwr, Dylife, Van/Llanidloes, Nantymwyn, Harlech
+gold, North-East Wales, Parys, Great Orme, Dolaucothi, Llangynog and Llanrwst.
 
-### Recorded anchors
+A site gets at most one primary unit: point-in-polygon first, then nearest unit
+within 2 km with a review flag, otherwise `unit:unassigned`. Only Au/Ag/Pb/Zn/Cu
+sites are linked, so a slate or coal site cannot display a precious estimate.
 
-| Anchor | Figure | Source |
-|---|---:|---|
-| Dolgellau/Harlech gold | 131,000 oz Au | 2016 Competent Person's Report |
-| Clogau | ~81,000 oz Au | CPR |
-| Gwynfynydd | ~45,000 oz Au | CPR / BGS Harlech report |
-| Harlech Dome | ~130,000 oz Au from 1850; 70 named mines, 26 with records | BGS MRP 29 |
-| Central Wales silver | ~2.5 Moz recorded; 486,296 t Pb concentrate; 153,193 t Zn concentrate | BGS OR/10/14 |
-| Cwmystwyth | 33,509 oz Ag; 32,912 t Pb; 19,913 t Zn | BGS OR/10/14 |
-| Halkyn–Minera | 1,900,000 t Pb concentrate; 346,500 t Zn concentrate; galena up to 550 mg/kg Ag | BGS OR/10/14 |
-| Parys Mountain | >130,000 t Cu from 2.6–3.7 Mt ore; silver not recorded | GCR v36 |
-| Dolaucothi | 830 kg (~26,700 oz) conservative; 1M oz high scenario | GCR v36 |
-| Aberystwyth mint | 4,052 lb silver, £13,069, 1638–42 | BNJ 1911 |
+Units are management and display partitions. They are not geological boundaries
+and carry no independent production total.
 
-### Bayesian Monte Carlo
+## Accounting
 
-For each accounting unit and size class, the model draws:
+`config/precious/production.yaml` supplies documented anchors. Parent records
+(`rec:harlech-gold`, `rec:central-wales-silver`, `rec:ne-wales-silver`,
+`rec:parys-silver`, `rec:dolaucothi-gold`) hold totals. Child unit shares are
+computed from their cited anchors relative to the parent record; a single child
+takes the whole record. Any residual is published as `unallocated`. Draws are
+reconciled at the parent level, never by summing quantiles.
 
-- `q`: probability a candidate site was a producer (Beta prior).
-- `π`: probability a producer has a surviving record (Beta prior), lowered by
-  small size, low data completeness, cluster sparsity and documented Crown
-  reporting bias.
-- `m`: output per producer (lognormal prior by size class).
-- `κ`: size-bias correction.
+Each estimate carries an 80% P10–P90 interval, `n_draws`, method, assumptions,
+citations and a confidence. `recorded_oz` is a floor. A unit with no anchor is
+`prior_only` and is labelled as such in the API and UI; it is not a measurement.
+Au and Ag are separate ledgers and are never added together.
 
-The `q` prior mean is calibrated so `n_candidates × q × π` is consistent with the
-number of recorded producers. Recorded output is a floor. Unrecorded producers
-add a modelled component; the result is split across candidate mines.
+Current output: 19 estimates from 23 anchors. The old Central Wales gap is now a
+parent-record reconciliation plus an explicit unallocated row.
 
-Kinds:
+## Publication and consumers
 
-- `recorded_total`: recorded floor plus unrecorded component.
-- `recorded_sample`: partial return divided by reporting probability.
-- `grade_based`: tonnes × grade distribution. Halkyn and Parys use this.
-- `prior_only`: no cited anchor.
-- `scenario`: explicit low/high values (Dolaucothi).
+- `precious/index.json`, `units.geojson`, `tracts.geojson`, `sites.geojson`
+- `precious/units/<slug>.json`, `citations.json`, `assumptions.json`,
+  `validation.json`, `coverage.json`
+- Flat `precious_reporting_units`, `precious_regions`, `precious_site_units`,
+  `precious_estimates`, `precious_site_anchors`, `precious_production`,
+  `precious_validation`, `precious_grid`, `precious_tracts`
 
-Intervals are 80% credible intervals (P10–P90). Wales totals are reported in
-three tiers: anchored, grade-based and prior-only. They are never combined into
-one headline without the tier breakdown.
+MCP tools: `precious_overview`, `precious_units`, `precious_unit`,
+`precious_tracts`, `precious_tract`, `precious_for_site`, `precious_estimates`,
+`precious_validation`; legacy `precious_provinces`/`precious_province` map to
+units or parent regions. Resources: `geocymru://precious/schema`, `/units`,
+`/provinces` (index), `/assumptions`.
 
-## Record loss and Crown rights
-
-The legal framework is cited, not paraphrased as a simple threshold:
-
-- *Case of Mines* (1568) 1 Plowden 310; 75 ER 472.
-- Royal Mines Act 1688 (1 Will. & Mar. c. 30), s.3.
-- Royal Mines Act 1693 (5 & 6 Will. & Mar. c. 6).
-- *Attorney-General v Morgan* (1891) on Gwynfynydd as a royal gold mine.
-- The Crown Estate's Mines Royal role today.
-
-The documented under-recording evidence:
-
-- Hansard, 5 February 1891: 447 Crown leases/licences for gold and silver in
-  Wales since 1885; royalties paid on five, totalling £1,578; the Crown had not
-  insisted on pre-emption, so it could not state the exact royalty.
-- Mineral Statistics: silver returns were not exact; silver at 3 oz/ton of ore
-  or less was not recorded.
-- BGS OR/10/14: recorded Central Wales outputs may not be the true total.
-
-This is presented as structural under-recording, not deliberate concealment.
-
-## History graph
-
-The history theme `hist:theme:precious-metals-and-the-crown` links the legal
-framework, the Aberystwyth mint, the Conder copper-token revolution, the Soho and
-Birmingham mints, the 1891 royalty return and the present Crown Estate position.
-Province nodes use `prov:<slug>` and connect to districts, commodities, themes,
-Crown Estate entities and sites.
-
-## Publication
-
-Frontend artifacts under `web/public/data/precious/`:
-
-- `index.json`, `provinces.geojson`, `fairways.geojson`, `clusters.geojson`,
-  `indicators.geojson`, `sites.geojson`.
-- `provinces/<slug>.json`, `citations.json`, `assumptions.json`,
-  `validation.json`, `coverage.json`.
-
-Flat exports: `precious_provinces`, `precious_fairways`, `precious_clusters`,
-`precious_indicators`, `precious_evidence`, `precious_panel`,
-`precious_site_links`, `precious_estimates`, `precious_production`,
-`precious_validation` as CSV and Parquet. SQLite mirrors the tables.
-
-MCP tools: `precious_overview`, `precious_provinces`, `precious_province`,
-`precious_for_site`, `precious_estimates`, `precious_evidence`,
-`precious_clusters`, `precious_validation`. Resources:
-`geocymru://precious/schema`, `geocymru://precious/provinces`,
-`geocymru://precious/assumptions`.
-
-## Rebuild
-
-```bash
-uv run geocymru precious
-uv run geocymru history
-uv run geocymru build
-uv run geocymru publish
-uv run geocymru validate
-```
+The web map draws unit outlines and both tract layers. Deep links use
+`?unit=<slug>` and `?tract=<tract_id>`; `?province=` remains an alias for the
+legacy IDs that have a unit successor.
 
 ## Limits
 
-- 1:625k host and fault data are regional, not site-scale.
-- No geochemistry, geophysics or boreholes.
-- The model is prior-dominated where there is no anchor; those rows are flagged
-  `prior_only`.
-- Producer and reporting probabilities are not separately identifiable; the
-  priors and scenarios are published so the assumption can be challenged.
-- Halkyn's 1.9 Mt concentrate figure is orefield-wide, not Halkyn alone.
-- The Crown/legal material is historical context, not legal advice.
+- Screening, not a resource assessment. No grades, tonnages or 3D vein model.
+- The geology layer is 1:625k; it is not site-scale mapping.
+- Tract overlap between models is real and is not forced into a partition.
+- WFD catchments and GCR polygons are management/conservation units, not
+  orefield extents; their use as reporting boundaries is recorded.
+- Confidence is a screening score cap, not a calibrated probability.
+- Grouped spatial CV and 1/2/5 km sensitivity remain outstanding; tracts built
+  without them are marked `area_capped_uncalibrated`.

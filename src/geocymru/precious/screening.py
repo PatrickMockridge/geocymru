@@ -482,6 +482,13 @@ def build_screening(config: PreciousConfig):
             control_points = site_points(control)
             if not target_points:
                 continue
+            # A geological tract is only published where the unit-derived
+            # target population can support a claim: at least five documented
+            # sites and capture above both the area share and the base-metal
+            # control. Otherwise the model is uncalibrated/concept-only and no
+            # tract is drawn, rather than publishing an anti-correlated zone.
+            if len(target_points) < 5:
+                continue
 
             # Pick the lowest threshold whose selection fits the area cap and
             # whose largest connected tract fits the per-tract size cap. Raising
@@ -544,6 +551,10 @@ def build_screening(config: PreciousConfig):
             }
             selection_capture = _capture(selection_cells, target_points, resolution)
             control_capture = _capture(kept_cells, control_points, resolution)
+            if layer == "geology" and (
+                published_capture <= published_area_share or published_capture <= control_capture
+            ):
+                continue
             calibration = (
                 "capture_target"
                 if published_capture >= capture_target and published_area_share <= area_cap

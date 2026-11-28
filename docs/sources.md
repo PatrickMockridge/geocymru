@@ -16,6 +16,7 @@ recorded in `config/expected_counts.yaml`.
 | British Geological Survey | Mapped faults | 490 (Wales) | OGL 3.0 | open |
 | Natural Resources Wales / JNCC | GCR site boundaries | 474 | OGL 3.0 | open |
 | Natural Resources Wales | RIGS | 840 | OGL 3.0 | open |
+| Natural Resources Wales | WFD river waterbody catchments, cycle 3 | 717 | OGL 3.0 | open |
 | Office for National Statistics | Wales country boundary | 1 | OGL 3.0 | open |
 | OpenStreetMap | Quarries, shafts, adits | not yet ingested | ODbL 1.0 | open_sharealike |
 | GeoCymru contributors | Curated history narratives, relations and precious-metal synthesis | `config/history/`, `config/precious/` | CC BY 4.0 | open |

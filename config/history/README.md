@@ -38,5 +38,6 @@ not generated; review changes here before rebuilding.
   Negative years are BCE.
 - Images are Wikimedia Commons file names. Only PD, CC0, CC BY and CC BY-SA are
   accepted; the build fetches per-file licence metadata and drops anything else.
-- Province nodes (`prov:`) are generated from `config/precious/provinces.yaml`.
+- Reporting-unit nodes (`unit:`) are generated from `config/precious/reporting_units.yaml`
+  and `data/normalized/precious_reporting_units.parquet`.
   They are screening areas, not districts or statutory boundaries.

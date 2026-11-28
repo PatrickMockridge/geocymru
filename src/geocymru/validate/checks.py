@@ -320,7 +320,7 @@ def _node_prefix_ok(kind: str, node_id: str) -> bool:
     if kind == "theme":
         return node_id.startswith("hist:theme:")
     if kind == "province":
-        return node_id.startswith("prov:")
+        return node_id.startswith(("prov:", "unit:"))
     if kind in HISTORY_KINDS:
         return node_id.startswith(f"hist:{kind}:")
     return False

@@ -451,17 +451,17 @@ def _no_date() -> dict[str, object]:
 
 
 def _province_node(row: dict) -> dict:
-    targets = [value for value in str(row.get("targets") or "").split(";") if value]
+    targets = [row["commodity"]] if row.get("commodity") else []
     citations = [value for value in str(row.get("citation_ids") or "").split(";") if value]
     return {
-        "node_id": row["province_id"],
+        "node_id": row["unit_id"],
         "kind": "province",
         "label": row["name"],
-        "subtitle": row.get("accounting_unit") or "",
+        "subtitle": str(row.get("parent_region") or ""),
         "description": (
-            f"{row.get('deposit_model') or 'unclassified'} province; "
-            f"targets {', '.join(targets) or 'none'}. Inferred screening area, "
-            "not a resource estimate."
+            f"{row.get('deposit_model') or 'unclassified'} reporting unit; "
+            f"targets {', '.join(targets) or 'none'}. Non-overlapping management "
+            "unit for site assignment, not a resource estimate."
         ),
         "aliases": [],
         "wikidata_qid": "",
@@ -481,7 +481,7 @@ def _province_node(row: dict) -> dict:
         "region": "",
         **_image_fields(None),
         "evidence_class": "inferred",
-        "confidence": float(row.get("confidence") or 0.0),
+        "confidence": 0.6,
         "basis": f"model:{row.get('deposit_model') or 'unknown'}",
         "citation_ids": citations,
         "source_id": "geocymru_curated",
@@ -629,9 +629,9 @@ def build_history(*, force: bool = False) -> dict[str, int]:
     site_districts = pl.read_parquet(NORMALIZED_DIR / "site_districts.parquet")
     districts = pl.read_parquet(NORMALIZED_DIR / "districts.parquet")
     commodities = pl.read_parquet(NORMALIZED_DIR / "site_commodities.parquet")
-    precious_path = NORMALIZED_DIR / "precious_provinces.parquet"
-    precious_links_path = NORMALIZED_DIR / "precious_site_links.parquet"
-    precious_provinces = (
+    precious_path = NORMALIZED_DIR / "precious_reporting_units.parquet"
+    precious_links_path = NORMALIZED_DIR / "precious_site_units.parquet"
+    precious_units = (
         pl.read_parquet(precious_path) if precious_path.exists() else pl.DataFrame()
     )
     precious_site_links = (
@@ -682,8 +682,8 @@ def build_history(*, force: bool = False) -> dict[str, int]:
             )
         )
     nodes.extend(_district_nodes(districts))
-    if precious_provinces.height:
-        nodes.extend(_province_node(row) for row in precious_provinces.to_dicts())
+    if precious_units.height:
+        nodes.extend(_province_node(row) for row in precious_units.to_dicts())
     stated_codes = {
         row["commodity"]
         for row in commodities.filter(pl.col("evidence_class") == "stated").to_dicts()
@@ -696,12 +696,11 @@ def build_history(*, force: bool = False) -> dict[str, int]:
     theme_codes = {code for theme in config.themes for code in theme.focus_commodities}
     province_codes = (
         {
-            code
-            for row in precious_provinces.to_dicts()
-            for code in str(row.get("targets") or "").split(";")
-            if code
+            str(row.get("commodity") or "")
+            for row in precious_units.to_dicts()
+            if row.get("commodity")
         }
-        if precious_provinces.height
+        if precious_units.height
         else set()
     )
     nodes.extend(_commodity_nodes(stated_codes | relation_codes | theme_codes | province_codes))
@@ -812,71 +811,27 @@ def build_history(*, force: bool = False) -> dict[str, int]:
                 )
             )
 
-    # Precious-metal provinces: structural and documented context.
-    if precious_provinces.height:
-        for row in precious_provinces.to_dicts():
-            province_id = row["province_id"]
+    # Precious-metal reporting units: structural and documented context.
+    if precious_units.height:
+        for row in precious_units.to_dicts():
+            unit_id = row["unit_id"]
             citations = [value for value in str(row.get("citation_ids") or "").split(";") if value]
-            confidence = float(row.get("confidence") or 0.4)
-            for code in str(row.get("targets") or "").split(";"):
+            for code in [row.get("commodity")]:
                 if not code:
                     continue
                 edges.append(
                     _edge(
-                        province_id,
+                        unit_id,
                         "has_resource",
                         f"commodity:{code}",
                         label=f"{code} target",
                         evidence_class="inferred",
                         link_basis="documented",
-                        confidence=min(0.85, confidence),
+                        confidence=0.6,
                         basis=f"model:{row.get('deposit_model') or 'unknown'}",
                         citation_ids=citations,
                     )
                 )
-            for district_id in str(row.get("district_ids") or "").split(";"):
-                if not district_id or district_id not in known_districts:
-                    continue
-                edges.append(
-                    _edge(
-                        province_id,
-                        "part_of",
-                        f"district:{district_id}",
-                        evidence_class="curated",
-                        link_basis="structural",
-                        confidence=0.8,
-                        basis="curated:precious_province",
-                        citation_ids=citations,
-                    )
-                )
-            for theme_id in str(row.get("theme_ids") or "").split(";"):
-                if theme_id and theme_id in node_by_id:
-                    edges.append(
-                        _edge(
-                            province_id,
-                            "in_theme",
-                            theme_id,
-                            evidence_class="curated",
-                            link_basis="documented",
-                            confidence=min(0.85, confidence),
-                            basis="curated:precious_theme",
-                            citation_ids=citations,
-                        )
-                    )
-            for entity_id in str(row.get("entity_ids") or "").split(";"):
-                if entity_id and entity_id in node_by_id:
-                    edges.append(
-                        _edge(
-                            province_id,
-                            "associated_with",
-                            entity_id,
-                            evidence_class="curated",
-                            link_basis="documented",
-                            confidence=min(0.85, confidence),
-                            basis="curated:precious_entity",
-                            citation_ids=citations,
-                        )
-                    )
 
     # Curated documented relations.
     for relation in config.relations:
@@ -908,15 +863,17 @@ def build_history(*, force: bool = False) -> dict[str, int]:
     link_errors: list[str] = []
     theme_links: dict[tuple[str, str], dict] = {}
 
-    # Site-to-province links from the precious-metal model.
+    # Site-to-reporting-unit links from the precious-metal model.
     if precious_site_links.height:
         for row in precious_site_links.to_dicts():
             site_id = str(row.get("site_id") or "")
-            province_id = str(row.get("province_id") or "")
+            province_id = str(row.get("unit_id") or "")
             if site_id not in known_sites or province_id not in node_by_id:
                 continue
-            role = str(row.get("role") or "context")
-            citations = [value for value in str(row.get("citation_ids") or "").split(";") if value]
+            role = str(row.get("assignment_method") or "context")
+            if role == "unassigned":
+                continue
+            citations = list(node_by_id[province_id].get("citation_ids") or [])
             link_basis = "documented" if role.startswith("known") else "structural"
             edges.append(
                 _edge(
