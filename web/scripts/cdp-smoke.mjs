@@ -127,12 +127,14 @@ try {
   }
 
   const initial = await search();
-  await evaluate(
+  const openedGroup = await evaluate(
     `(() => { const group = [...document.querySelectorAll('.theme-group')].find((item) => item.querySelector('summary')?.textContent === 'Gold'); if (group) group.open = true; return Boolean(group); })()`,
   );
-  await evaluate(
+  if (!openedGroup) throw new Error('Gold theme group not found');
+  const clickedTheme = await evaluate(
     `(() => { const button = [...document.querySelectorAll('button')].find((item) => item.textContent.trim().includes('Welsh gold')); if (!button) return false; button.click(); return true; })()`,
   );
+  if (!clickedTheme) throw new Error('Welsh gold theme button not found');
   await waitForSelector('.theme-panel h2');
   await waitForSelector('[data-control="panel.show-theme-extent"]:not([disabled])');
   const theme = await search();
