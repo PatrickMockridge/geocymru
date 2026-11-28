@@ -29,28 +29,56 @@ This is a small lambda-calculus-style discipline: algebraic data types,
 total eliminators, composition over ambient effects. Effects are values, not
 hidden side effects inside event handlers.
 
-## Two click classes
+## Pin standard
+
+A **pin** is a rendered point feature in `PIN_LAYER_IDS`: site circles and
+labels, precious occurrences, history stops, heritage points, and GCR/RIGS
+symbols. Pins obey one rule, whatever their layer.
+
+1. **Pins outrank areas.** The click queries pin layers in a 16 CSS px box. A
+   pin within the 12 px hit radius wins over every district, unit, tract,
+   geosite polygon, fault or geology polygon.
+2. **Nearest pin wins.** Candidates are ranked by projected distance to the
+   feature anchor, then declared kind priority, then stable record key. The
+   result order of `queryRenderedFeatures` never decides.
+3. **Coincident pins list their records.** Distinct records anchored within
+   4 px of the winner open a record list; choosing one opens its normal
+   surface. Circle, label and symbol features for one record deduplicate.
+4. **Every pin has a stable key.** `site:<site_id>`,
+   `history:<theme_id>:<stop_index>`, `heritage:<nprn>` and `geosite:<ref>`.
+   The key is shown in the record list and in the site panel.
+5. **Every pin opens a point-specific surface.** Site and precious pins open
+   the site panel; history stops open the stop panel; heritage and geosite pins
+   open their own popover. A pin never opens a district, unit or theme area.
+6. **Areas need area geometry.** If no pin is within tolerance, a second
+   exact-point query selects an area. A near miss outside a polygon does not
+   open its panel.
+7. **The cursor follows the click class.** Pointer for selectable pins and
+   areas, help for informational pins, default for decorative layers.
+
+## Click classes
 
 | Class | Features | Result |
 |---|---|---|
-| Selectable | site, district, precious unit, history stop, tenure asset/org link | opens exactly one right-hand panel; never moves the camera |
-| Informational | heritage, GCR/RIGS geosite, bedrock, superficial, fault, tract | opens one anchored popover with a record/dataset link |
+| Selectable pin | site, precious occurrence, history stop | one point-specific right-hand panel; never moves the camera |
+| Informational pin | heritage, GCR/RIGS geosite | one anchored popover for that record |
+| Selectable area | district, precious unit | one area panel, only from area geometry |
+| Informational area | tract, bedrock, superficial, fault | one anchored popover |
 | Decorative | hillshade, selection halos | no pointer cursor, no click |
 
-One `queryRenderedFeatures` call and one arbitration function pick a single
-feature by declared priority: history stop > precious site > site > district >
-precious unit > tract > heritage > geosite > fault > superficial > bedrock.
+Priority is point-first: history stop > precious site > site > heritage >
+GCR > RIGS > fault > district > precious unit > tract > superficial > bedrock.
 Labels are in the same feature spec as their pins.
 
 Clicking empty map closes a popover only. A detail panel closes via its × or
-Escape.
+Escape. The record list is transient: it writes no focus into the URL.
 
 ## Map marks
 
 | Feature | Mark | Click |
 |---|---|---|
 | Mine, quarry or working | filled circle | site panel |
-| History stop | numbered diamond | theme panel at that stop |
+| History stop | numbered diamond | history-stop panel |
 | Precious occurrence | small diamond | site panel |
 | Heritage feature | square | info popover |
 | GCR/RIGS geosite | triangle over polygon | info popover |
@@ -59,6 +87,7 @@ Escape.
 | Screening tract | capture-scaled fill | info popover |
 | Bedrock/superficial/fault | fill/line | info popover |
 | Selected feature | amber halo | none |
+| Co-located records | record list panel | one choice, then that record |
 
 The sidebar legend is generated from the registry and the active colour mode,
 so site-type, access-type and depth-class colours are always explained. It also
@@ -76,6 +105,9 @@ collapsing to a single Dolaucothi point.
 
 - One focus key is emitted: `site`, `district`, `theme` (+`stop`), `entity`,
   `unit`, `org` or `asset`. `province` is accepted as a legacy alias only.
+- A history stop pin emits `?theme=<slug>&stop=<n>&view=stop`; the same URL
+  without `view=stop` keeps the theme-at-stop panel. The record list is
+  state-only and emits no focus key.
 - Tenure links accept full ids and emit slugs: `?org=anglesey-mining-plc`,
   `?asset=parys-mountain`.
 - `colour=` and `precious=` carry the colour mode and overlay.
@@ -89,11 +121,11 @@ collapsing to a single Dolaucothi point.
 
 Visible labels come from `interaction/labels.ts` and `lib/*_LABELS` tables.
 Raw ids, slugs and snake_case are not used as button text. Verbs are explicit:
-**Open site**, **Open theme**, **Open precious unit**, **Show site on map**,
-**Show theme extent**, **Show stop on map**, **Show precious unit on map**,
-**Open stewardship record**, **Open asset**, **Show asset on map**,
-**Clear highlight**, **View record / View dataset**, **View passage**. "Locate"
-is not used.
+**Open site**, **Open theme**, **Open history stop**, **Open precious unit**,
+**Show site on map**, **Show theme extent**, **Show stop on map**,
+**Show precious unit on map**, **Open stewardship record**, **Open asset**,
+**Show asset on map**, **Choose record**, **Clear highlight**,
+**View record / View dataset**, **View passage**. "Locate" is not used.
 
 ## Gates
 
@@ -104,8 +136,9 @@ is not used.
   routing and `split(':')` in components, `any`/non-null assertions in the
   interaction core, undocumented `data-control` ids, and the literal "Locate".
 - `npm run gate:e2e` — builds and drives headless Chromium over CDP. It asserts
-  that theme/site selection does not move the camera, theme extent and show-site
-  do, and Back/Forward restore focus.
+  the pin standard (an offset pin click opens the site, a co-located group lists
+  records, an empty area opens the district), that theme/site selection does not
+  move the camera, theme extent and show-site do, and Back/Forward restore focus.
 - `make web-check` runs `gate:ui`; `make web-e2e` runs `gate:e2e`;
   `make check-all` runs both.
 

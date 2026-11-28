@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from 'vitest';
 import type { SiteFeature } from '../lib/data';
-import type { Action, FeatureHit, ThemeExtent, UiState } from './model';
+import type { Action, FeatureHit, PinChoice, ThemeExtent, UiState } from './model';
 import { INITIAL_STATE, reduce } from './reduce';
 
 const site: SiteFeature = {
@@ -60,6 +60,95 @@ describe('interaction reducer', () => {
       stopIndex: 0,
     });
     expect(cameraEffects({ type: 'openTheme', themeId: 'hist:theme:welsh-gold' })).toHaveLength(0);
+  });
+
+  it('opens a history stop without the theme area or a camera move', () => {
+    const lookups = {
+      site: () => null,
+      unit: () => null,
+      theme: () => true,
+      entity: () => false,
+      district: () => false,
+      org: () => null,
+      asset: () => null,
+    };
+    const transition = reduce(
+      state,
+      { type: 'openStop', themeId: 'hist:theme:welsh-gold', stopIndex: 2 },
+      lookups,
+    );
+    expect(transition.state.focus).toEqual({
+      kind: 'stop',
+      themeId: 'hist:theme:welsh-gold',
+      stopIndex: 2,
+    });
+    expect(cameraEffects({ type: 'openStop', themeId: 'hist:theme:welsh-gold' })).toHaveLength(0);
+  });
+
+  it('opens a record list without changing the camera and with no URL focus', () => {
+    const choices: PinChoice[] = [
+      {
+        kind: 'site',
+        layerId: 'sites-circles',
+        properties: { site_id: 'wls:a', name: 'A' },
+        lngLat: [-3.8, 52.4],
+        key: 'site:wls:a',
+        label: 'A',
+        subtitle: 'Underground mine',
+      },
+      {
+        kind: 'site',
+        layerId: 'sites-circles',
+        properties: { site_id: 'wls:b', name: 'B' },
+        lngLat: [-3.8, 52.4],
+        key: 'site:wls:b',
+        label: 'B',
+        subtitle: 'Underground mine',
+      },
+    ];
+    const transition = reduce(state, { type: 'openPinChoices', choices });
+    expect(transition.state.focus).toEqual({ kind: 'pin-choice', choices });
+    expect(cameraEffects({ type: 'openPinChoices', choices })).toHaveLength(0);
+    const url = transition.effects.find((effect) => effect.kind === 'writeUrl');
+    expect(url?.kind === 'writeUrl' ? url.mode : null).toBe('replace');
+    expect(url?.kind === 'writeUrl' ? url.model.focus : null).toEqual({ kind: 'none' });
+
+    const closed = reduce(transition.state, { type: 'closeFocus' });
+    expect(closed.state.focus.kind).toBe('none');
+    expect(closed.effects).toHaveLength(0);
+  });
+
+  it('chooses a site or an informational pin and leaves no choice panel open', () => {
+    const siteChoice: PinChoice = {
+      kind: 'site',
+      layerId: 'sites-circles',
+      properties: { site_id: 'wls:a', name: 'A', site_type: 'mine_underground' },
+      lngLat: [-3.8, 52.4],
+      key: 'site:wls:a',
+      label: 'A',
+      subtitle: null,
+    };
+    const siteTransition = reduce(
+      { ...state, focus: { kind: 'pin-choice', choices: [siteChoice] } },
+      { type: 'choosePin', choice: siteChoice },
+    );
+    expect(siteTransition.state.focus.kind).toBe('site');
+
+    const heritageChoice: PinChoice = {
+      kind: 'heritage',
+      layerId: 'heritage-points',
+      properties: { name: 'Adit', site_type: 'ADIT' },
+      lngLat: [-3.8, 52.4],
+      key: 'heritage:1',
+      label: 'Adit',
+      subtitle: null,
+    };
+    const heritageTransition = reduce(
+      { ...state, focus: { kind: 'pin-choice', choices: [heritageChoice] } },
+      { type: 'choosePin', choice: heritageChoice },
+    );
+    expect(heritageTransition.state.focus.kind).toBe('none');
+    expect(heritageTransition.state.popover?.title).toBe('Adit');
   });
 
   it('shows a theme extent with fitBounds, not a single-stop flyTo', () => {
@@ -224,6 +313,26 @@ describe('interaction reducer', () => {
     const transition = reduce(state, { type: 'mapFeatureActivated', hit });
     expect(transition.state.focus.kind).toBe('site');
     expect(transition.effects.some((effect) => effect.kind === 'flyTo')).toBe(false);
+  });
+
+  it('routes a map history pin to the stop, not the theme', () => {
+    const lookups = {
+      site: () => null,
+      unit: () => null,
+      theme: () => true,
+      entity: () => false,
+      district: () => false,
+      org: () => null,
+      asset: () => null,
+    };
+    const hit: FeatureHit = {
+      kind: 'history-stop',
+      layerId: 'history-focus-circles',
+      lngLat: [-3.8, 52.4],
+      properties: { theme_id: 'hist:theme:welsh-gold', stop_index: 1 },
+    };
+    const transition = reduce(state, { type: 'mapFeatureActivated', hit }, lookups);
+    expect(transition.state.focus.kind).toBe('stop');
   });
 
   it('routes an information hit to one popover', () => {

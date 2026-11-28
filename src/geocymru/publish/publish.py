@@ -83,6 +83,27 @@ def _feature(row: dict, commodities_all: list[str]) -> dict:
     return {"type": "Feature", "id": row["site_id"], "geometry": geometry, "properties": properties}
 
 
+def _search_index_row(row: dict, commodities: list[str]) -> dict:
+    return {
+        "i": row["site_id"],
+        "n": row["canonical_name"],
+        "a": row.get("aliases") or [],
+        "t": row["site_type"],
+        "c": commodities,
+        "r": row["region"],
+        "y": row["first_year"],
+        "lat": row["lat"],
+        "lon": row["lon"],
+        "s": row["n_sources"],
+        "st": row["status"],
+        "county": row.get("county") or "",
+        "geology": row.get("geology_raw") or "",
+        "geology_code": row.get("geology_code") or "",
+        "last_year": row.get("last_year"),
+        "confidence": row.get("confidence"),
+    }
+
+
 def _write_json(path: Path, payload: object) -> None:
     path.write_bytes(orjson.dumps(payload, option=orjson.OPT_INDENT_2 | orjson.OPT_SORT_KEYS))
 
@@ -1540,19 +1561,7 @@ def publish() -> dict[str, int]:
     _write_json(
         WEB_DATA_DIR / "search-index.json",
         [
-            {
-                "i": row["site_id"],
-                "n": row["canonical_name"],
-                "a": row.get("aliases") or [],
-                "t": row["site_type"],
-                "c": commodities_by_site.get(row["site_id"], []),
-                "r": row["region"],
-                "y": row["first_year"],
-                "lat": row["lat"],
-                "lon": row["lon"],
-                "s": row["n_sources"],
-                "st": row["status"],
-            }
+            _search_index_row(row, commodities_by_site.get(row["site_id"], []))
             for row in sites
         ],
     )

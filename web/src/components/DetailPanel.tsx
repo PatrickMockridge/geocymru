@@ -100,6 +100,7 @@ export function DetailPanel({
       <p className="eyebrow">
         {type?.label ?? site.site_type}
         {site.region ? ` · ${site.region}` : ''}
+        {site.county ? ` · ${site.county}` : ''}
       </p>
       <h2>{site.name}</h2>
       <button className="link-button" data-control="panel.show-site" onClick={onShowSite}>
@@ -143,7 +144,25 @@ export function DetailPanel({
         <dd>
           {site.lat.toFixed(5)}, {site.lon.toFixed(5)}
         </dd>
+        <dt>Record</dt>
+        <dd>
+          <code>{site.site_id}</code>
+        </dd>
+        {site.geology && (
+          <>
+            <dt>Source geology</dt>
+            <dd>
+              {site.geology}
+              {site.geologyCode ? ` · ${site.geologyCode}` : ''}
+            </dd>
+          </>
+        )}
       </dl>
+      <p className="hint">
+        Recorded by {site.n_sources} independent source{site.n_sources === 1 ? '' : 's'}. Source
+        geology is the register's description; the 1:625k host rock below is not site-scale
+        mapping.
+      </p>
 
       {inference && (
         <>

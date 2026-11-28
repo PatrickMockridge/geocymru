@@ -129,7 +129,7 @@ function historyPatch(highlight: Highlight): HistoryPatch {
   const seen = new Set<string>();
   const stops: HistoryFocusPoint[] = [];
   for (const stop of highlight.stops) {
-    const key = `${stop.lon}|${stop.lat}|${stop.title}`;
+    const key = `${highlight.themeId}|${stop.index}`;
     if (seen.has(key)) continue;
     seen.add(key);
     stops.push({

@@ -52,6 +52,23 @@ export const MAP_LAYER_IDS = [
 
 export type MapLayerId = (typeof MAP_LAYER_IDS)[number];
 
+/** Every rendered point mark. Area fills and lines are deliberately absent. */
+export const PIN_LAYER_IDS = [
+  'sites-circles',
+  'sites-labels',
+  'precious-sites-circles',
+  'precious-sites-symbol',
+  'history-focus-circles',
+  'history-focus-labels',
+  'heritage-points',
+  'geo-gcr-symbol',
+  'geo-rigs-symbol',
+] as const satisfies readonly MapLayerId[];
+
+export function isPinLayer(layerId: string): boolean {
+  return (PIN_LAYER_IDS as readonly string[]).includes(layerId);
+}
+
 export type LegendRef = {
   readonly group: string;
   readonly label: string;
@@ -127,19 +144,79 @@ export const CLICK_PRIORITY: readonly FeatureKind[] = [
   'history-stop',
   'precious-site',
   'site',
-  'district',
-  'precious-unit',
-  'tract',
   'heritage',
   'geosite-gcr',
   'geosite-rigs',
   'fault',
+  'district',
+  'precious-unit',
+  'tract',
   'superficial',
   'bedrock',
 ];
 
 function text(value: unknown, fallback = ''): string {
   return String(value ?? fallback);
+}
+
+function stableValue(value: unknown): string {
+  if (Array.isArray(value)) return value.map((item) => stableValue(item)).join(',');
+  if (value === null || value === undefined) return '';
+  if (typeof value === 'object') {
+    const record = value as Record<string, unknown>;
+    return Object.keys(record)
+      .sort()
+      .map((key) => `${key}=${stableValue(record[key])}`)
+      .join(';');
+  }
+  return String(value);
+}
+
+function fallbackKey(properties: Readonly<Record<string, unknown>>): string {
+  return Object.keys(properties)
+    .sort()
+    .map((key) => `${key}=${stableValue(properties[key])}`)
+    .join('|');
+}
+
+function nprnFromUrl(value: string): string {
+  const match = /\/site\/(\d+)/.exec(value);
+  return match ? match[1] : '';
+}
+
+/** Stable identity for one rendered record, independent of query order. */
+export function recordKey(
+  kind: FeatureKind,
+  properties: Readonly<Record<string, unknown>>,
+): string {
+  const fallback = fallbackKey(properties);
+  if (kind === 'site' || kind === 'precious-site') {
+    return `site:${text(properties.site_id) || fallback}`;
+  }
+  if (kind === 'history-stop') {
+    const theme = text(properties.theme_id);
+    if (!theme) return '';
+    return `history:${theme}:${text(properties.stop_index ?? properties.index, '0')}`;
+  }
+  if (kind === 'heritage') {
+    const nprn = text(properties.nprn) || nprnFromUrl(text(properties.url));
+    return `heritage:${nprn || fallback}`;
+  }
+  if (kind === 'geosite-gcr' || kind === 'geosite-rigs') {
+    return `${kind}:${text(properties.ref ?? properties.id) || fallback}`;
+  }
+  if (kind === 'district') {
+    return `district:${text(properties.district_id ?? properties.id) || fallback}`;
+  }
+  if (kind === 'precious-unit') {
+    return `unit:${text(properties.id ?? properties.unit_id) || fallback}`;
+  }
+  if (kind === 'tract') {
+    return `tract:${
+      text(properties.tract_id ?? properties.model_id ?? properties.label) || fallback
+    }`;
+  }
+  return `${kind}:${fallback}`;
 }
 
 function recordLink(label: string, href: string): RecordLink {
@@ -178,7 +255,7 @@ function popover(
 ): InfoPopover {
   const properties = hit.properties;
   return {
-    id: `${kind}:${text(properties.id ?? properties.tract_id ?? properties.site_id ?? title)}`,
+    id: recordKey(kind, properties) || `${kind}:${title}`,
     lngLat: hit.lngLat,
     title,
     subtitle,
@@ -235,7 +312,7 @@ export const FEATURE_SPECS: { readonly [K in FeatureKind]: FeatureSpec & { kind:
     layers: ['history-focus-circles', 'history-focus-labels'],
     cursor: 'pointer',
     toAction: (hit) => ({
-      type: 'openTheme',
+      type: 'openStop',
       themeId: text(hit.properties.theme_id),
       stopIndex: Number(hit.properties.stop_index ?? 0),
     }),
@@ -253,7 +330,15 @@ export const FEATURE_SPECS: { readonly [K in FeatureKind]: FeatureSpec & { kind:
         text(hit.properties.name, 'Heritage feature'),
         [text(hit.properties.site_type), text(hit.properties.period)].filter(Boolean).join(' · ') ||
           null,
-        [{ label: 'Evidence', value: text(hit.properties.evidence) }],
+        [
+          { label: 'Type', value: text(hit.properties.site_type) },
+          { label: 'Period', value: text(hit.properties.period) },
+          { label: 'Evidence', value: text(hit.properties.evidence) },
+          {
+            label: 'Reference',
+            value: text(hit.properties.nprn) || nprnFromUrl(text(hit.properties.url)),
+          },
+        ],
       ),
     legend: { group: 'marks', label: 'Heritage feature', shape: 'square', colour: '#111827' },
   },
@@ -268,7 +353,13 @@ export const FEATURE_SPECS: { readonly [K in FeatureKind]: FeatureSpec & { kind:
         hit,
         text(hit.properties.name, 'GCR geosite'),
         text(hit.properties.block) || null,
-        [{ label: 'Authority', value: text(hit.properties.authority) }],
+        [
+          { label: 'Type', value: 'Geological Conservation Review site' },
+          { label: 'Block', value: text(hit.properties.block) },
+          { label: 'Authority', value: text(hit.properties.authority) },
+          { label: 'Area', value: text(hit.properties.area_ha) && `${text(hit.properties.area_ha)} ha` },
+          { label: 'Reference', value: text(hit.properties.ref) },
+        ],
       ),
     legend: { group: 'marks', label: 'GCR geosite', shape: 'triangle', colour: '#1d4ed8' },
   },
@@ -283,7 +374,12 @@ export const FEATURE_SPECS: { readonly [K in FeatureKind]: FeatureSpec & { kind:
         hit,
         text(hit.properties.name, 'RIGS geosite'),
         text(hit.properties.block) || null,
-        [{ label: 'Authority', value: text(hit.properties.authority) }],
+        [
+          { label: 'Type', value: 'Regionally Important Geodiversity Site' },
+          { label: 'Block', value: text(hit.properties.block) },
+          { label: 'Authority', value: text(hit.properties.authority) },
+          { label: 'Reference', value: text(hit.properties.ref) },
+        ],
       ),
     legend: { group: 'marks', label: 'RIGS geosite', shape: 'triangle', colour: '#7e22ce' },
   },
@@ -372,21 +468,25 @@ export function arbitrate(
   lngLat: LonLat,
 ): FeatureHit | null {
   const rank = new Map<FeatureKind, number>(CLICK_PRIORITY.map((kind, index) => [kind, index]));
-  let best: { kind: FeatureKind; layerId: string; properties: Record<string, unknown>; rank: number } | null =
-    null;
+  let best: {
+    kind: FeatureKind;
+    layerId: string;
+    properties: Record<string, unknown>;
+    rank: number;
+    key: string;
+  } | null = null;
   for (const feature of features) {
     const layerId = feature.layer.id as MapLayerId;
     const kind = LAYER_KIND[layerId];
     if (!kind || kind === 'decorative') continue;
     const priority = rank.get(kind);
     if (priority === undefined) continue;
-    if (best !== null && priority >= best.rank) continue;
-    best = {
-      kind,
-      layerId,
-      properties: { ...(feature.properties ?? {}) },
-      rank: priority,
-    };
+    const properties = { ...(feature.properties ?? {}) };
+    const key = recordKey(kind, properties);
+    if (best !== null && (priority > best.rank || (priority === best.rank && key >= best.key))) {
+      continue;
+    }
+    best = { kind, layerId, properties, rank: priority, key };
   }
   return best
     ? { kind: best.kind, layerId: best.layerId, properties: best.properties, lngLat }

@@ -80,6 +80,13 @@ export interface FeatureHit {
   readonly lngLat: LonLat;
 }
 
+/** A point record offered when several distinct records share one location. */
+export interface PinChoice extends FeatureHit {
+  readonly key: string;
+  readonly label: string;
+  readonly subtitle: string | null;
+}
+
 /** Pure data lookups supplied at the React edge; the reducer never fetches. */
 export interface Lookups {
   site(siteId: string): SiteFeature | null;
@@ -96,6 +103,8 @@ export type Focus =
   | { readonly kind: 'site'; readonly site: SiteFeature }
   | { readonly kind: 'district'; readonly districtId: string }
   | { readonly kind: 'theme'; readonly themeId: string; readonly stopIndex: number }
+  | { readonly kind: 'stop'; readonly themeId: string; readonly stopIndex: number }
+  | { readonly kind: 'pin-choice'; readonly choices: readonly PinChoice[] }
   | { readonly kind: 'entity'; readonly entityId: string }
   | { readonly kind: 'unit'; readonly unitId: string }
   | { readonly kind: 'org'; readonly orgId: string }
@@ -157,6 +166,7 @@ export type UrlFocus =
   | { readonly kind: 'site'; readonly id: string }
   | { readonly kind: 'district'; readonly id: string }
   | { readonly kind: 'theme'; readonly id: string; readonly stop: number }
+  | { readonly kind: 'stop'; readonly id: string; readonly stop: number }
   | { readonly kind: 'entity'; readonly id: string }
   | { readonly kind: 'unit'; readonly id: string }
   | { readonly kind: 'org'; readonly id: string }
@@ -179,6 +189,9 @@ export type Action =
   | { readonly type: 'openSiteRef'; readonly siteId: string }
   | { readonly type: 'openDistrict'; readonly districtId: string }
   | { readonly type: 'openTheme'; readonly themeId: string; readonly stopIndex?: number }
+  | { readonly type: 'openStop'; readonly themeId: string; readonly stopIndex?: number }
+  | { readonly type: 'openPinChoices'; readonly choices: readonly PinChoice[] }
+  | { readonly type: 'choosePin'; readonly choice: PinChoice }
   | { readonly type: 'openEntity'; readonly entityId: string }
   | { readonly type: 'openUnit'; readonly unitId: string }
   | { readonly type: 'openOrg'; readonly orgId: string }

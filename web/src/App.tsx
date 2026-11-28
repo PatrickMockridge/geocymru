@@ -8,7 +8,9 @@ import { DetailPanel } from './components/DetailPanel';
 import { DistrictPanel } from './components/DistrictPanel';
 import { EntityPanel } from './components/EntityPanel';
 import { OrgPanel } from './components/OrgPanel';
+import { PinChoicePanel } from './components/PinChoicePanel';
 import { Sidebar, type SearchEntry } from './components/Sidebar';
+import { StopPanel } from './components/StopPanel';
 import { ThemePanel } from './components/ThemePanel';
 import { PreciousPanel } from './components/PreciousPanel';
 import type { LegendItem } from './lib/data';
@@ -153,7 +155,13 @@ export default function App() {
       container.current,
       BASE,
       initial.view,
-      (hit) => dispatch({ type: 'mapFeatureActivated', hit }),
+      (hit, choices) => {
+        if (choices && choices.length > 1) {
+          dispatch({ type: 'openPinChoices', choices });
+        } else {
+          dispatch({ type: 'mapFeatureActivated', hit });
+        }
+      },
       () => dispatch({ type: 'mapBackgroundClicked' }),
     ).then(({ map, layers: configs, controller: mapController }) => {
       if (disposed) {
@@ -208,6 +216,8 @@ export default function App() {
   const selectedDistrict =
     state.focus.kind === 'district' ? state.focus.districtId : null;
   const selectedTheme = state.focus.kind === 'theme' ? state.focus.themeId : null;
+  const selectedStop = state.focus.kind === 'stop' ? state.focus : null;
+  const selectedPinChoice = state.focus.kind === 'pin-choice' ? state.focus.choices : null;
   const selectedEntity = state.focus.kind === 'entity' ? state.focus.entityId : null;
   const selectedUnit = state.focus.kind === 'unit' ? state.focus.unitId : null;
   const selectedOrg = state.focus.kind === 'org' ? state.focus.orgId : null;
@@ -216,7 +226,8 @@ export default function App() {
   const preciousMode = state.precious.kind !== 'off';
 
   const openSite = (siteId: string) => dispatch({ type: 'openSiteRef', siteId });
-  const openTheme = (themeId: string) => dispatch({ type: 'openTheme', themeId });
+  const openTheme = (themeId: string, stopIndex?: number) =>
+    dispatch({ type: 'openTheme', themeId, stopIndex });
   const openDistrict = (districtId: string) =>
     dispatch({ type: 'openDistrict', districtId });
   const openEntity = (entityId: string) => dispatch({ type: 'openEntity', entityId });
@@ -359,6 +370,24 @@ export default function App() {
             onOpenSite={openSite}
             onOpenEntity={openEntity}
             onLocateSite={locateSite}
+          />
+        )}
+        {selectedStop && (
+          <StopPanel
+            themeId={selectedStop.themeId}
+            stopIndex={selectedStop.stopIndex}
+            base={BASE}
+            onClose={() => dispatch({ type: 'closeFocus' })}
+            onOpenTheme={openTheme}
+            onOpenSite={openSite}
+            onOpenEntity={openEntity}
+          />
+        )}
+        {selectedPinChoice && (
+          <PinChoicePanel
+            choices={selectedPinChoice}
+            onClose={() => dispatch({ type: 'closeFocus' })}
+            onChoose={(choice) => dispatch({ type: 'choosePin', choice })}
           />
         )}
         {selectedUnit && (

@@ -1,7 +1,11 @@
 // SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import maplibregl, { Map as MlMap, type GeoJSONSource } from 'maplibre-gl';
+import maplibregl, {
+  Map as MlMap,
+  type GeoJSONSource,
+  type MapGeoJSONFeature,
+} from 'maplibre-gl';
 import { Protocol } from 'pmtiles';
 import { attributionHtml } from '../lib/legal';
 import type {
@@ -9,9 +13,25 @@ import type {
   FeatureHit,
   InfoPopover,
   LonLat,
+  PinChoice,
   UiState,
 } from '../interaction/model';
-import { arbitrate, clickableLayerIds } from '../interaction/registry';
+import {
+  FEATURE_SPECS,
+  LAYER_KIND,
+  arbitrate,
+  clickableLayerIds,
+  isPinLayer,
+  type MapLayerId,
+} from '../interaction/registry';
+import {
+  PIN_QUERY_RADIUS,
+  pinKey,
+  resolveActivation,
+  selectPin,
+  type PinCandidate,
+  type ScreenPoint,
+} from '../interaction/pins';
 import { normalizeUnitId } from '../lib/precious';
 import type { LayerConfig } from './layerPlan';
 import {
@@ -21,6 +41,12 @@ import {
   type Scene,
 } from './scene';
 import { ElevationReadout } from './terrain';
+
+declare global {
+  interface Window {
+    __geocymruMap?: MlMap;
+  }
+}
 
 export type { LayerConfig } from './layerPlan';
 
@@ -589,6 +615,18 @@ export async function addPreciousLayers(map: MlMap, base: string): Promise<void>
   }
   if (sites) {
     map.addLayer({
+      id: 'precious-sites-circles',
+      type: 'circle',
+      source: PRECIOUS_SITES_SOURCE,
+      layout: hidden,
+      paint: {
+        'circle-radius': 12,
+        'circle-color': '#d97706',
+        'circle-opacity': 0.01,
+        'circle-stroke-width': 0,
+      },
+    });
+    map.addLayer({
       id: 'precious-sites-symbol',
       type: 'symbol',
       source: PRECIOUS_SITES_SOURCE,
@@ -674,7 +712,7 @@ export async function createMap(
   container: HTMLElement,
   base: string,
   initial: InitialView,
-  onFeature: (hit: FeatureHit) => void,
+  onFeature: (hit: FeatureHit, choices?: readonly PinChoice[]) => void,
   onBackground: () => void,
 ): Promise<{ map: MlMap; layers: LayerConfig[]; controller: MapController }> {
   ensureProtocol();
@@ -737,13 +775,145 @@ export async function createMap(
       const popup = new maplibregl.Popup({ closeButton: true, maxWidth: '320px' });
 
       const finish = () => {
-        const liveLayers = () => clickableLayerIds().filter((id) => map.getLayer(id));
-        map.on('click', (event) => {
-          const features = map.queryRenderedFeatures(event.point, {
-            layers: liveLayers(),
+        const livePinLayers = () =>
+          clickableLayerIds().filter((id) => isPinLayer(id) && map.getLayer(id));
+        const liveAreaLayers = () =>
+          clickableLayerIds().filter((id) => !isPinLayer(id) && map.getLayer(id));
+
+        const ringCentroid = (ring: readonly (readonly number[])[]): [number, number] | null => {
+          if (ring.length === 0) return null;
+          let twiceArea = 0;
+          let cx = 0;
+          let cy = 0;
+          for (let index = 0; index < ring.length; index += 1) {
+            const [x0, y0] = ring[index];
+            const [x1, y1] = ring[(index + 1) % ring.length];
+            const cross = x0 * y1 - x1 * y0;
+            twiceArea += cross;
+            cx += (x0 + x1) * cross;
+            cy += (y0 + y1) * cross;
+          }
+          if (Math.abs(twiceArea) < 1e-12) {
+            return [
+              ring.reduce((sum, position) => sum + position[0], 0) / ring.length,
+              ring.reduce((sum, position) => sum + position[1], 0) / ring.length,
+            ];
+          }
+          const factor = 1 / (3 * twiceArea);
+          return [cx * factor, cy * factor];
+        };
+
+        const exteriorRings = (
+          geometry: NonNullable<MapGeoJSONFeature['geometry']>,
+        ): readonly (readonly (readonly number[])[])[] => {
+          if (geometry.type === 'Polygon') {
+            const rings = geometry.coordinates as number[][][];
+            return rings.length > 0 ? [rings[0]] : [];
+          }
+          if (geometry.type === 'MultiPolygon') {
+            return (geometry.coordinates as number[][][][])
+              .map((polygon) => polygon[0])
+              .filter((ring): ring is number[][] => Boolean(ring));
+          }
+          return [];
+        };
+
+        const anchorFor = (
+          feature: MapGeoJSONFeature,
+          click: ScreenPoint,
+        ): { lngLat: LonLat; point: ScreenPoint } | null => {
+          const geometry = feature.geometry;
+          if (!geometry) return null;
+          if (geometry.type === 'Point') {
+            const [lon, lat] = geometry.coordinates;
+            const point = map.project([lon, lat]);
+            return { lngLat: [lon, lat], point: { x: point.x, y: point.y } };
+          }
+          let nearest: { lngLat: LonLat; point: ScreenPoint; distance: number } | null = null;
+          for (const ring of exteriorRings(geometry)) {
+            const centroid = ringCentroid(ring);
+            if (!centroid) continue;
+            const point = map.project(centroid);
+            const distance = Math.hypot(point.x - click.x, point.y - click.y);
+            if (!nearest || distance < nearest.distance) {
+              nearest = {
+                lngLat: centroid,
+                point: { x: point.x, y: point.y },
+                distance,
+              };
+            }
+          }
+          if (nearest) return { lngLat: nearest.lngLat, point: nearest.point };
+          const positions: [number, number][] = [];
+          const walk = (value: unknown): void => {
+            if (!Array.isArray(value)) return;
+            if (typeof value[0] === 'number' && typeof value[1] === 'number') {
+              positions.push([value[0], value[1]]);
+              return;
+            }
+            value.forEach(walk);
+          };
+          walk(geometry.coordinates);
+          if (positions.length === 0) return null;
+          const lon =
+            positions.reduce((sum, position) => sum + position[0], 0) / positions.length;
+          const lat =
+            positions.reduce((sum, position) => sum + position[1], 0) / positions.length;
+          const point = map.project([lon, lat]);
+          return { lngLat: [lon, lat], point: { x: point.x, y: point.y } };
+        };
+
+        const pinSelectionAt = (click: ScreenPoint) => {
+          const features = map.queryRenderedFeatures(
+            [
+              [click.x - PIN_QUERY_RADIUS, click.y - PIN_QUERY_RADIUS],
+              [click.x + PIN_QUERY_RADIUS, click.y + PIN_QUERY_RADIUS],
+            ],
+            { layers: livePinLayers() },
+          );
+          const candidates: PinCandidate[] = [];
+          for (const feature of features) {
+            const layerId = feature.layer.id as MapLayerId;
+            const kind = LAYER_KIND[layerId];
+            if (!kind || kind === 'decorative' || !isPinLayer(layerId)) continue;
+            const properties = { ...(feature.properties ?? {}) };
+            const key = pinKey(kind, properties);
+            if (!key) continue;
+            const anchor = anchorFor(feature, click);
+            if (!anchor) continue;
+            candidates.push({
+              key,
+              kind,
+              layerId,
+              properties,
+              lngLat: anchor.lngLat,
+              anchor: anchor.point,
+            });
+          }
+          return selectPin(candidates, click);
+        };
+
+        const activationAt = (
+          point: ScreenPoint,
+          lngLat: { lng: number; lat: number },
+        ) => {
+          const selection = pinSelectionAt(point);
+          if (selection) return resolveActivation(selection, null);
+          const areaFeatures = map.queryRenderedFeatures([point.x, point.y], {
+            layers: liveAreaLayers(),
           });
-          const hit = arbitrate(features, [event.lngLat.lng, event.lngLat.lat]);
-          if (hit) onFeature(hit);
+          const area = arbitrate(areaFeatures, [lngLat.lng, lngLat.lat]);
+          return resolveActivation(null, area);
+        };
+
+        const cursorFor = (kind: FeatureHit['kind'] | null): string => {
+          if (!kind) return '';
+          return FEATURE_SPECS[kind].cursor;
+        };
+
+        map.on('click', (event) => {
+          const activation = activationAt(event.point, event.lngLat);
+          if (activation) onFeature(activation.hit, activation.choices);
           else onBackground();
         });
         let frame = 0;
@@ -751,13 +921,14 @@ export async function createMap(
           if (frame) return;
           frame = requestAnimationFrame(() => {
             frame = 0;
-            const features = map.queryRenderedFeatures(event.point, {
-              layers: liveLayers(),
-            });
-            const hit = arbitrate(features, [event.lngLat.lng, event.lngLat.lat]);
-            map.getCanvas().style.cursor = hit ? 'pointer' : '';
+            const activation = activationAt(event.point, event.lngLat);
+            map.getCanvas().style.cursor = cursorFor(activation ? activation.hit.kind : null);
           });
         });
+
+        if (new URLSearchParams(window.location.search).get('e2e') === '1') {
+          window.__geocymruMap = map;
+        }
         const controller: MapController = {
           applyPaint(state) {
             applyScene(map, buildScene(state, configs), popup);
@@ -869,14 +1040,11 @@ export function setHistoryFocus(
   siteIds: readonly string[] = [],
   activeIndex = 0,
 ): void {
+  const keyOf = (point: HistoryFocusPoint): string =>
+    `${point.themeId ?? ''}|${point.stopIndex ?? point.index}`;
   const uniquePoints = points.filter(
     (point, index) =>
-      points.findIndex(
-        (candidate) =>
-          candidate.lon === point.lon &&
-          candidate.lat === point.lat &&
-          candidate.label === point.label,
-      ) === index,
+      points.findIndex((candidate) => keyOf(candidate) === keyOf(point)) === index,
   );
   const data = {
     type: 'FeatureCollection' as const,

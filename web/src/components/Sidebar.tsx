@@ -35,6 +35,11 @@ export interface SearchEntry {
   lon: number | null;
   s?: number;
   st?: string;
+  county?: string;
+  geology?: string;
+  geology_code?: string;
+  last_year?: number | null;
+  confidence?: number | null;
 }
 
 interface SidebarProps {

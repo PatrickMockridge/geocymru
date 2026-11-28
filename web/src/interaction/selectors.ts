@@ -27,6 +27,11 @@ export interface SearchEntryLike {
   readonly lon: number | null;
   readonly s?: number;
   readonly st?: string;
+  readonly county?: string;
+  readonly geology?: string;
+  readonly geology_code?: string;
+  readonly last_year?: number | null;
+  readonly confidence?: number | null;
 }
 
 export function siteFromSearchEntry(
@@ -42,13 +47,13 @@ export function siteFromSearchEntry(
     commodities: [...entry.c],
     aliases: [...entry.a],
     region: entry.r,
-    county: '',
-    geology: '',
-    geologyCode: '',
+    county: entry.county ?? '',
+    geology: entry.geology ?? '',
+    geologyCode: entry.geology_code ?? '',
     first_year: entry.y ?? 0,
-    last_year: 0,
+    last_year: entry.last_year ?? 0,
     n_sources: entry.s ?? 1,
-    confidence: entry.s && entry.s > 1 ? 0.9 : 0.6,
+    confidence: entry.confidence ?? (entry.s && entry.s > 1 ? 0.9 : 0.6),
     lat: entry.lat ?? fallbackLat,
     lon: entry.lon ?? fallbackLon,
   };

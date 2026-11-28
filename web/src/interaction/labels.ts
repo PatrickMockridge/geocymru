@@ -14,7 +14,7 @@ import {
   FEATURE_LABELS,
   SURFACE_LABELS,
 } from '../lib/inference';
-import type { Action, Focus } from './model';
+import type { Action, FeatureKind, Focus } from './model';
 
 const SITE_TYPE_LABELS = new Map(SITE_TYPES.map((type) => [type.id, type.label]));
 
@@ -28,6 +28,25 @@ export function titleCase(value: string): string {
 
 export function siteTypeLabel(value: string): string {
   return SITE_TYPE_LABELS.get(value) ?? titleCase(value || 'Unknown site type');
+}
+
+export const FEATURE_KIND_LABELS: Record<FeatureKind, string> = {
+  site: 'Mine, quarry or working',
+  district: 'Mining district',
+  'precious-unit': 'Precious-metal unit',
+  'precious-site': 'Precious-metal occurrence',
+  heritage: 'Heritage feature',
+  'geosite-gcr': 'GCR geosite',
+  'geosite-rigs': 'RIGS geosite',
+  tract: 'Screening tract',
+  bedrock: 'Bedrock unit',
+  superficial: 'Superficial deposit',
+  fault: 'Mapped fault',
+  'history-stop': 'History stop',
+};
+
+export function featureKindLabel(kind: FeatureKind): string {
+  return FEATURE_KIND_LABELS[kind];
 }
 
 export function commodityLabel(value: string): string {
@@ -142,6 +161,10 @@ export function focusLabel(focus: Focus): string {
       return titleCase(focus.districtId.replace(/^district:/, ''));
     case 'theme':
       return 'History theme';
+    case 'stop':
+      return 'History stop';
+    case 'pin-choice':
+      return 'Records at this point';
     case 'entity':
       return 'History record';
     case 'unit':
@@ -163,6 +186,10 @@ export function openVerb(focus: Focus): string {
       return 'Open district';
     case 'theme':
       return 'Open theme';
+    case 'stop':
+      return 'Open history stop';
+    case 'pin-choice':
+      return 'Choose record';
     case 'entity':
       return 'Open history record';
     case 'unit':

@@ -37,6 +37,20 @@ imperative layer gap (D2) is closed by the Stage 2 `Scene` refactor.
 | No legend for access/depth/heritage/precious/district colours; site-type legend stayed wrong in other modes | Fixed: registry-generated legend with the active colour mode |
 | District fill was nearly invisible but fully clickable | Fixed: visible outline and a selected halo |
 
+## Pin standard (2026-11-28)
+
+| Finding | Status |
+|---|---|
+| A click a few pixels off a site circle returned a district/unit polygon and opened an area panel | Fixed: a 16 px pin query selects the nearest pin within 12 px before any area query |
+| Same-kind ties depended on `queryRenderedFeatures` order | Fixed: ties are ordered by stable `recordKey`; pinned by tests |
+| 116 coordinate groups held 2–3 distinct site records but only one was reachable | Fixed: distinct records within 4 px open a record list with one entry per record |
+| A site and its precious overlay mark could act as different records | Fixed: both share `site:<site_id>` and deduplicate |
+| History stop pins opened the theme/area panel | Fixed: stop pins open a stop-specific panel with stop citations and an explicit theme link |
+| Heritage pins had no stable identity | Fixed: NPRN (or the Coflein URL) is the record key and appears in the popover |
+| Precious-site pins dropped county, source geology, last year and confidence | Fixed: the search index carries these fields for every site entry |
+| A declared `precious-sites-circles` layer did not exist | Fixed: a 12 px hit circle now backs the diamond |
+| Every hit set a pointer cursor, including informational features | Fixed: cursor follows the click class |
+
 ## Labels and accessibility
 
 | Finding | Status |

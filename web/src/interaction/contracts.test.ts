@@ -13,14 +13,16 @@ describe('interaction contracts', () => {
     }
   });
 
-  it('uses the same action for map and sidebar themes and units', () => {
+  it('distinguishes map pins from their area records', () => {
     const byId = new Map(CONTROL_CONTRACTS.map((contract) => [contract.id, contract]));
-    expect(byId.get('map.history-stop')?.actionType).toBe('openTheme');
+    expect(byId.get('map.history-stop')?.actionType).toBe('openStop');
     expect(byId.get('sidebar.theme')?.actionType).toBe('openTheme');
     expect(byId.get('map.unit')?.actionType).toBe('openUnit');
     expect(byId.get('sidebar.unit')?.actionType).toBe('openUnit');
     expect(byId.get('map.site')?.actionType).toBe('openSite');
     expect(byId.get('sidebar.search-result')?.actionType).toBe('openSiteRef');
+    expect(byId.get('panel.choose-pin')?.actionType).toBe('choosePin');
+    expect(byId.get('panel.open-theme')?.actionType).toBe('openTheme');
   });
 
   it('does not use the ambiguous Locate verb', () => {

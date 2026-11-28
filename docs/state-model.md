@@ -235,7 +235,7 @@ and is implemented once as `layerVisible` in
 &q=<search text>
 &site=<id>
 &district=<district_id>
-&theme=<theme_slug>&stop=<0..20>
+&theme=<theme_slug>&stop=<0..20>&view=stop
 &entity=hist:<kind>:<slug>
 &unit=<unit_slug>
 &org=<organisation_slug>
@@ -246,9 +246,10 @@ and is implemented once as `layerVisible` in
 
 `province=<slug>` is accepted as a legacy alias for `unit` and is never
 emitted. Tenure deep links accept a full `tenure:org:`/`tenure:asset:` id and
-emit only the slug. Focus priority is site > theme > entity > district > unit >
-org > asset, so a malformed multi-focus URL still resolves to one focus. The
-canonical URL grammar and one-focus codec live in `web/src/interaction/url.ts`.
+emit only the slug. Focus priority is site > theme/stop > entity > district >
+unit > org > asset, so a malformed multi-focus URL still resolves to one focus.
+The canonical URL grammar and one-focus codec live in
+`web/src/interaction/url.ts`.
 
 Decoding:
 
@@ -274,20 +275,26 @@ Focus is one tagged union (`Focus` in `web/src/interaction/model.ts`), not five
 independent nullable fields:
 
 ```
-site=<id>                  → site detail panel
-district=<district_id>     → district panel
-theme=<theme_slug>&stop=n  → history theme panel at stop n
-entity=hist:<kind>:<slug>  → history entity panel
-unit=<slug>                → precious-metal reporting-unit panel
+site=<id>                          → site detail panel
+district=<district_id>             → district panel
+theme=<theme_slug>&stop=n          → history theme panel at stop n
+theme=<theme_slug>&stop=n&view=stop → history stop panel
+entity=hist:<kind>:<slug>          → history entity panel
+unit=<slug>                        → precious-metal reporting-unit panel
 ```
+
+A transient `pin-choice` focus lists records at one point. It is state-only,
+encodes as no focus, and is cleared when a record is chosen or the list is
+closed.
 
 `theme` uses the slug form (`conder-tokens`), not the full graph id
 (`hist:theme:conder-tokens`). `unit` uses the slug form (`harlech-gold`), not
 `unit:...`; `province` is accepted only as a legacy alias. The encoder writes
 exactly one focus key, because the state has exactly one focus. A missing `stop`
 is 0; values are clamped to 0..20. A theme without a `theme` parameter ignores
-`stop`. Selecting a history theme never changes the site filters or layer
-visibility.
+`stop`. `view=stop` selects the stop panel; without it, a theme-at-stop link
+opens the theme panel at that stop. Selecting a history theme never changes the
+site filters or layer visibility.
 
 Focus changes use `pushState`; map view, filters, query, layers, colour and
 overlay changes use `replaceState`; `popstate` hydrates focus and filters but

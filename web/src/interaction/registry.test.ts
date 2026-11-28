@@ -7,7 +7,9 @@ import {
   FEATURE_SPECS,
   LAYER_KIND,
   MAP_LAYER_IDS,
+  PIN_LAYER_IDS,
   arbitrate,
+  isPinLayer,
   type RenderedFeature,
 } from './registry';
 
@@ -56,6 +58,40 @@ describe('feature registry', () => {
         [-3.8, 52.4],
       )?.kind,
     ).toBe('precious-site');
+  });
+
+  it('puts point records and specific areas above broad areas', () => {
+    expect(
+      arbitrate([feature('districts-fill'), feature('heritage-points')], [-3.8, 52.4])?.kind,
+    ).toBe('heritage');
+    expect(
+      arbitrate([feature('districts-fill'), feature('geo-gcr-fill')], [-3.8, 52.4])?.kind,
+    ).toBe('geosite-gcr');
+    expect(
+      arbitrate([feature('districts-fill'), feature('geo-faults-line')], [-3.8, 52.4])?.kind,
+    ).toBe('fault');
+  });
+
+  it('breaks equal-rank ties by record key, not result order', () => {
+    const a = feature('districts-fill', { district_id: 'a' });
+    const b = feature('districts-fill', { district_id: 'b' });
+    expect(arbitrate([b, a], [-3.8, 52.4])?.properties.district_id).toBe('a');
+    expect(arbitrate([a, b], [-3.8, 52.4])?.properties.district_id).toBe('a');
+  });
+
+  it('classifies every pin layer as non-decorative', () => {
+    for (const layerId of PIN_LAYER_IDS) {
+      expect(isPinLayer(layerId)).toBe(true);
+      expect(LAYER_KIND[layerId]).not.toBe('decorative');
+    }
+  });
+
+  it('prefers every pin layer over a district fill', () => {
+    for (const layerId of PIN_LAYER_IDS) {
+      expect(
+        arbitrate([feature('districts-fill'), feature(layerId)], [-3.8, 52.4])?.layerId,
+      ).toBe(layerId);
+    }
   });
 
   it('ignores decorative layers', () => {

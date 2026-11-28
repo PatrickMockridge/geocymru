@@ -194,6 +194,27 @@ describe('scene', () => {
     expect(point.siteIds).toEqual(['a', 'b']);
   });
 
+  it('keeps distinct stops at one point and collapses a duplicate stop', () => {
+    const stop = {
+      index: 0,
+      title: 'Same place',
+      lon: -3.8,
+      lat: 52.4,
+      zoom: 12,
+      siteIds: ['a'],
+    };
+    const scene = sceneWith({
+      highlight: {
+        kind: 'theme-stops',
+        themeId: 'hist:theme:welsh-gold',
+        stops: [stop, { ...stop, index: 1, siteIds: ['b'] }, { ...stop }],
+        activeIndex: 0,
+      },
+    });
+    expect(scene.history.stops.map((item) => item.stopIndex)).toEqual([0, 1]);
+    expect(scene.history.siteIds).toEqual(['a', 'b']);
+  });
+
   it('passes terrain and popover through as values', () => {
     const popover = {
       id: 'popover-1',

@@ -113,6 +113,46 @@ try {
     throw new Error(`selector not found: ${selector}`);
   };
   const search = async () => params(await evaluate('location.search'));
+  const waitForMapData = async () => {
+    for (let index = 0; index < 80; index += 1) {
+      const ready = await evaluate(`(() => {
+        const map = window.__geocymruMap;
+        if (!map || !map.loaded() || !map.isSourceLoaded('sites')) return false;
+        const districts = map.getSource('districts');
+        return !districts || map.isSourceLoaded('districts');
+      })()`);
+      if (ready) return;
+      await sleep(250);
+    }
+    throw new Error('map data did not load');
+  };
+  const projectPoint = async (lon, lat) =>
+    evaluate(`(() => {
+      const map = window.__geocymruMap;
+      const point = map.project([${lon}, ${lat}]);
+      const rect = map.getCanvas().getBoundingClientRect();
+      return { x: rect.left + point.x, y: rect.top + point.y };
+    })()`);
+  const clickAt = async (x, y) => {
+    await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+    await send('Input.dispatchMouseEvent', {
+      type: 'mousePressed',
+      x,
+      y,
+      button: 'left',
+      buttons: 1,
+      clickCount: 1,
+    });
+    await send('Input.dispatchMouseEvent', {
+      type: 'mouseReleased',
+      x,
+      y,
+      button: 'left',
+      buttons: 0,
+      clickCount: 1,
+    });
+    await sleep(400);
+  };
 
   await send('Page.navigate', { url: URL });
   await waitForSelector('#site-search');
@@ -267,6 +307,76 @@ try {
   }
   if (!/Development|Last recorded/.test(stewardship)) {
     throw new Error(`stewardship status missing: ${stewardship.slice(0, 120)}`);
+  }
+
+  const siteIndex = await (await fetch(`${URL}data/search-index.json`)).json();
+  const cwmDar = siteIndex.find((entry) => entry.i === 'wls:cwm-dar-36c0c7');
+  if (!cwmDar) throw new Error('pin fixture wls:cwm-dar-36c0c7 missing');
+  await send('Page.navigate', {
+    url: `${URL}?e2e=1&layers=sites,districts&z=10&lat=${cwmDar.lat}&lon=${cwmDar.lon}`,
+  });
+  await waitForSelector('body[data-map-ready="true"]');
+  await waitForMapData();
+  const cwmDarPoint = await projectPoint(cwmDar.lon, cwmDar.lat);
+  await clickAt(cwmDarPoint.x + 9, cwmDarPoint.y);
+  await waitForSelector('.detail h2');
+  const pinTitle = await evaluate(`document.querySelector('.detail h2')?.textContent ?? ''`);
+  if (pinTitle !== 'Cwm Dar') {
+    throw new Error(`offset pin click opened ${JSON.stringify(pinTitle)}`);
+  }
+  const pinFocus = await search();
+  if (pinFocus.site !== 'wls:cwm-dar-36c0c7') {
+    throw new Error(`offset pin click did not focus the site: ${JSON.stringify(pinFocus)}`);
+  }
+  if (await evaluate(`!!document.querySelector('.district-panel')`)) {
+    throw new Error('offset pin click opened the district panel');
+  }
+
+  const byCoordinate = new Map();
+  for (const entry of siteIndex) {
+    if (entry.lat === null || entry.lon === null) continue;
+    const key = `${entry.lat}|${entry.lon}`;
+    const group = byCoordinate.get(key) ?? [];
+    group.push(entry);
+    byCoordinate.set(key, group);
+  }
+  const duplicate = [...byCoordinate.values()].find((group) => group.length >= 2);
+  if (!duplicate) throw new Error('no co-located site fixture');
+  const duplicateAt = duplicate[0];
+  await send('Page.navigate', {
+    url: `${URL}?e2e=1&layers=sites&z=13&lat=${duplicateAt.lat}&lon=${duplicateAt.lon}`,
+  });
+  await waitForSelector('body[data-map-ready="true"]');
+  await waitForMapData();
+  const duplicatePoint = await projectPoint(duplicateAt.lon, duplicateAt.lat);
+  await clickAt(duplicatePoint.x, duplicatePoint.y);
+  await waitForSelector('.pin-choice-panel');
+  const choiceCount = await evaluate(
+    `document.querySelectorAll('[data-control="panel.choose-pin"]').length`,
+  );
+  if (choiceCount < 2) {
+    throw new Error(`co-located pins listed ${choiceCount} records`);
+  }
+  await evaluate(`document.querySelector('[data-control="panel.choose-pin"]')?.click()`);
+  await sleep(500);
+  if (await evaluate(`!!document.querySelector('.pin-choice-panel')`)) {
+    throw new Error('record list stayed open after choosing a record');
+  }
+  await waitForSelector('.detail h2');
+  const chosen = await search();
+  if (!chosen.site) throw new Error('chosen record did not open a site');
+
+  await send('Page.navigate', {
+    url: `${URL}?e2e=1&layers=sites,districts&z=10&lat=52.0414046415569&lon=-4.060772332439369`,
+  });
+  await waitForSelector('body[data-map-ready="true"]');
+  await waitForMapData();
+  const districtPoint = await projectPoint(-4.060772332439369, 52.0414046415569);
+  await clickAt(districtPoint.x, districtPoint.y);
+  await waitForSelector('.district-panel h2');
+  const districtFocus = await search();
+  if (districtFocus.district !== 'dolaucothi') {
+    throw new Error(`area click did not open the district: ${JSON.stringify(districtFocus)}`);
   }
 
   if (errors.length > 0) {

@@ -126,8 +126,13 @@ state. Data lookups are injected at the React edge (`Lookups`,
 
 Structurally equal inputs MUST produce structurally equal scenes. Layer
 z-order and click arbitration MUST be declared total orders. The result order
-of `queryRenderedFeatures` MUST NOT decide which feature wins; `arbitrate` uses
-`CLICK_PRIORITY`.
+of `queryRenderedFeatures` MUST NOT decide which feature wins.
+
+Click arbitration is point-first. A click queries `PIN_LAYER_IDS` in a 16 CSS px
+box, selects the nearest pin within 12 px, and offers distinct records anchored
+within 4 px as a record list. Only when no pin is selected may an exact-point
+query use `CLICK_PRIORITY` for area features. Equal-ranked features are ordered
+by stable `recordKey`; `arbitrate` and `selectPin` implement this order.
 
 ### R4 — Composition
 
@@ -190,6 +195,11 @@ missing is emitted with `available: false` and skipped deterministically.
 Every rendered layer MUST be selectable (`select`), informational (`info`) or
 decorative (`none`). A clickable layer without a feature spec is a conformance
 failure. Decorative layers MUST NOT set a pointer cursor or open a panel.
+
+Every pin MUST expose a record-specific surface: a site/stop panel for a
+selectable pin, or a record popover for an informational pin. A pin MUST NOT
+resolve to an area focus (district, precious unit or theme) and MUST carry a
+stable record key so co-located records can be listed separately.
 
 ### R13 — Licence and attribution totality
 
@@ -270,7 +280,7 @@ asserts the pin is a digest, and the tile build is not part of CI.
 |---|---|---|
 | R1 totality | `check_layers` in `validate/checks.py` | `make check` |
 | R2 purity | `web/scripts/ui-gate.mjs` | `make web-check` |
-| R3 order, arbitration | `web/src/interaction/registry.test.ts` | `make web-check` |
+| R3 order, arbitration | `pins.test.ts`, `registry.test.ts`, `cdp-smoke.mjs` | `make web-check`, `make web-e2e` |
 | R4 composition | `web/src/map/scene.test.ts`, `reduce.test.ts` | `make web-check` |
 | R5 effects | `effects.test.ts`, `reduce.test.ts`, `contracts.test.ts` | `make web-check` |
 | R6 boundary | `ui-gate.mjs` | `make web-check` |
@@ -279,7 +289,7 @@ asserts the pin is a digest, and the tile build is not part of CI.
 | R9 serialisation | `property.test.ts`, `url.test.ts` | `make web-check` |
 | R10 idempotence | `scene.test.ts`, `reduce.test.ts`, `filterEquivalence.test.ts` | `make web-check` |
 | R11 data contract | `validate/checks.py`, `publish.py` tests | `make check` |
-| R12 click classes | `registry.test.ts`, `ui-gate.mjs` | `make web-check` |
+| R12 click classes | `pins.test.ts`, `registry.test.ts`, `ui-gate.mjs` | `make web-check` |
 | R13 attribution | `registry.test.ts`, `web/src/lib/legal.test.ts` | `make web-check` |
 | R14 source offer | `legal.test.ts`, `cdp-smoke.mjs` | `make web-e2e` |
 

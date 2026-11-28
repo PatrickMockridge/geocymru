@@ -38,6 +38,27 @@ describe('url codec', () => {
     expect(params.get('site')).toBeNull();
   });
 
+  it('separates the history stop view from the theme-at-stop view', () => {
+    expect(parseUrl('?theme=welsh-gold&stop=0&view=stop').focus).toEqual({
+      kind: 'stop',
+      id: 'welsh-gold',
+      stop: 0,
+    });
+    expect(parseUrl('?theme=welsh-gold&stop=2').focus).toEqual({
+      kind: 'theme',
+      id: 'welsh-gold',
+      stop: 2,
+    });
+    const search = toSearchParams({
+      ...DEFAULT_URL_MODEL,
+      focus: { kind: 'stop', id: 'hist:theme:welsh-gold', stop: 0 },
+    });
+    const params = new URLSearchParams(search);
+    expect(params.get('theme')).toBe('welsh-gold');
+    expect(params.get('stop')).toBe('0');
+    expect(params.get('view')).toBe('stop');
+  });
+
   it('emits exactly one focus key even when the model has other ids', () => {
     const search = toSearchParams({
       ...DEFAULT_URL_MODEL,

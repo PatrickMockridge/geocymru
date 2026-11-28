@@ -96,6 +96,10 @@
   conformance tests. Run `make web-check`; run `make web-e2e` when click,
   camera or URL behaviour changes. Rendering changes without tests are not
   mergeable.
+- Every clickable point mark is a pin: it must resolve to its own stable
+  record, outrank area polygons, and open a record-specific panel or popover.
+  Co-located pins list their records; no pin may open a district, unit or theme
+  area panel.
 
 ## Community and security
 

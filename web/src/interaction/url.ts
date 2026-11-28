@@ -88,12 +88,10 @@ function decodeFocus(params: URLSearchParams): UrlFocus {
   if (site) return { kind: 'site', id: site };
   const theme = params.get('theme');
   if (theme) {
-    const stop = params.get('stop');
-    return {
-      kind: 'theme',
-      id: theme,
-      stop: Math.min(20, Math.max(0, Math.round(number(stop, 0)))),
-    };
+    const stop = Math.min(20, Math.max(0, Math.round(number(params.get('stop'), 0))));
+    return params.get('view') === 'stop'
+      ? { kind: 'stop', id: theme, stop }
+      : { kind: 'theme', id: theme, stop };
   }
   const entity = params.get('entity');
   if (entity) return { kind: 'entity', id: entity };
@@ -154,6 +152,7 @@ function encodeFocus(focus: UrlFocus): [string, string] | null {
     case 'site':
       return ['site', focus.id];
     case 'theme':
+    case 'stop':
       return ['theme', focus.id.replace(/^hist:theme:/, '')];
     case 'entity':
       return ['entity', focus.id];
@@ -196,6 +195,10 @@ export function toSearchParams(model: UrlModel): string {
     if (model.focus.kind === 'theme' && model.focus.stop > 0) {
       params.set('stop', String(model.focus.stop));
     }
+    if (model.focus.kind === 'stop') {
+      params.set('stop', String(model.focus.stop));
+      params.set('view', 'stop');
+    }
   }
   return params.toString();
 }
@@ -208,6 +211,12 @@ export function urlModelOf(state: UiState): UrlModel {
       break;
     case 'theme':
       focus = { kind: 'theme', id: state.focus.themeId, stop: state.focus.stopIndex };
+      break;
+    case 'stop':
+      focus = { kind: 'stop', id: state.focus.themeId, stop: state.focus.stopIndex };
+      break;
+    case 'pin-choice':
+      focus = { kind: 'none' };
       break;
     case 'entity':
       focus = { kind: 'entity', id: state.focus.entityId };
@@ -252,6 +261,10 @@ export function resolveFocus(focus: UrlFocus, lookups: Lookups): Focus {
     case 'theme':
       return lookups.theme(focus.id)
         ? { kind: 'theme', themeId: focus.id, stopIndex: focus.stop }
+        : { kind: 'none' };
+    case 'stop':
+      return lookups.theme(focus.id)
+        ? { kind: 'stop', themeId: focus.id, stopIndex: focus.stop }
         : { kind: 'none' };
     case 'entity':
       return lookups.entity(focus.id) ? { kind: 'entity', entityId: focus.id } : { kind: 'none' };
