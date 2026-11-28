@@ -1,0 +1,148 @@
+"""geocymru command line."""
+
+from __future__ import annotations
+
+import typer
+from rich.console import Console
+
+app = typer.Typer(help="Consolidated open geology and mining data for Wales", no_args_is_help=True)
+console = Console()
+
+
+@app.command()
+def ingest(source: str = typer.Option("all", help="source id or 'all'"), force: bool = False):
+    """Fetch raw source payloads into the cache."""
+    from functools import partial
+
+    from geocymru.ingest import datamapwales, wikidata
+
+    fetchers = {
+        "minescan": partial(datamapwales.fetch_layer, "minescan"),
+        "metal_mines": partial(datamapwales.fetch_layer, "metal_mines"),
+        "wikidata": wikidata.fetch_wikidata,
+    }
+    targets = fetchers if source == "all" else {source: fetchers[source]}
+    for name, fetch in targets.items():
+        path = fetch(force=force)
+        console.print(f"[green]{name}[/green] -> {path}")
+
+
+@app.command()
+def normalize(source: str = typer.Option("all", help="source id or 'all'"), force: bool = False):
+    """Convert raw payloads to typed parquet tables."""
+    from geocymru.normalize import sites
+
+    if source == "all":
+        counts = sites.normalize_all(force=force)
+        for name, count in counts.items():
+            console.print(f"[green]{name}[/green]: {count} records")
+    else:
+        path = sites.normalize_source(source, force=force)
+        console.print(f"[green]{source}[/green] -> {path}")
+
+
+@app.command()
+def geology(force: bool = False):
+    """Fetch and normalise the BGS 625k geology layers."""
+    from geocymru.normalize.geology import normalize_geology
+
+    counts = normalize_geology(force=force)
+    for name, count in counts.items():
+        console.print(f"[green]{name}[/green]: {count} features")
+
+
+@app.command()
+def infer():
+    """Build access, depth, mineral-system, surface and district inference."""
+    from geocymru.infer.build import build_inference
+
+    console.print(build_inference())
+
+
+@app.command()
+def lidar(force: bool = False):
+    """Download the 3.6 GB Welsh 1 m LiDAR DTM."""
+    from geocymru.terrain.lidar import download_dtm
+
+    console.print(f"[green]lidar[/green] -> {download_dtm(force=force)}")
+
+
+@app.command()
+def terrain():
+    """Sample elevation, slope, relief and TPI from the Welsh 1 m LiDAR DTM."""
+    from geocymru.terrain.build import build_terrain
+
+    frame = build_terrain()
+    console.print(f"[green]terrain[/green]: {frame.height} sites")
+
+
+@app.command()
+def nmrw(force: bool = False):
+    """Fetch NMRW heritage assets filtered to mining and quarrying."""
+    from geocymru.ingest.nmrw import normalize_nmrw
+
+    console.print(f"[green]nmrw[/green]: {normalize_nmrw(force=force)} records")
+
+
+@app.command()
+def designations(force: bool = False):
+    """Fetch and normalise GCR and RIGS geosite designations."""
+    from geocymru.normalize.designations import normalize_designations
+
+    counts = normalize_designations(force=force)
+    for name, count in counts.items():
+        console.print(f"[green]{name}[/green]: {count} features")
+
+
+@app.command()
+def resolve():
+    """Deduplicate source records into sites."""
+    from geocymru.normalize.entity_resolution import resolve as run
+
+    sites, links = run()
+    console.print(f"sites: {sites.height}, source links: {links.height}")
+
+
+@app.command()
+def build():
+    """Build the DuckDB warehouse."""
+    from geocymru.warehouse.build import build as run
+
+    console.print(f"[green]warehouse[/green] -> {run()}")
+
+
+@app.command()
+def tiles():
+    """Build PMTiles (requires Docker)."""
+    from geocymru.tiles.build import build_tiles
+
+    console.print(f"[green]tiles[/green] -> {build_tiles()}")
+
+
+@app.command()
+def publish():
+    """Write the static data contract to web/public/data."""
+    from geocymru.publish.publish import publish as run
+
+    console.print(run())
+
+
+@app.command()
+def validate():
+    """Run publication, provenance, geometry and drift checks."""
+    from geocymru.validate.checks import run_all
+
+    errors = run_all()
+    if errors:
+        for error in errors:
+            console.print(f"[red]FAIL[/red] {error}")
+        raise typer.Exit(code=1)
+    console.print("[green]all checks passed[/green]")
+
+
+@app.command()
+def mcp(transport: str = typer.Option("stdio", help="stdio or sse")):
+    """Run the MCP server over the local warehouse."""
+    from geocymru.mcp.server import main
+
+    main(transport=transport)

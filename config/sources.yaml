@@ -1,0 +1,233 @@
+# Source registry. `lane` controls what may be published:
+#   open               - raw or derived data may be published
+#   open_sharealike    - may be published only in a separate ODbL collection
+#   derived_display    - only our derived display may be published; never raw
+#   citation           - individual facts may be quoted with attribution; never a
+#                        bulk extract, dataset copy or table republication
+#   no_publication     - may be read manually, but never ingested or published
+# `ingest_allowed` is separate from `publication_allowed` on purpose.
+
+sources:
+  minescan:
+    name: MINESCAN
+    publisher: Natural Resources Wales
+    lane: open
+    ingest_allowed: true
+    publication_allowed: true
+    required: true
+    capabilities: [mine_sites, historical_sites]
+    type_name: geonode:nrw_minescan
+    url: https://datamap.gov.wales/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typename=geonode:nrw_minescan&outputFormat=json
+    attribution: Natural Resources Wales / Welsh Government
+    licence: OGL-3.0
+    licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    notes: >
+      Point data of metalliferous and non-metalliferous mine sites in Wales.
+      1,393 records including named workings, supplementary mine lists, unnamed
+      workings and unworked mineralisation. Fields include NGR, broad geology
+      and metals worked.
+    last_verified: 2026-11-28
+
+  metal_mines:
+    name: Metal Mines
+    publisher: Natural Resources Wales
+    lane: open
+    ingest_allowed: true
+    publication_allowed: true
+    required: true
+    capabilities: [mine_sites, historical_sites, operating_dates]
+    type_name: geonode:nrw_metal_mines
+    url: https://datamap.gov.wales/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typename=geonode:nrw_metal_mines&outputFormat=json
+    attribution: Natural Resources Wales
+    licence: OGL-3.0
+    licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    notes: >
+      1,470 disused metal mine centre points with ore, operated dates, district
+      and mining area.
+    last_verified: 2026-11-28
+
+  nmrw:
+    name: National Monuments Record of Wales — heritage assets
+    publisher: Royal Commission on the Ancient and Historical Monuments of Wales
+    lane: open
+    ingest_allowed: true
+    publication_allowed: true
+    required: false
+    capabilities: [surface_features, working_types, period, evidence]
+    type_name: geonode:rcahmw_nmrw_terrestrialsites_rcahmw_bng
+    url: https://datamap.gov.wales/geoserver/ows
+    attribution: RCAHMW / Coflein
+    licence: OGL-3.0
+    licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    notes: >
+      Filtered with CQL to 10,368 mining and quarrying records out of 112,894.
+      Record types include MINE, QUARRY, COAL, SLATE, LEVEL, ADIT, SHAFT,
+      SPOIL, HEAP, INCLINE, LEAT, TRAM, ENGINE, WATER WHEEL, HUSH.
+    last_verified: 2026-11-28
+
+  wikidata:
+    name: Wikidata
+    publisher: Wikimedia Foundation
+    lane: open
+    ingest_allowed: true
+    publication_allowed: true
+    required: true
+    capabilities: [notable_sites, aliases, wikipedia_links, designations]
+    url: https://query.wikidata.org/sparql
+    attribution: Wikidata contributors, CC0
+    licence: CC0-1.0
+    licence_url: https://creativecommons.org/publicdomain/zero/1.0/
+    notes: >
+      Items located in Wales (P131* Q25) that are mines, quarries, coal mines or
+      slate quarries, with coordinates. Used for notable-site enrichment and
+      aliases; never used to fill a gap with an unsourced claim.
+    last_verified: 2026-11-28
+
+  lidar_wales:
+    name: Welsh Government LiDAR
+    publisher: Welsh Government
+    lane: open
+    ingest_allowed: true
+    publication_allowed: true
+    required: false
+    capabilities: [terrain, elevation, hillshade, landform]
+    url: https://dmwproductionblob.blob.core.windows.net/cogs/lidar/wales_dtm_16bit_cog.tif
+    attribution: Welsh Government LiDAR
+    licence: OGL-3.0
+    licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    notes: >
+      1 m DTM COG for Wales, 3,601,904,014 bytes, EPSG:27700, nodata -9999.
+      Used for per-site elevation, slope, relief, TPI and landform classification.
+    last_verified: 2026-11-28
+
+  bgs_625k:
+    name: BGS Geology 1:625,000
+    publisher: British Geological Survey
+    lane: open
+    ingest_allowed: true
+    publication_allowed: true
+    required: false
+    capabilities: [bedrock, superficial, faults]
+    url: https://ogc.bgs.ac.uk/digmap625k_gsml_insp_gs/wfs
+    attribution: Contains British Geological Survey materials © UKRI
+    licence: OGL-3.0
+    licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    notes: >
+      Bedrock lithostratigraphy, bedrock age and mapped faults as vector
+      GeoJSON. Supplied in British National Grid; reproject to WGS84.
+    last_verified: 2026-11-28
+
+  gcr:
+    name: Geological Conservation Review Sites
+    publisher: Natural Resources Wales / JNCC
+    lane: open
+    ingest_allowed: true
+    publication_allowed: true
+    required: false
+    capabilities: [geosites]
+    type_name: inspire-nrw:NRW_GCR_SITES
+    url: https://datamap.gov.wales/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typename=inspire-nrw:NRW_GCR_SITES&outputFormat=json
+    attribution: Natural Resources Wales / JNCC
+    licence: OGL-3.0
+    licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    notes: 474 GCR site boundaries in Wales.
+    last_verified: 2026-11-28
+
+  rigs:
+    name: Regionally Important Geodiversity Sites
+    publisher: Natural Resources Wales
+    lane: open
+    ingest_allowed: true
+    publication_allowed: true
+    required: false
+    capabilities: [geosites]
+    type_name: inspire-nrw:NRW_RIG_SITES
+    url: https://datamap.gov.wales/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typename=inspire-nrw:NRW_RIG_SITES&outputFormat=json
+    attribution: Natural Resources Wales
+    licence: OGL-3.0
+    licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    notes: 840 non-statutory geodiversity sites.
+    last_verified: 2026-11-28
+
+  osm:
+    name: OpenStreetMap
+    publisher: OpenStreetMap contributors
+    lane: open_sharealike
+    ingest_allowed: true
+    publication_allowed: true
+    required: false
+    capabilities: [quarries, adits, shafts, all_features]
+    url: https://overpass-api.de/api/interpreter
+    attribution: © OpenStreetMap contributors
+    licence: ODbL-1.0
+    licence_url: https://opendatacommons.org/licenses/odbl/1-0/
+    notes: >
+      Quarries, shafts, adits and workings. Published only under data/osm/ with
+      an ODbL notice and never merged into the open site register.
+    last_verified: 2026-11-28
+
+  wikipedia:
+    name: Wikipedia
+    publisher: Wikimedia Foundation
+    lane: derived_display
+    ingest_allowed: true
+    publication_allowed: true
+    required: false
+    capabilities: [descriptions]
+    url: https://en.wikipedia.org/w/api.php
+    attribution: Wikipedia contributors, CC BY-SA 4.0
+    licence: CC-BY-SA-4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+    notes: Curated article list only. Extract of at most 500 characters plus a link.
+    last_verified: 2026-11-28
+
+  coal_tips:
+    name: Disused Coal Tips in Wales
+    publisher: Welsh Government
+    lane: citation
+    ingest_allowed: false
+    publication_allowed: false
+    required: false
+    capabilities: [coal_tips]
+    type_name: geonode:disused_coal_tips_in_wales_public
+    url: https://www.gov.wales/find-disused-coal-tips
+    attribution: Welsh Government
+    licence: restricted
+    licence_url: ""
+    notes: >
+      Personal viewing only; the publisher states no commercial use and no
+      research use. Link out to the official viewer. Do not ingest geometry,
+      attributes or a bulk extract.
+    last_verified: 2026-11-28
+
+  mindat:
+    name: Mindat
+    publisher: Hudson Institute of Mineralogy
+    lane: citation
+    ingest_allowed: false
+    publication_allowed: false
+    required: false
+    capabilities: [mineral_localities]
+    url: https://www.mindat.org/
+    attribution: Mindat.org
+    licence: all-rights-reserved
+    licence_url: https://www.mindat.org/terms.php
+    notes: >
+      Link-out per site only. The terms forbid bulk extraction, archiving or
+      copying data into another product. Any bulk use needs written permission.
+    last_verified: 2026-11-28
+
+  bgs_premium:
+    name: BGS premium products (1:50k geology, BritPits, Mineral Resources)
+    publisher: British Geological Survey
+    lane: no_publication
+    ingest_allowed: false
+    publication_allowed: false
+    required: false
+    capabilities: [high_resolution_geology, authoritative_workings]
+    url: https://www.bgs.ac.uk/datasets/bgs-mineral-resources/
+    attribution: British Geological Survey
+    licence: commercial
+    licence_url: ""
+    notes: Out of scope. Would need a paid licence with redistribution terms.
+    last_verified: 2026-11-28

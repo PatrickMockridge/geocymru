@@ -1,0 +1,27 @@
+# Generated data and caches
+data/
+reports/
+.cache/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+.pyright/
+
+# Web
+web/node_modules/
+*.tsbuildinfo
+web/dist/
+web/.vite/
+web/public/data/
+
+# Docs
+book/
+
+# OS
+.DS_Store

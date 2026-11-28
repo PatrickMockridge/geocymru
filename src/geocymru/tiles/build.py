@@ -1,0 +1,226 @@
+"""Build PMTiles with tippecanoe in Docker."""
+
+from __future__ import annotations
+
+import shutil
+import subprocess
+from pathlib import Path
+
+import orjson
+import polars as pl
+from shapely import wkt
+from shapely.geometry import mapping
+
+from geocymru.normalize.vocabulary import commodity_key
+from geocymru.settings import NORMALIZED_DIR, TILES_DIR, ensure_dirs
+
+# klokantech/tippecanoe is the public image that is actually pullable here.
+# It is tippecanoe v1.24, which writes mbtiles; pmtiles is then converted in
+# Python with the `pmtiles` package.
+TIPPECANOE_IMAGE = "klokantech/tippecanoe:latest"
+
+
+def _sites_geojson(source: Path, dest: Path) -> int:
+    frame = pl.read_parquet(source).filter(pl.col("is_published"))
+    inference = {
+        row["site_id"]: row
+        for row in pl.read_parquet(NORMALIZED_DIR / "site_inference.parquet").to_dicts()
+    }
+    terrain = {
+        row["site_id"]: row
+        for row in pl.read_parquet(NORMALIZED_DIR / "site_terrain.parquet").to_dicts()
+    }
+    commodity_rows: dict[str, list[str]] = {}
+    for row in pl.read_parquet(NORMALIZED_DIR / "site_commodities.parquet").to_dicts():
+        commodity_rows.setdefault(row["site_id"], []).append(row["commodity"])
+    features = []
+    for row in frame.to_dicts():
+        inferred = inference.get(row["site_id"], {})
+        ground = terrain.get(row["site_id"], {})
+        all_commodities = sorted(set(commodity_rows.get(row["site_id"], [])))
+        geometry = None
+        if row.get("geom_wkt"):
+            geometry = mapping(wkt.loads(row["geom_wkt"]))
+        elif row.get("lon") is not None and row.get("lat") is not None:
+            geometry = {"type": "Point", "coordinates": [row["lon"], row["lat"]]}
+        if geometry is None:
+            continue
+        features.append(
+            {
+                "type": "Feature",
+                "geometry": geometry,
+                "properties": {
+                    "site_id": row["site_id"],
+                    "name": row["canonical_name"],
+                    "site_type": row["site_type"],
+                    "status": row["status"],
+                    "aliases": ";".join(row.get("aliases") or []),
+                    "commodities": ",".join(row.get("commodities") or []),
+                    "commodities_all": ",".join(all_commodities),
+                    "commodities_key": commodity_key(all_commodities),
+                    "region": row["region"],
+                    "county": row["county"],
+                    "geology": row["geology_raw"],
+                    "geology_code": row["geology_code"],
+                    "first_year": row["first_year"] or 0,
+                    "last_year": row["last_year"] or 0,
+                    "p_start": row["first_year"] or 0,
+                    "p_end": row["last_year"] or 9999,
+                    "n_sources": row["n_sources"],
+                    "confidence": row["confidence"],
+                    "district_id": inferred.get("district_id") or "",
+                    "access_type": inferred.get("access_type") or "",
+                    "depth_class": inferred.get("depth_class") or "",
+                    "style_id": inferred.get("style_id") or "",
+                    "landform": inferred.get("landform") or "",
+                    "surface_expression": inferred.get("surface_expression") or "",
+                    "host_period": inferred.get("host_period") or "",
+                    "commodities_inferred": ";".join(inferred.get("commodities_inferred") or []),
+                    "elevation_m": ground.get("elevation_m"),
+                    "slope_deg": ground.get("slope_deg"),
+                },
+            }
+        )
+    dest.write_bytes(orjson.dumps({"type": "FeatureCollection", "features": features}))
+    return len(features)
+
+
+def _heritage_geojson(source: Path, dest: Path) -> int:
+    from geocymru.geo import to_lonlat
+    from geocymru.infer.heritage import _feature_types
+
+    frame = pl.read_parquet(source)
+    features = []
+    for row in frame.to_dicts():
+        east, north = row.get("easting"), row.get("northing")
+        if east is None or north is None:
+            continue
+        lon, lat = to_lonlat(float(east), float(north))
+        types = _feature_types(row.get("site_type") or "")
+        features.append(
+            {
+                "type": "Feature",
+                "geometry": {"type": "Point", "coordinates": [lon, lat]},
+                "properties": {
+                    "feature_type": types[0] if types else "other",
+                    "name": row.get("name") or "",
+                    "site_type": row.get("site_type") or "",
+                    "period": row.get("period") or "",
+                    "evidence": row.get("evidence") or "",
+                    "url": row.get("url") or "",
+                },
+            }
+        )
+    dest.write_bytes(orjson.dumps({"type": "FeatureCollection", "features": features}))
+    return len(features)
+
+
+def _to_pmtiles(
+    geojson: Path,
+    layer: str,
+    output: Path,
+    *,
+    min_zoom: int,
+    max_zoom: int,
+    polygon: bool = False,
+) -> Path:
+    mbtiles = output.with_suffix(".mbtiles")
+    mbtiles.unlink(missing_ok=True)
+    output.unlink(missing_ok=True)
+    command = [
+        "docker", "run", "--rm",
+        "-v", f"{TILES_DIR}:/data",
+        TIPPECANOE_IMAGE,
+        "tippecanoe",
+        "-f",
+        "-o", f"/data/{mbtiles.name}",
+        f"-Z{min_zoom}", f"-z{max_zoom}",
+        "-l", layer,
+        # Tippecanoe thins points below the base zoom by default; keep them all.
+        "--drop-rate=0",
+        "--no-feature-limit",
+        "--no-tile-size-limit",
+    ]
+    if polygon:
+        command.append("--simplification=4")
+    command.append(f"/data/{geojson.name}")
+    result = subprocess.run(command, capture_output=True, text=True)
+    if result.returncode != 0:
+        raise RuntimeError(f"tippecanoe failed for {layer}: {result.stderr[-2000:]}")
+
+    from pmtiles.convert import mbtiles_to_pmtiles
+
+    mbtiles_to_pmtiles(str(mbtiles), str(output), max_zoom)
+    mbtiles.unlink(missing_ok=True)
+    return output
+
+
+def build_tiles() -> dict[str, Path]:
+    ensure_dirs()
+    if shutil.which("docker") is None:
+        raise RuntimeError("docker is required to build PMTiles")
+
+    outputs: dict[str, Path] = {}
+
+    sites_source = NORMALIZED_DIR / "sites.parquet"
+    if not sites_source.exists():
+        raise FileNotFoundError("run `geocymru resolve` before `geocymru tiles`")
+    sites_geojson = TILES_DIR / "sites.geojson"
+    _sites_geojson(sites_source, sites_geojson)
+    outputs["sites"] = _to_pmtiles(
+        sites_geojson, "sites", TILES_DIR / "sites.pmtiles", min_zoom=0, max_zoom=14
+    )
+
+    geology_layers = {
+        "bedrock": (4, 12, True),
+        "superficial": (4, 12, True),
+        "faults": (4, 12, False),
+    }
+    for name, (min_zoom, max_zoom, polygon) in geology_layers.items():
+        source = NORMALIZED_DIR / f"geology_{name}.geojson"
+        if not source.exists():
+            continue
+        local = TILES_DIR / f"{name}.geojson"
+        shutil.copy2(source, local)
+        outputs[name] = _to_pmtiles(
+            local,
+            name,
+            TILES_DIR / f"geology_{name}.pmtiles",
+            min_zoom=min_zoom,
+            max_zoom=max_zoom,
+            polygon=polygon,
+        )
+
+    for kind in ("gcr", "rigs"):
+        source = NORMALIZED_DIR / f"designations_{kind}.geojson"
+        if not source.exists():
+            continue
+        local = TILES_DIR / f"designations_{kind}.geojson"
+        shutil.copy2(source, local)
+        outputs[kind] = _to_pmtiles(
+            local,
+            kind,
+            TILES_DIR / f"designations_{kind}.pmtiles",
+            min_zoom=5,
+            max_zoom=12,
+            polygon=True,
+        )
+
+    heritage_source = NORMALIZED_DIR / "src_nmrw.parquet"
+    if heritage_source.exists():
+        heritage = TILES_DIR / "heritage.geojson"
+        _heritage_geojson(heritage_source, heritage)
+        outputs["heritage"] = _to_pmtiles(
+            heritage, "heritage", TILES_DIR / "heritage.pmtiles", min_zoom=6, max_zoom=14
+        )
+
+    district_source = NORMALIZED_DIR / "districts.geojson"
+    if district_source.exists():
+        local = TILES_DIR / "districts.geojson"
+        shutil.copy2(district_source, local)
+        outputs["districts"] = _to_pmtiles(
+            local, "districts", TILES_DIR / "districts.pmtiles",
+            min_zoom=4, max_zoom=11, polygon=True,
+        )
+
+    return outputs

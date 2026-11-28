@@ -1,0 +1,124 @@
+# Map layers. `pmtiles` paths are relative to web/public/data and data/.
+layers:
+  - id: sites
+    title: Mine, quarry and working sites
+    kind: vector
+    pmtiles: tiles/sites.pmtiles
+    source_layer: sites
+    min_zoom: 0
+    max_zoom: 14
+    colour: "#b45309"
+    default: true
+    licence: OGL-3.0
+    attribution: Natural Resources Wales, British Geological Survey, Wikidata contributors
+    description: >
+      Deduplicated mine and quarry sites from MINESCAN, NRW Metal Mines and
+      Wikidata. Use n_sources and confidence to judge corroboration.
+
+  - id: bedrock
+    title: Bedrock geology (BGS 1:625k)
+    kind: fill
+    pmtiles: tiles/geology_bedrock.pmtiles
+    source_layer: bedrock
+    min_zoom: 4
+    max_zoom: 12
+    default: true
+    licence: OGL-3.0
+    attribution: Contains British Geological Survey materials © UKRI
+    description: >
+      Bedrock lithostratigraphy, age, lithology and depositional environment.
+      Click a polygon for its BGS attributes.
+
+  - id: superficial
+    title: Superficial deposits (BGS 1:625k)
+    kind: fill
+    pmtiles: tiles/geology_superficial.pmtiles
+    source_layer: superficial
+    min_zoom: 4
+    max_zoom: 12
+    default: false
+    licence: OGL-3.0
+    attribution: Contains British Geological Survey materials © UKRI
+    description: Till, alluvium and other Quaternary deposits.
+
+  - id: faults
+    title: Faults
+    kind: line
+    pmtiles: tiles/geology_faults.pmtiles
+    source_layer: faults
+    min_zoom: 4
+    max_zoom: 12
+    default: true
+    licence: OGL-3.0
+    attribution: Contains British Geological Survey materials © UKRI
+    description: Mapped fault lines at 1:625,000.
+
+  - id: gcr
+    title: Geological Conservation Review sites
+    kind: fill
+    pmtiles: tiles/designations_gcr.pmtiles
+    source_layer: gcr
+    min_zoom: 5
+    max_zoom: 12
+    default: false
+    colour: "#1d4ed8"
+    licence: OGL-3.0
+    attribution: Natural Resources Wales / JNCC
+    description: >
+      Statutory geosites selected for their geological importance, with their
+      GCR block.
+
+  - id: rigs
+    title: Regionally Important Geodiversity Sites
+    kind: fill
+    pmtiles: tiles/designations_rigs.pmtiles
+    source_layer: rigs
+    min_zoom: 5
+    max_zoom: 12
+    default: false
+    colour: "#7e22ce"
+    licence: OGL-3.0
+    attribution: Natural Resources Wales
+    description: Non-statutory local geodiversity sites.
+
+  - id: districts
+    title: Mining districts (approximate)
+    kind: fill
+    pmtiles: tiles/districts.pmtiles
+    source_layer: districts
+    min_zoom: 4
+    max_zoom: 11
+    default: false
+    colour: "#a16207"
+    licence: OGL-3.0
+    attribution: geocymru curated districts; GCR v36 and BGS
+    description: >
+      Approximate orefield and coalfield areas used for regional interpretation.
+      Click a district for its measured profile and inferred model.
+
+  - id: heritage
+    title: Recorded mine and quarry features
+    kind: vector
+    pmtiles: tiles/heritage.pmtiles
+    source_layer: heritage
+    min_zoom: 6
+    max_zoom: 14
+    default: false
+    licence: OGL-3.0
+    attribution: RCAHMW / Coflein
+    description: >
+      NMRW records of adits, shafts, levels, spoil, leats, inclines and other
+      mining features. Earthwork evidence is the strongest surface signal.
+
+  - id: hillshade
+    title: Terrain hillshade
+    kind: raster
+    path: hillshade_tiles
+    min_zoom: 6
+    max_zoom: 11
+    default: false
+    licence: OGL-3.0
+    attribution: Welsh Government LiDAR
+    description: >
+      Regional hillshade from the 1 m Welsh LiDAR DTM at 50 m output resolution.
+      A backdrop for the terrain and surface-expression analysis.

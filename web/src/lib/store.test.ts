@@ -1,0 +1,92 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { COMMODITY_UNIVERSE, SITE_TYPE_UNIVERSE } from './filters';
+import { useMapStore } from '../store';
+
+function reset() {
+  useMapStore.setState(useMapStore.getInitialState(), true);
+}
+
+describe('filter store', () => {
+  beforeEach(reset);
+
+  it('starts with all types and commodities selected', () => {
+    const state = useMapStore.getState();
+    expect(state.filters.types.slice().sort()).toEqual(SITE_TYPE_UNIVERSE.slice().sort());
+    expect(state.filters.commodities.slice().sort()).toEqual(
+      COMMODITY_UNIVERSE.slice().sort(),
+    );
+    expect(state.filters.minSources).toBe(1);
+  });
+
+  it('None selects the empty set and All restores the universe', () => {
+    useMapStore.getState().noTypes();
+    expect(useMapStore.getState().filters.types).toEqual([]);
+    useMapStore.getState().allTypes();
+    expect(useMapStore.getState().filters.types.slice().sort()).toEqual(
+      SITE_TYPE_UNIVERSE.slice().sort(),
+    );
+
+    useMapStore.getState().noCommodities();
+    expect(useMapStore.getState().filters.commodities).toEqual([]);
+    useMapStore.getState().allCommodities();
+    expect(useMapStore.getState().filters.commodities.slice().sort()).toEqual(
+      COMMODITY_UNIVERSE.slice().sort(),
+    );
+  });
+
+  it('toggling twice is the identity', () => {
+    const before = useMapStore.getState().filters.types.slice().sort();
+    useMapStore.getState().toggleType('quarry');
+    useMapStore.getState().toggleType('quarry');
+    expect(useMapStore.getState().filters.types.slice().sort()).toEqual(before);
+  });
+
+  it('resetFilters restores all filters but leaves layers alone', () => {
+    useMapStore.getState().noTypes();
+    useMapStore.getState().noCommodities();
+    useMapStore.getState().setMinSources(3);
+    useMapStore.getState().setLayer('sites', false);
+    useMapStore.getState().resetFilters();
+    const state = useMapStore.getState();
+    expect(state.filters.types.slice().sort()).toEqual(SITE_TYPE_UNIVERSE.slice().sort());
+    expect(state.filters.commodities.slice().sort()).toEqual(
+      COMMODITY_UNIVERSE.slice().sort(),
+    );
+    expect(state.filters.minSources).toBe(1);
+    expect(state.layerVisibility.sites).toBe(false);
+  });
+
+  it('layer defaults preserve explicit overrides when applied twice', () => {
+    const layers = [
+      { id: 'sites', default: true },
+      { id: 'bedrock', default: true },
+      { id: 'superficial', default: false },
+    ];
+    useMapStore.getState().setLayerDefaults(layers);
+    expect(useMapStore.getState().layerVisibility).toEqual({
+      sites: true,
+      bedrock: true,
+      superficial: false,
+    });
+    useMapStore.getState().toggleLayer('sites');
+    expect(useMapStore.getState().layerVisibility.sites).toBe(false);
+    useMapStore.getState().setLayerDefaults(layers);
+    expect(useMapStore.getState().layerVisibility.sites).toBe(false);
+  });
+
+  it('All/None layers set every known layer', () => {
+    useMapStore.getState().setLayerDefaults([
+      { id: 'sites', default: true },
+      { id: 'bedrock', default: false },
+    ]);
+    useMapStore.getState().allLayers();
+    expect(useMapStore.getState().layerVisibility).toEqual({ sites: true, bedrock: true });
+    useMapStore.getState().noLayers();
+    expect(useMapStore.getState().layerVisibility).toEqual({ sites: false, bedrock: false });
+  });
+
+  it('toggling an unknown layer is safe', () => {
+    useMapStore.getState().toggleLayer('does-not-exist');
+    expect(useMapStore.getState().layerVisibility['does-not-exist']).toBe(true);
+  });
+});

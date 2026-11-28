@@ -1,0 +1,26 @@
+# Drift guard. A deliberate source refresh must update these values.
+# `exact: true` fails on any change; otherwise `tolerance` is a fraction.
+counts:
+  minescan:
+    records: 1393
+    exact: true
+  metal_mines:
+    records: 1470
+    exact: true
+  wikidata:
+    records: 1055
+    exact: false
+    tolerance: 0.05
+  nmrw:
+    records: 10607
+    exact: false
+    tolerance: 0.05
+
+# GCR and RIGS are designation layers and are added in Phase 2. Until then they
+# are not part of the counts gate.
+#  gcr:
+#    records: 474
+#    exact: true
+#  rigs:
+#    records: 840
+#    exact: true

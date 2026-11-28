@@ -1,0 +1,39 @@
+"""Paths and constants for geocymru."""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+CONFIG_DIR = ROOT / "config"
+REFERENCE_DIR = ROOT / "reference"
+DATA_DIR = ROOT / "data"
+RAW_DIR = DATA_DIR / "raw"
+NORMALIZED_DIR = DATA_DIR / "normalized"
+WAREHOUSE_DIR = DATA_DIR / "warehouse"
+TILES_DIR = DATA_DIR / "tiles"
+REPORTS_DIR = ROOT / "reports"
+CACHE_DIR = ROOT / ".cache"
+WEB_DATA_DIR = ROOT / "web" / "public" / "data"
+
+USER_AGENT = os.environ.get(
+    "GEOCYMRU_USER_AGENT",
+    "geocymru/0.1 (+https://github.com/PatrickMockridge/geocymru; open geodata research)",
+)
+
+# Wales bounding box in WGS84, with a 5 km guard applied in validation.
+WALES_BBOX = (-5.5, 51.3, -2.6, 53.5)
+
+
+def ensure_dirs() -> None:
+    for path in (
+        RAW_DIR,
+        NORMALIZED_DIR,
+        WAREHOUSE_DIR,
+        TILES_DIR,
+        REPORTS_DIR,
+        CACHE_DIR,
+        WEB_DATA_DIR,
+    ):
+        path.mkdir(parents=True, exist_ok=True)

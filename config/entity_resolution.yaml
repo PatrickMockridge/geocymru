@@ -1,0 +1,24 @@
+weights:
+  name: 0.55
+  proximity: 0.20
+  site_type: 0.15
+  commodity: 0.10
+
+thresholds:
+  auto_merge: 0.86
+  review: 0.72
+
+distance_m:
+  point_to_point: 250
+  point_to_polygon_centroid: 500
+  wikidata_relaxed: 1000
+  max_cluster_diameter: 300
+
+wikidata_relaxed_min_name_score: 0.90
+
+blocking:
+  cell_m: 1000
+  adjacent_cells: true
+  name_prefix_chars: 4
+
+canonical_priority: [metal_mines, minescan, wikidata]

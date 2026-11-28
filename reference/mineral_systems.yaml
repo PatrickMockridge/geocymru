@@ -1,0 +1,195 @@
+# Mineralisation styles used to interpret a site from its district, host rock and
+# commodities. Every entry is an interpretive model, not a site measurement.
+# Primary source: Bevins, Young, Mason, Manning & Symes (2010), Mineralization of
+# England and Wales, GCR Series No. 36, Wales chapter (JNCC).
+
+systems:
+  dolaucothi_stratabound_au_as:
+    name: Dolaucothi stratabound gold-arsenic mineralisation
+    commodities: [AU, AS]
+    host_periods: [Ordovician]
+    host_lithologies: [Mudstone, Siltstone, Pyritic]
+    depth_band: shallow_to_moderate
+    access_style: adit_or_opencast
+    surface_expression: hillside_opencast
+    citation: GCR v36 Wales, Dolaucothi Mine
+
+  central_wales_quartz_sulphide:
+    name: Central Wales polymetallic quartz-sulphide veins
+    commodities: [PB, ZN, AG, CU]
+    host_periods: [Ordovician, Silurian]
+    host_lithologies: [Mudstone, Siltstone, Sandstone]
+    depth_band: shallow_to_moderate
+    access_style: adit_drainage
+    surface_expression: valley_side_adit
+    citation: GCR v36 Wales; BGS Central Wales Orefield studies
+
+  dolgellau_mesothermal_gold:
+    name: Dolgellau mesothermal gold belt
+    commodities: [AU]
+    host_periods: [Cambrian, Ordovician]
+    host_lithologies: [Mudstone, Siltstone, Sandstone, Greenstone]
+    depth_band: shallow_to_moderate
+    access_style: adit_or_shaft
+    surface_expression: valley_side_adit
+    citation: GCR v36 Wales, Dolgellau Gold-belt theme
+
+  harlech_dome_polymetallic:
+    name: Harlech Dome polymetallic veins and stratabound mineralisation
+    commodities: [AU, CU, PB, ZN]
+    host_periods: [Cambrian, Ordovician]
+    host_lithologies: [Mudstone, Siltstone, Sandstone, Igneous]
+    depth_band: shallow_to_moderate
+    access_style: adit_or_shaft
+    surface_expression: valley_side_adit
+    citation: GCR v36 Wales
+
+  snowdonia_caradoc_veins:
+    name: Caradoc igneous-associated veins
+    commodities: [CU, PB, ZN]
+    host_periods: [Ordovician]
+    host_lithologies: [Igneous, Tuff, Lava]
+    depth_band: shallow
+    access_style: adit_or_opencast
+    surface_expression: hillside_opencast
+    citation: GCR v36 Wales, Caradoc igneous activity theme
+
+  anglesey_vms:
+    name: Parys Mountain volcanogenic massive sulphide
+    commodities: [CU, PB, ZN]
+    host_periods: [Ordovician]
+    host_lithologies: [Igneous, Shale, Tuff]
+    depth_band: shallow
+    access_style: opencast_or_shaft
+    surface_expression: opencast_bench
+    citation: GCR v36 Wales, Parys Mountain
+
+  coed_y_brenin_porphyry:
+    name: Coed y Brenin porphyry copper system
+    commodities: [CU]
+    host_periods: [Ordovician]
+    host_lithologies: [Igneous]
+    depth_band: shallow
+    access_style: adit_or_opencast
+    surface_expression: hillside_opencast
+    citation: GCR v36 Wales, Coed y Brenin
+
+  halkyn_minera_mvt:
+    name: Halkyn–Minera Mississippi Valley-type lead-zinc-fluorite
+    commodities: [PB, ZN, BA]
+    host_periods: [Carboniferous]
+    host_lithologies: [Limestone]
+    depth_band: moderate_to_deep
+    access_style: shaft
+    surface_expression: ridge_shaft_field
+    citation: GCR v36 Wales, NE Wales MVT theme
+
+  great_orme_cu_dolomite:
+    name: Great Orme copper-dolomite veins
+    commodities: [CU]
+    host_periods: [Carboniferous]
+    host_lithologies: [Limestone]
+    depth_band: shallow_to_moderate
+    access_style: opencast_or_shaft
+    surface_expression: hillside_opencast
+    citation: GCR v36 Wales, Great Orme
+
+  south_wales_coal_seam:
+    name: South Wales Coal Measures stratabound seams
+    commodities: [COAL, FE]
+    host_periods: [Carboniferous]
+    host_lithologies: [Coal Measures, Mudstone, Sandstone]
+    depth_band: shallow_to_deep
+    access_style: shaft_or_drift
+    surface_expression: spoil_mound
+    citation: BGS South Wales Coalfield memoirs
+
+  pembrokeshire_anthracite:
+    name: Pembrokeshire anthracite seams
+    commodities: [COAL]
+    host_periods: [Carboniferous]
+    host_lithologies: [Coal Measures, Mudstone, Sandstone]
+    depth_band: shallow_to_moderate
+    access_style: level_or_shaft
+    surface_expression: valley_side_adit
+    citation: BGS South Wales Coalfield memoirs
+
+  welsh_borderland_veins:
+    name: Welsh Borderland copper-lead-arsenic-barium veins
+    commodities: [CU, PB, AS, BA]
+    host_periods: [Precambrian, Cambrian, Ordovician]
+    host_lithologies: [Mudstone, Siltstone, Igneous]
+    depth_band: shallow
+    access_style: adit_or_opencast
+    surface_expression: hillside_opencast
+    citation: GCR v36 Wales, Dolyhir
+
+  llanharry_iron:
+    name: Llanharry iron ore
+    commodities: [FE]
+    host_periods: [Carboniferous]
+    host_lithologies: [Limestone]
+    depth_band: moderate
+    access_style: shaft_or_opencast
+    surface_expression: opencast_bench
+    citation: BGS mineral resources Wales
+
+  slate_quarry:
+    name: North Wales slate quarrying
+    commodities: [SLATE]
+    host_periods: [Cambrian, Ordovician]
+    host_lithologies: [Slate, Mudstone, Tuff]
+    depth_band: surface
+    access_style: quarry_bench
+    surface_expression: quarry_terrace
+    citation: UNESCO Slate Landscape of Northwest Wales
+
+  south_wales_limestone_quarry:
+    name: South Wales limestone quarrying
+    commodities: [STONE]
+    host_periods: [Carboniferous]
+    host_lithologies: [Limestone]
+    depth_band: surface
+    access_style: quarry_bench
+    surface_expression: quarry_terrace
+    citation: BGS mineral resources Wales
+
+  generic_metal_veins:
+    name: Undifferentiated metal veins
+    commodities: [PB, ZN, CU, AG, AU]
+    host_periods: []
+    host_lithologies: []
+    depth_band: unknown
+    access_style: unknown
+    surface_expression: unknown
+    citation: generic fallback
+
+  generic_quarry:
+    name: Quarry
+    commodities: [STONE, SLATE]
+    host_periods: []
+    host_lithologies: []
+    depth_band: surface
+    access_style: quarry_bench
+    surface_expression: quarry_terrace
+    citation: generic fallback
+
+  generic_coal:
+    name: Coal workings
+    commodities: [COAL]
+    host_periods: [Carboniferous]
+    host_lithologies: [Coal Measures]
+    depth_band: unknown
+    access_style: shaft_or_drift
+    surface_expression: spoil_mound
+    citation: generic fallback
+
+  unknown:
+    name: Unclassified
+    commodities: []
+    host_periods: []
+    host_lithologies: []
+    depth_band: unknown
+    access_style: unknown
+    surface_expression: unknown
+    citation: none

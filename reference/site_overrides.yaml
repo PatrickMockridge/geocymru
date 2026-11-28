@@ -1,0 +1,11 @@
+# Human decisions that win over automatic entity resolution.
+# Each entry keys on stable source record ids, e.g. "minescan:M1".
+# Supported actions:
+#   merge:   [record ids]        -> one site, named after `name`
+#   split:   [record ids]        -> force these records apart
+#   rename:  record id + name    -> canonical name override
+#   suppress: [record ids]       -> exclude from the published register
+#
+# Keep this file small and justify every entry in `note`.
+
+overrides: []

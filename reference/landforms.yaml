@@ -1,0 +1,8 @@
+# Landform decision thresholds. TPI is the site elevation minus the mean
+# elevation of the surrounding 100 m window, in metres.
+ridge_tpi: 5.0
+spur_tpi: 2.0
+lower_slope_tpi: -2.0
+valley_tpi: -5.0
+slope_flat_deg: 3.0
+pit_roughness: 6.0

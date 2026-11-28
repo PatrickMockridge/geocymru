@@ -1,0 +1,22 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [274300, 266100] },
+      "properties": {
+        "no_": "M1",
+        "type": "Named Workings",
+        "minesite_n": "Abbey Consols",
+        "minesite_a": "Florida",
+        "region": "Central Wales",
+        "ngr": "SN743661",
+        "geology": "L. Pal. Sed.",
+        "metals_sol": "Pb, Zn, Ag",
+        "grid_ref": "274300 266100",
+        "x_coord": 274300,
+        "y_coord": 266100
+      }
+    }
+  ]
+}

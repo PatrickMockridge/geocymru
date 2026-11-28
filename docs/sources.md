@@ -1,0 +1,54 @@
+# Sources and licences
+
+All sources were checked live on 2026-11-28. Counts are the first-build values
+recorded in `config/expected_counts.yaml`.
+
+| Source | Dataset | Records | Licence | Lane |
+|---|---|---|---|---|
+| Natural Resources Wales | MINESCAN mine sites | 1,393 | OGL 3.0 | open |
+| Natural Resources Wales | Metal Mines | 1,470 | OGL 3.0 | open |
+| Wikidata | Welsh mines and quarries | 1,055 | CC0 1.0 | open |
+| Wikidata | P1056/P186 products | 1,043 items | CC0 1.0 | open |
+| RCAHMW / Coflein | NMRW mining and quarrying features | 10,607 | OGL 3.0 | open |
+| Welsh Government | 1 m LiDAR DTM | 3.6 GB | OGL 3.0 | open |
+| British Geological Survey | Geology 1:625k bedrock | 52 (Wales) | OGL 3.0 | open |
+| British Geological Survey | Geology 1:625k superficial | 8 (Wales) | OGL 3.0 | open |
+| British Geological Survey | Mapped faults | 490 (Wales) | OGL 3.0 | open |
+| Natural Resources Wales / JNCC | GCR site boundaries | 474 | OGL 3.0 | open |
+| Natural Resources Wales | RIGS | 840 | OGL 3.0 | open |
+| Office for National Statistics | Wales country boundary | 1 | OGL 3.0 | open |
+| OpenStreetMap | Quarries, shafts, adits | not yet ingested | ODbL 1.0 | open_sharealike |
+
+## Endpoints
+
+- DataMapWales WFS:
+  `https://datamap.gov.wales/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typename=<TYPE>&outputFormat=json`
+- BGS 625k feature service:
+  `https://services3.arcgis.com/7bJVHfju2RXdGZa4/arcgis/rest/services/BGS_625k_geology/FeatureServer`
+- Wikidata SPARQL: `https://query.wikidata.org/sparql`
+- Wikidata products: `https://www.wikidata.org/w/api.php?action=wbgetentities` (P1056/P186, batches of 50)
+- NMRW heritage WFS: `https://datamap.gov.wales/geoserver/ows` with `CQL_FILTER` on `site_type`
+- Welsh LiDAR DTM:
+  `https://dmwproductionblob.blob.core.windows.net/cogs/lidar/wales_dtm_16bit_cog.tif` (3,601,904,014 bytes)
+- ONS boundary:
+  `https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Countries_December_2024_Boundaries_UK_BGC/FeatureServer/0`
+
+## Excluded sources
+
+| Source | Reason |
+|---|---|
+| Disused Coal Tips in Wales | Publisher restricts to personal viewing; no research or commercial use. Link out to GOV.WALES. |
+| Mindat | Terms forbid bulk extraction or copying into another product. Link out per site. |
+| BGS Geology 1:50k | Premium. |
+| BGS BritPits | Premium; the open index is WMS-only and does not expose attributes. |
+| BGS Mineral Resources 1:50k | Premium, about £0.14/km². |
+| Coal Authority vector mine entries | Vector data is priced; only raster WMS is free. |
+
+## Attribution
+
+- BGS: `Contains British Geological Survey materials © UKRI 2026`
+- Natural Resources Wales: `Contains Natural Resources Wales data © Crown copyright and database right 2026`
+- Cadw (if used): `Designated Historic Asset GIS Data, Cadw, 2026, OGL`
+- ONS: `Contains OS data © Crown copyright and database right 2026`
+- Wikidata: `Wikidata contributors, CC0 1.0`
+- OSM: `© OpenStreetMap contributors, ODbL 1.0`

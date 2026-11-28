@@ -1,0 +1,106 @@
+"""Build the DuckDB warehouse from normalised parquet tables."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import duckdb
+import polars as pl
+
+from geocymru.settings import NORMALIZED_DIR, RAW_DIR, WAREHOUSE_DIR, ensure_dirs
+
+
+def _snapshot_rows() -> list[dict[str, object]]:
+    rows: list[dict[str, object]] = []
+    for meta_path in sorted(RAW_DIR.glob("**/*.meta.json")):
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        data_path = meta_path.with_suffix("")
+        rows.append(
+            {
+                "source_id": data_path.parent.name,
+                "file": str(data_path.relative_to(RAW_DIR)),
+                "url": meta.get("url", ""),
+                "fetched_at": meta.get("fetched_at", ""),
+                "bytes": meta.get("bytes", 0),
+                "sha256": meta.get("sha256", ""),
+                "content_type": meta.get("content_type", ""),
+            }
+        )
+    return rows
+
+
+def build() -> Path:
+    ensure_dirs()
+    db_path = WAREHOUSE_DIR / "geocymru.duckdb"
+    if db_path.exists():
+        db_path.unlink()
+    sites_path = NORMALIZED_DIR / "sites.parquet"
+    links_path = NORMALIZED_DIR / "site_sources.parquet"
+    if not sites_path.exists() or not links_path.exists():
+        raise FileNotFoundError("run `geocymru resolve` before `geocymru build`")
+
+    con = duckdb.connect(str(db_path))
+    con.execute(f"CREATE TABLE sites AS SELECT * FROM read_parquet('{sites_path}')")
+    con.execute(f"CREATE TABLE site_sources AS SELECT * FROM read_parquet('{links_path}')")
+    snapshots = pl.DataFrame(_snapshot_rows())
+    con.register("snapshot_frame", snapshots)
+    con.execute("CREATE TABLE source_snapshots AS SELECT * FROM snapshot_frame")
+    con.execute("CREATE INDEX sites_id_idx ON sites (site_id)")
+
+    optional = [
+        "site_commodities",
+        "site_geology",
+        "site_workings",
+        "site_surface",
+        "site_terrain",
+        "site_features",
+        "site_inference",
+        "site_districts",
+        "districts",
+        "district_profiles",
+    ]
+    loaded = []
+    for name in optional:
+        path = NORMALIZED_DIR / f"{name}.parquet"
+        if path.exists():
+            con.execute(f"CREATE TABLE {name} AS SELECT * FROM read_parquet('{path}')")
+            loaded.append(name)
+
+    if {"site_districts", "site_inference", "site_workings", "site_terrain"} <= set(loaded):
+        con.execute(
+            """CREATE VIEW v_site_inference AS
+               SELECT s.*,
+                      d.district_id,
+                      di.name AS district_name,
+                      i.access_type,
+                      i.depth_class,
+                      i.style_id,
+                      i.landform,
+                      i.surface_expression,
+                      i.host_period,
+                      i.host_lithology,
+                      i.host_system_match,
+                      i.commodities_stated,
+                      i.commodities_inferred,
+                      i.basis AS inference_basis,
+                      i.confidence AS inference_confidence,
+                      w.access_detail,
+                      w.depth_min_m,
+                      w.depth_max_m,
+                      w.model_ref,
+                      t.elevation_m,
+                      t.slope_deg,
+                      t.aspect_deg,
+                      t.relief_300m,
+                      t.tpi_100m,
+                      t.roughness
+               FROM sites s
+               LEFT JOIN site_districts d USING (site_id)
+               LEFT JOIN site_inference i USING (site_id)
+               LEFT JOIN site_workings w USING (site_id)
+               LEFT JOIN site_terrain t USING (site_id)
+               LEFT JOIN districts di ON di.district_id = d.district_id"""
+        )
+    con.close()
+    return db_path

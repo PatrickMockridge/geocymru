@@ -1,0 +1,8 @@
+[book]
+title = "GeoCymru — data notes"
+authors = ["Patrick Mockridge"]
+language = "en"
+src = "docs"
+
+[build]
+build-dir = "book"

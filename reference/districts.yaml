@@ -1,0 +1,200 @@
+# Approximate mining districts. Circles are geodesic (centre + radius_km);
+# polygons are hand-drawn WGS84 outlines. `priority` resolves overlaps: the
+# smaller, more specific district wins.
+#
+# These are interpretive areas, not statutory boundaries. basis=curated_approximate.
+
+districts:
+  - id: great_orme
+    name: Great Orme
+    kind: orefield
+    priority: 10
+    centre: [-3.85, 53.33]
+    radius_km: 4
+    system_id: great_orme_cu_dolomite
+    region_aliases: [great orme, llandudno]
+    citation: GCR v36 Wales
+
+  - id: dolaucothi
+    name: Dolaucothi
+    kind: orefield
+    priority: 9
+    centre: [-3.95, 52.045]
+    radius_km: 8
+    system_id: dolaucothi_stratabound_au_as
+    region_aliases: [dolaucothi, pumsaint]
+    citation: GCR v36 Wales, Dolaucothi Mine
+
+  - id: coed_y_brenin
+    name: Coed y Brenin
+    kind: orefield
+    priority: 9
+    centre: [-3.85, 52.82]
+    radius_km: 8
+    system_id: coed_y_brenin_porphyry
+    region_aliases: [coed y brenin, glasdir, ganllwyd]
+    citation: GCR v36 Wales
+
+  - id: dolgellau_gold_belt
+    name: Dolgellau Gold Belt
+    kind: belt
+    priority: 8
+    centre: [-3.9, 52.75]
+    radius_km: 18
+    system_id: dolgellau_mesothermal_gold
+    region_aliases: [dolgellau, gold belt, bontddu, clogau, gwynfynydd]
+    citation: GCR v36 Wales
+
+  - id: anglesey
+    name: Anglesey and Parys Mountain
+    kind: orefield
+    priority: 8
+    centre: [-4.35, 53.3]
+    radius_km: 18
+    system_id: anglesey_vms
+    region_aliases: [anglesey, ynys mon, amlwch, parys]
+    citation: GCR v36 Wales
+
+  - id: south_wales_coalfield
+    name: South Wales Coalfield
+    kind: coalfield
+    priority: 8
+    polygon:
+      - [-3.95, 51.62]
+      - [-3.75, 51.55]
+      - [-3.55, 51.58]
+      - [-3.35, 51.62]
+      - [-3.18, 51.72]
+      - [-3.15, 51.82]
+      - [-3.35, 51.86]
+      - [-3.6, 51.84]
+      - [-3.85, 51.78]
+    system_id: south_wales_coal_seam
+    region_aliases: [south wales, coalfield, merthyr, tonypandy, caerphilly, blaenavon, tredegar, ebbw]
+    citation: BGS South Wales Coalfield memoirs
+
+  - id: pembrokeshire_anthracite
+    name: Pembrokeshire Anthracite
+    kind: coalfield
+    priority: 7
+    centre: [-4.7, 51.75]
+    radius_km: 20
+    system_id: pembrokeshire_anthracite
+    region_aliases: [pembrokeshire, pembroke, anthracite, kilgetty, saundersfoot, narberth]
+    citation: BGS South Wales Coalfield memoirs
+
+  - id: harlech_dome
+    name: Harlech Dome
+    kind: orefield
+    priority: 7
+    centre: [-3.95, 52.85]
+    radius_km: 15
+    system_id: harlech_dome_polymetallic
+    region_aliases: [harlech, harlech dome, ffestiniog, blaenau]
+    citation: GCR v36 Wales
+
+  - id: halkyn_minera
+    name: Halkyn–Minera
+    kind: orefield
+    priority: 7
+    centre: [-3.15, 53.15]
+    radius_km: 22
+    system_id: halkyn_minera_mvt
+    region_aliases: [halkyn, minera, flint, delyn, north clwyd, clwyd]
+    citation: GCR v36 Wales
+
+  - id: snowdonia
+    name: Snowdonia
+    kind: orefield
+    priority: 6
+    centre: [-3.95, 53.08]
+    radius_km: 22
+    system_id: snowdonia_caradoc_veins
+    region_aliases: [snowdonia, llanberis, betws, capel curig]
+    citation: GCR v36 Wales
+
+  - id: slate_belt
+    name: North Wales Slate Belt
+    kind: belt
+    priority: 10
+    polygon:
+      - [-4.28, 53.05]
+      - [-4.22, 53.18]
+      - [-3.98, 53.20]
+      - [-3.82, 53.08]
+      - [-3.85, 52.95]
+      - [-4.0, 52.92]
+      - [-4.22, 52.97]
+    system_id: slate_quarry
+    region_aliases: [slate, bethesda, llanberis, blaenau ffestiniog, ffestiniog, penrhyn, dinorwic]
+    citation: UNESCO Slate Landscape of Northwest Wales
+
+  - id: llanharry
+    name: Llanharry
+    kind: orefield
+    priority: 6
+    centre: [-3.45, 51.52]
+    radius_km: 6
+    system_id: llanharry_iron
+    region_aliases: [llanharry, pontyclun]
+    citation: BGS mineral resources Wales
+
+  - id: welsh_borderland
+    name: Welsh Borderland
+    kind: orefield
+    priority: 5
+    centre: [-3.05, 52.1]
+    radius_km: 22
+    system_id: welsh_borderland_veins
+    region_aliases: [borderland, montgomery, welshpool, dolyhir, old radnor]
+    citation: GCR v36 Wales, Dolyhir
+
+  - id: central_wales
+    name: Central Wales Orefield
+    kind: orefield
+    priority: 4
+    centre: [-3.7, 52.4]
+    radius_km: 40
+    system_id: central_wales_quartz_sulphide
+    region_aliases: [central wales, north cardigan, west montgomery, llanidloes, aberystwyth, ponterwyd, cwmystwyth, nantymwyn, rhayader]
+    citation: GCR v36 Wales; BGS Central Wales Orefield studies
+
+  - id: south_wales_limestone
+    name: South Wales Limestone
+    kind: quarry_area
+    priority: 3
+    centre: [-3.6, 51.62]
+    radius_km: 18
+    system_id: south_wales_limestone_quarry
+    region_aliases: [limestone, pyle, bridgend, ogmore, aberdare]
+    citation: BGS mineral resources Wales
+
+  - id: west_wales
+    name: West Wales metal mines
+    kind: broad_area
+    priority: 2
+    centre: [-4.5, 51.9]
+    radius_km: 32
+    system_id: generic_metal_veins
+    region_aliases: [preseli, carmarthen, dinefwr, cardigan, pembroke]
+    citation: broad fallback area for west Wales metal mines
+
+  - id: north_east_wales
+    name: North-East Wales metal mines
+    kind: broad_area
+    priority: 2
+    centre: [-3.45, 53.18]
+    radius_km: 26
+    system_id: generic_metal_veins
+    region_aliases: [colwyn, rhuddlan, denbigh, ruthin, mold]
+    citation: broad fallback area for north-east Wales metal mines
+
+  - id: mid_wales
+    name: Mid Wales metal mines
+    kind: broad_area
+    priority: 2
+    centre: [-3.55, 52.75]
+    radius_km: 30
+    system_id: generic_metal_veins
+    region_aliases: [meirionnydd, bala, arans, berwyn]
+    citation: broad fallback area for mid Wales metal mines

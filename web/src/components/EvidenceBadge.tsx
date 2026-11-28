@@ -1,0 +1,29 @@
+interface EvidenceBadgeProps {
+  kind: 'stated' | 'observed' | 'inferred';
+  confidence?: number | null;
+  basis?: string;
+  label?: string;
+}
+
+const LABELS = {
+  stated: 'source',
+  observed: 'mapped',
+  inferred: 'inferred',
+};
+
+export function EvidenceBadge({ kind, confidence, basis, label }: EvidenceBadgeProps) {
+  return (
+    <span className="evidence">
+      <span className={`badge ${kind}`}>
+        {label ?? LABELS[kind]}
+        {confidence != null ? ` ${Math.round(confidence * 100)}%` : ''}
+      </span>
+      {basis && (
+        <details className="basis">
+          <summary>why</summary>
+          <code>{basis}</code>
+        </details>
+      )}
+    </span>
+  );
+}

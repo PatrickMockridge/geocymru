@@ -1,0 +1,22 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [274300, 266100] },
+      "properties": {
+        "mineref": "M0423",
+        "minename": "ABBEY CONSOLS",
+        "minealias": "FLORIDA, BRONBERLLAN",
+        "minesize": "Medium",
+        "easting": 274300,
+        "northing": 266100,
+        "ore": "Lead, Zinc",
+        "operated": "1850-1890",
+        "county": "Ceredigion",
+        "district": "Central Wales",
+        "miningarea": "Central Wales"
+      }
+    }
+  ]
+}

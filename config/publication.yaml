@@ -1,0 +1,34 @@
+# What may be written to web/public/data, and under which path.
+# The validator refuses any published file that is not covered here.
+
+allowed_lanes:
+  open:
+    paths: ["."]
+  open_sharealike:
+    paths: ["osm/"]
+    notice: "OpenStreetMap data © OpenStreetMap contributors, ODbL 1.0"
+  derived_display:
+    paths: ["descriptions/"]
+    notice: "Descriptions adapted from Wikipedia, CC BY-SA 4.0"
+  citation:
+    paths: []
+  no_publication:
+    paths: []
+
+forbidden:
+  - "coal_tips"
+  - "mindat"
+  - "bgs_premium"
+
+allowed_extensions:
+  - .geojson
+  - .json
+  - .csv
+  - .parquet
+  - .pmtiles
+  - .sqlite
+  - .txt
+  - .xml
+  - .md
+
+max_published_bytes: 400000000  # 400 MB guard for the static artifact
