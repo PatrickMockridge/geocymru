@@ -104,6 +104,14 @@ def resolve():
 
 
 @app.command()
+def history(force: bool = False):
+    """Build the curated Welsh mining history graph."""
+    from geocymru.history.build import build_history
+
+    console.print(build_history(force=force))
+
+
+@app.command()
 def build():
     """Build the DuckDB warehouse."""
     from geocymru.warehouse.build import build as run

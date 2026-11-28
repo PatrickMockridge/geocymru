@@ -6,8 +6,10 @@ import {
   SITE_TYPES,
 } from '../lib/data';
 import { COMMODITY_UNIVERSE, SITE_TYPE_UNIVERSE } from '../lib/filters';
+import type { HistoryThemeIndex } from '../lib/history';
 import type { LayerConfig } from '../map/map';
 import { useMapStore } from '../store';
+import { ThemeList } from './ThemeList';
 
 export interface SearchEntry {
   i: string;
@@ -35,6 +37,9 @@ interface SidebarProps {
   onToggleLayer: (id: string) => void;
   colourBy: 'site_type' | 'access_type' | 'depth_class';
   onColourBy: (value: 'site_type' | 'access_type' | 'depth_class') => void;
+  themes: HistoryThemeIndex[];
+  selectedTheme: string | null;
+  onSelectTheme: (themeId: string) => void;
 }
 
 function SectionHead({
@@ -76,6 +81,9 @@ export function Sidebar({
   onToggleLayer,
   colourBy,
   onColourBy,
+  themes,
+  selectedTheme,
+  onSelectTheme,
 }: SidebarProps) {
   const {
     filters,
@@ -171,6 +179,12 @@ export function Sidebar({
       <button className="filter-reset" onClick={resetFilters}>
         Reset filters · show all
       </button>
+
+      <ThemeList
+        themes={themes}
+        selectedTheme={selectedTheme}
+        onSelectTheme={onSelectTheme}
+      />
 
       <section>
         <SectionHead
@@ -326,6 +340,15 @@ export function Sidebar({
           </li>
           <li>
             <a href="data/datapackage.json">Data package</a>
+          </li>
+          <li>
+            <a href="data/history/graph.json">History graph</a>
+          </li>
+          <li>
+            <a href="data/history_edges.csv">History edges</a>
+          </li>
+          <li>
+            <a href="data/site_history.csv">Site history</a>
           </li>
           <li>
             <a href="data/llms.txt">Agent notes</a>

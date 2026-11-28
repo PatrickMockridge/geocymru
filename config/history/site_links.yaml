@@ -1,0 +1,187 @@
+# Explicit documented site-to-theme links. Theme stops also generate documented
+# links; this file adds sites that are named in the sources but are not the
+# focus of a single stop. Site-to-entity links are derived from relations.yaml
+# where the relation has a site endpoint.
+links:
+  - site: "wls:parys-33be29"
+    theme: "hist:theme:conder-tokens"
+    citation_ids: [cite-parys-wikipedia, cite-parys-coflein]
+    note: Parys Mountain copper mine.
+  - site: "wls:parys-south-0da105"
+    theme: "hist:theme:conder-tokens"
+    citation_ids: [cite-parys-wikipedia]
+    note: Parys Mountain copper mine.
+  - site: "wls:parys-new-2ac0bc"
+    theme: "hist:theme:conder-tokens"
+    citation_ids: [cite-parys-wikipedia]
+    note: Parys Mountain copper mine.
+  - site: "wls:mona-mine-kilns-and-sublimation-chambers-mynydd--f9f484"
+    theme: "hist:theme:conder-tokens"
+    citation_ids: [cite-parys-coflein, cite-parys-wikipedia]
+    note: Mona Mine processing remains at Parys Mountain.
+  - site: "wls:mona-f6dd18"
+    theme: "hist:theme:conder-tokens"
+    citation_ids: [cite-parys-wikipedia]
+    note: Mona Mine, Anglesey copper field.
+
+  - site: "wls:dolaucothi-74a4a6"
+    theme: "hist:theme:roman-mining"
+    citation_ids: [cite-dolaucothi-wikipedia, cite-dolaucothi-national-trust]
+  - site: "wls:dolaucothi-ogofau-9a9461"
+    theme: "hist:theme:roman-mining"
+    citation_ids: [cite-dolaucothi-wikipedia]
+  - site: "wls:clogau-0a01f8"
+    theme: "hist:theme:welsh-gold"
+    citation_ids: [cite-clogau-wikipedia, cite-welsh-gold-wikipedia]
+  - site: "wls:gwynfynydd-c42979"
+    theme: "hist:theme:welsh-gold"
+    citation_ids: [cite-gwynfynydd-wikipedia]
+  - site: "wls:gwynfynydd-east-2506fd"
+    theme: "hist:theme:welsh-gold"
+    citation_ids: [cite-gwynfynydd-wikipedia]
+
+  - site: "wls:cwmystwyth-263cbe"
+    theme: "hist:theme:rheidol-silver"
+    citation_ids: [cite-cwmystwyth-wikipedia, cite-nerc-cwmystwyth]
+  - site: "wls:cwmystwyth-west-8041bd"
+    theme: "hist:theme:rheidol-silver"
+    citation_ids: [cite-cwmystwyth-wikipedia]
+  - site: "wls:cwmystwyth-south-d4f8b2"
+    theme: "hist:theme:rheidol-silver"
+    citation_ids: [cite-cwmystwyth-wikipedia]
+  - site: "wls:cwm-rheidol-b8f1eb"
+    theme: "hist:theme:rheidol-silver"
+    citation_ids: [cite-walesher-rheidol, cite-nerc-cwmystwyth]
+  - site: "wls:caegynon-8f104e"
+    theme: "hist:theme:rheidol-silver"
+    citation_ids: [cite-walesher-rheidol]
+  - site: "wls:ystumtuen-898397"
+    theme: "hist:theme:rheidol-silver"
+    citation_ids: [cite-walesher-rheidol]
+  - site: "wls:bwlchgwyn-5b7239"
+    theme: "hist:theme:rheidol-silver"
+    citation_ids: [cite-walesher-rheidol]
+
+  - site: "wls:tower-colliery-f19932"
+    theme: "hist:theme:coal"
+    citation_ids: [cite-tower-wikipedia, cite-tower-bbc]
+  - site: "wls:big-pit-coal-mine-4cc13b"
+    theme: "hist:theme:coal"
+    citation_ids: [cite-big-pit-wikipedia, cite-blaenavon-unesco]
+  - site: "wls:six-bells-colliery-c656c5"
+    theme: "hist:theme:coal"
+    citation_ids: [cite-source-metal-mines, cite-source-minescan]
+  - site: "wls:onllwyn-colliery-2aa289"
+    theme: "hist:theme:coal"
+    citation_ids: [cite-source-metal-mines]
+  - site: "wls:gresford-colliery-4f13bf"
+    theme: "hist:theme:coal"
+    citation_ids: [cite-gresford-wikipedia]
+  - site: "wls:universal-colliery-senghenydd-ea0f8d"
+    theme: "hist:theme:coal"
+    citation_ids: [cite-senghenydd-wikipedia]
+
+  - site: "wls:penrhyn-quarry-63d24f"
+    theme: "hist:theme:slate"
+    citation_ids: [cite-penrhyn-wikipedia, cite-unesco-slate]
+  - site: "wls:dinorwic-quarry-9d3b31"
+    theme: "hist:theme:slate"
+    citation_ids: [cite-dinorwic-wikipedia, cite-unesco-slate]
+  - site: "wls:llechwedd-quarry-549f50"
+    theme: "hist:theme:slate"
+    citation_ids: [cite-unesco-slate]
+  - site: "wls:llechwedd-slate-caverns-700353"
+    theme: "hist:theme:slate"
+    citation_ids: [cite-unesco-slate]
+
+  - site: "wls:llanharry-fefedf"
+    theme: "hist:theme:iron-and-steel"
+    citation_ids: [cite-source-metal-mines, cite-geocymru-districts]
+  - site: "wls:dowlais-top-mine-955e0f"
+    theme: "hist:theme:iron-and-steel"
+    citation_ids: [cite-dowlais-wikipedia]
+  - site: "wls:coal-and-iron-ore-workings-west-of-abergavenny-r-9414e9"
+    theme: "hist:theme:iron-and-steel"
+    citation_ids: [cite-blaenavon-unesco]
+  - site: "wls:engine-pit-blaenavon-22409a"
+    theme: "hist:theme:iron-and-steel"
+    citation_ids: [cite-blaenavon-unesco]
+
+  - site: "wls:great-orme-copper-mines-6912e8"
+    theme: "hist:theme:great-orme"
+    citation_ids: [cite-great-orme-bbc, cite-great-orme-antiquity]
+  - site: "wls:adits-great-orme-be57a0"
+    theme: "hist:theme:great-orme"
+    citation_ids: [cite-great-orme-bbc]
+  - site: "wls:copa-hill-1e74c3"
+    theme: "hist:theme:great-orme"
+    citation_ids: [cite-copa-hill]
+
+  - site: "wls:milwr-074465"
+    theme: "hist:theme:halkyn-minera"
+    citation_ids: [cite-halkyn-wikipedia]
+  - site: "wls:bagillt-milwr-level-4cae2d"
+    theme: "hist:theme:halkyn-minera"
+    citation_ids: [cite-halkyn-wikipedia]
+  - site: "wls:minera-lead-mines-ee4472"
+    theme: "hist:theme:halkyn-minera"
+    citation_ids: [cite-minera-wikipedia]
+  - site: "wls:minera-central-3a4958"
+    theme: "hist:theme:halkyn-minera"
+    citation_ids: [cite-minera-wikipedia]
+
+  - site: "wls:benallt-b55c40"
+    theme: "hist:theme:stone-and-industrial-minerals"
+    citation_ids: [cite-source-metal-mines, cite-geocymru-districts]
+  - site: "wls:dylife-adf203"
+    theme: "hist:theme:stone-and-industrial-minerals"
+    citation_ids: [cite-source-metal-mines, cite-geocymru-districts]
+
+  - site: "wls:big-pit-coal-mine-4cc13b"
+    theme: "hist:theme:environment-and-legacy"
+    citation_ids: [cite-big-pit-wikipedia]
+  - site: "wls:penrhyn-quarry-63d24f"
+    theme: "hist:theme:environment-and-legacy"
+    citation_ids: [cite-unesco-slate]
+  - site: "wls:tower-colliery-f19932"
+    theme: "hist:theme:labour-and-community"
+    citation_ids: [cite-tower-wikipedia, cite-tower-bbc]
+  - site: "wls:gresford-colliery-4f13bf"
+    theme: "hist:theme:labour-and-community"
+    citation_ids: [cite-gresford-wikipedia]
+  - site: "wls:universal-colliery-senghenydd-ea0f8d"
+    theme: "hist:theme:labour-and-community"
+    citation_ids: [cite-senghenydd-wikipedia]
+
+  - site: "wls:parys-mountain-393517"
+    theme: "hist:theme:swansea-smelting"
+    citation_ids: [cite-cadw-hafod]
+    note: Anglesey ore was among the global sources smelted in Swansea; this is not a per-mine supply claim.
+  - site: "wls:mona-f6dd18"
+    theme: "hist:theme:swansea-smelting"
+    citation_ids: [cite-cadw-hafod]
+    note: Anglesey copper was part of the wider ore trade; no per-mine supply chain is asserted.
+  - site: "wls:cwmystwyth-263cbe"
+    theme: "hist:theme:mines-royal"
+    citation_ids: [cite-bnj-1993-cardiganshire]
+    note: Cardiganshire lead–silver district; not a documented supplier of a specific Aberystwyth coinage.
+  - site: "wls:tower-colliery-f19932"
+    theme: "hist:theme:transport-and-ports"
+    citation_ids: [cite-taff-vale-wikipedia, cite-cardiff-docks-wikipedia]
+    note: Representative coal-export link through the South Wales railway and port system.
+  - site: "wls:penrhyn-quarry-63d24f"
+    theme: "hist:theme:transport-and-ports"
+    citation_ids: [cite-penrhyn-wikipedia]
+    note: Slate quarry with its own transport system; representative of the slate export trade.
+  - site: "wls:dinorwic-quarry-9d3b31"
+    theme: "hist:theme:transport-and-ports"
+    citation_ids: [cite-dinorwic-wikipedia]
+    note: Slate quarry and narrow-gauge railway; representative of the slate export trade.
+  - site: "wls:copa-hill-1e74c3"
+    theme: "hist:theme:science-and-survey"
+    citation_ids: [cite-copa-hill]
+    note: Archaeological research site for Bronze Age mining.
+  - site: "wls:great-orme-copper-mines-6912e8"
+    theme: "hist:theme:science-and-survey"
+    citation_ids: [cite-great-orme-antiquity]
+    note: Archaeological research site for Bronze Age copper mining.

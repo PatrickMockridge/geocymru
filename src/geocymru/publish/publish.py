@@ -143,6 +143,324 @@ def _export_table(name: str, files: list[str]) -> None:
     files.extend([f"{name}.csv", f"{name}.parquet"])
 
 
+def _table_exists(con: duckdb.DuckDBPyConnection, name: str) -> bool:
+    row = con.execute(
+        "SELECT count(*) FROM information_schema.tables WHERE table_name = ?", [name]
+    ).fetchone()
+    return bool(row and row[0])
+
+
+def _history_payloads(con: duckdb.DuckDBPyConnection) -> dict:
+    if not _table_exists(con, "history_nodes"):
+        return {}
+    nodes = _rows(con, "SELECT * FROM history_nodes ORDER BY node_id")
+    edges = _rows(con, "SELECT * FROM history_edges ORDER BY edge_id")
+    stops = _rows(con, "SELECT * FROM history_stops ORDER BY theme_id, stop_index")
+    citations = _rows(con, "SELECT * FROM history_citations ORDER BY citation_id")
+    site_history = _rows(con, "SELECT * FROM site_history ORDER BY site_id, theme_id, entity_id")
+    return {
+        "nodes": nodes,
+        "edges": edges,
+        "stops": stops,
+        "citations": citations,
+        "site_history": site_history,
+    }
+
+
+def _history_index(payload: dict) -> dict:
+    themes = [node for node in payload["nodes"] if node["kind"] == "theme"]
+    documented: dict[str, int] = {}
+    thematic: dict[str, int] = {}
+    context: dict[str, int] = {}
+    for row in payload["site_history"]:
+        if row["theme_id"]:
+            target = documented if row["link_basis"] == "documented" else thematic
+            target.setdefault(row["theme_id"], 0)
+            target[row["theme_id"]] += 1
+    coverage_path = NORMALIZED_DIR / "history_coverage.json"
+    if coverage_path.exists():
+        coverage = orjson.loads(coverage_path.read_bytes())
+        for row in coverage.get("themes", []):
+            context[row["theme_id"]] = row.get("n_sites_context", 0)
+    return {
+        "generated_at": datetime.now(UTC).replace(microsecond=0).isoformat(),
+        "counts": {
+            "themes": len(themes),
+            "nodes": len(payload["nodes"]),
+            "edges": len(payload["edges"]),
+            "stops": len(payload["stops"]),
+            "citations": len(payload["citations"]),
+            "documented_site_links": sum(
+                1 for row in payload["site_history"] if row["link_basis"] == "documented"
+            ),
+            "thematic_site_links": sum(
+                1 for row in payload["site_history"] if row["link_basis"] == "thematic"
+            ),
+        },
+        "themes": [
+            {
+                "id": node["node_id"],
+                "title": node["label"],
+                "subtitle": node["subtitle"],
+                "summary": node["description"],
+                "theme_kind": node["theme_kind"],
+                "group": node["theme_group"],
+                "region": node["region"],
+                "period": {
+                    "start_year": node["date_start"],
+                    "end_year": node["date_end"],
+                    "precision": node["date_precision"],
+                    "display": node["date_display"],
+                },
+                "citation_ids": node["citation_ids"],
+                "image_url": node["image_url"],
+                "image_page_url": node["image_page_url"],
+                "image_title": node["image_title"],
+                "image_licence": node["image_licence"],
+                "image_licence_url": node["image_licence_url"],
+                "image_attribution": node["image_attribution"],
+                "stops": sum(1 for stop in payload["stops"] if stop["theme_id"] == node["node_id"]),
+                "documented_sites": documented.get(node["node_id"], 0),
+                "thematic_sites": thematic.get(node["node_id"], 0),
+                "context_sites": context.get(node["node_id"], 0),
+                "focus_districts": [
+                    edge["subject_id"].split(":", 1)[1]
+                    for edge in payload["edges"]
+                    if edge["predicate"] == "in_theme"
+                    and edge["object_id"] == node["node_id"]
+                    and edge["subject_id"].startswith("district:")
+                ],
+            }
+            for node in themes
+        ],
+    }
+
+
+def _compact_node(node: dict) -> dict:
+    payload: dict = {
+        "id": node["node_id"],
+        "kind": node["kind"],
+        "label": node["label"],
+    }
+    if node.get("subtitle"):
+        payload["subtitle"] = node["subtitle"]
+    if node["kind"] == "site":
+        payload.update(
+            {
+                "lat": node["lat"],
+                "lon": node["lon"],
+                "district_id": node["district_id"],
+                "site_type": node["site_type"],
+                "commodities": node["commodities"],
+                "evidence_class": node["evidence_class"],
+            }
+        )
+        return payload
+    if node["description"]:
+        payload["description"] = node["description"]
+    if node["aliases"]:
+        payload["aliases"] = node["aliases"]
+    for key in ("lat", "lon", "date_start", "date_end"):
+        if node[key] is not None:
+            payload[key] = node[key]
+    if node["date_display"]:
+        payload["date_display"] = node["date_display"]
+    for key in ("district_id", "site_type", "theme_kind", "theme_group", "region"):
+        if node[key]:
+            payload[key] = node[key]
+    if node["commodities"]:
+        payload["commodities"] = node["commodities"]
+    for key in ("wikidata_qid", "wikipedia_url", "image_url", "image_page_url", "image_title",
+                "image_licence", "image_licence_url", "image_attribution"):
+        if node[key]:
+            payload[key] = node[key]
+    payload["evidence_class"] = node["evidence_class"]
+    payload["confidence"] = node["confidence"]
+    if node["citation_ids"]:
+        payload["citation_ids"] = node["citation_ids"]
+    return payload
+
+
+def _compact_edge(edge: dict) -> dict:
+    payload: dict = {
+        "id": edge["edge_id"],
+        "subject": edge["subject_id"],
+        "predicate": edge["predicate"],
+        "object": edge["object_id"],
+    }
+    for key in ("label", "basis", "commodity", "date_display"):
+        if edge[key]:
+            payload[key] = edge[key]
+    for key in ("confidence", "date_start", "date_end"):
+        if edge[key] is not None:
+            payload[key] = edge[key]
+    payload["evidence_class"] = edge["evidence_class"]
+    payload["link_basis"] = edge["link_basis"]
+    if edge["citation_ids"]:
+        payload["citation_ids"] = edge["citation_ids"]
+    return payload
+
+
+def _theme_payload(node: dict, payload: dict) -> dict:
+    theme_id = node["node_id"]
+    stops = [stop for stop in payload["stops"] if stop["theme_id"] == theme_id]
+    documented = [
+        row
+        for row in payload["site_history"]
+        if row["theme_id"] == theme_id and row["link_basis"] == "documented"
+    ]
+    thematic = [
+        row
+        for row in payload["site_history"]
+        if row["theme_id"] == theme_id and row["link_basis"] == "thematic"
+    ]
+    site_nodes = {row["node_id"]: row for row in payload["nodes"] if row["kind"] == "site"}
+    def site_rows(rows: list[dict]) -> list[dict]:
+        result = []
+        for row in rows:
+            site = site_nodes.get(row["site_id"], {})
+            result.append(
+                {
+                    "site_id": row["site_id"],
+                    "name": site.get("label", row["site_id"]),
+                    "lat": site.get("lat"),
+                    "lon": site.get("lon"),
+                    "site_type": site.get("site_type"),
+                    "confidence": row["confidence"],
+                    "basis": row["basis"],
+                    "citation_ids": row["citation_ids"],
+                }
+            )
+        return result
+    citation_ids = set(node["citation_ids"])
+    for stop in stops:
+        citation_ids.update(stop["citation_ids"])
+    return {
+        "theme": _compact_node(node),
+        "stops": stops,
+        "documented_sites": site_rows(documented),
+        "thematic_sites": site_rows(thematic),
+        "context_sites": [],
+        "citations": [
+            citation
+            for citation in payload["citations"]
+            if citation["citation_id"] in citation_ids
+        ],
+    }
+
+
+def _write_history_sqlite(dest: Path, con: duckdb.DuckDBPyConnection) -> None:
+    tables = [
+        "history_nodes",
+        "history_edges",
+        "history_citations",
+        "history_stops",
+        "site_history",
+    ]
+    connection = sqlite3.connect(dest)
+    try:
+        for table in tables:
+            if not _table_exists(con, table):
+                continue
+            rows = _rows(con, f"SELECT * FROM {table}")
+            if not rows:
+                continue
+            columns = list(rows[0].keys())
+            connection.execute(f"DROP TABLE IF EXISTS {table}")
+            connection.execute(
+                f"CREATE TABLE {table} (" + ", ".join(f'"{col}" TEXT' for col in columns) + ")"
+            )
+            placeholders = ",".join("?" for _ in columns)
+            for row in rows:
+                values = [
+                    ";".join(str(item) for item in value)
+                    if isinstance(value, list)
+                    else int(value)
+                    if isinstance(value, bool)
+                    else value
+                    for value in (row[column] for column in columns)
+                ]
+                connection.execute(
+                    f"INSERT INTO {table} VALUES ({placeholders})", values
+                )
+        for statement in (
+            "CREATE INDEX IF NOT EXISTS history_edges_subject_idx ON history_edges(subject_id)",
+            "CREATE INDEX IF NOT EXISTS history_edges_object_idx ON history_edges(object_id)",
+            "CREATE INDEX IF NOT EXISTS site_history_site_idx ON site_history(site_id)",
+            "CREATE INDEX IF NOT EXISTS history_stops_theme_idx ON history_stops(theme_id)",
+        ):
+            try:
+                connection.execute(statement)
+            except sqlite3.OperationalError:
+                continue
+        connection.commit()
+    finally:
+        connection.close()
+
+
+def _publish_history(
+    con: duckdb.DuckDBPyConnection, files: list[str]
+) -> dict[str, int]:
+    payload = _history_payloads(con)
+    if not payload:
+        return {}
+    root = WEB_DATA_DIR / "history"
+    root.mkdir(parents=True, exist_ok=True)
+    index = _history_index(payload)
+    _write_json(root / "index.json", index)
+    files.append("history/index.json")
+    _write_json(
+        root / "graph.json",
+        {
+            "generated_at": index["generated_at"],
+            "nodes": [_compact_node(node) for node in payload["nodes"]],
+            "edges": [_compact_edge(edge) for edge in payload["edges"]],
+        },
+    )
+    files.append("history/graph.json")
+    _write_json(
+        root / "citations.json",
+        [
+            {
+                "citation_id": row["citation_id"],
+                "title": row["title"],
+                "authors": row["authors"],
+                "year": row["year"],
+                "publisher": row["publisher"],
+                "url": row["url"],
+                "doi": row["doi"],
+                "isbn": row["isbn"],
+                "licence": row["licence"],
+                "licence_url": row["licence_url"],
+                "source_id": row["source_id"],
+                "accessed": row["accessed"],
+                "quote": row["quote"],
+                "note": row["note"],
+            }
+            for row in payload["citations"]
+        ],
+    )
+    files.append("history/citations.json")
+    themes_dir = root / "themes"
+    themes_dir.mkdir(parents=True, exist_ok=True)
+    for node in (item for item in payload["nodes"] if item["kind"] == "theme"):
+        slug = node["node_id"].split(":")[-1]
+        _write_json(themes_dir / f"{slug}.json", _theme_payload(node, payload))
+        files.append(f"history/themes/{slug}.json")
+    coverage = NORMALIZED_DIR / "history_coverage.json"
+    if coverage.exists():
+        shutil.copy2(coverage, root / "coverage.json")
+        files.append("history/coverage.json")
+    _write_history_sqlite(WEB_DATA_DIR / "sqlite" / "geocymru.sqlite", con)
+    return {
+        "themes": index["counts"]["themes"],
+        "nodes": index["counts"]["nodes"],
+        "edges": index["counts"]["edges"],
+        "documented_site_links": index["counts"]["documented_site_links"],
+        "thematic_site_links": index["counts"]["thematic_site_links"],
+    }
+
+
 def _site_inference_json() -> dict:
     inference = pl.read_parquet(NORMALIZED_DIR / "site_inference.parquet")
     workings = pl.read_parquet(NORMALIZED_DIR / "site_workings.parquet")
@@ -221,6 +539,30 @@ retained on every record.
 - /data/site_inference.json — full inferred profile per site
 - /data/districts.geojson — approximate mining districts
 - /data/district_profiles.json — measured profile and inferred model per district
+- /data/history/index.json — curated history themes and counts
+- /data/history/graph.json — full history node/edge graph
+- /data/history/themes/<id>.json — theme stops, documented sites and citations
+- /data/history/citations.json — bibliography
+- /data/history_edges.csv — flat edge list
+- /data/history_nodes.csv — flat node list
+- /data/site_history.csv — site-to-history links
+
+## History graph
+The curated history graph links every published site to its district and stated
+commodities, and links documented sites, people, organisations, events, artefacts
+and places to curated history themes. Rows use:
+- `evidence_class`: `stated`, `observed`, `inferred` or `curated`.
+- `link_basis`: `documented` (cited), `thematic` (rule-based, inferred, confidence
+  <= 0.85) or `structural` (district context, not a site-level historical claim).
+Curated prose is project-authored synthesis with citations. No Wikipedia article
+text and no coal-tip geometry are published. Images are hotlinked from Wikimedia
+Commons with per-file licence and attribution.
+
+MCP history tools: `history_search`, `history_get`, `history_relations`,
+`history_neighbourhood`, `site_history`, `history_themes`, `history_theme`,
+`history_timeline`, `history_citations`. Resources:
+`geocymru://history/schema`, `geocymru://history/themes`,
+`geocymru://history/citations`.
 
 ## Rules
 - Coal-tip locations are NOT included. The publisher restricts them to personal
@@ -285,7 +627,6 @@ def publish() -> dict[str, int]:
     commodities_by_site: dict[str, list[str]] = {}
     for row in commodity_rows:
         commodities_by_site.setdefault(row["site_id"], []).append(row["commodity"])
-    con.close()
 
     WEB_DATA_DIR.mkdir(parents=True, exist_ok=True)
     sites_geojson = {
@@ -386,6 +727,11 @@ def publish() -> dict[str, int]:
         "site_terrain",
         "site_features",
         "site_inference",
+        "history_nodes",
+        "history_edges",
+        "history_citations",
+        "history_stops",
+        "site_history",
     ):
         _export_table(name, files)
 
@@ -395,6 +741,8 @@ def publish() -> dict[str, int]:
             shutil.copy2(source, WEB_DATA_DIR / name)
             files.append(name)
     _write_json(WEB_DATA_DIR / "site_inference.json", _site_inference_json())
+    history_counts = _publish_history(con, files)
+    con.close()
 
     for stale in ("hillshade.png", "hillshade.json"):
         (WEB_DATA_DIR / stale).unlink(missing_ok=True)
@@ -452,7 +800,15 @@ def publish() -> dict[str, int]:
                         "https://www.nationalarchives.gov.uk/doc/"
                         "open-government-licence/version/3/"
                     ),
-                }
+                },
+                {
+                    "name": "CC0-1.0",
+                    "path": "https://creativecommons.org/publicdomain/zero/1.0/",
+                },
+                {
+                    "name": "CC-BY-4.0",
+                    "path": "https://creativecommons.org/licenses/by/4.0/",
+                },
             ],
             "resources": resources,
             "sources": [
@@ -461,4 +817,4 @@ def publish() -> dict[str, int]:
         },
     )
     (WEB_DATA_DIR / "llms.txt").write_text(_llms_txt(len(sites), sources), encoding="utf-8")
-    return {"sites": len(sites), "source_records": len(links)}
+    return {"sites": len(sites), "source_records": len(links), **history_counts}

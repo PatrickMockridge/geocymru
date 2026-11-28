@@ -7,12 +7,14 @@ import {
   loadDistrictProfiles,
   type DistrictProfile,
 } from '../lib/inference';
+import { loadHistoryIndex, type HistoryThemeIndex } from '../lib/history';
 import { EvidenceBadge } from './EvidenceBadge';
 
 interface DistrictPanelProps {
   districtId: string;
   base: string;
   onClose: () => void;
+  onOpenTheme: (themeId: string) => void;
 }
 
 function parseMix(text: string): [string, number][] {
@@ -51,13 +53,24 @@ function Mix({
   );
 }
 
-export function DistrictPanel({ districtId, base, onClose }: DistrictPanelProps) {
+export function DistrictPanel({
+  districtId,
+  base,
+  onClose,
+  onOpenTheme,
+}: DistrictPanelProps) {
   const [profile, setProfile] = useState<DistrictProfile | null>(null);
+  const [themes, setThemes] = useState<HistoryThemeIndex[]>([]);
 
   useEffect(() => {
     let cancelled = false;
     loadDistrictProfiles(base).then((profiles) => {
       if (!cancelled) setProfile(profiles.find((item) => item.district_id === districtId) ?? null);
+    });
+    loadHistoryIndex(base).then((value) => {
+      if (!cancelled) {
+        setThemes(value.filter((theme) => theme.focus_districts.includes(districtId)));
+      }
     });
     return () => {
       cancelled = true;
@@ -100,6 +113,24 @@ export function DistrictPanel({ districtId, base, onClose }: DistrictPanelProps)
               labels={SURFACE_LABELS}
             />
           </div>
+
+          {themes.length > 0 && (
+            <div className="model-section">
+              <h3>History themes</h3>
+              <ul className="history-links">
+                {themes.map((theme) => (
+                  <li key={theme.id}>
+                    <button className="link-button" onClick={() => onOpenTheme(theme.id)}>
+                      {theme.title}
+                    </button>
+                    <small>
+                      {theme.documented_sites} documented · {theme.thematic_sites} thematic
+                    </small>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <dl className="facts">
             <dt>Elevation</dt>

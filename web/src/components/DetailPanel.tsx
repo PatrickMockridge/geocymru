@@ -21,6 +21,7 @@ import {
   type Inference,
 } from '../lib/inference';
 import { EvidenceBadge } from './EvidenceBadge';
+import { SiteHistorySection } from './SiteHistorySection';
 
 let sourcePromise: Promise<Map<string, SourceLink[]>> | null = null;
 
@@ -34,13 +35,22 @@ interface DetailPanelProps {
   base: string;
   onClose: () => void;
   onOpenDistrict: (districtId: string) => void;
+  onOpenTheme: (themeId: string) => void;
+  onOpenEntity: (entityId: string) => void;
 }
 
 function commodityLabel(id: string): string {
   return COMMODITY_LABELS[id] ?? COMMODITIES.find((item) => item.id === id)?.label ?? id;
 }
 
-export function DetailPanel({ site, base, onClose, onOpenDistrict }: DetailPanelProps) {
+export function DetailPanel({
+  site,
+  base,
+  onClose,
+  onOpenDistrict,
+  onOpenTheme,
+  onOpenEntity,
+}: DetailPanelProps) {
   const [sources, setSources] = useState<SourceLink[]>([]);
   const [inference, setInference] = useState<Inference | null>(null);
   const [features, setFeatures] = useState<FeatureRow[]>([]);
@@ -213,6 +223,13 @@ export function DetailPanel({ site, base, onClose, onOpenDistrict }: DetailPanel
           </button>
         </>
       )}
+
+      <SiteHistorySection
+        siteId={site.site_id}
+        base={base}
+        onOpenTheme={onOpenTheme}
+        onOpenEntity={onOpenEntity}
+      />
 
       <div className="source-block">
         <h3>Source records</h3>

@@ -90,37 +90,6 @@ DATA_FILES = {
 }
 
 
-def check_licences() -> list[str]:
-    """Forbidden sources must not appear in data files.
-
-    Documentation files are expected to name restricted sources so readers can
-    see what was excluded; only the data outputs are scanned.
-    """
-    errors: list[str] = []
-    if not WEB_DATA_DIR.exists():
-        return ["published data directory missing"]
-    for name in DATA_FILES:
-        path = WEB_DATA_DIR / name
-        if not path.exists():
-            continue
-        if path.suffix == ".parquet":
-            continue
-        text = path.read_text(encoding="utf-8", errors="ignore").lower()
-        for token in FORBIDDEN:
-            if token in text:
-                errors.append(f"{name}: contains forbidden source {token}")
-    licences = WEB_DATA_DIR / "licences.json"
-    if not licences.exists():
-        errors.append("licences.json missing")
-    else:
-        payload = json.loads(licences.read_text(encoding="utf-8"))
-        for key in FORBIDDEN:
-            meta = payload.get(key)
-            if meta and meta.get("published"):
-                errors.append(f"{key}: restricted source marked published")
-    return errors
-
-
 def check_inference_coverage() -> list[str]:
     errors: list[str] = []
     sites_path = NORMALIZED_DIR / "sites.parquet"
@@ -280,6 +249,347 @@ def check_districts() -> list[str]:
     return errors
 
 
+HISTORY_KINDS = {"person", "organisation", "event", "artefact", "place"}
+HISTORY_PREDICATES = {
+    "located_in", "has_resource", "in_theme", "operated", "managed", "owned",
+    "founded", "worked_at", "issued", "minted_at", "minted_by", "depicts",
+    "commemorates", "occurred_at", "involved", "produced", "supplied", "part_of",
+    "associated_with", "preceded_by", "succeeded_by",
+}
+HISTORY_SOURCE_CITATION = {
+    "minescan": "cite-source-minescan",
+    "metal_mines": "cite-source-metal-mines",
+    "wikidata": "cite-source-wikidata",
+    "nmrw": "cite-source-nmrw",
+    "bgs_625k": "cite-source-bgs625k",
+    "wikipedia": "cite-source-wikipedia",
+    "wikimedia_commons": "cite-source-commons",
+    "geocymru_curated": "cite-geocymru-districts",
+}
+
+
+def _history_frames() -> (
+    tuple[pl.DataFrame, pl.DataFrame, pl.DataFrame, pl.DataFrame, pl.DataFrame] | None
+):
+    paths = {
+        name: NORMALIZED_DIR / f"{name}.parquet"
+        for name in (
+            "history_nodes",
+            "history_edges",
+            "history_citations",
+            "history_stops",
+            "site_history",
+        )
+    }
+    if not paths["history_nodes"].exists():
+        return None
+    missing = [name for name, path in paths.items() if not path.exists()]
+    if missing:
+        raise ValueError(f"history tables missing: {', '.join(missing)}")
+    return tuple(pl.read_parquet(path) for path in paths.values())  # type: ignore[return-value]
+
+
+def _node_prefix_ok(kind: str, node_id: str) -> bool:
+    if kind == "site":
+        return node_id.startswith("wls:")
+    if kind == "district":
+        return node_id.startswith("district:")
+    if kind == "commodity":
+        return node_id.startswith("commodity:")
+    if kind == "theme":
+        return node_id.startswith("hist:theme:")
+    if kind in HISTORY_KINDS:
+        return node_id.startswith(f"hist:{kind}:")
+    return False
+
+
+def check_history_ids() -> list[str]:
+    frames = _history_frames()
+    if frames is None:
+        return []
+    nodes, edges, citations, _stops, _site_history = frames
+    errors: list[str] = []
+    if nodes["node_id"].n_unique() != nodes.height:
+        errors.append("history_nodes: node_id is not unique")
+    for row in nodes.to_dicts():
+        if row["kind"] not in {"site", "district", "commodity", "theme", *HISTORY_KINDS}:
+            errors.append(f"{row['node_id']}: unknown kind {row['kind']!r}")
+        elif not _node_prefix_ok(row["kind"], row["node_id"]):
+            errors.append(f"{row['node_id']}: id does not match kind {row['kind']!r}")
+    if citations["citation_id"].n_unique() != citations.height:
+        errors.append("history_citations: citation_id is not unique")
+    if edges["edge_id"].n_unique() != edges.height:
+        errors.append("history_edges: edge_id is not unique")
+    duplicate = edges.group_by(["subject_id", "predicate", "object_id", "source_id"]).len()
+    if duplicate.filter(pl.col("len") > 1).height:
+        errors.append("history_edges: duplicate (subject, predicate, object, source) rows")
+
+    sites_path = NORMALIZED_DIR / "sites.parquet"
+    if sites_path.exists():
+        published = set(
+            pl.read_parquet(sites_path)
+            .filter(pl.col("is_published"))["site_id"]
+            .to_list()
+        )
+        site_nodes = set(
+            nodes.filter(pl.col("kind") == "site")["node_id"].to_list()
+        )
+        missing = site_nodes - published
+        if missing:
+            errors.append(f"history_nodes: {len(missing)} site nodes are not published sites")
+        absent = published - site_nodes
+        if absent:
+            errors.append(f"history_nodes: {len(absent)} published sites have no history node")
+    districts_path = NORMALIZED_DIR / "districts.parquet"
+    if districts_path.exists():
+        known = set(pl.read_parquet(districts_path)["district_id"].to_list()) | {"unassigned"}
+        for node_id in nodes.filter(pl.col("kind") == "district")["node_id"].to_list():
+            if node_id.split(":", 1)[1] not in known:
+                errors.append(f"{node_id}: unknown district")
+    return errors
+
+
+def check_history_endpoints() -> list[str]:
+    frames = _history_frames()
+    if frames is None:
+        return []
+    nodes, edges, _citations, _stops, _site_history = frames
+    errors: list[str] = []
+    node_ids = set(nodes["node_id"].to_list())
+    for row in edges.to_dicts():
+        if row["subject_id"] not in node_ids:
+            errors.append(f"{row['edge_id']}: unknown subject {row['subject_id']}")
+        if row["object_id"] not in node_ids:
+            errors.append(f"{row['edge_id']}: unknown object {row['object_id']}")
+        if row["subject_id"] == row["object_id"]:
+            errors.append(f"{row['edge_id']}: self-loop")
+        if row["predicate"] not in HISTORY_PREDICATES:
+            errors.append(f"{row['edge_id']}: unknown predicate {row['predicate']}")
+    sites = nodes.filter(pl.col("kind") == "site")["node_id"].to_list()
+    structural = edges.filter(
+        (pl.col("predicate") == "located_in")
+        & (pl.col("link_basis") == "structural")
+        & pl.col("object_id").str.starts_with("district:")
+    ).group_by("subject_id").len()
+    counts = dict(
+        zip(
+            structural["subject_id"].to_list(),
+            structural["len"].to_list(),
+            strict=False,
+        )
+    )
+    for site_id in sites:
+        if counts.get(site_id, 0) != 1:
+            errors.append(
+                f"{site_id}: expected one structural district edge, "
+                f"found {counts.get(site_id, 0)}"
+            )
+    return errors[:100]
+
+
+def check_history_citations() -> list[str]:
+    frames = _history_frames()
+    if frames is None:
+        return []
+    nodes, edges, citations, stops, _site_history = frames
+    errors: list[str] = []
+    known = set(citations["citation_id"].to_list())
+    for row in citations.to_dicts():
+        if not row["title"]:
+            errors.append(f"{row['citation_id']}: citation needs a title")
+        if not (row["url"] or row["doi"] or row["isbn"]):
+            errors.append(f"{row['citation_id']}: citation needs a URL, DOI or ISBN")
+    for _table, rows in (
+        ("node", nodes.to_dicts()),
+        ("edge", edges.to_dicts()),
+        ("stop", stops.to_dicts()),
+    ):
+        for row in rows:
+            citation_ids = row["citation_ids"] or []
+            label = (
+                row.get("node_id")
+                or row.get("edge_id")
+                or f"{row.get('theme_id')}/{row.get('stop_index')}"
+            )
+            if not citation_ids:
+                errors.append(f"{label}: no citations")
+            for citation_id in citation_ids:
+                if citation_id not in known:
+                    errors.append(f"{label}: unknown citation {citation_id}")
+    for row in edges.filter(pl.col("link_basis") == "thematic").to_dicts():
+        if not str(row["basis"]).startswith("rule:"):
+            errors.append(f"{row['edge_id']}: thematic edge needs a rule basis")
+    return errors[:100]
+
+
+def check_history_dates() -> list[str]:
+    frames = _history_frames()
+    if frames is None:
+        return []
+    nodes, edges, _citations, _stops, _site_history = frames
+    errors: list[str] = []
+    precisions = {"day", "year", "decade", "century", "range", "circa", "unknown"}
+    for _table, rows in (("node", nodes.to_dicts()), ("edge", edges.to_dicts())):
+        for row in rows:
+            label = row.get("node_id") or row.get("edge_id")
+            if row["date_precision"] not in precisions:
+                errors.append(f"{label}: invalid date_precision {row['date_precision']}")
+            start, end = row["date_start"], row["date_end"]
+            if start is not None and not (-4000 <= start <= 2100):
+                errors.append(f"{label}: date_start outside range")
+            if end is not None and not (-4000 <= end <= 2100):
+                errors.append(f"{label}: date_end outside range")
+            if start is not None and end is not None and start > end:
+                errors.append(f"{label}: date_start after date_end")
+            if row["date_precision"] == "circa" and row["date_display"] and not str(
+                row["date_display"]
+            ).lower().startswith(("c.", "c ", "circa")):
+                errors.append(f"{label}: circa display should begin 'c.'")
+    return errors[:100]
+
+
+def check_history_confidence() -> list[str]:
+    frames = _history_frames()
+    if frames is None:
+        return []
+    nodes, edges, _citations, _stops, _site_history = frames
+    errors: list[str] = []
+    for _table, rows in (("node", nodes.to_dicts()), ("edge", edges.to_dicts())):
+        for row in rows:
+            label = row.get("node_id") or row.get("edge_id")
+            confidence = row.get("confidence")
+            if confidence is None:
+                continue
+            if not (0.0 <= confidence <= 1.0):
+                errors.append(f"{label}: confidence outside 0..1")
+            if row["evidence_class"] in {"inferred"} and confidence > 0.85:
+                errors.append(f"{label}: inferred confidence above 0.85")
+            if row["evidence_class"] not in {"stated", "observed", "inferred", "curated"}:
+                errors.append(f"{label}: unknown evidence_class {row['evidence_class']}")
+            if row.get("link_basis") == "thematic" and confidence > 0.85:
+                errors.append(f"{label}: thematic confidence above 0.85")
+    return errors[:100]
+
+
+def check_history_licences() -> list[str]:
+    frames = _history_frames()
+    if frames is None:
+        return []
+    nodes, edges, citations, _stops, _site_history = frames
+    errors: list[str] = []
+    with (CONFIG_DIR / "sources.yaml").open(encoding="utf-8") as handle:
+        sources = yaml.safe_load(handle)["sources"]
+    allowed = set(sources) | {"geocymru_curated"}
+    for _table, rows in (("node", nodes.to_dicts()), ("edge", edges.to_dicts())):
+        for row in rows:
+            source_id = row.get("source_id") or ""
+            label = row.get("node_id") or row.get("edge_id")
+            if source_id and source_id not in allowed:
+                errors.append(f"{label}: unknown source {source_id}")
+            if source_id in {"coal_tips", "mindat", "bgs_premium"}:
+                errors.append(f"{label}: restricted source {source_id}")
+    for row in citations.to_dicts():
+        source_id = row.get("source_id") or ""
+        if source_id and source_id not in allowed:
+            errors.append(f"{row['citation_id']}: unknown citation source {source_id}")
+    allowed_licences = ("public domain", "cc0", "cc by", "cc-by", "cc by-sa", "cc-by-sa", "pd")
+    for row in nodes.filter(pl.col("image_url") != "").to_dicts():
+        licence = str(row.get("image_licence") or "").casefold()
+        forbidden = any(
+            token in licence for token in ("nc", "nd", "noncommercial", "no-deriv")
+        )
+        if not licence or forbidden:
+            errors.append(f"{row['node_id']}: incompatible or missing image licence")
+        elif not any(token in licence for token in allowed_licences):
+            errors.append(
+                f"{row['node_id']}: image licence {row['image_licence']!r} not allowlisted"
+            )
+        if not row.get("image_attribution"):
+            errors.append(f"{row['node_id']}: image needs attribution")
+    return errors[:100]
+
+
+def check_history_coverage() -> list[str]:
+    frames = _history_frames()
+    if frames is None:
+        return []
+    nodes, edges, _citations, stops, site_history = frames
+    errors: list[str] = []
+    themes = nodes.filter(pl.col("kind") == "theme").to_dicts()
+    theme_ids = {theme["node_id"] for theme in themes}
+    for theme in themes:
+        theme_id = theme["node_id"]
+        if not theme["theme_kind"] or not theme["theme_group"]:
+            errors.append(f"{theme_id}: missing theme_kind or group")
+        theme_stops = stops.filter(pl.col("theme_id") == theme_id)
+        if theme_stops.height == 0:
+            errors.append(f"{theme_id}: no stops")
+        if len(theme["citation_ids"] or []) < 2:
+            errors.append(f"{theme_id}: needs at least two citations")
+        documented = site_history.filter(
+            (pl.col("theme_id") == theme_id) & (pl.col("link_basis") == "documented")
+        ).height
+        has_place = edges.filter(
+            (pl.col("subject_id") == theme_id) | (pl.col("object_id") == theme_id)
+        ).height > 0
+        if documented == 0 and not has_place:
+            errors.append(f"{theme_id}: no documented site or representative place")
+    history_nodes = nodes.filter(pl.col("kind").is_in([*list(HISTORY_KINDS), "theme"]))
+    for node in history_nodes.to_dicts():
+        connected = edges.filter(
+            (pl.col("subject_id") == node["node_id"]) | (pl.col("object_id") == node["node_id"])
+        ).height
+        if connected == 0:
+            errors.append(f"{node['node_id']}: orphan history node")
+    documented_total = site_history.filter(pl.col("link_basis") == "documented").height
+    thematic_total = site_history.filter(pl.col("link_basis") == "thematic").height
+    if documented_total < 60:
+        errors.append(f"history: documented site links fell to {documented_total} (floor 60)")
+    if thematic_total < 1000:
+        errors.append(f"history: thematic site links fell to {thematic_total} (floor 1000)")
+    if len(theme_ids) < 16:
+        errors.append(f"history: expected at least 16 themes, found {len(theme_ids)}")
+    return errors[:100]
+
+
+def check_licences() -> list[str]:
+    """Forbidden sources must not appear in data files.
+
+    Documentation files are expected to name restricted sources so readers can
+    see what was excluded; only the data outputs are scanned.
+    """
+    errors: list[str] = []
+    if not WEB_DATA_DIR.exists():
+        return ["published data directory missing"]
+    scan = set(DATA_FILES)
+    for path in WEB_DATA_DIR.glob("history_*.csv"):
+        scan.add(path.name)
+    history_dir = WEB_DATA_DIR / "history"
+    if history_dir.exists():
+        for path in history_dir.rglob("*.json"):
+            scan.add(str(path.relative_to(WEB_DATA_DIR)))
+    for name in scan:
+        path = WEB_DATA_DIR / name
+        if not path.exists():
+            continue
+        if path.suffix == ".parquet":
+            continue
+        text = path.read_text(encoding="utf-8", errors="ignore").lower()
+        for token in FORBIDDEN:
+            if token in text:
+                errors.append(f"{name}: contains forbidden source {token}")
+    licences = WEB_DATA_DIR / "licences.json"
+    if not licences.exists():
+        errors.append("licences.json missing")
+    else:
+        payload = json.loads(licences.read_text(encoding="utf-8"))
+        for key in FORBIDDEN:
+            meta = payload.get(key)
+            if meta and meta.get("published"):
+                errors.append(f"{key}: restricted source marked published")
+    return errors
+
+
 def run_all() -> list[str]:
     errors: list[str] = []
     errors.extend(check_counts())
@@ -291,4 +601,11 @@ def run_all() -> list[str]:
     errors.extend(check_separation())
     errors.extend(check_terrain_sanity())
     errors.extend(check_districts())
+    errors.extend(check_history_ids())
+    errors.extend(check_history_endpoints())
+    errors.extend(check_history_citations())
+    errors.extend(check_history_dates())
+    errors.extend(check_history_confidence())
+    errors.extend(check_history_licences())
+    errors.extend(check_history_coverage())
     return errors

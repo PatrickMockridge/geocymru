@@ -89,4 +89,25 @@ describe('filter store', () => {
     useMapStore.getState().toggleLayer('does-not-exist');
     expect(useMapStore.getState().layerVisibility['does-not-exist']).toBe(true);
   });
+
+  it('theme, entity, district and site focus are mutually exclusive', () => {
+    useMapStore.getState().selectTheme('hist:theme:coal', 2);
+    expect(useMapStore.getState().selectedTheme).toBe('hist:theme:coal');
+    expect(useMapStore.getState().themeStop).toBe(2);
+    useMapStore.getState().selectEntity('hist:person:mabon');
+    expect(useMapStore.getState().selectedTheme).toBeNull();
+    expect(useMapStore.getState().selectedEntity).toBe('hist:person:mabon');
+    useMapStore.getState().selectDistrict('central_wales');
+    expect(useMapStore.getState().selectedEntity).toBeNull();
+    expect(useMapStore.getState().selectedDistrict).toBe('central_wales');
+    useMapStore.getState().select(null);
+    expect(useMapStore.getState().selectedDistrict).toBeNull();
+  });
+
+  it('clamps theme stop indexes', () => {
+    useMapStore.getState().selectTheme('hist:theme:coal', 99);
+    expect(useMapStore.getState().themeStop).toBe(20);
+    useMapStore.getState().setThemeStop(-4);
+    expect(useMapStore.getState().themeStop).toBe(0);
+  });
 });

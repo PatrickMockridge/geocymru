@@ -1,0 +1,426 @@
+# Bibliographic citations for the curated history graph.
+# These are citation records, not bulk-ingested datasets. Wikipedia is cited and
+# linked, never copied. External works are citation-only unless marked OGL/CC.
+citations:
+  - id: cite-source-minescan
+    title: MINESCAN mine sites
+    publisher: Natural Resources Wales
+    url: https://datamap.gov.wales/layers/geonode:nrw_minescan
+    licence: OGL-3.0
+    source_id: minescan
+    accessed: "2026-11-28"
+  - id: cite-source-metal-mines
+    title: NRW Metal Mines
+    publisher: Natural Resources Wales
+    url: https://datamap.gov.wales/layers/geonode:nrw_metal_mines
+    licence: OGL-3.0
+    source_id: metal_mines
+    accessed: "2026-11-28"
+  - id: cite-source-wikidata
+    title: Wikidata
+    publisher: Wikimedia Foundation
+    url: https://www.wikidata.org/
+    licence: CC0-1.0
+    source_id: wikidata
+    accessed: "2026-11-28"
+  - id: cite-source-nmrw
+    title: National Monuments Record of Wales
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/
+    licence: OGL-3.0
+    source_id: nmrw
+    accessed: "2026-11-28"
+  - id: cite-source-bgs625k
+    title: "BGS Geology 1:625,000"
+    publisher: British Geological Survey
+    url: https://www.bgs.ac.uk/datasets/bgs-geology/
+    licence: OGL-3.0
+    source_id: bgs_625k
+    accessed: "2026-11-28"
+  - id: cite-source-wikipedia
+    title: Wikipedia
+    publisher: Wikimedia Foundation
+    url: https://en.wikipedia.org/
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-source-commons
+    title: Wikimedia Commons
+    publisher: Wikimedia Foundation
+    url: https://commons.wikimedia.org/
+    licence: per-file
+    source_id: wikimedia_commons
+    accessed: "2026-11-28"
+  - id: cite-geocymru-districts
+    title: GeoCymru approximate mining districts
+    publisher: GeoCymru contributors
+    url: https://github.com/PatrickMockridge/geocymru
+    licence: CC-BY-4.0
+    source_id: geocymru_curated
+    accessed: "2026-11-28"
+
+  - id: cite-parys-coflein
+    title: Parys Mountain copper mine
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/sites/41173
+    licence: OGL-3.0
+    source_id: nmrw
+    accessed: "2026-11-28"
+  - id: cite-parys-wikipedia
+    title: Parys Mountain
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Parys_Mountain
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-thomas-williams-wikipedia
+    title: Thomas Williams of Llanidan
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Thomas_Williams_of_Llanidan
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-conder-token-wikipedia
+    title: Conder token
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Conder_token
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-bnj-2005-williams
+    title: Thomas Williams and the copper trade
+    publisher: British Numismatic Journal 75
+    url: https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/2005_BNJ_75_8.pdf
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-bbc-parys
+    title: Copper kingdom at Parys Mountain
+    publisher: BBC Wales
+    url: https://www.bbc.co.uk/blogs/waleshistory/2012/02/copper_kingdom_parys_mountain_amlwch.html
+    licence: citation-only
+    accessed: "2026-11-28"
+
+  - id: cite-welsh-gold-wikipedia
+    title: Welsh gold
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Welsh_gold
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-dolaucothi-wikipedia
+    title: Dolaucothi Gold Mines
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Dolaucothi_Gold_Mines
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-dolaucothi-national-trust
+    title: Dolaucothi
+    publisher: National Trust
+    url: https://www.nationaltrust.org.uk/visit/wales/dolaucothi
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-clogau-wikipedia
+    title: Clogau Gold Mine
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Clogau_Gold_Mine
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-gwynfynydd-wikipedia
+    title: Gwynfynydd Gold Mine
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Gwynfynydd_Gold_Mine
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-visitwales-welsh-gold
+    title: Welsh precious metal mines
+    publisher: Visit Wales
+    url: https://www.visitwales.com/en-us/things-do/attractions/underground-mining-attractions/welsh-precious-metal-mines-visit
+    licence: citation-only
+    accessed: "2026-11-28"
+
+  - id: cite-cwmystwyth-wikipedia
+    title: Cwmystwyth Mines
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Cwmystwyth_Mines
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-nerc-cwmystwyth
+    title: Cwmystwyth and Rheidol valley mining
+    publisher: NERC / Welsh Metal Mines
+    url: https://nora.nerc.ac.uk/id/eprint/10020/1/WFMR76005.pdf
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-walesher-rheidol
+    title: Rheidol valley mining record
+    publisher: Wales Historic Environment Record
+    url: http://www.walesher1974.org/her/app/php/herumd.php?group=DAT&level=3&docid=301378394
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-aberystwyth-castle-wikipedia
+    title: Aberystwyth Castle
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Aberystwyth_Castle
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-thomas-bushell-wikipedia
+    title: Thomas Bushell
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Thomas_Bushell
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-bnj-1913-aberystwyth
+    title: The coinage of Aberystwith, 1637-42
+    publisher: British Numismatic Journal 10
+    url: https://britnumsoc.org/publications/Digital%20BNJ/pdfs/1913_BNJ_10_12.pdf
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-bnj-1993-cardiganshire
+    title: "A case-history of British bullion: Cardiganshire"
+    publisher: British Numismatic Journal 63
+    url: https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/1993_BNJ_63_7.pdf
+    licence: citation-only
+    accessed: "2026-11-28"
+
+  - id: cite-aberfan-wikipedia
+    title: Aberfan disaster
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Aberfan_disaster
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-aberfan-british-academy
+    title: Lessons from the Aberfan disaster
+    publisher: British Academy Review
+    url: https://www.thebritishacademy.ac.uk/publishing/review/12/lessons-aberfan-disaster-and-its-aftermath/
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-tower-wikipedia
+    title: Tower Colliery
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Tower_Colliery
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-tower-bbc
+    title: Coal mine closes with celebration
+    publisher: BBC News
+    url: http://news.bbc.co.uk/2/mobile/uk_news/wales/7200432.stm
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-tower-guardian
+    title: When the coal finally ran out
+    publisher: The Guardian
+    url: https://www.theguardian.com/uk/2008/jan/26/mining.uknews4
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-num-wikipedia
+    title: National Union of Mineworkers
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/National_Union_of_Mineworkers_(Great_Britain)
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+
+  - id: cite-unesco-slate
+    title: The Slate Landscape of Northwest Wales
+    publisher: UNESCO World Heritage Centre
+    url: https://whc.unesco.org/en/list/1633/
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-penrhyn-wikipedia
+    title: Penrhyn Quarry
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Penrhyn_Quarry
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-dinorwic-wikipedia
+    title: Dinorwic Quarry
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Dinorwic_Quarry
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-blaenavon-unesco
+    title: Blaenavon Industrial Landscape
+    publisher: UNESCO World Heritage Centre
+    url: https://whc.unesco.org/en/list/984/
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-trevithick-wikipedia
+    title: Richard Trevithick
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Richard_Trevithick
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-cyfarthfa-wikipedia
+    title: Cyfarthfa Ironworks
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Cyfarthfa_Ironworks
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-dowlais-wikipedia
+    title: Dowlais Ironworks
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Dowlais_Ironworks
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+
+  - id: cite-great-orme-bbc
+    title: Great Orme copper mine traded widely in Bronze Age
+    publisher: BBC News
+    url: https://www.bbc.com/news/uk-wales-50213846
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-great-orme-antiquity
+    title: Boom and bust in Bronze Age Britain
+    publisher: Antiquity
+    url: https://www.cambridge.org/core/journals/antiquity/article/boom-and-bust-in-bronze-age-britain-major-copper-production-from-the-great-orme-mine-and-european-trade-c-16001400-bc/356E30145B1F6597D8AAA0DDBE69BD51
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-copa-hill
+    title: Bronze Age lead mining at Copa Hill, Cwmystwyth
+    publisher: Historical Metallurgy Society
+    url: https://hmsjournal.org/index.php/home/article/download/291/280
+    licence: citation-only
+    accessed: "2026-11-28"
+
+  - id: cite-halkyn-wikipedia
+    title: Halkyn Mountain
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Halkyn_Mountain
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-minera-wikipedia
+    title: Minera Lead Mines
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Minera_Lead_Mines
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-swansea-copperopolis
+    title: Copperopolis
+    publisher: Swansea Museum
+    url: https://www.swanseamuseum.co.uk/whats-on/past-exhibitions/copperopolis/
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-cadw-hafod
+    title: Hafod and the Lower Swansea Valley
+    publisher: Cadw
+    url: https://cadw.gov.wales/sites/default/files/2019-05/Hafod%20and%20the%20Lower%20Swansea%20Valley-%20Understanding%20Urban%20Character_0.pdf
+    licence: citation-only
+    accessed: "2026-11-28"
+
+  - id: cite-mines-royal-graces
+    title: Mines Royal Co
+    publisher: Grace's Guide to British Industrial History
+    url: https://www.gracesguide.co.uk/Mines_Royal_Co
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-mines-royal-national-trust
+    title: The Elizabethan miners
+    publisher: National Trust
+    url: https://www.nationaltrust.org.uk/borrowdale-and-derwent-water/documents/elizabethan-miners.pdf
+    licence: citation-only
+    accessed: "2026-11-28"
+
+  - id: cite-merthyr-rising-wikipedia
+    title: Merthyr Rising
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Merthyr_Rising
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-newport-rising-wikipedia
+    title: Newport Rising
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Newport_Rising
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-senghenydd-wikipedia
+    title: Universal Colliery, Senghenydd
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Universal_Colliery
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-gresford-wikipedia
+    title: Gresford disaster
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Gresford_disaster
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+
+  - id: cite-ffestiniog-railway-wikipedia
+    title: Ffestiniog Railway
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Ffestiniog_Railway
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-taff-vale-wikipedia
+    title: Taff Vale Railway
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Taff_Vale_Railway
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-swansea-canal-wikipedia
+    title: Swansea Canal
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Swansea_Canal
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-cardiff-docks-wikipedia
+    title: Cardiff Docks
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Cardiff_Docks
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-barry-docks-wikipedia
+    title: Barry Docks
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Barry_Docks
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+
+  - id: cite-big-pit-wikipedia
+    title: Big Pit National Coal Museum
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Big_Pit_National_Coal_Museum
+    licence: CC-BY-SA-4.0
+    source_id: wikipedia
+    accessed: "2026-11-28"
+  - id: cite-gov-wales-coal-tips
+    title: Find disused coal tips
+    publisher: Welsh Government
+    url: https://www.gov.wales/find-disused-coal-tips
+    licence: restricted-view-only
+    accessed: "2026-11-28"
+  - id: cite-bgs-history
+    title: Our history
+    publisher: British Geological Survey
+    url: https://www.bgs.ac.uk/about-bgs/our-history/
+    licence: citation-only
+    accessed: "2026-11-28"
+  - id: cite-welsh-lidar
+    title: Welsh Government LiDAR
+    publisher: Welsh Government
+    url: https://datamap.gov.wales/
+    licence: OGL-3.0
+    accessed: "2026-11-28"

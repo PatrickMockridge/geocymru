@@ -9,6 +9,8 @@ recorded per record and in `web/public/data/licences.json`.
 | DataMapWales / Natural Resources Wales layers | Open Government Licence 3.0 (verify per layer) | open | Yes, with NRW attribution |
 | Cadw designated historic assets | Open Government Licence 3.0 | open | Yes, with the Cadw attribution |
 | Wikidata | CC0 1.0 | open | Yes |
+| GeoCymru curated history | CC BY 4.0 | open | Yes, with "GeoCymru contributors" |
+| Wikimedia Commons history images | Per-file: PD, CC0, CC BY, CC BY-SA | open | Hotlinked with per-file licence and attribution; no NC/ND |
 | RCAHMW / Coflein NMRW | Open Government Licence 3.0 | open | Yes, with RCAHMW attribution |
 | Welsh Government LiDAR | Open Government Licence 3.0 | open | Yes, with Welsh Government attribution |
 | OpenStreetMap | ODbL 1.0 | open_sharealike | Separate `data/osm/` collection only |
@@ -26,3 +28,6 @@ recorded per record and in `web/public/data/licences.json`.
 - LiDAR: `Contains Welsh Government LiDAR data © Crown copyright and database right 2026`
 - OSM: `© OpenStreetMap contributors, ODbL 1.0`
 - Wikipedia: `Text adapted from Wikipedia, CC BY-SA 4.0`
+- Curated history: `GeoCymru curated history, CC BY 4.0`
+- Commons images: per-file attribution as recorded in `history/graph.json` and
+  the theme/entity panels; no NC/ND or fair-use files.

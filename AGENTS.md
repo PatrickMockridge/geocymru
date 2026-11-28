@@ -6,7 +6,8 @@
 - Web: `cd web && npm ...`.
 - Gate: `make check` runs ruff, pyright, pytest and the data checks.
 - Data chain: `ingest -> normalize -> geology -> designations -> nmrw -> resolve
-  -> lidar -> terrain -> infer -> build -> tiles -> publish -> validate`.
+  -> lidar -> terrain -> infer -> history -> build -> tiles -> publish ->
+  validate`.
 - `geocymru lidar` downloads 3.6 GB into `data/raw/lidar/`; never commit it.
 
 ## Rules
@@ -21,6 +22,13 @@
   observed evidence goes in `site_commodities`; inferred rows stay flagged.
 - Every inferred row needs `basis` and `confidence`; inferred confidence is
   capped at 0.85. Depth is a class, never a point measurement.
+- Every history entity, relation, theme and stop needs a citation in
+  `config/history/citations.yaml`; every theme needs at least two. `curated`
+  history never enters the stated site tables. Documented site links must be
+  explicit, source-resolved or a unique exact name + district; never fuzzy.
+- No Wikipedia article text and no coal-tip geometry/attributes in history data.
+  Commons images are allowlisted PD/CC0/CC BY/CC BY-SA only, hotlinked with
+  per-file attribution.
 - Do not present the 1:625k host rock or the district model as site-scale
   geology.
 - When a source refresh changes a count, update `config/expected_counts.yaml`

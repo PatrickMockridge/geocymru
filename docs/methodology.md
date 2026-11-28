@@ -18,7 +18,7 @@ records and source snapshot behind it.
 ## Pipeline
 
 ```
-ingest -> normalize -> resolve -> build -> tiles -> publish -> validate
+ingest -> normalize -> resolve -> infer -> history -> build -> tiles -> publish -> validate
 ```
 
 - **ingest** fetches each source into `data/raw/<source>/` with a `.meta.json`
@@ -26,6 +26,8 @@ ingest -> normalize -> resolve -> build -> tiles -> publish -> validate
 - **normalize** maps each source into a common record: name, aliases, type,
   status, commodities, dates, coordinates, region, geology and provenance.
 - **resolve** merges records that describe the same site.
+- **infer** builds commodity, access, depth, district and surface inference.
+- **history** builds the curated history graph from `config/history/`.
 - **build** writes the DuckDB warehouse.
 - **tiles** writes PMTiles for the map.
 - **publish** writes the static contract under `web/public/data/`.
@@ -101,6 +103,10 @@ list. Each row has a commodity, a role, an `evidence_class` (`stated`,
 register's `commodities` field is the stated set only; inferred commodities are
 never promoted into it.
 
+The history graph adds a fourth class, `curated`, for project-authored synthesis
+with citations. Curated rows are kept in the history tables and are never
+promoted into `sites.commodities`, `sites.first_year` or any stated table.
+
 - **Stated** commodities come from MINESCAN `metals_sol`, Metal Mines `ore`,
   Wikidata `P1056` products and NMRW mine types.
 - **Observed** commodities come from mapped NMRW records within 100 m of a site
@@ -144,6 +150,22 @@ machine-checkable: `source:<id>:<field>`, `spatial:<id>:<feature>`,
 `rule:<rule_id>`, `model:<system_id>` or `dem:lidar_dtm_1m`. The validator checks
 that every inferred row has a basis and that model-based rows name a model.
 
+## History graph
+
+`geocymru history` builds a curated graph from `config/history/*.yaml`. Every
+published site becomes a node with one structural district edge and one
+`has_resource` edge per stated commodity. Documented site, person, organisation,
+event, artefact and place links are cited; thematic site→theme links are
+generated from stated/observed commodities and districts, labelled inferred and
+capped at 0.85. World Heritage and mining-history themes are listed in
+`docs/history.md`; the predicate vocabulary is in
+`docs/history-vocabulary.md`.
+
+Site links use explicit IDs first, then Wikidata/Metal Mines/MINESCAN source
+records, then a unique exact name within a district. There is no fuzzy matching.
+The graph does not republish Wikipedia article text; Wikipedia is a citation and
+link-out. Commons images are hotlinked with per-file licence and attribution.
+
 ## Known limits
 
 - The geology layer is 1:625,000; it is a regional overview, not a site-scale
@@ -172,4 +194,7 @@ that every inferred row has a basis and that model-based rows name a model.
 4. If it describes sites, add it to `RESOLVE_SOURCES` and decide its canonical
    priority.
 5. Add a count to `config/expected_counts.yaml` if the source is stable.
-6. Run `make check` and inspect `reports/resolution_review.csv`.
+6. For history citations, add the work to `config/history/citations.yaml` and
+   reference it from entities, relations, themes or stops. Curated history data
+   does not need a `SourceRecord`.
+7. Run `make check` and inspect `reports/resolution_review.csv`.

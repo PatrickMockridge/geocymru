@@ -72,7 +72,7 @@ sources:
     ingest_allowed: true
     publication_allowed: true
     required: true
-    capabilities: [notable_sites, aliases, wikipedia_links, designations]
+    capabilities: [notable_sites, aliases, wikipedia_links, designations, history_entities]
     url: https://query.wikidata.org/sparql
     attribution: Wikidata contributors, CC0
     licence: CC0-1.0
@@ -164,6 +164,41 @@ sources:
     notes: >
       Quarries, shafts, adits and workings. Published only under data/osm/ with
       an ODbL notice and never merged into the open site register.
+    last_verified: 2026-11-28
+
+  geocymru_curated:
+    name: GeoCymru curated history
+    publisher: GeoCymru contributors
+    lane: open
+    ingest_allowed: false
+    publication_allowed: true
+    required: false
+    capabilities: [curated_history, citations]
+    url: https://github.com/PatrickMockridge/geocymru
+    attribution: GeoCymru contributors
+    licence: CC-BY-4.0
+    licence_url: https://creativecommons.org/licenses/by/4.0/
+    notes: >
+      Project-authored synthesis in config/history/. Not a historical source in
+      itself; every claim cites one or more external sources.
+    last_verified: 2026-11-28
+
+  wikimedia_commons:
+    name: Wikimedia Commons
+    publisher: Wikimedia Foundation
+    lane: open
+    ingest_allowed: true
+    publication_allowed: true
+    required: false
+    capabilities: [history_images]
+    url: https://commons.wikimedia.org/w/api.php
+    attribution: Wikimedia Commons contributors
+    licence: per-file
+    licence_url: https://commons.wikimedia.org/wiki/Commons:Licensing
+    notes: >
+      Allowlisted image metadata only (PD, CC0, CC BY, CC BY-SA). Images are
+      hotlinked from Commons with per-file attribution; no binary is copied into
+      the dataset and no NC/ND or fair-use files are used.
     last_verified: 2026-11-28
 
   wikipedia:

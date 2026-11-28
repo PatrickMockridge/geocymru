@@ -16,6 +16,10 @@ export interface ViewState {
   layers: Record<string, boolean> | null;
   query: string;
   site: string | null;
+  district?: string | null;
+  theme?: string | null;
+  entity?: string | null;
+  stop?: number | null;
 }
 
 export const DEFAULT_STATE: ViewState = {
@@ -28,6 +32,10 @@ export const DEFAULT_STATE: ViewState = {
   layers: null,
   query: '',
   site: null,
+  district: null,
+  theme: null,
+  entity: null,
+  stop: null,
 };
 
 function number(value: string | null, fallback: number): number {
@@ -69,6 +77,12 @@ export function parseUrl(search: string): ViewState {
     layers: parseLayers(params.get('layers')),
     query: params.get('q') ?? '',
     site: params.get('site'),
+    district: params.get('district'),
+    theme: params.get('theme'),
+    entity: params.get('entity'),
+    stop: params.get('theme')
+      ? Math.min(20, Math.max(0, Math.round(number(params.get('stop'), 0))))
+      : null,
   };
 }
 
@@ -87,6 +101,15 @@ export function toSearchParams(state: ViewState): string {
   if (layers !== null) params.set('layers', layers);
   if (state.minSources > 1) params.set('min', String(state.minSources));
   if (state.query) params.set('q', state.query);
-  if (state.site) params.set('site', state.site);
+  if (state.site) {
+    params.set('site', state.site);
+  } else if (state.theme) {
+    params.set('theme', state.theme);
+    if (state.stop != null && state.stop > 0) params.set('stop', String(state.stop));
+  } else if (state.entity) {
+    params.set('entity', state.entity);
+  } else if (state.district) {
+    params.set('district', state.district);
+  }
   return params.toString();
 }

@@ -18,6 +18,8 @@ recorded in `config/expected_counts.yaml`.
 | Natural Resources Wales | RIGS | 840 | OGL 3.0 | open |
 | Office for National Statistics | Wales country boundary | 1 | OGL 3.0 | open |
 | OpenStreetMap | Quarries, shafts, adits | not yet ingested | ODbL 1.0 | open_sharealike |
+| GeoCymru contributors | Curated history narratives and relations | `config/history/` | CC BY 4.0 | open |
+| Wikimedia Commons | Allowlisted history images | per-file | per-file (PD/CC0/CC BY/CC BY-SA) | open |
 
 ## Endpoints
 
@@ -43,6 +45,22 @@ recorded in `config/expected_counts.yaml`.
 | BGS BritPits | Premium; the open index is WMS-only and does not expose attributes. |
 | BGS Mineral Resources 1:50k | Premium, about £0.14/km². |
 | Coal Authority vector mine entries | Vector data is priced; only raster WMS is free. |
+
+## History citations
+
+The history graph has two provenance layers:
+
+1. **Data sources** in `config/sources.yaml` (Wikidata, Wikipedia link-out,
+   NRW/MINESCAN, RCAHMW/Coflein, BGS, Commons).
+2. **Bibliography** in `config/history/citations.yaml`. These are citation
+   records, not bulk-ingested datasets, and may point to Cadw, UNESCO, the
+   British Numismatic Journal, NERC, the National Trust, local HERs, newspapers
+   or books.
+
+Every entity, relation, theme and stop cites at least one bibliography record;
+every theme cites at least two. Wikipedia is cited and linked, never copied.
+Wikidata QIDs are verified at build time; mismatches go to
+`reports/history_wikidata_suggestions.csv`.
 
 ## Attribution
 

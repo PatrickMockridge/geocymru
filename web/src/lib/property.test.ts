@@ -76,6 +76,36 @@ describe('filter algebra properties', () => {
     for (const site of fixtures) expect(siteMatches(site, top)).toBe(true);
   });
 
+  it('URL round-trips theme focus and stop', () => {
+    fc.assert(
+      fc.property(
+        fc.constantFrom('coal', 'welsh-gold', 'slate'),
+        fc.integer({ min: 0, max: 20 }),
+        (theme, stop) => {
+          const state = {
+            z: 8,
+            lat: 52.4,
+            lon: -3.7,
+            types: [...SITE_TYPE_UNIVERSE],
+            commodities: [...COMMODITY_UNIVERSE],
+            minSources: 1,
+            layers: null,
+            query: '',
+            site: null,
+            district: null,
+            theme,
+            entity: null,
+            stop,
+          };
+          const parsed = parseUrl(`?${toSearchParams(state)}`);
+          expect(parsed.theme).toBe(theme);
+          expect(parsed.stop).toBe(stop);
+        },
+      ),
+      { numRuns: 50 },
+    );
+  });
+
   it('URL round-trips random filters and layers', () => {
     fc.assert(
       fc.property(

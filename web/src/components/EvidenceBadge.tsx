@@ -1,5 +1,5 @@
 interface EvidenceBadgeProps {
-  kind: 'stated' | 'observed' | 'inferred';
+  kind: 'stated' | 'observed' | 'inferred' | 'curated' | 'thematic';
   confidence?: number | null;
   basis?: string;
   label?: string;
@@ -9,6 +9,8 @@ const LABELS = {
   stated: 'source',
   observed: 'mapped',
   inferred: 'inferred',
+  curated: 'curated',
+  thematic: 'thematic',
 };
 
 export function EvidenceBadge({ kind, confidence, basis, label }: EvidenceBadgeProps) {

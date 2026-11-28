@@ -1,6 +1,13 @@
 import pytest
 
-from geocymru.mcp.server import _safe_sql
+from geocymru.mcp.server import (
+    DB_PATH,
+    _safe_sql,
+    history_search,
+    history_theme,
+    history_themes,
+    site_history,
+)
 
 
 def test_safe_sql_accepts_select_and_with():
@@ -25,3 +32,15 @@ def test_safe_sql_accepts_select_and_with():
 def test_safe_sql_rejects(query):
     with pytest.raises(ValueError):
         _safe_sql(query)
+
+
+def test_history_tools_when_warehouse_is_built():
+    if not DB_PATH.exists():
+        pytest.skip("history warehouse not built")
+    themes = history_themes()
+    assert len(themes) >= 16
+    assert history_search("Parys", limit=3)
+    theme = history_theme("hist:theme:conder-tokens")
+    assert theme["stops"]
+    rows = site_history("wls:dolaucothi-74a4a6")
+    assert any(row["link_basis"] == "documented" for row in rows)

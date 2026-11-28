@@ -40,6 +40,13 @@ It ships three things from one pipeline:
   and surface-expression class, each with a rule basis and confidence.
 - **18 district profiles** (Central Wales, Dolgellau, Parys Mountain,
   Halkyn–Minera, South Wales Coalfield, Slate Belt and others).
+- **A curated history graph** with 16 themes covering copper and Conder tokens,
+  Welsh gold, Rheidol lead–zinc–silver and the Aberystwyth mint, coal, slate,
+  iron, Halkyn–Minera, Great Orme, Swansea smelting, stone and industrial
+  minerals, Roman mining, Mines Royal, labour and community, transport and ports,
+  environment and heritage, and science and survey. Every published site is a
+  graph node with district and stated-commodity context; documented people,
+  organisations, events, artefacts and places are cited.
 - BGS bedrock, superficial deposits and faults; 474 GCR sites and 840 RIGS.
 
 **Measured vs inferred.** Everything from a source is `stated` or `observed`.
@@ -69,6 +76,7 @@ uv run geocymru resolve
 uv run geocymru lidar            # 3.6 GB Welsh 1 m DTM
 uv run geocymru terrain
 uv run geocymru infer
+uv run geocymru history          # curated history graph
 uv run geocymru tiles            # needs Docker
 uv run geocymru build
 uv run geocymru publish
@@ -101,9 +109,13 @@ Example client configuration:
 
 Tools: `search_sites`, `get_site`, `get_site_inference`, `commodity_evidence`,
 `list_districts`, `district_profile`, `districts_near`, `inference_explain`,
-`nearby`, `sites_in_bbox`, `commodity_summary`, `timeline`, `geology_at`,
-`sources_for_site`, and a guarded read-only `sql_query`. Resources:
-`geocymru://datapackage`, `geocymru://sources`.
+`nearby`, `sites_in_bbox`, `commodity_summary`, `timeline`, `history_search`,
+`history_get`, `history_relations`, `history_neighbourhood`, `site_history`,
+`history_themes`, `history_theme`, `history_timeline`, `history_citations`,
+`geology_at`, `sources_for_site`, and a guarded read-only `sql_query`. Resources:
+`geocymru://datapackage`, `geocymru://sources`,
+`geocymru://history/schema`, `geocymru://history/themes`,
+`geocymru://history/citations`.
 
 ## Downloads
 
@@ -128,7 +140,14 @@ Published under `web/public/data/`:
 | `site_inference.csv/json` | The full inferred profile per site |
 | `districts.geojson` | Approximate mining districts |
 | `district_profiles.json` | Measured profile and inferred model per district |
-| `sqlite/geocymru.sqlite` | Queryable SQLite export |
+| `history/index.json` | History themes, counts and period |
+| `history/graph.json` | Full history node/edge graph |
+| `history/themes/<id>.json` | Story stops, documented sites and citations |
+| `history/citations.json` | History bibliography |
+| `history_nodes.csv` | History nodes with evidence and citations |
+| `history_edges.csv` | Documented, thematic and structural edges |
+| `site_history.csv` | Site-to-history links |
+| `sqlite/geocymru.sqlite` | Queryable SQLite export, including history tables |
 | `datapackage.json` | Frictionless metadata and checksums |
 | `llms.txt` | Notes for AI agents |
 
@@ -136,6 +155,7 @@ Published under `web/public/data/`:
 
 - `src/geocymru/ingest` — polite cached fetchers, one adapter per source
 - `src/geocymru/normalize` — vocabularies, source tables, entity resolution
+- `src/geocymru/history` — curated history graph and site linking
 - `src/geocymru/warehouse` — DuckDB build
 - `src/geocymru/tiles` — PMTiles
 - `src/geocymru/publish` — static contract, datapackage, SQLite, llms.txt

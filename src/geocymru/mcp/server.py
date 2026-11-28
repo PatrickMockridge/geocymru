@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Sequence
 from functools import lru_cache
 from typing import Literal, cast
 
@@ -96,6 +97,10 @@ def get_site(site_id: str) -> dict:
         [site_id],
     )
     site["inference"] = _inference_row(site_id)
+    try:
+        site["history"] = site_history(site_id)
+    except ValueError:
+        site["history"] = []
     return site
 
 
@@ -297,6 +302,236 @@ def timeline(start_year: int, end_year: int) -> list[dict]:
     )
 
 
+def _history_rows(sql: str, params: Sequence[object] | None = None) -> list[dict]:
+    try:
+        return _rows(sql, list(params) if params is not None else None)
+    except duckdb.Error as error:
+        if "history_" in str(error) or "site_history" in str(error):
+            raise ValueError(
+                "history tables missing; run `geocymru history` and `geocymru build`"
+            ) from error
+        raise
+
+
+def _theme_id(value: str) -> str:
+    return value if value.startswith("hist:theme:") else f"hist:theme:{value}"
+
+
+def _history_node_row(node_id: str) -> dict:
+    rows = _history_rows("SELECT * FROM history_nodes WHERE node_id = ?", [node_id])
+    if not rows:
+        raise ValueError(f"no history node {node_id!r}")
+    return rows[0]
+
+
+def history_search(query: str, kind: str | None = None, limit: int = 20) -> list[dict]:
+    """Search history labels, aliases and descriptions."""
+    limit = min(max(limit, 1), 100)
+    clause = "AND kind = ?" if kind else ""
+    params: list[object] = [f"%{query}%", f"%{query}%", f"%{query}%"]
+    if kind:
+        params.append(kind)
+    params.append(limit)
+    return _history_rows(
+        f"""SELECT node_id, kind, label, description, date_start, date_end,
+                   date_display, district_id, theme_kind, theme_group, region
+            FROM history_nodes
+            WHERE (label ILIKE ? OR array_to_string(aliases, ' ') ILIKE ?
+                   OR description ILIKE ?) {clause}
+            ORDER BY kind, label LIMIT ?""",
+        params,
+    )
+
+
+def history_get(entity_id: str) -> dict:
+    """Return one history node with citations and its immediate relations."""
+    node = _history_node_row(entity_id)
+    node["citations"] = _history_rows(
+        """SELECT * FROM history_citations
+           WHERE citation_id IN (
+               SELECT unnest(citation_ids) FROM history_nodes WHERE node_id = ?
+           ) ORDER BY citation_id""",
+        [entity_id],
+    )
+    node["outgoing"] = _history_rows(
+        """SELECT e.*, n.label AS neighbour_label, n.kind AS neighbour_kind
+           FROM history_edges e LEFT JOIN history_nodes n ON n.node_id = e.object_id
+           WHERE e.subject_id = ? ORDER BY e.predicate, neighbour_label""",
+        [entity_id],
+    )
+    node["incoming"] = _history_rows(
+        """SELECT e.*, n.label AS neighbour_label, n.kind AS neighbour_kind
+           FROM history_edges e LEFT JOIN history_nodes n ON n.node_id = e.subject_id
+           WHERE e.object_id = ? ORDER BY e.predicate, neighbour_label""",
+        [entity_id],
+    )
+    return node
+
+
+def _history_edges_for(node_id: str) -> list[dict]:
+    return _history_rows(
+        """SELECT e.*, s.label AS subject_label, o.label AS object_label
+           FROM history_edges e
+           LEFT JOIN history_nodes s ON s.node_id = e.subject_id
+           LEFT JOIN history_nodes o ON o.node_id = e.object_id
+           WHERE e.subject_id = ? OR e.object_id = ?""",
+        [node_id, node_id],
+    )
+
+
+def history_relations(
+    entity_id: str,
+    predicate: str | None = None,
+    direction: str = "both",
+    depth: int = 1,
+) -> dict:
+    """Traverse documented, thematic and structural relations from a node."""
+    if direction not in {"in", "out", "both"}:
+        raise ValueError("direction must be 'in', 'out' or 'both'")
+    depth = min(max(depth, 1), 2)
+    node_ids = {entity_id}
+    edges: dict[str, dict] = {}
+    frontier = {entity_id}
+    for _ in range(depth):
+        next_frontier: set[str] = set()
+        for node_id in frontier:
+            for edge in _history_edges_for(node_id):
+                if predicate and edge["predicate"] != predicate:
+                    continue
+                if direction == "out" and edge["subject_id"] != node_id:
+                    continue
+                if direction == "in" and edge["object_id"] != node_id:
+                    continue
+                edges.setdefault(edge["edge_id"], edge)
+                next_frontier.add(edge["subject_id"])
+                next_frontier.add(edge["object_id"])
+        frontier = next_frontier
+        node_ids |= next_frontier
+        if len(node_ids) > 200:
+            break
+    ids = sorted(node_ids)[:200]
+    placeholders = ",".join("?" for _ in ids)
+    nodes = _history_rows(
+        f"SELECT * FROM history_nodes WHERE node_id IN ({placeholders}) ORDER BY node_id",
+        ids,
+    )
+    return {"nodes": nodes, "edges": list(edges.values())}
+
+
+def history_neighbourhood(entity_id: str, depth: int = 1, limit: int = 100) -> dict:
+    """Ego graph around a history node, capped for agent use."""
+    limit = min(max(limit, 1), 200)
+    result = history_relations(entity_id, depth=depth)
+    result["nodes"] = result["nodes"][:limit]
+    result["edges"] = result["edges"][:limit]
+    return result
+
+
+def site_history(site_id: str) -> list[dict]:
+    """Documented first, then thematic and context links for a site."""
+    return _history_rows(
+        """SELECT h.*, t.label AS theme_label, n.label AS entity_label,
+                  n.kind AS entity_kind
+           FROM site_history h
+           LEFT JOIN history_nodes t ON t.node_id = h.theme_id
+           LEFT JOIN history_nodes n ON n.node_id = h.entity_id
+           WHERE h.site_id = ?
+           ORDER BY h.link_basis = 'documented' DESC, h.confidence DESC,
+                    theme_label, entity_label""",
+        [site_id],
+    )
+
+
+def history_themes(kind: str | None = None, group: str | None = None) -> list[dict]:
+    """Curated history themes, optionally filtered by kind or group."""
+    clauses = ["kind = 'theme'"]
+    params: list[object] = []
+    if kind:
+        clauses.append("theme_kind = ?")
+        params.append(kind)
+    if group:
+        clauses.append("theme_group = ?")
+        params.append(group)
+    return _history_rows(
+        f"""SELECT node_id, label, description, theme_kind, theme_group, region,
+                   date_start, date_end, date_display, citation_ids
+            FROM history_nodes WHERE {' AND '.join(clauses)}
+            ORDER BY theme_group, label""",
+        params,
+    )
+
+
+def history_theme(theme_id: str) -> dict:
+    """Theme summary, stops, documented sites and citations."""
+    theme_id = _theme_id(theme_id)
+    node = _history_node_row(theme_id)
+    node["stops"] = _history_rows(
+        "SELECT * FROM history_stops WHERE theme_id = ? ORDER BY stop_index",
+        [theme_id],
+    )
+    node["site_links"] = site_history_for_theme(theme_id)
+    node["citations"] = _history_rows(
+        """SELECT * FROM history_citations
+           WHERE citation_id IN (
+               SELECT unnest(citation_ids) FROM history_nodes WHERE node_id = ?
+               UNION
+               SELECT unnest(citation_ids) FROM history_stops WHERE theme_id = ?
+           ) ORDER BY citation_id""",
+        [theme_id, theme_id],
+    )
+    return node
+
+
+def site_history_for_theme(theme_id: str) -> list[dict]:
+    return _history_rows(
+        """SELECT h.*, s.canonical_name
+           FROM site_history h LEFT JOIN sites s USING (site_id)
+           WHERE h.theme_id = ?
+           ORDER BY h.link_basis = 'documented' DESC, h.confidence DESC,
+                    s.canonical_name
+           LIMIT 500""",
+        [_theme_id(theme_id)],
+    )
+
+
+def history_timeline(
+    start_year: int, end_year: int, theme_id: str | None = None
+) -> list[dict]:
+    """History nodes whose dates overlap a year range."""
+    clause = ""
+    params: list[object] = [end_year, start_year]
+    if theme_id:
+        clause = """AND EXISTS (
+            SELECT 1 FROM history_edges e
+            WHERE e.predicate = 'in_theme' AND e.object_id = ?
+              AND (e.subject_id = history_nodes.node_id)
+        )"""
+        params.append(_theme_id(theme_id))
+    return _history_rows(
+        f"""SELECT node_id, kind, label, description, date_start, date_end,
+                   date_display, theme_kind, theme_group
+            FROM history_nodes
+            WHERE date_start IS NOT NULL
+              AND date_start <= ?
+              AND coalesce(date_end, date_start) >= ? {clause}
+            ORDER BY date_start, label""",
+        params,
+    )
+
+
+def history_citations(entity_id: str) -> list[dict]:
+    """Citations attached to a history node or edge."""
+    return _history_rows(
+        """SELECT * FROM history_citations
+           WHERE citation_id IN (
+               SELECT unnest(citation_ids) FROM history_nodes WHERE node_id = ?
+               UNION
+               SELECT unnest(citation_ids) FROM history_edges WHERE edge_id = ?
+           ) ORDER BY citation_id""",
+        [entity_id, entity_id],
+    )
+
+
 @lru_cache(maxsize=1)
 def _bedrock():
     frame = pl.read_parquet(NORMALIZED_DIR / "geology_bedrock.parquet")
@@ -345,6 +580,36 @@ def _licences() -> str:
     return path.read_text(encoding="utf-8") if path.exists() else "{}"
 
 
+def _history_schema() -> str:
+    return """# GeoCymru history graph schema
+
+Node kinds: site, district, commodity, theme, person, organisation, event,
+artefact, place. Site ids are the existing wls:... ids. History nodes use
+hist:<kind>:<slug>; districts use district:<id>; commodities use commodity:<CODE>.
+
+Predicates: located_in, has_resource, in_theme, operated, managed, owned,
+founded, worked_at, issued, minted_at, minted_by, depicts, commemorates,
+occurred_at, involved, produced, supplied, part_of, associated_with,
+preceded_by, succeeded_by.
+
+evidence_class: stated | observed | inferred | curated.
+link_basis: documented (cited) | thematic (rule-based, inferred, confidence
+<= 0.85) | structural (district context, not a site-level historical claim).
+Curated prose is project-authored synthesis with citations. No Wikipedia article
+text, no coal-tip geometry, and no Mindat bulk data are published.
+"""
+
+
+def _history_themes_resource() -> str:
+    path = WEB_DATA_DIR / "history" / "index.json"
+    return path.read_text(encoding="utf-8") if path.exists() else "{}"
+
+
+def _history_citations_resource() -> str:
+    path = WEB_DATA_DIR / "history" / "citations.json"
+    return path.read_text(encoding="utf-8") if path.exists() else "{}"
+
+
 def build_server():
     from mcp.server.mcpserver import MCPServer
 
@@ -362,6 +627,15 @@ def build_server():
         sites_in_bbox,
         commodity_summary,
         timeline,
+        history_search,
+        history_get,
+        history_relations,
+        history_neighbourhood,
+        site_history,
+        history_themes,
+        history_theme,
+        history_timeline,
+        history_citations,
         geology_at,
         sources_for_site,
         sql_query,
@@ -369,6 +643,9 @@ def build_server():
         server.tool()(tool)
     server.resource("geocymru://datapackage")(_datapackage)
     server.resource("geocymru://sources")(_licences)
+    server.resource("geocymru://history/schema")(_history_schema)
+    server.resource("geocymru://history/themes")(_history_themes_resource)
+    server.resource("geocymru://history/citations")(_history_citations_resource)
     return server
 
 

@@ -23,6 +23,10 @@ describe('url state', () => {
       ),
       query: 'dolaucothi',
       site: 'wls:dolaucothi-abc123',
+      district: null,
+      theme: null,
+      entity: null,
+      stop: null,
     };
     expect(parseUrl(`?${toSearchParams(state)}`)).toEqual({
       ...state,
@@ -64,5 +68,25 @@ describe('url state', () => {
     expect(state.lat).toBe(51);
     expect(state.lon).toBe(-2);
     expect(state.minSources).toBe(3);
+  });
+
+  it('round-trips theme and entity focus without filters changing', () => {
+    const theme = parseUrl('?theme=conder-tokens&stop=2');
+    expect(theme.theme).toBe('conder-tokens');
+    expect(theme.stop).toBe(2);
+    expect(toSearchParams(theme)).toContain('theme=conder-tokens');
+    expect(toSearchParams(theme)).toContain('stop=2');
+
+    const entity = parseUrl('?entity=hist:person:thomas-williams-llanidan');
+    expect(entity.entity).toBe('hist:person:thomas-williams-llanidan');
+    expect(toSearchParams(entity)).toContain('entity=hist%3Aperson%3Athomas-williams-llanidan');
+  });
+
+  it('round-trips a district focus and clamps stop', () => {
+    const district = parseUrl('?district=central_wales');
+    expect(district.district).toBe('central_wales');
+    expect(toSearchParams(district)).toContain('district=central_wales');
+    expect(parseUrl('?theme=coal&stop=99').stop).toBe(20);
+    expect(parseUrl('?stop=3').stop).toBeNull();
   });
 });

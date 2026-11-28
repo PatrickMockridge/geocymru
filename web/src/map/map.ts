@@ -1,4 +1,4 @@
-import maplibregl, { Map as MlMap } from 'maplibre-gl';
+import maplibregl, { Map as MlMap, type GeoJSONSource } from 'maplibre-gl';
 import { Protocol } from 'pmtiles';
 import { normaliseFeature, type SiteFeature } from '../lib/data';
 import { buildSiteFilter, type FilterState } from '../lib/filters';
@@ -8,6 +8,10 @@ export const CIRCLE_LAYER = 'sites-circles';
 export const LABEL_LAYER = 'sites-labels';
 export const DISTRICT_LAYER = 'districts-fill';
 export const HERITAGE_LAYER = 'heritage-points';
+export const HISTORY_SOURCE = 'history-focus';
+export const HISTORY_CIRCLES = 'history-focus-circles';
+export const HISTORY_LABELS = 'history-focus-labels';
+export const HISTORY_SITE_HIGHLIGHT = 'history-site-highlight';
 
 const ACCESS_COLOURS: maplibregl.ExpressionSpecification = [
   'match',
@@ -552,5 +556,126 @@ export async function createMap(
 
       resolve({ map, layers: configs });
     });
+  });
+}
+
+export interface HistoryFocusPoint {
+  lon: number;
+  lat: number;
+  label: string;
+  index: number;
+  zoom?: number;
+}
+
+function historySitesLayer(map: MlMap, siteIds: string[], visible: boolean): void {
+  if (!map.getLayer(CIRCLE_LAYER)) return;
+  if (!visible || siteIds.length === 0) {
+    if (map.getLayer(HISTORY_SITE_HIGHLIGHT)) {
+      map.removeLayer(HISTORY_SITE_HIGHLIGHT);
+    }
+    return;
+  }
+  const source = map.getSource(SOURCE_ID) as { type?: string } | undefined;
+  const sourceLayer = source?.type === 'vector' ? { 'source-layer': 'sites' } : {};
+  if (map.getLayer(HISTORY_SITE_HIGHLIGHT)) {
+    map.setFilter(HISTORY_SITE_HIGHLIGHT, [
+      'in',
+      ['get', 'site_id'],
+      ['literal', siteIds],
+    ]);
+    return;
+  }
+  map.addLayer(
+    {
+      id: HISTORY_SITE_HIGHLIGHT,
+      type: 'circle',
+      source: SOURCE_ID,
+      ...sourceLayer,
+      filter: ['in', ['get', 'site_id'], ['literal', siteIds]],
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 8, 10, 14, 14, 20],
+        'circle-color': '#f59e0b',
+        'circle-opacity': 0.28,
+        'circle-stroke-color': '#b45309',
+        'circle-stroke-width': 1.2,
+      },
+    },
+    CIRCLE_LAYER,
+  );
+}
+
+export function setHistoryFocus(
+  map: MlMap,
+  points: HistoryFocusPoint[],
+  siteIds: string[] = [],
+  activeIndex = 0,
+): void {
+  const data = {
+    type: 'FeatureCollection' as const,
+    features: points.map((point) => ({
+      type: 'Feature' as const,
+      geometry: { type: 'Point' as const, coordinates: [point.lon, point.lat] },
+      properties: { label: point.label, index: point.index },
+    })),
+  };
+  const existing = map.getSource(HISTORY_SOURCE) as GeoJSONSource | undefined;
+  if (existing) {
+    existing.setData(data);
+  } else {
+    map.addSource(HISTORY_SOURCE, { type: 'geojson', data });
+    map.addLayer({
+      id: HISTORY_CIRCLES,
+      type: 'circle',
+      source: HISTORY_SOURCE,
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 7, 10, 11, 14, 16],
+        'circle-color': [
+          'case',
+          ['==', ['get', 'index'], activeIndex],
+          '#b45309',
+          '#0f766e',
+        ],
+        'circle-opacity': 0.9,
+        'circle-stroke-color': '#fffdf7',
+        'circle-stroke-width': 2,
+      },
+    });
+    map.addLayer({
+      id: HISTORY_LABELS,
+      type: 'symbol',
+      source: HISTORY_SOURCE,
+      layout: {
+        'text-field': ['to-string', ['get', 'index']],
+        'text-font': ['Noto Sans Regular'],
+        'text-size': 11,
+        'text-offset': [0, 0],
+      },
+      paint: {
+        'text-color': '#ffffff',
+      },
+    });
+  }
+  map.setPaintProperty(HISTORY_CIRCLES, 'circle-color', [
+    'case',
+    ['==', ['get', 'index'], activeIndex],
+    '#b45309',
+    '#0f766e',
+  ]);
+  historySitesLayer(map, siteIds, true);
+}
+
+export function clearHistoryFocus(map: MlMap): void {
+  historySitesLayer(map, [], false);
+  for (const layer of [HISTORY_LABELS, HISTORY_CIRCLES]) {
+    if (map.getLayer(layer)) map.removeLayer(layer);
+  }
+  if (map.getSource(HISTORY_SOURCE)) map.removeSource(HISTORY_SOURCE);
+}
+
+export function flyToHistoryStop(map: MlMap, point: HistoryFocusPoint, zoom = 12): void {
+  map.flyTo({
+    center: [point.lon, point.lat],
+    zoom: Math.max(map.getZoom(), zoom),
+    duration: 900,
   });
 }

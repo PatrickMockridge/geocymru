@@ -219,6 +219,9 @@ so `!undefined` is never used.
 &min=1|2|3
 &q=<search text>
 &site=<id>
+&district=<district_id>
+&theme=<theme_slug>&stop=<0..20>
+&entity=hist:<kind>:<slug>
 ```
 
 Decoding:
@@ -240,6 +243,21 @@ layers=a,b            → exactly those true
 A list whose ids are all unknown falls back to the universe (a stale link, not a
 request for none). `types=` is explicit none. The encoder writes `none` and
 `true` lists explicitly, and omits a filter when it equals the universe.
+
+Focus parameters are mutually exclusive and independent of filters and layers:
+
+```
+site=<id>                  → site detail panel
+district=<district_id>     → district panel
+theme=<theme_slug>&stop=n  → history theme panel at stop n
+entity=hist:<kind>:<slug>  → history entity panel
+```
+
+`theme` uses the slug form (`conder-tokens`), not the full graph id
+(`hist:theme:conder-tokens`). The encoder writes only the active focus, preferring
+site, then theme, then entity, then district. A missing `stop` is 0; values are
+clamped to 0..20. A theme without a `theme` parameter ignores `stop`. Selecting a
+history theme never changes the site filters or layer visibility.
 
 ## 10. Commodity inference semantics
 

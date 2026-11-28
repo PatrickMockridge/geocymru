@@ -1,0 +1,75 @@
+# Thematic membership rules. These are interpretive: they are labelled inferred,
+# capped at 0.85 confidence, and never use inferred commodities as input.
+rules:
+  - id: coal-coalfield
+    theme: "hist:theme:coal"
+    district_in: [south_wales_coalfield, pembrokeshire_anthracite]
+    confidence: 0.8
+    citation_ids: [cite-aberfan-wikipedia, cite-num-wikipedia]
+    note: District context for coal history; not every site is a colliery.
+  - id: coal-commodity
+    theme: "hist:theme:coal"
+    stated_commodity: COAL
+    confidence: 0.85
+    citation_ids: [cite-aberfan-wikipedia, cite-tower-wikipedia]
+  - id: slate-commodity
+    theme: "hist:theme:slate"
+    stated_commodity: SLATE
+    confidence: 0.85
+    citation_ids: [cite-unesco-slate, cite-penrhyn-wikipedia]
+  - id: iron-commodity
+    theme: "hist:theme:iron-and-steel"
+    stated_commodity: FE
+    confidence: 0.85
+    citation_ids: [cite-cyfarthfa-wikipedia, cite-blaenavon-unesco]
+  - id: rheidol-valley
+    theme: "hist:theme:rheidol-silver"
+    bbox: [-4.10, 52.25, -3.70, 52.50]
+    stated_commodity_in: [PB, ZN, AG]
+    confidence: 0.6
+    citation_ids: [cite-cwmystwyth-wikipedia, cite-walesher-rheidol]
+    note: Rheidol/Ystwyth area only; the wider Central Wales orefield is not all one story.
+  - id: halkyn-minera
+    theme: "hist:theme:halkyn-minera"
+    district_in: [halkyn_minera]
+    stated_commodity_in: [PB, ZN]
+    confidence: 0.8
+    citation_ids: [cite-halkyn-wikipedia, cite-minera-wikipedia]
+  - id: welsh-gold
+    theme: "hist:theme:welsh-gold"
+    stated_commodity: AU
+    confidence: 0.85
+    citation_ids: [cite-welsh-gold-wikipedia]
+  - id: copper-anglesey
+    theme: "hist:theme:conder-tokens"
+    district_in: [anglesey]
+    stated_commodity: CU
+    confidence: 0.7
+    citation_ids: [cite-parys-wikipedia, cite-bnj-2005-williams]
+  - id: copper-great-orme
+    theme: "hist:theme:great-orme"
+    district_in: [great_orme]
+    stated_commodity: CU
+    confidence: 0.8
+    citation_ids: [cite-great-orme-bbc, cite-great-orme-antiquity]
+  - id: stone-limestone
+    theme: "hist:theme:stone-and-industrial-minerals"
+    district_in: [south_wales_limestone]
+    site_types: [quarry, opencast]
+    confidence: 0.7
+    citation_ids: [cite-source-minescan, cite-geocymru-districts]
+  - id: stone-commodity
+    theme: "hist:theme:stone-and-industrial-minerals"
+    stated_commodity: STONE
+    confidence: 0.6
+    citation_ids: [cite-source-minescan, cite-geocymru-districts]
+  - id: manganese-commodity
+    theme: "hist:theme:stone-and-industrial-minerals"
+    stated_commodity: MN
+    confidence: 0.8
+    citation_ids: [cite-source-metal-mines, cite-geocymru-districts]
+  - id: barytes-commodity
+    theme: "hist:theme:stone-and-industrial-minerals"
+    stated_commodity: BA
+    confidence: 0.8
+    citation_ids: [cite-source-metal-mines, cite-geocymru-districts]

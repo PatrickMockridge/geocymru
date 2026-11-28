@@ -16,9 +16,10 @@ def _snapshot_rows() -> list[dict[str, object]]:
     for meta_path in sorted(RAW_DIR.glob("**/*.meta.json")):
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         data_path = meta_path.with_suffix("")
+        parent = data_path.parent.name
         rows.append(
             {
-                "source_id": data_path.parent.name,
+                "source_id": "wikidata" if parent in {"history", "entities"} else parent,
                 "file": str(data_path.relative_to(RAW_DIR)),
                 "url": meta.get("url", ""),
                 "fetched_at": meta.get("fetched_at", ""),
@@ -59,6 +60,11 @@ def build() -> Path:
         "site_districts",
         "districts",
         "district_profiles",
+        "history_nodes",
+        "history_edges",
+        "history_citations",
+        "history_stops",
+        "site_history",
     ]
     loaded = []
     for name in optional:
@@ -101,6 +107,26 @@ def build() -> Path:
                LEFT JOIN site_workings w USING (site_id)
                LEFT JOIN site_terrain t USING (site_id)
                LEFT JOIN districts di ON di.district_id = d.district_id"""
+        )
+    if {"history_nodes", "site_history"} <= set(loaded):
+        con.execute(
+            """CREATE VIEW v_site_history AS
+               SELECT s.site_id,
+                      s.canonical_name,
+                      h.theme_id,
+                      t.label AS theme_label,
+                      h.entity_id,
+                      n.label AS entity_label,
+                      h.relation,
+                      h.evidence_class,
+                      h.link_basis,
+                      h.confidence,
+                      h.basis,
+                      h.citation_ids
+               FROM sites s
+               LEFT JOIN site_history h USING (site_id)
+               LEFT JOIN history_nodes t ON t.node_id = h.theme_id
+               LEFT JOIN history_nodes n ON n.node_id = h.entity_id"""
         )
     con.close()
     return db_path

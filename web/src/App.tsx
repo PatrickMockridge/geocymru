@@ -1,17 +1,24 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Map as MlMap } from 'maplibre-gl';
 import { DetailPanel } from './components/DetailPanel';
 import { DistrictPanel } from './components/DistrictPanel';
+import { EntityPanel } from './components/EntityPanel';
 import { Sidebar, type SearchEntry } from './components/Sidebar';
+import { ThemePanel } from './components/ThemePanel';
 import type { LegendItem, SiteFeature } from './lib/data';
 import { siteMatches } from './lib/filters';
+import { loadHistoryIndex, themeSlug, type HistoryThemeIndex } from './lib/history';
 import { parseUrl, toSearchParams } from './lib/urlState';
 import {
   applyFilters,
+  clearHistoryFocus,
   createMap,
+  flyToHistoryStop,
   flyToSite,
+  setHistoryFocus,
   setLayerVisibility as setMapLayerVisibility,
   setSiteColour,
+  type HistoryFocusPoint,
   type LayerConfig,
 } from './map/map';
 import { useMapStore } from './store';
@@ -25,18 +32,26 @@ export default function App() {
   const [index, setIndex] = useState<SearchEntry[]>([]);
   const [layers, setLayers] = useState<LayerConfig[]>([]);
   const [legend, setLegend] = useState<LegendItem[]>([]);
+  const [themes, setThemes] = useState<HistoryThemeIndex[]>([]);
   const [view, setView] = useState({ z: initial.z, lat: initial.lat, lon: initial.lon });
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [hydrated, setHydrated] = useState(false);
+  const focusHydrated = useRef(false);
 
   const {
     filters,
     query,
     selected,
     selectedDistrict,
+    selectedTheme,
+    selectedEntity,
+    themeStop,
     colourBy,
     select,
     selectDistrict,
+    selectTheme,
+    selectEntity,
+    setThemeStop,
     hydrateFromUrl,
     layerVisibility,
     toggleLayer,
@@ -61,6 +76,7 @@ export default function App() {
       .then((response) => (response.ok ? response.json() : []))
       .then((rows: LegendItem[]) => setLegend(rows))
       .catch(() => setLegend([]));
+    loadHistoryIndex(BASE).then(setThemes).catch(() => setThemes([]));
   }, [hydrateFromUrl, initial]);
 
   useEffect(() => {
@@ -130,10 +146,25 @@ export default function App() {
       layers: layerVisibility,
       query,
       site: selected?.site_id ?? null,
+      district: selectedDistrict,
+      theme: selectedTheme ? themeSlug(selectedTheme) : null,
+      entity: selectedEntity,
+      stop: selectedTheme ? themeStop : null,
     };
     const search = toSearchParams(state);
     window.history.replaceState(null, '', `${window.location.pathname}?${search}`);
-  }, [view, filters, layerVisibility, layers, query, selected]);
+  }, [
+    view,
+    filters,
+    layerVisibility,
+    layers,
+    query,
+    selected,
+    selectedDistrict,
+    selectedTheme,
+    selectedEntity,
+    themeStop,
+  ]);
 
   const visibleCount = useMemo(
     () =>
@@ -171,6 +202,68 @@ export default function App() {
     }),
     [initial.lat, initial.lon],
   );
+
+  useEffect(() => {
+    if (focusHydrated.current) return;
+    if (initial.theme) {
+      if (!themes.length) return;
+      const theme = themes.find(
+        (item) => item.id === initial.theme || themeSlug(item.id) === initial.theme,
+      );
+      if (theme) selectTheme(theme.id, initial.stop ?? 0);
+      focusHydrated.current = true;
+      return;
+    }
+    if (initial.entity) {
+      selectEntity(initial.entity);
+      focusHydrated.current = true;
+      return;
+    }
+    if (!index.length) return;
+    if (initial.site) {
+      const entry = index.find((item) => item.i === initial.site);
+      if (entry) select(entryToSite(entry));
+      focusHydrated.current = true;
+      return;
+    }
+    if (initial.district) selectDistrict(initial.district);
+    focusHydrated.current = true;
+  }, [
+    index,
+    themes,
+    initial,
+    entryToSite,
+    select,
+    selectDistrict,
+    selectTheme,
+    selectEntity,
+  ]);
+
+  const openSiteById = useCallback(
+    (siteId: string) => {
+      const entry = index.find((item) => item.i === siteId);
+      if (!entry) return;
+      const site = entryToSite(entry);
+      select(site);
+      if (map) flyToSite(map, site);
+    },
+    [index, entryToSite, map, select],
+  );
+
+  const focusHistory = useCallback(
+    (points: HistoryFocusPoint[], siteIds: string[], activeIndex: number) => {
+      if (!map) return;
+      const point = points.find((item) => item.index === activeIndex) ?? points[0];
+      if (!point) return;
+      setHistoryFocus(map, points, siteIds, activeIndex);
+      flyToHistoryStop(map, point, point.zoom ?? 12);
+    },
+    [map],
+  );
+
+  useEffect(() => {
+    if (map && !selectedTheme) clearHistoryFocus(map);
+  }, [map, selectedTheme]);
 
   const onPick = (entry: SearchEntry) => {
     const site = entryToSite(entry);
@@ -212,6 +305,12 @@ export default function App() {
           onToggleLayer={toggleLayer}
           colourBy={colourBy}
           onColourBy={setColourBy}
+          themes={themes}
+          selectedTheme={selectedTheme}
+          onSelectTheme={(themeId) => {
+            selectTheme(themeId, 0);
+            setSidebarOpen(false);
+          }}
         />
       </div>
 
@@ -226,6 +325,8 @@ export default function App() {
               select(null);
               selectDistrict(districtId);
             }}
+            onOpenTheme={(themeId) => selectTheme(themeId, 0)}
+            onOpenEntity={selectEntity}
           />
         )}
         {selectedDistrict && (
@@ -233,6 +334,29 @@ export default function App() {
             districtId={selectedDistrict}
             base={BASE}
             onClose={() => selectDistrict(null)}
+            onOpenTheme={(themeId) => selectTheme(themeId, 0)}
+          />
+        )}
+        {selectedTheme && (
+          <ThemePanel
+            themeId={selectedTheme}
+            base={BASE}
+            activeStop={themeStop}
+            onClose={() => selectTheme(null)}
+            onChangeStop={setThemeStop}
+            onOpenSite={openSiteById}
+            onOpenEntity={selectEntity}
+            onFocusStop={focusHistory}
+          />
+        )}
+        {selectedEntity && (
+          <EntityPanel
+            entityId={selectedEntity}
+            base={BASE}
+            onClose={() => selectEntity(null)}
+            onOpenSite={openSiteById}
+            onOpenTheme={(themeId) => selectTheme(themeId, 0)}
+            onOpenEntity={selectEntity}
           />
         )}
       </main>

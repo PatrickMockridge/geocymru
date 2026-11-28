@@ -13,6 +13,9 @@ interface MapStore {
   query: string;
   selected: SiteFeature | null;
   selectedDistrict: string | null;
+  selectedTheme: string | null;
+  selectedEntity: string | null;
+  themeStop: number;
   colourBy: 'site_type' | 'access_type' | 'depth_class';
   layerVisibility: Record<string, boolean>;
   layerDefaults: Record<string, boolean>;
@@ -42,6 +45,9 @@ interface MapStore {
   }) => void;
   select: (site: SiteFeature | null) => void;
   selectDistrict: (districtId: string | null) => void;
+  selectTheme: (themeId: string | null, stop?: number) => void;
+  selectEntity: (entityId: string | null) => void;
+  setThemeStop: (stop: number) => void;
   setColourBy: (value: 'site_type' | 'access_type' | 'depth_class') => void;
 }
 
@@ -58,6 +64,9 @@ export const useMapStore = create<MapStore>((set) => ({
   query: '',
   selected: null,
   selectedDistrict: null,
+  selectedTheme: null,
+  selectedEntity: null,
+  themeStop: 0,
   colourBy: 'site_type',
   layerVisibility: {},
   layerDefaults: {},
@@ -149,7 +158,36 @@ export const useMapStore = create<MapStore>((set) => ({
         ? { ...current.layerVisibility, ...state.layers }
         : current.layerVisibility,
     })),
-  select: (site) => set({ selected: site }),
-  selectDistrict: (districtId) => set({ selectedDistrict: districtId }),
+  select: (site) =>
+    set({
+      selected: site,
+      selectedDistrict: null,
+      selectedTheme: null,
+      selectedEntity: null,
+    }),
+  selectDistrict: (districtId) =>
+    set({
+      selected: null,
+      selectedDistrict: districtId,
+      selectedTheme: null,
+      selectedEntity: null,
+    }),
+  selectTheme: (themeId, stop = 0) =>
+    set({
+      selected: null,
+      selectedDistrict: null,
+      selectedTheme: themeId,
+      selectedEntity: null,
+      themeStop: Math.min(20, Math.max(0, Math.round(stop))),
+    }),
+  selectEntity: (entityId) =>
+    set({
+      selected: null,
+      selectedDistrict: null,
+      selectedTheme: null,
+      selectedEntity: entityId,
+    }),
+  setThemeStop: (stop) =>
+    set({ themeStop: Math.min(20, Math.max(0, Math.round(stop))) }),
   setColourBy: (value) => set({ colourBy: value }),
 }));
