@@ -186,6 +186,9 @@ def _write_sqlite(dest: Path, sites: list[dict], links: list[dict]) -> None:
     con.close()
 
 
+MAX_SINGLE_FILE_BYTES = 95 * 1024 * 1024
+
+
 def _export_table(name: str, files: list[str]) -> None:
     path = NORMALIZED_DIR / f"{name}.parquet"
     if not path.exists():
@@ -195,9 +198,15 @@ def _export_table(name: str, files: list[str]) -> None:
     for column, dtype in frame.schema.items():
         if dtype == pl.List(pl.String):
             csv_frame = csv_frame.with_columns(pl.col(column).list.join(";"))
-    csv_frame.write_csv(WEB_DATA_DIR / f"{name}.csv")
+    csv_path = WEB_DATA_DIR / f"{name}.csv"
+    csv_frame.write_csv(csv_path)
+    if csv_path.stat().st_size <= MAX_SINGLE_FILE_BYTES:
+        files.append(f"{name}.csv")
+    else:
+        # GitHub rejects files over 100 MB. The Parquet copy is the full table.
+        csv_path.unlink()
     shutil.copy2(path, WEB_DATA_DIR / f"{name}.parquet")
-    files.extend([f"{name}.csv", f"{name}.parquet"])
+    files.append(f"{name}.parquet")
 
 
 def _table_exists(con: duckdb.DuckDBPyConnection, name: str) -> bool:
