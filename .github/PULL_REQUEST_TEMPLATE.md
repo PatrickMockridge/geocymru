@@ -4,10 +4,12 @@
 
 ## Checks
 
-- [ ] `make check` passes (or the data-dependent part is noted as deferred).
+- [ ] `make ci` passes (the data-free gate CI runs).
+- [ ] `make check` passes, or the data-dependent validation is noted as
+      deferred.
 - [ ] `make web-check` passes for web changes.
 - [ ] `make web-e2e` passes when click, camera or URL behaviour changed.
-- [ ] `mdbook build` passes when docs changed.
+- [ ] `make docs` passes when docs changed.
 - [ ] No generated files are included: `data/`, `web/public/data/`, `book/`,
       `dist/`.
 
@@ -30,6 +32,14 @@ Required when `web/src/map`, `web/src/interaction`, `config/layers.yaml`, the
       `web/src/interaction/registry.ts`.
 - [ ] New actions update `contracts.ts`, labels, legend and conformance tests.
 - [ ] No MapLibre mutation was added outside `web/src/map/map.ts`.
+
+## Release and headers
+
+- [ ] New or changed first-party source files carry the SPDX header
+      (`make test` runs `tests/test_spdx.py`).
+- [ ] `CHANGELOG.md` is updated for a notable change.
+- [ ] `AUTHORS.md` is updated if a new copyright holder or contributor is
+      added.
 
 ## Code of Conduct
 

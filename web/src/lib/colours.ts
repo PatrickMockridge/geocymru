@@ -1,4 +1,15 @@
+// SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /** Hex swatches shared by the map and the legend. */
+
+export const TYPE_HEX: Record<string, string> = {
+  mine_underground: '#b45309',
+  workings: '#92400e',
+  quarry: '#475569',
+  opencast: '#7c2d12',
+  mineralisation: '#a16207',
+};
 
 export const ACCESS_HEX: Record<string, string> = {
   adit_drainage: '#0284c7',

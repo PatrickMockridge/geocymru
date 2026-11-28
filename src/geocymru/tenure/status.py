@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Deterministic resolution of operating, regulatory and after-use status."""
 
 from __future__ import annotations

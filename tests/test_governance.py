@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 import hashlib
 from pathlib import Path
 
@@ -49,6 +52,28 @@ def test_package_metadata_and_docs_link_the_standard() -> None:
         "CODE_OF_CONDUCT.md",
         "CONTRIBUTING.md",
         "SECURITY.md",
+        "AUTHORS.md",
+        "CHANGELOG.md",
         "docs/rendering-standard.md",
     ):
         assert name in readme
+
+
+def test_ci_workflow_is_data_free() -> None:
+    workflow = read(".github/workflows/ci.yml")
+    assert "make web-check" in workflow
+    assert "make test" in workflow
+    assert "geocymru validate" not in workflow
+    assert "web-e2e" not in workflow
+
+
+def test_changelog_and_authors() -> None:
+    changelog = read("CHANGELOG.md")
+    assert changelog.startswith("# Changelog")
+    assert "Keep a Changelog" in changelog
+    assert "## [Unreleased]" in changelog
+    assert "## [0.1.0] - 2026-11-28" in changelog
+
+    authors = read("AUTHORS.md")
+    assert "Patrick Mockridge" in authors
+    assert "AGPL-3.0-or-later" in authors

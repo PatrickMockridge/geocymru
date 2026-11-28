@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import type { SiteFeature } from '../lib/data';
 import type { FilterState } from '../lib/filters';
 
@@ -242,6 +245,7 @@ export type Effect =
       readonly maxZoom?: number;
     }
   | { readonly kind: 'fitUnit'; readonly unitId: string }
+  | { readonly kind: 'terrainPitch'; readonly enabled: boolean }
   | {
       readonly kind: 'writeUrl';
       readonly mode: 'push' | 'replace';

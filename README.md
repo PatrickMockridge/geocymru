@@ -1,5 +1,6 @@
 # GeoCymru
 
+[![CI](https://github.com/PatrickMockridge/geocymru/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/PatrickMockridge/geocymru/actions/workflows/ci.yml)
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/licence-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](pyproject.toml)
 [![Live map](https://img.shields.io/badge/live-map-brightgreen.svg)](https://patrickmockridge.github.io/geocymru/)
@@ -175,15 +176,17 @@ Published under `web/public/data/`:
 The map uses one typed, lambda-calculus-style discipline:
 
 ```
-State × Action  ->  State × Effect*      -- docs/ui-interaction.md
-RenderState     ->  Scene                -- docs/rendering-standard.md
+State × Action            ->  State × Effect*      -- docs/ui-interaction.md
+UiState × RenderConfig    ->  Scene                -- docs/rendering-standard.md
+Scene × Map               ->  IO
 ```
 
 - `web/src/interaction/` is the pure interaction core. Components emit a closed
-  `Action`; `reduce` is pure and exhaustive; `effects.ts` is the only camera and
-  URL interpreter.
-- `web/src/map/map.ts` is the only MapLibre boundary. `applyPaint` is an
-  idempotent projection of state onto layers, filters and selection.
+  `Action`; `reduce` is pure and exhaustive; `effects.ts` is the only camera,
+  URL and terrain-pitch interpreter.
+- `web/src/map/scene.ts` is the pure `buildScene` function. `map.ts` is the
+  only MapLibre boundary and interprets the Scene with `applyScene`; paint
+  never moves the camera.
 - `config/layers.yaml` is the layer contract. `publish` turns it into
   `layers.json`; every layer id is registered in the browser.
 - `docs/state-model.md` is the formal filter/layer model,
@@ -223,3 +226,5 @@ and [`docs/sources.md`](docs/sources.md).
 - [Contributing](CONTRIBUTING.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Security policy](SECURITY.md)
+- [Authors](AUTHORS.md)
+- [Changelog](CHANGELOG.md)

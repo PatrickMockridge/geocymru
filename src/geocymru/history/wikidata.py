@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Wikidata and Wikimedia Commons enrichment for curated history nodes.
 
 Only labels, aliases, descriptions, selected dates, coordinates, sitelinks and

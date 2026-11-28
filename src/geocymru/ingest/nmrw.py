@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """NMRW heritage assets (Coflein) filtered to mining and quarrying records.
 
 10,368 of the 112,894 records match the CQL filter. These are points; they are

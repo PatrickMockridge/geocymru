@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * Pure filter model. The formal statement is in docs/state-model.md.
  *

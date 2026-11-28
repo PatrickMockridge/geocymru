@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * The static bridge between config layer ids and MapLibre layer ids.
  *
@@ -8,6 +11,23 @@
  */
 
 import type { MapLayerId } from '../interaction/registry';
+
+export interface LayerConfig {
+  id: string;
+  title: string;
+  kind: 'fill' | 'line' | 'vector' | 'image' | 'raster' | 'circle';
+  path?: string;
+  pmtiles?: string;
+  source_layer?: string;
+  min_zoom?: number;
+  max_zoom?: number;
+  default?: boolean;
+  available?: boolean;
+  colour?: string;
+  dash?: number[];
+  opacity?: number;
+  radius?: number;
+}
 
 export const CONFIG_LAYER_IDS = [
   'sites',
@@ -27,7 +47,7 @@ export const CONFIG_LAYER_IDS = [
 export type ConfigLayerId = (typeof CONFIG_LAYER_IDS)[number];
 
 export const CONFIG_LAYER_FAMILY: Record<ConfigLayerId, readonly MapLayerId[]> = {
-  sites: ['sites-circles', 'sites-labels', 'selection-site-halo'],
+  sites: ['sites-circles', 'sites-labels'],
   bedrock: ['geo-bedrock-fill', 'geo-bedrock-line'],
   superficial: ['geo-superficial-fill', 'geo-superficial-line'],
   faults: ['geo-faults-line', 'geo-faults-hit'],
@@ -41,22 +61,51 @@ export const CONFIG_LAYER_FAMILY: Record<ConfigLayerId, readonly MapLayerId[]> =
   contours: ['geo-contours-line'],
 };
 
-/**
- * MapLibre layers that are not toggled by a config layer: the precious
- * overlay, the history focus, and the district/unit selection halos.
- */
-export const DERIVED_LAYER_IDS: readonly MapLayerId[] = [
+export const PRECIOUS_UNIT_LAYER_IDS = [
   'precious-units-fill',
   'precious-units-line',
+] as const satisfies readonly MapLayerId[];
+
+export const PRECIOUS_TRACT_LAYER_IDS = [
   'precious-tracts-geology-fill',
   'precious-tracts-geology-line',
   'precious-tracts-brownfield-fill',
   'precious-tracts-brownfield-line',
+] as const satisfies readonly MapLayerId[];
+
+export const PRECIOUS_SITE_LAYER_IDS = [
   'precious-sites-circles',
   'precious-sites-symbol',
+] as const satisfies readonly MapLayerId[];
+
+export const PRECIOUS_ALL_LAYER_IDS = [
+  ...PRECIOUS_UNIT_LAYER_IDS,
+  ...PRECIOUS_TRACT_LAYER_IDS,
+  ...PRECIOUS_SITE_LAYER_IDS,
+] as const satisfies readonly MapLayerId[];
+
+export const HISTORY_LAYER_IDS = [
   'history-focus-circles',
   'history-focus-labels',
   'history-site-highlight',
+] as const satisfies readonly MapLayerId[];
+
+/**
+ * MapLibre layers that are not toggled by a config layer: the precious
+ * overlay, the history focus, and the three selection halos.
+ */
+export const DERIVED_LAYER_IDS: readonly MapLayerId[] = [
+  ...PRECIOUS_ALL_LAYER_IDS,
+  ...HISTORY_LAYER_IDS,
+  'selection-site-halo',
   'selection-district-halo',
   'selection-unit-halo',
 ];
+
+export function isConfigLayerId(id: string): id is ConfigLayerId {
+  return (CONFIG_LAYER_IDS as readonly string[]).includes(id);
+}
+
+export function familyOf(id: ConfigLayerId): readonly MapLayerId[] {
+  return CONFIG_LAYER_FAMILY[id];
+}

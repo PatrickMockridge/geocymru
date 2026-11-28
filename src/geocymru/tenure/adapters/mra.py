@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Mining Remediation Authority metadata adapter.
 
 The authority's coal licence areas are OGL. This adapter records the published

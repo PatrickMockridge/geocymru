@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_URL_MODEL, parseUrl, toSearchParams } from './url';
 

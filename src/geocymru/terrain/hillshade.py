@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Render a Wales hillshade as XYZ raster tiles from the 1 m DTM.
 
 A single image overlay is not used: MapLibre's image source does not blend the

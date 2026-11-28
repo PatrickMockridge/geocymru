@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import { useMemo, useState } from 'react';
 import {
   COMMODITIES,
@@ -12,6 +15,7 @@ import type { LayerConfig } from '../map/map';
 import { commodityLabel, siteTypeLabel } from '../interaction/labels';
 import { highlightLabel, legendSections } from '../interaction/legend';
 import { useDispatch, useUiState } from '../interaction/runtime';
+import { layerVisible } from '../interaction/selectors';
 import { LICENCE_URL, SOURCE_CODE_LABEL, SOURCE_CODE_URL } from '../lib/legal';
 import { MapLegend } from './MapLegend';
 import { ThemeList } from './ThemeList';
@@ -98,6 +102,7 @@ export function Sidebar({
   const filters = useUiState((value) => value.filters);
   const query = useUiState((value) => value.query);
   const visibility = useUiState((value) => value.layers.visibility);
+  const defaults = useUiState((value) => value.layers.defaults);
   const colourBy = useUiState((value) => value.colourBy);
   const preciousState = useUiState((value) => value.precious);
   const terrain3d = useUiState((value) => value.terrain3d);
@@ -119,8 +124,8 @@ export function Sidebar({
 
   const metals = COMMODITIES.filter((commodity) => commodity.group === 'metal');
   const industrial = COMMODITIES.filter((commodity) => commodity.group === 'industrial');
-  const layersOn = layers.filter(
-    (layer) => visibility[layer.id] ?? layer.default === true,
+  const layersOn = layers.filter((layer) =>
+    layerVisible(visibility, defaults, layer.id, layer.default === true),
   ).length;
 
   return (
@@ -228,7 +233,12 @@ export function Sidebar({
             <label key={layer.id} className="check">
               <input
                 type="checkbox"
-                checked={visibility[layer.id] ?? layer.default === true}
+                checked={layerVisible(
+                  visibility,
+                  defaults,
+                  layer.id,
+                  layer.default === true,
+                )}
                 data-control="sidebar.layer"
                 onChange={() => dispatch({ type: 'toggleLayer', id: layer.id })}
               />

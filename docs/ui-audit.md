@@ -3,8 +3,8 @@
 This is the adversarial audit that motivated the interaction standard in
 [ui-interaction.md](ui-interaction.md). It records the failures found and what
 was changed. The normative render law is in
-[rendering-standard.md](rendering-standard.md); the remaining imperative layer
-gap is recorded there as deviation D2.
+[rendering-standard.md](rendering-standard.md); the previously recorded
+imperative layer gap (D2) is closed by the Stage 2 `Scene` refactor.
 
 ## State and navigation
 

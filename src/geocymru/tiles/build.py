@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Build PMTiles with tippecanoe in Docker."""
 
 from __future__ import annotations
@@ -15,9 +18,13 @@ from geocymru.normalize.vocabulary import commodity_key
 from geocymru.settings import NORMALIZED_DIR, TILES_DIR, ensure_dirs
 
 # klokantech/tippecanoe is the public image that is actually pullable here.
-# It is tippecanoe v1.24, which writes mbtiles; pmtiles is then converted in
-# Python with the `pmtiles` package.
-TIPPECANOE_IMAGE = "klokantech/tippecanoe:latest"
+# It is tippecanoe v1.24.1 (linux/amd64) and writes mbtiles; pmtiles is then
+# converted in Python with the `pmtiles` package. Pin by digest so the tile
+# toolchain is reproducible; arm64 hosts need Docker qemu emulation.
+TIPPECANOE_IMAGE = (
+    "klokantech/tippecanoe@sha256:"
+    "60c92b9bacd80eeb1ee8c4491bf1ff02b9e857af12e49787b809dcd395358d16"
+)
 
 
 def _sites_geojson(source: Path, dest: Path) -> int:

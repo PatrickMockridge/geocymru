@@ -1,0 +1,67 @@
+# Changelog
+
+All notable changes to this project are recorded here.
+
+The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Pure `Scene` value in `web/src/map/scene.ts` and the `applyScene`
+  interpreter in `web/src/map/map.ts`.
+- Data-free CI for Python lint/types/tests, the web gate, the production build,
+  the documentation book and packaging.
+- Per-file SPDX headers on first-party code and scripts, with a pytest check.
+- `CHANGELOG.md` and `AUTHORS.md`.
+
+### Changed
+
+- Pinned the tippecanoe Docker image by digest (`v1.24.1`).
+- Terrain pitch is a `terrainPitch` effect; `applyPaint` no longer moves the
+  camera.
+- Layer visibility uses the total chain
+  `visibility -> defaults -> config.default -> false`, shared by the renderer
+  and the sidebar.
+- `selection-site-halo` is a derived layer, not part of the `sites` config
+  family.
+
+## [0.1.0] - 2026-11-28
+
+First public source snapshot. This version is declared in `pyproject.toml` and
+`web/package.json`; no Git tag or package release was published for it.
+
+### Added
+
+- Consolidation of MINESCAN, NRW Metal Mines and Wikidata into a source-
+  attributed register of 2,778 published mine, quarry and working sites, with
+  entity resolution, stated/observed commodities and every site linked to its
+  source records.
+- BGS 1:625,000 bedrock, superficial and fault layers, GCR and RIGS geosites,
+  NMRW heritage features, named WFD rivers and mining districts.
+- Per-site terrain from the Welsh 1 m LiDAR DTM: elevation, slope, aspect,
+  relief, TPI, roughness and landform class, plus hillshade, hypsometric and
+  terrain-RGB tiles and contours.
+- Inferred access, depth class, mineralisation style and surface-expression
+  model with rule basis and confidence, kept separate from stated evidence.
+- Gold and silver prospectivity: screening tracts, reporting units, Bayesian
+  production estimates with 80% intervals and recorded-output floors.
+- Curated Welsh mining history graph with cited entities, relations, themes and
+  stops, and documented or thematic site links.
+- Mineral tenure records and a public-domain/OGL/CC source corpus.
+- Static open data contract: GeoJSON, CSV, Parquet, SQLite, PMTiles,
+  Frictionless `datapackage.json` and `llms.txt`.
+- Local MCP server over the same warehouse.
+- MapLibre map with positive-selection filters, shareable URLs, search,
+  detail panels, legends and a typed interaction algebra.
+- Normative rendering standard (`docs/rendering-standard.md`), AGPL-3.0-or-later
+  licence and notices, code of conduct, contribution and security policies.
+
+### Changed
+
+- Standardised UI interactions and updated terrain and precious-metal sources.
+- Migrated history to reporting units and tiered history sources.
+- Hardened the CDP theme smoke test.
+- Skipped oversized CSV exports for GitHub Pages.
+

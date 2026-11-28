@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Generate regional contour lines from the 1 m DTM.
 
 The contours are cartographic products at 50 m vertical interval from a 100 m

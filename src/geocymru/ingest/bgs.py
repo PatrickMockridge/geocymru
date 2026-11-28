@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """BGS 1:625,000 geology from the public ArcGIS feature service.
 
 The service returns clean WGS84 GeoJSON with BGS lithostratigraphy, age,

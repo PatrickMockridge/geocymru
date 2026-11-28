@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import {
   COMMODITY_UNIVERSE,
   DEFAULT_FILTERS,
@@ -356,7 +359,9 @@ export function reduce(state: UiState, action: Action, lookups: Lookups = EMPTY_
     case 'setPreciousOverlay':
       return withUrl({ ...state, precious: action.value }, 'replace');
     case 'setTerrain3d':
-      return withUrl({ ...state, terrain3d: action.value }, 'replace');
+      return withUrl({ ...state, terrain3d: action.value }, 'replace', [
+        { kind: 'terrainPitch', enabled: action.value },
+      ]);
     case 'setSynthesis':
       return withUrl({ ...state, synthesis: action.value }, 'replace');
     case 'viewChanged':
@@ -374,19 +379,22 @@ export function reduce(state: UiState, action: Action, lookups: Lookups = EMPTY_
             },
           }
         : state.layers;
-      return plain({
-        ...state,
-        focus,
-        precious,
-        filters: action.state.filters,
-        query: action.state.query,
-        layers,
-        colourBy: action.state.colourBy,
-        terrain3d: action.state.terrain3d,
-        synthesis: action.state.synthesis,
-        view: action.state.view,
-        notice: unresolvedFocus ? 'The linked record could not be found.' : state.notice,
-      });
+      return plain(
+        {
+          ...state,
+          focus,
+          precious,
+          filters: action.state.filters,
+          query: action.state.query,
+          layers,
+          colourBy: action.state.colourBy,
+          terrain3d: action.state.terrain3d,
+          synthesis: action.state.synthesis,
+          view: action.state.view,
+          notice: unresolvedFocus ? 'The linked record could not be found.' : state.notice,
+        },
+        [{ kind: 'terrainPitch', enabled: action.state.terrain3d }],
+      );
     }
     case 'notice':
       return plain({ ...state, notice: action.message });

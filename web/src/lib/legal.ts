@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * Legal chrome: the AGPL section 13 source offer and the data-licence links.
  *

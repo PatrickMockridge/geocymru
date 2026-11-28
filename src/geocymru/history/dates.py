@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Historical date ranges with explicit precision.
 
 Curated history dates are stricter than the source-string parser in

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Shared XYZ tile helpers for DTM-derived raster products.
 
 All products use the same Web Mercator tile grid and the same Wales mask so the

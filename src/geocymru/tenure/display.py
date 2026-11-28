@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """The publication gate for tenure facts.
 
 Only broadly certain, cited facts reach the published views. The gate can hide

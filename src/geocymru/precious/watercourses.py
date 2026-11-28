@@ -1,13 +1,21 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Alluvial gold screening on the named WFD waterbody network.
 
 Two scores are published separately: a geology/terrain score and a
 record-derived evidence score. The geology score never uses known gold sites.
 Upstream area is a WFD catchment proxy, not DEM flow accumulation.
+
+Reach scoring is parallelised across threads. Shapely operations release the
+GIL and the spatial indexes are immutable, so a shared read-only context is
+safe. The DTM sampler uses one dataset handle per worker.
 """
 
 from __future__ import annotations
 
 import math
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 import numpy as np
@@ -25,6 +33,7 @@ from geocymru.settings import CONFIG_DIR, NORMALIZED_DIR
 from geocymru.terrain.sampling import sample_elevations
 
 _TO_BNG = Transformer.from_crs("EPSG:4326", "EPSG:27700", always_xy=True)
+DEFAULT_WORKERS = 12
 
 GEOLOGY_WEIGHTS = {
     "host_fraction": 0.24,
@@ -100,21 +109,26 @@ def _concavity(values: list[float]) -> float:
     return max(0.0, min(1.0, (upper_slope - lower_slope) / upper_slope))
 
 
-def _confluence_scores(river_geoms: list[BaseGeometry]) -> list[float]:
+def _confluence_scores(river_geoms: list[BaseGeometry], workers: int) -> list[float]:
     """Score proximity to a different WFD waterbody line (a likely junction)."""
     if not river_geoms:
         return []
     tree = STRtree(river_geoms)
-    result = [0.0] * len(river_geoms)
-    for index, geometry in enumerate(river_geoms):
+
+    def score(index: int) -> float:
+        geometry = river_geoms[index]
+        best = 0.0
         for candidate in tree.query(geometry.buffer(100)):
             other = int(candidate)
             if other == index:
                 continue
             distance = geometry.distance(river_geoms[other])
             if distance <= 100:
-                result[index] = max(result[index], math.exp(-distance / 1000.0))
-    return result
+                best = max(best, math.exp(-distance / 1000.0))
+        return best
+
+    with ThreadPoolExecutor(max_workers=max(1, min(workers, len(river_geoms)))) as executor:
+        return list(executor.map(score, range(len(river_geoms))))
 
 
 def _load_alluvial_localities() -> list[dict[str, Any]]:
@@ -124,7 +138,7 @@ def _load_alluvial_localities() -> list[dict[str, Any]]:
     return yaml.safe_load(path.read_text(encoding="utf-8")).get("localities", [])
 
 
-def build_watercourses() -> tuple[int, int]:
+def build_watercourses(workers: int = DEFAULT_WORKERS) -> tuple[int, int]:
     rivers = _load("wfd_rivers.parquet")
     if rivers.height == 0:
         return (0, 0)
@@ -205,7 +219,7 @@ def build_watercourses() -> tuple[int, int]:
     rows = rivers.to_dicts()
     river_parts = [_parts(_bng(row["geom_wkt"])) for row in rows]
     river_geoms = [unary_union(parts) if parts else LineString() for parts in river_parts]
-    junctions = _confluence_scores(river_geoms)
+    junctions = _confluence_scores(river_geoms, workers)
 
     sample_coords: list[tuple[float, float]] = []
     sample_ranges: list[tuple[int, int]] = []
@@ -214,13 +228,12 @@ def build_watercourses() -> tuple[int, int]:
         for part in parts:
             sample_coords.extend(_sample_points(part))
         sample_ranges.append((start, len(sample_coords)))
-    elevations = sample_elevations(sample_coords)
+    elevations = sample_elevations(sample_coords, workers=workers)
 
-    output: list[dict[str, Any]] = []
-    for index, row in enumerate(rows):
+    def score_river(index: int, row: dict[str, Any]) -> dict[str, Any] | None:
         parts = river_parts[index]
         if not parts:
-            continue
+            return None
         river_geom = river_geoms[index]
         length_km = float(row["length_km"])
         start, end = sample_ranges[index]
@@ -320,11 +333,11 @@ def build_watercourses() -> tuple[int, int]:
         )
 
         if geology_score < 0.35 or length_km < 0.5:
-            continue
+            return None
         if host_fraction in (0.0, None) and alluvium in (0.0, None):
-            continue
+            return None
         if catchment is None and evidence_score < 0.20:
-            continue
+            return None
 
         if geology_score >= 0.62:
             river_class = "high"
@@ -333,47 +346,47 @@ def build_watercourses() -> tuple[int, int]:
         else:
             river_class = "low"
 
-        output.append(
-            {
-                "reach_id": f"reach:{row['wbid']}",
-                "river_id": row["river_id"],
-                "wbid": row["wbid"],
-                "wb_name": row["wb_name"],
-                "hm_desig": row.get("hm_desig") or "",
-                "op_catch": row.get("op_catch") or "",
-                "man_catch": row.get("man_catch") or "",
-                "rbd": row.get("rbd") or "",
-                "length_km": round(length_km, 3),
-                "upstream_area_km2": catchment_area,
-                "mean_elevation_m": (
-                    round(mean_elevation, 2) if mean_elevation is not None else None
-                ),
-                "gradient_m_per_km": round(gradient, 3),
-                "host_fraction": round(host_fraction, 4) if host_fraction is not None else None,
-                "alluvium_fraction": round(alluvium, 4) if alluvium is not None else None,
-                "fault_density": round(fault_density, 4),
-                "confluence": round(junctions[index], 4),
-                "au_catchment_density": round(au_catchment_density, 4),
-                "au_source_distance_m": (
-                    round(source_distance, 1) if source_distance is not None else None
-                ),
-                "workings_within_1km": workings_count,
-                "geology_score": round(geology_score, 4),
-                "evidence_score": round(evidence_score, 4),
-                "confidence": round(confidence, 4),
-                "class": river_class,
-                "calibration_status": "uncalibrated_insufficient_validation",
-                "basis": "model:placer_gold:reach",
-                "citation_ids": CITATIONS,
-                "geom_wkt": row["geom_wkt"],
-            }
-        )
+        return {
+            "reach_id": f"reach:{row['wbid']}",
+            "river_id": row["river_id"],
+            "wbid": row["wbid"],
+            "wb_name": row["wb_name"],
+            "hm_desig": row.get("hm_desig") or "",
+            "op_catch": row.get("op_catch") or "",
+            "man_catch": row.get("man_catch") or "",
+            "rbd": row.get("rbd") or "",
+            "length_km": round(length_km, 3),
+            "upstream_area_km2": catchment_area,
+            "mean_elevation_m": (
+                round(mean_elevation, 2) if mean_elevation is not None else None
+            ),
+            "gradient_m_per_km": round(gradient, 3),
+            "host_fraction": round(host_fraction, 4) if host_fraction is not None else None,
+            "alluvium_fraction": round(alluvium, 4) if alluvium is not None else None,
+            "fault_density": round(fault_density, 4),
+            "confluence": round(junctions[index], 4),
+            "au_catchment_density": round(au_catchment_density, 4),
+            "au_source_distance_m": (
+                round(source_distance, 1) if source_distance is not None else None
+            ),
+            "workings_within_1km": workings_count,
+            "geology_score": round(geology_score, 4),
+            "evidence_score": round(evidence_score, 4),
+            "confidence": round(confidence, 4),
+            "class": river_class,
+            "calibration_status": "uncalibrated_insufficient_validation",
+            "basis": "model:placer_gold:reach",
+            "citation_ids": CITATIONS,
+            "geom_wkt": row["geom_wkt"],
+        }
+
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        results = list(executor.map(lambda item: score_river(*item), enumerate(rows)))
+    output = [result for result in results if result is not None]
 
     frame = pl.DataFrame(output)
     if frame.height:
-        geology_rank = frame.sort("geology_score", descending=True).with_row_index(
-            "rank_geology"
-        )
+        geology_rank = frame.sort("geology_score", descending=True).with_row_index("rank_geology")
         evidence_rank = frame.sort("evidence_score", descending=True).with_row_index(
             "rank_evidence"
         )
@@ -384,14 +397,15 @@ def build_watercourses() -> tuple[int, int]:
 
     validation_rows: list[dict[str, Any]] = []
     if frame.height:
-        river_tree = STRtree([wkt.loads(value) for value in frame["geom_wkt"].to_list()])
         geoms = [wkt.loads(value) for value in frame["geom_wkt"].to_list()]
+        river_tree = STRtree(geoms)
+        frame_rows = frame.to_dicts()
         for locality in _load_alluvial_localities():
             point = Point(float(locality["lon"]), float(locality["lat"]))
-            nearest = river_tree.nearest(point) if geoms else None
+            nearest = river_tree.nearest(point)
             if nearest is None:
                 continue
-            row = frame.to_dicts()[int(nearest)]
+            row = frame_rows[int(nearest)]
             point_bng = Point(*_TO_BNG.transform(point.x, point.y))
             river_bng = shapely_transform(_TO_BNG.transform, geoms[int(nearest)])
             validation_rows.append(
@@ -413,8 +427,6 @@ def build_watercourses() -> tuple[int, int]:
     validation = pl.DataFrame(validation_rows)
     validation.write_parquet(NORMALIZED_DIR / "precious_watercourse_validation.parquet")
     if frame.height and len(validation_rows) >= 5:
-        frame = frame.with_columns(
-            pl.lit("descriptive_capture").alias("calibration_status")
-        )
+        frame = frame.with_columns(pl.lit("descriptive_capture").alias("calibration_status"))
         frame.write_parquet(NORMALIZED_DIR / "precious_watercourses.parquet")
     return (frame.height, validation.height)

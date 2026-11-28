@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Publish the static data contract consumed by the map, downloads and agents."""
 
 from __future__ import annotations

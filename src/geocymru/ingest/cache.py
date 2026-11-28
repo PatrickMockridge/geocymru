@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Polite HTTP downloads with a content-addressed cache.
 
 Adapted from the sibling footballstats project. No WAF bypass, no proxy

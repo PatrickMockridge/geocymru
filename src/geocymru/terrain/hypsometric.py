@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Render a hypsometric elevation tint as transparent XYZ raster tiles."""
 
 from __future__ import annotations

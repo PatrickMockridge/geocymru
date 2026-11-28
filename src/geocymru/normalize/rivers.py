@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Normalise the WFD named river waterbody network.
 
 The WFS layer returns one feature per waterbody reach in EPSG:27700, with

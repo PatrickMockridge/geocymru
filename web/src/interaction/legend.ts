@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import { SITE_TYPES } from '../lib/data';
 import { ACCESS_HEX, DEPTH_HEX, HERITAGE_HEX, PRECIOUS_HEX } from '../lib/colours';
 import { ACCESS_LABELS, DEPTH_LABELS, FEATURE_LABELS } from '../lib/inference';

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Geometry helpers.
 
 Canonical output is WGS84 (EPSG:4326). British National Grid eastings and

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Deterministic site linking and thematic rules.
 
 No fuzzy matching. A link must be explicit, resolve through a source record, or

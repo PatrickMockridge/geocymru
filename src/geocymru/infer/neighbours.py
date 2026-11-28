@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Infer unresolved commodities from nearby sites and the prevailing geology.
 
 Candidates are sites with stated or observed commodities only; inferred rows are

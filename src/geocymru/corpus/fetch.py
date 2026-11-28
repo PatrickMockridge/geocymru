@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Fetch rights-cleared corpus works into immutable raw storage."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Join each site to the BGS 625k bedrock, superficial and fault layers.
 
 The geometry is regional (1:625,000). A contained point is a statement about the

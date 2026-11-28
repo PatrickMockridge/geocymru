@@ -1,6 +1,19 @@
+// SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import type { SiteFeature } from '../lib/data';
 import type { HistoryThemeDetail } from '../lib/history';
 import type { Bounds, StopView, ThemeExtent } from './model';
+
+/** Total layer-visibility chain: explicit toggle, state default, config default. */
+export function layerVisible(
+  visibility: Readonly<Record<string, boolean>>,
+  defaults: Readonly<Record<string, boolean>>,
+  id: string,
+  fallback = false,
+): boolean {
+  return visibility[id] ?? defaults[id] ?? fallback;
+}
 
 export interface SearchEntryLike {
   readonly i: string;

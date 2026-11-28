@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import type { Bounds, Effect, LonLat, Transition, UiState } from './model';
 import { toSearchParams } from './url';
 
@@ -12,6 +15,7 @@ export interface MapPort {
   flyTo(center: LonLat, zoom?: number): void;
   fitBounds(bounds: Bounds, options?: FitOptions): void;
   fitUnit(unitId: string): void;
+  terrainPitch(enabled: boolean): void;
   notice(message: string): void;
 }
 
@@ -45,6 +49,9 @@ function applyEffect(
       break;
     case 'fitUnit':
       ports.map.fitUnit(effect.unitId);
+      break;
+    case 'terrainPitch':
+      ports.map.terrainPitch(effect.enabled);
       break;
     case 'writeUrl':
       ports.url.write(effect.mode, toSearchParams(effect.model));

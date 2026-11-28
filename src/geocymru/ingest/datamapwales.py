@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """DataMapWales GeoServer WFS adapters.
 
 Every layer is a GeoJSON FeatureCollection. Mining and geoscience layers are in

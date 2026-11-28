@@ -38,12 +38,15 @@ cd web && npm ci && cd ..
 | `make web-check` | `tsc -b`, Vitest, `web/scripts/ui-gate.mjs` | no |
 | `make web-e2e` | production build + headless Chromium | yes |
 | `make web` | production Vite build | no |
-| `mdbook build` | documentation book and link check | no |
+| `make docs` | `mdbook build` | no |
+| `make package` | `uv build` (sdist + wheel) | no |
+| `make ci` | lint, typecheck, test, web-check, docs, package | no |
 
-There is no CI: the full pipeline needs the LiDAR download and Docker, so
-deployment is a local build of a verified artifact (see
-[docs/deploy.md](docs/deploy.md)). Run the gates locally before opening a pull
-request.
+CI runs the data-free subset (`make ci`): Python lint/types/tests, the web
+gate and build, the docs book and packaging. It does not run `geocymru
+validate` or `web-e2e`, because the full pipeline needs the 3.6 GB LiDAR
+download, Docker and Chromium. Run those locally before a data or map change;
+see [docs/deploy.md](docs/deploy.md).
 
 ## Generated data
 
@@ -71,6 +74,12 @@ deliberately and explain why in the commit message.
 - Curated history and precious-metal synthesis are CC BY 4.0, not AGPL.
 - Wikimedia Commons images must be PD, CC0, CC BY or CC BY-SA and hotlinked
   with per-file attribution.
+- Every first-party source file under `src/`, `tests/`, `web/src/`,
+  `web/scripts/`, `scripts/` and the `Makefile` starts with
+  `SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge` and
+  `SPDX-License-Identifier: AGPL-3.0-or-later`. `tests/test_spdx.py` enforces
+  this. Do not add headers to docs, config, generated data, lockfiles or
+  vendored code.
 
 The full rules are in [AGENTS.md](AGENTS.md) and
 [DATA_LICENSE.md](DATA_LICENSE.md).
@@ -80,9 +89,11 @@ The full rules are in [AGENTS.md](AGENTS.md) and
 Rendering has one normative standard: [docs/rendering-standard.md](docs/rendering-standard.md).
 In short:
 
-- Rendering is a pure, total, deterministic function of state.
+- Rendering is a pure, total, deterministic function of state:
+  `web/src/map/scene.ts:buildScene`.
 - Effects are values interpreted once by `web/src/interaction/effects.ts`.
-- `web/src/map/map.ts` is the only MapLibre mutation boundary.
+  Terrain pitch is an effect; paint never moves the camera.
+- `web/src/map/map.ts:applyScene` is the only MapLibre mutation boundary.
 - Every new layer id must be registered (see `web/src/map/layerPlan.ts` and
   `web/src/interaction/registry.ts`), and new actions must update
   `contracts.ts`, labels, legend and conformance tests.

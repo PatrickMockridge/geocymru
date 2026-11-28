@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Wales country boundary (ONS, Open Government Licence).
 
 Used to clip geology that otherwise extends into England and to reject sites

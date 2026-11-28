@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Map as MlMap } from 'maplibre-gl';
 import { AssetPanel } from './components/AssetPanel';
@@ -129,11 +132,12 @@ export default function App() {
   }, [controller, lookups]);
 
   useEffect(() => {
+    if (!controller) return;
     if (hydrated.current) return;
     if (!index.length || !themes.length || !preciousLoaded || !tenureLoaded) return;
     hydrated.current = true;
     dispatch({ type: 'hydrate', state: initial });
-  }, [index, themes, preciousLoaded, tenureLoaded, initial, dispatch]);
+  }, [controller, index, themes, preciousLoaded, tenureLoaded, initial, dispatch]);
 
   useEffect(() => {
     const onPop = () => dispatch({ type: 'hydrate', state: parseUrl(window.location.search) });
@@ -157,12 +161,12 @@ export default function App() {
         return;
       }
       instanceRef = map;
-      setController(mapController);
-      setLayers(configs);
       dispatch({
         type: 'setLayerDefaults',
         layers: configs.map((layer) => ({ id: layer.id, default: layer.default })),
       });
+      setController(mapController);
+      setLayers(configs);
       map.on('moveend', () => {
         const center = map.getCenter();
         dispatch({

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """OCR and Welsh place-name normalisation for corpus search."""
 
 from __future__ import annotations

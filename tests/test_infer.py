@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 from geocymru.infer.heritage import _commodities, _feature_types
 from geocymru.infer.neighbours import NeighbourIndex
 from geocymru.infer.rules import access_type, depth_class

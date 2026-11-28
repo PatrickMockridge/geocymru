@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 // End-to-end interaction smoke test over the Chrome DevTools Protocol.
 // Requires a built app (dist/) and Chromium. Skips clearly when Chromium is
 // unavailable; otherwise fails on a broken interaction contract.

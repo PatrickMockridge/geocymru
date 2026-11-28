@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Controlled vocabularies and raw-value parsing.
 
 Raw values are always retained alongside the mapped value so a reader can see

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Join NMRW heritage features to sites and derive working/surface evidence."""
 
 from __future__ import annotations

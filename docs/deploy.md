@@ -72,4 +72,6 @@ source link must point to it.
 - The workflow file that would rebuild data in Actions was removed: the full
   pipeline needs a 3.6 GB LiDAR download and Docker, so deployment is a local
   build of a verified artifact.
+- CI (`.github/workflows/ci.yml`) runs the data-free subset only (`make ci`).
+  It does not run `geocymru validate`, build tiles or deploy.
 - After changing site data, rerun `make data` and then the deploy script.

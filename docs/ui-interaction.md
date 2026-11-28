@@ -10,15 +10,17 @@ in [rendering-standard.md](rendering-standard.md).
 ```
 State × Action  ->  State × Effect*
 Effect          ->  interpreted by effects.ts
+
+Effect = flyTo | fitBounds | fitUnit | terrainPitch | writeUrl | notice
 ```
 
 - `web/src/interaction/model.ts` defines the closed `Focus`, `Action`, `Effect`
   and `UiState` sums/products.
 - `reduce.ts` is pure and exhaustive: every action is handled, and
   `assertNever` makes a new action a compile error.
-- `effects.ts` is the only interpreter of camera motion, URL writes and
-  notices. No component calls `flyTo`, `fitBounds`, `pushState` or
-  `replaceState`.
+- `effects.ts` is the only interpreter of camera motion, terrain pitch, URL
+  writes and notices. No component calls `flyTo`, `fitBounds`, `pushState` or
+  `replaceState`. `applyPaint` applies a `Scene` and never moves the camera.
 - `runtime.tsx` exposes `useDispatch`; the Zustand store holds `UiState`, not
   five nullable selection fields.
 - `match.ts` provides the expression form of exhaustive elimination.

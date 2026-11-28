@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 import pytest
 
 from geocymru.geo import parse_wkt_point, to_bng, to_lonlat

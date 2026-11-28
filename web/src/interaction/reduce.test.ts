@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import { describe, expect, it } from 'vitest';
 import type { SiteFeature } from '../lib/data';
 import type { Action, FeatureHit, ThemeExtent, UiState } from './model';
@@ -170,7 +173,7 @@ describe('interaction reducer', () => {
       lookups,
     );
     expect(hydrated.state.focus.kind).toBe('org');
-    expect(hydrated.effects).toHaveLength(0);
+    expect(hydrated.effects).toEqual([{ kind: 'terrainPitch', enabled: false }]);
     const missing = reduce(
       state,
       {
@@ -258,6 +261,23 @@ describe('interaction reducer', () => {
     const twice = reduce(once.state, { type: 'closeFocus' });
     expect(twice.state.focus.kind).toBe('none');
     expect(twice.effects).toHaveLength(0);
+  });
+
+  it('emits a terrain pitch effect without a camera fly', () => {
+    const on = reduce(state, { type: 'setTerrain3d', value: true });
+    expect(on.state.terrain3d).toBe(true);
+    expect(on.effects).toContainEqual({ kind: 'terrainPitch', enabled: true });
+    expect(
+      on.effects.some(
+        (effect) =>
+          effect.kind === 'flyTo' ||
+          effect.kind === 'fitBounds' ||
+          effect.kind === 'fitUnit',
+      ),
+    ).toBe(false);
+
+    const off = reduce(on.state, { type: 'setTerrain3d', value: false });
+    expect(off.effects).toContainEqual({ kind: 'terrainPitch', enabled: false });
   });
 
   it('does not mutate the input state', () => {

@@ -212,9 +212,17 @@ visibility = defaults ∪ overrides
 
 Applying the defaults twice is therefore idempotent, and a user toggle is not
 wiped when the map reloads its config. The checkbox reads `L(l)`; the map effect
-applies `L` to the corresponding MapLibre layer ids. `toggleLayer` reads the
-current value with a total fallback (`visibility[id] ?? defaults[id] ?? false`),
-so `!undefined` is never used.
+applies `L` to the corresponding MapLibre layer ids. The total visibility chain
+is
+
+```
+visible(l) = visibility[l] ?? defaults[l] ?? config.default(l) ?? false
+```
+
+and is implemented once as `layerVisible` in
+`web/src/interaction/selectors.ts`, used by both the renderer and the sidebar.
+`config.default` is the terminal fallback for the first paint before
+`setLayerDefaults` has landed; `!undefined` is never used.
 
 ## 9. URL grammar
 

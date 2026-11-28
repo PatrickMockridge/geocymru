@@ -5,6 +5,8 @@
 - Python: `uv run ...` from the repo root.
 - Web: `cd web && npm ...`.
 - Gate: `make check` runs ruff, pyright, pytest and the data checks.
+- Data-free gate: `make ci` runs lint, typecheck, tests, web-check, docs and
+  packaging; this is what CI runs.
 - Web gate: `make web-check` runs TypeScript, Vitest and `web/scripts/ui-gate.mjs`.
 - E2E: `make web-e2e` builds and drives headless Chromium; it needs data and
   Chromium.
@@ -69,19 +71,27 @@
   the "or later" grant live in `NOTICE`.
 - New dependencies must be AGPL-compatible. Update the lockfiles and state the
   licence impact in the commit or pull request.
+- Every first-party source file under `src/`, `tests/`, `web/src/`,
+  `web/scripts/`, `scripts/` and the `Makefile` carries the SPDX header
+  (`SPDX-FileCopyrightText` + `SPDX-License-Identifier: AGPL-3.0-or-later`).
+  `tests/test_spdx.py` enforces it; do not add headers to docs, config,
+  generated data, lockfiles or vendored code.
 - Keep the AGPL section 13 source link visible when deploying. Deploy a build
   of this public source.
 
 ## Rendering rules
 
 - Rendering is a pure, total, deterministic function of state. The same state
-  produces the same `Scene`. No `fetch`, DOM, MapLibre, clock, random or
-  mutable module state in the pure core.
+  produces the same `Scene`. `web/src/map/scene.ts:buildScene` is the pure
+  function; no `fetch`, DOM, MapLibre, clock, random or mutable module state in
+  it or in `layerPlan.ts`.
 - Effects are values interpreted once by `web/src/interaction/effects.ts`.
-  `web/src/map/map.ts` is the only MapLibre mutation boundary.
+  `web/src/map/map.ts:applyScene` is the only MapLibre mutation boundary and
+  must not move the camera; terrain pitch is the `terrainPitch` effect.
 - Every `ConfigLayerId` in `config/layers.yaml` must appear in
   `web/src/map/layerPlan.ts`; every family member must be in `MAP_LAYER_IDS`.
-  Every `MapLayerId` must have a `LAYER_KIND`.
+  Every `MapLayerId` must have a `LAYER_KIND`. Use `familyOf(id)` for
+  visibility; do not re-encode the mapping.
 - New actions and layer specs update `contracts.ts`, labels, legend and
   conformance tests. Run `make web-check`; run `make web-e2e` when click,
   camera or URL behaviour changes. Rendering changes without tests are not

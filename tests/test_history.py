@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 from geocymru.history.config import load_history_config, validate_config
 from geocymru.history.dates import validate_date
 from geocymru.history.link import SiteIndex, resolve_link, rule_matches

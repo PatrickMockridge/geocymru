@@ -1,4 +1,7 @@
-.PHONY: sync lint typecheck test check data web web-check web-e2e check-all clean corpus-fetch tenure-refresh
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+.PHONY: sync lint typecheck test check data web web-check web-e2e check-all clean corpus-fetch tenure-refresh docs package ci
 
 sync:
 	uv sync --all-groups
@@ -55,5 +58,16 @@ tenure-refresh:
 
 check-all: check web-check web-e2e web
 
+docs:
+	mdbook build
+
+package:
+	uv build
+
+# Data-free parity gate: use this in CI and before a pull request. It
+# deliberately excludes `validate` and `web-e2e`, which need generated data,
+# Docker and Chromium.
+ci: lint typecheck test web-check docs package
+
 clean:
-	rm -rf data reports .cache web/dist
+	rm -rf data reports .cache web/dist dist book

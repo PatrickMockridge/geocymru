@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Deduplicate source records into stable sites.
 
 Conservative by design: a false merge is worse than a duplicate. Pairs in the

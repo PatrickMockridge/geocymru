@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Normalise the BGS 625k layers and build a legend for the map."""
 
 from __future__ import annotations

@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 // Static interaction gate. It enforces the boundary that makes the UI algebra
 // meaningful: camera/URL effects only in the interpreter, no string-prefix
 // routing in components, no raw interaction escape hatches.
@@ -65,6 +68,7 @@ for (const file of walk(SRC)) {
   const inComponents = rel.startsWith('src/components/');
   const inMap = rel.startsWith('src/map/');
   const isMapEntry = rel === 'src/map/map.ts';
+  const isPureMap = rel === 'src/map/scene.ts' || rel === 'src/map/layerPlan.ts';
   const isEffects = rel === 'src/interaction/effects.ts';
   const isRuntime = rel === 'src/interaction/runtime.tsx';
   const isApp = rel === 'src/App.tsx';
@@ -77,9 +81,12 @@ for (const file of walk(SRC)) {
   if (inInteraction && /@ts-(ignore|expect-error)/.test(text)) {
     violations.push(`${rel}: @ts-ignore / @ts-expect-error is not allowed in the interaction core`);
   }
-  if (inInteraction && !isEffects && !isRuntime && AMBIENT_READS.test(text)) {
+  if (
+    ((inInteraction && !isEffects && !isRuntime) || isPureMap) &&
+    AMBIENT_READS.test(text)
+  ) {
     violations.push(
-      `${rel}: ambient reads (fetch/window/document/Date/random) are not allowed in the pure interaction core`,
+      `${rel}: ambient reads (fetch/window/document/Date/random) are not allowed in a pure core`,
     );
   }
   if ((inMap || inInteraction) && /generated_at/.test(text)) {
@@ -101,10 +108,11 @@ for (const file of walk(SRC)) {
       if (
         ts.isStringLiteral(specifier) &&
         specifier.text === 'maplibre-gl' &&
-        !inMap &&
-        !node.importClause?.isTypeOnly
+        !node.importClause?.isTypeOnly &&
+        !isMapEntry &&
+        rel !== 'src/map/terrain.ts'
       ) {
-        report(node, 'value imports of maplibre-gl are only allowed under src/map/');
+        report(node, 'value imports of maplibre-gl are only allowed in map.ts or terrain.ts');
       }
     }
     if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)) {
