@@ -153,7 +153,14 @@ def build_units(config: PreciousConfig) -> tuple[list[dict], list[dict], list[di
     priorities = {unit.id: unit.priority for unit in config.units}
     wales = wales_shape()
     site_rows = []
-    for site in sites.filter(pl.col("is_published")).to_dicts():
+    precious_site_ids = {
+        site_id
+        for site_id, codes in commodities.items()
+        if codes & {"AU", "AG", "PB", "ZN", "CU"}
+    }
+    for site in sites.filter(
+        pl.col("is_published") & pl.col("site_id").is_in(sorted(precious_site_ids))
+    ).to_dicts():
         site_id = site["site_id"]
         lon, lat = site.get("lon"), site.get("lat")
         if lon is None or lat is None:

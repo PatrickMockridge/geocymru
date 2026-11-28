@@ -11,7 +11,7 @@ import polars as pl
 import yaml
 from pyproj import Transformer
 from shapely import contains_xy, wkt
-from shapely.geometry import MultiPolygon, Point, box, shape
+from shapely.geometry import Point, box, shape
 from shapely.ops import transform as shapely_transform
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
@@ -119,6 +119,65 @@ def _selected_at(
     return bool(selected[index]) if index is not None else False
 
 
+def _cell_components(
+    rows: list[dict], selected: np.ndarray, resolution: int
+) -> list[list[tuple[int, int]]]:
+    """Four-connected components of selected grid cells, as absolute (north, east) indices."""
+    cells = {
+        (int(row["northing"] // resolution), int(row["easting"] // resolution))
+        for row, flag in zip(rows, selected, strict=False)
+        if flag
+    }
+    seen: set[tuple[int, int]] = set()
+    components: list[list[tuple[int, int]]] = []
+    for cell in sorted(cells):
+        if cell in seen:
+            continue
+        stack = [cell]
+        seen.add(cell)
+        component: list[tuple[int, int]] = []
+        while stack:
+            cy, cx = stack.pop()
+            component.append((cy, cx))
+            for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                neighbour = (cy + dy, cx + dx)
+                if neighbour in cells and neighbour not in seen:
+                    seen.add(neighbour)
+                    stack.append(neighbour)
+        components.append(component)
+    return components
+
+
+def _capture(
+    cells: set[tuple[int, int]],
+    points: list[tuple[float, float]],
+    resolution: int,
+) -> float:
+    if not points:
+        return 0.0
+    hits = sum(
+        1 for east, north in points if (int(north // resolution), int(east // resolution)) in cells
+    )
+    return hits / len(points)
+
+
+def _smooth_surface(values: np.ndarray, inside: np.ndarray, sigma_cells: float) -> np.ndarray:
+    """Gaussian-smooth a cell score over the grid, renormalising at the coast.
+
+    Known camps are small compared with the 1 km sampling frame, so an
+    unsmoothed per-cell threshold fragments them into components below the
+    minimum tract area. The smoothing kernel is part of the screening model and
+    is published as such; it does not add known-site density.
+    """
+    if sigma_cells <= 0:
+        return values
+    grid = np.zeros(inside.shape, dtype=float)
+    grid[inside] = values
+    weight = _blur(inside.astype(float), sigma_cells)
+    smoothed = _blur(grid, sigma_cells) / np.maximum(weight, 1e-9)
+    return np.clip(smoothed[inside], 0.0, 1.0)
+
+
 def build_screening(config: PreciousConfig):
     """Build the grid and geology-only/brownfield tracts."""
     settings = _read_yaml("screening.yaml")
@@ -144,10 +203,6 @@ def build_screening(config: PreciousConfig):
         )
     pl.DataFrame(rows)
     points = [Point(row["easting"], row["northing"]) for row in rows]
-    lookup = {
-        (int(row["easting"] // resolution), int(row["northing"] // resolution)): index
-        for index, row in enumerate(rows)
-    }
 
     bedrock = _load("geology_bedrock.parquet")
     bed_geoms = [_to_bng_geom(value) for value in bedrock["wkt"].to_list()]
@@ -327,8 +382,9 @@ def build_screening(config: PreciousConfig):
                 sum(weight * record_values.get(key, 0.0) for key, weight in record_weights.items())
                 / record_total
             )
-        model_scores[model.id] = np.array(scores)
-        model_brownfield[model.id] = np.array(brownfield)
+        sigma = float(tract_cfg.get("score_smoothing_cells", 1.5))
+        model_scores[model.id] = _smooth_surface(np.array(scores), inside, sigma)
+        model_brownfield[model.id] = _smooth_surface(np.array(brownfield), inside, sigma)
         model_completeness[model.id] = np.array(completeness_values)
 
     grid_rows = []
@@ -365,104 +421,167 @@ def build_screening(config: PreciousConfig):
     )
     control -= target_sets["AU"] | target_sets["AG"]
     unit_rows = _load("precious_reporting_units.parquet")
-    unit_geoms = (
-        {row["unit_id"]: wkt.loads(row["geom_wkt"]) for row in unit_rows.to_dicts()}
+
+    unit_meta = (
+        {
+            row["unit_id"]: (row["name"], row["commodity"], wkt.loads(row["geom_wkt"]))
+            for row in unit_rows.to_dicts()
+        }
         if unit_rows.height
         else {}
     )
+    # Validation targets come from the documented accounting units, not from a
+    # blanket commodity group. A VMS model is tested on the VMS unit's sites, an
+    # orogenic model on the orogenic-gold unit's sites, and so on. This keeps a
+    # model with one documented camp from being diluted by every silver site in
+    # Wales.
+    site_units = _load("precious_site_units.parquet")
+    unit_sites: dict[str, set[str]] = collections.defaultdict(set)
+    for row in site_units.to_dicts() if site_units.height else []:
+        if row["unit_id"] != "unit:unassigned":
+            unit_sites[row["unit_id"]].add(row["site_id"])
+    model_unit_sites: dict[str, set[str]] = collections.defaultdict(set)
+    for row in unit_rows.to_dicts() if unit_rows.height else []:
+        model_unit_sites[row["deposit_model"]] |= unit_sites.get(row["unit_id"], set())
+    precious_sites = set(groups.get("AU", set())) | set(groups.get("AG", set()))
+    cell_km2 = (resolution * resolution) / 1_000_000
+    cell_to_row = {
+        (int(row["northing"] // resolution), int(row["easting"] // resolution)): index
+        for index, row in enumerate(rows)
+    }
+    cell_center = {
+        (int(row["northing"] // resolution), int(row["easting"] // resolution)): (
+            row["easting"],
+            row["northing"],
+        )
+        for row in rows
+    }
+    thresholds = sorted(
+        float(value)
+        for value in tract_cfg.get("thresholds", [0.3, 0.4, 0.5, 0.6, 0.7])
+    )
+    area_cap = float(tract_cfg.get("area_cap", 0.25))
+    min_area = float(tract_cfg.get("min_area_km2", 25))
+    max_area = float(tract_cfg.get("max_area_km2", 1500))
+    max_tracts = int(tract_cfg.get("max_tracts_per_model", 8))
+    capture_target = float(tract_cfg.get("capture_target", 0.8))
 
     for model in config.models:
         for layer, score_map in (("geology", model_scores), ("brownfield", model_brownfield)):
             scores = score_map[model.id]
             target_codes = [code for code in model.targets if code in target_sets]
-            target_sites = (
+            fallback_sites = (
                 set().union(*(target_sets[code] for code in target_codes))
                 if target_codes
                 else set()
             )
+            target_sites = (
+                model_unit_sites.get(model.id, set()) & precious_sites
+            ) or fallback_sites
             target_points = site_points(target_sites)
             control_points = site_points(control)
             if not target_points:
                 continue
+
+            # Pick the lowest threshold whose selection fits the area cap and
+            # whose largest connected tract fits the per-tract size cap. Raising
+            # the threshold shrinks the selection and eventually splits a blob
+            # into separate tracts; that is preferred to publishing a component
+            # larger than the model cap. The capture target is then reported
+            # against the *published* tracts, not the unmerged selection.
             chosen = None
-            calibration = "capture_target"
-            for threshold in tract_cfg.get("thresholds", [0.3, 0.4, 0.5, 0.6, 0.7]):
-                selected = scores >= float(threshold)
+            oversized = False
+            for threshold in thresholds:
+                selected = scores >= threshold
                 area_share = float(selected.sum()) / len(scores)
-                capture = sum(
-                    1
-                    for east, north in target_points
-                    if _selected_at(lookup, selected, east, north, resolution)
-                ) / len(target_points)
-                if capture >= float(tract_cfg.get("capture_target", 0.8)) and area_share <= float(
-                    tract_cfg.get("area_cap", 0.25)
-                ):
-                    chosen = (threshold, selected, area_share, capture)
-                    break
+                if area_share > area_cap:
+                    continue
+                components = _cell_components(rows, selected, resolution)
+                kept = [part for part in components if len(part) * cell_km2 >= min_area]
+                if not kept:
+                    continue
+                kept.sort(
+                    key=lambda part: float(
+                        np.mean([scores[cell_to_row[cell]] for cell in part])
+                    ),
+                    reverse=True,
+                )
+                kept = kept[:max_tracts]
+                if max(len(part) for part in kept) * cell_km2 > max_area:
+                    continue
+                chosen = (threshold, selected, kept)
+                break
             if chosen is None:
-                # No threshold satisfies both the capture target and area cap.
-                # Publish the top of the surface as an explicitly uncalibrated
-                # compromise rather than drawing nothing.
-                for fraction in (0.10, 0.08, 0.05):
-                    threshold = float(np.quantile(scores, 1.0 - fraction))
+                # No threshold satisfies the size caps. Publish the smallest
+                # selection and drop oversized components, explicitly flagged.
+                for threshold in reversed(thresholds):
                     selected = scores >= threshold
-                    area_share = float(selected.sum()) / len(scores)
-                    capture = sum(
-                        1
-                        for east, north in target_points
-                        if _selected_at(lookup, selected, east, north, resolution)
-                    ) / len(target_points)
-                    chosen = (threshold, selected, area_share, capture)
-                    calibration = "area_capped_uncalibrated"
-                    break
+                    if float(selected.sum()) / len(scores) > area_cap:
+                        continue
+                    components = _cell_components(rows, selected, resolution)
+                    kept = [part for part in components if len(part) * cell_km2 >= min_area]
+                    kept.sort(
+                        key=lambda part: float(
+                            np.mean([scores[cell_to_row[cell]] for cell in part])
+                        ),
+                        reverse=True,
+                    )
+                    kept = [part for part in kept if len(part) * cell_km2 <= max_area][:max_tracts]
+                    if kept:
+                        chosen = (threshold, selected, kept)
+                        oversized = True
+                        break
             if chosen is None:
                 continue
-            threshold, selected, area_share, capture = chosen
-            cells = [
-                box(
-                    row["easting"] - resolution / 2,
-                    row["northing"] - resolution / 2,
-                    row["easting"] + resolution / 2,
-                    row["northing"] + resolution / 2,
-                )
+            threshold, selected, kept = chosen
+            kept_cells = {cell for part in kept for cell in part}
+            published_area_share = len(kept_cells) / len(rows)
+            published_capture = _capture(kept_cells, target_points, resolution)
+            selection_cells = {
+                (int(row["northing"] // resolution), int(row["easting"] // resolution))
                 for row, flag in zip(rows, selected, strict=False)
                 if flag
-            ]
-            merged = unary_union(cells)
-            parts = list(merged.geoms) if isinstance(merged, MultiPolygon) else [merged]
-            parts = [
-                part
-                for part in parts
-                if part.area / 1_000_000 >= float(tract_cfg.get("min_area_km2", 25))
-            ]
-            parts = sorted(parts, key=lambda part: part.area, reverse=True)[
-                : int(tract_cfg.get("max_tracts_per_model", 8))
-            ]
-            if not parts:
-                continue
-            if max(part.area for part in parts) / 1_000_000 > float(
-                tract_cfg.get("max_area_km2", 1500)
-            ):
-                continue
-            for index, part in enumerate(parts):
+            }
+            selection_capture = _capture(selection_cells, target_points, resolution)
+            control_capture = _capture(kept_cells, control_points, resolution)
+            calibration = (
+                "capture_target"
+                if published_capture >= capture_target and published_area_share <= area_cap
+                else "area_capped_uncalibrated"
+            )
+            if oversized:
+                calibration = "oversized_review_uncalibrated"
+            for index, component in enumerate(kept):
+                boxes = [
+                    box(
+                        cell_center[cell][0] - resolution / 2,
+                        cell_center[cell][1] - resolution / 2,
+                        cell_center[cell][0] + resolution / 2,
+                        cell_center[cell][1] + resolution / 2,
+                    )
+                    for cell in component
+                ]
+                merged = unary_union(boxes)
+                part = merged if merged.geom_type == "Polygon" else max(
+                    getattr(merged, "geoms", [merged]), key=lambda item: item.area
+                )
                 wgs = shapely_transform(_TO_WGS.transform, part)
                 label = ""
                 best_overlap = 0.0
                 best_name = ""
-                for unit_id, unit_geom in unit_geoms.items():
+                for _unit_id, (unit_name, unit_commodity, unit_geom) in unit_meta.items():
+                    if unit_commodity not in model.targets:
+                        continue
                     overlap = wgs.intersection(unit_geom).area / max(wgs.area, 1e-9)
                     if overlap > best_overlap:
                         best_overlap = overlap
-                        best_name = unit_rows.filter(pl.col("unit_id") == unit_id)["name"][0]
+                        best_name = unit_name
                 if best_overlap >= 0.5:
                     label = f"{best_name} {layer} tract"
                 else:
                     label = f"Unnamed {layer} {model.id} tract {index + 1}"
-                control_capture = sum(
-                    1
-                    for east, north in control_points
-                    if _selected_at(lookup, selected, east, north, resolution)
-                ) / max(len(control_points), 1)
+                tract_cells = set(component)
+                tract_capture = _capture(tract_cells, target_points, resolution)
                 tracts.append(
                     {
                         "tract_id": f"tract:{layer}:{model.id}:{index + 1}",
@@ -471,15 +590,25 @@ def build_screening(config: PreciousConfig):
                         "label": label,
                         "area_km2": round(part.area / 1_000_000, 3),
                         "threshold": threshold,
-                        "capture": round(capture, 3),
-                        "area_share": round(area_share, 3),
-                        "lift": round(capture / max(area_share, 1e-9), 2),
+                        "capture": round(published_capture, 3),
+                        "selection_capture": round(selection_capture, 3),
+                        "area_share": round(published_area_share, 3),
+                        "selection_area_share": round(
+                            float(selected.sum()) / len(rows), 3
+                        ),
+                        "tract_capture": round(tract_capture, 3),
+                        "tract_area_share": round(len(component) / len(rows), 3),
+                        "lift": round(published_capture / max(published_area_share, 1e-9), 2),
                         "control_capture": round(control_capture, 3),
                         "discrimination": (
-                            "poor" if capture <= control_capture else "better_than_control"
+                            "poor"
+                            if published_capture <= control_capture
+                            else "better_than_control"
                         ),
                         "n_known": len(target_points),
-                        "mean_score": round(float(scores[selected].mean()), 3),
+                        "mean_score": round(
+                            float(np.mean([scores[cell_to_row[cell]] for cell in component])), 3
+                        ),
                         "calibration_status": calibration,
                         "depth_class": DEPTHS.get(model.depth_band, "unknown"),
                         "citation_ids": ";".join(model.citation_ids),

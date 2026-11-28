@@ -682,21 +682,47 @@ def precious_unit(unit_id: str) -> dict:
     return unit
 
 
+def precious_region(region_id: str) -> dict:
+    """A parent region with its reporting units; it carries no independent total."""
+    rows = _precious_rows("SELECT * FROM precious_regions WHERE region_id = ?", [region_id])
+    if not rows:
+        raise ValueError(f"no parent region {region_id!r}")
+    region = rows[0]
+    region["units"] = precious_units(parent=region_id)
+    region["estimates"] = _precious_rows(
+        "SELECT * FROM precious_estimates WHERE region_id = ? ORDER BY commodity, p50_oz DESC",
+        [region_id],
+    )
+    region["note"] = (
+        "Parent region groups units for display and history. It carries no "
+        "independent production total; use the unit or parent-record estimates."
+    )
+    return region
+
+
 def precious_province(province_id: str) -> dict:
-    """Compatibility alias for a reporting unit; legacy province ids map to units."""
+    """Compatibility alias for a reporting unit or parent region."""
     if province_id.startswith("prov:"):
         legacy = {
             "prov:dolgellau-gold-belt": "unit:harlech-gold",
             "prov:coed-y-brenin": "unit:harlech-gold",
             "prov:harlech-dome": "unit:harlech-gold",
-            "prov:central-wales": "unit:central-wales",
             "prov:halkyn-minera": "unit:ne-wales",
             "prov:anglesey-parys": "unit:parys",
             "prov:dolaucothi": "unit:dolaucothi",
             "prov:great-orme": "unit:great-orme",
             "prov:llangynog": "unit:llangynog",
             "prov:llanrwst": "unit:llanrwst",
+            "prov:north-east-wales": "unit:ne-wales",
         }
+        regions = {
+            "prov:central-wales": "central-wales",
+            "prov:mid-wales": "central-wales",
+            "prov:snowdonia": "snowdonia",
+            "prov:west-wales": "west-wales",
+        }
+        if province_id in regions:
+            return precious_region(regions[province_id])
         province_id = legacy.get(province_id, province_id)
     return precious_unit(province_id)
 

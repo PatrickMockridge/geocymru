@@ -137,7 +137,6 @@ const LEGACY_UNITS: Record<string, string> = {
   'prov:dolgellau-gold-belt': 'unit:harlech-gold',
   'prov:coed-y-brenin': 'unit:harlech-gold',
   'prov:harlech-dome': 'unit:harlech-gold',
-  'prov:central-wales': 'unit:central-wales',
   'prov:halkyn-minera': 'unit:ne-wales',
   'prov:anglesey-parys': 'unit:parys',
   'prov:dolaucothi': 'unit:dolaucothi',

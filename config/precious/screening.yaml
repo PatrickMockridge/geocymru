@@ -20,6 +20,11 @@ tracts:
   max_area_km2: 1500
   min_width_m: 2000
   max_tracts_per_model: 8
+  # Gaussian smoothing of the cell score before thresholding. Known camps are
+  # smaller than the 1 km sampling frame; without this they fragment into
+  # components below min_area_km2 and are silently dropped. This is model
+  # smoothing, not known-site density.
+  score_smoothing_cells: 1.5
   thresholds: [0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80]
 
 validation:

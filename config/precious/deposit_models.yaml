@@ -14,12 +14,13 @@ models:
     depth_band: shallow_to_moderate
     criteria:
       host_match: 0.24
-      fault_proximity: 0.24
-      fault_density: 0.12
+      fault_proximity: 0.20
+      fault_density: 0.10
+      igneous: 0.10
       known_occurrence: 0.20
       pathfinder: 0.08
       workings: 0.08
-      surface_indicator: 0.04
+      surface_indicator: 0.06
     output_prior:
       small_oz: 700
       medium_oz: 6000
