@@ -1,0 +1,141 @@
+# Track E opportunity register. These are inference ideas, not defects.
+# Priority is recomputed by the synthesis as value x evidence_strength x
+# readiness / risk, with readiness 5 warehouse, 4 normalise, 2
+# declared_not_ingested, 1 new source/calibration.
+
+- id: OPP-E-01
+  signal: "Stream-sediment As/Ba/Cu/Pb/Zn/Ni/Cr/Co/V/U/La/Rb pathfinder anomaly"
+  data_location: "BGS stream-sediment geochemistry 500 m ASCII grids; src/geocymru/precious/screening.py; src/geocymru/precious/watercourses.py"
+  method: "Percentile/rank transform the 18 element/oxide grids, aggregate to 1 km cells, add a capped pathfinder evidence criterion for orogenic/stratabound/VMS/MVT models, and validate against held-out documented occurrences."
+  value: 5
+  evidence_strength: 4
+  data_readiness: new_source
+  risk: 2
+  confidence_cap: "<=0.85"
+  disposition: next
+  rationale: "Priority 5x4x1/2 = 10 before ingest; readiness rises to 4 after normalisation (score 40). It is the only open, Wales-wide, 500 m geochemical surface in this review. The grid is an interpolated prediction, not a measurement, so it must stay an inferred evidence criterion with basis and confidence."
+  caveats:
+    - "Gridded data OGL; underpinning point data are separate and licensed."
+    - "Ordinary-kriging prediction; do not use beyond 500 m."
+    - "Do not add both this and the soil atlas to one score."
+
+- id: OPP-E-02
+  signal: "1:50k host unit/lithology mismatch against the 1:625k join"
+  data_location: "BGS 50k WMS GetFeatureInfo at published sites; src/geocymru/infer/geology.py; src/geocymru/precious/screening.py"
+  method: "Stratified point GetFeatureInfo sample at 100-200 sites; compare LEX_RCS_D/RCS_D/MAX_PERIOD with the current 625k host; publish only the mismatch rate, never store or republish the 1:50k attributes."
+  value: 5
+  evidence_strength: 4
+  data_readiness: declared_not_ingested
+  risk: 4
+  confidence_cap: "<=0.85"
+  disposition: research
+  rationale: "Priority 5x4x2/4 = 10. Technically the strongest 50k path: GetFeatureInfo returns full attributes and no bulk copy is needed. It is gated on a written licence lane (WMS view OGL versus premium vector product) and on a sampling design."
+  caveats:
+    - "Licence conflict: WMS OGL/free, product page £0.23/km2 commercial, data.gov NERC copyright."
+    - "T4 was out of scope in this track; the sample is an acceptance test, not a result."
+
+- id: OPP-E-03
+  signal: "1:50k superficial deposits and alluvium for placer/alluvial gold screening"
+  data_location: "BGS 50k Superficial.deposits WMS; src/geocymru/precious/watercourses.py; src/geocymru/precious/screening.py"
+  method: "Point-query superficial unit and alluvium fraction at WFD reaches; compare with the current 625k alluvium fraction; use as a capped evidence criterion, not a resource estimate."
+  value: 4
+  evidence_strength: 3
+  data_readiness: declared_not_ingested
+  risk: 4
+  confidence_cap: "<=0.85"
+  disposition: research
+  rationale: "Priority 4x3x2/4 = 6. Directly relevant to the alluvial gold screening, but the same 50k licence gate applies. Point sampling avoids bulk storage."
+  caveats:
+    - "Alluvial gold is a screening surface, never a resource or a guide to panning."
+    - "1:50k superficial mapping is map-based, not a survey of alluvium thickness."
+
+- id: OPP-E-04
+  signal: "Topsoil As/Cu/Pb/Zn/Ag anomaly comparison against stream sediment"
+  data_location: "BGS Advanced Soil Geochemical Atlas 1 km grid; src/geocymru/precious/screening.py"
+  method: "Concordance test between the 1 km topsoil surface and the 500 m stream-sediment pathfinders; choose one surface per deposit model and publish the choice; use the other only as a sensitivity check."
+  value: 3
+  evidence_strength: 3
+  data_readiness: new_source
+  risk: 3
+  confidence_cap: "<=0.85"
+  disposition: later
+  rationale: "Priority 3x3x1/3 = 3 before ingest; readiness 4 after normalisation (score 12). Useful as a cross-check, not as a second independent score. Adding both without a rule would double count the same geochemical province."
+  caveats:
+    - "Topsoil and stream sediment are different sample media with different biases."
+    - "Both are interpolated surfaces; neither is a measurement at a site."
+
+- id: OPP-E-05
+  signal: "HiRes1 magnetic derivative lineament density and radiometric alteration, Halkyn/North-East Wales only"
+  data_location: "HiRes1 WMS layers RTP_1VD/TILT/AS and KTh/URA/THO; src/geocymru/infer/structure.py; src/geocymru/precious/screening.py"
+  method: "Only from numeric grids, if obtained: lineament density and radiometric ratios aggregated to 1 km cells in the survey footprint; compare with mapped faults. Do not derive values from WMS pixel colours."
+  value: 3
+  evidence_strength: 2
+  data_readiness: declared_not_ingested
+  risk: 4
+  confidence_cap: "<=0.85"
+  disposition: research
+  rationale: "Priority 3x2x2/4 = 3. The survey covers 391/400 Halkyn sites but zero Central Wales/Dolgellau sites, and GetFeatureInfo returns only RGB. Grid access and licence are unresolved."
+  caveats:
+    - "Covers 428/2,795 sites and 1,710/20,789 cells; not a Wales-wide layer."
+    - "The free-download link is a 404; no grid artefact was obtained."
+    - "Never infer a vein or resource from a magnetic lineament."
+
+- id: OPP-E-06
+  signal: "GeoIndex mineral occurrence and metallic-minerals layer reconciliation"
+  data_location: "GeoIndex minerals WMS: Mineral.Occurrences, Metallic.Minerals.Wales, Vein.Minerals; src/geocymru/infer/build.py"
+  method: "Compare record counts and spatial overlap with MINESCAN/NMRW/Wikidata; report unexplained records as QA, never bulk-copy into the open sites table."
+  value: 3
+  evidence_strength: 2
+  data_readiness: declared_not_ingested
+  risk: 3
+  confidence_cap: "<=0.85"
+  disposition: next
+  rationale: "Priority 3x2x2/3 = 4. Cheap QA with a clear boundary: GetFeatureInfo returns OCCURRENCE_ID/OCCURRENCE/COMMODITY, so a sample can be reconciled without ingesting the layer."
+  caveats:
+    - "GeoIndex is 46 layers, not one dataset; definitions overlap MINESCAN/NMRW/Wikidata."
+    - "Service AccessConstraints/Fees are empty; metadata says otherRestrictions."
+
+- id: OPP-E-07
+  signal: "Radon potential as a context/QA covariate, not a mineral predictor"
+  data_location: "Indicative Atlas of Radon 1 km WMS/GFI; src/geocymru/infer/structure.py"
+  method: "Use CLASS_MAX only as a display/QA cross-check on geological plausibility; do not add it to a mineral score because radon is derived from geology."
+  value: 2
+  evidence_strength: 2
+  data_readiness: declared_not_ingested
+  risk: 2
+  confidence_cap: "<=0.85"
+  disposition: later
+  rationale: "Priority 2x2x2/2 = 4. OGL and technically easy (GetFeatureInfo returns CLASS_MAX), but the scientific value is context, and circularity is a real risk."
+  caveats:
+    - "Radon is derived from geology and building stock; it is not an independent mineral signal."
+    - "Do not present a radon class as a mineral prospectivity indicator."
+
+- id: OPP-E-08
+  signal: "Borehole depth/stratigraphy class context"
+  data_location: "GeoIndex boreholes child layers (Borehole.records, Water.wells); src/geocymru/infer/geology.py"
+  method: "Use borehole stratigraphy as a class-level host/depth context; never publish an individual borehole depth as a site depth measurement."
+  value: 2
+  evidence_strength: 2
+  data_readiness: declared_not_ingested
+  risk: 3
+  confidence_cap: "<=0.85"
+  disposition: later
+  rationale: "Priority 2x2x2/3 = 2.7. Child layers render, but the theme group layer is not requestable and the depth semantics are easy to misuse."
+  caveats:
+    - "Depth is a class, never a point measurement."
+    - "GeoIndex.Boreholes.theme returns LayerNotDefined; use child layers."
+
+- id: OPP-E-09
+  signal: "Anglesey high-resolution magnetic/radiometric context for Parys Mountain"
+  data_location: "Anglesey survey grid (endpoint unverified); src/geocymru/precious/screening.py"
+  method: "If a grid and footprint are obtained, use as local volcanic-hosted Ag/Au context for the Anglesey district only; no island-wide extrapolation."
+  value: 3
+  evidence_strength: 1
+  data_readiness: new_source
+  risk: 4
+  confidence_cap: "<=0.85"
+  disposition: research
+  rationale: "Priority 3x1x1/4 = 0.75. High local interest (80 Anglesey sites, Parys Mountain) but no dedicated endpoint, licence or footprint was verified; the 118-site bbox count overstates island coverage."
+  caveats:
+    - "Only 80 of 118 bbox sites are in the Anglesey district."
+    - "No dedicated service endpoint or licence verified."

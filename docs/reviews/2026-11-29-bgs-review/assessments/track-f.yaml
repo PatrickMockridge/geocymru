@@ -1,0 +1,808 @@
+# Track F licence and value assessments.
+# One entry per candidate. Every licence verdict is an AI review and is marked
+# needs_human_signoff: true. No entry is legal advice.
+- id: bgs_50k
+  name: "BGS Geology 50k (DiGMapGB-50) WMS"
+  service_type: wms
+  endpoint: "https://map.bgs.ac.uk/arcgis/services/BGS_Detailed_Geology/MapServer/WMSServer"
+  layers:
+    - BGS.detailed.geology
+    - BGS.50k.Bedrock
+    - BGS.50k.Superficial.deposits
+    - BGS.50k.Artificial.ground
+    - BGS.50k.Mass.movement
+    - BGS.50k.Linear.features
+  coverage:
+    extent: "Most of Great Britain; WMS bbox -8.344 to 2.698 lon, 49.846 to 60.866 lat"
+    wales_sites_inside: 2781
+    wales_cells_inside: 20789
+    districts: {all_wales_districts: 19, ref: "audits/coverage.csv#bgs_50k"}
+    note: "Wales bbox reference, not land area; service extent is wider."
+  resolution: "1:50,000"
+  formats: [WMS, "sample Shapefile", "sample GeoPackage", "commercial vector"]
+  licence:
+    service_metadata:
+      url: "https://map.bgs.ac.uk/arcgis/services/BGS_Detailed_Geology/MapServer/WMSServer"
+      accessed: "2026-11-29"
+      quote: "These data are delivered under the terms of the Open Government Licence ... Contains British Geological Survey materials copyright UKRI [year]."
+    product_page:
+      url: "https://www.bgs.ac.uk/datasets/bgs-geology-50k/"
+      accessed: "2026-11-29"
+      quote: "Availability: Open / Premium Price: Free: Available to view as a WMS layer or via the onshore GeoIndex. Licence: £0.23 per km 2 for commercial use."
+    catalogue:
+      url: "https://www.data.gov.uk/dataset/41bcc2fa-278a-4a1e-9b92-1e719fa9efa6/digital-geological-map-data-of-great-britain-50k-digmapgb-50-wms-version-6-20"
+      accessed: "2026-11-29"
+      quote: "Licence Not set. ... No part of this work may be reproduced ... without the prior permission of the copyright holder, via the BGS Intellectual Property Rights Manager."
+    determination: commercial
+    permitted:
+      display: true
+      sample: false
+      bulk_ingest: false
+      derived_publish: false
+      cache: false
+      commercial: false
+  repo_lane: no_publication
+  inference:
+    models: [orogenic_gold, stratabound_au_as, vms_cu_pb_zn_ag, mvt_pb_zn_ag, polymetallic_vein_ag_au]
+    fields: [lithostratigraphy, lithology, age, fault geometry]
+    code_paths: ["src/geocymru/infer/geology.py", "src/geocymru/infer/rules.py", "src/geocymru/precious/screening.py"]
+    method: "Point-in-polygon host refinement and fault-distance recut; would replace/augment 1:625k host attribution."
+    evidence_class: inferred
+    confidence_cap: 0.85
+    validation: "Not run; licence blocked. T4 stratified comparison is not permitted without written confirmation."
+  value: 5
+  evidence_strength: 5
+  technical_readiness: 4
+  licence_readiness: 1
+  risk: 2
+  priority: 4
+  licence_sensitive: true
+  disposition: reject
+  caveats:
+    - "Owner has fixed bgs_premium at no_publication; this assessment does not reopen it."
+    - "WMS viewing is free per BGS; the vector product is £0.23/km2 commercial."
+    - "data.gov.uk says Licence Not set and requires prior permission."
+  attribution: "Contains British Geological Survey materials © UKRI 2026"
+  needs_human_signoff: true
+
+- id: hires1
+  name: "HiRes1 airborne geophysics (Central Midlands and Welsh Borderland)"
+  service_type: wms
+  endpoint: "https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/geophysics_midlands_hires/MapServer/WmsServer"
+  layers:
+    - Midlands.HiRes1.Airborne.Magnetic.Radiometric.VLF.Survey.North.Midlands.GB
+    - Midlands.HiRes1.Airborne.Radiometric.TOT
+    - Midlands.HiRes1.Airborne.Radiometric.URA
+    - Midlands.HiRes1.Airborne.Magnetic.RTP
+    - Midlands.HiRes1.Airborne.Magnetic.AS
+    - Midlands.HiRes1.Airborne.Magnetic.TILT
+    - Midlands.HiRes1.Airborne.VLF
+  coverage:
+    extent: "Central Midlands of England into the Welsh Borderland; bbox -3.364403 to -0.309824 lon, 52.699041 to 53.382349 lat"
+    wales_sites_inside: 428
+    wales_cells_inside: 1710
+    districts: {halkyn_minera: 391, mid_wales: 24, north_east_wales: 8, unassigned: 4, welsh_borderland: 1}
+    note: "428/2795 sites (15.3%) and 1710/20789 cells (8.2%); does not cover central, west or south Wales. Anglesey is separate."
+  resolution: "High-resolution airborne magnetic, radiometric and VLF survey (1998)"
+  formats: [WMS, "free download (link 404 on 2026-11-29)"]
+  licence:
+    service_metadata:
+      url: "https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/geophysics_midlands_hires/MapServer/WmsServer"
+      accessed: "2026-11-29"
+      quote: "These data are delivered under the terms of the Open Government Licence ... Contains British Geological Survey materials copyright NERC [year]."
+    product_page:
+      url: "https://www.bgs.ac.uk/technologies/web-map-services-wms/hires1-wms/"
+      accessed: "2026-11-29"
+      quote: "The data provided to view in this WMS is also available as a free download. Terms of use This data is delivered under the terms of the Open Government Licence ... ‘Contains British Geological Survey materials © UKRI [year]’."
+    catalogue:
+      url: "https://www.data.gov.uk/dataset/fd4d6d4d-4c58-43db-9107-d0bedb7889a1/airborne-geophysical-data-from-hires1-project"
+      accessed: "2026-11-29"
+      quote: "Licence Not set. ... No part of this work may be reproduced ... without the prior permission of the copyright holder, via the BGS Intellectual Property Rights Manager."
+    determination: restricted_unclear
+    permitted:
+      display: true
+      sample: false
+      bulk_ingest: false
+      derived_publish: false
+      cache: false
+      commercial: false
+  repo_lane: citation
+  inference:
+    models: [orogenic_gold, vms_cu_pb_zn_ag, polymetallic_vein_ag_au]
+    fields: [magnetic lineaments, RTP/AS derivatives, radiometric K/Th/U, fault density]
+    code_paths: ["src/geocymru/precious/screening.py", "src/geocymru/infer/structure.py"]
+    method: "Magnetic lineament and fault-density recut for Halkyn-Minera; radiometric alteration as a weak pathfinder. Must be clipped to the flown footprint."
+    evidence_class: inferred
+    confidence_cap: 0.85
+    validation: "Not run. T7 scratch render not attempted by this track; download link is dead."
+  value: 4
+  evidence_strength: 3
+  technical_readiness: 3
+  licence_readiness: 2
+  risk: 3
+  priority: 4
+  licence_sensitive: true
+  disposition: licence_required
+  caveats:
+    - "Coverage is 428/2795 sites and 1710/20789 cells; not Wales-wide."
+    - "Free-download link returns 404; WMS display is the only verified path."
+    - "WMS says NERC attribution; BGS page says UKRI; data.gov.uk says Licence Not set."
+  attribution: "Contains British Geological Survey materials © UKRI 2026 (NERC per WMS; confirm)"
+  needs_human_signoff: true
+
+- id: anglesey_hires
+  name: "Anglesey HiRES airborne geophysics (approximate)"
+  service_type: wms
+  endpoint: "not found in the public BGS service directory on 2026-11-29"
+  layers: []
+  coverage:
+    extent: "Approximate Anglesey box -4.75 to -4.0 lon, 53.1 to 53.45 lat"
+    wales_sites_inside: 118
+    wales_cells_inside: 963
+    districts: {anglesey: 80, slate_belt: 30, snowdonia: 7, unassigned: 1}
+    note: "Approximate survey footprint; no endpoint or licence source found."
+  resolution: "High-resolution airborne survey (unverified)"
+  formats: []
+  licence:
+    service_metadata: null
+    product_page: null
+    catalogue: null
+    determination: restricted_unclear
+    permitted:
+      display: false
+      sample: false
+      bulk_ingest: false
+      derived_publish: false
+      cache: false
+      commercial: false
+  repo_lane: no_publication
+  inference:
+    models: [vms_cu_pb_zn_ag]
+    fields: [magnetic, radiometric context for Parys Mountain]
+    code_paths: ["src/geocymru/precious/screening.py", "src/geocymru/infer/structure.py"]
+    method: "Potential magnetic/radiometric context only; no measured endpoint, so no method can be validated."
+    evidence_class: inferred
+    confidence_cap: 0.85
+    validation: "No endpoint, no GetCapabilities, no licence source. Do not cite coverage as measured."
+  value: 3
+  evidence_strength: 2
+  technical_readiness: 1
+  licence_readiness: 1
+  risk: 4
+  priority: 1
+  licence_sensitive: true
+  disposition: reject
+  caveats:
+    - "No Anglesey HiRES service exists in the BGS ArcGIS service directory; only geophysics_midlands_hires and geophysics."
+    - "No separate data.gov.uk record found."
+    - "118 sites / 963 cells are an assumption, not a measurement."
+  attribution: "Unknown; no licence source"
+  needs_human_signoff: true
+
+- id: radon
+  name: "BGS/UKHSA Indicative Atlas of Radon"
+  service_type: wms
+  endpoint: "https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/radon/MapServer/WmsServer"
+  layers: [Indicative.Atlas.Radon, Radon.1km]
+  coverage:
+    extent: "Great Britain and Northern Ireland; WMS bbox -8.349 to 2.705 lon, 49.836 to 60.872 lat"
+    wales_sites_inside: 2781
+    wales_cells_inside: 20789
+    districts: {all_wales_districts: 19, ref: "audits/coverage.csv#radon"}
+    note: "Wales bbox reference; 1 km class surface."
+  resolution: "1 km grid (approx. 1:1,000,000); indicative class"
+  formats: [WMS, Shapefile, GeoPackage, "1 km polygon download"]
+  licence:
+    service_metadata:
+      url: "https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/radon/MapServer/WmsServer"
+      accessed: "2026-11-29"
+      quote: "These data are delivered under the terms of the Open Government Licence ... Contains British Geological Survey materials copyright NERC [year]."
+    product_page:
+      url: "https://www.bgs.ac.uk/datasets/radon-data-indicative-atlas-of-radon/"
+      accessed: "2026-11-29"
+      quote: "Availability: Open Price: Free for commercial, research and public use under the Open Government Licence. Please acknowledge the material ... Please acknowledge reproduced BGS and UKHSA materials."
+    catalogue:
+      url: "https://www.data.gov.uk/dataset/38c5b923-abdc-486f-b0da-574ca68a06fd/indicative-atlas-of-radon-in-great-britain-ogc-wxs-inspire"
+      accessed: "2026-11-29"
+      quote: "Licence Not set. ... No part of this work may be reproduced ... without the prior permission of the copyright holder, via the BGS Intellectual Property Rights Manager."
+    determination: restricted_unclear
+    permitted:
+      display: true
+      sample: false
+      bulk_ingest: false
+      derived_publish: false
+      cache: false
+      commercial: false
+  repo_lane: citation
+  inference:
+    models: []
+    fields: [radon class, 1 km grid]
+    code_paths: ["src/geocymru/infer/structure.py", "src/geocymru/precious/screening.py"]
+    method: "Context/QA only. Not a mineralisation predictor; a 1 km indicative class cannot support site-level inference."
+    evidence_class: observed
+    confidence_cap: 0.85
+    validation: "No site-level validation is legitimate at this resolution; display as regional context only."
+  value: 2
+  evidence_strength: 3
+  technical_readiness: 4
+  licence_readiness: 2
+  risk: 2
+  priority: 3
+  licence_sensitive: true
+  disposition: licence_required
+  caveats:
+    - "BGS page and WMS say OGL; data.gov.uk says Licence Not set."
+    - "Attribution must name BGS and UKHSA, not BGS alone."
+    - "1 km indicative class, not a site measurement."
+  attribution: "Contains British Geological Survey and UK Health Security Agency materials © UKRI/Crown copyright 2026"
+  needs_human_signoff: true
+
+- id: geoidx_minerals
+  name: "BGS GeoIndex Minerals WMS"
+  service_type: wms
+  endpoint: "https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/minerals_wms/MapServer/WMSServer"
+  layers:
+    - Mineral.Occurrences
+    - Metallic.Minerals.Wales
+    - Vein.Minerals
+    - Mineral.Reconnaissance.Programme
+    - Mineral.Assessment.Area
+    - Mines.and.quarries
+    - Coal.Licence.Area
+    - Hydrocarbon.Licence.Area
+    - Mineral.Planning.Permissions
+    - Regions
+  coverage:
+    extent: "Great Britain; WMS bbox -11.618 to 5.718 lon, 48.798 to 62.479 lat"
+    wales_sites_inside: 2781
+    wales_cells_inside: 20789
+    districts: {all_wales_districts: 19, ref: "audits/coverage.csv#geoidx_minerals"}
+    note: "46 layers; occurrence sample at Aberduna shows co-located commodity rows."
+  resolution: "Mixed point, line and polygon layers"
+  formats: [WMS]
+  licence:
+    service_metadata:
+      url: "https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/minerals_wms/MapServer/WMSServer"
+      accessed: "2026-11-29"
+      quote: "<Fees><![CDATA[]]></Fees> <AccessConstraints><![CDATA[]]></AccessConstraints> (empty)"
+    product_page:
+      url: "https://www.bgs.ac.uk/technologies/web-map-services-wms/geoindex-wms-services/"
+      accessed: "2026-11-29"
+      quote: "Terms of use This data is delivered under the terms of the Open Government Licence ... ‘Contains British Geological Survey materials © UKRI [year]’."
+    catalogue:
+      url: "https://www.data.gov.uk/dataset/5be7f3af-4ca0-442f-b06b-299c5c7e162f/bgs-geoindex-minerals-data-theme-ogc-wms"
+      accessed: "2026-11-29"
+      quote: "Licence Not set. ... No part of this work may be reproduced ... without the prior permission of the copyright holder."
+    determination: restricted_unclear
+    permitted:
+      display: false
+      sample: false
+      bulk_ingest: false
+      derived_publish: false
+      cache: false
+      commercial: false
+  repo_lane: no_publication
+  inference:
+    models: [orogenic_gold, vms_cu_pb_zn_ag, mvt_pb_zn_ag, polymetallic_vein_ag_au]
+    fields: [occurrence id, occurrence name, commodity, easting, northing, vein mineral, host rock]
+    code_paths: ["src/geocymru/infer/build.py", "src/geocymru/precious/screening.py"]
+    method: "QA cross-check only; dedupe by OCCURRENCE_ID/OCC_ID and coordinate. No bulk copy into the site register."
+    evidence_class: observed
+    confidence_cap: 0.85
+    validation: "Sampled at Aberduna; four rows at one coordinate. Total count unavailable because the query capability is disabled."
+  value: 4
+  evidence_strength: 4
+  technical_readiness: 2
+  licence_readiness: 1
+  risk: 4
+  priority: 1
+  licence_sensitive: true
+  disposition: reject
+  caveats:
+    - "Service AccessConstraints and Fees are empty."
+    - "REST copyrightText says 'All rights reserved'."
+    - "ISO metadata marks access otherRestrictions and adds a third-party-data clause."
+    - "46 heterogeneous layers; only six are occurrence/vein/assessment/mining."
+    - "Four rows at one coordinate; bulk ingestion would double count."
+  attribution: "Contains British Geological Survey materials © NERC/UKRI 2026 (unresolved)"
+  needs_human_signoff: true
+
+- id: geoidx_geophysics
+  name: "BGS GeoIndex Geophysics WMS"
+  service_type: wms
+  endpoint: "https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/geophysics/MapServer/WMSServer"
+  layers: [GeoIndex.Geophysics.theme, Gravity.anomalies, Magnetic.anomalies, Local.geophysical.surveys, Regional.airborne.magnetic.surveys, High-resolution.airborne.surveys, Gravity.readings, UKOGL.Exploration.Seismic.Data]
+  coverage:
+    extent: "Great Britain; WMS bbox -12.704 to 6.770 lon, 48.091 to 63.153 lat"
+    wales_sites_inside: 2781
+    wales_cells_inside: 20789
+    districts: {all_wales_districts: 19, ref: "audits/coverage.csv#geoidx_geophysics"}
+    note: "Wales bbox reference; service extent wider. 17 layers."
+  resolution: "Mixed national gravity/magnetic surfaces and survey footprints"
+  formats: [WMS]
+  licence:
+    service_metadata:
+      url: "https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/geophysics/MapServer/WMSServer"
+      accessed: "2026-11-29"
+      quote: "These data are delivered under the terms of the Open Government Licence ... Contains British Geological Survey materials copyright NERC [year]."
+    product_page:
+      url: "https://www.bgs.ac.uk/technologies/web-map-services-wms/geoindex-wms-services/"
+      accessed: "2026-11-29"
+      quote: "Terms of use This data is delivered under the terms of the Open Government Licence ... ‘Contains British Geological Survey materials © UKRI [year]’."
+    catalogue:
+      url: "https://www.data.gov.uk/dataset/00d93058-3dec-46c3-b1b1-8c3c44452d56/bgs-geoindex-geophysics-data-theme-ogc-wxs-inspire2"
+      accessed: "2026-11-29"
+      quote: "Licence Not set. ... No part of this work may be reproduced ... without the prior permission of the copyright holder."
+    determination: ogl_view_only
+    permitted:
+      display: true
+      sample: false
+      bulk_ingest: false
+      derived_publish: false
+      cache: false
+      commercial: false
+  repo_lane: citation
+  inference:
+    models: [orogenic_gold, vms_cu_pb_zn_ag]
+    fields: [gravity anomaly, magnetic anomaly, survey footprints]
+    code_paths: ["src/geocymru/precious/screening.py"]
+    method: "Regional structure context only; national-scale surfaces are not site-scale evidence."
+    evidence_class: inferred
+    confidence_cap: 0.85
+    validation: "No bulk download; display only. Do not treat the WMS as a site-scale survey."
+  value: 3
+  evidence_strength: 3
+  technical_readiness: 2
+  licence_readiness: 2
+  risk: 3
+  priority: 3
+  licence_sensitive: true
+  disposition: display_only
+  caveats:
+    - "WMS OGL vs data.gov.uk Licence Not set."
+    - "No bulk download endpoint; third-party survey data may be embedded."
+    - "National gravity/magnetic surfaces are regional, not site-scale."
+  attribution: "Contains British Geological Survey materials © NERC/UKRI 2026"
+  needs_human_signoff: true
+
+- id: geoidx_geochemistry
+  name: "BGS GeoIndex Geochemistry WMS"
+  service_type: wms
+  endpoint: "https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/geochemistry/MapServer/WMSServer"
+  layers: [GeoIndex.Geochemistry.theme, Urban.geochemical.reports, Geochemical.atlas.areas, Stream.sediment, Stream.water, Profile.soil, Top.soil]
+  coverage:
+    extent: "Great Britain; WMS bbox -9.602 to 3.770 lon, 49.267 to 61.573 lat"
+    wales_sites_inside: 2781
+    wales_cells_inside: 20789
+    districts: {all_wales_districts: 19, ref: "audits/coverage.csv#geoidx_geochemistry"}
+    note: "Wales bbox reference; 10 layers."
+  resolution: "Survey footprints and geochemical atlas areas"
+  formats: [WMS]
+  licence:
+    service_metadata:
+      url: "https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/geochemistry/MapServer/WMSServer"
+      accessed: "2026-11-29"
+      quote: "These data are delivered under the terms of the Open Government Licence ... Contains British Geological Survey materials copyright UKRI [year]."
+    product_page:
+      url: "https://www.bgs.ac.uk/technologies/web-map-services-wms/geoindex-wms-services/"
+      accessed: "2026-11-29"
+      quote: "Terms of use This data is delivered under the terms of the Open Government Licence ... ‘Contains British Geological Survey materials © UKRI [year]’."
+    catalogue:
+      url: "https://www.data.gov.uk/dataset/e89b268b-d834-4e90-9bab-838059acad2d/bgs-geoindex-geochemistry-data-theme-ogc-wxs-inspire2"
+      accessed: "2026-11-29"
+      quote: "Licence Not set. ... No part of this work may be reproduced ... without the prior permission of the copyright holder."
+    determination: ogl_view_only
+    permitted:
+      display: true
+      sample: false
+      bulk_ingest: false
+      derived_publish: false
+      cache: false
+      commercial: false
+  repo_lane: citation
+  inference:
+    models: []
+    fields: [stream sediment footprint, soil footprint, atlas area]
+    code_paths: []
+    method: "Display/QA only. Use the 500 m stream-sediment grids or 1 km soil grids for any inference, not this WMS."
+    evidence_class: observed
+    confidence_cap: 0.85
+    validation: "No inference path; the WMS is a coverage viewer."
+  value: 2
+  evidence_strength: 2
+  technical_readiness: 2
+  licence_readiness: 2
+  risk: 3
+  priority: 2
+  licence_sensitive: true
+  disposition: display_only
+  caveats:
+    - "WMS OGL vs data.gov.uk Licence Not set."
+    - "Only footprints/areas; use the gridded downloads for values."
+  attribution: "Contains British Geological Survey materials © UKRI 2026"
+  needs_human_signoff: true
+
+- id: geoidx_boreholes
+  name: "BGS GeoIndex Boreholes WMS"
+  service_type: wms
+  endpoint: "https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/boreholes/MapServer/WmsServer"
+  layers: [GeoIndex.Boreholes.theme, Borehole.records, Water.wells, Onshore.hydrocarbon.wells, Geophysical.logs, Samples, Drillcore, Site.investigation.reports]
+  coverage:
+    extent: "Great Britain; WMS bbox -12.704 to 6.770 lon, 48.091 to 63.153 lat"
+    wales_sites_inside: 2781
+    wales_cells_inside: 20789
+    districts: {all_wales_districts: 19, ref: "audits/coverage.csv#geoidx_boreholes"}
+    note: "Wales bbox reference; 12 layers."
+  resolution: "Borehole points and related records"
+  formats: [WMS]
+  licence:
+    service_metadata:
+      url: "https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/boreholes/MapServer/WmsServer"
+      accessed: "2026-11-29"
+      quote: "These data are delivered under the terms of the Open Government Licence ... Contains British Geological Survey materials copyright NERC [year]."
+    product_page:
+      url: "https://www.bgs.ac.uk/technologies/web-map-services-wms/geoindex-wms-services/"
+      accessed: "2026-11-29"
+      quote: "Terms of use This data is delivered under the terms of the Open Government Licence ... ‘Contains British Geological Survey materials © UKRI [year]’."
+    catalogue:
+      url: "https://www.data.gov.uk/dataset/b5831dda-3fe9-4a1c-861f-74bde9d79f35/bgs-geoindex-boreholes-data-theme-ogc-wxs-inspire2"
+      accessed: "2026-11-29"
+      quote: "Licence Not set. ... No part of this work may be reproduced ... without the prior permission of the copyright holder."
+    determination: ogl_view_only
+    permitted:
+      display: true
+      sample: false
+      bulk_ingest: false
+      derived_publish: false
+      cache: false
+      commercial: false
+  repo_lane: citation
+  inference:
+    models: []
+    fields: [depth class, stratigraphy, borehole record]
+    code_paths: ["src/geocymru/infer/geology.py"]
+    method: "Depth/stratigraphy context only; depth is a class, never a point measurement."
+    evidence_class: observed
+    confidence_cap: 0.85
+    validation: "No bulk use; borehole records may contain third-party or personal data."
+  value: 2
+  evidence_strength: 2
+  technical_readiness: 2
+  licence_readiness: 2
+  risk: 3
+  priority: 2
+  licence_sensitive: true
+  disposition: display_only
+  caveats:
+    - "WMS OGL vs data.gov.uk Licence Not set."
+    - "Borehole records and site investigation reports may contain third-party or personal data."
+    - "Do not derive a point depth measurement."
+  attribution: "Contains British Geological Survey materials © NERC/UKRI 2026"
+  needs_human_signoff: true
+
+- id: stream_sediment
+  name: "BGS stream-sediment geochemistry 500 m grids"
+  service_type: download
+  endpoint: "https://www.bgs.ac.uk/datasets/uk-stream-sediment-geochemistry/"
+  layers: []
+  coverage:
+    extent: "Great Britain and Northern Ireland; data.gov.uk extent lat 49.7662-61.0537, lon -7.5564-2.6332"
+    wales_sites_inside: 2781
+    wales_cells_inside: 20789
+    districts: {all_wales_districts: 19, ref: "audits/coverage.csv#wales"}
+    note: "Grids cover Wales; the 1 km repo cells all fall inside the survey extent."
+  resolution: "500 m ASCII grid (18 element grids)"
+  formats: [ASCII grid, PNG, "survey points on licence"]
+  licence:
+    service_metadata:
+      url: "https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/geochemistry/MapServer/WMSServer"
+      accessed: "2026-11-29"
+      quote: "These data are delivered under the terms of the Open Government Licence ... Contains British Geological Survey materials copyright UKRI [year]."
+    product_page:
+      url: "https://www.bgs.ac.uk/datasets/uk-stream-sediment-geochemistry/"
+      accessed: "2026-11-29"
+      quote: "Price: Gridded data free for commercial, research and public use under the Open Government Licence. Underpinning survey point data available under licence on request."
+    catalogue:
+      url: "https://www.data.gov.uk/dataset/9ad8000a-ddd6-446b-9c9f-5e9e59d7ea79/stream-sediment-geochemistry-500m-grid-dataset"
+      accessed: "2026-11-29"
+      quote: "Licence Not set. ... No part of this work may be reproduced ... without the prior permission of the copyright holder."
+    determination: restricted_unclear
+    permitted:
+      display: true
+      sample: false
+      bulk_ingest: false
+      derived_publish: false
+      cache: false
+      commercial: false
+  repo_lane: citation
+  inference:
+    models: [orogenic_gold, stratabound_au_as, vms_cu_pb_zn_ag, mvt_pb_zn_ag, polymetallic_vein_ag_au, epithermal_au_ag, volcanic_hosted_ag_au, carbonate_hosted_cu_ag]
+    fields: [As, Ba, CaO, Cr, Co, Cu, Fe2O3, La, Pb, MgO, MnO, Ni, K2O, Rb, U, V, Zn, Zr]
+    code_paths: ["src/geocymru/precious/screening.py", "src/geocymru/precious/watercourses.py"]
+    method: "Percentile/rank transform the 18 grids to 1 km cells; use As/Cu/Pb/Zn/Ba as pathfinder evidence; clip to stream catchments. Never treat as a grade or resource."
+    evidence_class: inferred
+    confidence_cap: 0.85
+    validation: "Not run. Element list verified; licence conflict blocks ingestion."
+  value: 5
+  evidence_strength: 4
+  technical_readiness: 3
+  licence_readiness: 2
+  risk: 3
+  priority: 4
+  licence_sensitive: true
+  disposition: licence_required
+  caveats:
+    - "Only 18 element grids are downloadable; Au, Ag, Mo and F are absent."
+    - "BGS product page says OGL; data.gov.uk says Licence Not set."
+    - "Survey point data are separately licensed; do not conflate them with the grids."
+    - "500 m grid is a sampling frame, not a 1 km model resolution."
+  attribution: "Contains British Geological Survey materials © UKRI 2026"
+  needs_human_signoff: true
+
+- id: soil_atlas
+  name: "Advanced soil geochemical atlas of England and Wales 1 km grid"
+  service_type: wms
+  endpoint: "http://map.bgs.ac.uk/arcgis/services/UKSO/UKSO_BGS_NSI/MapServer/WmsServer"
+  layers: ["Topsoil.Silver", "Topsoil.Arsenic", "Topsoil.Copper", "Topsoil.Lead", "Topsoil.Molybdenum", "Topsoil.Zinc", "Topsoil.Selenium"]
+  coverage:
+    extent: "England and Wales; WMS bbox -6.206007 to 2.004595 lon, 49.982050 to 55.797293 lat"
+    wales_sites_inside: 2781
+    wales_cells_inside: 20789
+    districts: {all_wales_districts: 19, ref: "audits/coverage.csv#soil_atlas"}
+    note: "50 Topsoil element layers; 5,700 surface samples; England and Wales only."
+  resolution: "1 km interpolated topsoil grid"
+  formats: [WMS, "1 km ESRI grid download", PDF atlas]
+  licence:
+    service_metadata:
+      url: "http://map.bgs.ac.uk/arcgis/services/UKSO/UKSO_BGS_NSI/MapServer/WmsServer"
+      accessed: "2026-11-29"
+      quote: "These data are delivered under the terms of the Open Government Licence ... Contains British Geological Survey materials copyright UKRI [year]."
+    product_page:
+      url: "https://www.ukso.org/static-maps/advanced-soil-geochemical-atlas-of-england-and-wales.html"
+      accessed: "2026-11-29"
+      quote: "These data are delivered under the terms of the Open Government Licence, subject to the following acknowledgement accompanying the reproduced BGS materials: \"Contains British Geological Survey materials © UKRI [year]\"."
+    catalogue:
+      url: "https://www.bgs.ac.uk/technologies/web-map-services-wms/advanced-soil-geochemical-atlas-wms/"
+      accessed: "2026-11-29"
+      quote: "The data for each of the elements can be downloaded as a set of interpolated concentrations (20Mb) on a 1 km grid across England and Wales."
+    determination: open
+    permitted:
+      display: true
+      sample: true
+      bulk_ingest: true
+      derived_publish: true
+      cache: true
+      commercial: true
+  repo_lane: open
+  inference:
+    models: [orogenic_gold, mvt_pb_zn_ag, porphyry_cu_au_mo]
+    fields: [Ag, As, Ba, Cu, Mo, Pb, Zn, Se, 50 topsoil elements]
+    code_paths: ["src/geocymru/precious/screening.py"]
+    method: "Comparison/validation surface for stream-sediment pathfinders; 1 km topsoil interpolation, not stream sediment. Do not add it to stream-sediment counts as independent evidence."
+    evidence_class: inferred
+    confidence_cap: 0.85
+    validation: "Not run. Element count and download path verified; topsoil/stream-sediment double counting must be controlled."
+  value: 3
+  evidence_strength: 3
+  technical_readiness: 3
+  licence_readiness: 4
+  risk: 3
+  priority: 3
+  licence_sensitive: true
+  disposition: pilot
+  caveats:
+    - "50 element layers, not 52; the BGS WMS page says 52."
+    - "UKSO download link start.cfm?id=2898 returns 404; the BGS download page returns 200."
+    - "Topsoil interpolation, not stream sediment; do not double count."
+    - "Joint BGS/Rothamsted Research project; credit both."
+  attribution: "Contains British Geological Survey materials © UKRI 2026; joint BGS/Rothamsted Research"
+  needs_human_signoff: true
+
+- id: bgs_625k
+  name: "BGS Geology 1:625,000 (existing control)"
+  service_type: vector
+  endpoint: "https://ogc.bgs.ac.uk/digmap625k_gsml_insp_gs/wfs"
+  layers: [bedrock, superficial, faults]
+  coverage:
+    extent: "Great Britain and Northern Ireland"
+    wales_sites_inside: 2781
+    wales_cells_inside: 20789
+    districts: {all_wales_districts: 19, ref: "docs/sources.md:18-20"}
+    note: "Existing open layer; regional only."
+  resolution: "1:625,000"
+  formats: [WFS, GeoJSON, PMTiles]
+  licence:
+    service_metadata:
+      url: "https://www.bgs.ac.uk/datasets/bgs-geology-625k/"
+      accessed: "2026-11-29"
+      quote: "Availability: Open Price: Free for commercial, research and public use under the Open Government Licence. Please acknowledge the material."
+    product_page:
+      url: "https://www.bgs.ac.uk/datasets/bgs-geology-625k/"
+      accessed: "2026-11-29"
+      quote: "Availability: Open Price: Free for commercial, research and public use under the Open Government Licence. Please acknowledge the material."
+    catalogue:
+      url: "https://www.data.gov.uk/dataset/1ab839c4-a15f-4424-851d-59dd04e837cb/bgs-geology-625k-web-service"
+      accessed: "2026-11-29"
+      quote: "Licence Not set. ... No part of this work may be reproduced ... without the prior permission of the copyright holder."
+    determination: open
+    permitted:
+      display: true
+      sample: true
+      bulk_ingest: true
+      derived_publish: true
+      cache: true
+      commercial: true
+  repo_lane: open
+  inference:
+    models: [orogenic_gold, stratabound_au_as, vms_cu_pb_zn_ag, mvt_pb_zn_ag, polymetallic_vein_ag_au]
+    fields: [lithostratigraphy, lithology, age, faults]
+    code_paths: ["src/geocymru/infer/geology.py", "src/geocymru/precious/screening.py"]
+    method: "Existing point-in-polygon host attribution and fault distance; regional, not site-scale."
+    evidence_class: inferred
+    confidence_cap: 0.85
+    validation: "Existing published layer; known 1:625k limit."
+  value: 5
+  evidence_strength: 4
+  technical_readiness: 5
+  licence_readiness: 5
+  risk: 1
+  priority: 5
+  licence_sensitive: true
+  disposition: integrate
+  caveats:
+    - "Control entry: already published as open."
+    - "data.gov.uk says Licence Not set; the repo relies on the BGS product page."
+    - "1:625k is regional, not site-scale."
+  attribution: "Contains British Geological Survey materials © UKRI 2026"
+  needs_human_signoff: true
+
+- id: bgs_earthwise
+  name: "BGS Earthwise (existing control)"
+  service_type: download
+  endpoint: "https://earthwise.bgs.ac.uk/"
+  layers: []
+  coverage:
+    extent: "Great Britain"
+    wales_sites_inside: null
+    wales_cells_inside: null
+    districts: {}
+    note: "Page-level regional geology text; not a spatial layer."
+  resolution: "Page-level text"
+  formats: [HTML]
+  licence:
+    service_metadata: null
+    product_page:
+      url: "https://earthwise.bgs.ac.uk/"
+      accessed: "2026-11-29"
+      quote: "Open Government Licence 3.0 with UKRI attribution; user-contributed content is CC BY-SA 3.0 and must be checked per page."
+    catalogue: null
+    determination: open
+    permitted:
+      display: true
+      sample: true
+      bulk_ingest: true
+      derived_publish: true
+      cache: true
+      commercial: true
+  repo_lane: open
+  inference:
+    models: []
+    fields: [regional geology text]
+    code_paths: ["src/geocymru/corpus"]
+    method: "Citation/context only; no numeric inference."
+    evidence_class: observed
+    confidence_cap: 0.85
+    validation: "Existing control; per-page rights check for user-contributed content."
+  value: 3
+  evidence_strength: 3
+  technical_readiness: 4
+  licence_readiness: 5
+  risk: 1
+  priority: 4
+  licence_sensitive: true
+  disposition: integrate
+  caveats:
+    - "Control entry; per-page CC BY-SA content must be checked."
+  attribution: "Contains British Geological Survey materials © UKRI 2026"
+  needs_human_signoff: true
+
+- id: britpits_index
+  name: "BGS BritPits index (existing control)"
+  service_type: download
+  endpoint: "https://ckan.publishing.service.gov.uk/harvest/object/e90351ac-7f79-4ae7-83f4-a466c1534b21"
+  layers: []
+  coverage:
+    extent: "Great Britain"
+    wales_sites_inside: null
+    wales_cells_inside: null
+    districts: {}
+    note: "Index level only; full operator/status fields are premium."
+  resolution: "Site index"
+  formats: [index]
+  licence:
+    service_metadata: null
+    product_page:
+      url: "https://www.bgs.ac.uk/datasets/britpits/"
+      accessed: "2026-11-29"
+      quote: "Index-level OGL; full operator and status fields remain premium."
+    catalogue: null
+    determination: open
+    permitted:
+      display: true
+      sample: true
+      bulk_ingest: false
+      derived_publish: true
+      cache: true
+      commercial: true
+  repo_lane: derived_display
+  inference:
+    models: []
+    fields: [active/former site status]
+    code_paths: []
+    method: "Index-level cross-check only; no full-field ingestion."
+    evidence_class: observed
+    confidence_cap: 0.85
+    validation: "Existing control; full fields excluded."
+  value: 3
+  evidence_strength: 3
+  technical_readiness: 3
+  licence_readiness: 3
+  risk: 2
+  priority: 3
+  licence_sensitive: true
+  disposition: integrate
+  caveats:
+    - "Index level only; full fields are premium and remain under bgs_premium."
+  attribution: "Contains British Geological Survey materials © UKRI 2026"
+  needs_human_signoff: true
+
+- id: bgs_premium
+  name: "BGS premium products (1:50k vector, full BritPits, Mineral Resources) (excluded control)"
+  service_type: download
+  endpoint: "https://www.bgs.ac.uk/datasets/bgs-mineral-resources/"
+  layers: []
+  coverage:
+    extent: "Great Britain"
+    wales_sites_inside: null
+    wales_cells_inside: null
+    districts: {}
+    note: "Paid products; no redistribution terms without a licence."
+  resolution: "1:50,000 vector; full workings"
+  formats: [Shapefile, GeoPackage]
+  licence:
+    service_metadata: null
+    product_page:
+      url: "https://www.bgs.ac.uk/datasets/bgs-geology-50k/"
+      accessed: "2026-11-29"
+      quote: "Licence: £0.23 per km 2 for commercial use. Subject to number of users, licence fee and data preparation fee."
+    catalogue: null
+    determination: commercial
+    permitted:
+      display: false
+      sample: false
+      bulk_ingest: false
+      derived_publish: false
+      cache: false
+      commercial: false
+  repo_lane: no_publication
+  inference:
+    models: []
+    fields: [high-resolution geology, authoritative workings]
+    code_paths: []
+    method: "No use without a paid licence with redistribution terms."
+    evidence_class: observed
+    confidence_cap: 0.85
+    validation: "Excluded control; release blocker."
+  value: 5
+  evidence_strength: 5
+  technical_readiness: 2
+  licence_readiness: 1
+  risk: 5
+  priority: 1
+  licence_sensitive: true
+  disposition: reject
+  caveats:
+    - "Excluded control; owner decision fixed."
+    - "A paid licence with redistribution terms would be required for any use."
+  attribution: "British Geological Survey (commercial)"
+  needs_human_signoff: true

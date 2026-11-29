@@ -1,0 +1,194 @@
+reviewer: E
+run_id: 2026-11-29-bgs
+review_commit: 6fb48824e52d96da8f80f8adb98239c3eee60a0a
+tasks:
+  - id: T1
+    result: success
+    started_at: "2026-11-29T12:11:00Z"
+    duration_s: 420
+    viewport: "n/a (CLI)"
+    url: "https://map.bgs.ac.uk/arcgis/services/BGS_Detailed_Geology/MapServer/WMSServer"
+    observed: >-
+      All eight GetCapabilities endpoints resolve. Seven return HTTP 200
+      text/xml with SHA-256 identical to audits/capabilities.json; the soil
+      atlas http:// URL returns 302 to https then HTTP 200 with the audited
+      SHA-256. Counts reproduce exactly: 2,795 resolved sites / 2,778 published
+      / 2,781 in the Wales bbox; 20,789 precious grid cells; 107 mine clusters;
+      1,265 site_structure rows; 2,160 associations; 707 alluvial reaches
+      (186 high / 377 moderate / 144 low); 93 gold and 92 silver targets.
+      AccessConstraints is OGL plus BGS/NERC acknowledgement for seven
+      services; GeoIndex minerals has empty AccessConstraints and Fees. Fees
+      is "none" for the other seven.
+    expected: >-
+      Counts match the published build; every endpoint resolves; licence text is
+      quoted from the service metadata, not paraphrased.
+    evidence:
+      - {type: service_metadata, ref: "audits/capabilities.json"}
+      - {type: coverage, ref: "audits/coverage.csv"}
+      - {type: command, command: "python3: read data/normalized/*.parquet and recompute counts", result: "all answer-key counts reproduced exactly"}
+    severity_candidate: S3
+    notes: >-
+      GeoIndex minerals is the outlier: its WMS service element carries no
+      AccessConstraints/Fees, while the BGS metadata record mixes OGL with
+      otherRestrictions and a NERC copyright paragraph. See REV-E-002.
+
+  - id: T2
+    result: success
+    started_at: "2026-11-29T12:14:00Z"
+    duration_s: 540
+    viewport: "256x256 GetMap tiles"
+    url: "audits/getmap.json"
+    observed: >-
+      GetMap smoke tests at two boxes: bgs_50k overview 200 image/png 854 B
+      (0 opaque pixels), detail 31,252 B (405 colours); hires1 overview 10,814 B
+      (7.2% opaque), detail 42,816 B; radon overview 35,617 B, detail 1,282 B
+      (fully opaque, one class); geoidx_minerals overview 13,059 B (23.1%
+      opaque), detail 888 B (fully transparent, no feature); geoidx_geophysics
+      overview 111,478 B (100% opaque), detail 888 B (fully transparent);
+      geoidx_geochemistry overview 854 B (0 opaque), detail 1,620 B (376 opaque
+      point pixels); geoidx_boreholes both 200 text/xml 445 B LayerNotDefined;
+      soil_atlas overview 13,182 B (55.6% opaque), detail 939 B (uniform class).
+      Blank causes: MaxScaleDenominator 94,494.99 on BGS 50k (overview and z10),
+      MaxScaleDenominator 236,235 on Stream.sediment (overview),
+      MinScaleDenominator 590,587.80 on Magnetic.anomalies (site zoom), missing
+      features in the tiny minerals box, and a non-requestable group layer for
+      boreholes.
+    expected: >-
+      A detailed bbox returns a real image; a zoomed-out bbox may be blank
+      because of a service visibility threshold. Error XML is recorded.
+    evidence:
+      - {type: getmap, ref: "audits/getmap.json"}
+      - {type: getmap, ref: "audits/getmap/geoidx_boreholes-detail.txt"}
+      - {type: measurement, ref: "Pillow alpha-channel count on audits/getmap/*.png", result: "blank/real classification above"}
+    severity_candidate: S3
+    notes: >-
+      The audit's boreholes smoke test used the advertised theme layer
+      (GeoIndex.Boreholes.theme); child layers such as Borehole.records return
+      200 image/png. Group layers are menu entries, not renderable layers.
+      Separately, the HiRes1 WMS page says the data is visible between 1:100,000
+      and 1:25,000, but the capabilities carry no scale limits and the overview
+      GetMap renders the footprint; do not copy the page threshold blindly.
+
+  - id: T3
+    result: success
+    started_at: "2026-11-29T12:16:00Z"
+    duration_s: 360
+    viewport: "n/a (CLI)"
+    url: "audits/coverage.csv"
+    observed: >-
+      Recomputed from data/normalized/sites.parquet, precious_grid.parquet and
+      site_districts.parquet. hires1: 428/2,795 sites (15.3%) and 1,710/20,789
+      cells (8.2%); districts halkyn_minera 391, mid_wales 24,
+      north_east_wales 8, welsh_borderland 1, unassigned 4; zero in
+      central_wales (0/769), dolgellau_gold_belt (0/178), dolaucothi (0/17),
+      snowdonia (0/81), harlech_dome (0/21), slate_belt (0/197),
+      south_wales_coalfield (0/348). Anglesey bbox: 118 sites / 963 cells, but
+      only 80 are in the anglesey district; 30 slate_belt, 7 snowdonia and 1
+      unassigned site lie inside the rectangle outside the island. Wales bbox:
+      2,781 sites / 20,789 cells. Gold/silver targets: hires1 13 centroid-inside
+      and 21 bbox-overlap of 93/92; Anglesey 5 centroid-inside and 12
+      bbox-overlap.
+    expected: >-
+      Coverage is stated as counts and percentages, with blind districts named;
+      coverage is not inferred from a national service title.
+    evidence:
+      - {type: coverage, ref: "audits/coverage.csv#hires1"}
+      - {type: coverage, ref: "audits/coverage.csv#anglesey"}
+      - {type: command, command: "python3: pandas bbox intersection on data/normalized sites/grid/districts", result: "counts match audits/coverage.csv exactly"}
+    severity_candidate: S1
+    notes: >-
+      Counts are bbox-based, not survey-polygon-based. The answer key itself
+      says "approximate survey footprint; confirm polygon". Marked for human
+      signoff in REV-E-004 and REV-E-005.
+
+  - id: T7
+    result: success
+    started_at: "2026-11-29T12:13:00Z"
+    duration_s: 600
+    viewport: "1440x900 and 390x844"
+    url: "http://127.0.0.1:8765/out/track-e/wms-test.html"
+    observed: >-
+      Scratch MapLibre page rendered HiRes1 at z10 and BGS 50k at z13; BGS 50k
+      was blank at z10 (consistent with MaxScaleDenominator 94,495); radon
+      rendered at z9; mobile 390x844 rendered with the attribution wrapping.
+      CORS: with an Origin header BGS returns Access-Control-Allow-Origin
+      echoing the origin, Access-Control-Allow-Credentials: true and Vary:
+      Origin; without Origin no ACAO header is sent. MapLibre sends Origin, so
+      the scratch render succeeded. Axis order: EPSG:4326 with BBOX in lon,lat
+      returned a fully transparent 888 B image; the same BBOX in lat,lon
+      returned the real 31,252 B tile, identical to CRS:84. The
+      {bbox-epsg-3857} token must stay literal: passing it through
+      URLSearchParams percent-encodes the braces and MapLibre silently never
+      substitutes it.
+    expected: >-
+      The scratch page renders the layer at the right zoom with correct
+      attribution; failures are recorded.
+    evidence:
+      - {type: scratch_page, ref: "out/track-e/wms-test.html"}
+      - {type: screenshot, ref: "out/track-e/shot-hires1-z10.png"}
+      - {type: screenshot, ref: "out/track-e/shot-bgs50k-z10.png"}
+      - {type: screenshot, ref: "out/track-e/shot-bgs50k-z13.png"}
+      - {type: screenshot, ref: "out/track-e/shot-radon-z9.png"}
+      - {type: screenshot, ref: "out/track-e/shot-bgs50k-mobile.png"}
+      - {type: command, command: "curl -H 'Origin: http://127.0.0.1:8765' GetMap", result: "ACAO echoes origin; Vary: Origin; Cache-Control: private"}
+    severity_candidate: S3
+    notes: >-
+      Attribution was provided by a manual customAttribution string; there is
+      no per-layer attribution plumbing in the app (REV-E-010).
+
+  - id: T8
+    result: success
+    started_at: "2026-11-29T12:17:00Z"
+    duration_s: 480
+    viewport: "n/a (CLI)"
+    url: "out/track-e/licence-matrix.csv"
+    observed: >-
+      Nine-row dataset x licence matrix built, each with the GetCapabilities
+      AccessConstraints/Fees quote and two independent product/catalogue
+      quotes. Determinations: bgs_50k ogl_view_only (service OGL, product page
+      Open/Premium and £0.23/km2 commercial, data.gov Licence Not set/NERC
+      copyright); hires1 restricted_unclear (service and WMS page OGL, data.gov
+      Licence Not set/NERC copyright, free-download link 404); radon open;
+      geoidx_minerals restricted_unclear (empty service AccessConstraints/Fees,
+      metadata otherRestrictions); geoidx_geophysics open; geoidx_geochemistry
+      open; geoidx_boreholes open; soil_atlas open; stream_sediment open for
+      gridded data with point data licensed separately.
+    expected: >-
+      Every row has two dated quotes; conflicts are explicit; the default is
+      the most restrictive lane.
+    evidence:
+      - {type: licence_source, ref: "out/track-e/licence-matrix.csv"}
+      - {type: licence_source, url: "https://www.bgs.ac.uk/datasets/bgs-geology-50k/", accessed: "2026-11-29", quote: "Availability: Open / Premium. Price: Free: Available to view as a WMS layer or via the onshore GeoIndex. Licence: £0.23 per km2 for commercial use."}
+      - {type: licence_source, url: "https://www.data.gov.uk/dataset/41bcc2fa-278a-4a1e-9b92-1e719fa9efa6/digital-geological-map-data-of-great-britain-50k-digmapgb-50-wms-version-6-20", accessed: "2026-11-29", quote: "Licence Not set. ... copyright ... vested in the Natural Environment Research Council [NERC] ... without the prior permission of the copyright holder."}
+      - {type: licence_source, url: "https://metadata.bgs.ac.uk/geonetwork/srv/api/records/b05808f5-bd34-20f1-e044-0003ba9b0d98/formatters/xml", accessed: "2026-11-29", quote: "otherRestrictions ... copyright ... NERC ... no part ... without the prior permission of the copyright holder."}
+    severity_candidate: S1
+    notes: >-
+      All licence determinations are marked needs_human_signoff in
+      assessments.yaml. No lane change is proposed by this track.
+
+  - id: T10
+    result: success
+    started_at: "2026-11-29T12:18:00Z"
+    duration_s: 240
+    viewport: "n/a (CLI)"
+    url: "https://map.bgs.ac.uk/arcgis/services/BGS_Detailed_Geology/MapServer/WMSServer"
+    observed: >-
+      Three repeats per sample GetMap returned byte-identical images:
+      bgs_50k detail SHA-256 abbcbf25...c26, 31,252 B, 0.221-0.253 s; hires1
+      detail b3ffb00a...775, 42,816 B, 0.191-0.215 s; radon overview
+      58c5f641...e4d, 35,617 B, 0.711-0.717 s; geoidx_minerals overview
+      d765dbdc...b85, 13,059 B, 0.155-0.237 s. GetMap and GetCapabilities send
+      Cache-Control: private with no ETag, Last-Modified, Expires or max-age.
+      No shared cache is permitted by the header; a runtime BGS outage would
+      break a live layer with no offline fallback.
+    expected: >-
+      The review knows whether the app can depend on the service and whether
+      caching is permitted.
+    evidence:
+      - {type: measurement, ref: "3x curl GetMap per sample", result: "identical SHA-256 within each sample; 0.16-0.72 s; Cache-Control: private only"}
+      - {type: command, command: "curl -D - GetMap and GetCapabilities", result: "Cache-Control: private; no ETag/Last-Modified/Expires"}
+      - {type: getmap, ref: "audits/getmap.json#bgs_50k/detail"}
+    severity_candidate: S3
+    notes: >-
+      Deterministic output is good for pinning and tests; the absence of a
+      shared cache policy is a runtime dependency and availability risk.

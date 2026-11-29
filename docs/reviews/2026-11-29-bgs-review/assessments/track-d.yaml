@@ -1,0 +1,873 @@
+- id: BGS-G50K
+  name: BGS Geology 50k (bedrock, superficial, artificial, mass movement, linears)
+  service_type: wms
+  endpoint: https://map.bgs.ac.uk/arcgis/services/BGS_Detailed_Geology/MapServer/WMSServer
+  layers:
+  - BGS.detailed.geology
+  - BGS.50k.Bedrock
+  - BGS.50k.Superficial.deposits
+  - BGS.50k.Artificial.ground
+  - BGS.50k.Mass.movement
+  - BGS.50k.Linear.features
+  coverage:
+    extent: Great Britain (capabilities bbox -8.344..2.698 lon, 49.846..60.866 lat); Wales land 20,782.8 km2 entirely inside
+    wales_sites_inside: 2781
+    wales_cells_inside: 20789
+    districts: &id001
+      all_wales_districts: 19
+  resolution: 1:50,000 map scale; WMS and vector; GetFeatureInfo point queries
+  formats:
+  - WMS 1.3.0
+  - vector Shapefile (licensed product)
+  licence:
+    service_metadata:
+      url: https://map.bgs.ac.uk/arcgis/services/BGS_Detailed_Geology/MapServer/WMSServer
+      accessed: '2026-11-29'
+      quote: 'delivered under the terms of the Open Government Licence ... fees: none'
+    product_page:
+      url: https://www.bgs.ac.uk/datasets/bgs-geology-50k/
+      accessed: '2026-11-29'
+      quote: 'Free: Available to view as a WMS layer or via the onshore GeoIndex. Licence: GBP 0.23 per km2 for commercial
+        use.'
+    catalogue:
+      url: https://www.data.gov.uk/dataset/41bcc2fa-278a-4a1e-9b92-1e719fa9efa6
+      accessed: '2026-11-29'
+      quote: Licence Not set ... BGS licensing terms and conditions apply to external use of the data.
+    determination: restricted_unclear
+    permitted:
+      display: true
+      sample: true
+      bulk_ingest: false
+      derived_publish: false
+  repo_lane: derived_display
+  inference:
+    models:
+    - orogenic_gold
+    - carbonate_hosted_cu_ag
+    - mvt_pb_zn_ag
+    - porphyry_cu_au_mo
+    - vms_cu_pb_zn_ag
+    - volcanic_hosted_ag_au
+    - epithermal_au_ag
+    fields:
+    - host_unit
+    - host_period
+    - host_lithology
+    - fault_density
+    - fault_alignment
+    - same_unit_host
+    code_paths:
+    - src/geocymru/infer/geology.py:43-124
+    - src/geocymru/infer/structure.py:198-234
+    - src/geocymru/precious/screening.py:384-421
+    method: Replace the 625k polygon/fault lookup with 50k formation and linear-feature attributes at 1 km cells and site
+      points; keep host as a gate; publish the agreement rate.
+    evidence_class: inferred
+    confidence_cap: 0.85
+    validation: Grouped spatial CV by 5 km block; 50k vs 625k host agreement on a held-out 200-site sample; tract capture/lift
+      with area and control unchanged; reject if capture gain <5 percentage points or area share rises.
+  value: 4
+  evidence_strength: 4
+  technical_readiness: 4
+  licence_readiness: 2
+  risk: 3
+  priority: 16
+  licence_sensitive: true
+  disposition: licence_required
+  caveats:
+  - The vector product is premium; only the WMS view is free.
+  - 50k is the same BGS survey lineage as 625k, so it refines rather than independently validates the host.
+  - Bulk sampling 20,789 cells is exactly the licensed use.
+  attribution: Contains British Geological Survey materials (c) UKRI [year]
+  needs_human_signoff: true
+  strongest_case_against: The vector product is premium and the catalogue says licence not set; 50k is the same BGS survey
+    lineage as 625k, so it refines rather than independently validates the host. Bulk sampling 20,789 cells is exactly the
+    licensed use.
+  acceptance_test: A licensed build re-attributes hosts at 1 km and site level; held-out agreement rises above 95% broad lithology
+    with no increase in tract area; otherwise display-only.
+- id: BGS-HIRES1
+  name: HiRes1 airborne magnetic, radiometric and VLF-EM survey
+  service_type: wms
+  endpoint: https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/geophysics_midlands_hires/MapServer/WmsServer
+  layers:
+  - Midlands.HiRes1.Airborne.Magnetic.RTP
+  - Midlands.HiRes1.Airborne.Magnetic.RTP_1VD
+  - Midlands.HiRes1.Airborne.Magnetic.TILT
+  - Midlands.HiRes1.Airborne.Magnetic.AS
+  - Midlands.HiRes1.Airborne.Radiometric.KTh
+  - Midlands.HiRes1.Airborne.Radiometric.THO
+  - Midlands.HiRes1.Airborne.Radiometric.TOT
+  - Midlands.HiRes1.Airborne.Radiometric.URA
+  - Midlands.HiRes1.Airborne.Radiometric.POT
+  - Midlands.HiRes1.Airborne.Radiometric.TERN
+  - Midlands.HiRes1.Airborne.Magnetic.PSGRAV
+  - Midlands.HiRes1.Airborne.Magnetic.HGPSGRAV
+  - Midlands.HiRes1.Airborne.Magnetic.RTP_1VD
+  coverage:
+    extent: North Midlands of England into the Welsh Borderland; data.gov.uk bbox -3.3328..-0.3458 lon, 52.7248..53.3501 lat;
+      1,498.8 km2 of Wales (7.2%)
+    wales_sites_inside: 428
+    wales_cells_inside: 1710
+    districts:
+      halkyn_minera: 391
+      mid_wales: 24
+      north_east_wales: 8
+      welsh_borderland: 1
+      unassigned: 4
+    blind_districts:
+    - central_wales
+    - dolgellau_gold_belt
+    - harlech_dome
+    - coed_y_brenin
+    - dolaucothi
+    - snowdonia
+  resolution: 400 m flight-line spacing, 1200 m tie lines, 1998, 90 m ground clearance; ~400 m along-line resolution
+  formats:
+  - WMS
+  - free download
+  licence:
+    service_metadata:
+      url: https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/geophysics_midlands_hires/MapServer/WmsServer
+      accessed: '2026-11-29'
+      quote: 'delivered under the terms of the Open Government Licence ... fees: none'
+    product_page:
+      url: https://www.bgs.ac.uk/technologies/web-map-services-wms/hires1-wms/
+      accessed: '2026-11-29'
+      quote: This data is delivered under the terms of the Open Government Licence ... Flight-line spacing was 400 m with
+        tie lines at 1200 m. The total area surveyed is some 14 000 km2.
+    catalogue:
+      url: https://www.data.gov.uk/dataset/fd4d6d4d-4c58-43db-9107-d0bedb7889a1/airborne-geophysical-data-from-hires1-project
+      accessed: '2026-11-29'
+      quote: Coverage included the Central Midlands of England and into the associated Welsh Borderland.
+    determination: open
+    permitted:
+      display: true
+      sample: true
+      bulk_ingest: true
+      derived_publish: true
+  repo_lane: open
+  inference:
+    models:
+    - mvt_pb_zn_ag
+    - carbonate_hosted_cu_ag
+    - welsh_borderland_veins
+    fields:
+    - magnetic_lineament_density
+    - fault_density
+    - radiometric_K_Th_U
+    - vlf_em_conductivity
+    code_paths:
+    - src/geocymru/infer/structure.py:198-234
+    - src/geocymru/precious/screening.py:402-412
+    method: Within the HiRes1 polygon, add a magnetic-lineament/fault-density and radiometric alteration criterion; never
+      extrapolate outside the polygon.
+    evidence_class: inferred
+    confidence_cap: 0.85
+    validation: Halkyn-only grouped spatial CV (leave-one-5km-block-out), control model without geophysics, target = documented
+      MVT/carbonate sites inside the footprint; require AUC/lift gain and stable sign across folds.
+  value: 3
+  evidence_strength: 3
+  technical_readiness: 3
+  licence_readiness: 4
+  risk: 3
+  priority: 10.5
+  licence_sensitive: false
+  disposition: pilot
+  caveats:
+  - Covers 7.2-8.3% of Wales and 15.4% of published sites; 391 of 428 are Halkyn.
+  - 1998 vintage and 400 m lines cannot resolve individual lodes.
+  - Magnetic lineaments are non-unique; radiometrics respond to soil and vegetation.
+  - No coverage of any gold-belt district.
+  attribution: Contains British Geological Survey materials (c) UKRI [year]
+  needs_human_signoff: true
+  strongest_case_against: Coverage is 7-8% of Wales and 15% of sites, almost all in one district; 1998 400 m data cannot resolve
+    veins; magnetic lineaments are non-unique and radiometrics respond to soil/vegetation; it has no gold-belt coverage at
+    all.
+  acceptance_test: A Halkyn-only pilot must add lift over the mapped-fault model on held-out blocks without increasing tract
+    area; otherwise reject.
+- id: BGS-ANGLESEY
+  name: Anglesey / NW Gwynedd HiRES airborne geophysics
+  service_type: report
+  endpoint: No WMS endpoint found; BGS reports IR/09/061 (logistics) and OR/10/002 (processing)
+  layers: []
+  coverage:
+    extent: Anglesey and north-west coastal Gwynedd, 1,198 km2; bbox approximation 963.5 km2 of Wales (4.6%)
+    wales_sites_inside: 118
+    wales_cells_inside: 963
+    districts:
+      anglesey: 80
+      slate_belt: 30
+      snowdonia: 7
+      unassigned: 1
+    blind_districts:
+    - central_wales
+    - dolgellau_gold_belt
+    - harlech_dome
+    - coed_y_brenin
+    - dolaucothi
+  resolution: 200 m flight lines, 50 m grid, 2009, survey elevation below 60 m
+  formats:
+  - reports (PDF)
+  - data availability unconfirmed
+  licence:
+    service_metadata:
+      url: https://nora.nerc.ac.uk/id/eprint/9889/
+      accessed: '2026-11-29'
+      quote: NORA record offers a PDF download; no explicit licence stated
+    product_page:
+      url: https://academic.oup.com/gji/article/184/1/171/604145
+      accessed: '2026-11-29'
+      quote: flown in 2009 ... covers 1198 km2 ... 200 m line separation ... routinely gridded at 50 m intervals
+    catalogue:
+      url: https://nora.nerc.ac.uk/id/eprint/518965/
+      accessed: '2026-11-29'
+      quote: 'HiRES airborne geophysical survey of Anglesey: logistics report'
+    determination: restricted_unclear
+    permitted:
+      display: false
+      sample: false
+      bulk_ingest: false
+      derived_publish: false
+  repo_lane: no_publication
+  inference:
+    models:
+    - vms_cu_pb_zn_ag
+    fields:
+    - magnetic_anomaly
+    - radiometric_alteration
+    - em_conductivity
+    - local_structure
+    code_paths:
+    - src/geocymru/precious/screening.py:269-286
+    - src/geocymru/infer/structure.py:198-234
+    method: Local QA/context around Parys Mountain only; no published tract.
+    evidence_class: inferred
+    confidence_cap: 0.85
+    validation: Three documented VMS sites is below the five-site minimum in screening.py:782; no validation is possible until
+      the register has more VMS targets.
+  value: 3
+  evidence_strength: 2
+  technical_readiness: 2
+  licence_readiness: 2
+  risk: 3
+  priority: 4
+  licence_sensitive: true
+  disposition: research
+  caveats:
+  - No service endpoint or licence lane identified; data availability unconfirmed.
+  - The 50 m grid resolves 1-3 km magnetic features, not ore bodies.
+  - The VMS target population is three sites, below the model minimum.
+  attribution: Contains British Geological Survey materials (c) UKRI [year] (if licensed)
+  needs_human_signoff: true
+  strongest_case_against: No service or licence lane, data availability unconfirmed, and three documented VMS sites cannot
+    support a validated tract; even a 50 m grid resolves only 1-3 km magnetic features, not ore bodies.
+  acceptance_test: Confirm availability and licence with BGS; if obtained, use only for Parys-local structural/alteration
+    QA, with no published tract.
+- id: BGS-RADON
+  name: Indicative Atlas of Radon
+  service_type: wms
+  endpoint: https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/radon/MapServer/WmsServer
+  layers:
+  - Indicative.Atlas.Radon
+  - Radon.1km
+  coverage:
+    extent: Great Britain and Northern Ireland; 1 km grid
+    wales_sites_inside: 2781
+    wales_cells_inside: 20789
+    districts: *id001
+  resolution: 1 km grid, approximately 1:1,000,000
+  formats:
+  - WMS
+  - ESRI shapefile
+  - GeoPackage
+  licence:
+    service_metadata:
+      url: https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/radon/MapServer/WmsServer
+      accessed: '2026-11-29'
+      quote: 'delivered under the terms of the Open Government Licence ... fees: none'
+    product_page:
+      url: https://www.bgs.ac.uk/datasets/radon-data-indicative-atlas-of-radon/
+      accessed: '2026-11-29'
+      quote: Free for commercial, research and public use under the Open Government Licence ... 1 km grid size (approx. 1:1
+        000 000)
+    catalogue:
+      url: https://www.bgs.ac.uk/technologies/web-map-services-wms/radon-data-wms/
+      accessed: '2026-11-29'
+      quote: The data provided to view in this WMS is also available as a free download.
+    determination: open
+    permitted:
+      display: true
+      sample: true
+      bulk_ingest: true
+      derived_publish: true
+  repo_lane: open
+  inference:
+    models: []
+    fields: []
+    code_paths: []
+    method: Display/QA only; radon is a housing-hazard proxy derived from geology and indoor measurements, not a mineral predictor.
+    evidence_class: none
+    confidence_cap: 0.0
+    validation: Not applicable.
+  value: 1
+  evidence_strength: 1
+  technical_readiness: 4
+  licence_readiness: 5
+  risk: 3
+  priority: 1.5
+  licence_sensitive: false
+  disposition: display_only
+  caveats:
+  - Radon measures the estimated percentage of homes above the action level, not mineralisation.
+  - It is derived from geology, so it is circular with host-rock criteria.
+  attribution: Contains British Geological Survey and UKHSA materials (c) UKRI [year]
+  needs_human_signoff: true
+  strongest_case_against: Radon potential is modelled from geology and indoor measurements; it measures housing hazard, not
+    mineralisation, and is circular with host rock.
+  acceptance_test: Any use as a predictor would need a pre-registered U/Th hypothesis and a control; not proposed.
+- id: BGS-GEOINDEX-MIN
+  name: GeoIndex minerals theme (occurrences, metallic minerals Wales, vein minerals, assessment areas)
+  service_type: wms
+  endpoint: https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/minerals_wms/MapServer/WMSServer
+  layers:
+  - Mineral.Occurrences
+  - Metallic.Minerals.Wales
+  - Vein.Minerals
+  - Mineral.Assessment.Area
+  - Mineral.Reconnaissance.Programme
+  - Mines.and.quarries
+  - Historic.Slate.Quarries.Wales
+  - Historic.Building.Stone.Quarries.Wales.Scotland
+  coverage:
+    extent: Great Britain / Wales; 46 layers
+    wales_sites_inside: 2781
+    wales_cells_inside: 20789
+    districts: *id001
+  resolution: Point occurrences and polygon assessment/vein areas; regional
+  formats:
+  - WMS
+  licence:
+    service_metadata:
+      url: https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/minerals_wms/MapServer/WMSServer
+      accessed: '2026-11-29'
+      quote: AccessConstraints and Fees are empty CDATA
+    product_page:
+      url: https://www.bgs.ac.uk/technologies/web-map-services-wms/geoindex-wms-services/
+      accessed: '2026-11-29'
+      quote: GeoIndex WMS services landing page; no per-theme determination
+    catalogue:
+      url: https://metadata.bgs.ac.uk/geonetwork/srv/api/records/b05808f5-bd34-20f1-e044-0003ba9b0d98/formatters/xml
+      accessed: '2026-11-29'
+      quote: delivered under the terms of the Open Government Licence ... otherRestrictions ... no part may be reproduced
+        ... without the prior permission of the copyright holder
+    determination: restricted_unclear
+    permitted:
+      display: true
+      sample: true
+      bulk_ingest: false
+      derived_publish: false
+  repo_lane: citation
+  inference:
+    models:
+    - register_reconciliation
+    fields:
+    - occurrence_points
+    - vein_polygons
+    - assessment_areas
+    code_paths:
+    - src/geocymru/infer/build.py
+    - src/geocymru/precious/screening.py:351-370
+    method: QA/reconciliation only; no bulk copy and no addition to occurrence density.
+    evidence_class: observed
+    confidence_cap: 0.6
+    validation: Match at 100 m or unique name + district; report unmatched; no lift claim.
+  value: 2
+  evidence_strength: 3
+  technical_readiness: 3
+  licence_readiness: 2
+  risk: 4
+  priority: 3.75
+  licence_sensitive: true
+  disposition: qa_only
+  caveats:
+  - Overlaps MINESCAN, Metal Mines, NMRW and Wikidata; bulk copying would double count.
+  - Service metadata is empty while the catalogue adds otherRestrictions.
+  attribution: Contains British Geological Survey materials (c) NERC/UKRI [year]
+  needs_human_signoff: true
+  strongest_case_against: The layers overlap the existing register, bulk copying would double count and contaminate the register,
+    and the licence is unclear.
+  acceptance_test: A reconciliation sample must show fewer than 5% unexplained unmatched records and no duplicate site promotion;
+    otherwise no use.
+- id: BGS-GEOINDEX-GEO
+  name: GeoIndex geophysics theme (anomalies, surveys, footprints)
+  service_type: wms
+  endpoint: https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/geophysics/MapServer/WMSServer
+  layers:
+  - Gravity.anomalies
+  - Magnetic.anomalies
+  - Regional.airborne.magnetic.surveys
+  - High-resolution.airborne.surveys
+  - Local.geophysical.surveys
+  - Regional.airborne.magnetic.survey.flight.lines
+  - Local.geophysical.survey.lines
+  coverage:
+    extent: Great Britain; national and local survey footprints
+    wales_sites_inside: 2781
+    wales_cells_inside: 20789
+    districts: *id001
+  resolution: National gravity/magnetic 2-4 km lines; local surveys higher; anomaly grids
+  formats:
+  - WMS
+  licence:
+    service_metadata:
+      url: https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/geophysics/MapServer/WMSServer
+      accessed: '2026-11-29'
+      quote: 'delivered under the terms of the Open Government Licence ... fees: none'
+    product_page:
+      url: https://www.bgs.ac.uk/technologies/web-map-services-wms/geoindex-wms-services/
+      accessed: '2026-11-29'
+      quote: GeoIndex WMS services landing page
+    catalogue:
+      url: https://www.bgs.ac.uk/technologies/web-map-services-wms/geoindex-wms-services/
+      accessed: '2026-11-29'
+      quote: GeoIndex geophysics WMS
+    determination: open
+    permitted:
+      display: true
+      sample: true
+      bulk_ingest: true
+      derived_publish: true
+  repo_lane: open
+  inference:
+    models: []
+    fields:
+    - survey_footprints
+    - regional_structure
+    code_paths: []
+    method: Display and survey-footprint masking only; no criterion.
+    evidence_class: none
+    confidence_cap: 0.0
+    validation: Not applicable for inference.
+  value: 2
+  evidence_strength: 2
+  technical_readiness: 3
+  licence_readiness: 4
+  risk: 3
+  priority: 4.67
+  licence_sensitive: false
+  disposition: display_only
+  caveats:
+  - 2-4 km national data cannot resolve 1 km cells.
+  - Anomalies are non-unique.
+  - The detail GetMap is blank at the tested bbox.
+  attribution: Contains British Geological Survey materials (c) NERC [year]
+  needs_human_signoff: true
+  strongest_case_against: 2-4 km national data cannot resolve 1 km cells; anomalies are non-unique; the detail GetMap is blank
+    at the tested bbox.
+  acceptance_test: Use only to mask local surveys; no criterion.
+- id: BGS-GEOINDEX-GEOCHEM
+  name: GeoIndex geochemistry theme (stream sediment, soil, stream water, panned concentrate)
+  service_type: wms
+  endpoint: https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/geochemistry/MapServer/WMSServer
+  layers:
+  - Stream.sediment
+  - Top.soil
+  - Profile.soil
+  - Stream.water
+  - Panned.drainage.sediment
+  - Rock
+  - Borehole.rock
+  - Geochemical.atlas.areas
+  coverage:
+    extent: Great Britain; point sample coverage varies by layer
+    wales_sites_inside: 2781
+    wales_cells_inside: 20789
+    districts: *id001
+  resolution: Point samples; density not stated by the service
+  formats:
+  - WMS
+  licence:
+    service_metadata:
+      url: https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/geochemistry/MapServer/WMSServer
+      accessed: '2026-11-29'
+      quote: 'delivered under the terms of the Open Government Licence ... fees: none'
+    product_page:
+      url: https://www.bgs.ac.uk/technologies/web-map-services-wms/geoindex-wms-services/
+      accessed: '2026-11-29'
+      quote: GeoIndex WMS services landing page
+    catalogue:
+      url: https://www.bgs.ac.uk/datasets/uk-stream-sediment-geochemistry/
+      accessed: '2026-11-29'
+      quote: Gridded data free ... Underpinning survey point data available under licence on request.
+    determination: open
+    permitted:
+      display: true
+      sample: true
+      bulk_ingest: false
+      derived_publish: false
+  repo_lane: open
+  inference:
+    models: []
+    fields: []
+    code_paths: []
+    method: Display/QA only; use the gridded STREAMSED/SOILATLAS downloads for inference.
+    evidence_class: none
+    confidence_cap: 0.0
+    validation: Not applicable.
+  value: 2
+  evidence_strength: 2
+  technical_readiness: 3
+  licence_readiness: 4
+  risk: 3
+  priority: 4.67
+  licence_sensitive: false
+  disposition: display_only
+  caveats:
+  - Point symbols, not a gridded surface.
+  - The overview GetMap is blank (visibility threshold).
+  - Sample density is not stated.
+  attribution: Contains British Geological Survey materials (c) UKRI [year]
+  needs_human_signoff: false
+  strongest_case_against: Point symbols with a blank overview and unknown sample density are not a gridded inference surface.
+  acceptance_test: Display only; no inference.
+- id: BGS-STREAMSED
+  name: BGS UK stream-sediment geochemistry 500 m grids
+  service_type: grid
+  endpoint: https://www.bgs.ac.uk/datasets/uk-stream-sediment-geochemistry/
+  layers:
+  - As
+  - Ba
+  - CaO
+  - Cr
+  - Co
+  - Cu
+  - Fe2O3
+  - La
+  - Pb
+  - MgO
+  - MnO
+  - Ni
+  - K2O
+  - Rb
+  - U
+  - V
+  - Zn
+  - Zr
+  coverage:
+    extent: Great Britain and Northern Ireland; valid in 99.6% of the 20,789 Wales grid cells in the tested As grid
+    wales_sites_inside: 2781
+    wales_cells_inside: 20789
+    districts: *id001
+  resolution: 500 m ASCII grid interpolated from 110,794 samples; up to 52 elements analysed, 18 gridded; effective sample
+    spacing ~1.4 km
+  formats:
+  - ASCII grid (incl. standard deviation)
+  - PNG
+  - point data (premium)
+  licence:
+    service_metadata:
+      url: https://www.bgs.ac.uk/datasets/uk-stream-sediment-geochemistry/
+      accessed: '2026-11-29'
+      quote: Gridded data free for commercial, research and public use under the Open Government Licence.
+    product_page:
+      url: https://www.bgs.ac.uk/datasets/uk-stream-sediment-geochemistry/
+      accessed: '2026-11-29'
+      quote: The data for 18 elements presented in the UK stream sediment atlas ... Ascii raster files on a 500 m grid across
+        the UK.
+    catalogue:
+      url: https://www.bgs.ac.uk/geology-projects/applied-geochemistry/g-base-regional-geochemistry/stream-sediment-geochemical-atlas/
+      accessed: '2026-11-29'
+      quote: UK stream sediment geochemical atlas
+    determination: open
+    permitted:
+      display: true
+      sample: true
+      bulk_ingest: true
+      derived_publish: true
+  repo_lane: open
+  inference:
+    models:
+    - polymetallic_vein_ag_au
+    - orogenic_gold
+    - stratabound_au_as
+    - mvt_pb_zn_ag
+    - vms_cu_pb_zn_ag
+    - porphyry_cu_au_mo
+    - carbonate_hosted_cu_ag
+    fields:
+    - As
+    - Cu
+    - Pb
+    - Zn
+    - Ba
+    - Fe
+    - Mn
+    - Ni
+    - Co
+    - Cr
+    - U
+    - V
+    code_paths:
+    - src/geocymru/precious/screening.py:29-45
+    - src/geocymru/precious/screening.py:354-370
+    - src/geocymru/precious/screening.py:609-615
+    - src/geocymru/precious/watercourses.py:257-284
+    method: Percentile/rank transform within Wales; aggregate to 1 km cells; add a new stream_sediment_pathfinder criterion
+      with a separate basis; do not reuse the record-density pathfinder.
+    evidence_class: inferred
+    confidence_cap: 0.85
+    validation: 'Grouped spatial CV: leave-one-reporting-unit-out and 5 km block CV; control = Pb/Zn/Cu-only sites; target
+      = documented model-unit sites; require stable AUC/lift sign and capture gain over geology-only without area increase.'
+  value: 5
+  evidence_strength: 4
+  technical_readiness: 4
+  licence_readiness: 4
+  risk: 3
+  priority: 26.7
+  licence_sensitive: false
+  disposition: pilot
+  caveats:
+  - The 500 m grid is kriged from ~1 sample per 1.9 km2, so it is an interpolation, not a 500 m measurement.
+  - Anomalies are displaced downstream and can be mine-contaminated.
+  - No gold in the free 18-element product; only pathfinders.
+  - 'Do not use it as a reach measurement in precious/watercourses.py: stream sediment integrates a catchment and is displaced
+    downstream; at most it is a catchment-scale source proxy.'
+  - The Harlech As signal is one cluster; the polymetallic signal weakens east of the core.
+  attribution: Contains British Geological Survey materials (c) UKRI [year]
+  needs_human_signoff: true
+  strongest_case_against: The 500 m grid is kriged from ~1 sample per 1.9 km2; anomalies are displaced downstream and can
+    be mine-contaminated; there is no Au in the free product; the Harlech signal is one cluster and the polymetallic signal
+    weakens east of the core (Van Pb 0.69, Llangynog 0.33).
+  acceptance_test: Pilot must beat the geology-only model in leave-one-unit-out CV by at least 5 percentage points of target
+    capture at no more than 10% area, with the control unchanged; otherwise reject.
+- id: BGS-SOILATLAS
+  name: BGS Advanced Soil Geochemical Atlas of England and Wales
+  service_type: grid
+  endpoint: http://map.bgs.ac.uk/arcgis/services/UKSO/UKSO_BGS_NSI/MapServer/WmsServer
+  layers:
+  - Topsoil.Silver
+  - Topsoil.Arsenic
+  - Topsoil.Barium
+  - Topsoil.Copper
+  - Topsoil.Lead
+  - Topsoil.Zinc
+  - Topsoil.Molybdenum
+  - Topsoil.Tin
+  - Topsoil.Tungsten
+  - Topsoil.Uranium
+  - Topsoil.Selenium
+  - Topsoil.Bismuth
+  - Topsoil.Antimony
+  - Topsoil.Cadmium
+  coverage:
+    extent: England and Wales; 1 km grid
+    wales_sites_inside: 2781
+    wales_cells_inside: 20789
+    districts: *id001
+  resolution: 1 km ESRI grid interpolated from 5,700 topsoil samples (0-15 cm); ~26 km2/sample, ~5 km effective spacing
+  formats:
+  - ESRI grid
+  - WMS
+  licence:
+    service_metadata:
+      url: http://map.bgs.ac.uk/arcgis/services/UKSO/UKSO_BGS_NSI/MapServer/WmsServer
+      accessed: '2026-11-29'
+      quote: 'delivered under the terms of the Open Government Licence ... fees: none'
+    product_page:
+      url: https://www.bgs.ac.uk/technologies/web-map-services-wms/advanced-soil-geochemical-atlas-wms/
+      accessed: '2026-11-29'
+      quote: 5700 surface soil samples ... 52 major and trace elements ... 1 km grid across England and Wales.
+    catalogue:
+      url: https://www.ukso.org/static-maps/advanced-soil-geochemical-atlas-of-england-and-wales.html
+      accessed: '2026-11-29'
+      quote: 5700 surface soil samples ... 50 major and trace elements ... free for use under Open Government Licence terms.
+    determination: open
+    permitted:
+      display: true
+      sample: true
+      bulk_ingest: true
+      derived_publish: true
+  repo_lane: open
+  inference:
+    models:
+    - polymetallic_vein_ag_au
+    - mvt_pb_zn_ag
+    - vms_cu_pb_zn_ag
+    - carbonate_hosted_cu_ag
+    - porphyry_cu_au_mo
+    fields:
+    - Ag
+    - As
+    - Ba
+    - Cu
+    - Pb
+    - Zn
+    - Mo
+    - Sn
+    - W
+    - U
+    - Se
+    code_paths:
+    - src/geocymru/precious/screening.py:29-45
+    - src/geocymru/precious/screening.py:354-370
+    method: Second independent surface; percentile transform at 2-5 km; never combine with stream sediment in one score.
+    evidence_class: inferred
+    confidence_cap: 0.85
+    validation: Grouped spatial CV as stream sediment; use Ag where silver is the target; reject if collinear with stream
+      sediment (|r|>0.8) or if it adds no lift.
+  value: 3
+  evidence_strength: 3
+  technical_readiness: 4
+  licence_readiness: 4
+  risk: 3
+  priority: 10.5
+  licence_sensitive: false
+  disposition: pilot
+  caveats:
+  - One sample per 26 km2 interpolated to 1 km is a ~5 km surface.
+  - Topsoil over till may not reflect bedrock.
+  - No gold; silver is present.
+  - The product page says 52 elements, the UKSO page and WMS say 50.
+  - Double counts the same land surface as stream sediment.
+  - 'Not for alluvial reaches: topsoil is not a reach or catchment sediment sample.'
+  attribution: Contains British Geological Survey materials (c) UKRI [year]
+  needs_human_signoff: true
+  strongest_case_against: One sample per 26 km2 interpolated to 1 km is a ~5 km surface; topsoil over till may not reflect
+    bedrock; there is no Au; the 50/52 element count is inconsistent; and it double counts the same land surface as stream
+    sediment.
+  acceptance_test: Pilot must add lift over stream sediment alone in held-out units; if collinear, drop it.
+- id: BGS-BOREHOLES
+  name: GeoIndex boreholes theme
+  service_type: wms
+  endpoint: https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/boreholes/MapServer/WmsServer
+  layers:
+  - Borehole.records
+  - Geochemistry
+  - Aquifer.properties
+  - Well.water.levels
+  - Geophysical.logs
+  - Samples
+  - Drillcore
+  - Site.investigation.reports
+  - Water.wells
+  coverage:
+    extent: Great Britain; point records
+    wales_sites_inside: 2781
+    wales_cells_inside: 20789
+    districts: *id001
+  resolution: Point records; depth is a class, never a point measurement
+  formats:
+  - WMS
+  licence:
+    service_metadata:
+      url: https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/boreholes/MapServer/WmsServer
+      accessed: '2026-11-29'
+      quote: 'delivered under the terms of the Open Government Licence ... fees: none'
+    product_page:
+      url: https://www.bgs.ac.uk/technologies/web-map-services-wms/geoindex-wms-services/
+      accessed: '2026-11-29'
+      quote: GeoIndex WMS services landing page
+    catalogue:
+      url: https://www.bgs.ac.uk/technologies/web-map-services-wms/geoindex-wms-services/
+      accessed: '2026-11-29'
+      quote: GeoIndex boreholes WMS
+    determination: open
+    permitted:
+      display: true
+      sample: true
+      bulk_ingest: false
+      derived_publish: false
+  repo_lane: citation
+  inference:
+    models: []
+    fields:
+    - depth_class
+    - stratigraphy
+    code_paths:
+    - src/geocymru/infer/geology.py:43-124
+    - src/geocymru/precious/screening.py:39-45
+    method: Depth/stratigraphy QA where a borehole coincides with a site; depth remains a class.
+    evidence_class: observed
+    confidence_cap: 0.6
+    validation: Coincidence QA only; no surface model.
+  value: 2
+  evidence_strength: 2
+  technical_readiness: 3
+  licence_readiness: 3
+  risk: 3
+  priority: 4
+  licence_sensitive: true
+  disposition: qa_only
+  caveats:
+  - Sparse and clustered away from mines; many are water wells.
+  - Site investigation reports may carry third-party rights.
+  - The audit's GetMap requested a group layer and returned LayerNotDefined.
+  attribution: Contains British Geological Survey materials (c) NERC [year]
+  needs_human_signoff: true
+  strongest_case_against: Boreholes are sparse and clustered away from mines, many are water wells, site investigation reports
+    may be third-party, and there is no surface model.
+  acceptance_test: 'QA only: a borehole must coincide with a site to refine a depth class; no point depth is published.'
+- id: BGS-NATMAG
+  name: National magnetic and gravity coverage
+  service_type: wms
+  endpoint: https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/geophysics/MapServer/WMSServer
+  layers:
+  - Regional.airborne.magnetic.surveys
+  - Gravity.anomalies
+  - Magnetic.anomalies
+  coverage:
+    extent: Great Britain
+    wales_sites_inside: 2781
+    wales_cells_inside: 20789
+    districts: *id001
+  resolution: 2 km aeromagnetic lines at 305 m flying height; ~155,000 gravity stations (~1 per 1.35 km2); historical GSGB
+    500 m grid cannot resolve <1 km
+  formats:
+  - WMS
+  - data
+  licence:
+    service_metadata:
+      url: https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/geophysics/MapServer/WMSServer
+      accessed: '2026-11-29'
+      quote: 'delivered under the terms of the Open Government Licence ... fees: none'
+    product_page:
+      url: https://webarchive.nationalarchives.gov.uk/ukgwa/20131203120111mp_/https://www.bgs.ac.uk/data/gravAndMag.html
+      accessed: '2026-11-29'
+      quote: Flying height mostly 1000 feet (305 m) with 2 km line separation ... over 155 000 gravity observations covering
+        the whole of Great Britain
+    catalogue:
+      url: https://academic.oup.com/gji/article/184/1/171/604145
+      accessed: '2026-11-29'
+      quote: 2-4 km flight line separation ... 500 x 500 m grid ... limited in resolving features <1 km in scale
+    determination: open
+    permitted:
+      display: true
+      sample: true
+      bulk_ingest: true
+      derived_publish: true
+  repo_lane: open
+  inference:
+    models: []
+    fields:
+    - regional_structure
+    code_paths: []
+    method: Regional/display context only; no criterion.
+    evidence_class: none
+    confidence_cap: 0.0
+    validation: Not applicable.
+  value: 1
+  evidence_strength: 2
+  technical_readiness: 3
+  licence_readiness: 4
+  risk: 3
+  priority: 2.33
+  licence_sensitive: false
+  disposition: display_only
+  caveats:
+  - 2 km lines and a 500 m baseline grid cannot resolve 1 km or site-scale structure.
+  - Anomalies are non-unique.
+  attribution: Contains British Geological Survey materials (c) NERC [year]
+  needs_human_signoff: true
+  strongest_case_against: 2 km lines and a 500 m baseline grid cannot resolve 1 km or site-scale structure; anomalies are
+    non-unique.
+  acceptance_test: Display/regional context only; no criterion.

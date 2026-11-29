@@ -1,0 +1,304 @@
+run_id: 2026-11-29-bgs
+review_sha: 6fb48824e52d96da8f80f8adb98239c3eee60a0a
+basis: >
+  synthesis.md, dataset-portfolio.yaml and findings/merged.jsonl. No data or
+  code changes during the review; every WP starts only after owner signoff.
+decision_summary:
+  now:
+    - "Document the BGS licence precedence rule and add a dataset registry."
+    - "Pilot the open 1 km soil geochemical atlas."
+    - "Ask BGS in writing for the stream-sediment, 50k, HiRes1, Anglesey, radon and GeoIndex terms."
+  next:
+    - "Stream-sediment pilot only after written OGL confirmation."
+    - "50k licence decision and costing, no integration meanwhile."
+  later:
+    - "WMS display support and per-layer attribution, only if display is approved."
+    - "HiRes1/radon/GeoIndex context and QA, never inference."
+  reject:
+    - "50k vector ingest or publication without a signed licence."
+    - "Bulk GeoIndex mineral-occurrence copy."
+    - "Radon as any inference criterion."
+    - "WMS tile scraping or GetFeatureInfo as a numeric dataset."
+    - "Extrapolating HiRes1 outside its footprint."
+    - "Combining stream-sediment and soil atlas in one score."
+
+work_packages:
+  - id: BGS-WP-01
+    title: "Licence evidence, dataset registry and precedence rule"
+    phase: 0
+    datasets: [all]
+    depends_on: []
+    owner_decision_required: false
+    files:
+      - config/datasets.yaml
+      - config/sources.yaml
+      - config/publication.yaml
+      - docs/methodology.md
+      - docs/sources.md
+      - DATA_LICENSE.md
+      - src/geocymru/validate/checks.py
+      - tests/test_validation.py
+      - tests/test_licences.py
+    method: >
+      Add a dataset registry with lane, licence_verdict, ingest/publication/
+      display/derive/cache flags, evidence URLs/quotes, attribution,
+      disposition and verified_at. Document the precedence rule: a BGS
+      product/WMS page controls over data.gov.uk 'Licence Not set' only when the
+      product page is specific and the owner has signed off. Keep the six lanes.
+    acceptance:
+      - "Every dataset has an evidence-backed verdict and flags."
+      - "Validator rejects unknown/missing registry entries and no_publication sources in published data."
+      - "make check passes."
+    stop_if: "A BGS source cannot be assigned a lane from the evidence."
+
+  - id: BGS-WP-02
+    title: "BGS written-confirmation request"
+    phase: 0
+    datasets: [BGS-STREAMSED, BGS-G50K, BGS-HIRES1, BGS-ANGLESEY, BGS-RADON, BGS-GEOINDEX-MIN]
+    depends_on: [BGS-WP-01]
+    owner_decision_required: true
+    files:
+      - docs/reviews/2026-11-29-bgs-review/licence/confirmation-request.md
+      - docs/reviews/2026-11-29-bgs-review/licence/responses.yaml
+    method: >
+      Send one request to BGS digital data/IPR asking which statement controls
+      for each product; explicitly separate WMS display, point query, bulk
+      ingest, derived publication and caching. Ask for the 18 stream-sediment
+      grids separately from the survey points, the 50k vector terms and cost,
+      the HiRes1 numeric grids, the Anglesey endpoint, the radon BGS+UKHSA
+      wording and per-layer GeoIndex minerals rights.
+    acceptance:
+      - "Responses are recorded verbatim with date and contact."
+      - "config/datasets.yaml verdicts are updated or remain restricted."
+    stop_if: "No written response; keep the most restrictive lane."
+
+  - id: BGS-WP-03
+    title: "Soil geochemical atlas pilot"
+    phase: 1
+    datasets: [BGS-SOILATLAS]
+    depends_on: [BGS-WP-01]
+    owner_decision_required: false
+    files:
+      - src/geocymru/ingest/soil.py
+      - src/geocymru/normalize/geochemistry.py
+      - src/geocymru/precious/soil.py
+      - config/sources.yaml
+      - config/expected_counts.yaml
+      - tests/test_soil.py
+    method: >
+      Download the open 1 km ESRI grid; record the 50 published Topsoil layers
+      (the BGS text says 52 analysed), sample density and interpolation;
+      aggregate to 1 km cells; compare with stream sediment if available;
+      publish a pilot report. Do not create a production criterion unless it
+      adds independent signal.
+    acceptance:
+      - "50 published Topsoil layers and the 1 km grid verified from the download, not memory."
+      - "Pilot quantifies coverage and disagreement with stream sediment."
+      - "No production criterion or published absolute concentration."
+    stop_if: "The grid is not OGL on the download terms or cannot be reproduced."
+
+  - id: BGS-WP-04
+    title: "Stream-sediment geochemistry pilot"
+    phase: 2
+    datasets: [BGS-STREAMSED]
+    depends_on: [BGS-WP-01, BGS-WP-02]
+    owner_decision_required: true
+    files:
+      - src/geocymru/ingest/geochem.py
+      - src/geocymru/normalize/geochemistry.py
+      - src/geocymru/precious/geochem.py
+      - src/geocymru/precious/screening.py
+      - src/geocymru/precious/watercourses.py
+      - config/precious/deposit_models.yaml
+      - config/sources.yaml
+      - config/expected_counts.yaml
+      - tests/test_geochem.py
+      - tests/test_screening_structure.py
+      - tests/test_watercourses.py
+    method: >
+      Ingest the 18 500 m ASCII grids only after written OGL confirmation.
+      Use rank/percentile transforms and 1 km aggregation; add a separate
+      stream_sediment_pathfinder criterion; Pb/Zn/Cu for polymetallic,
+      As/Cu for orogenic, never As/Cu for MVT. Keep the record-density
+      pathfinder unchanged. Validate with leave-one-unit-out grouped CV and a
+      no-geochemistry control; report capture/lift at fixed area.
+    acceptance:
+      - "18 elements verified; no Au/Ag/Mo/F claims."
+      - "Separate criterion id and basis; never part of GEOLOGY_CRITERIA."
+      - "No absolute concentration published as a site measurement."
+      - "Before/after capture and lift reported; pilot stops if no gain."
+      - "No sites.commodities change; 0.85 cap; make check passes."
+    stop_if: "Written OGL confirmation is absent or the pilot does not improve capture at fixed area."
+
+  - id: BGS-WP-05
+    title: "BGS 50k licence decision and costing"
+    phase: 1
+    datasets: [BGS-G50K]
+    depends_on: [BGS-WP-01, BGS-WP-02]
+    owner_decision_required: true
+    files:
+      - docs/reviews/2026-11-29-bgs-review/licence/50k-decision.md
+      - docs/reviews/2026-11-29-bgs-review/licence/responses.yaml
+    method: >
+      Cost the vector licence for the Wales land area (approx. 20,783 km2 at
+      GBP 0.23/km2, about GBP 4,780 before user/preparation fees, to be
+      confirmed by BGS). Record the three-level contradiction. If licensed,
+      plan a host-attribution pilot and a superficial cover/alluvium-fraction
+      check for the alluvial screen; do not scrape the WMS or bulk-query
+      GetFeatureInfo.
+    acceptance:
+      - "Written quote and terms recorded."
+      - "Owner decision recorded in signoff.yaml."
+      - "No integration while the lane is no_publication."
+    stop_if: "No written terms or owner approval."
+
+  - id: BGS-WP-06
+    title: "HiRes1 display-only context"
+    phase: 3
+    datasets: [BGS-HIRES1]
+    depends_on: [BGS-WP-08, BGS-WP-02]
+    owner_decision_required: true
+    files:
+      - config/layers.yaml
+      - config/external_layers.yaml
+      - web/src/map/map.ts
+      - web/src/map/layerPlan.ts
+      - web/src/interaction/registry.ts
+      - web/src/map/scene.ts
+      - web/src/lib/legal.ts
+    method: >
+      Display the WMS only inside its survey footprint, with a coverage mask and
+      an explicit 'display only, not an inference input' caveat. Do not use
+      GetFeatureInfo as a numeric sample; it returns rendered RGB. No
+      extrapolation; no inferred commodity.
+    acceptance:
+      - "Layer visible only in the HiRes1 bbox; blind districts labelled."
+      - "No numeric ingestion or derived score."
+      - "Attribution and caveat visible; make web-check and web-e2e pass."
+    stop_if: "Display licence is not confirmed or the coverage mask cannot be represented."
+
+  - id: BGS-WP-07
+    title: "Radon context and GeoIndex QA"
+    phase: 3
+    datasets: [BGS-RADON, BGS-GEOINDEX-MIN, BGS-GEOINDEX-GEO, BGS-GEOINDEX-GEOCHEM, BGS-BOREHOLES]
+    depends_on: [BGS-WP-01, BGS-WP-08]
+    owner_decision_required: true
+    files:
+      - src/geocymru/ingest/radon.py
+      - scripts/qa/reconcile_geoidx.py
+      - reports/qa/geoidx_reconciliation.csv
+      - docs/methodology.md
+    method: >
+      Radon: context/QA only, BGS+UKHSA credit, never in any criterion.
+      GeoIndex: read-only reconciliation report; no bulk copy; explain
+      definitional differences. Boreholes: child layers only; depth stays a
+      class.
+    acceptance:
+      - "Validator forbids a radon criterion."
+      - "No GeoIndex record enters sites.commodities."
+      - "Reconciliation report is reproducible and read-only."
+    stop_if: "A layer's licence cannot be resolved; keep it unlisted."
+
+  - id: BGS-WP-08
+    title: "WMS/raster display support and attribution"
+    phase: 2
+    datasets: [all display-only]
+    depends_on: [BGS-WP-01]
+    owner_decision_required: true
+    files:
+      - config/layers.yaml
+      - config/external_layers.yaml
+      - src/geocymru/publish/publish.py
+      - src/geocymru/validate/checks.py
+      - web/src/map/map.ts
+      - web/src/map/layerPlan.ts
+      - web/src/map/scene.ts
+      - web/src/interaction/registry.ts
+      - web/src/lib/legal.ts
+      - web/src/components/Sidebar.tsx
+      - docs/rendering-standard.md
+      - web/src/map/layerPlan.test.ts
+      - web/src/interaction/contracts.test.ts
+      - web/src/lib/legal.test.ts
+      - web/scripts/ui-gate.mjs
+    method: >
+      Add an allowlisted external WMS/raster source type; keep the pure Scene
+      contract; add a coverage mask and unavailable state; read per-layer
+      attribution from layers.json instead of hardcoding legal.ts; no cached
+      tiles unless the licence permits. Add EPSG:3857 proxy handling for
+      services that do not advertise it; keep the {bbox-epsg-3857} token
+      literal; fix the http->https soil atlas endpoint.
+    acceptance:
+      - "Scratch and app render with correct axis order and attribution."
+      - "No no_publication layer can be default-on or published as available."
+      - "Coverage mask and unavailable state are tested."
+      - "make web-check and make web-e2e pass."
+    stop_if: "WMS CORS/axis order/attribution fails with no static fallback."
+
+  - id: BGS-WP-09
+    title: "Validation, counts and documentation"
+    phase: 1
+    datasets: [all]
+    depends_on: [BGS-WP-01]
+    owner_decision_required: false
+    files:
+      - src/geocymru/validate/checks.py
+      - config/expected_counts.yaml
+      - docs/methodology.md
+      - docs/sources.md
+      - docs/precious-metals.md
+      - DATA_LICENSE.md
+      - NOTICE
+      - web/public/data/llms.txt
+      - tests/test_validation.py
+      - tests/test_licences.py
+    method: >
+      Add checks for dataset registry completeness, licence-source evidence,
+      per-layer attribution totality and no radon criterion. Document the
+      precedence rule, the OGL/AGPL distinction, the 18/50 element counts and
+      the coverage denominators. Update expected counts deliberately.
+    acceptance:
+      - "make check, make web-check, make ci, make docs and geocymru validate pass."
+      - "No unexplained count drift; no forbidden source in published data."
+    stop_if: "A gate fails or a count changes without a documented reason."
+
+  - id: BGS-WP-10
+    title: "Release gate and owner signoff"
+    phase: 4
+    datasets: [all]
+    depends_on: [BGS-WP-01, BGS-WP-03, BGS-WP-04, BGS-WP-05, BGS-WP-06, BGS-WP-07, BGS-WP-08, BGS-WP-09]
+    owner_decision_required: true
+    files:
+      - docs/reviews/2026-11-29-bgs-review/signoff.yaml
+      - CHANGELOG.md
+    method: >
+      Run the full gate set, re-check every S1 and licence verdict, update the
+      signoff record, and stop for owner release approval.
+    acceptance:
+      - "All gates green; every S1/licence/disposition signed off."
+      - "No data/ or web/public/data/ change outside the documented pipeline."
+    stop_if: "Any S1 or licence verdict is unsigned."
+
+gates:
+  every_wp:
+    - make check
+    - make web-check
+    - uv run geocymru validate
+  data_wp:
+    - uv run geocymru <step>
+    - clean-room check for the new table
+  ui_wp:
+    - make web-e2e
+  release:
+    - make ci
+    - make docs
+    - make check-all
+
+stop_conditions:
+  - "A licence verdict cannot be reconciled from two independent sources."
+  - "Coverage does not intersect the district the model claims to screen."
+  - "A criterion cannot state its join, scale, cap, caveat and acceptance test."
+  - "A pilot does not improve capture at fixed area."
+  - "WMS display fails CORS, axis order or attribution with no fallback."
+  - "Any gate fails."
+  - "An S1/licence/disposition lacks signoff."

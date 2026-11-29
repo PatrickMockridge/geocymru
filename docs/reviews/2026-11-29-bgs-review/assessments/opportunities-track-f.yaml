@@ -1,0 +1,88 @@
+# Track F opportunity register: inference ideas that are not defects.
+# Priority is recomputed by the synthesis as value * evidence_strength *
+# readiness / risk, with readiness 5 warehouse, 4 normalise, 2
+# declared_not_ingested, 1 new_source or calibration, and no score for
+# out_of_scope.
+- id: OPP-F-01
+  signal: "18-element stream-sediment pathfinder anomaly (As-Cu-Pb-Zn-Ba)"
+  data_location: "BGS UK stream-sediment geochemistry 500 m ASCII grids; https://www.bgs.ac.uk/datasets/uk-stream-sediment-geochemistry/"
+  method: "Percentile/rank transform each grid; aggregate to the existing 1 km cell frame; use As, Cu, Pb, Zn and Ba as the pathfinder criterion for orogenic, stratabound, VMS and polymetallic vein models. Do not use Mo, F, Au or Ag, which are not in the open grids. Clip to stream catchments."
+  value: 5
+  evidence_strength: 4
+  data_readiness: new_source
+  risk: 3
+  confidence_cap: "<=0.85"
+  disposition: next
+  rationale: "The leading open inference candidate: 18 grids cover the key pathfinders for six of the ten deposit models. Licence conflict (BGS OGL vs data.gov.uk Licence Not set) must be confirmed before ingestion."
+
+- id: OPP-F-02
+  signal: "Topsoil Ag-Mo-Ba comparison surface for stream-sediment anomalies"
+  data_location: "BGS/Rothamsted Advanced soil geochemical atlas 1 km grids; https://www.ukso.org/static-maps/advanced-soil-geochemical-atlas-of-england-and-wales.html"
+  method: "Use the 50 Topsoil weights as a comparison/validation surface for the 18-element stream-sediment grid; do not add the two media as independent evidence. Focus on Ag, Mo, Ba and Pb where the stream grids are weak."
+  value: 3
+  evidence_strength: 3
+  data_readiness: new_source
+  risk: 3
+  confidence_cap: "<=0.85"
+  disposition: later
+  rationale: "Licence is the cleanest of the candidates (BGS and UKSO both say OGL), but the surface is topsoil, not stream sediment. A second interpolated surface could double count if combined naively."
+
+- id: OPP-F-03
+  signal: "HiRes1 magnetic lineament and radiometric alteration context for Halkyn-Minera"
+  data_location: "BGS HiRes1 WMS; https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/geophysics_midlands_hires/MapServer/WmsServer"
+  method: "Clip to the flown footprint; derive magnetic lineament density and RTP/AS derivatives; use radiometric K/Th/U as a weak alteration proxy. Weight only within the 428-site / 1,710-cell footprint."
+  value: 4
+  evidence_strength: 3
+  data_readiness: new_source
+  risk: 3
+  confidence_cap: "<=0.85"
+  disposition: later
+  rationale: "High value for the Halkyn-Minera district, but the survey covers only 15.3% of sites and 8.2% of cells. The free-download link is 404 and the licence is unresolved."
+
+- id: OPP-F-04
+  signal: "Radon class as a negative/QA covariate for site clustering"
+  data_location: "BGS/UKHSA Indicative Atlas of Radon WMS and 1 km download; https://www.bgs.ac.uk/datasets/radon-data-indicative-atlas-of-radon/"
+  method: "None recommended. Radon is a geogenic hazard class, not a mineralisation pathfinder; at 1 km it is too coarse for a site covariate and creates a plausible-but-spurious association."
+  value: 1
+  evidence_strength: 2
+  data_readiness: new_source
+  risk: 4
+  confidence_cap: "<=0.85"
+  disposition: out_of_scope
+  rationale: "The licence may permit use, but there is no defensible genetic or spatial mechanism at site scale. Display as regional context only; do not infer."
+
+- id: OPP-F-05
+  signal: "GeoIndex Mineral Occurrences as a cross-check for missing or duplicate sites"
+  data_location: "BGS GeoIndex minerals WMS, Mineral.Occurrences layer; https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/minerals_wms/MapServer/WMSServer"
+  method: "Record-level QA only: sample by OCCURRENCE_ID/OCC_ID and coordinate; flag names/commodities absent from the register; never bulk-merge. Resolve the four-rows-at-one-coordinate duplication first."
+  value: 3
+  evidence_strength: 4
+  data_readiness: new_source
+  risk: 4
+  confidence_cap: "<=0.85"
+  disposition: research
+  rationale: "Useful for finding gaps, but the service says all rights reserved, has 46 mixed layers, and duplicates commodity rows. Bulk ingest would contaminate the register."
+
+- id: OPP-F-06
+  signal: "Anglesey HiRES magnetic/radiometric context for Parys Mountain VMS"
+  data_location: "Anglesey HiRES (no endpoint found); approximate box in audits/coverage.csv"
+  method: "Potential magnetic/radiometric context for the Parys Mountain VMS model; cannot be specified until BGS supplies the service and footprint."
+  value: 3
+  evidence_strength: 2
+  data_readiness: new_source
+  risk: 4
+  confidence_cap: "<=0.85"
+  disposition: research
+  rationale: "No verified endpoint or licence source exists. The 118-site/963-cell coverage is an assumption, not a measurement. Blocked until BGS supplies both."
+
+- id: OPP-F-07
+  signal: "1:50k host-unit comparison at a stratified site sample"
+  data_location: "BGS Geology 50k WMS; https://map.bgs.ac.uk/arcgis/services/BGS_Detailed_Geology/MapServer/WMSServer"
+  method: "Display-only GetFeatureInfo at 100-200 stratified sites to test whether the 1:625k host unit is materially wrong; do not store 1:50k attributes in data/. Only if BGS confirms point queries are permitted."
+  value: 4
+  evidence_strength: 4
+  data_readiness: new_source
+  risk: 5
+  confidence_cap: "<=0.85"
+  disposition: research
+  rationale: "The highest-value host-attribution test, but the owner has fixed no_publication and the three-level licence conflict is unresolved. Requires written BGS permission before any query."

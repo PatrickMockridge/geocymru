@@ -1,0 +1,123 @@
+reviewer: D
+tasks:
+- id: T1
+  result: success
+  started_at: '2026-11-29T12:10:00Z'
+  duration_s: 600
+  viewport: 1440x900
+  url: https://map.bgs.ac.uk/arcgis/services/BGS_Detailed_Geology/MapServer/WMSServer
+  observed: 'Counts exactly reproduce the pinned build: 2,795 sites resolved, 2,778 published, 2,781 in the Wales bbox; 20,789
+    grid cells; 107 clusters; 1,265 site_structure rows; 2,160 associations; 707 alluvial reaches (186 high, 377 moderate,
+    144 low); 93 gold targets; 92 silver targets. Eight WMS endpoints resolve (HTTP 200) with quoted AccessConstraints/Fees.
+    GeoIndex minerals has empty AccessConstraints and Fees. The boreholes GetMap request returns LayerNotDefined because it
+    asks for a group layer.'
+  expected: Counts match the published build; every service endpoint resolves; licence text is quoted, not paraphrased.
+  evidence:
+  - type: command
+    command: polars reads of data/normalized/*.parquet and web/public/data/*.parquet
+    result: 2795/2778/2781; 20789; 107; 1265; 2160; 707 (186/377/144); 93; 92
+  - type: service_metadata
+    ref: audits/capabilities.json
+  - type: getmap
+    ref: audits/getmap.json#geoidx_boreholes
+    sha256: b25446ff90207610baa2aee9bcd67d7807a0a3b6461a73bc20827eb8bf89c3be
+  severity_candidate: S1
+  notes: Anglesey and NATMAG have no endpoint in the capabilities audit; STREAMSED is a download, not WMS. The minerals licence
+    issue is recorded as REV-D-001.
+- id: T3
+  result: success
+  started_at: '2026-11-29T12:20:00Z'
+  duration_s: 420
+  viewport: 1440x900
+  url: https://map.bgs.ac.uk/arcgis/services/BGS_Detailed_Geology/MapServer/WMSServer
+  observed: 'Wales land area 20,782.8 km2. BGS 50k covers 100% (2,781 sites, 20,789 cells). Radon, GeoIndex and the soil atlas
+    cover 100% by bbox, though layer presence varies. HiRes1 intersects 1,498.8-1,716.0 km2 (7.2-8.3%), 428 of 2,778 published
+    sites (15.4%), 391 of them Halkyn-Minera. Blind districts: central_wales (769 sites), dolgellau_gold_belt (178), harlech_dome
+    (21), coed_y_brenin (58), dolaucothi (17), snowdonia (81). Anglesey intersects 963.5 km2 (4.6%), 118 sites, 80 of them
+    Anglesey.'
+  expected: Coverage is stated as counts and percentages, with blind districts named.
+  evidence:
+  - type: coverage
+    ref: audits/coverage.csv
+  - type: measurement
+    ref: out/track-d/evidence/t4/coverage_measurement.json
+  - type: task
+    task: T3
+  severity_candidate: S2
+  notes: The GB-wide rows in coverage.csv use the Wales bbox, not data presence; the HiRes1 and Anglesey rows are the only
+    meaningful footprint intersections.
+- id: T4
+  result: success
+  started_at: '2026-11-29T12:27:00Z'
+  duration_s: 900
+  viewport: 1440x900
+  url: https://map.bgs.ac.uk/arcgis/services/BGS_Detailed_Geology/MapServer/WMSServer
+  observed: '198-site stratified sample, 197 valid 1:50k GetFeatureInfo responses. Period compatible 173/195 (88.7%); broad
+    lithology overlap 168/186 (90.3%); exact lithology 165/186 (88.7%). 18 broad mismatches: 6 where 625k says igneous and
+    50k says clastic, 6 where 625k says clastic and 50k says igneous, 5 where 625k says clastic/coal and 50k says carbonate.
+    Anglesey shows a systematic 625k Cambrian vs 50k Ordovician difference.'
+  expected: The sample shows whether the 625k host unit/lithology is materially wrong and in which direction.
+  evidence:
+  - type: task
+    task: T4
+  - type: query
+    ref: out/track-d/evidence/t4/t4_comparison.csv
+    query: 1:50k GetFeatureInfo at 197 site points vs site_geology.parquet (625k)
+    result: 173/195 period-compatible; 168/186 broad-lithology overlap; 18 broad mismatches
+  - type: command
+    command: out/track-d/evidence/t4/t4_50k_getfeatureinfo.json
+    result: 197 valid responses; NOM_SCALE 50000; VERSION 9.25; RELEASED 31-03-2025
+  severity_candidate: S2
+  notes: Point queries only; no 1:50k attributes were written to data/. The licence is recorded in REV-D-002.
+- id: T5
+  result: success
+  started_at: '2026-11-29T12:42:00Z'
+  duration_s: 1800
+  viewport: 1440x900
+  url: https://www.bgs.ac.uk/datasets/uk-stream-sediment-geochemistry/
+  observed: 'Stream sediment: 110,794 samples; up to 52 elements analysed; 18 element grids at 500 m (As, Ba, CaO, Cr, Co,
+    Cu, Fe2O3, La, Pb, MgO, MnO, Ni, K2O, Rb, U, V, Zn, Zr); OGL for the grids, premium for point data; no Au. Soil atlas:
+    5,700 samples; 50 elements (the BGS page says 52); 1 km grid England and Wales; Ag present, Au absent. Measured lift:
+    polymetallic Pb AUC 0.759, Zn 0.673, Cu 0.721 vs geology-only 0.456; orogenic As 0.883, Cu 0.784 vs geology 0.712; MVT
+    Pb 0.720, Zn 0.746, but As 0.096 and Cu 0.328.'
+  expected: Element list and licence quoted from the download page; pathfinder-to-model map explicit.
+  evidence:
+  - type: licence_source
+    ref: audits/pages/stream_sediment-0.html
+    url: https://www.bgs.ac.uk/datasets/uk-stream-sediment-geochemistry/
+    accessed: '2026-11-29'
+  - type: licence_source
+    ref: audits/pages/soil_atlas-1.html
+    url: https://www.ukso.org/static-maps/advanced-soil-geochemical-atlas-of-england-and-wales.html
+    accessed: '2026-11-29'
+  - type: command
+    command: out/track-d/evidence/geochem/geochem_lift_test.json
+    result: AUC and p90-capture values above; grids downloaded under OGL to out/track-d/evidence/geochem/
+  - type: task
+    task: T5
+  severity_candidate: S2
+  notes: The grids are kriged interpolations, not 500 m measurements; the lift test is descriptive and the Harlech result
+    is one cluster. No grid was written to data/.
+- id: T9
+  result: success
+  started_at: '2026-11-29T13:20:00Z'
+  duration_s: 1200
+  viewport: 1440x900
+  url: https://github.com/PatrickMockridge/geocymru
+  observed: 'All 11 candidates traced to code paths. 11 assessments and 9 opportunities written. Dispositions: pilot 3 (STREAMSED,
+    SOILATLAS, HIRES1), licence_required 1 (G50K), display_only 4 (RADON, GEOINDEX-GEO, GEOINDEX-GEOCHEM, NATMAG), qa_only
+    2 (GEOINDEX-MIN, BOREHOLES), research 1 (ANGLESEY), integrate 0, reject 0.'
+  expected: Every proposal has a file, a scale, a cap, a caveat and an acceptance test, or is rejected.
+  evidence:
+  - type: task
+    task: T9
+  - type: file_line
+    ref: src/geocymru/precious/screening.py:29-45
+  - type: file_line
+    ref: src/geocymru/infer/structure.py:198-234
+  - type: file_line
+    ref: src/geocymru/infer/geology.py:43-124
+  - type: file_line
+    ref: src/geocymru/precious/watercourses.py:257-284
+  severity_candidate: S3
+  notes: The strongest case against each dataset and an acceptance test are in assessments.yaml; inference ideas are in opportunities.yaml.

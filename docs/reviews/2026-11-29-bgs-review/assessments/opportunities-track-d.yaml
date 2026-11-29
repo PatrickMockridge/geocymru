@@ -1,0 +1,140 @@
+- id: OPP-D-01
+  signal: Stream-sediment Pb/Zn/Cu anomaly (500 m grid) for polymetallic Ag-Au veins
+  data_location: BGS UK stream-sediment 18-element ASCII grids; src/geocymru/precious/screening.py
+  method: Percentile/rank transform within Wales; aggregate to 1 km cells; new stream_sediment_pathfinder criterion with a
+    separate basis; geology-only and record-density terms unchanged.
+  surface: 1 km screening grid, 20,789 cells
+  scale: 1-2 km stream-sediment anomaly; not a 500 m soil measurement
+  acceptance_test: 'Leave-one-reporting-unit-out CV: at least +5 percentage points target capture at <=10% area with the Pb/Zn/Cu
+    control unchanged; stable sign in at least 6 of 8 units.'
+  value: 5
+  evidence_strength: 4
+  data_readiness: new_source
+  risk: 3
+  confidence_cap: <=0.85
+  disposition: next
+  rationale: Measured Pb AUC 0.759, Zn 0.673, Cu 0.721 vs geology-only 0.456 on 87 documented targets; the current model does
+    not discriminate this population.
+- id: OPP-D-02
+  signal: Stream-sediment As/Cu anomaly for orogenic gold at Harlech
+  data_location: BGS stream-sediment As/Cu grids; src/geocymru/precious/screening.py
+  method: Percentile transform; new criterion; report separately from the record-derived pathfinder.
+  surface: 1 km screening grid inside the Harlech reporting unit
+  scale: 1-2 km catchment anomaly; not a lode measurement
+  acceptance_test: If a second gold camp is added, leave-one-camp-out CV must retain AUC >0.75; with one camp, publish as
+    a local descriptive result only.
+  value: 4
+  evidence_strength: 3
+  data_readiness: new_source
+  risk: 4
+  confidence_cap: <=0.75
+  disposition: later
+  rationale: As AUC 0.883 and Cu 0.784 vs geology 0.712 on 73 Harlech targets, but all targets are one cluster, so spatial
+    CV cannot separate the signal from the camp.
+- id: OPP-D-03
+  signal: Stream-sediment Pb/Zn anomaly for MVT Pb-Zn-Ag in NE Wales; As/Cu as anti-indicators
+  data_location: BGS stream-sediment Pb/Zn grids; src/geocymru/precious/screening.py
+  method: Within the NE Wales unit, use Pb/Zn only; explicitly exclude As/Cu, which are lower in MVT targets than in the control.
+  surface: 1 km screening grid inside the NE Wales reporting unit
+  scale: 1-2 km anomaly; the unit is already strongly selected by 625k limestone host
+  acceptance_test: Must add lift over the existing MVT geology score (AUC 0.934); if no gain, do not add the criterion.
+  value: 3
+  evidence_strength: 3
+  data_readiness: new_source
+  risk: 3
+  confidence_cap: <=0.85
+  disposition: later
+  rationale: Pb AUC 0.720 and Zn 0.746, but the geology-only MVT model is already 0.934; the geochemistry is a confirmation,
+    not a rescue.
+- id: OPP-D-04
+  signal: Soil-atlas Ag/Pb/Zn/Cu/Mo anomaly as a second independent surface
+  data_location: BGS Advanced Soil Geochemical Atlas 1 km ESRI grids; src/geocymru/precious/screening.py
+  method: Percentile transform at 2-5 km; keep in a separate score from stream sediment; use Ag directly for silver targets.
+  surface: 2-5 km surface, 1 km display grid
+  scale: ~5 km effective sample spacing (5,700 samples over England and Wales)
+  acceptance_test: Must add lift over stream sediment alone in held-out units and have |r|<0.8 with the stream-sediment score;
+    otherwise drop.
+  value: 3
+  evidence_strength: 2
+  data_readiness: new_source
+  risk: 3
+  confidence_cap: <=0.85
+  disposition: later
+  rationale: Silver is measured directly and the atlas is independent of stream sediment, but the effective spacing is ~5
+    km and topsoil over till may not reflect bedrock.
+- id: OPP-D-05
+  signal: HiRes1 magnetic-lineament and radiometric alteration criterion within the Halkyn footprint
+  data_location: BGS HiRes1 WMS; src/geocymru/infer/structure.py; src/geocymru/precious/screening.py
+  method: Derive lineament/fault-density and K/Th/U alteration scores inside the survey polygon; add only as a footprint-local
+    criterion.
+  surface: 1 km cells inside the HiRes1 polygon (1,710 cells)
+  scale: 400 m lines; 1-2 km lineament domains; not a vein map
+  acceptance_test: 'Halkyn-only leave-one-5km-block-out CV: lift over the mapped-fault model with no area increase; otherwise
+    reject.'
+  value: 3
+  evidence_strength: 2
+  data_readiness: new_source
+  risk: 4
+  confidence_cap: <=0.85
+  disposition: later
+  rationale: The only open high-resolution geophysics over Wales, but it covers 7-8% of Wales and one district; the signal
+    is untested and non-unique.
+- id: OPP-D-06
+  signal: 50k formation and fault refinement as a QA/display check on 625k host attribution
+  data_location: BGS Geology 50k WMS; src/geocymru/infer/geology.py; src/geocymru/infer/structure.py
+  method: Point-query 1:50k at the 2,778 site locations and a stratified 200-cell sample; compare period and lithology with
+    625k; publish the agreement rate and mismatch classes.
+  surface: Site and 1 km cell checks
+  scale: 1:50k map scale; site/cell host attribution only
+  acceptance_test: Licence first; QA report must show the mismatch rate and direction; no 50k attributes written to data/
+    without a licence.
+  value: 4
+  evidence_strength: 3
+  data_readiness: new_source
+  risk: 3
+  confidence_cap: <=0.85
+  disposition: later
+  rationale: Measured 10% broad-lithology mismatch, with missed limestones and small intrusions; the QA is valuable even if
+    bulk integration is blocked.
+- id: OPP-D-07
+  signal: GeoIndex mineral-occurrence reconciliation with the site register
+  data_location: GeoIndex minerals WMS; src/geocymru/infer/build.py
+  method: Match at 100 m or unique name + district; report unmatched and conflicting records; no promotion into sites or site_commodities.
+  surface: Register reconciliation, no surface
+  scale: Point/polygon occurrence records
+  acceptance_test: Fewer than 5% unexplained unmatched records and zero duplicate promotions; otherwise no use.
+  value: 2
+  evidence_strength: 2
+  data_readiness: new_source
+  risk: 4
+  confidence_cap: n/a
+  disposition: later
+  rationale: Useful QA, but the layers overlap existing sources and the licence is unclear.
+- id: OPP-D-08
+  signal: Borehole depth-class and stratigraphy QA where a borehole coincides with a site
+  data_location: GeoIndex boreholes WMS; src/geocymru/infer/geology.py
+  method: Coincidence match; refine the depth class only; never publish a point depth.
+  surface: Site QA, no surface
+  scale: Point records
+  acceptance_test: A borehole must coincide within 100 m; report the count; no point depth.
+  value: 2
+  evidence_strength: 2
+  data_readiness: new_source
+  risk: 3
+  confidence_cap: <=0.6
+  disposition: later
+  rationale: Depth is a class and boreholes are sparse away from mines; value is limited to coincidence QA.
+- id: OPP-D-09
+  signal: National gravity/magnetic anomaly as regional structural context
+  data_location: BGS national coverage/GeoIndex geophysics
+  method: Display only; use to define survey footprints and regional lineaments.
+  surface: Regional display
+  scale: 2 km lines / ~1.35 km2 per gravity station / 500 m baseline grid
+  acceptance_test: Not an inference criterion; no acceptance test proposed.
+  value: 1
+  evidence_strength: 1
+  data_readiness: new_source
+  risk: 3
+  confidence_cap: n/a
+  disposition: out_of_scope
+  rationale: Cannot resolve 1 km or site-scale structure; display only.

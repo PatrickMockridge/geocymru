@@ -1,0 +1,113 @@
+run_id: 2026-11-29-bgs
+review_commit: 6fb48824e52d96da8f80f8adb98239c3eee60a0a
+filings:
+  track_d: 17
+  track_e: 20
+  track_f: 18
+  total: 55
+root_causes: 23
+severity_after_merge:
+  S1: 5
+  S2: 13
+  S3: 5
+  S4: 0
+verification:
+  merged_findings: 23
+  failures: 0
+  command: "uv run python scripts/review/verify_datasets.py docs/reviews/2026-11-29-bgs-review/findings/merged.jsonl"
+
+merge_map:
+  REV-M-001: [REV-D-002, REV-E-001, REV-F-002, REV-E-019, REV-F-016]
+  REV-M-002: [REV-D-001, REV-E-002, REV-F-001]
+  REV-M-003: [REV-F-003]
+  REV-M-004: [REV-F-008]
+  REV-M-005: [REV-E-003, REV-F-006]
+  REV-M-006: [REV-D-003, REV-E-004, REV-F-005]
+  REV-M-007: [REV-D-013, REV-E-005, REV-F-014]
+  REV-M-008: [REV-D-005]
+  REV-M-009: [REV-D-004, REV-F-007]
+  REV-M-010: [REV-D-006, REV-F-011]
+  REV-M-011: [REV-D-007]
+  REV-M-012: [REV-D-008]
+  REV-M-013: [REV-D-011, REV-F-009, REV-F-010]
+  REV-M-014: [REV-D-014, REV-F-012]
+  REV-M-015: [REV-E-007]
+  REV-M-016: [REV-D-016, REV-D-017, REV-E-008, REV-E-020]
+  REV-M-017: [REV-D-012, REV-D-015, REV-E-013, REV-E-014, REV-F-013]
+  REV-M-018: [REV-D-009, REV-E-009, REV-E-015, REV-E-016, REV-E-017, REV-E-018, REV-F-015]
+  REV-M-019: [REV-D-010, REV-E-010, REV-F-004]
+  REV-M-020: [REV-E-011]
+  REV-M-021: [REV-E-012]
+  REV-M-022: [REV-E-006]
+  REV-M-023: [REV-F-017, REV-F-018]
+
+conflicts:
+  - id: CONFLICT-01
+    topic: "Stream-sediment licence verdict"
+    positions:
+      - "Track D: open; pilot"
+      - "Track E: open; pilot"
+      - "Track F: restricted_unclear; licence_required"
+    decision: "restricted_unclear; licence_required"
+    reason: >
+      The BGS product page says the gridded data are OGL, but data.gov.uk says
+      'Licence Not set' and reproduces NERC's prior-permission clause. The
+      review defaults to the most restrictive lane until BGS confirms in
+      writing that the 18 grids, not the survey points, are OGL. The measured
+      lift remains a strong pilot case.
+  - id: CONFLICT-02
+    topic: "HiRes1 licence and disposition"
+    positions:
+      - "Track D: open; pilot"
+      - "Track E: restricted_unclear; display_only"
+      - "Track F: restricted_unclear; licence_required"
+    decision: "restricted_unclear; display_only"
+    reason: >
+      WMS display works, but the catalogue conflicts and the free-download link
+      is 404. WMS GetFeatureInfo returns only rendered RGB, so it cannot feed
+      the model. Numerical ingest is not cleared; display/context only.
+  - id: CONFLICT-03
+    topic: "Radon licence and disposition"
+    positions:
+      - "Track D/E: open; display_only"
+      - "Track F: restricted_unclear; licence_required"
+    decision: "restricted_unclear; display_only"
+    reason: >
+      The BGS page says OGL, but data.gov.uk says Licence Not set. Radon is a
+      housing-hazard product derived from geology, not an independent mineral
+      measurement; context only, with BGS and UKHSA attribution.
+  - id: CONFLICT-04
+    topic: "GeoIndex minerals disposition"
+    positions:
+      - "Track D/E: qa_only"
+      - "Track F: reject"
+    decision: "qa_only for manual reconciliation; reject for ingestion or publication"
+    reason: >
+      The licence is unresolved and the service mixes 46 layers. A read-only
+      reconciliation report is defensible; bulk copy is not. The portfolio
+      records qa_only with a no-ingest caveat.
+  - id: CONFLICT-05
+    topic: "HiRes1 coverage severity"
+    positions:
+      - "Track E: S1"
+      - "Track D/F: S2"
+    decision: "S2"
+    reason: >
+      The coverage limit is a missed-value/overclaim risk, not a current data
+      corruption. The synthesis keeps the measured coverage and names the blind
+      districts.
+
+evidence_adjustments:
+  - id: REV-M-019
+    change: "Added two licence_source evidence entries (BGS 50k OGL quote; BGS/UKHSA radon attribution) to satisfy the licensing-finding rule."
+    reason: "The underlying finding is an attribution-rendering gap, not a new licence determination."
+
+rejected_findings: []
+rejected_note: >
+  No filing was rejected as unsupported. All 55 were mapped to one of 23 root
+  causes; duplicates were merged and the merged evidence was re-read against
+  code, data and service metadata.
+
+human_signoff:
+  required_for: "All S1 findings, all licence verdicts, all integrate/pilot/licence_required dispositions, and all geological interpretations."
+  status: "pending_owner"

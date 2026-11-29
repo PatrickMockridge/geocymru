@@ -1,0 +1,151 @@
+reviewer: F
+run_id: 2026-11-29-bgs
+review_commit: 6fb48824e52d96da8f80f8adb98239c3eee60a0a
+tasks:
+  - id: T1
+    result: success
+    started_at: "2026-11-29T12:10:00Z"
+    duration_s: 900
+    viewport: "n/a (CLI and service metadata)"
+    url: "https://map.bgs.ac.uk/arcgis/services/"
+    observed: >-
+      The published inference baseline matches tasks/answer-key.yaml exactly:
+      sites_resolved 2795 (site_inference.json keys), sites_published 2778
+      (sites.geojson features), precious_grid_cells 20789
+      (precious/index.json counts.grid_cells), mine_clusters 107
+      (mine_clusters.csv rows), site_structure_rows 1265,
+      site_associations 2160, alluvial_reaches 707 (186 high, 377 moderate,
+      144 low in data/tiles/alluvial_gold.geojson), gold_targets 93 and
+      silver_targets 92. All eight supplied endpoints return HTTP 200 and a
+      text/xml GetCapabilities with a SHA-256 recorded in
+      audits/capabilities.json. Seven services quote OGL in AccessConstraints
+      and Fees=none; geoidx_minerals has empty AccessConstraints and Fees.
+      CRS sets are CRS:84, EPSG:4326, EPSG:27700 and EPSG:3857 (EPSG:4258 also
+      on five services). Service bboxes are in audits/capabilities/*.xml.
+    expected: >-
+      Counts match the published build; every endpoint resolves; licence text
+      is quoted, not paraphrased.
+    evidence:
+      - {type: task, task: T1, result: "counts match answer key exactly"}
+      - {type: file_line, ref: "web/public/data/precious/index.json#counts", quote: "grid_cells 20789, clusters 107, targets 93 gold + 92 silver"}
+      - {type: service_metadata, ref: "audits/capabilities.json", sha256: "62782e7437aef77a6c6986f0be9ae58032dd15af814cd55c445de9fe708b51ae"}
+      - {type: coverage, ref: "audits/coverage.csv"}
+      - {type: command, command: "python3 count sites.geojson / site_inference.json / precious/index.json / alluvial_gold.geojson", result: "2778 published sites, 2795 resolved, 20789 cells, 707 reaches"}
+    severity_candidate: S3
+    notes: >-
+      The capabilities summary in audits/capabilities.json omits CRS and bbox;
+      those were read from the raw XML under audits/capabilities/. The
+      mineral service title is blank and its AccessConstraints/Fees are empty,
+      which is carried into T8 and REV-F-001.
+
+  - id: T5
+    result: success
+    started_at: "2026-11-29T12:20:00Z"
+    duration_s: 1200
+    viewport: "n/a (CLI and product pages)"
+    url: "https://www.bgs.ac.uk/datasets/uk-stream-sediment-geochemistry/"
+    observed: >-
+      Stream sediment: the BGS page says samples were analysed for up to 52
+      major and trace elements, but the downloadable 500 m ASCII grids cover
+      18 elements: As, Ba, CaO, Cr, Co, Cu, Fe2O3, La, Pb, MgO, MnO, Ni,
+      K2O, Rb, U, V, Zn, Zr. Gold, silver, molybdenum and fluorine grids are
+      not offered. Coverage is Great Britain and Northern Ireland; the
+      data.gov.uk extent is lat 49.7662-61.0537, lon -7.5564-2.6332. Licence:
+      "Gridded data free for commercial, research and public use under the
+      Open Government Licence. Underpinning survey point data available under
+      licence on request." Soil atlas: the BGS WMS page says 52 elements, the
+      UKSO page says 50, and the service exposes 50 Topsoil element layers.
+      The UKSO download link (start.cfm?id=2898) returns 404; the BGS download
+      page returns 200. Licence on both BGS and UKSO: OGL with "Contains
+      British Geological Survey materials © UKRI [year]".
+    expected: >-
+      Element list and licence quoted from the download page, not memory; the
+      pathfinder-to-model map is explicit.
+    evidence:
+      - {type: licence_source, url: "https://www.bgs.ac.uk/datasets/uk-stream-sediment-geochemistry/", accessed: "2026-11-29", quote: "The data for 18 elements presented in the UK stream sediment atlas ... Ascii raster files on a 500 m grid across the UK."}
+      - {type: licence_source, url: "https://www.ukso.org/static-maps/advanced-soil-geochemical-atlas-of-england-and-wales.html", accessed: "2026-11-29", quote: "analysed for 50 major and trace elements ... interpolated concentrations (20Mb) on a 1 kilometre grid across England and Wales."}
+      - {type: service_metadata, ref: "audits/capabilities.json#soil_atlas", quote: "50 Topsoil.<Element> layers"}
+      - {type: command, command: "curl -sS -L -m 40 -o /dev/null -w '%{http_code}' 'https://www.bgs.ac.uk/downloads/start.cfm?id=2898'", result: "404"}
+      - {type: command, command: "curl -sS -L -m 40 -o /dev/null -w '%{http_code}' 'https://www.bgs.ac.uk/download/data-for-each-of-the-elements-in-the-advanced-geochemical-atlas-of-england-and-wales/'", result: "200"}
+      - {type: file_line, ref: "config/precious/deposit_models.yaml:15-70", quote: "associated pathfinders include AS, CU, PB, ZN, BA, F, MO, AG"}
+    severity_candidate: S2
+    notes: >-
+      Pathfinder coverage of the 18 stream-sediment grids: orogenic_gold 4/4,
+      stratabound_au_as 3/3, vms_cu_pb_zn_ag 3/3, polymetallic_vein_ag_au 4/4,
+      epithermal_au_ag 4/4, volcanic_hosted_ag_au 4/4, carbonate_hosted_cu_ag
+      1/1, mvt_pb_zn_ag 3/4 (F missing), porphyry_cu_au_mo 1/3 (Mo, Ag
+      missing), placer_gold 0/0 (not a geochemical model). The soil atlas has
+      Ag and Mo but not Au or F; it is a topsoil interpolation, not stream
+      sediment, and must not be added to stream-sediment counts as independent
+      evidence.
+
+  - id: T6
+    result: success
+    started_at: "2026-11-29T12:40:00Z"
+    duration_s: 900
+    viewport: "n/a (CLI and WMS GetFeatureInfo)"
+    url: "https://map.bgs.ac.uk/arcgis/services/GeoIndex_Onshore/minerals_wms/MapServer/WMSServer"
+    observed: >-
+      GeoIndex minerals is 46 layers, not one dataset. Occurrence/vein/
+      assessment/mining layers are Mineral.Occurrences (point),
+      Metallic.Minerals.Wales (point), Vein.Minerals (polyline),
+      Mineral.Reconnaissance.Programme (polygon), Mineral.Assessment.Area
+      (polygon) and Mines.and.quarries (point): six layers. The remaining 40
+      are commodity, coal, hydrocarbon, planning, licence and region layers.
+      A GetFeatureInfo sample at Aberduna/Denbighshire Consols
+      (320600, 361800) returns four Mineral.Occurrences rows at the same
+      coordinate: Denbighshire Consols (Lead), Coed Cynric (Lead), Aberduna
+      (Lead) and Denbighshire Consols (Silver). The repo has one site,
+      Aberduna, at that coordinate. The service's query capability is
+      disabled, so a total feature count cannot be obtained from the service.
+    expected: >-
+      GeoIndex is treated as a set of layers; overlap and definitional
+      differences are explained.
+    evidence:
+      - {type: service_metadata, ref: "audits/geoidx_layers.json#geoidx_minerals", quote: "46 layers"}
+      - {type: command, command: "curl -sS 'https://map.bgs.ac.uk/arcgis/rest/services/GeoIndex_Onshore/minerals_wms/MapServer?f=json'", result: "46 layers with mixed geometry; copyrightText 'Geological Materials Copyright NERC. All rights reserved.'"}
+      - {type: command, command: "curl -sS '.../minerals_wms/MapServer/WMSServer?...GetFeatureInfo...&layers=Mineral.Occurrences...x=50&y=50'", result: "4 rows at easting 320600, northing 361800: Denbighshire Consols Pb, Coed Cynric Pb, Aberduna Pb, Denbighshire Consols Ag"}
+      - {type: coverage, ref: "audits/coverage.csv#geoidx_minerals"}
+    severity_candidate: S2
+    notes: >-
+      The WMS GetCapabilities layer names and the REST layer names drift
+      (for example "Opencast.Coal.worked_area.200633568" versus
+      "Opencast.Coal.worked area.2006"). Use the REST ids for any code path.
+      The service is mapName "ENGLAND" but the bbox covers Great Britain.
+
+  - id: T8
+    result: success
+    started_at: "2026-11-29T13:00:00Z"
+    duration_s: 1800
+    viewport: "n/a (CLI and web pages)"
+    url: "https://www.data.gov.uk/search?q=bgs+geology"
+    observed: >-
+      A dataset-by-source licence matrix was built with at least two dated
+      sources per row: WMS GetCapabilities, BGS product/WMS page, and
+      data.gov.uk or UKSO download metadata. Conflicts are explicit. The most
+      restrictive default is applied to the lane while written confirmation is
+      outstanding. Verdicts: bgs_50k commercial (owner no_publication);
+      hires1 restricted_unclear; anglesey_hires restricted_unclear (no
+      endpoint); radon restricted_unclear; geoidx_minerals restricted_unclear;
+      geoidx_geophysics/geochemistry/boreholes ogl_view_only; stream_sediment
+      restricted_unclear; soil_atlas open; bgs_625k open (control);
+      bgs_earthwise open (control); britpits_index derived_display (control);
+      bgs_premium no_publication (control).
+    expected: >-
+      Every row has two dated quotes; conflicts are explicit; the default is
+      the most restrictive lane.
+    evidence:
+      - {type: task, task: T8, result: "matrix built; conflicts explicit"}
+      - {type: file_line, ref: "audits/licence-matrix.csv", quote: "nine candidate rows with service_access_constraints and service_fees"}
+      - {type: licence_source, url: "https://www.bgs.ac.uk/datasets/bgs-geology-50k/", accessed: "2026-11-29", quote: "Availability: Open / Premium Price: Free: Available to view as a WMS layer or via the onshore GeoIndex. Licence: £0.23 per km 2 for commercial use."}
+      - {type: licence_source, url: "https://www.data.gov.uk/dataset/41bcc2fa-278a-4a1e-9b92-1e719fa9efa6/digital-geological-map-data-of-great-britain-50k-digmapgb-50-wms-version-6-20", accessed: "2026-11-29", quote: "Licence Not set. ... No part of this work may be reproduced ... without the prior permission of the copyright holder, via the BGS Intellectual Property Rights Manager."}
+      - {type: licence_source, url: "https://www.bgs.ac.uk/datasets/radon-data-indicative-atlas-of-radon/", accessed: "2026-11-29", quote: "Free for commercial, research and public use under the Open Government Licence. Please acknowledge reproduced BGS and UKHSA materials."}
+      - {type: service_metadata, ref: "audits/capabilities/*.xml", quote: "seven services quote OGL; geoidx_minerals is empty"}
+    severity_candidate: S1
+    notes: >-
+      Every verdict is marked needs_human_signoff. No legal advice is given;
+      the output states what the evidence says and what written confirmation
+      is needed. The live pages were fetched on 2026-11-29 and are hashed in
+      audits/pages/ and audits/capabilities/. data.gov.uk's own footer OGL
+      statement applies to the portal content, not to a dataset with
+      "Licence Not set".

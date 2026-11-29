@@ -1,0 +1,196 @@
+run_id: 2026-11-29-bgs
+review_commit: 6fb48824e52d96da8f80f8adb98239c3eee60a0a
+status: pending_owner
+note: >
+  Every S1, every licence verdict and every integrate/pilot/licence_required
+  disposition needs an owner entry. Existing owner decisions are decided;
+  everything else is pending_owner. This is AI review evidence, not legal
+  advice or human-expert validation.
+
+owner_decisions:
+  - id: OWNER-01
+    decision: "BGS 1:50k remains bgs_premium / no_publication."
+    detail: >
+      The review may document the WMS/OGL contradiction and cost a paid
+      licence, but assumes no integration or display and cannot reopen the lane
+      without the owner.
+    status: decided
+  - id: OWNER-02
+    decision: "Assess the four named datasets plus adjacent BGS datasets."
+    detail: >
+      Stream-sediment geochemistry, soil atlas, GeoIndex
+      minerals/geophysics/geochemistry/boreholes and Anglesey HiRES are in
+      scope.
+    status: decided
+  - id: OWNER-03
+    decision: "Deliver a review report, per-dataset portfolio and phased implementation plan."
+    detail: "No data or code changes during the review."
+    status: decided
+
+s1_findings:
+  - id: REV-M-001
+    title: "BGS 50k licence is contradictory across WMS, product page and catalogue"
+    decision_needed: "Keep no_publication and record the three-level contradiction; approve or reject a costed 50k vector licence."
+    status: pending_owner
+  - id: REV-M-002
+    title: "GeoIndex minerals is not one OGL dataset"
+    decision_needed: "Keep no_publication for ingestion; permit a read-only reconciliation report only."
+    status: pending_owner
+  - id: REV-M-003
+    title: "data.gov.uk 'Licence Not set' conflicts with the repo's OGL basis"
+    decision_needed: "Document the precedence rule and seek a written BGS statement covering existing sources."
+    status: pending_owner
+  - id: REV-M-004
+    title: "Stream-sediment grids say OGL on the BGS page but the catalogue says Licence Not set"
+    decision_needed: "Seek written confirmation that the 18 500 m grids, not the survey points, are OGL; then approve a pilot."
+    status: pending_owner
+  - id: REV-M-005
+    title: "HiRes1 says OGL/free download but the catalogue conflicts and the download is 404"
+    decision_needed: "Keep display-only; no numerical ingest until BGS provides the grids and terms."
+    status: pending_owner
+
+licence_verdicts:
+  - id: BGS-G50K
+    verdict: commercial
+    evidence: "WMS OGL/free; product page Open/Premium GBP 0.23/km2; data.gov Licence Not set"
+    status: pending_owner
+  - id: BGS-HIRES1
+    verdict: restricted_unclear
+    evidence: "WMS/page OGL; data.gov Licence Not set; download 404"
+    status: pending_owner
+  - id: BGS-ANGLESEY
+    verdict: restricted_unclear
+    evidence: "No public endpoint or licence record; reports only"
+    status: pending_owner
+  - id: BGS-RADON
+    verdict: restricted_unclear
+    evidence: "BGS page OGL with BGS+UKHSA credit; data.gov Licence Not set"
+    status: pending_owner
+  - id: BGS-GEOINDEX-MIN
+    verdict: restricted_unclear
+    evidence: "Empty WMS constraints; REST all rights reserved; ISO otherRestrictions; data.gov Licence Not set"
+    status: pending_owner
+  - id: BGS-GEOINDEX-GEO
+    verdict: ogl_view_only
+    evidence: "WMS OGL; data.gov Licence Not set (generic)"
+    status: pending_owner
+  - id: BGS-GEOINDEX-GEOCHEM
+    verdict: ogl_view_only
+    evidence: "WMS OGL; data.gov Licence Not set (generic)"
+    status: pending_owner
+  - id: BGS-BOREHOLES
+    verdict: ogl_view_only
+    evidence: "WMS OGL; data.gov Licence Not set (generic)"
+    status: pending_owner
+  - id: BGS-STREAMSED
+    verdict: restricted_unclear
+    evidence: "BGS page says grids OGL, points licensed; data.gov Licence Not set"
+    status: pending_owner
+  - id: BGS-SOILATLAS
+    verdict: open
+    evidence: "BGS and UKSO both state OGL for the 1 km grid"
+    status: pending_owner
+  - id: BGS-NATMAG
+    verdict: ogl_view_only
+    evidence: "GeoIndex geophysics WMS OGL; data.gov Licence Not set (generic)"
+    status: pending_owner
+  - id: BGS-625K
+    verdict: open
+    evidence: "Existing production source; BGS product page says OGL; data.gov Licence Not set"
+    status: decided
+  - id: BGS-EARTHWISE
+    verdict: open
+    evidence: "Page-level OGL; user-contributed content CC BY-SA checked per page"
+    status: decided
+  - id: BGS-BRITPITS
+    verdict: open
+    evidence: "Index-level OGL; full fields premium"
+    status: decided
+  - id: BGS-PREMIUM
+    verdict: commercial
+    evidence: "Paid BGS licence; no publication"
+    status: decided
+
+dispositions:
+  - id: BGS-STREAMSED
+    disposition: licence_required
+    next: "Written OGL confirmation, then a grouped-spatial-CV pilot; no ingest before confirmation."
+    status: pending_owner
+  - id: BGS-SOILATLAS
+    disposition: pilot
+    next: "Open licence; pilot as a comparison/secondary pathfinder, not combined with stream sediment."
+    status: pending_owner
+  - id: BGS-G50K
+    disposition: licence_required
+    next: "Costed vector licence decision; WMS display/GFI not approved; keep no_publication."
+    status: pending_owner
+  - id: BGS-HIRES1
+    disposition: display_only
+    next: "Display/context only in Halkyn/NE Wales; no numerical ingest; no extrapolation."
+    status: pending_owner
+  - id: BGS-ANGLESEY
+    disposition: research
+    next: "No action until a public endpoint and licence exist."
+    status: pending_owner
+  - id: BGS-RADON
+    disposition: display_only
+    next: "Context/QA only; never a criterion; BGS+UKHSA attribution if displayed."
+    status: pending_owner
+  - id: BGS-GEOINDEX-MIN
+    disposition: qa_only
+    next: "Read-only reconciliation at most; no bulk copy or published table."
+    status: pending_owner
+  - id: BGS-GEOINDEX-GEO
+    disposition: display_only
+    next: "Regional context only; no site-scale criterion."
+    status: pending_owner
+  - id: BGS-GEOINDEX-GEOCHEM
+    disposition: display_only
+    next: "Display/QA only; use the 500 m grids for any inference."
+    status: pending_owner
+  - id: BGS-BOREHOLES
+    disposition: qa_only
+    next: "Depth context only; depth stays a class; child layers only."
+    status: pending_owner
+  - id: BGS-NATMAG
+    disposition: research
+    next: "No inference; regional context only."
+    status: pending_owner
+  - id: BGS-625K
+    disposition: integrate
+    next: "Keep; document the OGL precedence rule."
+    status: decided
+
+public_claims:
+  - id: C-BGS-01
+    status: supported_with_caveat
+    note: "50k is premium for the vector product; the WMS view is free. The current 'premium and excluded' wording conflates them."
+  - id: C-BGS-03
+    status: supported
+    note: "No geochemistry or geophysics in the current model."
+  - id: C-BGS-05
+    status: unsupported
+    note: "HiRes1 is not Wales-wide; it covers 428 sites/1,710 cells and no gold districts."
+  - id: C-BGS-06
+    status: different_source
+    note: "Radon is OGL on the BGS page but Licence Not set on data.gov; credit BGS and UKHSA."
+  - id: C-BGS-07
+    status: unsupported
+    note: "GeoIndex is not uniformly OGL; minerals is restricted_unclear."
+  - id: C-BGS-08
+    status: supported_with_caveat
+    note: "BGS page says the 18 grids are OGL; data.gov says Licence Not set; written confirmation needed."
+  - id: C-BGS-09
+    status: supported
+    note: "BGS and UKSO both say the 1 km soil grid is OGL."
+  - id: C-BGS-10
+    status: partly_supported
+    note: "Per-layer attribution is in layers.json but not rendered; legal.ts is hardcoded."
+  - id: C-BGS-11
+    status: unsupported
+    note: "addRasterLayer only supports local XYZ PNG; WMS needs a new source type."
+
+next_action: >
+  Owner to approve the BGS written-confirmation request and decide whether to
+  commission a costed 50k licence. No data or code changes until the licence
+  verdicts and the stream-sediment/soil-atlas dispositions are signed off.

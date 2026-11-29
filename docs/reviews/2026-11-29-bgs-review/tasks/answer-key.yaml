@@ -1,0 +1,293 @@
+run_id: 2026-11-29-bgs
+review_commit: 6fb48824e52d96da8f80f8adb98239c3eee60a0a
+counts:
+  sites_resolved: 2795
+  sites_published: 2778
+  sites_in_wales_bbox: 2781
+  precious_grid_cells: 20789
+  mine_clusters: 107
+  site_structure_rows: 1265
+  site_associations: 2160
+  alluvial_reaches: 707
+  alluvial_high: 186
+  alluvial_moderate: 377
+  alluvial_low: 144
+  gold_targets: 93
+  silver_targets: 92
+coverage:
+  bgs_50k:
+    sites_inside: 2781
+    cells_inside: 20789
+    note: Wales bbox reference; service extent may be wider
+  hires1:
+    sites_inside: 428
+    cells_inside: 1710
+    note: approximate survey footprint; confirm polygon
+  radon:
+    sites_inside: 2781
+    cells_inside: 20789
+    note: Wales bbox reference; service extent may be wider
+  geoidx_minerals:
+    sites_inside: 2781
+    cells_inside: 20789
+    note: Wales bbox reference; service extent may be wider
+  geoidx_geophysics:
+    sites_inside: 2781
+    cells_inside: 20789
+    note: Wales bbox reference; service extent may be wider
+  geoidx_geochemistry:
+    sites_inside: 2781
+    cells_inside: 20789
+    note: Wales bbox reference; service extent may be wider
+  geoidx_boreholes:
+    sites_inside: 2781
+    cells_inside: 20789
+    note: Wales bbox reference; service extent may be wider
+  soil_atlas:
+    sites_inside: 2781
+    cells_inside: 20789
+    note: Wales bbox reference; service extent may be wider
+  anglesey:
+    sites_inside: 118
+    cells_inside: 963
+    note: approximate survey footprint; confirm polygon
+  wales:
+    sites_inside: 2781
+    cells_inside: 20789
+    note: Wales bounding box, not land area
+capabilities:
+  bgs_50k:
+    status_code: 200
+    layers:
+    - BGS.detailed.geology
+    - BGS.50k.Bedrock
+    - BGS.50k.Superficial.deposits
+    - BGS.50k.Artificial.ground
+    - BGS.50k.Mass.movement
+    - BGS.50k.Linear.features
+    access_constraints: 'These data are delivered under the terms of the Open Government
+      Licence (http://www.nationalarchives.gov.uk/doc/open-government-licence/), subject
+      to the following acknowledgement accompanying the reproduced BGS materials:
+      Contains British Geological Survey materials copyright UKRI [year]. Contact
+      u'
+    fees: none
+  hires1:
+    status_code: 200
+    layers:
+    - Midlands.HiRes1.Airborne.Magnetic.Radiometric.VLF.Survey.North.Midlands.GB
+    - Midlands.HiRes1.Airborne.Radiometric.URA
+    - Midlands.HiRes1.Airborne.Radiometric.TOT
+    - Midlands.HiRes1.Airborne.Radiometric.THO
+    - Midlands.HiRes1.Airborne.Radiometric.TERN
+    - Midlands.HiRes1.Airborne.Radiometric.POT
+    - Midlands.HiRes1.Airborne.Radiometric.KTh
+    - Midlands.HiRes1.Airborne.Magnetic.TILT
+    - Midlands.HiRes1.Airborne.Magnetic.RTP_1VD
+    - Midlands.HiRes1.Airborne.Magnetic.RTP
+    - Midlands.HiRes1.Airborne.Magnetic.PSGRAV
+    - Midlands.HiRes1.Airborne.Magnetic.HGPSGRAV
+    - Midlands.HiRes1.Airborne.Magnetic.AS
+    access_constraints: 'These data are delivered under the terms of the Open Government
+      Licence (http://www.nationalarchives.gov.uk/doc/open-government-licence/), subject
+      to the following acknowledgement accompanying the reproduced BGS materials:
+      Contains British Geological Survey materials copyright NERC [year]. Contact
+      u'
+    fees: none
+  radon:
+    status_code: 200
+    layers:
+    - Indicative.Atlas.Radon
+    - Radon.1km
+    access_constraints: 'These data are delivered under the terms of the Open Government
+      Licence (http://www.nationalarchives.gov.uk/doc/open-government-licence/), subject
+      to the following acknowledgement accompanying the reproduced BGS materials:
+      Contains British Geological Survey materials copyright NERC [year]. Contact
+      u'
+    fees: none
+  geoidx_minerals:
+    status_code: 200
+    layers:
+    - Polyhalite
+    - Mineral.Occurrences
+    - Building.Stone
+    - Oil.Shale
+    - Bedrock.Sand.and.Gravel
+    - Superficial.Sand.and.Gravel
+    - Deep.Coal
+    - Coal.2m.thick.600.1200m.depth
+    - Shallow.Coal
+    - Base.of.Coal.Measures.contours
+    - Slate.Waste
+    - Slate
+    - Fullers.Earth
+    - Kaolin
+    - Ball.Clay
+    - Evaporites
+    - Salt
+    - Gypsum
+    - Potash
+    - Silica.Sand
+    - Sandstone
+    - Limestone
+    - Igneous.Rock
+    - Fireclay
+    - Peat
+    - Brick.Clay
+    - Chalk
+    - Glacial.Limit
+    - Mineral.Assessment.Area
+    - Metallic.Minerals.Wales
+    - Vein.Minerals
+    - Mineral.Reconnaissance.Programme
+    - Mineral.Exploration.Investment.Grants.Act
+    - Coal.Licence.Area.Points
+    - Coal.Licence.Area
+    - Hydrocarbon.Licence.Area.Points
+    - Hydrocarbon.Licence.Area
+    - Hydrocarbon.Wells
+    - Historic.Building.Stone.Quarries.Wales.Scotland
+    - Historic.Slate.Quarries.Wales
+    - Mines.and.quarries
+    - Opencast.Coal.worked_area.200633568
+    - Mineral.Planning.Permissions.Points
+    - Mineral.Planning.Permissions
+    - Mineral.Planning.Authorities
+    - Regions
+    access_constraints: ''
+    fees: ''
+  geoidx_geophysics:
+    status_code: 200
+    layers:
+    - GeoIndex.Geophysics.theme
+    - Gravity.anomalies.colour.shaded
+    - Gravity.anomalies.grey.shaded
+    - Gravity.anomalies
+    - Magnetic.anomalies.colour.shaded
+    - Magnetic.anomalies.grey.shaded
+    - Magnetic.anomalies
+    - Local.geophysical.survey.points
+    - Local.geophysical.survey.lines
+    - Local.geophysical.surveys
+    - Regional.airborne.magnetic.survey.flight.lines
+    - Regional.airborne.magnetic.surveys
+    - High-resolution.airborne.surveys
+    - Gravity.readings
+    - British.Coal.Seismics
+    - British.Coal.geophysical.logs
+    - UKOGL.Exploration.Seismic.Data
+    access_constraints: 'These data are delivered under the terms of the Open Government
+      Licence (http://www.nationalarchives.gov.uk/doc/open-government-licence/), subject
+      to the following acknowledgement accompanying the reproduced BGS materials:
+      Contains British Geological Survey materials copyright NERC [year]. Contact
+      u'
+    fees: none
+  geoidx_geochemistry:
+    status_code: 200
+    layers:
+    - GeoIndex.Geochemistry.theme
+    - Urban.geochemical.reports
+    - Geochemical.atlas.areas
+    - Borehole.rock
+    - Rock
+    - Panned.drainage.sediment
+    - Stream.water
+    - Stream.sediment
+    - Profile.soil
+    - Top.soil
+    access_constraints: 'These data are delivered under the terms of the Open Government
+      Licence (http://www.nationalarchives.gov.uk/doc/open-government-licence/), subject
+      to the following acknowledgement accompanying the reproduced BGS materials:
+      Contains British Geological Survey materials copyright UKRI [year]. Contact
+      u'
+    fees: none
+  geoidx_boreholes:
+    status_code: 200
+    layers:
+    - GeoIndex.Boreholes.theme
+    - Geochemistry
+    - Aquifer.properties
+    - Well.water.levels
+    - Geophysical.logs
+    - Onshore.hydrocarbon.wells
+    - Samples
+    - Drillcore
+    - Site.investigation.reports
+    - Water.wells
+    - Opencast.coal.prospecting.sites
+    - Borehole.records
+    access_constraints: 'These data are delivered under the terms of the Open Government
+      Licence (http://www.nationalarchives.gov.uk/doc/open-government-licence/), subject
+      to the following acknowledgement accompanying the reproduced BGS materials:
+      Contains British Geological Survey materials copyright NERC [year]. Contact
+      u'
+    fees: none
+  soil_atlas:
+    status_code: 200
+    layers:
+    - Topsoil.Silver
+    - Topsoil.Aluminium
+    - Topsoil.Arsenic
+    - Topsoil.Barium
+    - Topsoil.Bismuth
+    - Topsoil.Bromine
+    - Topsoil.Calcium
+    - Topsoil.Cadmium
+    - Topsoil.Cerium
+    - Topsoil.Chlorine
+    - Topsoil.Cobalt
+    - Topsoil.Chromium
+    - Topsoil.Cesium
+    - Topsoil.Copper
+    - Topsoil.Iron
+    - Topsoil.Gallium
+    - Topsoil.Germanium
+    - Topsoil.Hafnium
+    - Topsoil.Iodine
+    - Topsoil.Potassium
+    - Topsoil.Lanthanum
+    - Topsoil.Magnesium
+    - Topsoil.Manganese
+    - Topsoil.Molybdenum
+    - Topsoil.Sodium
+    - Topsoil.Niobium
+    - Topsoil.Neodymium
+    - Topsoil.Nickel
+    - Topsoil.Phosphorus
+    - Topsoil.Lead
+    - Topsoil.Rubidium
+    - Topsoil.Sulphur
+    - Topsoil.Antimony
+    - Topsoil.Scandium
+    - Topsoil.Selenium
+    - Topsoil.Silicon
+    - Topsoil.Samarium
+    - Topsoil.Tin
+    - Topsoil.Strontium
+    - Topsoil.Tantalum
+    - Topsoil.Thorium
+    - Topsoil.Titanium
+    - Topsoil.Thallium
+    - Topsoil.Uranium
+    - Topsoil.Vanadium
+    - Topsoil.Tungsten
+    - Topsoil.Yttrium
+    - Topsoil.Ytterbium
+    - Topsoil.Zinc
+    - Topsoil.Zirconium
+    access_constraints: 'These data are delivered under the terms of the Open Government
+      Licence (http://www.nationalarchives.gov.uk/doc/open-government-licence/), subject
+      to the following acknowledgement accompanying the reproduced BGS materials:
+      Contains British Geological Survey materials copyright NERC [year]. Contact
+      u'
+    fees: none
+geochem_elements_seen:
+- arsenic
+- barium
+- calcium
+- chromium
+- lanthanum
+- rubidium
+notes:
+- Coverage uses the Wales bounding box for GB-wide services and approximate survey
+  extents for HiRes1 and Anglesey; confirm footprints before citing exact counts.
+- The answer key contains values, not verdicts.

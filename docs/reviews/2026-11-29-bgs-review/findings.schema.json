@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PatrickMockridge/geocymru/reviews/2026-11-29-bgs/findings.schema.json",
+  "title": "BGS dataset review finding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "track",
+    "severity",
+    "category",
+    "title",
+    "dataset_id",
+    "license_verdict",
+    "disposition",
+    "evidence",
+    "observed",
+    "expected",
+    "impact",
+    "recommendation",
+    "effort",
+    "confidence",
+    "needs_human_signoff",
+    "status"
+  ],
+  "properties": {
+    "id": {"type": "string", "pattern": "^REV-[DEFM]-[0-9]{3}$"},
+    "track": {"enum": ["D", "E", "F"]},
+    "severity": {"enum": ["S1", "S2", "S3", "S4"]},
+    "category": {
+      "enum": [
+        "dataset_value",
+        "geospatial_data",
+        "licensing_attribution",
+        "inference_value",
+        "reproducibility",
+        "pipeline_integrity",
+        "data_correctness",
+        "doc_config_drift",
+        "information_display",
+        "cartography",
+        "performance",
+        "agent_access"
+      ]
+    },
+    "title": {"type": "string", "minLength": 5, "maxLength": 120},
+    "dataset_id": {
+      "type": ["string", "null"],
+      "description": "Candidate id, or null for a cross-cutting finding."
+    },
+    "license_verdict": {
+      "enum": [
+        "open",
+        "ogl_view_only",
+        "commercial",
+        "restricted_unclear",
+        "not_applicable"
+      ]
+    },
+    "disposition": {
+      "enum": [
+        "integrate",
+        "pilot",
+        "licence_required",
+        "display_only",
+        "qa_only",
+        "research",
+        "reject",
+        "not_applicable"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "enum": [
+              "file_line",
+              "query",
+              "screenshot",
+              "dom",
+              "task",
+              "command",
+              "measurement",
+              "doc",
+              "service_metadata",
+              "getmap",
+              "coverage",
+              "licence_source",
+              "scratch_page"
+            ]
+          },
+          "ref": {"type": "string"},
+          "command": {"type": "string"},
+          "query": {"type": "string"},
+          "result": {"type": "string"},
+          "task": {"type": "string"},
+          "quote": {"type": "string"},
+          "url": {"type": "string"},
+          "accessed": {"type": "string"},
+          "sha256": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "observed": {"type": "string", "minLength": 5},
+    "expected": {"type": "string", "minLength": 5},
+    "impact": {"type": "string", "minLength": 5},
+    "recommendation": {"type": "string", "minLength": 5},
+    "effort": {"enum": ["S", "M", "L"]},
+    "confidence": {"enum": ["high", "medium", "low"]},
+    "needs_human_signoff": {"type": "boolean"},
+    "human_signoff_reason": {"type": "string"},
+    "related": {"type": "array", "items": {"type": "string"}},
+    "status": {"enum": ["proposed", "verified", "rejected", "merged"]},
+    "previously_audited": {"type": "boolean"},
+    "regression": {"type": "boolean"}
+  }
+}
