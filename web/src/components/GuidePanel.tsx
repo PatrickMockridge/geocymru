@@ -189,6 +189,25 @@ function renderBlock(
       </aside>
     );
   }
+  if (block.kind === 'inference') {
+    return (
+      <aside
+        className="guide-inference"
+        data-guide-inference="true"
+        aria-label={block.label}
+      >
+        <p className="guide-inference-label">{block.label}</p>
+        <dl>
+          <dt>Basis</dt>
+          <dd>{renderSpans(block.basis, guide, states, guides)}</dd>
+          <dt>Confidence</dt>
+          <dd>{renderSpans(block.confidence, guide, states, guides)}</dd>
+          <dt>Caveat</dt>
+          <dd>{renderSpans(block.caveat, guide, states, guides)}</dd>
+        </dl>
+      </aside>
+    );
+  }
   return <p>{renderSpans(block.spans, guide, states, guides)}</p>;
 }
 

@@ -68,6 +68,18 @@ These works anchor more than one theme:
   medieval lead field.
 - **Legal core**: Case of Mines (1568); Royal Mines Acts 1688 and 1693;
   *Attorney-General v Morgan* (1891); Hansard 1889, 1891, 1901.
+- **Kenneth O. Morgan**, *Rebirth of a Nation: Wales 1880–1980* (Oxford
+  University Press / University of Wales Press, 1981), **Gareth Elwyn Jones**,
+  *Modern Wales: A Concise History* (Cambridge University Press, 2nd ed. 1994)
+  and **Leon Gooberman**, *From Depression to Devolution* (University of Wales
+  Press, 2017) — the political economy of coal, deindustrialisation and the
+  service sector.
+- **ONS Census 2021** population and Welsh-language releases; **Welsh
+  Government** regional GVA 1998–2024 and *Cymraeg 2050*; **1921 Census,
+  County of Glamorgan**; **Beatty, Fothergill & Gore**, *The State of the
+  Coalfields 2019*; **Janet Davies**, *The Welsh Language: A History*
+  (University of Wales Press, 2014) — demography, language and the post-coal
+  condition.
 - **RCAHMW/Coflein, Cadw and UNESCO** records; BGS mineral factsheets and
   dossiers; the Dictionary of Welsh Biography and the Oxford Dictionary of
   National Biography.
@@ -97,6 +109,7 @@ These works anchor more than one theme:
 | Iron Age Wales | Lynch, Aldhouse-Green & Davies 2000; Coflein Tre'r Ceiri |
 | Post-Roman Wales | W. Davies 1982; Coflein Dinas Powys |
 | Medieval Wales | R. R. Davies 2000; Lewis 1967; Coflein Cwmystwyth |
+| Deindustrialisation and after | HBCI vol 5; Curtis 2013; ONS Census 2021; Welsh Government regional GVA 2024; Beatty et al. 2019 |
 
 ## Corrections and softened claims
 
@@ -130,6 +143,15 @@ These works anchor more than one theme:
   and the guide keeps the two separate.
 - Post-Roman mining at Dolaucothi is presented as a documentary gap, not as
   evidence of continuity or of cessation.
+- Lead–zinc is described as the reporting spine, not as a quantified
+  over-reporting. The silver shortfall is a modelled inference with a caveat.
+- Wales is not said to have "never" made a service transition; the transition
+  is described as partial, uneven and concentrated in Cardiff and public
+  services.
+- "Catastrophic" is used only as an explicitly labelled GeoCymru reading of the
+  post-coal condition, not as a cited fact.
+- Tower is the last deep mine in the South Wales coalfield; Aberpergwm, a drift
+  mine, continued. The guides keep that distinction.
 
 ## Verification policy
 

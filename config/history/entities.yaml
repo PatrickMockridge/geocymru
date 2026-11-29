@@ -1172,3 +1172,35 @@ entities:
     dates: {start_year: 757, end_year: 796, precision: range, display: "late 8th century"}
     citation_ids: [cite-coflein-offas-dyke-306866, cite-davies-wales-early-middle-ages-1982]
     review_status: draft
+
+  # --- Deindustrialisation and after --------------------------------------
+  - id: "hist:event:coal-closures-1984-2008"
+    kind: event
+    label: Coal closures, 1984-2008
+    description: >
+      The period from the 1984-85 strike to the final closure of Tower
+      Colliery, in which deep coal mining in the South Wales coalfield ended.
+    dates: {start_year: 1984, end_year: 2008, precision: range, display: "1984-2008"}
+    citation_ids: [cite-hbci-vol5-ashworth-1986, cite-curtis-south-wales-miners-2013, cite-hansard-1985-coal-dispute]
+    review_status: draft
+  - id: "hist:place:south-wales-valleys"
+    kind: place
+    label: South Wales Valleys
+    description: >
+      The valley communities of the South Wales coalfield, whose population and
+      employment were built on coal and then reshaped by pit closures,
+      out-migration and commuting.
+    lat: 51.72
+    lon: -3.45
+    citation_ids: [cite-ons-census-2021-wales-population, cite-beatty-fothergill-gore-state-coalfields-2019, cite-wikipedia-south-wales-valleys]
+    review_status: draft
+  - id: "hist:place:cardiff"
+    kind: place
+    label: Cardiff
+    description: >
+      Capital city and the dominant service and public-administration centre in
+      Wales, whose growth sits beside the former coalfield valleys.
+    lat: 51.4816
+    lon: -3.1791
+    citation_ids: [cite-welsh-government-regional-gva-2024, cite-wikipedia-economy-of-wales]
+    review_status: draft

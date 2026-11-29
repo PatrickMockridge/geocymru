@@ -128,6 +128,37 @@ def test_parse_body_blocks_and_links() -> None:
     assert links[0]["id"] == "gold"
 
 
+def test_parse_inference_block_and_links() -> None:
+    blocks = parse_body(
+        "!> **Basis:** [Hansard](cite:cite-a) records five royalties.\n"
+        "!> **Confidence:** Medium — direction supported, magnitude modelled.\n"
+        "!> **Caveat:** No independent output audit."
+    )
+    assert [block["kind"] for block in blocks] == ["inference"]
+    block = blocks[0]
+    assert block["label"] == "GeoCymru inference"
+    assert block["basis"][0]["kind"] == "link"
+    assert block["confidence"][0]["kind"] == "text"
+    links = list(iter_links(blocks))
+    assert links[0]["kind"] == "citation"
+    assert links[0]["id"] == "cite-a"
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "!> **Basis:** A\n!> **Confidence:** B",
+        "!> **Basis:** A\n!> **Basis:** B\n!> **Caveat:** C",
+        "!> **Caveat:** C\n!> **Basis:** A\n!> **Confidence:** B",
+        "!> **Basis:** A\n> **Confidence:** B\n!> **Caveat:** C",
+        "!> **Basis:** A\n!> **Confidence:** B\n!> **Unknown:** C",
+    ],
+)
+def test_parse_inference_block_rejects_bad_shape(body: str) -> None:
+    with pytest.raises(GuideParseError):
+        parse_body(body)
+
+
 def test_parse_targets() -> None:
     assert parse_target("state:gold")["kind"] == "state"
     assert parse_target("theme:welsh-gold?stop=4")["stop"] == 4

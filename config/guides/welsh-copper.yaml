@@ -7,7 +7,7 @@ summary: >
   Welsh copper runs from the Bronze Age workings of the Great Orme to the
   Georgian boom at Parys Mountain and the smelting district that made Swansea
   the centre of the world copper trade. This guide follows the mines, the
-  people and the metal’s industrial afterlife.
+  people and the metal's industrial afterlife.
 theme: great-orme
 subject: Copper
 region: Wales
@@ -43,6 +43,7 @@ states:
       commodities: [CU]
       districts: [great_orme]
     layers: [sites, bedrock, faults, hillshade, gcr, heritage]
+    terrain3d: true
     focus: {kind: site, id: wls:great-orme-copper-mines-6912e8}
   parys:
     label: Parys Mountain
@@ -52,6 +53,23 @@ states:
       districts: [anglesey]
     layers: [sites, bedrock, faults, hillshade, gcr, heritage]
     focus: {kind: site, id: wls:parys-mountain-393517}
+  parys-structure:
+    label: The structural setting at Parys Mountain
+    view: {z: 12.5, lat: 53.3855, lon: -4.3471}
+    filters:
+      commodities: [CU]
+      districts: [anglesey]
+    layers: [sites, mine_structure, bedrock, faults, hillshade]
+    focus: {kind: site, id: wls:parys-mountain-393517}
+  parys-silver:
+    label: The Parys silver reporting unit
+    view: {z: 11.5, lat: 53.3855, lon: -4.3471}
+    filters:
+      commodities: [CU, AG]
+      districts: [anglesey]
+    layers: [sites, bedrock, districts, hillshade]
+    precious: unit:parys
+    focus: {kind: unit, id: unit:parys}
   parys-trends:
     label: Copper trends at Parys Mountain
     view: {z: 12.5, lat: 53.3855, lon: -4.3471}
@@ -75,6 +93,7 @@ states:
       commodities: [CU]
       districts: [south_wales_coalfield]
     layers: [sites, bedrock, faults, hillshade, districts]
+    terrain3d: true
     focus: {kind: stop, id: swansea-smelting, stop: 0}
   hafod:
     label: Hafod Copperworks
@@ -111,14 +130,14 @@ states:
 
 sections:
   - id: overview
-    title: Copper in Wales
+    title: A sequence of energy regimes
     state: wales-copper
     citation_ids:
       - cite-gcr-v36-wales
       - cite-harris-copper-king-1964
       - cite-great-orme-antiquity
     body: |
-      Copper is one of Wales’s oldest and most widely distributed mineral
+      Copper is one of Wales's oldest and most widely distributed mineral
       stories. The map filters the open register to sites with a recorded
       copper commodity; it is a register of documented mines, workings and
       quarries, not a statement that every copper occurrence was worked.
@@ -127,9 +146,16 @@ sections:
       Georgian copper boom at [Parys Mountain](state:parys), and the smelting
       district at [Swansea](state:swansea) that drew ore from across the world.
       They belong to different periods and different economies, but they share
-      a metal that was traded far beyond Wales. The geological setting is
-      summarised in the [GCR volume for England and Wales](cite:cite-gcr-v36-wales);
-      the historical synthesis is in [Harris’s study of Thomas Williams](cite:cite-harris-copper-king-1964).
+      a metal that was traded far beyond Wales.
+
+      The through-line is energy and transport. Bronze Age miners worked by hand
+      and fire. Georgian Parys shipped ore to coal-fired smelters. Swansea built
+      a global cluster on coal, water and ore-blending skill. Each regime had a
+      different geography.
+
+      The geological setting is summarised in the [GCR volume for England and
+      Wales](cite:cite-gcr-v36-wales); the historical synthesis is in [Harris's
+      study of Thomas Williams](cite:cite-harris-copper-king-1964).
   - id: great-orme
     title: "Great Orme: the Bronze Age mine"
     state: great-orme
@@ -145,11 +171,12 @@ sections:
       distinct from the later nineteenth-century mine and visitor mine.
 
       Williams and Le Carlier de Veslud argue for major production and European
-      trade in that period; Williams’s later monograph develops the mine and its
+      trade in that period; Williams's later monograph develops the mine and its
       continental connections. The mine is a place in the history graph as well
       as a site record: open the [Great Orme theme](theme:great-orme?stop=0) for
       the narrative stops, or the [site record](state:great-orme) for the map
-      pin.
+      pin. The terrain state tilts the headland so the workings can be read in
+      their coastal setting.
 
       > The earlier dating of the workings is less secure than the
       > 1600–1400 BC production peak. Treat the date range as the best-supported
@@ -170,12 +197,19 @@ sections:
 
       The [Coflein record](cite:cite-coflein-parys) anchors the discovery and the
       site; the [GCR chapter](cite:cite-gcr-parys) describes the mineralisation.
-      The map’s [copper trends](state:parys-trends) layer shows interpreted
+      The map's [copper trends](state:parys-trends) layer shows interpreted
       alignments, not surveyed workings, so read it as a structural aid rather
       than a mine plan.
 
-      > Parys is a mine and a landscape, not a single shaft. The site records
-      > around Amlwch include separate workings and engine sites.
+      The [silver unit](state:parys-silver) adds a separate ledger. Parys was a
+      copper mine, but its ore carried silver, and the silver was not recorded
+      as a primary product. The model estimates a median of about 2 million
+      ounces from a recorded total of zero. That is a screening estimate, not a
+      reserve and not a recovered total.
+
+      !> **Basis:** Model — the Parys silver unit records 0 oz and models a p50 near 2,001,592 oz from grade-based assumptions.
+      !> **Confidence:** Medium — the geological case is plausible; the number is modelled.
+      !> **Caveat:** This is not a reserve/resource estimate and not evidence that 2 million ounces were recovered.
   - id: copper-king
     title: Thomas Williams, the Copper King
     state: copper-king
@@ -189,11 +223,14 @@ sections:
       figure in the British copper trade. Contemporaries called him the Copper
       King.
 
-      Williams’s career connected the Anglesey mines to Liverpool, Swansea and a
+      Williams's career connected the Anglesey mines to Liverpool, Swansea and a
       wider Atlantic economy. The [Dictionary of Welsh Biography](cite:cite-dwb-thomas-williams)
-      gives the biographical outline; Harris’s biography is the detailed study.
+      gives the biographical outline; Harris's biography is the detailed study.
       Open the [Copper King theme stop](theme:conder-tokens?stop=1) for the
-      history graph’s account.
+      history graph's account.
+
+      The [Anglesey guide](guide:anglesey?section=copper-king) takes the island
+      perspective; this guide keeps the wider copper sequence in view.
   - id: tokens
     title: Copper tokens and the Conder craze
     state: parys
@@ -206,15 +243,15 @@ sections:
       everyday trade. From 1787 the Parys Mine Company issued its own copper
       tokens, including the hooded-Druid penny, to pay workers and circulate its
       copper. Other merchants, mines and towns followed, and the private token
-      series became known as Conder tokens after James Conder’s 1798 catalogue.
+      series became known as Conder tokens after James Conder's 1798 catalogue.
 
-      The tokens are a monetary story as well as a copper one. Boulton’s 1797
+      The tokens are a monetary story as well as a copper one. Boulton's 1797
       regal copper coinage and the eventual suppression of private tokens ended
       the craze. The [Conder token theme](theme:conder-tokens?stop=4) follows
       the sequence from the Great Lode to the wider craze.
 
       > Sources differ on whether the first Parys tokens were struck at the
-      > company’s own mint or at Matthew Boulton’s Soho Mint. The graph records
+      > company's own mint or at Matthew Boulton's Soho Mint. The graph records
       > Birmingham rather than asserting one workshop.
   - id: swansea
     title: Swansea Copperopolis
@@ -230,18 +267,27 @@ sections:
       skill gave Swansea its advantage, and the town became known as
       Copperopolis.
 
+      The mechanism is worth spelling out. Copper ore is bulky, but smelting
+      needs coal and water. South Wales had coal; the valley had a navigable
+      route to the sea; and generations of workers had learned how to blend ores
+      from different sources. The cluster could undercut rival districts.
+
       Hafod Copperworks was established by Vivian & Sons in 1808–09; Morfa began
       as a rolling mill in 1828 and added smelting in the 1830s. The two works
       amalgamated in 1924 and closed in 1980. Swansea smelted ore from Cornwall,
       Anglesey, North America, Cuba, Australia and South America, while coal
-      came from inland Welsh collieries. The [coal guide](guide:welsh-coal?section=coalfield)
+      came from inland Welsh collieries. The [coal guide](guide:welsh-coal?section=fuel)
       follows that fuel supply.
 
       The smelting works are documented history places, not mine-site pins. The
-      map’s copper layer shows mines and workings; open the
+      map's copper layer shows mines and workings; open the
       [Copperopolis theme stop](theme:swansea-smelting?stop=0), the
       [Hafod Copperworks state](state:hafod) or the
       [global ore trade state](state:copper-trade) for the works themselves.
+
+      !> **Basis:** Cited record — Evans and Miskell explain the lower Swansea Valley's coal, water, ore-blending and skill advantages.
+      !> **Confidence:** High — the combination is well documented.
+      !> **Caveat:** No single cause explains Swansea's dominance; the cluster was a historical conjunction.
   - id: legacy
     title: Pollution, regeneration and legacy
     state: copper-legacy
@@ -260,7 +306,7 @@ sections:
       environmental story links the historic works to modern remediation and to
       the wider mine-water legacy of Welsh mining. Open the
       [legacy theme stop](theme:swansea-smelting?stop=4) for the history
-      graph’s account.
+      graph's account.
 
       > The map does not publish a contamination layer or a health risk map.
       > The history theme is a narrative of documented change, not an
@@ -281,7 +327,10 @@ sections:
 
       The [Copa Hill theme stop](theme:great-orme?stop=2) gives the narrative;
       the [site record](state:copa-hill) places it in the mid-Wales landscape.
-      The GCR volume sets out the regional mineralisation.
+      The GCR volume sets out the regional mineralisation. The [Neolithic
+      guide](guide:neolithic?section=after-the-neolithic) and the [pre-Roman
+      guide](guide:pre-roman?section=iron-and-fuel) explain the earlier stone
+      and iron worlds.
 
       > A small prehistoric working is not a proto-industrial mine. The evidence
       > supports copper activity; it does not support a production estimate.
@@ -308,3 +357,8 @@ sections:
 
       > Use the site panel and its sources before treating a pin as a mine.
       > Commodity, site type, source count and confidence are separate fields.
+
+      The [Early Industrial guide](guide:early-industrial?section=swansea)
+      explains why Swansea became the smelting centre; the [Welsh Gold
+      guide](guide:welsh-gold?section=law) follows the precious-metal legal
+      story.

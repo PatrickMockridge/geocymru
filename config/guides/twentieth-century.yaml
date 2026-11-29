@@ -70,6 +70,14 @@ states:
       districts: [south_wales_coalfield, pembrokeshire_anthracite, south_wales_limestone, unassigned]
     layers: [sites, districts, hillshade]
     focus: {kind: stop, id: coal, stop: 3}
+  deindustrial-wales:
+    label: The post-coal coalfield
+    view: {z: 8.0, lat: 51.72, lon: -3.45}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield, pembrokeshire_anthracite, north_east_wales, unassigned]
+    layers: [sites, districts, hillshade]
+    terrain3d: true
   tower:
     label: Tower Colliery
     view: {z: 13.2, lat: 51.727, lon: -3.555}
@@ -77,6 +85,14 @@ states:
       commodities: [COAL]
       districts: [south_wales_coalfield]
     layers: [sites, heritage, hillshade]
+    focus: {kind: site, id: wls:tower-colliery-f19932}
+  tower-structure:
+    label: The structural setting at Tower
+    view: {z: 12.5, lat: 51.727, lon: -3.555}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield]
+    layers: [sites, heritage, mine_structure, hillshade]
     focus: {kind: site, id: wls:tower-colliery-f19932}
   big-pit:
     label: Big Pit
@@ -95,7 +111,7 @@ states:
 
 sections:
   - id: overview
-    title: A century of coal and community
+    title: The century of the coal consensus
     state: twentieth-century
     citation_ids:
       - cite-hbci-vol4-supple-1987
@@ -103,13 +119,22 @@ sections:
       - cite-curtis-south-wales-miners-2013
     body: |
       The twentieth century took Welsh coal from private ownership to
-      nationalisation and then to closure. It also produced the country’s worst
-      mining disasters, its most bitter industrial disputes and the last deep
-      coal mine in Wales.
+      nationalisation and then to closure. It also produced the country's worst
+      mining disasters, its most bitter industrial disputes and the end of deep
+      coal mining in the South Wales coalfield.
+
+      The century has a shape: a peak, a long interwar contraction, a postwar
+      settlement, and then a rapid unravelling after 1980. The middle decades
+      created a coal consensus — nationalised, mechanised and politically
+      powerful — but the consensus did not survive the economics of the 1980s.
 
       The [twentieth-century state](state:twentieth-century) filters the
       register to coal and slate. The history stops carry the events and
       organisations; the site pins carry the recorded collieries and quarries.
+
+      !> **Basis:** Cited record — HBCI and Curtis document the peak, nationalisation and closure sequence.
+      !> **Confidence:** High — the chronology is well established.
+      !> **Caveat:** "Consensus" is an interpretation of the politics, not a formal agreement.
   - id: nationalisation
     title: Nationalisation
     state: twentieth-century
@@ -122,6 +147,10 @@ sections:
       Coal Board. Nationalisation reorganised an industry that had been
       privately owned and unevenly mechanised, and it changed the scale at which
       investment and closure decisions were made.
+
+      For a time the new settlement delivered investment, safer mines and a
+      national wage structure. It also concentrated decisions in London and
+      Cardiff, which mattered when the closure programme began.
 
       The history graph records the National Coal Board as an organisation. The
       map does not show ownership boundaries; it shows recorded sites.
@@ -142,6 +171,11 @@ sections:
       Wales coalfield, not the South Wales field. The [Senghenydd
       state](state:senghenydd) and the [Gresford state](state:gresford) open the
       two site records.
+
+      The full chronologies belong to the [Welsh Coal
+      guide](guide:welsh-coal?section=disasters) and the [North East Wales
+      guide](guide:north-east-wales?section=gresford). This guide treats them as
+      safety and class turning points, not as local histories repeated.
   - id: aberfan
     title: Aberfan
     state: aberfan
@@ -151,18 +185,20 @@ sections:
       - cite-gov-wales-coal-tips
       - cite-law-commission-coal-tips-2022
     body: |
-      On 21 October 1966 a coal waste tip above Aberfan collapsed, killing 144
-      people including 116 children. The Tribunal of Inquiry blamed the National
-      Coal Board. The disaster changed how coal waste and tip safety were
-      regulated.
+      Aberfan is the point at which the coal consensus lost its moral authority.
+      The collapse of a waste tip above the village in October 1966 killed 144
+      people, 116 of them children. The Tribunal of Inquiry's findings were
+      damning, and the regulatory consequence reached far beyond one village.
 
-      GeoCymru does not publish coal-tip geometry or attributes. Aberfan is an
-      event and a place in the history graph, not a site record or a tip
-      feature. The [Aberfan state](state:aberfan) opens the history stop; the
-      official GOV.WALES viewer is the place to look for tip records.
+      The political lesson was not simply that a tip failed. It was that a
+      nationalised industry, created to make mining safer and more rational,
+      could still tolerate a known hazard. That is why Aberfan sits in this
+      guide as a turning point rather than a local tragedy alone.
 
-      > The absence of a tip layer is deliberate. It is a licence and safety
-      > constraint, not a judgement that the tips are unimportant.
+      The full chronology is in the [Welsh Coal
+      guide](guide:welsh-coal?section=aberfan). This guide keeps the regulatory
+      and political angle; the [Aberfan state](state:aberfan) opens the history
+      stop and the official GOV.WALES viewer remains the place for tip records.
   - id: slate-lockout
     title: The Penrhyn lockout
     state: penrhyn-lockout
@@ -172,8 +208,12 @@ sections:
       - cite-coflein-penrhyn
     body: |
       The Penrhyn quarry lockout of 1900–03 was one of the longest industrial
-      disputes in Welsh history. Quarrymen resisted the management’s attempt to
+      disputes in Welsh history. Quarrymen resisted the management's attempt to
       impose new terms, and the dispute divided the quarry communities.
+
+      The lockout is a parallel to the coal disputes, not a footnote. It shows
+      that labour conflict was not confined to coal, and that quarry communities
+      had their own traditions of organisation and resistance.
 
       The [Penrhyn lockout state](state:penrhyn-lockout) opens the slate history
       stop. The [Welsh Slate guide](guide:welsh-slate?section=communities)
@@ -187,14 +227,20 @@ sections:
       - cite-francis-history-on-our-side-2009
       - cite-num-wikipedia
     body: |
-      The 1984–85 miners’ strike was a national NUM dispute over colliery
-      closures. South Wales was a strong centre of support, and the dispute
-      reshaped coalfield communities.
+      The 1984–85 dispute was the last national confrontation over coal, and it
+      ended the postwar consensus rather than restoring it. South Wales was a
+      strong centre of support, but the strike did not stop the closure
+      programme.
 
-      The strike was not a single event with one local meaning: support,
-      policing, media coverage and community experience varied. The [strike
-      state](state:strike) shows the coalfield context, and the [Welsh Coal
-      guide](guide:welsh-coal?section=strike) follows the national dispute.
+      The political significance is the point here. The dispute tested whether a
+      nationalised industry could defend its communities against a government
+      closure programme. It could not. The [strike state](state:strike) shows
+      the coalfield context; the [Welsh Coal
+      guide](guide:welsh-coal?section=strike) carries the full chronology.
+
+      !> **Basis:** Cited record — HBCI vol 5, Curtis and Hansard document the dispute and the subsequent closure programme.
+      !> **Confidence:** Medium — the political sequence is clear; a counterfactual is not testable.
+      !> **Caveat:** The dispute did not produce the closures, but it also did not prevent them.
   - id: tower
     title: Tower Colliery
     state: tower
@@ -202,15 +248,46 @@ sections:
       - cite-tower-wikipedia
       - cite-hbci-vol5-ashworth-1986
       - cite-curtis-south-wales-miners-2013
+      - cite-wikipedia-aberpergwm
     body: |
-      Tower Colliery closed in April 1994. A workforce buyout reopened it in
-      January 1995, and it closed finally in January 2008. Tower was the last
-      deep coal mine in Wales and a symbol of worker-owned industry.
+      Tower's buyout was a political experiment as much as a business rescue.
+      The workforce used redundancy money to buy the pit and ran it for more
+      than a decade. For its supporters it proved that miners could manage what
+      the state and the market had written off.
 
-      The deep mine is a separate site from the Tower opencast workings in the
-      register. The buyout chronology rests on contemporary reporting; no
-      independent monograph was located. The [Tower state](state:tower) opens
-      the site record.
+      The experiment ended, but it left a potent symbol. The [Tower
+      state](state:tower) opens the site record; the [structure
+      state](state:tower-structure) adds the modern structural interpretation.
+      The full closure chronology is in the [Welsh Coal
+      guide](guide:welsh-coal?section=tower).
+  - id: deindustrialisation
+    title: Deindustrialisation and after
+    state: deindustrial-wales
+    citation_ids:
+      - cite-hbci-vol5-ashworth-1986
+      - cite-curtis-south-wales-miners-2013
+      - cite-ons-census-2021-wales-population
+      - cite-welsh-government-regional-gva-2024
+      - cite-beatty-fothergill-gore-state-coalfields-2019
+    body: |
+      The post-coal settlement is a political economy, not a clean handover. The
+      closures removed a wage economy that had sustained a dense network of
+      towns, chapels, unions and co-operatives. What replaced it was not a
+      like-for-like local economy.
+
+      Public services, commuting and lower-paid service work absorbed part of the
+      loss. Cardiff and Newport grew as service and administrative centres. But
+      the valleys did not receive a replacement of the same scale in the same
+      places, and the gap is visible in the coalfield studies.
+
+      The [post-coal state](state:deindustrial-wales) sets the former coalfield
+      against the terrain. It is a landscape view, not a demographic one. The
+      [Welsh Coal guide](guide:welsh-coal?section=deindustrialisation) carries
+      the population and employment detail.
+
+      !> **Basis:** Cited record — census, GVA and coalfield studies show a partial, spatially uneven replacement of the coal economy.
+      !> **Confidence:** Medium — the data support the direction; the causal interpretation is contested.
+      !> **Caveat:** A Cardiff service job is not a valleys transition; regional figures conceal local outcomes.
   - id: legacy
     title: Legacy
     state: twentieth-record
@@ -236,10 +313,10 @@ sections:
       - cite-curtis-south-wales-miners-2013
       - cite-aberfan-tribunal-1967
     body: |
-      The register is a mining and quarrying register, not a colliery census.
-      Many coal sites are recorded from a single source, and the map’s
-      confidence and source-count fields should be read before treating a pin as
-      a complete record.
+      The coal layer is not a colliery census. Most coal pins rest on one
+      source; use the confidence and source-count fields before treating a pin
+      as a complete record. The history graph adds documented collieries and
+      district context, not a full inventory.
 
       Senghenydd and Big Pit fall in the Wales-wide `unassigned` district, so
       their states pair it with a coal filter. Gresford is in the north-east
@@ -251,5 +328,6 @@ sections:
       > `unassigned` is not a region. It is a residual bucket; pair it with a
       > commodity filter or keep it out of the state.
 
-      Return to the [twentieth-century overview](state:twentieth-century) or
-      return to the [early industrial guide](guide:early-industrial?section=overview).
+      The [Welsh Coal guide](guide:welsh-coal?section=deindustrialisation)
+      carries the full deindustrialisation story; the [Welsh Valleys
+      guide](guide:welsh-valleys?section=after) follows its community geography.

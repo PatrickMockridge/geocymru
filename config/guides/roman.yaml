@@ -43,6 +43,14 @@ states:
       districts: [dolaucothi]
     layers: [sites, heritage, hillshade]
     focus: {kind: site, id: wls:dolaucothi-ogofau-9a9461}
+  dolaucothi-structure:
+    label: The structural setting at Dolaucothi
+    view: {z: 13.0, lat: 52.043, lon: -3.949}
+    filters:
+      commodities: [AU]
+      districts: [dolaucothi]
+    layers: [sites, bedrock, heritage, mine_structure, hillshade]
+    focus: {kind: site, id: wls:dolaucothi-74a4a6}
   water-power:
     label: Roman water power at Dolaucothi
     view: {z: 13.5, lat: 52.043, lon: -3.949}
@@ -50,6 +58,7 @@ states:
       commodities: [AU]
       districts: [dolaucothi]
     layers: [sites, heritage, hillshade, wfd_rivers]
+    terrain3d: true
     focus: {kind: stop, id: roman-mining, stop: 1}
   pumsaint:
     label: Pumsaint and Luentinum
@@ -69,7 +78,7 @@ states:
 
 sections:
   - id: overview
-    title: Rome in Wales
+    title: A mine that needed a water utility
     state: roman-wales
     citation_ids:
       - cite-davies-history-wales-2007
@@ -82,9 +91,17 @@ sections:
       richer than the prehistoric one.
 
       The best-known Roman mining site in Wales is Dolaucothi, where gold was
-      worked on a scale that required engineered water supply. The [Roman Wales
-      state](state:roman-wales) shows the geological frame rather than a set of
-      modern mine pins.
+      worked on a scale that required an engineered water supply. That is the
+      striking fact: the mine is not just a hole in a hillside. It is a system
+      of leats, reservoirs, channels and working faces laid out to move water
+      and rock.
+
+      The [Roman Wales state](state:roman-wales) shows the geological frame
+      rather than a set of modern mine pins.
+
+      !> **Basis:** Cited record — Burnham and the GCR account describe leats, reservoirs and hushing at Dolaucothi; the scale implies organisation beyond a single family working.
+      !> **Confidence:** High — the engineering is documented; the exact labour regime is not.
+      !> **Caveat:** "Imperial logistics" is an interpretation of the evidence, not a surviving Roman management plan.
   - id: conquest
     title: Conquest and the army
     state: roman-wales
@@ -101,6 +118,12 @@ sections:
       could survey, engineer and manage resources. The [Pumsaint
       state](state:pumsaint) opens the history stop for the fort and its
       relationship to the mine.
+
+      The proximity of fort and mine is suggestive, but it does not prove that
+      soldiers stood at the washing tables. It shows that the Roman state had a
+      presence capable of protecting, controlling or taxing the workings. The
+      [pre-Roman guide](guide:pre-roman?section=reading) explains the world Rome
+      entered.
   - id: dolaucothi
     title: Dolaucothi
     state: dolaucothi
@@ -113,10 +136,14 @@ sections:
       open-cast and underground evidence, and the site has been the subject of
       survey and excavation over many years.
 
-      The register’s Dolaucothi records are not Roman records. They are the
+      The register's Dolaucothi records are not Roman records. They are the
       later mine sites published in the modern register, and the [Dolaucothi
       state](state:dolaucothi) opens one of them. The Roman evidence is held in
       the history stop and the cited archaeological reports.
+
+      The [structure state](state:dolaucothi-structure) adds the modern
+      structural interpretation. It is useful for seeing the trend of the
+      workings, but it is not a Roman survey.
   - id: water-power
     title: Water power and hushing
     state: water-power
@@ -129,9 +156,19 @@ sections:
       reservoirs supplied water for washing ore and for hushing, the technique
       of using a controlled flood to strip soil and expose rock.
 
-      The [water-power state](state:water-power) shows the site and its rivers.
-      The map does not reconstruct the Roman leat network, and the guide does
-      not present the modern watercourses as Roman engineering.
+      Water did several jobs at once: it revealed the ore, washed the crushed
+      rock and carried away waste. That is why the leats are among the most
+      important surviving features. They show a planned system, not an
+      opportunistic scramble.
+
+      The [water-power state](state:water-power) shows the site and its rivers
+      with the terrain tilted. The map does not reconstruct the Roman leat
+      network, and the guide does not present the modern watercourses as Roman
+      engineering.
+
+      !> **Basis:** Register — the modern structural and terrain layers describe the present landscape; the Roman leat network is known from archaeology.
+      !> **Confidence:** Low — the modern structure is not a Roman engineering model.
+      !> **Caveat:** Do not read the modern trend or the modern stream as the Roman water system.
   - id: pumsaint
     title: Pumsaint and Luentinum
     state: pumsaint
@@ -149,6 +186,9 @@ sections:
       does not support a simple story in which soldiers mined every ounce of
       gold themselves. The [Pumsaint state](state:pumsaint) opens the history
       stop.
+
+      The wider point is that Rome's mining economy was a system of roads,
+      forts, supply and law. The mine was one node in that system.
   - id: legacy
     title: The Roman legacy
     state: roman-record
@@ -164,7 +204,8 @@ sections:
 
       The [Welsh Gold guide](guide:welsh-gold?section=dolaucothi) follows the
       later history of Dolaucothi and the Dolgellau gold belt. The Roman guide
-      stops at the end of the Roman period.
+      stops at the end of the Roman period, when the evidence changes from
+      engineering and administration to silence and inference.
   - id: reading
     title: Reading the Roman map
     state: roman-record
@@ -173,16 +214,16 @@ sections:
       - cite-coflein-dolaucothi-mine
       - cite-gcr-dolaucothi
     body: |
-      The register’s Dolaucothi pins are modern site records, not Roman
+      The register's Dolaucothi pins are modern site records, not Roman
       features. The guide uses them as location anchors and keeps the Roman
       claims in the history stop and the archaeological sources.
 
       The geology is the BGS 1:625,000 regional map. It is not a site-scale
       survey of the Roman workings. No production estimate for Roman gold is
-      offered here.
+      offered here, because no Roman production account survives.
 
       > A modern site record at a Roman mine is a location, not a date. Read the
       > history stop before treating the pin as Roman.
 
-      Return to the [Roman overview](state:roman-wales) or continue to the
-      [post-Roman guide](guide:post-roman?section=dolaucothi-gap).
+      The [post-Roman guide](guide:post-roman?section=dolaucothi-gap) continues
+      the story where the documentary record thins.

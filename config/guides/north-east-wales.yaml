@@ -44,7 +44,26 @@ states:
       commodities: [PB, ZN]
       districts: [halkyn_minera]
     layers: [sites, bedrock, faults, heritage, hillshade]
+    terrain3d: true
     focus: {kind: stop, id: halkyn-minera, stop: 0}
+  halkyn-structure:
+    label: The structural setting at Halkyn
+    view: {z: 11.0, lat: 53.22, lon: -3.19}
+    filters:
+      commodities: [PB, ZN]
+      districts: [halkyn_minera]
+    layers: [sites, bedrock, heritage, mine_structure, hillshade]
+    focus: {kind: stop, id: halkyn-minera, stop: 0}
+  halkyn-silver:
+    label: The north-east Wales silver unit
+    view: {z: 10.0, lat: 53.2, lon: -3.2}
+    filters:
+      commodities: [PB, ZN, AG]
+      districts: [halkyn_minera]
+    layers: [sites, bedrock, districts, hillshade]
+    synthesis: silver
+    precious: unit:ne-wales
+    focus: {kind: unit, id: unit:ne-wales}
   minera:
     label: Minera Lead Mines
     view: {z: 12.5, lat: 53.05, lon: -3.08}
@@ -80,7 +99,7 @@ states:
 
 sections:
   - id: overview
-    title: Two mineral economies
+    title: Two geologies, two economies
     state: north-east-wales
     citation_ids:
       - cite-smith-north-wales-lead-zinc-1921
@@ -90,18 +109,27 @@ sections:
     body: |
       North-east Wales has two distinct mineral economies. Halkyn Mountain and
       Minera form a lead–zinc orefield in Carboniferous limestone, while a
-      separate coalfield around Wrexham and Gresford supplied coal. The map’s
+      separate coalfield around Wrexham and Gresford supplied coal. The map's
       districts are interpretive and overlap: the specific Halkyn–Minera
       orefield is nested inside a broader North-East Wales metal-mine area, and
       neither is a statutory boundary.
 
-      Smith’s study is the regional lead–zinc authority, the GCR chapter sets
+      The two economies are stacked on the same borderland but they are not the
+      same story. The lead–zinc field was a long-lived metal district with
+      silver as a by-product. The coalfield was a smaller coal field whose
+      Gresford disaster made it nationally known.
+
+      Smith's study is the regional lead–zinc authority, the GCR chapter sets
       out the mineralisation, and the coal-industry synthesis supplies the coal
       context. Open the [north-east Wales state](state:north-east-wales) or the
       [recorded sites state](state:north-east-recorded). The
       [Anglesey guide](guide:anglesey?section=overview) offers a copper
       comparison, and the [Valleys guide](guide:welsh-valleys?section=coalfield)
       follows the South Wales coalfield.
+
+      !> **Basis:** Register — the Halkyn–Minera and North-East Wales district layers overlap; neither is a statutory boundary.
+      !> **Confidence:** High — the district geometry is documented.
+      !> **Caveat:** A pin inside both districts is not thereby a lead, zinc, silver or coal mine.
   - id: halkyn
     title: Halkyn Mountain
     state: halkyn
@@ -119,7 +147,9 @@ sections:
       Open the [Halkyn state](state:halkyn) or the
       [Halkyn theme stop](theme:halkyn-minera?stop=0). The
       [Coflein record](cite:cite-coflein-halkyn-33941) anchors the district, and
-      the [Milwr state](state:milwr) follows its drainage.
+      the [Milwr state](state:milwr) follows its drainage. The
+      [structure state](state:halkyn-structure) adds the modern structural
+      interpretation of the orefield.
   - id: minera
     title: Minera Lead Mines
     state: minera
@@ -145,9 +175,14 @@ sections:
       - cite-gcr-halkyn
     body: |
       The Milwr drainage system served the Halkyn mines, carrying water from the
-      orefield to the Dee estuary. It is one of the district’s defining
+      orefield to the Dee estuary. It is one of the district's defining
       engineering features, and mine drainage is both a historical
       infrastructure story and a modern environmental legacy.
+
+      The drainage system is the lead-zinc equivalent of the Dolaucothi leats: a
+      water solution to a mining problem. It also shows why the orefield could
+      be worked deeply, and why the environmental consequences outlasted the
+      mines.
 
       Open the [Milwr state](state:milwr) or the
       [Milwr theme stop](theme:halkyn-minera?stop=2). The map has no
@@ -163,7 +198,7 @@ sections:
     body: |
       The north-east Wales coalfield is a separate field from the South Wales
       coalfield. The open register records collieries at Bersham and Plas Power,
-      and Gresford is the district’s best-known coal site. The coal-industry
+      and Gresford is the district's best-known coal site. The coal-industry
       synthesis places the field in the national industry; the register records
       the individual collieries rather than the sources establishing every
       detail of each one.
@@ -187,10 +222,39 @@ sections:
       colliery; the encyclopaedic account is supporting only. Gresford is a coal
       disaster in the north-east Wales field, not a South Wales colliery.
 
+      The inquiry exposed failures of ventilation, management and inspection,
+      and it became a landmark in Welsh mining safety. It is also a reminder
+      that the coal story was not confined to the South Wales valleys.
+
       Open the [Gresford state](state:gresford) or the
       [Senghenydd and Gresford theme stop](theme:coal?stop=2). The
       [Welsh Coal guide](guide:welsh-coal?section=disasters) compares the two
       disasters.
+
+      !> **Basis:** Cited record — the 1937 inquiry documents the explosion and its causes; the Coflein record anchors the site.
+      !> **Confidence:** High — the disaster and its regulatory significance are well documented.
+      !> **Caveat:** Gresford is not a South Wales coalfield site, and its geology and management context differ from Senghenydd.
+  - id: silver
+    title: The silver that was not counted
+    state: halkyn-silver
+    citation_ids:
+      - cite-smith-north-wales-lead-zinc-1921
+      - cite-ridgway-silver-1983
+      - cite-burt-mineral-statistics-1983
+    body: |
+      The Halkyn–Minera ore was lead–zinc, with silver as a by-product. The
+      district's silver is therefore exactly the kind of production that a
+      lead-zinc reporting system can miss: the lead and zinc were weighed and
+      sold, while the silver was a grade-dependent extra.
+
+      The [north-east Wales silver unit](state:halkyn-silver) records no primary
+      silver output and models a median of about 8.25 million ounces from grade
+      assumptions. That is a screening estimate, not a reserve and not a
+      recovered total.
+
+      !> **Basis:** Model — the north-east Wales silver unit has no recorded primary silver and a grade-based p50 near 8,253,717 oz.
+      !> **Confidence:** Low-medium — the geological case is plausible; the number is modelled.
+      !> **Caveat:** The p50 is not a recovery total, a reserve or a resource; it is a screening output.
   - id: reading
     title: Reading the North East Wales map
     state: north-east-recorded
@@ -212,8 +276,13 @@ sections:
       [recorded sites state](state:north-east-recorded) or return to the
       [regional state](state:north-east-wales). The
       [Anglesey reading section](guide:anglesey?section=reading) and the
-      [coal guide’s reading section](guide:welsh-coal?section=reading) apply the
+      [coal guide's reading section](guide:welsh-coal?section=reading) apply the
       same caution to other registers.
 
       > A district is a lens, not a title deed. Commodity, site type, source
       > count and confidence are separate fields.
+
+      The [Rheidol silver guide](guide:rheidol-silver?section=law) explains the
+      reporting problem in Central Wales; the [Welsh Coal
+      guide](guide:welsh-coal?section=deindustrialisation) follows the coal
+      aftermath.

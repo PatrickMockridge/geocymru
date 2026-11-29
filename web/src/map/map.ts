@@ -1020,10 +1020,11 @@ export async function createMap(
           },
           terrainPitch(enabled) {
             if (!map.getSource(TERRAIN_DEM_SOURCE)) return;
-            if (enabled) {
-              if (map.getPitch() < 30) map.easeTo({ pitch: 55, duration: 600 });
-            } else if (map.getPitch() > 0) {
-              map.easeTo({ pitch: 0, duration: 400 });
+            const target = enabled ? 55 : 0;
+            if (Math.abs(map.getPitch() - target) > 0.5) {
+              // Jump, do not ease: this effect is interpreted before a guide
+              // flyTo, and an animated pitch would cancel the camera move.
+              map.jumpTo({ pitch: target });
             }
           },
           notice() {

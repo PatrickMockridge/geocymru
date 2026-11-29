@@ -31,16 +31,19 @@ states:
     label: Graig Lwyd axe factory
     view: {z: 13.0, lat: 53.232, lon: -3.92}
     layers: [bedrock, hillshade, gcr]
+    terrain3d: true
     focus: {kind: stop, id: neolithic-wales, stop: 0}
   mynydd-rhiw:
     label: Mynydd Rhiw axe factory
     view: {z: 13.0, lat: 52.833, lon: -4.63}
-    layers: [bedrock, hillshade, gcr]
+    layers: [bedrock, hillshade, gcr, contours]
+    terrain3d: true
     focus: {kind: stop, id: neolithic-wales, stop: 1}
   bryn-celli-ddu:
     label: Bryn Celli Ddu
     view: {z: 13.0, lat: 53.207, lon: -4.236}
     layers: [bedrock, hillshade, gcr]
+    terrain3d: true
     focus: {kind: stop, id: neolithic-wales, stop: 2}
   neolithic-record:
     label: Reading the Neolithic record
@@ -49,25 +52,31 @@ states:
 
 sections:
   - id: overview
-    title: Wales before metal
+    title: A polished axe and a supply chain
     state: neolithic
     citation_ids:
       - cite-lynch-prehistoric-wales-2000
       - cite-davies-history-wales-2007
       - cite-gcr-v36-wales
     body: |
-      The Neolithic is the period in which Welsh communities began to farm,
-      settle and build in stone. It is also the period in which they quarried
-      rock deliberately for tools. Stone axes were not a marginal craft: they
-      were essential equipment, and the places where good rock outcrops were
-      worked became fixed points in a wide exchange network.
+      Hold a polished stone axe and you are holding the end of a supply chain.
+      The rock was quarried, roughed out, carried, ground, polished, hafted and
+      used. In Neolithic Wales that chain ran through a small number of
+      outcrops whose stone was hard enough, and famous enough, to travel.
 
-      GeoCymru’s register records mines, quarries and workings from the
+      The Neolithic is also the period in which Welsh communities began to farm,
+      settle and build in stone. The axe and the tomb belong to the same world:
+      both required people to choose a particular rock, work it deliberately and
+      move it to a place that mattered.
+
+      GeoCymru's register records mines, quarries and workings from the
       documentary and modern industrial record. It has no Neolithic site
       records. The [Neolithic Wales state](state:neolithic) therefore shows the
       geological background and the curated history stops, not a set of pins.
-      That empty site layer is a limit of the register, not evidence that
-      nothing happened.
+
+      !> **Basis:** Register — the published site table begins with MINESCAN, NRW Metal Mines and Wikidata records; no Neolithic archaeological inventory is ingested.
+      !> **Confidence:** High — the absence is a known property of the register, not a gap in the rocks.
+      !> **Caveat:** An empty site layer is not an empty landscape. It means the map is the wrong instrument for this period.
 
       The sequence continues with the [pre-Roman guide](guide:pre-roman?section=overview).
   - id: quarrying
@@ -83,13 +92,18 @@ sections:
       of a hard igneous rock were worked into roughouts. The roughouts were then
       carried away to be ground and polished into finished axes.
 
-      Coflein records that axes of Graig Lwyd rock reached the Midlands,
-      Yorkshire and the Peak District. That distribution is the strongest
-      evidence that the quarry was producing for exchange, not only for local
-      use. The [Graig Lwyd state](state:graig-lwyd) opens the history stop and
-      keeps the map on the geology of the quarry area.
+      The quarry is not a mine in the industrial sense, but the logic is
+      recognisable: a narrow geological resource, a specialised workforce, a
+      product that travelled. Coflein records that axes of Graig Lwyd rock
+      reached the Midlands, Yorkshire and the Peak District. That distribution
+      is the strongest evidence that the quarry produced for exchange, not only
+      for local use.
+
+      The [Graig Lwyd state](state:graig-lwyd) tilts the terrain and opens the
+      history stop. The slope matters: it explains where the scree accumulated
+      and why the working faces sit where they do.
   - id: mynydd-rhiw
-    title: Mynydd Rhiw
+    title: Mynydd Rhiw and the quarry pits
     state: mynydd-rhiw
     citation_ids:
       - cite-coflein-mynydd-rhiw-302263
@@ -103,8 +117,11 @@ sections:
       Radiocarbon dates place the working in the fourth millennium BC. Only a
       small number of axes of the Mynydd Rhiw rock have been found across
       Wales, which suggests that the ridge mainly supplied its own area rather
-      than a long-distance market. The [Mynydd Rhiw state](state:mynydd-rhiw)
-      opens that stop.
+      than a long-distance market. That contrast with Graig Lwyd is the point:
+      not every quarry became a national supplier.
+
+      The [Mynydd Rhiw state](state:mynydd-rhiw) adds contours and terrain to
+      the map so the ridge and the pit group can be read together.
   - id: monuments
     title: Bryn Celli Ddu and stone for the dead
     state: bryn-celli-ddu
@@ -120,7 +137,12 @@ sections:
       The monument shows that Neolithic communities were shaping large stones
       for ceremonial architecture as well as for tools. It is not a mine or a
       quarry, but it belongs to the same world of deliberate stone use. The
-      [Bryn Celli Ddu state](state:bryn-celli-ddu) opens the stop.
+      labour is the story: moving and setting those stones required a
+      collective effort that the modern map cannot show.
+
+      The [Bryn Celli Ddu state](state:bryn-celli-ddu) opens the stop with the
+      terrain tilted, because the tomb's setting in the Anglesey landscape is
+      part of the evidence.
   - id: exchange
     title: Axes and exchange
     state: neolithic-record
@@ -131,13 +153,20 @@ sections:
     body: |
       A stone axe is heavy, breakable and slow to make. Its movement across
       Britain therefore carries information about exchange, travel and social
-      obligation. Graig Lwyd’s wide distribution is unusually clear evidence
-      for a quarry tied into more than a local network.
+      obligation. Graig Lwyd's wide distribution is unusually clear evidence for
+      a quarry tied into more than a local network.
 
       The map cannot draw those routes. It can show the geology that made the
       quarry possible, and the history stop can hold the distribution evidence.
       The [reading state](state:neolithic-record) returns to the wider
       geological frame.
+
+      !> **Basis:** Cited record — Coflein and Lynch record Graig Lwyd axes far from the source; the distribution is the evidence, not a reconstructed route.
+      !> **Confidence:** Medium — the direction of travel is inferred from findspots, not from a dated transport chain.
+      !> **Caveat:** Distribution cannot prove volume, frequency or the direction of each journey.
+
+      The [Welsh Copper guide](guide:welsh-copper?section=great-orme) picks up
+      the story when metal begins to travel in the same way.
   - id: after-the-neolithic
     title: After the Neolithic
     state: neolithic-record
@@ -150,10 +179,14 @@ sections:
       prehistoric mines, and they belong to a different period and a different
       history theme.
 
-      Follow the [Welsh Copper guide](guide:welsh-copper?section=great-orme) for
-      that story, or open the [Great Orme history
-      theme](theme:great-orme?stop=0). The Neolithic guide stops at the point
-      where stone gives way to metal.
+      The transition was not a single replacement of stone by metal. Axes,
+      tombs and exchange networks persisted, and metal added a new material to
+      an old set of social practices. Follow the [Welsh Copper
+      guide](guide:welsh-copper?section=great-orme) for that story, or open the
+      [Great Orme history theme](theme:great-orme?stop=0).
+
+      The [Roman guide](guide:roman?section=overview) takes the next step, when
+      a written empire arrives and the evidence changes character again.
   - id: reading
     title: Reading the Neolithic map
     state: neolithic-record
@@ -172,9 +205,10 @@ sections:
       Neolithic axes, because no such estimate is supported by the sources used
       here.
 
-      > An empty site layer is not an empty landscape. Read the history stop and
-      > the cited record before concluding that a place has no Neolithic
-      > evidence.
+      > Read the history stop and the cited record before concluding that a
+      > place has no Neolithic evidence. The empty layer is a statement about
+      > the register, not about the past.
 
-      Return to the [Neolithic overview](state:neolithic) or continue to the
-      [pre-Roman guide](guide:pre-roman?section=overview).
+      The [pre-Roman guide](guide:pre-roman?section=overview) continues the
+      chronological story; the [Welsh Copper
+      guide](guide:welsh-copper?section=great-orme) follows the first metal.

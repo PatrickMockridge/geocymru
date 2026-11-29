@@ -1996,3 +1996,165 @@ themes:
         lat: 52.4
         zoom: 8
         citation_ids: [cite-davies-age-of-conquest-2000, cite-davies-history-wales-2007]
+
+  # --- deindustrialisation and the service economy -----------------------
+  - id: "hist:theme:deindustrialisation-and-after"
+    title: Deindustrialisation and after
+    subtitle: Coal, population and the limits of the service economy
+    subject: "Cross-cutting"
+    lenses: [labour, place, period]
+    region: Wales
+    summary: >
+      Coal was the last mass Welsh mining industry and the one that moved the
+      population south. Its removal did not produce a straightforward service
+      transition: employment and population left the valleys, Cardiff and the
+      public sector grew, and the coalfield communities retained the social
+      costs. This theme connects the closure record to census population,
+      Welsh-language change and the uneven service economy.
+    period: {start_year: 1921, end_year: 2026, precision: range, display: "1921–present"}
+    focus_districts: [south_wales_coalfield, pembrokeshire_anthracite, north_east_wales]
+    focus_commodities: [COAL]
+    citation_ids: [cite-hbci-vol5-ashworth-1986, cite-curtis-south-wales-miners-2013, cite-ons-census-2021-wales-population, cite-welsh-government-regional-gva-2024, cite-beatty-fothergill-gore-state-coalfields-2019, cite-morgan-rebirth-nation-1981, cite-jones-modern-wales-1994]
+    review_status: draft
+    stops:
+      - id: coal-peak
+        title: The coal economy at its peak
+        node_id: "hist:place:south-wales-coalfield"
+        text:
+          - >
+            Coal was the largest single mining industry in Wales by the early
+            twentieth century. The South Wales coalfield supported more than
+            250,000 mineworkers around 1921, and the associated ports, railways
+            and ironworks made the industrial south the centre of gravity of
+            the Welsh economy.
+          - >
+            The population had moved with the industry. Glamorgan and
+            Monmouthshire grew from about 389,000 people in 1851 to about
+            1,517,000 in 1911, while the rural counties lost population. The
+            Rhondda valleys alone grew from fewer than 1,000 people in 1851 to
+            over 150,000 by 1911.
+          - >
+            This was not a balanced regional economy. It was a coalfield economy
+            with a narrow employment base, and that narrowness is the origin of
+            the later rupture.
+        entity_ids: ["hist:place:south-wales-coalfield", "hist:place:wales"]
+        lon: -3.45
+        lat: 51.72
+        zoom: 8
+        citation_ids: [cite-hbci-vol3-church-1986, cite-morris-williams-coal-1958, cite-census-1921-glamorgan, cite-morgan-rebirth-nation-1981]
+      - id: closures
+        title: The closure programme
+        node_id: "hist:event:coal-closures-1984-2008"
+        text:
+          - >
+            The 1984-85 strike was a national dispute over colliery closures.
+            It did not stop the closure programme. South Wales lost its deep
+            mines through the late 1980s and 1990s, and Tower Colliery closed
+            for the last time in January 2008.
+          - >
+            Tower was the last deep mine in the South Wales coalfield. The
+            Aberpergwm drift mine in the Neath Valley continued underground
+            working, so "last deep mine in Wales" needs that distinction.
+          - >
+            The closures removed a large block of male industrial employment
+            from communities that had been built around it. The map's coal
+            layer records sites; it cannot show the payroll that disappeared.
+        entity_ids: ["hist:event:coal-closures-1984-2008", "hist:event:miners-strike-1984", "hist:event:tower-buyout"]
+        site_ids: ["wls:tower-colliery-f19932"]
+        lon: -3.555
+        lat: 51.727
+        zoom: 10
+        citation_ids: [cite-hbci-vol5-ashworth-1986, cite-curtis-south-wales-miners-2013, cite-hansard-1985-coal-dispute, cite-wikipedia-aberpergwm]
+      - id: population
+        title: The population that did not come back
+        node_id: "hist:place:south-wales-valleys"
+        text:
+          - >
+            The coalfield's population did not simply transfer to a new
+            industry in the same places. The valleys lost population through
+            out-migration, aged, and became more dependent on commuting and
+            public-sector employment.
+          - >
+            The 2021 census records a Wales population of 3,107,500. The
+            growth is not evenly distributed: Cardiff and Newport grew, while
+            Ceredigion and Blaenau Gwent fell. The former coalfield remains a
+            concentrated area of deprivation and low job density.
+          - >
+            The register has no demographic layer. A guide can cite the census
+            and the coalfield studies, but the map cannot show a population
+            decline as a polygon.
+        entity_ids: ["hist:place:south-wales-valleys", "hist:place:south-wales-coalfield"]
+        lon: -3.45
+        lat: 51.72
+        zoom: 9
+        citation_ids: [cite-ons-census-2021-wales-population, cite-beatty-fothergill-gore-state-coalfields-2019, cite-wikipedia-south-wales-valleys]
+      - id: language
+        title: Language and community
+        node_id: "hist:place:wales"
+        text:
+          - >
+            Industrial migration did not only move labour; it changed the
+            linguistic geography of Wales. The coalfield drew migrants from
+            rural Wales, England and beyond, and the Welsh language contracted
+            in the industrial south while remaining stronger in the western
+            and northern heartlands.
+          - >
+            In 1911, 43.5% of the population aged three and over spoke Welsh.
+            By 2021 the census recorded 17.8%, or 538,000 speakers. The decline
+            was driven mainly by children and young people, and it varied by
+            local authority.
+          - >
+            The Welsh Government's Cymraeg 2050 strategy targets one million
+            speakers. That is a language-policy goal, not a claim that the
+            coalfield economy has been restored.
+        entity_ids: ["hist:place:wales"]
+        lon: -3.6
+        lat: 52.4
+        zoom: 7
+        citation_ids: [cite-ons-census-2021-welsh-language, cite-welsh-government-cymraeg-2050, cite-davies-welsh-language-2014, cite-wikipedia-welsh-language]
+      - id: service-economy
+        title: A service economy, but unevenly
+        node_id: "hist:place:cardiff"
+        text:
+          - >
+            Wales did acquire a service economy. Public administration, health,
+            education, finance and business services grew, and Cardiff became
+            the dominant service and administrative centre. But the transition
+            was spatially uneven: service growth concentrated in the coastal
+            cities and the public sector, not in the upper valleys.
+          - >
+            Wales's GVA per head was GBP 27,438 in 2024, 73.8% of the UK figure
+            excluding extra-regio and the second lowest among UK countries and
+            English regions. Service-sector growth did not close the
+            productivity gap.
+          - >
+            GeoCymru reads this as a partial transition rather than a
+            replacement economy. The causal claim is interpretive; the GVA and
+            employment figures are the measured part.
+        entity_ids: ["hist:place:cardiff", "hist:place:south-wales-valleys"]
+        lon: -3.1791
+        lat: 51.4816
+        zoom: 10
+        citation_ids: [cite-welsh-government-regional-gva-2024, cite-gooberman-depression-devolution-2017, cite-wikipedia-economy-of-wales]
+      - id: afterlife
+        title: Heritage, memory and what replaced coal
+        node_id: "hist:event:tower-buyout"
+        text:
+          - >
+            Tower's worker buyout kept the pit going for thirteen years and
+            became a symbol of what coalfield communities could do for
+            themselves. It did not reverse the wider closure programme.
+          - >
+            The post-coal economy is partly a heritage economy: museums,
+            industrial landscapes and UNESCO designation preserve the memory of
+            an industry that no longer employs the communities around it.
+          - >
+            That is the central tension of the deindustrialisation story.
+            Heritage can hold the memory and support tourism, but it is not a
+            substitute for the wages the coal industry paid.
+        entity_ids: ["hist:event:tower-buyout", "hist:place:south-wales-valleys"]
+        site_ids: ["wls:tower-colliery-f19932", "wls:big-pit-coal-mine-4cc13b"]
+        lon: -3.555
+        lat: 51.727
+        zoom: 10
+        citation_ids: [cite-tower-wikipedia, cite-hbci-vol5-ashworth-1986, cite-curtis-south-wales-miners-2013, cite-wikipedia-south-wales-valleys]

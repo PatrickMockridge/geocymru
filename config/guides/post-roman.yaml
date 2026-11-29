@@ -30,11 +30,13 @@ states:
     label: Dinas Powys
     view: {z: 13.0, lat: 51.439, lon: -3.202}
     layers: [bedrock, hillshade, gcr]
+    terrain3d: true
     focus: {kind: stop, id: post-roman-wales, stop: 0}
   offas-dyke:
     label: Offa's Dyke
     view: {z: 9.5, lat: 52.35, lon: -3.05}
     layers: [bedrock, superficial, hillshade]
+    terrain3d: true
     focus: {kind: stop, id: post-roman-wales, stop: 1}
   dolaucothi-gap:
     label: The Dolaucothi record gap
@@ -48,7 +50,7 @@ states:
 
 sections:
   - id: overview
-    title: After Rome
+    title: When the record thins
     state: post-roman
     citation_ids:
       - cite-davies-wales-early-middle-ages-1982
@@ -64,6 +66,13 @@ sections:
       Roman record at Dolaucothi is strong; the post-Roman record is not. The
       [post-Roman state](state:post-roman) therefore shows the geological and
       landscape frame, with no site pins.
+
+      !> **Basis:** Register — the site table has no dedicated post-Roman mining inventory; the period is reconstructed from archaeology and later texts.
+      !> **Confidence:** High — the gap in the record is well established.
+      !> **Caveat:** Silence in the documents is not proof that mining stopped.
+
+      The [Roman guide](guide:roman?section=legacy) explains what is lost when
+      the written record ends.
   - id: kingdoms
     title: Kingdoms and peoples
     state: post-roman
@@ -79,6 +88,10 @@ sections:
       broad landscape and the surviving places rather than pretending to a
       precise political map. The [Dinas Powys state](state:dinas-powys) opens
       one of the best-known excavated sites.
+
+      The kingdoms are not a backdrop to mining. They are the political
+      framework within which land, labour and mineral rights were held, and that
+      framework is exactly what the thin record makes difficult to recover.
   - id: dinas-powys
     title: Dinas Powys
     state: dinas-powys
@@ -93,8 +106,12 @@ sections:
 
       The site was later overlain by a castle, and the interpretation of its
       sequence has been debated. It is evidence for a princely household, not
-      for a mining settlement. The [Dinas Powys state](state:dinas-powys) opens
-      the history stop.
+      for a mining settlement. The [Dinas Powys state](state:dinas-powys)
+      tilts the terrain and opens the history stop.
+
+      The imported pottery matters because it shows that Wales was not cut off
+      from wider networks. Goods moved even when the documentary record is
+      almost silent.
   - id: offas-dyke
     title: Offa's Dyke
     state: offas-dyke
@@ -112,6 +129,9 @@ sections:
       earthworks and excavation, not from a single contemporary map. The
       [Offa's Dyke state](state:offas-dyke) opens the stop at a representative
       point on the frontier.
+
+      The point is representative, not exact: a linear monument running for
+      many miles cannot be reduced to one pin without losing its scale.
   - id: dolaucothi-gap
     title: The Dolaucothi record gap
     state: dolaucothi-gap
@@ -128,6 +148,10 @@ sections:
       post-Roman mining history cannot be written from the present sources
       without speculation, and this guide does not attempt it. The [Dolaucothi
       gap state](state:dolaucothi-gap) opens the stop and the heritage layer.
+
+      !> **Basis:** Cited record — the Roman workings are documented; the post-Roman sequence is not.
+      !> **Confidence:** High — the absence of a continuous record is clear.
+      !> **Caveat:** Landscape continuity is not mining continuity; the site may have been worked intermittently without leaving a dated sequence.
   - id: norman-edge
     title: The Norman edge
     state: post-roman-record
@@ -137,11 +161,15 @@ sections:
     body: |
       The Norman advance into Wales began before 1066 in the borderlands and
       continued long after it. Castles, boroughs and marcher lordships reshaped
-      the country’s politics and its records.
+      the country's politics and its records.
 
       The [medieval guide](guide:medieval?section=overview) begins with that
       world. The post-Roman guide ends at the point where the documentary record
       becomes thicker and the mining evidence more substantial.
+
+      That change is not a sudden return of light. It is a change in the kind of
+      evidence: charters, surveys, accounts and litigation begin to survive in
+      greater numbers, and with them the possibility of a mining history.
   - id: reading
     title: Reading the post-Roman map
     state: post-roman-record
@@ -152,15 +180,17 @@ sections:
     body: |
       The register is a mining and quarrying register, not an archaeological
       inventory. Early medieval defended sites and frontier earthworks are not
-      published as site records here. The guide uses curated history stops and
-      geological layers instead.
+      published as site records here. This guide therefore uses curated stops
+      and broad landscape context rather than a pin for every place.
 
-      The geology is the BGS 1:625,000 regional map. It is not a site-scale
-      survey. No production estimate is offered for this period, because the
-      sources used here do not support one.
+      The BGS 1:625,000 map is regional. It is not a site-scale survey. No
+      production estimate is offered for this period, because the sources used
+      here do not support one.
 
       > A gap in the record is a fact about the record. It is not evidence that
       > mining stopped, and it is not evidence that it continued.
 
-      Return to the [post-Roman overview](state:post-roman) or continue to the
-      [medieval guide](guide:medieval?section=overview).
+      The [medieval guide](guide:medieval?section=overview) continues when the
+      documentary record thickens; the [Welsh Gold
+      guide](guide:welsh-gold?section=dolaucothi) picks up the later history of
+      Dolaucothi.

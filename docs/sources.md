@@ -4,7 +4,7 @@ This page covers data only. Source code is licensed under AGPL-3.0-or-later;
 see `LICENSE` and `NOTICE`. A data licence listed here is not a code licence and
 does not relicense any other source's data.
 
-All sources were checked live on 2026-11-28. Counts are the first-build values
+All sources were checked live on 2026-11-29. Counts are the first-build values
 recorded in `config/expected_counts.yaml`.
 
 | Source | Dataset | Records | Licence | Lane |
@@ -98,8 +98,8 @@ The history graph has two provenance layers:
    NRW/MINESCAN, RCAHMW/Coflein, BGS, Commons).
 2. **Bibliography** in `config/history/citations.yaml`. These are citation
    records, not bulk-ingested datasets, and may point to Cadw, UNESCO, the
-   British Numismatic Journal, NERC, the National Trust, local HERs, newspapers
-   or books.
+   British Numismatic Journal, NERC, the National Trust, local HERs, newspapers,
+   books, ONS census releases, Welsh Government statistics or Wikipedia.
 
 Every entity, relation, theme and stop cites at least one bibliography record;
 every theme cites at least two. Each record has an authority `tier` (1
@@ -109,10 +109,11 @@ relation, stop, site link and rule needs a tier-1/2 source, and every theme
 needs a national or regional tier-1 anchor. The `lane` in `config/sources.yaml`
 remains a licence/permission axis and is not the authority tier.
 
-Wikipedia is cited and linked, never copied. Wikidata QIDs are verified at build
-time; mismatches go to `reports/history_wikidata_suggestions.csv`. The full
-evaluation and foundational corpus are in
-[history-sources.md](history-sources.md).
+Wikipedia is cited and linked, never copied. ONS and Welsh Government pages are
+cited under OGL-3.0; Wikipedia citations are CC-BY-SA-4.0 and remain tier 3.
+Wikidata QIDs are verified at build time; mismatches go to
+`reports/history_wikidata_suggestions.csv`. The full evaluation and foundational
+corpus are in [history-sources.md](history-sources.md).
 
 ## Guides
 

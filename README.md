@@ -58,14 +58,14 @@ It ships three things from one pipeline:
   resource estimate.
 - **18 district profiles** (Central Wales, Dolgellau, Parys Mountain,
   Halkyn–Minera, South Wales Coalfield, Slate Belt and others).
-- **A curated history graph** with 21 themes covering copper and Conder tokens,
+- **A curated history graph** with 22 themes covering copper and Conder tokens,
   Welsh gold, Rheidol lead–zinc–silver and the Aberystwyth mint, coal, slate,
   iron, Halkyn–Minera, Great Orme, Swansea smelting, stone and industrial
   minerals, Roman mining, Mines Royal, labour and community, transport and ports,
-  environment and heritage, science and survey, and period themes from the
-  Neolithic to medieval lead and lordship. Every published site is a graph node
-  with district and stated-commodity context; documented people, organisations,
-  events, artefacts and places are cited.
+  environment and heritage, science and survey, period themes from the Neolithic
+  to medieval lead and lordship, and deindustrialisation and after. Every
+  published site is a graph node with district and stated-commodity context;
+  documented people, organisations, events, artefacts and places are cited.
 - **Guided tours**: cited long-form articles beside the map. Inline links apply a
   named, complete map state or open a record panel; the chronological guides are
   *Neolithic Wales*, *Pre-Roman Celtic Wales*, *Roman Wales*, *Post-Roman Wales*,
@@ -73,7 +73,8 @@ It ships three things from one pipeline:
   *Twentieth-Century Wales*, followed by *Welsh Gold*, *Silver in the Rheidol
   Valley and Ceredigion*, *Welsh Copper*, *Welsh Coal*, *Welsh Slate*,
   *Anglesey*, *North East Wales* and *The Welsh Valleys*. The topbar menu groups
-  them as Mineral, Geographical and Historical.
+  them as Mineral, Geographical and Historical. Each guide separates cited fact
+  from model output and labelled GeoCymru inference.
 - **Gold and silver prospectivity**: 13 non-overlapping reporting units,
   synthesis targets and a Bayesian historical production model with 80%
   intervals. Recorded output is a floor; the reachable model applies a flat

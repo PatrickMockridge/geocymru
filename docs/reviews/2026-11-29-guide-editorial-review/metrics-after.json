@@ -1,0 +1,516 @@
+{
+  "guides": [
+    {
+      "slug": "anglesey",
+      "group": "geographical",
+      "order": 14,
+      "sections": 9,
+      "states": 11,
+      "words": 1133,
+      "links": 32,
+      "citations": 10,
+      "tier3": 2,
+      "tier3_share": 0.2,
+      "inference": 1,
+      "overlays": {
+        "synthesis": 0,
+        "precious": 1,
+        "terrain3d": 1,
+        "mine_structure": 1,
+        "alluvial_gold": 0
+      },
+      "outbound": [
+        "north-east-wales",
+        "rheidol-silver",
+        "welsh-copper",
+        "welsh-gold",
+        "welsh-slate"
+      ],
+      "inbound": [
+        "north-east-wales",
+        "welsh-copper",
+        "welsh-slate"
+      ]
+    },
+    {
+      "slug": "early-industrial",
+      "group": "historical",
+      "order": 6,
+      "sections": 8,
+      "states": 9,
+      "words": 986,
+      "links": 15,
+      "citations": 15,
+      "tier3": 0,
+      "tier3_share": 0.0,
+      "inference": 2,
+      "overlays": {
+        "synthesis": 0,
+        "precious": 1,
+        "terrain3d": 2,
+        "mine_structure": 1,
+        "alluvial_gold": 0
+      },
+      "outbound": [
+        "medieval",
+        "victorian",
+        "welsh-coal",
+        "welsh-copper",
+        "welsh-slate",
+        "welsh-valleys"
+      ],
+      "inbound": [
+        "medieval",
+        "welsh-copper",
+        "welsh-valleys"
+      ]
+    },
+    {
+      "slug": "medieval",
+      "group": "historical",
+      "order": 5,
+      "sections": 7,
+      "states": 6,
+      "words": 902,
+      "links": 9,
+      "citations": 6,
+      "tier3": 0,
+      "tier3_share": 0.0,
+      "inference": 3,
+      "overlays": {
+        "synthesis": 0,
+        "precious": 0,
+        "terrain3d": 1,
+        "mine_structure": 1,
+        "alluvial_gold": 0
+      },
+      "outbound": [
+        "early-industrial",
+        "post-roman",
+        "rheidol-silver"
+      ],
+      "inbound": [
+        "early-industrial",
+        "post-roman"
+      ]
+    },
+    {
+      "slug": "neolithic",
+      "group": "historical",
+      "order": 1,
+      "sections": 7,
+      "states": 5,
+      "words": 991,
+      "links": 12,
+      "citations": 6,
+      "tier3": 0,
+      "tier3_share": 0.0,
+      "inference": 2,
+      "overlays": {
+        "synthesis": 0,
+        "precious": 0,
+        "terrain3d": 3,
+        "mine_structure": 0,
+        "alluvial_gold": 0
+      },
+      "outbound": [
+        "pre-roman",
+        "roman",
+        "welsh-copper"
+      ],
+      "inbound": [
+        "pre-roman",
+        "welsh-copper"
+      ]
+    },
+    {
+      "slug": "north-east-wales",
+      "group": "geographical",
+      "order": 15,
+      "sections": 8,
+      "states": 9,
+      "words": 1021,
+      "links": 28,
+      "citations": 13,
+      "tier3": 3,
+      "tier3_share": 0.231,
+      "inference": 3,
+      "overlays": {
+        "synthesis": 1,
+        "precious": 1,
+        "terrain3d": 1,
+        "mine_structure": 1,
+        "alluvial_gold": 0
+      },
+      "outbound": [
+        "anglesey",
+        "rheidol-silver",
+        "welsh-coal",
+        "welsh-valleys"
+      ],
+      "inbound": [
+        "anglesey",
+        "rheidol-silver",
+        "twentieth-century",
+        "welsh-valleys"
+      ]
+    },
+    {
+      "slug": "post-roman",
+      "group": "historical",
+      "order": 4,
+      "sections": 7,
+      "states": 5,
+      "words": 796,
+      "links": 9,
+      "citations": 7,
+      "tier3": 0,
+      "tier3_share": 0.0,
+      "inference": 2,
+      "overlays": {
+        "synthesis": 0,
+        "precious": 0,
+        "terrain3d": 2,
+        "mine_structure": 0,
+        "alluvial_gold": 0
+      },
+      "outbound": [
+        "medieval",
+        "roman",
+        "welsh-gold"
+      ],
+      "inbound": [
+        "medieval",
+        "roman"
+      ]
+    },
+    {
+      "slug": "pre-roman",
+      "group": "historical",
+      "order": 2,
+      "sections": 7,
+      "states": 5,
+      "words": 853,
+      "links": 10,
+      "citations": 7,
+      "tier3": 0,
+      "tier3_share": 0.0,
+      "inference": 3,
+      "overlays": {
+        "synthesis": 0,
+        "precious": 0,
+        "terrain3d": 3,
+        "mine_structure": 0,
+        "alluvial_gold": 0
+      },
+      "outbound": [
+        "neolithic",
+        "roman",
+        "welsh-copper"
+      ],
+      "inbound": [
+        "neolithic",
+        "roman",
+        "welsh-copper"
+      ]
+    },
+    {
+      "slug": "rheidol-silver",
+      "group": "mineral",
+      "order": 10,
+      "sections": 7,
+      "states": 12,
+      "words": 867,
+      "links": 16,
+      "citations": 11,
+      "tier3": 1,
+      "tier3_share": 0.091,
+      "inference": 3,
+      "overlays": {
+        "synthesis": 2,
+        "precious": 4,
+        "terrain3d": 0,
+        "mine_structure": 2,
+        "alluvial_gold": 0
+      },
+      "outbound": [
+        "north-east-wales",
+        "welsh-gold"
+      ],
+      "inbound": [
+        "anglesey",
+        "medieval",
+        "north-east-wales",
+        "welsh-gold"
+      ]
+    },
+    {
+      "slug": "roman",
+      "group": "historical",
+      "order": 3,
+      "sections": 7,
+      "states": 7,
+      "words": 808,
+      "links": 10,
+      "citations": 8,
+      "tier3": 0,
+      "tier3_share": 0.0,
+      "inference": 2,
+      "overlays": {
+        "synthesis": 0,
+        "precious": 0,
+        "terrain3d": 1,
+        "mine_structure": 1,
+        "alluvial_gold": 0
+      },
+      "outbound": [
+        "post-roman",
+        "pre-roman",
+        "welsh-gold"
+      ],
+      "inbound": [
+        "neolithic",
+        "post-roman",
+        "pre-roman",
+        "welsh-gold"
+      ]
+    },
+    {
+      "slug": "twentieth-century",
+      "group": "historical",
+      "order": 8,
+      "sections": 10,
+      "states": 11,
+      "words": 1173,
+      "links": 19,
+      "citations": 24,
+      "tier3": 4,
+      "tier3_share": 0.167,
+      "inference": 3,
+      "overlays": {
+        "synthesis": 0,
+        "precious": 0,
+        "terrain3d": 1,
+        "mine_structure": 1,
+        "alluvial_gold": 0
+      },
+      "outbound": [
+        "north-east-wales",
+        "welsh-coal",
+        "welsh-slate",
+        "welsh-valleys"
+      ],
+      "inbound": [
+        "victorian",
+        "welsh-coal",
+        "welsh-valleys"
+      ]
+    },
+    {
+      "slug": "victorian",
+      "group": "historical",
+      "order": 7,
+      "sections": 8,
+      "states": 10,
+      "words": 909,
+      "links": 15,
+      "citations": 17,
+      "tier3": 1,
+      "tier3_share": 0.059,
+      "inference": 2,
+      "overlays": {
+        "synthesis": 1,
+        "precious": 2,
+        "terrain3d": 1,
+        "mine_structure": 0,
+        "alluvial_gold": 0
+      },
+      "outbound": [
+        "twentieth-century",
+        "welsh-coal",
+        "welsh-gold",
+        "welsh-slate"
+      ],
+      "inbound": [
+        "early-industrial",
+        "welsh-slate"
+      ]
+    },
+    {
+      "slug": "welsh-coal",
+      "group": "mineral",
+      "order": 12,
+      "sections": 11,
+      "states": 12,
+      "words": 1585,
+      "links": 17,
+      "citations": 35,
+      "tier3": 9,
+      "tier3_share": 0.257,
+      "inference": 3,
+      "overlays": {
+        "synthesis": 0,
+        "precious": 0,
+        "terrain3d": 2,
+        "mine_structure": 1,
+        "alluvial_gold": 0
+      },
+      "outbound": [
+        "twentieth-century",
+        "welsh-copper",
+        "welsh-valleys"
+      ],
+      "inbound": [
+        "early-industrial",
+        "north-east-wales",
+        "twentieth-century",
+        "victorian",
+        "welsh-copper",
+        "welsh-slate",
+        "welsh-valleys"
+      ]
+    },
+    {
+      "slug": "welsh-copper",
+      "group": "mineral",
+      "order": 11,
+      "sections": 9,
+      "states": 13,
+      "words": 1422,
+      "links": 26,
+      "citations": 18,
+      "tier3": 1,
+      "tier3_share": 0.056,
+      "inference": 2,
+      "overlays": {
+        "synthesis": 0,
+        "precious": 1,
+        "terrain3d": 2,
+        "mine_structure": 2,
+        "alluvial_gold": 0
+      },
+      "outbound": [
+        "anglesey",
+        "early-industrial",
+        "neolithic",
+        "pre-roman",
+        "welsh-coal",
+        "welsh-gold"
+      ],
+      "inbound": [
+        "anglesey",
+        "early-industrial",
+        "neolithic",
+        "pre-roman",
+        "welsh-coal",
+        "welsh-valleys"
+      ]
+    },
+    {
+      "slug": "welsh-gold",
+      "group": "mineral",
+      "order": 9,
+      "sections": 9,
+      "states": 15,
+      "words": 1118,
+      "links": 19,
+      "citations": 14,
+      "tier3": 2,
+      "tier3_share": 0.143,
+      "inference": 4,
+      "overlays": {
+        "synthesis": 4,
+        "precious": 2,
+        "terrain3d": 0,
+        "mine_structure": 2,
+        "alluvial_gold": 2
+      },
+      "outbound": [
+        "rheidol-silver",
+        "roman"
+      ],
+      "inbound": [
+        "anglesey",
+        "post-roman",
+        "rheidol-silver",
+        "roman",
+        "victorian",
+        "welsh-copper"
+      ]
+    },
+    {
+      "slug": "welsh-slate",
+      "group": "mineral",
+      "order": 13,
+      "sections": 8,
+      "states": 10,
+      "words": 982,
+      "links": 17,
+      "citations": 13,
+      "tier3": 1,
+      "tier3_share": 0.077,
+      "inference": 1,
+      "overlays": {
+        "synthesis": 0,
+        "precious": 0,
+        "terrain3d": 4,
+        "mine_structure": 0,
+        "alluvial_gold": 0
+      },
+      "outbound": [
+        "anglesey",
+        "victorian",
+        "welsh-coal"
+      ],
+      "inbound": [
+        "anglesey",
+        "early-industrial",
+        "twentieth-century",
+        "victorian"
+      ]
+    },
+    {
+      "slug": "welsh-valleys",
+      "group": "geographical",
+      "order": 16,
+      "sections": 13,
+      "states": 16,
+      "words": 1493,
+      "links": 44,
+      "citations": 26,
+      "tier3": 5,
+      "tier3_share": 0.192,
+      "inference": 1,
+      "overlays": {
+        "synthesis": 0,
+        "precious": 0,
+        "terrain3d": 2,
+        "mine_structure": 2,
+        "alluvial_gold": 0
+      },
+      "outbound": [
+        "early-industrial",
+        "north-east-wales",
+        "twentieth-century",
+        "welsh-coal",
+        "welsh-copper"
+      ],
+      "inbound": [
+        "early-industrial",
+        "north-east-wales",
+        "twentieth-century",
+        "welsh-coal"
+      ]
+    }
+  ],
+  "totals": {
+    "guides": 16,
+    "sections": 135,
+    "words": 17039,
+    "links": 298,
+    "citations": 230,
+    "inference": 37,
+    "tier3_share": 0.126
+  },
+  "repeated_20_word_shingles": []
+}

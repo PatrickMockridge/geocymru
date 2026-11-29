@@ -20,6 +20,8 @@ SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 CITATION_ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 RAW_HTML = re.compile(r"<[A-Za-z/!]")
 WHITESPACE = re.compile(r"\s")
+INFERENCE_FIELDS = ("Basis", "Confidence", "Caveat")
+INFERENCE_FIELD = re.compile(r"^\*\*(Basis|Confidence|Caveat):\*\*\s+(.+)$")
 
 
 def _slug(value: str, what: str) -> str:
@@ -252,6 +254,41 @@ def parse_body(body: str) -> list[dict[str, Any]]:
                 items.append(parse_inline(item))
             blocks.append({"kind": "list", "items": items})
             continue
+        if any(line.startswith("!>") for line in lines):
+            if not all(line.startswith("!> ") for line in lines):
+                raise GuideParseError(
+                    "an inference block must contain only '!> ' lines"
+                )
+            values: dict[str, list[dict[str, Any]]] = {}
+            order: list[str] = []
+            for line in lines:
+                content = line[3:].strip()
+                match = INFERENCE_FIELD.fullmatch(content)
+                if not match:
+                    raise GuideParseError(
+                        "an inference line must be **Basis:**, **Confidence:** "
+                        "or **Caveat:** followed by text"
+                    )
+                field, value = match.groups()
+                if field in values:
+                    raise GuideParseError(f"duplicate inference field: {field}")
+                values[field] = parse_inline(value)
+                order.append(field)
+            if tuple(order) != INFERENCE_FIELDS:
+                raise GuideParseError(
+                    "an inference block must contain Basis, Confidence and "
+                    "Caveat, in that order"
+                )
+            blocks.append(
+                {
+                    "kind": "inference",
+                    "label": "GeoCymru inference",
+                    "basis": values["Basis"],
+                    "confidence": values["Confidence"],
+                    "caveat": values["Caveat"],
+                }
+            )
+            continue
         if all(line.startswith("> ") for line in lines):
             joined = " ".join(line[2:].strip() for line in lines)
             if not joined:
@@ -299,3 +336,7 @@ def iter_links(blocks: list[dict[str, Any]]) -> Iterator[dict[str, Any]]:
             for item in items:
                 if isinstance(item, list):
                     yield from spans(item)
+        for key in ("basis", "confidence", "caveat"):
+            field = block.get(key)
+            if isinstance(field, list):
+                yield from spans(field)

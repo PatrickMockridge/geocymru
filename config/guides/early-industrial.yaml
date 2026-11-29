@@ -36,6 +36,7 @@ states:
       commodities: [FE]
       districts: [south_wales_coalfield, south_wales_limestone]
     layers: [sites, bedrock, heritage, hillshade]
+    terrain3d: true
     focus: {kind: stop, id: iron-and-steel, stop: 0}
   parys:
     label: Parys Mountain
@@ -45,12 +46,30 @@ states:
       districts: [anglesey]
     layers: [sites, bedrock, heritage, hillshade]
     focus: {kind: site, id: wls:parys-mountain-393517}
+  parys-structure:
+    label: The structural setting at Parys Mountain
+    view: {z: 12.8, lat: 53.3855, lon: -4.3471}
+    filters:
+      commodities: [CU]
+      districts: [anglesey]
+    layers: [sites, bedrock, heritage, mine_structure, hillshade]
+    focus: {kind: site, id: wls:parys-mountain-393517}
+  parys-silver:
+    label: The Parys silver reporting unit
+    view: {z: 11.5, lat: 53.3855, lon: -4.3471}
+    filters:
+      commodities: [CU, AG]
+      districts: [anglesey]
+    layers: [sites, bedrock, districts, hillshade]
+    precious: unit:parys
+    focus: {kind: unit, id: unit:parys}
   swansea:
     label: Swansea Copperopolis
     view: {z: 12.0, lat: 51.63, lon: -3.94}
     filters:
       commodities: [CU]
     layers: [heritage, hillshade, wfd_rivers]
+    terrain3d: true
     focus: {kind: stop, id: swansea-smelting, stop: 0}
   penrhyn:
     label: Penrhyn Quarry
@@ -77,7 +96,7 @@ states:
 
 sections:
   - id: overview
-    title: The first industrial landscape
+    title: A transport problem before a technology story
     state: early-industrial
     citation_ids:
       - cite-wilkins-iron-steel-wales-1903
@@ -86,12 +105,21 @@ sections:
     body: |
       The industrial revolution reached Wales through iron, copper and slate.
       Merthyr Tydfil became one of the great iron-making districts of Britain,
-      Parys Mountain dominated the copper trade for a generation, and the
-      slate quarries of the north-west employed thousands.
+      Parys Mountain dominated the copper trade for a generation, and the slate
+      quarries of the north-west employed thousands.
+
+      The obvious explanation is technology: furnaces, steam engines, pumps.
+      But the first industrial Wales was also a transport problem. The ore, coal,
+      limestone and slate were heavy, and most of the works sat inland. The
+      decisive question was how to move tonnes to water.
 
       The [early industrial state](state:early-industrial) filters the register
       to iron, copper and slate. It is a view of recorded sites, not a complete
       census of every works or quarry.
+
+      !> **Basis:** Cited record — Wilkins, Harris and Hadfield document inland works, canals and tramroads; the transport constraint is explicit in the sources.
+      !> **Confidence:** High — the geography and haulage problem are well documented.
+      !> **Caveat:** Transport was a necessary condition, not the only cause of industrial growth.
   - id: merthyr
     title: Merthyr Tydfil
     state: merthyr
@@ -104,11 +132,16 @@ sections:
       Dowlais and Penydarren were ironworks on a scale that drew labour, capital
       and transport into the heads of the valleys.
 
-      The history stop names the works as places, not as mine pins. The
-      [Merthyr state](state:merthyr) opens the stop and filters the register to
-      iron sites in the coalfield and limestone districts.
+      Merthyr had iron ore, coal and limestone close together, but it did not
+      have a navigable river. The works therefore depended on tramroads and,
+      later, the Glamorganshire Canal to get iron to Cardiff. The town grew
+      around a transport solution as much as around a furnace.
+
+      The [Merthyr state](state:merthyr) opens the history stop, filters the
+      register to iron sites in the coalfield and limestone districts, and tilts
+      the terrain so the valley routes are visible.
   - id: parys
-    title: Parys Mountain
+    title: Parys Mountain and the Copper King
     state: parys
     citation_ids:
       - cite-harris-copper-king-1964
@@ -119,27 +152,48 @@ sections:
       mines of the late eighteenth century. Its ore was worked in open casts and
       underground, and its company helped finance the wider copper trade.
 
+      Thomas Williams of Llanidan turned the mine into a commercial network:
+      ore, smelting, transport, coin and political influence. Contemporaries
+      called him the Copper King, and the nickname captures how a mineral
+      business could become a regional power.
+
       The [Parys state](state:parys) opens a site record. The pin is one record
       in a mineral field, not the whole mine. The [Welsh Copper
       guide](guide:welsh-copper?section=copper-king) follows the commercial
       story in more detail.
+
+      The [structure state](state:parys-structure) shows the modern structural
+      interpretation of the field. It is an aid to reading the ground, not a
+      plan of the eighteenth-century workings.
   - id: swansea
-    title: Swansea Copperopolis
+    title: Why Swansea?
     state: swansea
     citation_ids:
       - cite-evans-miskell-swansea-copper-2020
       - cite-cadw-hafod
       - cite-harris-copper-king-1964
     body: |
-      Swansea became the centre of British copper smelting. The lower Swansea
-      Valley had water transport, coal and a concentration of smelting skill,
-      and it drew ore from mines in Wales and across the world.
+      The lower Swansea Valley was the early industrial answer to a logistics
+      question: where do you put a smelter that needs coal, water and a route to
+      the sea? The valley had all three, and it had a workforce that knew how to
+      blend ores from different mines into a consistent furnace charge.
 
-      The [Swansea state](state:swansea) opens the Copperopolis history stop.
-      The map’s heritage layer records surviving industrial features; it is not
-      a complete survey of the works.
+      That last point is easy to miss. Smelting is not just heating rock. The
+      ore has to be bought, mixed, roasted and sold, and the skill of the
+      blender can decide whether a works makes money. Swansea's cluster grew
+      because the commercial and technical knowledge accumulated there.
+
+      The [Swansea state](state:swansea) opens the Copperopolis history stop and
+      tilts the terrain. The map's heritage layer records surviving industrial
+      features; it is not a complete survey of the works. The [Welsh Copper
+      guide](guide:welsh-copper?section=swansea) follows the global ore trade in
+      detail.
+
+      !> **Basis:** Cited record — Evans and Miskell set out the valley's fuel, water, ore-mixing and workforce advantages.
+      !> **Confidence:** High — each element is documented; their combination is the explanation.
+      !> **Caveat:** This is a conjunction of causes, not a single deterministic advantage.
   - id: slate
-    title: Slate
+    title: Slate before the railway
     state: penrhyn
     citation_ids:
       - cite-gwyn-welsh-slate-2015
@@ -149,6 +203,10 @@ sections:
       The slate quarries of north-west Wales were already major employers before
       the railway age. Penrhyn and Dinorwic worked enormous open quarries, and
       their products travelled by sea and by narrow-gauge railway.
+
+      Slate is a low-value, high-weight product, so transport costs decide which
+      quarries can reach a market. Penrhyn's advantage was not only the rock: it
+      was the ability to get the finished slates to a port.
 
       The [Penrhyn state](state:penrhyn) opens the quarry site record. The
       [Welsh Slate guide](guide:welsh-slate?section=penrhyn-dinorwic) follows
@@ -165,6 +223,11 @@ sections:
       served the copper and coal trades, while tramroads connected ironworks to
       quarries, mines and ports.
 
+      This is the causal hinge of the early industrial story. A mine or furnace
+      that could not reach water stayed small. A works that could reach a canal,
+      a tramroad and a port could sell into a national market. Transport
+      investment therefore selected which districts grew.
+
       The [transport state](state:transport) opens the Swansea Canal history
       stop. The map does not reconstruct every route; it shows the recorded
       sites and the watercourses that shaped them.
@@ -180,8 +243,10 @@ sections:
       during an economic downturn. The rising was suppressed by troops, and it
       became a landmark in Welsh labour history.
 
-      The [Merthyr state](state:merthyr) opens the ironworks stop. The
-      [Welsh Valleys guide](guide:welsh-valleys?section=merthyr) follows the
+      The rising belongs to the same landscape as the ironworks. The town that
+      iron built was also a town of wage dependency, company power and political
+      exclusion. The [Merthyr state](state:merthyr) opens the ironworks stop.
+      The [Welsh Valleys guide](guide:welsh-valleys?section=merthyr) follows the
       town and its ironworks in more detail.
   - id: reading
     title: Reading the early industrial map
@@ -195,11 +260,14 @@ sections:
       smelter or canal. The early industrial pins are a starting point for
       research, and single-source records should be read with care.
 
-      The geology is the BGS 1:625,000 regional map. It is not a site-scale
-      survey. No production estimate for iron, copper or slate is offered here.
+      The mapped geology is regional (1:625,000), not a works-scale survey. No
+      production estimate for iron, copper or slate is offered here.
 
       > The absence of an ironworks pin is not evidence that no ironworks
       > existed. The history stop may carry the documented place.
 
-      Return to the [early industrial overview](state:early-industrial) or
-      continue to the [Victorian guide](guide:victorian?section=overview).
+      The [Victorian guide](guide:victorian?section=overview) takes the story
+      into the railway age; the [Welsh Coal
+      guide](guide:welsh-coal?section=fuel) follows the fuel that made Swansea
+      possible. The [medieval guide](guide:medieval?section=reading) explains
+      the small, legally fragmented workings that preceded this scale.

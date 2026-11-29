@@ -6,7 +6,7 @@ group: mineral
 summary: >
   The Rheidol and Ystwyth valleys were part of the Central Wales orefield.
   This guide follows lead, zinc and silver from the mines to the Aberystwyth
-  mint, and explains what the map’s recorded and modelled figures mean.
+  mint, and explains why the silver record is a floor rather than a total.
 theme: rheidol-silver
 subject: Lead, zinc and silver
 region: Ceredigion
@@ -46,6 +46,14 @@ states:
       districts: [central_wales]
     layers: [sites, bedrock, faults, hillshade]
     precious: unit:ystwyth-valley
+    focus: {kind: site, id: wls:cwmystwyth-263cbe}
+  cwmystwyth-structure:
+    label: The structural setting at Cwmystwyth
+    view: {z: 12.5, lat: 52.356, lon: -3.761}
+    filters:
+      commodities: [AG, PB, ZN]
+      districts: [central_wales]
+    layers: [sites, bedrock, heritage, mine_structure, hillshade]
     focus: {kind: site, id: wls:cwmystwyth-263cbe}
   ystwyth-valley:
     label: Ystwyth Valley reporting unit
@@ -90,6 +98,14 @@ states:
       districts: [central_wales]
     layers: [sites, bedrock, faults, hillshade]
     focus: {kind: site, id: wls:goginan-e8bd91}
+  goginan-structure:
+    label: The structural setting at Goginan
+    view: {z: 12.5, lat: 52.418, lon: -3.928}
+    filters:
+      commodities: [AG, PB, ZN]
+      districts: [central_wales]
+    layers: [sites, bedrock, mine_structure, hillshade]
+    focus: {kind: site, id: wls:goginan-e8bd91}
   aberystwyth-mint:
     label: The Aberystwyth mint
     view: {z: 13, lat: 52.415, lon: -4.083}
@@ -109,7 +125,7 @@ states:
 
 sections:
   - id: overview
-    title: The Central Wales orefield
+    title: A mint, a mine and a missing number
     state: central-wales-silver
     citation_ids:
       - cite-jones-1922
@@ -117,14 +133,23 @@ sections:
       - cite-ridgway-silver-1983
     body: |
       The Rheidol and Ystwyth valleys lie within the Central Wales orefield, a
-      district of lead–zinc–silver veins worked from prehistory into the twentieth
-      century. Silver was usually a by-product of lead mining, and its importance
-      varied from mine to mine.
+      district of lead–zinc–silver veins worked from prehistory into the
+      twentieth century. Silver was usually a by-product of lead mining, and its
+      importance varied from mine to mine.
 
-      The district layer gives the regional context. The site pins are individual
-      records, and a lead mine is not automatically a silver mine. Start with
-      [recorded sites](state:silver-recorded) before adding the modelled
-      [silver target synthesis](state:silver-targets).
+      The paradox is easy to state. Aberystwyth had a mint that coined silver
+      for Charles I, yet the district's silver is the hardest part of its
+      production record to recover. The mint proves that silver existed and was
+      valuable. The mining returns do not give a clean total for it.
+
+      The district layer gives the regional context. The site pins are
+      individual records, and a lead mine is not automatically a silver mine.
+      Start with [recorded sites](state:silver-recorded) before adding the
+      modelled [silver target synthesis](state:silver-targets).
+
+      !> **Basis:** Register — the site layer records lead, zinc and silver evidence separately; the reporting units model output above a recorded floor.
+      !> **Confidence:** High — the distinction between recorded and modelled silver is explicit.
+      !> **Caveat:** A lead site is not automatically a silver mine, and a modelled ounce is not a weighed ounce.
   - id: cwmystwyth
     title: Cwmystwyth and the Ystwyth valley
     state: cwmystwyth
@@ -133,15 +158,18 @@ sections:
       - cite-jones-1922
       - cite-cwmystwyth-wikipedia
     body: |
-      Cwmystwyth lies in the Ystwyth valley, not the Rheidol proper. Its main ores
-      were galena and sphalerite: lead dominated until about 1884, after which zinc
-      became more important. Recorded silver production was 33,509 ounces between
-      1848 and 1916, relatively low compared with mines north of the Rheidol.
+      Cwmystwyth lies in the Ystwyth valley, not the Rheidol proper. Its main
+      ores were galena and sphalerite: lead dominated until about 1884, after
+      which zinc became more important. Recorded silver production was 33,509
+      ounces between 1848 and 1916, relatively low compared with mines north of
+      the Rheidol.
 
-      The valley’s mining landscape includes hushing channels, adits and processing
-      floors. Open the [Cwmystwyth mine record](state:cwmystwyth), the
+      The valley's mining landscape includes hushing channels, adits and
+      processing floors. Open the [Cwmystwyth mine record](state:cwmystwyth), the
       [Ystwyth Valley reporting unit](state:ystwyth-valley), or the
-      [Cwmystwyth history stop](theme:rheidol-silver?stop=0).
+      [Cwmystwyth history stop](theme:rheidol-silver?stop=0). The
+      [structure state](state:cwmystwyth-structure) adds the modern structural
+      interpretation.
   - id: rheidol
     title: The Rheidol mines
     state: rheidol-valley
@@ -153,7 +181,7 @@ sections:
     body: |
       Mines on the south side of the Rheidol valley were consolidated as Rheidol
       United Mines in 1855, and working continued until 1933. Cwm Rheidol worked
-      zinc from 1900 to 1912. The valley’s mines are part of the Central Wales
+      zinc from 1900 to 1912. The valley's mines are part of the Central Wales
       quartz–sulphide vein system.
 
       The [Rheidol Valley reporting unit](state:rheidol-valley) records 361,347
@@ -176,7 +204,8 @@ sections:
 
       [Goginan and Melindwr](state:goginan) shows the unit boundary and its
       estimates; the [Goginan mine record](state:goginan-mine) shows one site
-      inside it.
+      inside it, and the [structure state](state:goginan-structure) adds the
+      modern structural reading.
   - id: mint
     title: Aberystwyth and the mint
     state: aberystwyth-mint
@@ -185,10 +214,10 @@ sections:
       - cite-boon-cardiganshire-1993
       - cite-jones-1922
     body: |
-      Charles I’s indenture of 30 July 1637 licensed Thomas Bushell to coin Welsh
-      silver at Aberystwyth Castle. The mint operated until 1642 and produced
-      halfcrowns, shillings and smaller silver. Its privy mark was the open book,
-      and its coins carry the Prince of Wales’s plumes.
+      Charles I's indenture of 30 July 1637 licensed Thomas Bushell to coin
+      Welsh silver at Aberystwyth Castle. The mint operated until 1642 and
+      produced halfcrowns, shillings and smaller silver. Its privy mark was the
+      open book, and its coins carry the Prince of Wales's plumes.
 
       The mint is a documented Aberystwyth institution; the sources consulted do
       not support an Edward I mint there. Its silver is documented as coming from
@@ -196,6 +225,33 @@ sections:
       Cwmystwyth or any single mine supplied a particular coinage. The
       [Aberystwyth mint history stop](theme:rheidol-silver?stop=2) holds the
       coinage evidence.
+
+      !> **Basis:** Cited record — Morrieson and Boon document the mint and its Cardiganshire silver; no per-mine supply ledger survives.
+      !> **Confidence:** High — the mint's operation is documented.
+      !> **Caveat:** Do not attach the mint's silver to one named mine.
+  - id: law
+    title: Why silver is under-recorded
+    state: silver-recorded
+    citation_ids:
+      - cite-ridgway-silver-1983
+      - cite-burt-mineral-statistics-1983
+      - cite-bgs-or1014
+      - cite-hansard-1891-gold-silver-wales
+    body: |
+      The legal history made gold and silver a separate Crown interest. The
+      practical consequence for the record was a reporting hierarchy: lead and
+      zinc were the products that were weighed, sold and returned; silver was
+      often a by-product whose recovery was not recorded consistently.
+
+      The Mineral Statistics admitted that silver returns were not exact and
+      did not record silver at 3 oz per ton of ore or less. The BGS record for
+      Central Wales warns that recorded mine outputs may not be the true total.
+      The 1891 Hansard answer — 447 leases and licences, royalties on only five
+      — is the legal trace of the same problem.
+
+      !> **Basis:** Cited record — Ridgway, Burt and Waite, BGS OR/10/14 and Hansard 1891 document the reporting limit; GeoCymru's model adds a flat under-reporting uplift.
+      !> **Confidence:** Medium-high — the direction is well supported; the magnitude is modelled.
+      !> **Caveat:** GeoCymru does not claim deliberate concealment or a quantitative lead-zinc over-reporting figure.
   - id: evidence
     title: What the silver figures mean
     state: silver-recorded
@@ -217,3 +273,8 @@ sections:
 
       > Read the interval, the assumptions and the evidence class before reading
       > the median. A prior-only row is not a measurement.
+
+      The [Welsh Gold guide](guide:welsh-gold?section=law) explains the legal
+      side of the same story; the [North East Wales
+      guide](guide:north-east-wales?section=silver) follows the Halkyn–Minera
+      silver unit.

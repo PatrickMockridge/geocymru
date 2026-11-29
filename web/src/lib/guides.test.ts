@@ -114,6 +114,38 @@ describe('guide normalisation', () => {
     }
   });
 
+  it('normalises an inference block and drops a malformed one', () => {
+    const withInference = {
+      ...guide,
+      sections: [
+        {
+          ...guide.sections[0],
+          blocks: [
+            {
+              kind: 'inference',
+              label: 'GeoCymru inference',
+              basis: [{ kind: 'text', text: 'Cited record.' }],
+              confidence: [{ kind: 'text', text: 'Medium.' }],
+              caveat: [{ kind: 'text', text: 'Not quantified.' }],
+            },
+            {
+              kind: 'inference',
+              basis: [{ kind: 'text', text: 'Missing fields.' }],
+            },
+          ],
+        },
+      ],
+    };
+    const detail = normaliseGuide(withInference);
+    const block = detail?.sections[0].blocks[0];
+    expect(block?.kind).toBe('inference');
+    if (block?.kind === 'inference') {
+      expect(block.label).toBe('GeoCymru inference');
+      expect(block.caveat[0].text).toBe('Not quantified.');
+    }
+    expect(detail?.sections[0].blocks).toHaveLength(1);
+  });
+
   it('rejects a malformed canonical state', () => {
     expect(normaliseUrlState({ view: { z: 9 } })).toBeNull();
     expect(

@@ -127,7 +127,8 @@ describe('guide state transition', () => {
     );
     expect(transition.state.guide).toEqual(guide);
     expect(transition.state.notice).toBe('Clogau');
-    expect(transition.effects[0]).toEqual({
+    expect(transition.effects[0]).toEqual({ kind: 'terrainPitch', enabled: false });
+    expect(transition.effects.find((effect) => effect.kind === 'flyTo')).toEqual({
       kind: 'flyTo',
       center: [-3.9636, 52.7622],
       zoom: 13,

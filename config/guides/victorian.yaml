@@ -36,6 +36,7 @@ states:
       commodities: [COAL]
       districts: [south_wales_coalfield, pembrokeshire_anthracite, south_wales_limestone, unassigned]
     layers: [sites, bedrock, heritage, hillshade, districts]
+    terrain3d: true
   slate:
     label: Penrhyn Quarry
     view: {z: 12.5, lat: 53.17, lon: -4.06}
@@ -52,6 +53,16 @@ states:
       districts: [dolgellau_gold_belt]
     layers: [sites, bedrock, heritage, hillshade]
     focus: {kind: site, id: wls:clogau-0a01f8}
+  gold-model:
+    label: The Harlech gold reporting unit
+    view: {z: 9.5, lat: 52.75, lon: -3.9}
+    filters:
+      commodities: [AU]
+      districts: [dolgellau_gold_belt, harlech_dome]
+    layers: [sites, bedrock, districts, hillshade]
+    synthesis: gold
+    precious: unit:harlech-gold
+    focus: {kind: unit, id: unit:harlech-gold}
   lead:
     label: Cwmystwyth
     view: {z: 11.0, lat: 52.417, lon: -3.75}
@@ -60,6 +71,15 @@ states:
       districts: [central_wales]
     layers: [sites, bedrock, heritage, hillshade]
     focus: {kind: site, id: wls:cwmystwyth-263cbe}
+  lead-model:
+    label: The Ystwyth Valley silver reporting unit
+    view: {z: 10.5, lat: 52.36, lon: -3.82}
+    filters:
+      commodities: [PB, AG, ZN]
+      districts: [central_wales]
+    layers: [sites, bedrock, districts, hillshade]
+    precious: unit:ystwyth-valley
+    focus: {kind: unit, id: unit:ystwyth-valley}
   ports:
     label: Cardiff, Barry and the coal ports
     view: {z: 10.0, lat: 51.45, lon: -3.17}
@@ -82,7 +102,7 @@ states:
 
 sections:
   - id: overview
-    title: The high tide
+    title: A transport system with mines attached
     state: victorian
     citation_ids:
       - cite-hbci-vol3-church-1986
@@ -94,10 +114,19 @@ sections:
       and lead from central Wales all reached national and international
       markets.
 
+      The usual way to tell this story is commodity by commodity. A better way
+      is to follow the transport system. Railways and docks turned dispersed
+      mineral districts into an export economy, and the ports became the places
+      where Welsh geology met world prices.
+
       The [Victorian state](state:victorian) filters the register to those four
       commodities. It is a view of recorded sites, not a production census.
+
+      !> **Basis:** Cited record — HBCI, Strahan and Gwyn document coal, slate and metal exports; the railway and dock network is the common carrier.
+      !> **Confidence:** High — the transport system is well documented.
+      !> **Caveat:** Transport enabled the trade; it did not create the geology or the demand.
   - id: coal
-    title: Coal
+    title: Coal and the valleys
     state: coal
     citation_ids:
       - cite-strahan-south-wales-coalfield-1899
@@ -108,11 +137,17 @@ sections:
       field in Wales. Steam coal and anthracite served different markets, and
       the valleys became the routes into the seams.
 
-      The [coal state](state:coal) opens the coalfield view. The [Welsh Coal
-      guide](guide:welsh-coal?section=coalfield) follows the industry, its
-      communities and its disasters.
+      The coalfield's geography shaped its transport. Seams outcrop around the
+      rim and dip inward, so the valleys became natural corridors. Railways
+      followed the valleys to the ports, and the ports grew with the trade. By
+      the early twentieth century, the coalfield had pulled population and
+      employment south on a scale that no other Welsh industry matched.
+
+      The [coal state](state:coal) opens the coalfield view with the terrain
+      tilted. The [Welsh Coal guide](guide:welsh-coal?section=coalfield) follows
+      the industry, its communities and its disasters.
   - id: slate
-    title: Slate
+    title: Slate and the narrow gauge
     state: slate
     citation_ids:
       - cite-gwyn-welsh-slate-2015
@@ -122,6 +157,11 @@ sections:
       The slate industry expanded massively in the nineteenth century. Penrhyn,
       Dinorwic and the Blaenau Ffestiniog quarries employed thousands of men and
       shaped whole communities.
+
+      Slate is heavy and relatively low-value, so the narrow-gauge railways were
+      not a charming accessory; they were the industry's lifeline. The
+      Ffestiniog Railway carried slate from Blaenau to the sea, and the
+      quarries built their own networks to the main lines and ports.
 
       The [Penrhyn state](state:slate) opens the quarry site record. The [Welsh
       Slate guide](guide:welsh-slate?section=penrhyn-dinorwic) follows the
@@ -138,10 +178,20 @@ sections:
       nineteenth century. Clogau and Gwynfynydd were the best-known mines, and
       their gold later acquired a royal association.
 
-      Lead and silver continued to be worked in central Wales. The [gold
-      state](state:gold) opens Clogau, and the [lead state](state:lead) opens
-      Cwmystwyth. The [Welsh Gold guide](guide:welsh-gold?section=dolgellau)
-      follows the gold belt in detail.
+      Gold was a small, high-value trade; lead was a large, low-value one. The
+      two are often grouped as "metals", but they behaved differently. Gold
+      could bear high transport costs and attract speculative capital. Lead
+      depended on smelting, freight and a steady market.
+
+      The [gold state](state:gold) opens Clogau, and the [lead
+      state](state:lead) opens Cwmystwyth. The [gold model
+      state](state:gold-model) adds the Harlech reporting unit and the gold
+      target surface; the [lead model state](state:lead-model) adds the Central
+      Wales silver unit.
+
+      !> **Basis:** Model — the precious-metal model records 131,000 oz of gold in the Harlech unit and 2.5 million oz of silver in Central Wales; both are floors, with modelled intervals above them.
+      !> **Confidence:** Medium — the recorded totals are documentary; the modelled uplift is not a measurement.
+      !> **Caveat:** Size-class, cluster-sparsity and Crown-bias priors are not applied; the model is not a reserve or resource estimate.
   - id: railways-docks
     title: Railways and docks
     state: ports
@@ -153,6 +203,11 @@ sections:
       Railways and docks were the infrastructure of the mineral economy. The
       Taff Vale Railway carried coal from the valleys to Cardiff, and Barry
       Docks were built to handle the export trade.
+
+      The ports are the place where the story becomes global. Cardiff and Barry
+      did not merely export coal; they set the prices and timings that shaped
+      the collieries inland. A railway timetable could decide whether a valley
+      could sell its coal at a profit.
 
       The [ports state](state:ports) opens the Cardiff, Barry and coal ports
       history stop. The map does not reconstruct every railway line; it shows
@@ -169,9 +224,12 @@ sections:
       studied the coal measures, the slate districts and the metal orefields,
       and their memoirs remain a foundation for later work.
 
-      The [survey state](state:survey) opens the Geological Survey history stop
-      and shows the bedrock and fault layers. The guide does not claim that the
-      survey mapped every mineral deposit.
+      The survey is part of the industrial story, not a separate academic
+      appendix. Mapping the coal measures and the orefields was a commercial
+      activity as well as a scientific one. The [survey
+      state](state:survey) opens the Geological Survey history stop and shows the
+      bedrock and fault layers. The guide does not claim that the survey mapped
+      every mineral deposit.
   - id: labour
     title: Labour and unrest
     state: victorian-record
@@ -187,7 +245,7 @@ sections:
       The [Victorian record state](state:victorian-record) returns to the
       commodity view. The [Twentieth-Century
       guide](guide:twentieth-century?section=overview) takes the story into the
-      next century.
+      next century, when the coal economy reached its peak and then broke.
   - id: reading
     title: Reading the Victorian map
     state: victorian-record
@@ -197,7 +255,7 @@ sections:
       - cite-gwyn-welsh-slate-2015
     body: |
       The register is a mining and quarrying register, not a production census.
-      Many Victorian sites are recorded from a single source, and the map’s
+      Many Victorian sites are recorded from a single source, and the map's
       confidence and source-count fields should be read before treating a pin as
       a complete record.
 
@@ -207,5 +265,6 @@ sections:
       > The map shows recorded sites. It does not show every working, and it
       > does not measure output.
 
-      Return to the [Victorian overview](state:victorian) or continue to the
-      [Twentieth-Century guide](guide:twentieth-century?section=overview).
+      The [Twentieth-Century guide](guide:twentieth-century?section=overview)
+      continues the story; the [Welsh Gold guide](guide:welsh-gold?section=law)
+      explains why the gold figures are especially difficult to read.

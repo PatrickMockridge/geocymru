@@ -637,6 +637,13 @@ try {
   if (Number(guideOpen.z) !== 7.1) {
     throw new Error(`guide start state did not set the camera: ${JSON.stringify(guideOpen)}`);
   }
+  await waitForSelector('[data-guide-inference]');
+  const inferenceText = await evaluate(
+    `document.querySelector('[data-guide-inference]')?.textContent ?? ''`,
+  );
+  if (!String(inferenceText).includes('Basis') || !String(inferenceText).includes('Caveat')) {
+    throw new Error('GeoCymru inference block was not rendered');
+  }
 
   await evaluate(`document.querySelector('.guide-menu > summary')?.click()`);
   await sleep(200);
@@ -858,6 +865,7 @@ try {
   if (!openedNeolithic) throw new Error('Neolithic guide link not found');
   await waitForSelector('.guide-panel h1');
   await waitForSelector('[data-guide-state="graig-lwyd"]');
+  await sleep(1500);
   const neolithicOpen = await search();
   if (neolithicOpen.guide !== 'neolithic') {
     throw new Error(`Neolithic guide did not open: ${JSON.stringify(neolithicOpen)}`);

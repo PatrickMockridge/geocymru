@@ -2,7 +2,7 @@
 
 GeoCymru publishes a curated history graph alongside the site register. It links
 every published site to its district and stated commodities, and links documented
-sites, people, organisations, events, artefacts and places into 21 themes, and links gold/silver reporting units to
+sites, people, organisations, events, artefacts and places into 22 themes, and links gold/silver reporting units to
 districts, commodities, Crown entities and mines.
 
 The graph is a static artifact, not a graph database. It is built from
@@ -34,6 +34,7 @@ metadata, then published as JSON, CSV, Parquet, SQLite and MCP tools.
 | Iron Age Wales | Cross-cutting | period | Tre'r Ceiri, Castell Henllys, Llyn Cerrig Bach |
 | Post-Roman Wales | Cross-cutting | period | Dinas Powys, Offa's Dyke, the Dolaucothi record gap |
 | Medieval Wales | Cross-cutting | period | Cwmystwyth, the Cardiganshire lead field, lordship |
+| Deindustrialisation and after | Cross-cutting | labour, place, period | Coal peak, closures, population, language, service economy |
 
 Themes are lenses, not partitions. A site or entity can appear in several themes.
 The `subject` is the sidebar grouping; `lenses` describe the angle and are not

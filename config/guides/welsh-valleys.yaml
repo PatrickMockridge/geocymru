@@ -5,9 +5,9 @@ order: 16
 group: geographical
 summary: >
   The south Wales valleys were first an iron landscape and then a coal one.
-  This guide follows Merthyr’s ironworks, Blaenavon, the Rhondda collieries,
-  Aberfan, Senghenydd, the 1984–85 strike and Tower, and explains how the map
-  separates works, mines and communities.
+  This guide follows Merthyr's ironworks, Blaenavon, the Rhondda collieries,
+  Aberfan, Senghenydd, the 1984–85 strike and Tower, and explains what the
+  post-coal condition did to the valleys.
 theme: iron-and-steel
 subject: Iron, coal and community
 region: South Wales valleys
@@ -110,8 +110,16 @@ states:
       districts: [south_wales_coalfield]
     layers: [sites, heritage, hillshade]
     focus: {kind: site, id: wls:north-rhondda-colliery-ad6d46}
+  rhondda-structure:
+    label: The structural setting in the Rhondda
+    view: {z: 12.2, lat: 51.6915, lon: -3.6122}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield]
+    layers: [sites, heritage, mine_structure, hillshade]
+    focus: {kind: site, id: wls:north-rhondda-colliery-ad6d46}
   strike:
-    label: The 1984–85 miners’ strike
+    label: The 1984–85 miners' strike
     view: {z: 8.8, lat: 51.72, lon: -3.45}
     filters:
       commodities: [COAL]
@@ -126,10 +134,26 @@ states:
       districts: [south_wales_coalfield]
     layers: [sites, heritage, hillshade]
     focus: {kind: site, id: wls:tower-colliery-f19932}
+  tower-structure:
+    label: The structural setting at Tower
+    view: {z: 12.5, lat: 51.727, lon: -3.555}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield]
+    layers: [sites, heritage, mine_structure, hillshade]
+    focus: {kind: site, id: wls:tower-colliery-f19932}
+  deindustrial-valleys:
+    label: The post-coal valleys
+    view: {z: 8.8, lat: 51.72, lon: -3.45}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield, south_wales_limestone, unassigned]
+    layers: [sites, districts, hillshade]
+    terrain3d: true
 
 sections:
   - id: overview
-    title: The valleys as an industrial landscape
+    title: One landscape, two extractive economies
     state: welsh-valleys
     citation_ids:
       - cite-wilkins-iron-steel-wales-1903
@@ -138,9 +162,15 @@ sections:
     body: |
       The south Wales valleys were shaped by two industries in sequence. Merthyr
       Tydfil and its ironworks came first, drawing on local ironstone, limestone
-      and coal; from the later nineteenth century the coalfield’s collieries
+      and coal; from the later nineteenth century the coalfield's collieries
       became the dominant employer. The start state filters both coal and iron,
       because the valleys story cannot be told with only one commodity.
+
+      The sequence matters. Iron built the first industrial towns; coal then
+      pulled population and employment into the valleys on a much larger scale.
+      The second economy did not simply replace the first. It overlaid it, and
+      when coal went, the valleys were left with the infrastructure and the
+      communities of both.
 
       Wilkins covers the Welsh iron trade and Strahan the coalfield geology; the
       coal-industry synthesis sets out the national industry. Open the
@@ -149,7 +179,7 @@ sections:
       [Welsh Coal guide](guide:welsh-coal?section=overview) gives the
       commodity-wide view, and the
       [copper guide](guide:welsh-copper?section=swansea) follows the smelting
-      economy at the coalfield’s edge.
+      economy at the coalfield's edge.
   - id: coalfield
     title: The coalfield basin
     state: coalfield-geology
@@ -158,15 +188,18 @@ sections:
       - cite-strahan-coals-south-wales-1908
       - cite-hbci-vol3-church-1986
     body: |
-      The South Wales Coalfield is a Carboniferous Coal Measures basin. Its seams
-      outcrop around the rim of the field and dip inward, which is why the
-      valleys became the routes into the coal. Steam coal from the eastern
-      valleys and anthracite from the west served different markets.
+      A valley in the coalfield is a corridor cut into a tilted basin. The seams
+      reach the surface around the rim and dip toward the centre, so a valley
+      that follows the dip gives access to a sequence of seams without a single
+      deep shaft. That is why the settlement pattern follows the valley floors
+      and not a grid.
 
-      Strahan’s district memoir describes the succession, and his study of the
-      coals explains the anthracite district; the coal-industry synthesis
-      supplies the trade context. Open the
-      [coalfield geology state](state:coalfield-geology) or the
+      The geology also separates the markets. Eastern steam coal and western
+      anthracite occur in different parts of the field and were sold into
+      different trades. Strahan's memoir describes the succession; the
+      coal-industry synthesis supplies the trade context.
+
+      Open the [coalfield geology state](state:coalfield-geology) or the
       [Welsh Coal coalfield section](guide:welsh-coal?section=coalfield). The
       1:625,000 bedrock layer is regional context, not a seam-level survey.
   - id: merthyr
@@ -182,13 +215,13 @@ sections:
       iron towns of the early nineteenth century. The works drew on local
       ironstone, limestone and coal, and they were processing sites rather than
       mines. The register has no Cyfarthfa or Dowlais ironworks site record, so
-      this guide uses the history graph’s place entities rather than pretending
+      this guide uses the history graph's place entities rather than pretending
       a mine pin is the works.
 
-      [Coflein’s Cyfarthfa record](cite:cite-coflein-cyfarthfa) and
+      [Coflein's Cyfarthfa record](cite:cite-coflein-cyfarthfa) and
       [Dowlais record](cite:cite-coflein-dowlais) anchor the works, and Wilkins
       covers the Welsh iron trade. In 1831 ironworkers and miners rose against
-      wage cuts and debt; Williams’s monograph is the standard account of the
+      wage cuts and debt; Williams's monograph is the standard account of the
       Merthyr Rising. Open the [Merthyr state](state:merthyr), the
       [Dowlais state](state:dowlais), the
       [Merthyr theme stop](theme:iron-and-steel?stop=0) or the
@@ -201,7 +234,7 @@ sections:
       - cite-blaenavon-nomination-1999
       - cite-hbci-vol3-church-1986
     body: |
-      Blaenavon’s ironworks, coal mines, railway and workers’ housing form the
+      Blaenavon's ironworks, coal mines, railway and workers' housing form the
       Blaenavon Industrial Landscape, inscribed by UNESCO in 2000. Big Pit is
       the best-known colliery in the landscape and is now the national coal
       museum. The designation recognises an ensemble of industry and community;
@@ -240,17 +273,20 @@ sections:
       - cite-morris-williams-coal-1958
       - cite-strahan-south-wales-coalfield-1899
       - cite-hbci-vol3-church-1986
+      - cite-wikipedia-south-wales-coalfield
     body: |
       The Rhondda valleys were among the most densely worked parts of the
       coalfield. The register records North Rhondda, Rhondda Main, Glenrhondda
-      and Dyffryn Rhondda collieries as individual sites. There is no Rhondda
-      history entity in the curated graph, so the guide focuses the North
-      Rhondda site record and lets the map carry the local detail.
+      and Dyffryn Rhondda collieries as individual sites. The Rhondda also
+      illustrates the population shift: fewer than 1,000 people in 1851, over
+      150,000 by 1911.
 
       Morris and Williams cover the regional coal industry, Strahan the
       geology, and the coal-industry synthesis the wider trade. Open the
       [Rhondda state](state:rhondda) or the
-      [Welsh Coal coalfield section](guide:welsh-coal?section=coalfield).
+      [Welsh Coal coalfield section](guide:welsh-coal?section=growth). The
+      [structure state](state:rhondda-structure) adds the modern structural
+      interpretation of the valley.
   - id: aberfan
     title: Aberfan and tip safety
     state: aberfan
@@ -260,22 +296,17 @@ sections:
       - cite-gov-wales-coal-tips
       - cite-law-commission-coal-tips-2022
     body: |
-      On 21 October 1966 a coal waste tip above Aberfan collapsed, killing 144
-      people including 116 children. The Tribunal of Inquiry blamed the National
-      Coal Board. The disaster changed how coal waste and tip safety were
-      regulated, and the Law Commission’s 2022 report sets out the modern
-      regulatory debate.
+      Aberfan is a village story before it is a policy story. A waste tip above
+      the community gave way in October 1966, killing 144 people, most of them
+      children. The loss fell on a school and a neighbourhood, and the inquiry
+      that followed became a national reckoning with coal waste.
 
-      GeoCymru does not publish coal-tip geometry or attributes. Aberfan is an
-      event and a place in the history graph, not a site record or a tip
-      feature. Open the [Aberfan state](state:aberfan) or the
-      [Aberfan history stop](theme:coal?stop=1); the official GOV.WALES viewer
-      is the place to look for tip records. The
-      [Welsh Coal guide](guide:welsh-coal?section=aberfan) covers the disaster
-      in detail.
-
-      > The absence of a tip layer is deliberate. It is a licence and safety
-      > constraint, not a judgement that the tips are unimportant.
+      For the valleys, the disaster is part of the social memory of coal. It is
+      also a warning about what happens when a community trusts an industry to
+      manage a hazard that the industry has every incentive to treat as
+      cheap. The [Aberfan state](state:aberfan) opens the history stop; the
+      [Welsh Coal guide](guide:welsh-coal?section=aberfan) carries the full
+      chronology and the tip-layer caveat.
   - id: senghenydd
     title: Senghenydd
     state: senghenydd
@@ -287,7 +318,7 @@ sections:
       On 14 October 1913 an explosion at Universal Colliery, Senghenydd, killed
       439 people, the worst mining disaster in British history. The official
       report is the primary authority, and the Coflein record anchors the
-      colliery. Like Big Pit, the site is in the register’s `unassigned`
+      colliery. Like Big Pit, the site is in the register's `unassigned`
       district, so this state filters `unassigned` with coal.
 
       Open the [Senghenydd state](state:senghenydd) or the
@@ -303,17 +334,18 @@ sections:
       - cite-gilbert-class-community-1992
       - cite-hbci-vol5-ashworth-1986
     body: |
-      The 1984–85 miners’ strike was a national NUM dispute over colliery
-      closures. South Wales was a strong centre of support, and the dispute
-      reshaped coalfield communities. Support, policing, media coverage and
-      community experience varied, and the history graph does not claim that
-      every colliery participated in the same way.
+      In the valleys, the 1984–85 strike was a community event as much as a
+      workplace dispute. Support was strong, but it was organised through
+      kitchens, chapels, welfare funds and neighbourhood networks as well as
+      picket lines. The experience was not uniform: policing, media attention
+      and local politics varied from valley to valley.
 
       Curtis, Francis and Gilbert support that differentiated picture; the
       nationalised-industry volume gives the NCB context. Open the
       [strike state](state:strike) or the
       [strike theme stop](theme:coal?stop=3). The
-      [Welsh Coal guide](guide:welsh-coal?section=strike) follows the dispute.
+      [Welsh Coal guide](guide:welsh-coal?section=strike) follows the national
+      dispute.
   - id: tower
     title: Tower Colliery
     state: tower
@@ -321,20 +353,19 @@ sections:
       - cite-tower-wikipedia
       - cite-hbci-vol5-ashworth-1986
       - cite-curtis-south-wales-miners-2013
+      - cite-wikipedia-aberpergwm
     body: |
-      Tower Colliery closed on 22 April 1994. A workforce buyout reopened it in
-      January 1995, and it closed finally on 25 January 2008. Tower was the last
-      deep coal mine in Wales and a symbol of worker-owned industry. The deep
-      mine is a separate site from the Tower opencast workings in the register.
+      Tower matters in the valleys as a story of worker ownership. When the pit
+      was threatened with closure, the workforce bought it and ran it. That
+      experiment kept mining going into the 2000s and became a symbol of what a
+      coalfield community could do for itself.
 
-      The buyout chronology rests on contemporary reporting; no independent
-      monograph was located. The nationalised-industry volume and Curtis give
-      context. Open the [Tower state](state:tower) or the
-      [Tower theme stop](theme:coal?stop=4). The
-      [Welsh Coal guide](guide:welsh-coal?section=tower) gives the site story.
-
-      > The site pin is the colliery record. It is not a claim that the
-      > workings, the opencast site and the museum are the same place.
+      It did not reverse the wider closure programme, and it did not create a
+      new local economy. The mine's final closure is the end of the deep-coal
+      era in the South Wales coalfield; Aberpergwm, a drift mine, continued. The
+      [Tower state](state:tower) opens the site record and the [Welsh Coal
+      guide](guide:welsh-coal?section=tower) carries the buyout chronology and
+      the site-record caveat.
   - id: community
     title: Class, community and collective action
     state: valleys-coal-wide
@@ -345,8 +376,8 @@ sections:
     body: |
       Coalfield communities were not uniform. The comparative literature
       stresses different experiences of work, migration, chapel and union
-      life, and collective action across the valleys. Gilbert’s study, Curtis’s
-      monograph and Francis’s strike history support that differentiated view
+      life, and collective action across the valleys. Gilbert's study, Curtis's
+      monograph and Francis's strike history support that differentiated view
       across different periods.
 
       Open the [wide coal state](state:valleys-coal-wide) or the
@@ -354,6 +385,33 @@ sections:
       [Welsh Coal guide](guide:welsh-coal?section=strike) follows the 1984–85
       dispute, and the [North East Wales guide](guide:north-east-wales?section=coalfield)
       turns to a different coalfield.
+  - id: after
+    title: After coal
+    state: deindustrial-valleys
+    citation_ids:
+      - cite-hbci-vol5-ashworth-1986
+      - cite-curtis-south-wales-miners-2013
+      - cite-ons-census-2021-wales-population
+      - cite-welsh-government-regional-gva-2024
+      - cite-beatty-fothergill-gore-state-coalfields-2019
+      - cite-wikipedia-south-wales-valleys
+    body: |
+      The valleys after coal are a study in partial replacement. The upper
+      valleys lost population; the remaining residents are older, more likely to
+      commute and more dependent on public-sector work. The lower valleys and
+      the coastal cities fared differently, which is why a single "Welsh
+      deindustrialisation" story flattens the geography.
+
+      Cardiff's service growth is real, but it is not a valley transition. The
+      jobs are often elsewhere, the wages are often lower, and the coalfield
+      studies continue to record concentrated deprivation and low job density.
+      The [post-coal state](state:deindustrial-valleys) shows the sites with the
+      terrain tilted; the demographic evidence is in the citations, not the
+      layer.
+
+      !> **Basis:** Cited record — census and coalfield data show out-migration, ageing and concentrated deprivation in the upper valleys.
+      !> **Confidence:** Medium — the pattern is measured; its causes are debated.
+      !> **Caveat:** The map has no population layer, so this reading rests on statistics outside the scene.
   - id: reading
     title: Reading the valleys map
     state: valleys-coal-wide
@@ -378,3 +436,7 @@ sections:
 
       > `unassigned` is not a Valleys district. It is a Wales-wide residual
       > bucket; pair it with a commodity filter or keep it out of the state.
+
+      The [Twentieth-Century guide](guide:twentieth-century?section=deindustrialisation)
+      takes the political story; the [Early Industrial
+      guide](guide:early-industrial?section=merthyr) follows the iron phase.

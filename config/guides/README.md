@@ -24,8 +24,13 @@ expands its named map states and publishes the article to
 - Only the 14 real config layers may appear in `layers`. `synthesis` controls the
   gold/silver target overlay; it is not a layer.
 - Use restricted Markdown-lite only: paragraphs, `###` subheads, `-` lists,
-  `>` callouts, `**bold**`, `*italic*`, and the typed links documented in
-  `docs/guides.md`. No raw HTML, no `http://`, no `javascript:`.
+  `>` callouts, `!>` inference blocks, `**bold**`, `*italic*`, and the typed
+  links documented in `docs/guides.md`. No raw HTML, no `http://`, no
+  `javascript:`.
+- An inference block is exactly three contiguous `!>` lines: `Basis`,
+  `Confidence`, `Caveat`. `Basis` starts `Model —`, `Cited record —` or
+  `Register —`; `Confidence` is editorial, not statistical; `Caveat` is
+  required. Do not use it to introduce an uncited empirical fact.
 - Guide prose is CC BY 4.0, “GeoCymru contributors”. Images keep their per-file
   Commons licence and attribution.
 

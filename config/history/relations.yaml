@@ -924,3 +924,45 @@ relations:
     confidence: 0.9
     basis: curated:period:post-roman-wales
     citation_ids: [cite-coflein-offas-dyke-306866, cite-davies-wales-early-middle-ages-1982]
+
+  # --- Deindustrialisation and after --------------------------------------
+  - subject: "hist:event:coal-closures-1984-2008"
+    predicate: occurred_at
+    object: "hist:place:south-wales-coalfield"
+    label: Deep coal mining in the South Wales coalfield
+    confidence: 0.9
+    basis: curated:history:coal-closures
+    citation_ids: [cite-hbci-vol5-ashworth-1986, cite-curtis-south-wales-miners-2013]
+  - subject: "hist:event:coal-closures-1984-2008"
+    predicate: associated_with
+    object: "hist:event:miners-strike-1984"
+    label: Closure programme and the 1984-85 strike
+    confidence: 0.9
+    basis: curated:history:coal-closures
+    citation_ids: [cite-hansard-1985-coal-dispute, cite-curtis-south-wales-miners-2013]
+  - subject: "hist:event:coal-closures-1984-2008"
+    predicate: associated_with
+    object: "hist:event:tower-buyout"
+    label: Tower closure and worker buyout
+    confidence: 0.9
+    basis: curated:history:coal-closures
+    citation_ids: [cite-hbci-vol5-ashworth-1986, cite-tower-wikipedia]
+  - subject: "hist:place:south-wales-valleys"
+    predicate: located_in
+    object: "hist:place:wales"
+    confidence: 0.95
+    basis: curated:history:south-wales-valleys
+    citation_ids: [cite-ons-census-2021-wales-population, cite-wikipedia-south-wales-valleys]
+  - subject: "hist:place:south-wales-valleys"
+    predicate: associated_with
+    object: "hist:place:south-wales-coalfield"
+    label: Valley communities of the coalfield
+    confidence: 0.9
+    basis: curated:history:south-wales-valleys
+    citation_ids: [cite-beatty-fothergill-gore-state-coalfields-2019, cite-wikipedia-south-wales-coalfield]
+  - subject: "hist:place:cardiff"
+    predicate: located_in
+    object: "hist:place:wales"
+    confidence: 0.95
+    basis: curated:history:cardiff
+    citation_ids: [cite-welsh-government-regional-gva-2024, cite-wikipedia-economy-of-wales]

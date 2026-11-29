@@ -1298,6 +1298,38 @@ section h2 {
   font-size: 13px;
 }
 
+.guide-inference {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent-dark);
+  background: #f3ede0;
+  border-radius: 0 6px 6px 0;
+  font-size: 13px;
+}
+
+.guide-inference-label {
+  margin: 0 0 6px;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+
+.guide-inference dl {
+  margin: 0;
+}
+
+.guide-inference dt {
+  margin-top: 6px;
+  font-weight: 700;
+}
+
+.guide-inference dd {
+  margin: 0 0 4px;
+}
+
 .guide-list {
   margin: 8px 0 12px;
   padding-left: 20px;

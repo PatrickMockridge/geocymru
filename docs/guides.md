@@ -119,6 +119,8 @@ The body is restricted Markdown-lite. Supported blocks:
 - `###` subheads;
 - `-` unordered list items;
 - `>` callouts;
+- `!>` GeoCymru inference blocks (three lines: `Basis`, `Confidence`,
+  `Caveat`, in that order);
 - `**bold**` and `*italic*`.
 
 Supported links:
@@ -133,6 +135,30 @@ Supported links:
 
 Raw HTML, `http://`, protocol-relative URLs, `javascript:` and unknown schemes
 are rejected. React renders typed spans as text nodes; no HTML is produced.
+
+### Fact, model and inference
+
+A guide separates three claim classes:
+
+- **Cited fact** — ordinary prose, supported by the section's citations. Tier-3
+  sources, including Wikipedia, may support but never carry a claim alone.
+- **Model output** — a sentence naming the model and interval, or an inference
+  block whose `Basis` begins `Model —`. Recorded output is a floor; modelled
+  output is not a reserve or resource.
+- **GeoCymru interpretation** — an inference block whose `Basis` begins
+  `Cited record —` or `Register —`. It must state the basis, an editorial
+  confidence and a caveat. `Confidence` is editorial, not statistical.
+
+An inference block is a single contiguous run of three `!>` lines:
+
+```text
+!> **Basis:** Cited record — 1891 Hansard (447 leases, 5 royalties, £1,578); Mineral Statistics did not record silver at 3 oz/t or less.
+!> **Confidence:** Medium — direction supported; magnitude modelled, not measured.
+!> **Caveat:** GeoCymru has no lead–zinc output audit; "over-reported" is not quantified.
+```
+
+Do not use an inference block to introduce a new empirical fact. If the claim
+needs evidence, cite it in normal prose or soften it.
 
 ## Publication and validation
 

@@ -150,13 +150,15 @@ function guideTransition(
     : label;
   const next = { ...applied.state, notice };
   const effects: Effect[] = [
+    // Apply pitch before the camera move: a pitch animation would otherwise
+    // interrupt the exact flyTo and leave the guide at an intermediate zoom.
+    { kind: 'terrainPitch', enabled: model.terrain3d },
     {
       kind: 'flyTo',
       center: [model.view.lon, model.view.lat],
       zoom: model.view.z,
       exact: true,
     },
-    { kind: 'terrainPitch', enabled: model.terrain3d },
     { kind: 'writeUrl', mode: 'push', model: urlModelOf(next) },
   ];
   if (notice) effects.push({ kind: 'notice', message: notice });

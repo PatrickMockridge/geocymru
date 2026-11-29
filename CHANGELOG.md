@@ -24,6 +24,12 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
   *Victorian Wales* and *Twentieth-Century Wales*. Four new cited history themes
   (`neolithic-wales`, `iron-age-wales`, `post-roman-wales`, `medieval-wales`)
   anchor the earliest periods; the catalogue now lists the chronology first.
+- Full editorial rewrite of all sixteen guided tours as argued, causal stories,
+  with a new `!>` "GeoCymru inference" block that separates cited fact, model
+  output and interpretation. The rewrite adds the
+  `deindustrialisation-and-after` history theme and cited ONS/Welsh Government
+  demographic and economic sources for the coal, population, language and
+  service-economy story.
 - `config/guides/*.yaml`, the `src/geocymru/guides/` parser/validator/publisher,
   `/data/guides/index.json` and `/data/guides/<slug>.json`, and
   `?guide=<slug>&section=<id>` deep links. Guide links use one
@@ -74,6 +80,12 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 - The Guides dropdown groups tours as Mineral, Geographical and Historical.
   Every guide now declares a required `group` in `config/guides/*.yaml`, and the
   published index carries it.
+- Guides now use one narrative architecture: a thesis, causal acts, map states
+  that do analytical work, labelled inference, a single record-critique section
+  and cross-links. Aberfan, the 1984–85 strike and Tower have one chronology
+  home in *Welsh Coal*; other guides take a distinct angle and link to it.
+- The history graph has 22 themes with the new `deindustrialisation-and-after`
+  theme, three new entities and six cited relations.
 - `geocymru infer` now refreshes `site_geology`, `site_districts` and
   `quarry_exposure` before inference; the quarry-exposure builder moved from
   `precious/exposure.py` to `infer/exposure.py`. A clean `infer` no longer

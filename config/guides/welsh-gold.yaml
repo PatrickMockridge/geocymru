@@ -5,8 +5,8 @@ order: 9
 group: mineral
 summary: >
   Welsh gold comes from a small number of quartz-vein and stratabound deposits.
-  This guide follows the two best-known districts, the alluvial screening and the
-  evidence the map actually holds.
+  This guide follows the two best-known districts, the alluvial screening, the
+  Crown's legal claim and the evidence the map actually holds.
 theme: welsh-gold
 subject: Gold
 region: Wales
@@ -51,6 +51,15 @@ states:
       districts: [dolaucothi]
     layers: [sites, bedrock, faults, hillshade]
     focus: {kind: site, id: wls:dolaucothi-74a4a6}
+  dolaucothi-unit:
+    label: The Dolaucothi reporting unit
+    view: {z: 11.0, lat: 52.045, lon: -3.95}
+    filters:
+      commodities: [AU]
+      districts: [dolaucothi]
+    layers: [sites, bedrock, districts, hillshade]
+    precious: unit:dolaucothi
+    focus: {kind: unit, id: unit:dolaucothi}
   dolgellau-gold:
     label: Gold sites in the Dolgellau Gold Belt
     view: {z: 9.2, lat: 52.77, lon: -3.87}
@@ -59,6 +68,16 @@ states:
       districts: [dolgellau_gold_belt, coed_y_brenin]
     layers: [sites, bedrock, faults, hillshade, districts]
     synthesis: gold
+  harlech-unit:
+    label: The Harlech gold reporting unit
+    view: {z: 9.5, lat: 52.77, lon: -3.87}
+    filters:
+      commodities: [AU]
+      districts: [dolgellau_gold_belt, coed_y_brenin]
+    layers: [sites, bedrock, districts, hillshade]
+    synthesis: gold
+    precious: unit:harlech-gold
+    focus: {kind: unit, id: unit:harlech-gold}
   clogau:
     label: Clogau in the Dolgellau Gold Belt
     view: {z: 13, lat: 52.7622, lon: -3.9636}
@@ -67,6 +86,14 @@ states:
       districts: [dolgellau_gold_belt]
     layers: [sites, bedrock, faults, hillshade]
     focus: {kind: site, id: wls:clogau-0a01f8}
+  clogau-structure:
+    label: The structural setting at Clogau
+    view: {z: 12.5, lat: 52.7622, lon: -3.9636}
+    filters:
+      commodities: [AU]
+      districts: [dolgellau_gold_belt]
+    layers: [sites, bedrock, mine_structure, hillshade]
+    focus: {kind: site, id: wls:clogau-0a01f8}
   gwynfynydd:
     label: Gwynfynydd in the Dolgellau Gold Belt
     view: {z: 13, lat: 52.80, lon: -3.90}
@@ -74,6 +101,14 @@ states:
       commodities: [AU]
       districts: [coed_y_brenin]
     layers: [sites, bedrock, faults, hillshade]
+    focus: {kind: site, id: wls:gwynfynydd-c42979}
+  gwynfynydd-structure:
+    label: The structural setting at Gwynfynydd
+    view: {z: 12.5, lat: 52.80, lon: -3.90}
+    filters:
+      commodities: [AU]
+      districts: [coed_y_brenin]
+    layers: [sites, bedrock, mine_structure, hillshade]
     focus: {kind: site, id: wls:gwynfynydd-c42979}
   alluvial-gold:
     label: Alluvial gold screening
@@ -106,7 +141,7 @@ states:
 
 sections:
   - id: overview
-    title: Wales’s gold at a glance
+    title: A wedding ring and a Roman mine
     state: wales-gold
     citation_ids: [cite-bgs-gold-in-britain, cite-gcr-v36-wales]
     body: |
@@ -116,14 +151,24 @@ sections:
       sites with recorded gold, plus a modelled target layer that is described
       later in this guide.
 
+      The modern romance is easy to state: a royal wedding ring, a Welsh mine,
+      a metal that is rare and therefore precious. The history is harder. Welsh
+      gold is a story of small high-grade deposits, speculative companies, a
+      Crown legal claim and a record that often counts the gold less exactly
+      than the lead and copper it was found with.
+
       The distinction matters. A **recorded site** is a place with a stated or
       observed gold connection. A **target** is a favourability judgement made
       from geology, structure and nearby records. Neither is a reserve.
 
       - [Recorded gold sites across Wales](state:gold-recorded)
       - [Gold target synthesis](state:gold-targets)
+
+      !> **Basis:** Register — the gold layer is a set of documented sites; the target surface is a model.
+      !> **Confidence:** High — the distinction between record and model is structural.
+      !> **Caveat:** A target is not a discovery and a recorded site is not a reserve.
   - id: dolaucothi
-    title: Dolaucothi, Rome’s gold mine
+    title: Dolaucothi, Rome's gold mine
     state: dolaucothi-gold
     citation_ids:
       - cite-burnham-burnham-dolaucothi-2004
@@ -140,6 +185,9 @@ sections:
       [Dolaucothi mine record](state:dolaucothi-mine) and the
       [Roman gold history stop](theme:welsh-gold?stop=0) to compare the site
       record with the curated narrative.
+
+      The [reporting unit](state:dolaucothi-unit) shows the model's Dolaucothi
+      area. It is a scenario unit, not a production measurement.
   - id: dolgellau
     title: The Dolgellau Gold Belt
     state: dolgellau-gold
@@ -153,10 +201,12 @@ sections:
       [Gwynfynydd](state:gwynfynydd) are the best-known workings.
 
       The belt is a district-scale geological story, not a claim that every
-      working in the area was a gold mine. The district layer gives that regional
-      context; the site pins remain individual records.
+      working in the area was a gold mine. The district layer gives that
+      regional context; the site pins remain individual records. The
+      [Harlech reporting unit](state:harlech-unit) adds the model's view of the
+      gold province and its recorded-output floor.
   - id: clogau
-    title: Clogau St David’s
+    title: Clogau St David's
     state: clogau
     citation_ids:
       - cite-hall-gold-merioneth-1988
@@ -164,12 +214,15 @@ sections:
       - cite-bgs-gold-in-britain
     body: |
       Clogau, at Bontddu, was first mined for lead in 1854 and turned to gold
-      during the 1862 rush. It became one of the most productive Welsh gold mines.
-      Large-scale work ended in 1911, with intermittent working until 1998.
+      during the 1862 rush. It became one of the most productive Welsh gold
+      mines. Large-scale work ended in 1911, with intermittent working until
+      1998.
 
-      The gold occurs in quartz veins associated with the surrounding sedimentary
-      and igneous rocks. The [Clogau history stop](theme:welsh-gold?stop=1) gives
-      the documented narrative and its citations.
+      The gold occurs in quartz veins associated with the surrounding
+      sedimentary and igneous rocks. The [Clogau history
+      stop](theme:welsh-gold?stop=1) gives the documented narrative and its
+      citations; the [structure state](state:clogau-structure) adds the modern
+      structural interpretation.
   - id: gwynfynydd
     title: Gwynfynydd
     state: gwynfynydd
@@ -177,14 +230,15 @@ sections:
       - cite-hall-gold-merioneth-1988
       - cite-bgs-gold-in-britain
     body: |
-      Gwynfynydd, near Ganllwyd, has a lode discovered in 1860 and worked from the
-      1880s. It produced more than 45,000 troy ounces of gold before mining ceased
-      in 1998.
+      Gwynfynydd, near Ganllwyd, has a lode discovered in 1860 and worked from
+      the 1880s. It produced more than 45,000 troy ounces of gold before mining
+      ceased in 1998.
 
       A 1 kg Welsh gold ingot produced at Gwynfynydd in 1986 is a documented
-      artefact of the late twentieth-century revival. The
-      [Gwynfynydd history stop](theme:welsh-gold?stop=2) carries the citations for
-      the production figure.
+      artefact of the late twentieth-century revival. The [Gwynfynydd history
+      stop](theme:welsh-gold?stop=2) carries the citations for the production
+      figure; the [structure state](state:gwynfynydd-structure) shows the modern
+      structural setting.
   - id: alluvial
     title: Alluvial gold
     state: alluvial-gold
@@ -193,18 +247,46 @@ sections:
       - cite-welsh-lidar
       - cite-source-wfd
     body: |
-      Gold can also be transported and concentrated in river gravels. The alluvial
-      layer screens named waterbody reaches using host-rock fraction, alluvium
-      within 250 m, terrain gradient and concavity, fault density, catchment area
-      and recorded gold occurrences in the catchment.
+      Gold can also be transported and concentrated in river gravels. The
+      alluvial layer screens named waterbody reaches using host-rock fraction,
+      alluvium within 250 m, terrain gradient and concavity, fault density,
+      catchment area and recorded gold occurrences in the catchment.
 
       Open the [Mawddach reach](state:mawddach-alluvial) to see one screened
       reach. The layer is **uncalibrated**: fewer than five documented alluvial
       localities are available, so the model makes no capture or lift claim.
 
-      > The screening is not a resource estimate and not a guide to panning.
-      > Absence of a high class is not evidence of absence. Access needs the
-      > landowner’s permission, and protected sites and river rules apply.
+      !> **Basis:** Model — the alluvial screening combines terrain, host rock, faults and recorded occurrences; fewer than five documented localities are available for calibration.
+      !> **Confidence:** High — the layer is explicitly uncalibrated.
+      !> **Caveat:** This is not a resource estimate and not a panning guide; access needs landowner permission and protected-site rules apply.
+  - id: law
+    title: Gold, silver and the Crown
+    state: royal-gold
+    citation_ids:
+      - cite-case-of-mines-1568
+      - cite-royal-mines-act-1688
+      - cite-ag-v-morgan-1891
+      - cite-hansard-1891-gold-silver-wales
+    body: |
+      Gold and silver have a different legal history from coal, slate and base
+      metals. In 1568 the Case of Mines held that mines of gold and silver
+      belonged to the Crown by prerogative. The 1688 and 1693 Acts protected
+      base-metal mines while preserving the Crown's precious-metal rights.
+
+      The practical effect was not that every gold mine was seized. It was that
+      gold and silver carried a separate legal claim, a separate royalty and a
+      separate reporting problem. A mine could be worked for lead, sold as lead
+      and returned as lead, while its silver content was never counted as a
+      primary product.
+
+      In 1891 the Crown answered that 447 leases and licences for gold and
+      silver in Wales had been granted since 1885, but royalties were paid on
+      only five, totalling £1,578. The Crown had not found it expedient to
+      insist on pre-emption, so it could not state the exact royalty.
+
+      !> **Basis:** Cited record — Hansard 1891 records 447 leases and five royalties; the Mineral Statistics admitted silver returns were not exact and did not record silver at 3 oz/t or less.
+      !> **Confidence:** Medium — the under-recording is documented; the size of the missing silver is not.
+      !> **Caveat:** This is structural under-recording, not proven concealment, and GeoCymru has no independent lead-zinc output audit.
   - id: royal
     title: The royal ring
     state: royal-gold
@@ -221,19 +303,28 @@ sections:
       and the exact mine is not always published. The map therefore records an
       association, not a per-ring supply chain. The
       [royal ring history stop](theme:welsh-gold?stop=4) sets out the evidence.
+
+      !> **Basis:** Cited record — Hansard and Visit Wales record the royal association; no per-ring supply record is published.
+      !> **Confidence:** Medium — the association is documented; the mine-to-ring chain is not.
+      !> **Caveat:** Do not turn the royal association into a claim that a named mine supplied a named ring.
   - id: evidence
     title: Reading the gold map
     state: gold-recorded
     citation_ids: [cite-bgs-gold-in-britain, cite-gcr-v36-wales]
     body: |
       The register separates **stated**, **observed** and **inferred** evidence.
-      Inferred commodities stay out of the site’s stated commodity list and are
+      Inferred commodities stay out of the site's stated commodity list and are
       capped at 0.85 confidence. The site panel shows which class each commodity
       came from.
 
       The [gold target synthesis](state:gold-targets) is a separate overlay. It
-      combines the mapped host rock, faults and nearby records into a favourability
-      surface. It is a screening aid, not a measurement and not a reserve.
+      combines the mapped host rock, faults and nearby records into a
+      favourability surface. It is a screening aid, not a measurement and not a
+      reserve.
 
       > Use the target layer to ask where the model is optimistic, then open the
       > underlying sites and their sources. Do not read a target as a discovery.
+
+      The [Rheidol silver guide](guide:rheidol-silver?section=overview) shows
+      the same reporting problem from the silver side; the [Roman
+      guide](guide:roman?section=dolaucothi) follows the earliest gold.

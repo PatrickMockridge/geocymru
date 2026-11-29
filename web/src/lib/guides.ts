@@ -32,7 +32,14 @@ export type GuideBlock =
       readonly tone?: string;
       readonly spans: readonly GuideSpan[];
     }
-  | { readonly kind: 'list'; readonly items: readonly (readonly GuideSpan[])[] };
+  | { readonly kind: 'list'; readonly items: readonly (readonly GuideSpan[])[] }
+  | {
+      readonly kind: 'inference';
+      readonly label: string;
+      readonly basis: readonly GuideSpan[];
+      readonly confidence: readonly GuideSpan[];
+      readonly caveat: readonly GuideSpan[];
+    };
 
 export interface GuideSection {
   readonly id: string;
@@ -343,6 +350,21 @@ function normaliseBlock(value: unknown): GuideBlock | null {
       ? source.items.map(normaliseSpans).filter((item) => item.length > 0)
       : [];
     return items.length > 0 ? { kind: 'list', items } : null;
+  }
+  if (source.kind === 'inference') {
+    const basis = normaliseSpans(source.basis);
+    const confidence = normaliseSpans(source.confidence);
+    const caveat = normaliseSpans(source.caveat);
+    if (basis.length === 0 || confidence.length === 0 || caveat.length === 0) {
+      return null;
+    }
+    return {
+      kind: 'inference',
+      label: text(source.label, 'GeoCymru inference'),
+      basis,
+      confidence,
+      caveat,
+    };
   }
   if (
     source.kind === 'paragraph' ||

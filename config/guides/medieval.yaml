@@ -36,6 +36,15 @@ states:
       commodities: [PB, AG, ZN]
       districts: [central_wales]
     layers: [sites, bedrock, heritage, hillshade]
+    terrain3d: true
+    focus: {kind: site, id: wls:cwmystwyth-263cbe}
+  cwmystwyth-structure:
+    label: The structural setting at Cwmystwyth
+    view: {z: 13.0, lat: 52.417, lon: -3.75}
+    filters:
+      commodities: [PB, AG, ZN]
+      districts: [central_wales]
+    layers: [sites, bedrock, heritage, mine_structure, hillshade]
     focus: {kind: site, id: wls:cwmystwyth-263cbe}
   cardiganshire-lead:
     label: The Cardiganshire lead field
@@ -59,7 +68,7 @@ states:
 
 sections:
   - id: overview
-    title: Medieval Wales
+    title: A pin that is not a medieval mine
     state: medieval
     citation_ids:
       - cite-davies-age-of-conquest-2000
@@ -70,11 +79,22 @@ sections:
       princes, marcher lords and monastic houses held different rights over land
       and minerals, and the records of those rights are uneven.
 
+      That is the first thing to understand about the medieval map. The pins are
+      modern site records, mostly of later workings. The medieval evidence is
+      often in charters, accounts, place-names and buried workings rather than
+      in a clean surface site.
+
       Lead and silver were worked in several districts. The [medieval
       state](state:medieval) filters the register to lead and silver sites; it
-      is a view of the later mining record, not a map of medieval workings.
+      is a view of the later mining record, not a map of medieval workings. The
+      [post-Roman guide](guide:post-roman?section=overview) explains the
+      documentary gap that precedes this period.
+
+      !> **Basis:** Register — the Cwmystwyth pin is a modern site record; Coflein and Hughes document medieval interest at the place.
+      !> **Confidence:** High — the distinction between the pin and the medieval evidence is clear.
+      !> **Caveat:** Do not read the modern pin's dates back into the medieval period.
   - id: lead-silver
-    title: Lead and silver
+    title: Lead, silver and the reporting lens
     state: medieval
     citation_ids:
       - cite-lewis-lead-mining-1967
@@ -86,10 +106,19 @@ sections:
       smelting and in the records, but the scale of medieval production is
       difficult to reconstruct.
 
+      This is an early version of a pattern that runs through the whole
+      precious-metal story: the record is shaped by the metal that was easiest
+      to count. Lead could be weighed and sold as lead. Silver in the ore was
+      harder to assay, harder to tax and easier to leave out of a return.
+
       The Cardiganshire orefield is a regional frame, not a single mine. The
       [Cardiganshire state](state:cardiganshire-lead) opens the history stop and
       filters the register to lead and silver sites in the central Wales
       district.
+
+      !> **Basis:** Cited record — Lewis and Bick describe lead as the principal product with silver as a by-product; the same reporting bias recurs in later statistics.
+      !> **Confidence:** Medium — the direction is clear; the medieval quantities are not.
+      !> **Caveat:** This is an inference from the record's shape, not a measured medieval silver total.
   - id: cwmystwyth
     title: Cwmystwyth
     state: cwmystwyth-medieval
@@ -106,7 +135,12 @@ sections:
       The register pin is the later mine, worked from the nineteenth century.
       The medieval evidence is documented at the place, not in the modern site
       record. The [Cwmystwyth state](state:cwmystwyth-medieval) opens the pin
-      with that distinction in the prose.
+      with that distinction in the prose and tilts the terrain around the
+      valley.
+
+      The [structure state](state:cwmystwyth-structure) adds the modern
+      structural interpretation. It shows the trend of the workings, not a
+      medieval plan.
   - id: cistercians
     title: The Cistercians
     state: cwmystwyth-medieval
@@ -124,6 +158,10 @@ sections:
       evidence supports monastic involvement in a mining landscape, not a
       complete account of every working. The guide keeps the claim at that
       level.
+
+      !> **Basis:** Cited record — Coflein and Hughes record Cistercian interest; no abbey account book of Cwmystwyth production survives.
+      !> **Confidence:** Medium — the connection is documented; its scale is not.
+      !> **Caveat:** Monastic interest is not a company, a lease or a production figure.
   - id: lordship
     title: Lordship and mineral rights
     state: lordship
@@ -135,10 +173,14 @@ sections:
       lords and monastic houses held different rights over land and minerals,
       and the records of those rights are uneven.
 
-      The Crown’s later claim to gold and silver mines grew out of this layered
+      The Crown's later claim to gold and silver mines grew out of this layered
       world, but the medieval period should not be read backwards from the
       Tudor Mines Royal. The [lordship state](state:lordship) opens the stop
       without pretending to a precise legal map.
+
+      The key point is that a mineral right could be held separately from the
+      land. That separation is the ancestor of the later Crown/landowner split,
+      and it is why a mining history needs legal history as well as geology.
   - id: towns-castles
     title: Towns, castles and the mining landscape
     state: medieval
@@ -151,9 +193,13 @@ sections:
       provided markets, administration and a demand for metal, and they changed
       the routes by which ore and lead moved.
 
-      The map’s district layer is interpretive. It groups sites into mining
+      The map's district layer is interpretive. It groups sites into mining
       districts, not medieval lordships. The guide uses it as a regional frame
       and does not claim that a district boundary is a medieval boundary.
+
+      The [early industrial guide](guide:early-industrial?section=overview)
+      shows what happens when these small, legally fragmented workings are
+      connected to canals, rails and national markets.
   - id: reading
     title: Reading the medieval map
     state: medieval-record
@@ -174,5 +220,7 @@ sections:
       > The Cwmystwyth pin is a later mine. The medieval claim belongs to the
       > place and its documented history, not to the modern site record.
 
-      Return to the [medieval overview](state:medieval) or continue to the
-      [early industrial guide](guide:early-industrial?section=overview).
+      The [early industrial guide](guide:early-industrial?section=overview)
+      takes the story into the age of canals and iron; the [Rheidol silver
+      guide](guide:rheidol-silver?section=cwmystwyth) follows the later lead,
+      zinc and silver record in detail.

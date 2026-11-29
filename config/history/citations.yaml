@@ -2393,3 +2393,196 @@ citations:
     licence: OGL-3.0
     accessed: "2026-11-29"
     note: NPRN 306866; main entry for the linear frontier earthwork.
+
+  # --- Deindustrialisation, demography and the service economy ------------
+  - id: cite-ons-census-2021-wales-population
+    tier: 1
+    scope: national
+    title: "Population and household estimates, Wales: Census 2021"
+    authors: Office for National Statistics
+    year: 2022
+    publisher: Office for National Statistics
+    url: https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/populationandhouseholdestimateswales/census2021
+    licence: OGL-3.0
+    accessed: "2026-11-29"
+    note: Wales usual resident population 3,107,500 on Census Day 2021; local-authority change and age structure.
+
+  - id: cite-ons-census-2021-welsh-language
+    tier: 1
+    scope: national
+    title: "Welsh language, Wales: Census 2021"
+    authors: Office for National Statistics
+    year: 2022
+    publisher: Office for National Statistics
+    url: https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/language/bulletins/welshlanguagewales/census2021
+    licence: OGL-3.0
+    accessed: "2026-11-29"
+    note: 538,000 people aged 3+ (17.8%) able to speak Welsh in 2021, down from 562,000 (19.0%) in 2011.
+
+  - id: cite-welsh-government-cymraeg-2050
+    tier: 1
+    scope: national
+    title: "Cymraeg 2050: Welsh language strategy"
+    authors: Welsh Government
+    year: 2017
+    publisher: Welsh Government
+    url: https://www.gov.wales/cymraeg-2050-welsh-language-strategy
+    licence: OGL-3.0
+    accessed: "2026-11-29"
+    note: Target of one million Welsh speakers by 2050; language-use and favourable-conditions themes.
+
+  - id: cite-welsh-government-regional-gva-2024
+    tier: 1
+    scope: national
+    title: "Regional gross domestic product and gross value added: 1998 to 2024"
+    authors: Welsh Government
+    year: 2026
+    publisher: Welsh Government
+    url: https://www.gov.wales/regional-gross-domestic-product-and-gross-value-added-1998-2024-html
+    licence: OGL-3.0
+    accessed: "2026-11-29"
+    note: Wales GVA GBP 87.4 billion and GVA per head GBP 27,438 in 2024, 73.8% of the UK figure excluding extra-regio.
+
+  - id: cite-census-1921-glamorgan
+    tier: 1
+    scope: national
+    title: "Census of England and Wales 1921: County of Glamorgan"
+    authors: General Register Office
+    year: 1923
+    publisher: HMSO / Histpop
+    url: https://www.histpop.org/ohpr/servlet/PageBrowser?path=Browse/Census+(by+date)&active=yes&mno=188&tocstate=expandnew&tocseq=3100&display=sections&display=tables&display=pagetitles&pageseq=first-nonblank
+    licence: citation-only
+    accessed: "2026-11-29"
+    note: County population tables, including population 1801-1921 and 1901-1921; evidence for coalfield population growth.
+
+  - id: cite-beatty-fothergill-gore-state-coalfields-2019
+    tier: 2
+    scope: national
+    title: "The state of the coalfields 2019: Economic and social conditions in the former coalfields of England, Scotland and Wales"
+    authors: Christina Beatty, Steve Fothergill and Tony Gore
+    year: 2019
+    publisher: Sheffield Hallam University / Coalfields Regeneration Trust
+    url: https://www.shu.ac.uk/-/media/home/research/cresr/reports/s/state-of-the-coalfields-2019.pdf
+    licence: citation-only
+    accessed: "2026-11-29"
+    note: 42% of coalfield neighbourhoods in the most deprived 30% in Britain; South Wales 52%; jobs density and hidden unemployment.
+
+  - id: cite-morgan-rebirth-nation-1981
+    tier: 1
+    scope: national
+    title: "Rebirth of a Nation: Wales 1880-1980"
+    authors: Kenneth O. Morgan
+    year: 1981
+    publisher: Oxford University Press / University of Wales Press
+    isbn: "9780198217367"
+    licence: citation-only
+    accessed: "2026-11-29"
+    note: Foundational political, economic and social history of modern Wales; coal, labour and language.
+
+  - id: cite-jones-modern-wales-1994
+    tier: 1
+    scope: national
+    title: "Modern Wales: A Concise History"
+    authors: Gareth Elwyn Jones
+    year: 1994
+    publisher: Cambridge University Press
+    isbn: "9780521469456"
+    licence: citation-only
+    accessed: "2026-11-29"
+    note: Second edition; industrialisation, migration, education and Welsh-language change.
+
+  - id: cite-gooberman-depression-devolution-2017
+    tier: 1
+    scope: national
+    title: "From Depression to Devolution: Economy and Government in Wales, 1934-2006"
+    authors: Leon Gooberman
+    year: 2017
+    publisher: University of Wales Press
+    isbn: "9781783169580"
+    licence: citation-only
+    accessed: "2026-11-29"
+    note: Government intervention and the rise of service-sector dominance in the Welsh economy.
+
+  - id: cite-davies-welsh-language-2014
+    tier: 2
+    scope: national
+    title: "The Welsh Language: A History"
+    authors: Janet Davies
+    year: 2014
+    publisher: University of Wales Press
+    isbn: "9781783160198"
+    licence: citation-only
+    accessed: "2026-11-29"
+    note: Long-run history of Welsh-language decline, revival and the industrialising coalfield.
+
+  - id: cite-wikipedia-coal-industry-wales
+    tier: 3
+    scope: national
+    title: "Coal industry in Wales"
+    authors: Wikipedia contributors
+    year: 2026
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Coal_industry_in_Wales
+    licence: CC-BY-SA-4.0
+    accessed: "2026-11-29"
+    note: Tier-3 context for coalfield peak, decline and the last deep mine; never the sole basis for a claim.
+
+  - id: cite-wikipedia-south-wales-coalfield
+    tier: 3
+    scope: regional
+    title: "South Wales Coalfield"
+    authors: Wikipedia contributors
+    year: 2026
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/South_Wales_Coalfield
+    licence: CC-BY-SA-4.0
+    accessed: "2026-11-29"
+    note: Tier-3 context for Rhondda population growth, 1921 employment peak and interwar population loss.
+
+  - id: cite-wikipedia-south-wales-valleys
+    tier: 3
+    scope: regional
+    title: "South Wales Valleys"
+    authors: Wikipedia contributors
+    year: 2026
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/South_Wales_Valleys
+    licence: CC-BY-SA-4.0
+    accessed: "2026-11-29"
+    note: Tier-3 context for deindustrialisation, out-migration, employment and regeneration.
+
+  - id: cite-wikipedia-welsh-language
+    tier: 3
+    scope: national
+    title: "Welsh language"
+    authors: Wikipedia contributors
+    year: 2026
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Welsh_language
+    licence: CC-BY-SA-4.0
+    accessed: "2026-11-29"
+    note: Tier-3 context for 1911 and 2021 speaker percentages and industrial migration.
+
+  - id: cite-wikipedia-economy-of-wales
+    tier: 3
+    scope: national
+    title: "Economy of Wales"
+    authors: Wikipedia contributors
+    year: 2026
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Economy_of_Wales
+    licence: CC-BY-SA-4.0
+    accessed: "2026-11-29"
+    note: Tier-3 context for deindustrialisation, service-sector share, Cardiff dominance and public-sector employment.
+
+  - id: cite-wikipedia-aberpergwm
+    tier: 3
+    scope: site
+    title: "Aberpergwm"
+    authors: Wikipedia contributors
+    year: 2026
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Aberpergwm
+    licence: CC-BY-SA-4.0
+    accessed: "2026-11-29"
+    note: Tier-3 context for the drift mine that continued after Tower; distinction from Tower as a deep mine.
