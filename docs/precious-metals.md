@@ -42,6 +42,15 @@ score, and capped at eight per model. Metrics are recomputed on the **published*
 tracts, not on the pre-filter selection. Naming requires at least 50% overlap
 with a reporting unit of the same commodity; otherwise the tract is unnamed.
 
+The **brownfield** score has a small `structure` criterion (weight 0.04–0.06),
+read from the record-derived mine clusters in `infer/structure.py`. The
+**support** term used by silver synthesis is `max(quarry_exposure,
+structure_support)`, where `structure_support` is the stronger of the nearest
+cluster-trend and quarry-probe evidence within 5 km, decayed at 2 km. Both are
+record-derived and never enter `GEOLOGY_CRITERIA`; the geology-only tract table
+and its capture/lift figures are unchanged. In the current grid, 7,980 of
+20,789 cells have a non-zero structure support (mean 0.08, maximum 0.79).
+
 A geological tract is published only when the model has at least five
 documented target sites and its published capture beats both its area share and
 the Pb/Zn/Cu control. Models that fail are concept-only and publish no tract.
@@ -111,10 +120,12 @@ geology-only tract layers remain the headline, and every target publishes
 `score_geology`, `score_evidence` and `score_support` separately.
 
 Silver synthesis is `0.68*ag_geology + 0.20*ag_evidence + 0.12*support`, where
-`ag_geology` is the maximum over Ag-bearing models and support is quarry
-exposure. Gold synthesis is `0.78*au_geology + 0.22*au_evidence`; placer gold is
-the separate reach layer above and is excluded from the cell model. Models are
-combined by `max`, never by summing, and Au and Ag are separate tables.
+`ag_geology` is the maximum over Ag-bearing models and support is
+`max(quarry_exposure, structure_support)`. Gold synthesis is
+`0.78*au_geology + 0.22*au_evidence`; placer gold is the separate reach layer
+above and is excluded from the cell model. Models are combined by `max`, never
+by summing, and Au and Ag are separate tables. The 0.68/0.20/0.12 weights are
+unchanged; only the meaning of support is widened.
 
 Targets are aggregated to reporting units and published tracts. A target needs
 a mean synthesis score of at least 0.45 and at least one supporting model above

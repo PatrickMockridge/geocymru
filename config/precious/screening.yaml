@@ -10,6 +10,8 @@ membership:
   igneous_proximity_scale_m: 3000
   volcanic_proximity_scale_m: 3000
   quarry_proximity_scale_m: 2000
+  structure_proximity_scale_m: 2000
+  structure_search_m: 5000
   surface_proximity_scale_m: 2500
   occurrence_bandwidth_m: 2000
   occurrence_normalisation_percentile: 95

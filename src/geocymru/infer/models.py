@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import yaml
 
+from geocymru.infer.structure_models import StructureConfig
 from geocymru.settings import REFERENCE_DIR
 
 
@@ -22,3 +23,13 @@ def load_district_specs() -> dict[str, dict]:
     with (REFERENCE_DIR / "districts.yaml").open(encoding="utf-8") as handle:
         specs = yaml.safe_load(handle)["districts"]
     return {spec["id"]: spec for spec in specs}
+
+
+def load_structure_config() -> StructureConfig:
+    with (REFERENCE_DIR / "structure.yaml").open(encoding="utf-8") as handle:
+        spec = yaml.safe_load(handle) or {}
+    with (REFERENCE_DIR / "associations.yaml").open(encoding="utf-8") as handle:
+        rules = yaml.safe_load(handle) or {}
+    return StructureConfig.model_validate(
+        {**spec, "rules": rules.get("rules", [])}
+    )

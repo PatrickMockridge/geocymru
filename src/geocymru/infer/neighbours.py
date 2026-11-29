@@ -62,7 +62,9 @@ class NeighbourIndex:
         commodities_by_site: dict[str, set[str]],
         geology_by_site: dict[str, dict],
         districts_by_site: dict[str, dict],
+        trends_by_site: dict[str, dict] | None = None,
     ):
+        self.trends = trends_by_site or {}
         self.candidates: list[Candidate] = []
         for site in sites:
             site_id = site["site_id"]
@@ -86,10 +88,11 @@ class NeighbourIndex:
 
     def _near(
         self, site: dict, site_type: str, district_id: str, radius_m: float
-    ) -> list[tuple[float, Candidate, bool]]:
+    ) -> list[tuple[float, Candidate, bool, float]]:
         east, north = site.get("easting"), site.get("northing")
         if east is None or north is None:
             return []
+        trend = self._trend(site.get("site_id") or "")
         found = []
         for candidate in self.candidates:
             if not _domain_ok(site_type, candidate.site_type):
@@ -99,8 +102,30 @@ class NeighbourIndex:
             )
             if distance <= radius_m:
                 same_district = bool(district_id) and candidate.district_id == district_id
-                found.append((distance, candidate, same_district))
+                bonus = 1.0
+                if trend is not None:
+                    bearing = math.degrees(
+                        math.atan2(
+                            candidate.easting - float(east),
+                            candidate.northing - float(north),
+                        )
+                    ) % 180
+                    delta = abs(bearing - float(trend["strike_deg"]))
+                    delta = min(delta, 180 - delta)
+                    alignment = max(0.0, math.cos(math.radians(2 * delta)))
+                    bonus = 1.0 + 0.25 * alignment * float(trend["confidence"])
+                found.append((distance, candidate, same_district, bonus))
         return found
+
+    def _trend(self, site_id: str) -> dict | None:
+        trend = self.trends.get(site_id)
+        if (
+            trend is None
+            or trend.get("strike_deg") is None
+            or float(trend.get("confidence") or 0.0) < 0.5
+        ):
+            return None
+        return trend
 
     def support(
         self,
@@ -122,12 +147,14 @@ class NeighbourIndex:
         counts: dict[str, int] = {}
         total_weight = 0.0
         host_any = False
-        for _distance, candidate, same_district in nearby:
+        trend = self._trend(site.get("site_id") or "")
+        for _distance, candidate, same_district, trend_bonus in nearby:
             match = _host_match(host, candidate)
             host_any = host_any or match
             weight = 1.0 if match else 0.5
             if not same_district:
                 weight *= 0.8
+            weight *= trend_bonus
             total_weight += weight
             for commodity in candidate.commodities:
                 weights[commodity] = weights.get(commodity, 0.0) + weight
@@ -162,6 +189,7 @@ class NeighbourIndex:
                 break
 
         results = []
+        trend_suffix = f";trend={trend['cluster_id']}" if trend is not None else ""
         for index, commodity in enumerate(selected):
             confidence = min(0.55, 0.30 + 0.05 * counts[commodity])
             if not host_any:
@@ -173,6 +201,7 @@ class NeighbourIndex:
                     basis=(
                         f"rule:commodity.neighbour_{radius_km}km:"
                         f"{district_id or 'unassigned'};support={counts[commodity]}"
+                        f"{trend_suffix}"
                     ),
                     confidence=round(confidence, 2),
                 )

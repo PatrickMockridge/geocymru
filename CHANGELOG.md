@@ -21,9 +21,27 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
   with `?reach=<wbid>` deep links, a generalised screening tile and
   `precious/alluvial.json`. The layer is off by default and explicitly
   uncalibrated.
+- Site-structure inference: stated/observed metal sites are clustered at 1 km
+  with a 4 km span cap, fitted with a principal-axis trend and mapped-fault
+  alignment, and linked to quarry/stoneworking probes. New `mine_clusters`,
+  `site_structure` and `site_associations` tables, a `mine_structure` map layer,
+  a structural-setting section in the site panel, and MCP `mine_clusters` /
+  `mine_cluster` tools.
+- A quarry-exposure host fallback and trend-weighted neighbour support in
+  `infer`, with `host_source`, `host_probe_id` and `host_basis` on
+  `site_inference`.
+- Gold/silver screening gains a record-derived `structure` brownfield criterion
+  and extends silver support to `max(quarry_exposure, structure_support)`; the
+  geology-only headline and tract table are unchanged.
 
 ### Changed
 
+- `geocymru infer` now refreshes `site_geology`, `site_districts` and
+  `quarry_exposure` before inference; the quarry-exposure builder moved from
+  `precious/exposure.py` to `infer/exposure.py`. A clean `infer` no longer
+  depends on a hand-built join.
+- The site panel labels a probe-supplied host as "Host rock (quarry exposure)"
+  and names the association.
 - Pinned the tippecanoe Docker image by digest (`v1.24.1`).
 - Terrain pitch is a `terrainPitch` effect; `applyPaint` no longer moves the
   camera.

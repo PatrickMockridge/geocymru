@@ -150,7 +150,15 @@ def check_inference_coverage() -> list[str]:
 
 def check_basis() -> list[str]:
     errors: list[str] = []
-    for name in ("site_inference", "site_workings", "site_surface", "site_commodities"):
+    for name in (
+        "site_inference",
+        "site_workings",
+        "site_surface",
+        "site_commodities",
+        "mine_clusters",
+        "site_structure",
+        "site_associations",
+    ):
         path = NORMALIZED_DIR / f"{name}.parquet"
         if not path.exists():
             errors.append(f"{name}.parquet missing")
@@ -258,6 +266,87 @@ def check_districts() -> list[str]:
         )
         if not inside:
             errors.append(f"{row['district_id']}: district centroid outside Wales")
+    return errors
+
+
+def check_structure() -> list[str]:
+    errors: list[str] = []
+    required = ("mine_clusters", "site_structure", "site_associations")
+    for name in required:
+        if not (NORMALIZED_DIR / f"{name}.parquet").exists():
+            errors.append(f"{name}.parquet missing")
+    if errors:
+        return errors
+
+    clusters = pl.read_parquet(NORMALIZED_DIR / "mine_clusters.parquet")
+    structure = pl.read_parquet(NORMALIZED_DIR / "site_structure.parquet")
+    associations = pl.read_parquet(NORMALIZED_DIR / "site_associations.parquet")
+
+    if clusters.height:
+        if clusters["cluster_id"].n_unique() != clusters.height:
+            errors.append("duplicate cluster ids")
+        if clusters.filter(pl.col("n_anchors") < 3).height:
+            errors.append("cluster with fewer than three anchors")
+        if clusters.filter(pl.col("confidence") > 0.85).height:
+            errors.append("cluster confidence above 0.85")
+        if clusters.filter(
+            pl.col("trend_confidence").is_not_null() & (pl.col("trend_confidence") > 0.85)
+        ).height:
+            errors.append("trend confidence above 0.85")
+        if clusters.filter(
+            pl.col("strike_deg").is_not_null()
+            & ((pl.col("strike_deg") < 0) | (pl.col("strike_deg") >= 180))
+        ).height:
+            errors.append("cluster strike outside [0, 180)")
+        if clusters.filter(
+            (pl.col("linearity") < 0) | (pl.col("linearity") > 1)
+        ).height:
+            errors.append("cluster linearity outside [0, 1]")
+        trend_rows = clusters.filter(pl.col("strike_deg").is_not_null())
+        if trend_rows.filter(pl.col("n_anchors") < 4).height:
+            errors.append("trend published with fewer than four anchors")
+        if trend_rows.filter(pl.col("linearity") < 0.60).height:
+            errors.append("trend published below linearity 0.60")
+        if trend_rows.filter(
+            pl.col("geom_wkt").is_null() | (pl.col("geom_wkt") == "")
+        ).height:
+            errors.append("trend row without a line geometry")
+
+    cluster_ids = set(clusters["cluster_id"].to_list()) if clusters.height else set()
+    if structure.height:
+        if structure["site_id"].n_unique() != structure.height:
+            errors.append("a site has more than one structure row")
+        if structure.filter(pl.col("confidence") > 0.85).height:
+            errors.append("structure confidence above 0.85")
+        if structure.filter(pl.col("convergence_score") > 0.85).height:
+            errors.append("convergence score above 0.85")
+        referenced = structure.filter(pl.col("cluster_id") != "")
+        if referenced.filter(~pl.col("cluster_id").is_in(sorted(cluster_ids))).height:
+            errors.append("structure row references an unknown cluster")
+
+    if associations.height:
+        if associations["association_id"].n_unique() != associations.height:
+            errors.append("duplicate association ids")
+        if associations.filter(pl.col("site_id") == pl.col("probe_site_id")).height:
+            errors.append("association links a site to itself")
+        if associations.filter(pl.col("confidence") > 0.85).height:
+            errors.append("association confidence above 0.85")
+        if associations.filter(
+            pl.col("distance_m").is_null() | (pl.col("distance_m") < 0)
+        ).height:
+            errors.append("association distance missing or negative")
+        from geocymru.infer.models import load_structure_config
+
+        rules = {rule.id: rule for rule in load_structure_config().rules}
+        for row in associations.to_dicts():
+            rule = rules.get(row["rule_id"])
+            if rule is None:
+                errors.append(f"{row['association_id']}: unknown rule {row['rule_id']!r}")
+                continue
+            if float(row["distance_m"]) > float(rule.max_distance_m) + 1.0:
+                errors.append(
+                    f"{row['association_id']}: distance beyond rule maximum"
+                )
     return errors
 
 
@@ -1116,6 +1205,7 @@ def run_all() -> list[str]:
     errors.extend(check_terrain_products())
     errors.extend(check_rivers())
     errors.extend(check_districts())
+    errors.extend(check_structure())
     errors.extend(check_history_ids())
     errors.extend(check_history_endpoints())
     errors.extend(check_history_citations())

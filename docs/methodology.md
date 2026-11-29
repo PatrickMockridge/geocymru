@@ -158,6 +158,88 @@ machine-checkable: `source:<id>:<field>`, `spatial:<id>:<feature>`,
 `rule:<rule_id>`, `model:<system_id>` or `dem:lidar_dtm_1m`. The validator checks
 that every inferred row has a basis and that model-based rows name a model.
 
+## Site structure and associations
+
+`geocymru infer` also builds a record-derived structural model. It is not a
+geological survey and it never changes a stated or observed commodity.
+
+**Anchors and clusters.** An anchor is a site with a stated or observed metal
+commodity. Inferred commodities never seed a cluster, a probe or a trend. Anchors
+are linked at 1 km with a 4 km maximum span (local union-find with a diameter
+guard), and a cluster needs at least three anchors. The 1 km link was chosen
+after the sensitivity run: at 1 km there are 107 clusters over 778 anchored
+sites, with a median of 5 anchors and a maximum of 36. A 2 km link with an 8 km
+span (the first setting tried) chained 1,058 sites into 95 much larger groups,
+which is a district, not a vein-scale pattern. The full 0.5/1/1.5 km sensitivity
+is written to `reports/structure_sensitivity.csv`, including a descriptive
+Poisson null (1.4 expected 3+ sites at 1 km, versus 778 observed). The null is a
+diagnostic, not a significance test.
+
+**Trend.** A principal-axis fit on the anchor eastings/northings gives strike
+(clockwise from north, 0–180°), linearity (λ1/(λ1+λ2)), length and width. A
+trend line is published only with at least four anchors and linearity ≥ 0.60;
+smaller or diffuse groups are published as clusters without a line. Mapped
+faults within 2 km are scored by `max(0, cos(2Δ))`, weighted by distance, so a
+parallel fault supports the trend and a perpendicular one does not. The line is
+clipped to Wales and is an alignment of recorded workings, not a mapped vein.
+
+**Access bias.** Recorded workings follow valleys and access routes as well as
+lodes. The share of anchors on `valley_floor` is published as `valley_share`; at
+0.60 or above, cluster and trend confidence are multiplied by 0.85. Site
+coordinates are register coordinates, not survey control, so a trend inherits
+their positional noise.
+
+**Confidence.** Cluster and trend confidence are
+`min(0.85, base + per_anchor × min(n, 6) + 0.20 × linearity + fault_weight ×
+fault_alignment + 0.10 × probe_fraction)`, with `base=0.15`, `per_anchor=0.03`
+and `fault_weight=0.20` (`0.15` for trends), then the valley penalty. Every row
+carries `basis=rule:structure.cluster;...` and confidence ≤ 0.85.
+
+**Quarry and stoneworking probes.** `reference/associations.yaml` defines six
+rules, all record-derived:
+
+| Rule | Condition | Confidence |
+|---|---|---:|
+| `quarry_on_mine` | quarry/opencast within 150 m, same BGS unit | 0.85 |
+| `quarry_same_host` | quarry/opencast within 1.5 km, same BGS unit | 0.80 |
+| `quarry_adjacent_mine` | quarry/opencast/processing within 300 m | 0.60 |
+| `volcanic_probe_base_metal` | volcanic-host quarry within 2 km of Pb/Zn/Cu/Ag | 0.60 |
+| `volcanic_probe_quartz_base_metal` | as above plus a curated quartz/gossan/igneous indicator within 2 km | 0.70 |
+| `slate_probe_gold` | slate quarry/working within 2 km of a stated/observed Au site | 0.60 |
+
+Probe commodities are stated/observed, or slate/stone lithology; inferred quarry
+commodities are not used. The shared BGS 1:625k unit is a regional statement,
+not proof of the same lode. `site_associations` records the rule, distance,
+shared-unit flag, indicator ids and confidence; confidence is
+`rule × (1 − 0.15 × distance/max_distance)`, capped at 0.85, and a nearest-host
+anchor in a same-unit rule is capped at 0.75.
+
+**Host fallback.** If a site's own BGS host is missing or only a nearest match
+(confidence ≤ 0.6), a same-unit quarry probe supplies the host period and
+lithology. The fallback is capped at 0.8, recorded as `host_source=probe` with
+the association id, and never writes a commodity. In the current data the BGS
+host covers 2,771 of 2,795 sites, 5 use a same-unit quarry probe and 19 have no
+host; the fallback path has its own regression test.
+
+**Trend-weighted neighbours.** The existing neighbour rule adds at most 25% to a
+candidate's weight when the target is in a cluster with a published trend and
+the candidate lies along it (`alignment = max(0, cos(2Δ))`, confidence ≥ 0.5).
+The 2/3 km radius, host weights, district factor, stated/observed-only
+candidates and 0.55 confidence cap are unchanged.
+
+**Convergence.** `site_structure` combines cluster confidence (0.35), trend
+confidence (0.25), best probe confidence (0.25) and commodity coherence (0.15),
+capped at 0.85. Commodity coherence is the share of cluster anchors with the
+site's primary stated/observed commodity. Current output: 107 clusters, 1,286
+anchors, 778 anchors in clusters, 73 clusters with a trend, 2,160 associations
+(1,796 same-host, 169 adjacent, 74 on-mine, 119 volcanic, 2 slate) and 1,265
+sites with a structure row.
+
+**Limits.** The model is record-derived and brownfield-only. It uses 1:625k
+bedrock and mapped faults, not geochemistry, geophysics or a 3D vein model. It
+does not identify a vein, a lode continuation or a resource; it flags where
+independent evidence converges. Absence of a cluster is not evidence of absence.
+
 ## History graph
 
 `geocymru history` builds a curated graph from `config/history/*.yaml`. Every

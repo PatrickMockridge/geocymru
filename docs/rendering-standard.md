@@ -77,8 +77,8 @@ LayerPatch  = <layerId, z, visible, filter?, paint?>
 Two id spaces MUST remain distinct:
 
 - **`ConfigLayerId`** — exactly the `id` set in `config/layers.yaml`
-  (currently 12 ids). It is the user-facing toggle plane.
-- **`MapLayerId`** — the closed 36-id union in
+  (currently 14 ids). It is the user-facing toggle plane.
+- **`MapLayerId`** — the closed 40-id union in
   `web/src/interaction/registry.ts`, one entry per MapLibre layer (symbols,
   halos, hit layers and labels are separate ids). `layerPlan.ts` maps one
   `ConfigLayerId` to one or more `MapLayerId`s.

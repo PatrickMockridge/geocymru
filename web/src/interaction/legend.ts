@@ -34,6 +34,7 @@ const MARK_KINDS: readonly FeatureKind[] = [
   'tract',
   'fault',
   'alluvial-reach',
+  'mine-trend',
   'bedrock',
   'superficial',
 ];

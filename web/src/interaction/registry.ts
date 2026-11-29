@@ -50,6 +50,8 @@ export const MAP_LAYER_IDS = [
   'geo-wfd_rivers-line',
   'geo-alluvial_gold-line',
   'geo-alluvial_gold-hit',
+  'geo-mine_structure-line',
+  'geo-mine_structure-hit',
 ] as const;
 
 export type MapLayerId = (typeof MAP_LAYER_IDS)[number];
@@ -142,6 +144,8 @@ export const LAYER_KIND: Record<MapLayerId, FeatureKind | 'decorative'> = {
   'geo-wfd_rivers-line': 'decorative',
   'geo-alluvial_gold-line': 'alluvial-reach',
   'geo-alluvial_gold-hit': 'alluvial-reach',
+  'geo-mine_structure-line': 'mine-trend',
+  'geo-mine_structure-hit': 'mine-trend',
 };
 
 export const CLICK_PRIORITY: readonly FeatureKind[] = [
@@ -153,6 +157,7 @@ export const CLICK_PRIORITY: readonly FeatureKind[] = [
   'geosite-rigs',
   'fault',
   'alluvial-reach',
+  'mine-trend',
   'district',
   'precious-unit',
   'tract',
@@ -225,6 +230,11 @@ export function recordKey(
     const wbid = text(properties.wbid);
     if (!wbid) return '';
     return `reach:${wbid}`;
+  }
+  if (kind === 'mine-trend') {
+    const cluster = text(properties.cluster_id);
+    if (!cluster) return '';
+    return `trend:${cluster}`;
   }
   return `${kind}:${fallback}`;
 }
@@ -424,6 +434,38 @@ export const FEATURE_SPECS: { readonly [K in FeatureKind]: FeatureSpec & { kind:
     cursor: 'pointer',
     toAction: (hit) => ({ type: 'openReach', wbid: text(hit.properties.wbid) }),
     legend: { group: 'marks', label: 'Alluvial gold estimate', shape: 'line', colour: '#b8860b' },
+  },
+  'mine-trend': {
+    kind: 'mine-trend',
+    click: 'info',
+    layers: ['geo-mine_structure-line', 'geo-mine_structure-hit'],
+    cursor: 'help',
+    toPopover: (hit) =>
+      popover(
+        'mine-trend',
+        hit,
+        text(hit.properties.name, 'Interpreted mine trend'),
+        `${text(hit.properties.n_sites, '?')} recorded metal sites`,
+        [
+          { label: 'Dominant commodity', value: text(hit.properties.dominant_commodity) },
+          {
+            label: 'Strike',
+            value: text(hit.properties.strike_deg)
+              ? `${text(hit.properties.strike_deg)}°`
+              : '',
+          },
+          { label: 'Linearity', value: text(hit.properties.linearity) },
+          { label: 'Fault alignment', value: text(hit.properties.fault_alignment) },
+          { label: 'Confidence', value: text(hit.properties.confidence) },
+          { label: 'Basis', value: text(hit.properties.basis) },
+        ],
+      ),
+    legend: {
+      group: 'marks',
+      label: 'Interpreted mine trend',
+      shape: 'line',
+      colour: '#8b5e34',
+    },
   },
   bedrock: {
     kind: 'bedrock',

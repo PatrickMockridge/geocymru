@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import collections
 import hashlib
 import shutil
 import sqlite3
@@ -625,6 +626,13 @@ PRECIOUS_TABLES = [
     "precious_analogues",
 ]
 
+# precious_watercourses is about 99 MB and pushes the single-file SQLite export
+# over GitHub's 100 MB file limit. The full table is still published as
+# precious_watercourses.parquet; only the SQLite convenience copy omits it.
+SQLITE_PRECIOUS_TABLES = [
+    name for name in PRECIOUS_TABLES if name != "precious_watercourses"
+]
+
 
 def _precious_payloads(con: duckdb.DuckDBPyConnection) -> dict:
     if not _table_exists(con, "precious_reporting_units"):
@@ -984,7 +992,7 @@ def _publish_precious(con: duckdb.DuckDBPyConnection, files: list[str]) -> dict[
     _write_sqlite_tables(
         WEB_DATA_DIR / "sqlite" / "geocymru.sqlite",
         con,
-        PRECIOUS_TABLES,
+        SQLITE_PRECIOUS_TABLES,
         (
             "CREATE INDEX IF NOT EXISTS precious_estimates_unit_idx ON precious_estimates(unit_id)",
             "CREATE INDEX IF NOT EXISTS precious_site_units_site_idx "
@@ -1441,6 +1449,24 @@ def _site_inference_json() -> dict:
     terrain = pl.read_parquet(NORMALIZED_DIR / "site_terrain.parquet")
     geology = pl.read_parquet(NORMALIZED_DIR / "site_geology.parquet")
     districts = pl.read_parquet(NORMALIZED_DIR / "districts.parquet")
+
+    def optional(name: str) -> pl.DataFrame:
+        path = NORMALIZED_DIR / f"{name}.parquet"
+        return pl.read_parquet(path) if path.exists() else pl.DataFrame()
+
+    structure = optional("site_structure")
+    clusters = optional("mine_clusters")
+    associations = optional("site_associations")
+    structure_by_site = (
+        {row["site_id"]: row for row in structure.to_dicts()} if structure.height else {}
+    )
+    cluster_by_id = (
+        {row["cluster_id"]: row for row in clusters.to_dicts()} if clusters.height else {}
+    )
+    associations_by_site: dict[str, list[dict]] = collections.defaultdict(list)
+    for row in associations.to_dicts() if associations.height else []:
+        associations_by_site[row["site_id"]].append(row)
+
     work_by_site = {row["site_id"]: row for row in workings.to_dicts()}
     ground_by_site = {row["site_id"]: row for row in terrain.to_dicts()}
     district_names = {row["district_id"]: row["name"] for row in districts.to_dicts()}
@@ -1460,6 +1486,56 @@ def _site_inference_json() -> dict:
         ground = ground_by_site.get(site_id, {})
         host = host_by_site.get(site_id, {})
         cover = cover_by_site.get(site_id, {})
+        st = structure_by_site.get(site_id)
+        host_source = row.get("host_source") or ("bgs" if host else "none")
+        host_unit = host.get("unit_name") or ""
+        host_code = host.get("unit_code") or ""
+        host_period = row.get("host_period") or ""
+        host_lithology = row.get("host_lithology") or ""
+        host_confidence = host.get("confidence")
+        if host_source == "probe" and st is not None:
+            host_unit = st.get("probe_host_unit_name") or st.get("probe_host_unit_code") or ""
+            host_code = st.get("probe_host_unit_code") or ""
+            host_period = st.get("probe_host_period") or host_period
+            host_lithology = st.get("probe_host_lithology") or host_lithology
+            host_confidence = st.get("probe_confidence")
+        structure_payload = None
+        if st is not None:
+            cluster = cluster_by_id.get(st.get("cluster_id") or "", {})
+            site_associations = sorted(
+                associations_by_site.get(site_id, []),
+                key=lambda item: (-float(item["confidence"]), str(item["probe_name"])),
+            )[:3]
+            structure_payload = {
+                "cluster_id": st.get("cluster_id") or "",
+                "cluster_name": st.get("cluster_name") or "",
+                "role": st.get("role") or "",
+                "n_sites": cluster.get("n_sites"),
+                "n_anchors": cluster.get("n_anchors"),
+                "dominant_commodity": cluster.get("dominant_commodity") or "",
+                "strike_deg": st.get("strike_deg"),
+                "linearity": st.get("linearity"),
+                "fault_alignment": st.get("fault_alignment"),
+                "distance_to_axis_m": st.get("distance_to_axis_m"),
+                "along_axis_km": st.get("along_axis_km"),
+                "probe_count": st.get("probe_count"),
+                "probe_host_class": st.get("probe_host_class") or "",
+                "convergence_score": st.get("convergence_score"),
+                "convergence_components": st.get("convergence_components") or "",
+                "associations": [
+                    {
+                        "probe_name": item.get("probe_name") or "",
+                        "rule_id": item.get("rule_id") or "",
+                        "distance_m": item.get("distance_m"),
+                        "same_unit": bool(item.get("same_unit")),
+                        "probe_host_class": item.get("probe_host_class") or "",
+                        "confidence": item.get("confidence"),
+                    }
+                    for item in site_associations
+                ],
+                "basis": st.get("basis") or "",
+                "confidence": st.get("confidence"),
+            }
         payload[site_id] = {
             "district_id": row["district_id"],
             "district_name": district_names.get(row["district_id"], ""),
@@ -1470,12 +1546,16 @@ def _site_inference_json() -> dict:
             "style_id": row["style_id"],
             "landform": row["landform"],
             "surface_expression": row["surface_expression"],
-            "host_period": row["host_period"],
-            "host_lithology": row["host_lithology"],
-            "host_unit": host.get("unit_name") or "",
-            "host_code": host.get("unit_code") or "",
-            "host_distance_m": host.get("distance_m"),
-            "host_confidence": host.get("confidence"),
+            "host_period": host_period,
+            "host_lithology": host_lithology,
+            "host_unit": host_unit,
+            "host_code": host_code,
+            "host_distance_m": (
+                host.get("distance_m") if host_source != "probe" else None
+            ),
+            "host_confidence": host_confidence,
+            "host_source": host_source,
+            "host_basis": row.get("host_basis") or host.get("basis") or "",
             "host_system_match": row["host_system_match"],
             "cover": bool(cover),
             "cover_description": cover.get("unit_name") or "",
@@ -1485,8 +1565,36 @@ def _site_inference_json() -> dict:
             "slope_deg": ground.get("slope_deg"),
             "confidence": row["confidence"],
             "basis": row["basis"],
+            "structure": structure_payload,
         }
     return payload
+
+
+def _mine_clusters_json() -> list[dict]:
+    path = NORMALIZED_DIR / "mine_clusters.parquet"
+    if not path.exists():
+        return []
+    fields = (
+        "cluster_id", "name", "district_id", "n_anchors", "n_sites",
+        "n_quarry_probes", "dominant_commodity", "commodities", "host_period",
+        "host_coherence", "probe_fraction", "centroid_lon", "centroid_lat",
+        "length_km", "width_km", "aspect", "strike_deg", "linearity",
+        "fault_alignment", "fault_distance_m", "valley_share", "confidence",
+        "trend_confidence", "basis",
+    )
+    rows = []
+    for row in pl.read_parquet(path).to_dicts():
+        payload = {field: row.get(field) for field in fields}
+        midpoint = None
+        if row.get("geom_wkt"):
+            try:
+                midpoint = wkt.loads(row["geom_wkt"]).interpolate(0.5, normalized=True)
+            except Exception:
+                midpoint = None
+        payload["trend_mid_lon"] = round(midpoint.x, 6) if midpoint is not None else None
+        payload["trend_mid_lat"] = round(midpoint.y, 6) if midpoint is not None else None
+        rows.append(payload)
+    return rows
 
 
 def _llms_txt(count: int, sources: dict) -> str:
@@ -1512,6 +1620,10 @@ retained on every record.
 - /data/site_terrain.csv — elevation, slope, relief, TPI and landform
 - /data/site_surface.csv — surface-expression class and feature flags
 - /data/site_inference.json — full inferred profile per site
+- /data/mine_clusters.csv — interpreted structural clusters and their trend
+- /data/mine_clusters.json — cluster summaries with trend midpoints
+- /data/site_structure.csv — per-site cluster role, axis position and convergence
+- /data/site_associations.csv — quarry/stoneworking probes linked to metal mines
 - /data/districts.geojson — approximate mining districts
 - /data/district_profiles.json — measured profile and inferred model per district
 - /data/history/index.json — curated history themes and counts
@@ -1587,6 +1699,17 @@ Source fields are measured or stated. The underground model is inferred:
 - `depth_class` is a band, not a measurement. There is no open 3D void geometry.
 - Host rock comes from BGS 1:625k point-in-polygon; it is regional, not site-scale.
 - A heritage feature that is not recorded is "not recorded", not necessarily absent.
+
+## Site structure
+`mine_clusters` groups stated/observed metal sites within 1 km, capped at a 4 km
+span and at least three anchors. A principal-axis trend is published only with
+at least four anchors and linearity >= 0.60; `site_associations` links quarries
+and stoneworkings to nearby metal mines as outcrop proxies. `site_structure`
+combines cluster, trend, probe and commodity coherence into a convergence score.
+Stated/observed commodities are the only anchors: inferred commodities never
+seed a cluster or a probe. A trend is an alignment of recorded workings, not a
+mapped vein, and none of these layers is a resource estimate. MCP tools:
+`mine_clusters`, `mine_cluster`.
 
 ## Stewardship and mineral tenure
 
@@ -1735,6 +1858,9 @@ def publish() -> dict[str, int]:
         "site_terrain",
         "site_features",
         "site_inference",
+        "mine_clusters",
+        "site_structure",
+        "site_associations",
         "terrain_contours",
         "wfd_rivers",
         "wfd_river_catchments",
@@ -1768,6 +1894,8 @@ def publish() -> dict[str, int]:
             shutil.copy2(source, WEB_DATA_DIR / name)
             files.append(name)
     _write_json(WEB_DATA_DIR / "site_inference.json", _site_inference_json())
+    _write_json(WEB_DATA_DIR / "mine_clusters.json", _mine_clusters_json())
+    files.append("mine_clusters.json")
     history_counts = _publish_history(con, files)
     precious_counts = _publish_precious(con, files)
     tenure_counts = _publish_tenure(con, files)

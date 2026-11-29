@@ -325,6 +325,28 @@ describe('interaction reducer', () => {
     expect(transition.state.focus).toEqual({ kind: 'reach', wbid: 'GB109054044840' });
   });
 
+  it('opens an interpreted trend popover without taking focus', () => {
+    const hit: FeatureHit = {
+      kind: 'mine-trend',
+      layerId: 'geo-mine_structure-line',
+      lngLat: [-3.8, 52.4],
+      properties: {
+        cluster_id: 'cl:central_wales:1',
+        name: 'Central Wales PB cluster 1',
+        n_sites: 5,
+        dominant_commodity: 'PB',
+        strike_deg: 72,
+        linearity: 0.8,
+        fault_alignment: 0.5,
+        confidence: 0.6,
+        basis: 'rule:structure.cluster',
+      },
+    };
+    const transition = reduce(state, { type: 'mapFeatureActivated', hit });
+    expect(transition.state.focus.kind).toBe('none');
+    expect(transition.state.popover?.title).toBe('Central Wales PB cluster 1');
+  });
+
   it('routes a map site hit to the site panel without camera effects', () => {
     const hit: FeatureHit = {
       kind: 'site',

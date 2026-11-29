@@ -414,7 +414,11 @@ function addGeologyLayers(map: MlMap, config: LayerConfig, base: string): void {
       },
     });
   }
-  if (config.id === 'faults' || config.id === 'alluvial_gold') {
+  if (
+    config.id === 'faults' ||
+    config.id === 'alluvial_gold' ||
+    config.id === 'mine_structure'
+  ) {
     map.addLayer({
       id: `geo-${config.id}-hit`,
       type: 'line',
@@ -423,7 +427,7 @@ function addGeologyLayers(map: MlMap, config: LayerConfig, base: string): void {
       layout: { visibility: visible },
       paint: {
         'line-color': 'rgba(0, 0, 0, 0)',
-        'line-width': config.id === 'alluvial_gold' ? 12 : 8,
+        'line-width': config.id === 'alluvial_gold' ? 12 : config.id === 'mine_structure' ? 10 : 8,
       },
     });
   }

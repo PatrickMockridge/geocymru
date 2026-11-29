@@ -48,6 +48,27 @@ function commodityLabel(id: string): string {
   return COMMODITY_LABELS[id] ?? COMMODITIES.find((item) => item.id === id)?.label ?? id;
 }
 
+const COMPASS = [
+  'N–S',
+  'NNE–SSW',
+  'NE–SW',
+  'ENE–WSW',
+  'E–W',
+  'ESE–WNW',
+  'SE–NW',
+  'SSE–NNW',
+] as const;
+
+function strikeLabel(value: number | null | undefined): string {
+  if (value == null) return 'No trend';
+  const index = Math.round((((value % 180) + 180) % 180) / 22.5) % 8;
+  return `${COMPASS[index]} (${value.toFixed(0)}°)`;
+}
+
+function scoreLabel(value: number | null | undefined): string {
+  return value == null ? 'unknown' : value.toFixed(2);
+}
+
 export function DetailPanel({
   site,
   base,
@@ -168,22 +189,40 @@ export function DetailPanel({
         <>
           <div className="model-section">
             <h3>
-              Host rock <EvidenceBadge kind="observed" confidence={inference.host_confidence} />
+              {inference.host_source === 'probe'
+                ? 'Host rock (quarry exposure)'
+                : 'Host rock'}{' '}
+              <EvidenceBadge
+                kind={inference.host_source === 'probe' ? 'inferred' : 'observed'}
+                confidence={inference.host_confidence}
+                basis={inference.host_basis}
+              />
             </h3>
             <p>
               {inference.host_period || 'Unknown period'} ·{' '}
               {inference.host_lithology || 'lithology not recorded'}
             </p>
-            <p className="hint">
-              {inference.host_code ? `BGS unit ${inference.host_code}` : ''}
-              {inference.host_unit ? ` · ${inference.host_unit}` : ''}
-              {inference.host_distance_m
-                ? `Nearest BGS unit ${Math.round(inference.host_distance_m)} m away.`
-                : 'Point inside the BGS bedrock polygon.'}
-              {inference.cover
-                ? ` Under superficial cover: ${inference.cover_description}.`
-                : ''}
-            </p>
+            {inference.host_source === 'probe' ? (
+              <p className="hint">
+                {inference.host_code ? `Unit ${inference.host_code}` : ''}
+                {inference.host_unit ? ` · ${inference.host_unit}` : ''} Supplied by a
+                quarry in the same mapped bedrock unit; the site's own BGS point was
+                missing or only a nearest match. Regional 1:625k, not site-scale.
+              </p>
+            ) : (
+              <p className="hint">
+                {inference.host_code ? `BGS unit ${inference.host_code}` : ''}
+                {inference.host_unit ? ` · ${inference.host_unit}` : ''}
+                {inference.host_period || inference.host_code
+                  ? inference.host_distance_m
+                    ? `Nearest BGS unit ${Math.round(inference.host_distance_m)} m away.`
+                    : 'Point inside the BGS bedrock polygon.'
+                  : 'No BGS host within 500 m.'}
+                {inference.cover
+                  ? ` Under superficial cover: ${inference.cover_description}.`
+                  : ''}
+              </p>
+            )}
             {!inference.host_system_match && (
               <p className="warn">
                 The 1:625k host rock does not match the district model. Treat the style below as
@@ -191,6 +230,60 @@ export function DetailPanel({
               </p>
             )}
           </div>
+
+          {inference.structure && (
+            <div className="model-section structure-section">
+              <h3>
+                Structural setting{' '}
+                <EvidenceBadge
+                  kind="inferred"
+                  confidence={inference.structure.confidence}
+                  basis={inference.structure.basis}
+                />
+              </h3>
+              <dl className="facts">
+                <dt>Cluster</dt>
+                <dd>
+                  {inference.structure.cluster_name || 'No cluster'}
+                  {inference.structure.n_sites != null
+                    ? ` · ${inference.structure.n_sites} sites`
+                    : ''}
+                </dd>
+                <dt>Role</dt>
+                <dd>{inference.structure.role.replaceAll('_', ' ')}</dd>
+                <dt>Trend</dt>
+                <dd>{strikeLabel(inference.structure.strike_deg)}</dd>
+                <dt>Linearity</dt>
+                <dd>{scoreLabel(inference.structure.linearity)}</dd>
+                <dt>Fault alignment</dt>
+                <dd>{scoreLabel(inference.structure.fault_alignment)}</dd>
+                <dt>Convergence</dt>
+                <dd>{scoreLabel(inference.structure.convergence_score)}</dd>
+              </dl>
+              {inference.structure.associations.length > 0 && (
+                <ul className="feature-list">
+                  {inference.structure.associations.map((association) => (
+                    <li key={`${association.rule_id}-${association.probe_name}`}>
+                      <span>{association.probe_name}</span>
+                      <span>{association.rule_id.replaceAll('_', ' ')}</span>
+                      <code>
+                        {association.distance_m != null
+                          ? `${Math.round(association.distance_m)} m`
+                          : ''}
+                        {association.same_unit ? ' · same unit' : ''}
+                      </code>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <p className="hint">
+                Interpreted from the distribution of recorded workings and 1:625k
+                faults. A trend is an alignment of sites, not a mapped vein; quarry-host
+                evidence is an outcrop proxy, not a site investigation. This is not a
+                resource estimate.
+              </p>
+            </div>
+          )}
 
           <div className="model-section">
             <h3>

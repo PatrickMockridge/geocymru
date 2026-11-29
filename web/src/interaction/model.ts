@@ -70,6 +70,7 @@ export const FEATURE_KINDS = [
   'fault',
   'history-stop',
   'alluvial-reach',
+  'mine-trend',
 ] as const;
 
 export type FeatureKind = (typeof FEATURE_KINDS)[number];

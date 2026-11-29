@@ -44,6 +44,7 @@ export const FEATURE_KIND_LABELS: Record<FeatureKind, string> = {
   fault: 'Mapped fault',
   'history-stop': 'History stop',
   'alluvial-reach': 'Alluvial gold estimate',
+  'mine-trend': 'Interpreted mine trend',
 };
 
 export function featureKindLabel(kind: FeatureKind): string {

@@ -48,6 +48,11 @@ It ships three things from one pipeline:
   relief, TPI, roughness and landform class.
 - **Inferred underground model**: access type, depth class, mineralisation style,
   and surface-expression class, each with a rule basis and confidence.
+- **Structural setting**: clusters of stated/observed metal sites with a fitted
+  trend and mapped-fault alignment, plus quarry and stoneworking probes that
+  expose the mine host. A convergence score combines the evidence. The output
+  is interpretive — an alignment of recorded workings, not a mapped vein or a
+  resource estimate.
 - **18 district profiles** (Central Wales, Dolgellau, Parys Mountain,
   Halkyn–Minera, South Wales Coalfield, Slate Belt and others).
 - **A curated history graph** with 17 themes covering copper and Conder tokens,
@@ -126,7 +131,8 @@ Example client configuration:
 
 Tools: `search_sites`, `get_site`, `get_site_inference`, `commodity_evidence`,
 `list_districts`, `district_profile`, `districts_near`, `inference_explain`,
-`nearby`, `sites_in_bbox`, `commodity_summary`, `timeline`, `precious_overview`,
+`mine_clusters`, `mine_cluster`, `nearby`, `sites_in_bbox`, `commodity_summary`,
+`timeline`, `precious_overview`,
 `precious_provinces`, `precious_province`, `precious_for_site`,
 `precious_estimates`, `precious_evidence`, `precious_clusters`,
 `precious_validation`, `history_search`,
@@ -159,6 +165,9 @@ Published under `web/public/data/`:
 | `site_surface.csv` | Surface-expression class and feature flags |
 | `site_features.csv` | NMRW surface features joined to sites |
 | `site_inference.csv/json` | The full inferred profile per site |
+| `mine_clusters.csv/json` | Interpreted structural clusters and trend midpoints |
+| `site_structure.csv` | Cluster role, axis position and convergence per site |
+| `site_associations.csv` | Quarry and stoneworking probes linked to metal mines |
 | `districts.geojson` | Approximate mining districts |
 | `district_profiles.json` | Measured profile and inferred model per district |
 | `history/index.json` | History themes, counts and period |
@@ -168,7 +177,7 @@ Published under `web/public/data/`:
 | `history_nodes.csv` | History nodes with evidence and citations |
 | `history_edges.csv` | Documented, thematic and structural edges |
 | `site_history.csv` | Site-to-history links |
-| `sqlite/geocymru.sqlite` | Queryable SQLite export, including history tables |
+| `sqlite/geocymru.sqlite` | Queryable SQLite export, including history tables; `precious_watercourses` is Parquet-only (file-size limit) |
 | `datapackage.json` | Frictionless metadata and checksums |
 | `llms.txt` | Notes for AI agents |
 

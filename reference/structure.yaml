@@ -1,0 +1,29 @@
+# Structural inference parameters. These are interpretive screening settings,
+# not survey measurements. Distances are metres in EPSG:27700.
+clusters:
+  link_radius_m: 1000
+  max_span_m: 4000
+  min_anchors: 3
+  trend_min_anchors: 4
+  trend_min_linearity: 0.60
+  fault_search_m: 2000
+  valley_bias_threshold: 0.60
+  weights:
+    base: 0.15
+    per_anchor: 0.03
+    anchor_cap: 6
+    linearity: 0.20
+    fault_alignment: 0.20
+    probe_fraction: 0.10
+  trend_weights:
+    base: 0.15
+    per_anchor: 0.03
+    anchor_cap: 6
+    linearity: 0.20
+    fault_alignment: 0.15
+    probe_fraction: 0.10
+  sensitivity_link_m: [500, 1000, 1500]
+
+associations:
+  indicator_search_m: 2000
+  distance_penalty: 0.15

@@ -11,13 +11,13 @@ from datetime import UTC, datetime
 import orjson
 import polars as pl
 
+from geocymru.infer.exposure import build_quarry_exposure
 from geocymru.precious.accounting import build_estimates
 from geocymru.precious.config import (
     PreciousConfigError,
     load_precious_config,
     require_valid,
 )
-from geocymru.precious.exposure import build_quarry_exposure
 from geocymru.precious.igneous import build_igneous
 from geocymru.precious.screening import build_screening
 from geocymru.precious.synthesis import (

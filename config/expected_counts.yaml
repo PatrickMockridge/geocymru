@@ -59,3 +59,24 @@ counts:
     table: corpus_passages.parquet
     required: false
     allow_empty: true
+
+  # Structural inference. The cluster count moves with the source register and
+  # the 1 km link; keep a tolerance and update it deliberately.
+  mine_clusters:
+    records: 107
+    exact: false
+    tolerance: 0.20
+    table: mine_clusters.parquet
+    required: false
+  site_structure:
+    records: 1265
+    exact: false
+    tolerance: 0.20
+    table: site_structure.parquet
+    required: false
+  site_associations:
+    records: 2160
+    exact: false
+    tolerance: 0.20
+    table: site_associations.parquet
+    required: false

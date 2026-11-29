@@ -28,6 +28,7 @@ export const LAYER_UNIVERSE: string[] = [
   'contours',
   'wfd_rivers',
   'alluvial_gold',
+  'mine_structure',
   'gold_targets',
   'silver_targets',
   'quarry_exposure',

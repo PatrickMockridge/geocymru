@@ -34,8 +34,8 @@ GEOLOGY_CRITERIA = {
     "volcanic_host",
     "surface_indicator",
 }
-RECORD_CRITERIA = {"known_occurrence", "pathfinder", "workings"}
-SUPPORT_CRITERIA = {"quarry_exposure"}
+RECORD_CRITERIA = {"known_occurrence", "pathfinder", "workings", "structure"}
+SUPPORT_CRITERIA = {"quarry_exposure", "structure_support"}
 DEPTHS = {
     "surface": "surface_0_30m",
     "shallow": "shallow_0_100m",
@@ -63,6 +63,25 @@ def _proximity(distance: float | None, scale: float) -> float | None:
     if distance is None:
         return None
     return math.exp(-max(distance, 0.0) / scale)
+
+
+def _decayed_max(
+    point: Point,
+    tree: STRtree | None,
+    geometries: list,
+    weights: list[float],
+    scale: float,
+    search_m: float,
+) -> float:
+    """Strongest exponentially decayed weight within ``search_m``, capped at 1."""
+    if tree is None:
+        return 0.0
+    value = 0.0
+    for candidate in tree.query(point.buffer(search_m)):
+        index = int(candidate)
+        distance = float(geometries[index].distance(point))
+        value = max(value, weights[index] * math.exp(-distance / scale))
+    return min(1.0, value)
 
 
 def _blur(counts: np.ndarray, sigma_cells: float = 2.0) -> np.ndarray:
@@ -289,6 +308,37 @@ def build_screening(config: PreciousConfig):
         groups[row["commodity"]].add(row["site_id"])
     site_rows = {row["site_id"]: row for row in sites.to_dicts()}
 
+    structure_scale = float(membership.get("structure_proximity_scale_m", 2000))
+    structure_search = float(membership.get("structure_search_m", 5000))
+    clusters = _load("mine_clusters.parquet")
+    cluster_geoms = []
+    cluster_confidences = []
+    if clusters.height:
+        for row in clusters.to_dicts():
+            if not row.get("geom_wkt"):
+                continue
+            try:
+                cluster_geoms.append(_to_bng_geom(row["geom_wkt"]))
+            except Exception:
+                continue
+            cluster_confidences.append(
+                float(row.get("trend_confidence") or row.get("confidence") or 0.0)
+            )
+    cluster_tree = STRtree(cluster_geoms) if cluster_geoms else None
+    association_points = []
+    association_confidences = []
+    associations = _load("site_associations.parquet")
+    if associations.height:
+        for row in associations.to_dicts():
+            site = site_rows.get(row["site_id"])
+            if not site or site.get("easting") is None or site.get("northing") is None:
+                continue
+            association_points.append(
+                Point(float(site["easting"]), float(site["northing"]))
+            )
+            association_confidences.append(float(row["confidence"]))
+    association_tree = STRtree(association_points) if association_points else None
+
     def site_points(site_ids: set[str]) -> list[tuple[float, float]]:
         result = []
         for site_id in site_ids:
@@ -421,6 +471,24 @@ def build_screening(config: PreciousConfig):
                 elif quarry_classes[int(candidate)] == "carbonate":
                     quarry_carbonate += contribution
 
+        structure_proximity = _decayed_max(
+            point,
+            cluster_tree,
+            cluster_geoms,
+            cluster_confidences,
+            structure_scale,
+            structure_search,
+        )
+        probe_support = _decayed_max(
+            point,
+            association_tree,
+            association_points,
+            association_confidences,
+            structure_scale,
+            structure_search,
+        )
+        structure_support = max(structure_proximity, probe_support)
+
         cell_features.append(
             {
                 "host": host,
@@ -437,6 +505,9 @@ def build_screening(config: PreciousConfig):
                 "quarry_generic": 1.0 - math.exp(-quarry_generic),
                 "quarry_volcanic": 1.0 - math.exp(-quarry_volcanic),
                 "quarry_carbonate": 1.0 - math.exp(-quarry_carbonate),
+                "structure_proximity": structure_proximity,
+                "probe_support": probe_support,
+                "structure_support": structure_support,
                 "cell_ix": int((point.x - xs[0]) // resolution),
                 "cell_iy": int((point.y - ys[0]) // resolution),
             }
@@ -540,6 +611,7 @@ def build_screening(config: PreciousConfig):
                 "known_occurrence": target_density[feature["cell_iy"], feature["cell_ix"]],
                 "pathfinder": pathfinder_density[feature["cell_iy"], feature["cell_ix"]],
                 "workings": workings_density[feature["cell_iy"], feature["cell_ix"]],
+                "structure": feature["structure_proximity"],
             }
             brownfield.append(
                 sum(weight * record_values.get(key, 0.0) for key, weight in record_weights.items())
@@ -552,6 +624,7 @@ def build_screening(config: PreciousConfig):
                 if volcanic_model
                 else feature["quarry_generic"]
             )
+            support_value = max(support_value, feature["structure_support"])
             support.append(support_value if support_weights else 0.0)
         sigma = float(tract_cfg.get("score_smoothing_cells", 1.5))
         model_scores[model.id] = _smooth_surface(np.array(scores), inside, sigma)
@@ -582,7 +655,7 @@ def build_screening(config: PreciousConfig):
             0.45 * ag_value + 0.25 * pb_zn_value + 0.15 * cu_value + 0.15 * workings_value
         )
         au_evidence = 0.60 * au_value + 0.20 * pathfinder_value + 0.20 * workings_value
-        ag_support = feature["quarry_generic"]
+        ag_support = max(feature["quarry_generic"], feature["structure_support"])
         payload = {
             "cell_id": f"cell:{int(row['easting'])}:{int(row['northing'])}",
             "easting": row["easting"],
@@ -610,6 +683,9 @@ def build_screening(config: PreciousConfig):
             "quarry_exposure": round(feature["quarry_generic"], 4),
             "quarry_volcanic": round(feature["quarry_volcanic"], 4),
             "quarry_carbonate": round(feature["quarry_carbonate"], 4),
+            "structure_proximity": round(feature["structure_proximity"], 4),
+            "probe_support": round(feature["probe_support"], 4),
+            "structure_support": round(feature["structure_support"], 4),
             "ag_synthesis": round(0.68 * ag_geology + 0.20 * ag_evidence + 0.12 * ag_support, 4),
             "au_synthesis": round(0.78 * au_geology + 0.22 * au_evidence, 4),
             "ag_dominant_model": ag_dominant,

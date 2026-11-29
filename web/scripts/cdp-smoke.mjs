@@ -310,6 +310,59 @@ try {
     throw new Error('alluvial estimate did not toggle off');
   }
 
+  const clusters = await (await fetch(`${URL}data/mine_clusters.json`)).json();
+  const trend = clusters.find(
+    (item) => item.trend_mid_lon != null && item.trend_mid_lat != null,
+  );
+  if (!trend) throw new Error('no mine trend fixture');
+  await send('Page.navigate', {
+    url: `${URL}?e2e=1&layers=mine_structure&z=12&lat=${trend.trend_mid_lat}&lon=${trend.trend_mid_lon}`,
+  });
+  await waitForSelector('body[data-map-ready="true"]');
+  for (let index = 0; index < 80; index += 1) {
+    if (await evaluate(`!!window.__geocymruMap?.getLayer('geo-mine_structure-line')`)) break;
+    await sleep(250);
+  }
+  let renderedTrend = [];
+  for (let index = 0; index < 80; index += 1) {
+    renderedTrend = await evaluate(`(() => {
+      const map = window.__geocymruMap;
+      const point = map.project([${trend.trend_mid_lon}, ${trend.trend_mid_lat}]);
+      return map.queryRenderedFeatures(point).map((item) => item.layer.id);
+    })()`);
+    if (renderedTrend.includes('geo-mine_structure-line')) break;
+    await sleep(250);
+  }
+  if (!renderedTrend.includes('geo-mine_structure-line')) {
+    throw new Error(`mine trend line is not rendered: ${renderedTrend}`);
+  }
+  const trendPoint = await projectPoint(trend.trend_mid_lon, trend.trend_mid_lat);
+  await clickAt(trendPoint.x, trendPoint.y);
+  await waitForSelector('.map-popover');
+  const trendText = await evaluate(
+    `document.querySelector('.map-popover')?.textContent ?? ''`,
+  );
+  if (!trendText.includes(trend.name)) {
+    throw new Error(`mine trend popover did not open: ${trendText.slice(0, 120)}`);
+  }
+
+  const inference = await (await fetch(`${URL}data/site_inference.json`)).json();
+  const structureSite = Object.entries(inference).find(
+    ([, value]) => value.structure && value.structure.cluster_id,
+  );
+  if (!structureSite) throw new Error('no site structure fixture');
+  await send('Page.navigate', {
+    url: `${URL}?site=${encodeURIComponent(structureSite[0])}`,
+  });
+  await waitForSelector('body[data-map-ready="true"]');
+  await waitForSelector('.structure-section');
+  const structureText = await evaluate(
+    `document.querySelector('.structure-section')?.textContent ?? ''`,
+  );
+  if (!structureText.includes('Structural setting')) {
+    throw new Error(`site structure section missing: ${structureText.slice(0, 120)}`);
+  }
+
   await send('Page.navigate', {
     url: `${URL}?asset=parys-mountain&z=8&lat=52.4&lon=-3.8`,
   });

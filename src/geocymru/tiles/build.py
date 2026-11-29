@@ -345,4 +345,32 @@ def build_tiles() -> dict[str, Path]:
             max_zoom=13,
         )
 
+    structure_source = NORMALIZED_DIR / "mine_clusters.parquet"
+    if structure_source.exists():
+        local = TILES_DIR / "mine_structure.geojson"
+        _wkt_geojson(
+            structure_source,
+            local,
+            [
+                "cluster_id",
+                "name",
+                "dominant_commodity",
+                "n_anchors",
+                "n_sites",
+                "strike_deg",
+                "length_km",
+                "linearity",
+                "fault_alignment",
+                "confidence",
+                "basis",
+            ],
+        )
+        outputs["mine_structure"] = _to_pmtiles(
+            local,
+            "mine_structure",
+            TILES_DIR / "mine_structure.pmtiles",
+            min_zoom=8,
+            max_zoom=13,
+        )
+
     return outputs

@@ -10,9 +10,13 @@ import collections
 import orjson
 import polars as pl
 
+from geocymru.infer.districts import build_districts
+from geocymru.infer.exposure import build_quarry_exposure
+from geocymru.infer.geology import build_site_geology
 from geocymru.infer.models import load_district_specs, load_mineral_systems
 from geocymru.infer.neighbours import NeighbourIndex
 from geocymru.infer.rules import access_type, depth_class, infer_commodities, match_system
+from geocymru.infer.structure import prepare_structure, write_structure
 from geocymru.infer.surface import landform, surface_expression
 from geocymru.settings import NORMALIZED_DIR, REPORTS_DIR
 
@@ -64,8 +68,41 @@ def _by_site(frame: pl.DataFrame, column: str) -> dict[str, list[dict]]:
     return grouped
 
 
+def _apply_probe_hosts(
+    host_by_site: dict[str, dict], probe_hosts: dict[str, dict]
+) -> int:
+    """Use a same-unit quarry probe only when the BGS host is missing or weak."""
+    fallbacks = 0
+    for site_id, probe in probe_hosts.items():
+        if not (probe.get("period") or probe.get("lithology")):
+            continue
+        current = host_by_site.get(site_id)
+        if current is not None and float(current.get("confidence") or 0.0) > 0.6:
+            continue
+        host_by_site[site_id] = {
+            "unit_code": probe["unit_code"],
+            "unit_name": probe["unit_name"],
+            "period": probe["period"],
+            "lithology": probe["lithology"],
+            "type": current.get("type", "") if current else "",
+            "process": current.get("process", "") if current else "",
+            "environment": current.get("environment", "") if current else "",
+            "method": "quarry_probe",
+            "basis": f"rule:host.probe:{probe['association_id']}",
+            "confidence": min(0.8, float(probe["confidence"])),
+            "host_probe_id": probe["association_id"],
+        }
+        fallbacks += 1
+    return fallbacks
+
+
 def build_inference() -> dict[str, int]:
     sites = pl.read_parquet(NORMALIZED_DIR / "sites.parquet")
+    # These joins are inputs to inference and were previously built only by
+    # hand or by an older pipeline; refresh them so a clean `infer` is whole.
+    build_site_geology(sites)
+    build_districts(sites)
+    build_quarry_exposure()
     geology = _load("site_geology.parquet")
     terrain = _load("site_terrain.parquet")
     districts = _load("site_districts.parquet")
@@ -73,6 +110,10 @@ def build_inference() -> dict[str, int]:
 
     systems = load_mineral_systems()
     district_specs = load_district_specs()
+    district_names = {
+        district_id: str(spec.get("name") or district_id)
+        for district_id, spec in district_specs.items()
+    }
 
     geology_by_site = _by_site(geology, "site_id")
     terrain_by_site = {row["site_id"]: row for row in terrain.to_dicts()} if terrain.height else {}
@@ -91,11 +132,24 @@ def build_inference() -> dict[str, int]:
         hosts = [row for row in rows if row["role"] == "host"]
         if hosts:
             host_by_site[site_id] = max(hosts, key=lambda row: row["confidence"])
+
+    structure = prepare_structure(
+        sites,
+        geology_by_site,
+        terrain_by_site,
+        district_by_site,
+        stated_by_site,
+        district_names,
+    )
+    host_probe_fallbacks = _apply_probe_hosts(
+        host_by_site, structure.probe_host_by_site
+    )
     neighbour_index = NeighbourIndex(
         sites.to_dicts(),
         dict(stated_by_site),
         host_by_site,
         district_by_site,
+        trends_by_site=structure.trend_by_site,
     )
     unresolved_before = sum(
         1 for site in sites.to_dicts() if not stated_by_site.get(site["site_id"])
@@ -109,8 +163,7 @@ def build_inference() -> dict[str, int]:
 
     for site in sites.to_dicts():
         site_id = site["site_id"]
-        host_rows = [row for row in geology_by_site.get(site_id, []) if row["role"] == "host"]
-        host = max(host_rows, key=lambda row: row["confidence"]) if host_rows else {}
+        host = host_by_site.get(site_id, {})
         ground = terrain_by_site.get(site_id, {})
         district = district_by_site.get(site_id, {"district_id": "unassigned"})
         district_id = district["district_id"]
@@ -216,6 +269,15 @@ def build_inference() -> dict[str, int]:
             }
         )
         inferred_here = [row["commodity"] for row in inferred_rows if row["site_id"] == site_id]
+        host_source = (
+            "probe"
+            if host.get("method") == "quarry_probe"
+            else "bgs"
+            if host
+            else "none"
+        )
+        host_probe_id = str(host.get("host_probe_id") or "") if host else ""
+        host_basis = str(host.get("basis") or "") if host else ""
         inference_rows.append(
             {
                 "site_id": site_id,
@@ -228,6 +290,9 @@ def build_inference() -> dict[str, int]:
                 "host_period": host.get("period") or "",
                 "host_lithology": host.get("lithology") or "",
                 "host_system_match": host_match,
+                "host_source": host_source,
+                "host_probe_id": host_probe_id,
+                "host_basis": host_basis,
                 "commodities_stated": sorted(stated_set),
                 "commodities_inferred": sorted(set(inferred_here)),
                 "confidence": round(min(access_conf, depth_conf, style_conf), 2),
@@ -276,6 +341,7 @@ def build_inference() -> dict[str, int]:
     workings.write_parquet(NORMALIZED_DIR / "site_workings.parquet")
     surfaces.write_parquet(NORMALIZED_DIR / "site_surface.parquet")
     inference.write_parquet(NORMALIZED_DIR / "site_inference.parquet")
+    structure_counts = write_structure(structure)
 
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     pl.DataFrame(conflict_rows).write_csv(REPORTS_DIR / "inference_conflicts.csv")
@@ -296,6 +362,8 @@ def build_inference() -> dict[str, int]:
         "unresolved_after": unresolved_after,
         "conflicts": len(conflict_rows),
         "districts": profiles.height,
+        "host_probe_fallbacks": host_probe_fallbacks,
+        **structure_counts,
     }
 
 

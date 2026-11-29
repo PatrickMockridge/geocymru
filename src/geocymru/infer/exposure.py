@@ -29,7 +29,7 @@ EXPOSURE_WEIGHTS = {
 }
 
 
-def _host_class(row: dict[str, Any]) -> str:
+def host_class(row: dict[str, Any]) -> str:
     rock_type = str(row.get("TYPE") or "").casefold()
     base_term = str(row.get("BASE_TERM") or "").casefold()
     lithology = str(row.get("LITHOLOGY") or "").casefold()
@@ -95,7 +95,7 @@ def build_quarry_exposure() -> int:
             props[int(index)] for index in tree.query(point) if geoms[int(index)].contains(point)
         ]
         host = host_rows[0] if host_rows else {}
-        host_class = _host_class(host) if host else "unknown"
+        exposure_class = host_class(host) if host else "unknown"
         rows.append(
             {
                 "quarry_id": f"quarry:{record.get('nprn') or len(rows)}",
@@ -106,8 +106,8 @@ def build_quarry_exposure() -> int:
                 "host_unit_code": str(host.get("LEX_RCS") or ""),
                 "host_period": str(host.get("PERIOD") or ""),
                 "host_lithology": str(host.get("LITHOLOGY") or ""),
-                "exposure_class": host_class,
-                "exposure_weight": EXPOSURE_WEIGHTS[host_class],
+                "exposure_class": exposure_class,
+                "exposure_weight": EXPOSURE_WEIGHTS[exposure_class],
                 "basis": "exposure:quarry-host:bgs625k",
                 "confidence": 0.6 if host else 0.4,
                 "citation_ids": "cite-source-nmrw;cite-source-bgs625k",

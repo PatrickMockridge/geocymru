@@ -1,7 +1,7 @@
 # Interpretive deposit models for Welsh gold and silver.
 #
-# These are screening lenses, not resource estimates. Criteria weights sum to
-# 1.0 within each model. `output_prior` is a prior for recorded historical
+# These are screening lenses, not resource estimates. Geology, record and
+# support criteria are renormalised within their own groups. `output_prior` is a prior for recorded historical
 # output per producer in troy ounces, by site-size class; it is updated from
 # cited production anchors in production.yaml.
 models:
@@ -20,6 +20,7 @@ models:
       known_occurrence: 0.20
       pathfinder: 0.08
       workings: 0.08
+      structure: 0.05
       surface_indicator: 0.06
     output_prior:
       small_oz: 700
@@ -42,6 +43,7 @@ models:
       known_occurrence: 0.22
       pathfinder: 0.10
       workings: 0.06
+      structure: 0.05
       surface_indicator: 0.04
     output_prior:
       small_oz: 500
@@ -64,6 +66,7 @@ models:
       known_occurrence: 0.18
       pathfinder: 0.10
       workings: 0.06
+      structure: 0.05
       surface_indicator: 0.04
     output_prior:
       small_oz: 1000
@@ -86,8 +89,10 @@ models:
       known_occurrence: 0.20
       pathfinder: 0.08
       workings: 0.08
+      structure: 0.05
       surface_indicator: 0.04
       quarry_exposure: 0.06
+      structure_support: 0.03
     output_prior:
       small_oz: 1200
       medium_oz: 12000
@@ -110,6 +115,7 @@ models:
       known_occurrence: 0.18
       pathfinder: 0.10
       workings: 0.08
+      structure: 0.05
       surface_indicator: 0.06
     output_prior:
       small_oz: 800
@@ -133,8 +139,10 @@ models:
       known_occurrence: 0.16
       pathfinder: 0.10
       workings: 0.06
+      structure: 0.05
       surface_indicator: 0.03
       quarry_exposure: 0.03
+      structure_support: 0.03
     output_prior:
       small_oz: 500
       medium_oz: 4000
@@ -157,8 +165,10 @@ models:
       known_occurrence: 0.16
       pathfinder: 0.10
       workings: 0.06
+      structure: 0.05
       surface_indicator: 0.02
       quarry_exposure: 0.02
+      structure_support: 0.03
     output_prior:
       small_oz: 500
       medium_oz: 5000
@@ -179,8 +189,10 @@ models:
       known_occurrence: 0.18
       pathfinder: 0.14
       workings: 0.10
+      structure: 0.05
       surface_indicator: 0.08
       quarry_exposure: 0.08
+      structure_support: 0.03
     output_prior:
       small_oz: 100
       medium_oz: 800
@@ -205,8 +217,10 @@ models:
       fault_density: 0.08
       known_occurrence: 0.14
       pathfinder: 0.12
+      structure: 0.05
       surface_indicator: 0.05
       quarry_exposure: 0.05
+      structure_support: 0.03
     output_prior:
       small_oz: 800
       medium_oz: 6000
@@ -227,6 +241,7 @@ models:
       host_match: 0.28
       known_occurrence: 0.24
       workings: 0.10
+      structure: 0.05
       terrain: 0.18
       surface_indicator: 0.20
     output_prior:

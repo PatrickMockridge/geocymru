@@ -168,7 +168,15 @@ def _cell_arrays(config: PreciousConfig, grid: pl.DataFrame, commodity: str) -> 
                 for row in rows
             ]
         )
-        support = np.array([float(row["quarry_exposure"]) for row in rows])
+        support = np.array(
+            [
+                max(
+                    float(row["quarry_exposure"]),
+                    float(row.get("structure_support", 0.0)),
+                )
+                for row in rows
+            ]
+        )
     else:
         evidence = np.array(
             [

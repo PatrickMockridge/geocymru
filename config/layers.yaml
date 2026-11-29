@@ -195,3 +195,29 @@ layers:
       from open geology, faults, LiDAR terrain, catchment and recorded
       occurrences. A screening surface, uncalibrated, never a resource estimate
       or a guide to panning. Lines are generalised to the screening resolution.
+
+  - id: mine_structure
+    title: Interpreted mine trends
+    kind: line
+    pmtiles: tiles/mine_structure.pmtiles
+    source_layer: mine_structure
+    min_zoom: 8
+    max_zoom: 13
+    default: false
+    colour: "#8b5e34"
+    colour_by: dominant_commodity
+    colours:
+      AU: "#b8860b"
+      AG: "#6b7280"
+      PB: "#4b5563"
+      ZN: "#7c6f64"
+      CU: "#b45309"
+    dash: [4, 3]
+    opacity: 0.8
+    licence: OGL-3.0
+    attribution: Natural Resources Wales; British Geological Survey
+    description: >
+      Interpreted structural trends from clusters of recorded metal workings,
+      fitted against mapped 1:625k faults. A line is an alignment of recorded
+      sites, not a mapped vein, and it is not a resource estimate. Quarry
+      probes are outcrop proxies, not site investigations.

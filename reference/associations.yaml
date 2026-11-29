@@ -1,0 +1,100 @@
+# Quarry/stoneworking probes linked to recorded metal mines. These are
+# interpretive associations from proximity, mapped bedrock and curated surface
+# indicators, not site investigations or genetic claims.
+rules:
+  - id: quarry_on_mine
+    label: Quarry on the mine host
+    mine_commodities: [PB, ZN, CU, AG, AU, FE, MN, BA, AS, SB, NI]
+    probe_site_types: [quarry, opencast]
+    probe_commodities: []
+    probe_lithologies: []
+    probe_host_classes: []
+    same_unit: true
+    requires_indicator: []
+    max_distance_m: 150
+    confidence: 0.85
+    basis: >
+      A quarry or opencast within 150 m in the same BGS 1:625k bedrock polygon
+      as a recorded metal mine; the working exposes the mine's regional host.
+    citation_ids: [cite-source-bgs625k, cite-source-nmrw]
+
+  - id: quarry_same_host
+    label: Quarry in the same bedrock unit
+    mine_commodities: [PB, ZN, CU, AG, AU, FE, MN, BA, AS, SB, NI]
+    probe_site_types: [quarry, opencast]
+    probe_commodities: []
+    probe_lithologies: []
+    probe_host_classes: []
+    same_unit: true
+    requires_indicator: []
+    max_distance_m: 1500
+    confidence: 0.80
+    basis: >
+      A quarry or opencast within 1.5 km in the same BGS 1:625k bedrock polygon
+      as a recorded metal mine; an outcrop proxy for the mine's regional host.
+    citation_ids: [cite-source-bgs625k, cite-source-nmrw]
+
+  - id: quarry_adjacent_mine
+    label: Quarry beside a metal mine
+    mine_commodities: [PB, ZN, CU, AG, AU, FE, MN, BA, AS, SB, NI]
+    probe_site_types: [quarry, opencast, processing]
+    probe_commodities: []
+    probe_lithologies: []
+    probe_host_classes: []
+    same_unit: false
+    requires_indicator: []
+    max_distance_m: 300
+    confidence: 0.60
+    basis: >
+      A quarry, opencast or stone-processing site within 300 m of a recorded
+      metal mine, regardless of the mapped bedrock unit.
+    citation_ids: [cite-source-bgs625k, cite-source-nmrw]
+
+  - id: volcanic_probe_base_metal
+    label: Volcanic-host working beside a base-metal mine
+    mine_commodities: [PB, ZN, CU, AG]
+    probe_site_types: [quarry, opencast, processing]
+    probe_commodities: []
+    probe_lithologies: []
+    probe_host_classes: [mafic_volcanic, felsic_volcanic]
+    same_unit: false
+    requires_indicator: []
+    max_distance_m: 2000
+    confidence: 0.60
+    basis: >
+      A volcanic-host quarry within 2 km of a recorded base-metal mine. The
+      rock is observed; the mineralising association is conceptual.
+    citation_ids: [cite-source-bgs625k, cite-source-nmrw]
+
+  - id: volcanic_probe_quartz_base_metal
+    label: Volcanic rock and quartz beside a base-metal mine
+    mine_commodities: [PB, ZN, CU, AG]
+    probe_site_types: [quarry, opencast, processing]
+    probe_commodities: []
+    probe_lithologies: []
+    probe_host_classes: [mafic_volcanic, felsic_volcanic]
+    same_unit: false
+    requires_indicator: [quartz_vein, gossan, igneous_host]
+    max_distance_m: 2000
+    confidence: 0.70
+    basis: >
+      A volcanic-host quarry within 2 km of a recorded base-metal mine, with a
+      curated quartz, gossan or igneous-host indicator nearby. A conceptual
+      association, not proof of a shared mineralising system.
+    citation_ids: [cite-source-bgs625k, cite-source-nmrw]
+
+  - id: slate_probe_gold
+    label: Slate working beside a gold occurrence
+    mine_commodities: [AU]
+    probe_site_types: [quarry, opencast, processing, workings, mine_underground]
+    probe_commodities: [SLATE]
+    probe_lithologies: [slate]
+    probe_host_classes: []
+    same_unit: false
+    requires_indicator: []
+    max_distance_m: 2000
+    confidence: 0.60
+    basis: >
+      A slate quarry or working within 2 km of a recorded gold occurrence; a
+      metasedimentary country-rock probe, not a genetic claim.
+    citation_ids: [cite-source-bgs625k, cite-source-nmrw]

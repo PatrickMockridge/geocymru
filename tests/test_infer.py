@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+from geocymru.infer.build import _apply_probe_hosts
 from geocymru.infer.heritage import _commodities, _feature_types
 from geocymru.infer.neighbours import NeighbourIndex
 from geocymru.infer.rules import access_type, depth_class
@@ -178,3 +179,76 @@ def test_heritage_mapping():
     assert _commodities("LEAD MINE") == ["PB"]
     assert _commodities("COAL MINE") == ["COAL"]
     assert _commodities("SLATE QUARRY") == ["SLATE"]
+
+
+def test_trend_weight_boosts_aligned_candidates():
+    sites = [
+        {"site_id": "east", "easting": 100.0, "northing": 0.0,
+         "site_type": "mine_underground"},
+        {"site_id": "north", "easting": 0.0, "northing": 100.0,
+         "site_type": "mine_underground"},
+    ]
+    commodities = {"east": {"PB"}, "north": {"ZN"}}
+    geology = {
+        "east": {"period": "Silurian", "lithology": ""},
+        "north": {"period": "Silurian", "lithology": ""},
+    }
+    districts = {
+        "east": {"district_id": "central_wales"},
+        "north": {"district_id": "central_wales"},
+    }
+    index = NeighbourIndex(
+        sites,
+        commodities,
+        geology,
+        districts,
+        trends_by_site={
+            "target": {
+                "cluster_id": "cl:test",
+                "strike_deg": 90.0,
+                "confidence": 1.0,
+            }
+        },
+    )
+    near = index._near(_target(), "workings", "central_wales", 2000)
+    bonuses = {
+        candidate.site_type + str(candidate.easting): bonus
+        for _, candidate, _, bonus in near
+    }
+    assert bonuses["mine_underground100.0"] == 1.25
+    assert bonuses["mine_underground0.0"] == 1.0
+
+
+def test_no_trend_keeps_neighbour_weights_flat():
+    index = _index(
+        [
+            ("a", 100, 0, "mine_underground", "central_wales", "Silurian", ["PB"]),
+            ("b", 0, 100, "mine_underground", "central_wales", "Silurian", ["ZN"]),
+        ]
+    )
+    near = index._near(_target(), "workings", "central_wales", 2000)
+    assert all(bonus == 1.0 for _, _, _, bonus in near)
+
+
+def test_probe_host_fallback_only_weak_or_missing():
+    probe = {
+        "association_id": "assoc:quarry_same_host:a:p",
+        "unit_code": "U1",
+        "unit_name": "Unit one",
+        "period": "Silurian",
+        "lithology": "Mudstone",
+        "confidence": 0.9,
+    }
+    hosts = {}
+    assert _apply_probe_hosts(hosts, {"a": probe}) == 1
+    assert hosts["a"]["method"] == "quarry_probe"
+    assert hosts["a"]["confidence"] == 0.8
+    assert hosts["a"]["basis"].endswith("assoc:quarry_same_host:a:p")
+
+    strong = {"a": {"confidence": 0.9, "basis": "spatial:bgs625k:bedrock"}}
+    assert _apply_probe_hosts(strong, {"a": probe}) == 0
+    assert strong["a"]["basis"] == "spatial:bgs625k:bedrock"
+
+    weak = {"a": {"confidence": 0.6, "basis": "spatial:bgs625k:bedrock"}}
+    assert _apply_probe_hosts(weak, {"a": probe}) == 1
+    assert weak["a"]["method"] == "quarry_probe"

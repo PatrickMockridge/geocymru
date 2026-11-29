@@ -64,12 +64,13 @@ symbols. Pins obey one rule, whatever their layer.
 | Informational pin | heritage, GCR/RIGS geosite | one anchored popover for that record |
 | Selectable area | district, precious unit | one area panel, only from area geometry |
 | Selectable line | alluvial gold estimate | one reach panel, only from reach geometry |
+| Informational line | interpreted mine trend | one anchored popover with cluster facts |
 | Informational area | tract, bedrock, superficial, fault | one anchored popover |
 | Decorative | hillshade, selection halos | no pointer cursor, no click |
 
 Priority is point-first: history stop > precious site > site > heritage >
-GCR > RIGS > fault > alluvial reach > district > precious unit > tract >
-superficial > bedrock.
+GCR > RIGS > fault > alluvial reach > mine trend > district > precious unit >
+tract > superficial > bedrock.
 Labels are in the same feature spec as their pins.
 
 Clicking empty map closes a popover only. A detail panel closes via its × or
@@ -87,6 +88,7 @@ Escape. The record list is transient: it writes no focus into the URL.
 | Mining district | dashed outline | district panel |
 | Precious unit | dashed outline | precious-unit panel |
 | Screening tract | capture-scaled fill | info popover |
+| Interpreted mine trend | dashed commodity-coloured line | info popover |
 | Bedrock/superficial/fault | fill/line | info popover |
 | Selected feature | amber halo | none |
 | Co-located records | record list panel | one choice, then that record |

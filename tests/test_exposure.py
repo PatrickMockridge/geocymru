@@ -5,16 +5,16 @@
 
 from __future__ import annotations
 
-from geocymru.precious.exposure import _host_class
+from geocymru.infer.exposure import host_class
 
 
 def test_carbonate_host() -> None:
-    assert _host_class({"TYPE": "Sedimentary", "LITHOLOGY": "Limestone"}) == "carbonate"
+    assert host_class({"TYPE": "Sedimentary", "LITHOLOGY": "Limestone"}) == "carbonate"
 
 
 def test_felsic_volcanic_host() -> None:
     assert (
-        _host_class(
+        host_class(
             {
                 "TYPE": "Igneous",
                 "BASE_TERM": "Felsic Extrusive",
@@ -27,7 +27,7 @@ def test_felsic_volcanic_host() -> None:
 
 def test_mafic_intrusive_host() -> None:
     assert (
-        _host_class(
+        host_class(
             {
                 "TYPE": "Igneous",
                 "BASE_TERM": "Mafic Intrusive",

@@ -1,6 +1,36 @@
 // SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+export interface StructureAssociation {
+  probe_name: string;
+  rule_id: string;
+  distance_m: number | null;
+  same_unit: boolean;
+  probe_host_class: string;
+  confidence: number | null;
+}
+
+export interface SiteStructure {
+  cluster_id: string;
+  cluster_name: string;
+  role: string;
+  n_sites: number | null;
+  n_anchors: number | null;
+  dominant_commodity: string;
+  strike_deg: number | null;
+  linearity: number | null;
+  fault_alignment: number | null;
+  distance_to_axis_m: number | null;
+  along_axis_km: number | null;
+  probe_count: number;
+  probe_host_class: string;
+  convergence_score: number | null;
+  convergence_components: string;
+  associations: StructureAssociation[];
+  basis: string;
+  confidence: number | null;
+}
+
 export interface Inference {
   district_id: string;
   district_name: string;
@@ -17,6 +47,8 @@ export interface Inference {
   host_code: string;
   host_distance_m: number | null;
   host_confidence: number | null;
+  host_source?: string;
+  host_basis?: string;
   host_system_match: boolean;
   cover: boolean;
   cover_description: string;
@@ -26,6 +58,7 @@ export interface Inference {
   slope_deg: number | null;
   confidence: number;
   basis: string;
+  structure?: SiteStructure | null;
 }
 
 export interface FeatureRow {

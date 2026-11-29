@@ -234,20 +234,36 @@ def inference_explain(site_id: str, field: str) -> dict:
         "surface_expression",
         "host_period",
         "host_lithology",
+        "host_source",
         "depth_min_m",
         "depth_max_m",
     }
-    if field not in allowed:
-        raise ValueError(f"field must be one of {sorted(allowed)}")
+    structure_fields = {
+        "structure_id",
+        "structure_name",
+        "structure_role",
+        "structure_strike_deg",
+        "structure_linearity",
+        "structure_fault_alignment",
+        "structure_probe_count",
+        "structure_probe_host_class",
+        "structure_convergence",
+        "structure_components",
+    }
+    if field not in allowed | structure_fields:
+        raise ValueError(f"field must be one of {sorted(allowed | structure_fields)}")
     row = _inference_row(site_id)
     if row is None:
         raise ValueError(f"no inference for site {site_id!r}")
+    is_structure = field in structure_fields
     return {
         "site_id": site_id,
         "field": field,
         "value": row.get(field),
-        "basis": row.get("inference_basis"),
-        "confidence": row.get("inference_confidence"),
+        "basis": row.get("structure_basis" if is_structure else "inference_basis"),
+        "confidence": row.get(
+            "structure_confidence" if is_structure else "inference_confidence"
+        ),
         "model_ref": row.get("model_ref"),
     }
 
@@ -1207,6 +1223,80 @@ def _history_citations_resource() -> str:
     return path.read_text(encoding="utf-8") if path.exists() else "{}"
 
 
+CLUSTER_COLUMNS = (
+    "cluster_id, name, district_id, n_anchors, n_sites, n_quarry_probes, "
+    "dominant_commodity, commodities, host_period, host_coherence, "
+    "probe_fraction, centroid_lon, centroid_lat, length_km, width_km, "
+    "aspect, strike_deg, linearity, fault_alignment, fault_distance_m, "
+    "valley_share, confidence, trend_confidence, basis"
+)
+
+
+def mine_clusters(
+    near_lon: float | None = None,
+    near_lat: float | None = None,
+    radius_km: float = 50.0,
+) -> list[dict]:
+    """Interpreted structural clusters, optionally nearest to a WGS84 point."""
+    if near_lon is None or near_lat is None:
+        return _rows(
+            f"SELECT {CLUSTER_COLUMNS} FROM mine_clusters "
+            "ORDER BY n_anchors DESC, cluster_id LIMIT 200"
+        )
+    easting, northing = to_bng(near_lon, near_lat)
+    radius_m = max(radius_km, 0.1) * 1000
+    return _rows(
+        f"""SELECT {CLUSTER_COLUMNS},
+                   sqrt(
+                       (east_m - ?) * (east_m - ?)
+                       + (north_m - ?) * (north_m - ?)
+                   ) AS distance_m
+            FROM mine_clusters
+            WHERE sqrt(
+                (east_m - ?) * (east_m - ?) + (north_m - ?) * (north_m - ?)
+            ) <= ?
+            ORDER BY distance_m LIMIT 100""",
+        [
+            easting, easting, northing, northing,
+            easting, easting, northing, northing, radius_m,
+        ],
+    )
+
+
+def mine_cluster(cluster_id: str) -> dict:
+    """One structural cluster with its member sites and quarry associations."""
+    clusters = _rows(
+        f"SELECT {CLUSTER_COLUMNS}, geom_wkt, hull_wkt FROM mine_clusters "
+        "WHERE cluster_id = ?",
+        [cluster_id],
+    )
+    if not clusters:
+        raise ValueError(f"no cluster {cluster_id!r}")
+    members = _rows(
+        """SELECT ss.site_id, s.canonical_name, ss.role, ss.strike_deg,
+                  ss.linearity, ss.distance_to_axis_m, ss.along_axis_km,
+                  ss.probe_count, ss.probe_host_class, ss.convergence_score,
+                  ss.convergence_components, ss.basis, ss.confidence
+           FROM site_structure ss
+           LEFT JOIN sites s USING (site_id)
+           WHERE ss.cluster_id = ?
+           ORDER BY ss.role, ss.site_id""",
+        [cluster_id],
+    )
+    associations = _rows(
+        """SELECT a.* FROM site_associations a
+           JOIN site_structure ss USING (site_id)
+           WHERE ss.cluster_id = ?
+           ORDER BY a.site_id, a.confidence DESC""",
+        [cluster_id],
+    )
+    return {
+        "cluster": clusters[0],
+        "members": members,
+        "associations": associations,
+    }
+
+
 def build_server():
     from mcp.server.mcpserver import MCPServer
 
@@ -1220,6 +1310,8 @@ def build_server():
         district_profile,
         districts_near,
         inference_explain,
+        mine_clusters,
+        mine_cluster,
         nearby,
         sites_in_bbox,
         commodity_summary,

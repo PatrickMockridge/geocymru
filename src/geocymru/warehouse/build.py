@@ -76,6 +76,9 @@ def build() -> Path:
         "site_terrain",
         "site_features",
         "site_inference",
+        "mine_clusters",
+        "site_structure",
+        "site_associations",
         "terrain_contours",
         "wfd_rivers",
         "wfd_river_catchments",
@@ -124,7 +127,10 @@ def build() -> Path:
             con.execute(f"CREATE TABLE {name} AS SELECT * FROM read_parquet('{path}')")
             loaded.append(name)
 
-    if {"site_districts", "site_inference", "site_workings", "site_terrain"} <= set(loaded):
+    if {
+        "site_districts", "site_inference", "site_structure",
+        "site_workings", "site_terrain",
+    } <= set(loaded):
         con.execute(
             """CREATE VIEW v_site_inference AS
                SELECT s.*,
@@ -138,10 +144,25 @@ def build() -> Path:
                       i.host_period,
                       i.host_lithology,
                       i.host_system_match,
+                      i.host_source,
+                      i.host_probe_id,
+                      i.host_basis,
                       i.commodities_stated,
                       i.commodities_inferred,
                       i.basis AS inference_basis,
                       i.confidence AS inference_confidence,
+                      st.cluster_id AS structure_id,
+                      st.cluster_name AS structure_name,
+                      st.role AS structure_role,
+                      st.strike_deg AS structure_strike_deg,
+                      st.linearity AS structure_linearity,
+                      st.fault_alignment AS structure_fault_alignment,
+                      st.probe_count AS structure_probe_count,
+                      st.probe_host_class AS structure_probe_host_class,
+                      st.convergence_score AS structure_convergence,
+                      st.convergence_components AS structure_components,
+                      st.basis AS structure_basis,
+                      st.confidence AS structure_confidence,
                       w.access_detail,
                       w.depth_min_m,
                       w.depth_max_m,
@@ -155,6 +176,7 @@ def build() -> Path:
                FROM sites s
                LEFT JOIN site_districts d USING (site_id)
                LEFT JOIN site_inference i USING (site_id)
+               LEFT JOIN site_structure st USING (site_id)
                LEFT JOIN site_workings w USING (site_id)
                LEFT JOIN site_terrain t USING (site_id)
                LEFT JOIN districts di ON di.district_id = d.district_id"""
