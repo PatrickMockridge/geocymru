@@ -1,0 +1,169 @@
+slug: pre-roman
+title: Pre-Roman Celtic Wales
+subtitle: Hillforts, metalwork and the world before Rome
+order: 2
+summary: >
+  The centuries before the Roman conquest were a world of hillforts, iron
+  working and votive metalwork. This guide follows Tre'r Ceiri, Castell Henllys
+  and Llyn Cerrig Bach, and explains why “Celtic” is a label for culture and
+  language rather than a single people.
+theme: iron-age-wales
+subject: Iron
+region: Wales
+period: {start_year: -800, end_year: 43, display: "c. 800 BC–AD 43"}
+review_status: draft
+citation_ids:
+  - cite-lynch-prehistoric-wales-2000
+  - cite-davies-history-wales-2007
+  - cite-coflein-tre-r-ceiri-95292
+licence: CC-BY-4.0
+attribution: GeoCymru contributors
+start_state: pre-roman
+default_layers: [bedrock, hillshade, gcr]
+
+states:
+  pre-roman:
+    label: Pre-Roman Wales
+    view: {z: 7.6, lat: 52.7, lon: -4.0}
+    layers: [bedrock, superficial, faults, hillshade, gcr]
+  tre-r-ceiri:
+    label: Tre'r Ceiri
+    view: {z: 13.0, lat: 52.955, lon: -4.424}
+    layers: [bedrock, hillshade, gcr]
+    focus: {kind: stop, id: iron-age-wales, stop: 0}
+  castell-henllys:
+    label: Castell Henllys
+    view: {z: 13.0, lat: 52.018, lon: -4.746}
+    layers: [bedrock, hillshade, gcr]
+    focus: {kind: stop, id: iron-age-wales, stop: 1}
+  llyn-cerrig-bach:
+    label: Llyn Cerrig Bach
+    view: {z: 13.0, lat: 53.25, lon: -4.533}
+    layers: [bedrock, hillshade, gcr]
+    focus: {kind: stop, id: iron-age-wales, stop: 2}
+  pre-roman-record:
+    label: Reading the Iron Age record
+    view: {z: 7.6, lat: 52.7, lon: -4.0}
+    layers: [bedrock, superficial, faults, hillshade, districts]
+
+sections:
+  - id: overview
+    title: The world before Rome
+    state: pre-roman
+    citation_ids:
+      - cite-lynch-prehistoric-wales-2000
+      - cite-davies-history-wales-2007
+      - cite-gcr-v36-wales
+    body: |
+      The Iron Age in Wales is the last long period before written history
+      begins. Its people built hillforts, worked iron, made elaborate metalwork
+      and buried or deposited objects in places that still shape the
+      archaeological record.
+
+      “Celtic” is often used for this world. In this guide the word describes a
+      family of languages and a shared artistic tradition; it does not describe
+      a single biological population or a unified political state. The
+      archaeological evidence is regional and varied.
+
+      The [pre-Roman state](state:pre-roman) shows the geological frame. The
+      register has no Iron Age site records, so the map carries no pins and the
+      history stops carry the narrative.
+  - id: hillforts
+    title: Hillforts and power
+    state: tre-r-ceiri
+    citation_ids:
+      - cite-coflein-tre-r-ceiri-95292
+      - cite-lynch-prehistoric-wales-2000
+    body: |
+      Tre'r Ceiri crowns Yr Eifl on the Llŷn peninsula. Its stone ramparts
+      enclose a dense settlement of roundhouses, making it one of the most
+      impressive Iron Age hillforts in Wales. Occupation continued into the
+      Roman period.
+
+      A hillfort is not simply a fort. It is a defended settlement and a
+      statement about power, community and land. The [Tre'r Ceiri
+      state](state:tre-r-ceiri) opens the history stop and keeps the map on the
+      upland geology around the hill.
+  - id: castell-henllys
+    title: Castell Henllys and everyday life
+    state: castell-henllys
+    citation_ids:
+      - cite-coflein-castell-henllys-94989
+      - cite-lynch-prehistoric-wales-2000
+    body: |
+      Castell Henllys is an Iron Age promontory hillfort in Pembrokeshire.
+      Excavation since 1980 has revealed a defended settlement with roundhouses,
+      and parts of the site have been reconstructed.
+
+      The reconstruction is an interpretation, not a standing original. The
+      excavated evidence, including the ramparts and house floors, is the basis
+      for the account of everyday life presented there. The [Castell Henllys
+      state](state:castell-henllys) opens the stop.
+  - id: llyn-cerrig-bach
+    title: Llyn Cerrig Bach
+    state: llyn-cerrig-bach
+    citation_ids:
+      - cite-coflein-llyn-cerrig-bach-401097
+      - cite-lynch-prehistoric-wales-2000
+    body: |
+      Llyn Cerrig Bach is a small lake on Anglesey where a large Iron Age
+      metalwork assemblage was found during wartime construction work. The
+      finds include swords, spearheads, shield fittings and chariot parts.
+
+      The objects were deposited in the water over several generations,
+      probably as votive offerings. The hoard is evidence for craft, warfare and
+      belief, not for mining in the modern sense. The [Llyn Cerrig Bach
+      state](state:llyn-cerrig-bach) opens the stop.
+  - id: iron-and-fuel
+    title: Iron, fuel and craft
+    state: pre-roman-record
+    citation_ids:
+      - cite-lynch-prehistoric-wales-2000
+      - cite-davies-history-wales-2007
+      - cite-crew-early-mining-1990
+    body: |
+      Iron working required ore, fuel and skill. Iron Age smiths worked local
+      ores and produced tools and weapons, but the scale of production is
+      difficult to reconstruct from the surviving evidence.
+
+      The map’s geological layers show the rock and fault framework, not the
+      location of every smelting site. The guide does not present the register
+      as an Iron Age mining inventory. The [reading
+      state](state:pre-roman-record) returns to the regional frame.
+  - id: rome-arrives
+    title: Rome arrives
+    state: pre-roman-record
+    citation_ids:
+      - cite-davies-history-wales-2007
+      - cite-lynch-prehistoric-wales-2000
+    body: |
+      The Roman conquest changed the political map and brought new forms of
+      documentation. It did not end Iron Age settlement overnight, and the
+      archaeology of the frontier is complex.
+
+      The [Roman guide](guide:roman?section=conquest) takes up that story. The
+      [Neolithic guide](guide:neolithic?section=after-the-neolithic) explains
+      the earlier transition from stone to metal.
+  - id: reading
+    title: Reading the pre-Roman map
+    state: pre-roman-record
+    citation_ids:
+      - cite-davies-history-wales-2007
+      - cite-lynch-prehistoric-wales-2000
+      - cite-crew-early-mining-1990
+    body: |
+      The register is a mining and quarrying register, not an archaeological
+      inventory. Iron Age hillforts, hoards and smelting sites are not published
+      as site records here. The early-period guides use curated history stops
+      and geological layers instead.
+
+      The geology is the BGS 1:625,000 regional map. It is not a site-scale
+      survey of an Iron Age workshop. No production estimate is offered for
+      Iron Age iron, because the sources used here do not support one.
+
+      > An empty site layer is not an empty landscape. Read the history stop and
+      > the cited record before concluding that a place has no Iron Age
+      > evidence.
+
+      Return to the [pre-Roman overview](state:pre-roman) or continue to the
+      [Roman guide](guide:roman?section=conquest).

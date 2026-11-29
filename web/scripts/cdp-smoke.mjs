@@ -615,8 +615,7 @@ try {
   await waitForSelector('[data-control="topbar.guide"]');
   const openedGuide = await evaluate(
     `(() => {
-      const link = [...document.querySelectorAll('[data-control="topbar.guide"]')]
-        .find((item) => item.textContent?.includes('Welsh Gold'));
+      const link = document.querySelector('[data-guide-slug="welsh-gold"]');
       if (!link) return false;
       link.click();
       return true;
@@ -709,28 +708,36 @@ try {
 
   await evaluate(`document.querySelector('.guide-menu > summary')?.click()`);
   await waitForSelector('[data-control="topbar.guide"]');
-  const guideTitles = await evaluate(
+  const guideSlugs = await evaluate(
     `[...document.querySelectorAll('[data-control="topbar.guide"]')].map(
-      (item) => item.textContent ?? '',
+      (item) => item.getAttribute('data-guide-slug') ?? '',
     )`,
   );
-  for (const title of [
-    'Welsh Gold',
-    'Welsh Copper',
-    'Welsh Coal',
-    'Welsh Slate',
-    'Anglesey',
-    'North East Wales',
-    'The Welsh Valleys',
+  for (const slug of [
+    'neolithic',
+    'pre-roman',
+    'roman',
+    'post-roman',
+    'medieval',
+    'early-industrial',
+    'victorian',
+    'twentieth-century',
+    'welsh-gold',
+    'rheidol-silver',
+    'welsh-copper',
+    'welsh-coal',
+    'welsh-slate',
+    'anglesey',
+    'north-east-wales',
+    'welsh-valleys',
   ]) {
-    if (!guideTitles.some((text) => text.includes(title))) {
-      throw new Error(`Guides menu is missing ${title}: ${JSON.stringify(guideTitles)}`);
+    if (!guideSlugs.includes(slug)) {
+      throw new Error(`Guides menu is missing ${slug}: ${JSON.stringify(guideSlugs)}`);
     }
   }
   const openedCoal = await evaluate(
     `(() => {
-      const link = [...document.querySelectorAll('[data-control="topbar.guide"]')]
-        .find((item) => item.textContent?.includes('Welsh Coal'));
+      const link = document.querySelector('[data-guide-slug="welsh-coal"]');
       if (!link) return false;
       link.click();
       return true;
@@ -780,8 +787,7 @@ try {
   await waitForSelector('[data-control="topbar.guide"]');
   const openedAnglesey = await evaluate(
     `(() => {
-      const link = [...document.querySelectorAll('[data-control="topbar.guide"]')]
-        .find((item) => item.textContent?.includes('Anglesey'));
+      const link = document.querySelector('[data-guide-slug="anglesey"]');
       if (!link) return false;
       link.click();
       return true;
@@ -835,6 +841,89 @@ try {
   if (angleseyClosed.commodities !== 'CU' || angleseyClosed.districts !== 'anglesey') {
     throw new Error(
       `Anglesey close changed the filters: ${JSON.stringify(angleseyClosed)}`,
+    );
+  }
+
+  await evaluate(`document.querySelector('.guide-menu > summary')?.click()`);
+  await waitForSelector('[data-control="topbar.guide"]');
+  const openedNeolithic = await evaluate(
+    `(() => {
+      const link = document.querySelector('[data-guide-slug="neolithic"]');
+      if (!link) return false;
+      link.click();
+      return true;
+    })()`,
+  );
+  if (!openedNeolithic) throw new Error('Neolithic guide link not found');
+  await waitForSelector('.guide-panel h1');
+  await waitForSelector('[data-guide-state="graig-lwyd"]');
+  const neolithicOpen = await search();
+  if (neolithicOpen.guide !== 'neolithic') {
+    throw new Error(`Neolithic guide did not open: ${JSON.stringify(neolithicOpen)}`);
+  }
+  if (Number(neolithicOpen.z) !== 7.6) {
+    throw new Error(
+      `Neolithic start state did not set the camera: ${JSON.stringify(neolithicOpen)}`,
+    );
+  }
+  if (String(neolithicOpen.layers ?? '').split(',').includes('sites')) {
+    throw new Error(
+      `Neolithic start state shows sites: ${JSON.stringify(neolithicOpen)}`,
+    );
+  }
+
+  await evaluate(`document.querySelector('[data-guide-state="graig-lwyd"]')?.click()`);
+  await sleep(1200);
+  const graigLwyd = await search();
+  if (
+    graigLwyd.guide !== 'neolithic' ||
+    graigLwyd.theme !== 'neolithic-wales' ||
+    graigLwyd.stop !== '0' ||
+    graigLwyd.view !== 'stop'
+  ) {
+    throw new Error(`Graig Lwyd stop not applied: ${JSON.stringify(graigLwyd)}`);
+  }
+  if (String(graigLwyd.layers ?? '').split(',').includes('sites')) {
+    throw new Error(`Graig Lwyd state shows sites: ${JSON.stringify(graigLwyd)}`);
+  }
+
+  await evaluate(`document.querySelector('.guide-menu > summary')?.click()`);
+  await waitForSelector('[data-control="topbar.guide"]');
+  const openedTwentieth = await evaluate(
+    `(() => {
+      const link = document.querySelector('[data-guide-slug="twentieth-century"]');
+      if (!link) return false;
+      link.click();
+      return true;
+    })()`,
+  );
+  if (!openedTwentieth) throw new Error('Twentieth-century guide link not found');
+  await waitForSelector('.guide-panel h1');
+  await waitForSelector('[data-guide-state="senghenydd"]');
+  const twentiethOpen = await search();
+  if (twentiethOpen.guide !== 'twentieth-century') {
+    throw new Error(
+      `Twentieth-century guide did not open: ${JSON.stringify(twentiethOpen)}`,
+    );
+  }
+  await evaluate(`document.querySelector('[data-guide-state="senghenydd"]')?.click()`);
+  await sleep(1200);
+  const senghenydd = await search();
+  if (
+    senghenydd.guide !== 'twentieth-century' ||
+    senghenydd.site !== 'wls:universal-colliery-senghenydd-ea0f8d' ||
+    senghenydd.commodities !== 'COAL' ||
+    senghenydd.districts !== 'unassigned'
+  ) {
+    throw new Error(`Senghenydd state not applied: ${JSON.stringify(senghenydd)}`);
+  }
+
+  await evaluate(`document.querySelector('[data-control="guide.close"]')?.click()`);
+  await sleep(600);
+  const twentiethClosed = await search();
+  if (twentiethClosed.guide) {
+    throw new Error(
+      `Twentieth-century close kept guide= in the URL: ${JSON.stringify(twentiethClosed)}`,
     );
   }
 

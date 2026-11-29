@@ -2,12 +2,18 @@
 
 A guide is a long-form, cited article that opens beside the live map. Its
 inline links apply a **named canonical map state** or open a record panel. The
-current guides are *Welsh Gold*, *Silver in the Rheidol Valley and Ceredigion*,
+catalogue opens with the chronological series: *Neolithic Wales*, *Pre-Roman
+Celtic Wales*, *Roman Wales*, *Post-Roman Wales*, *Medieval Wales*, *Early
+Industrial Wales*, *Victorian Wales* and *Twentieth-Century Wales*. These are
+followed by *Welsh Gold*, *Silver in the Rheidol Valley and Ceredigion*,
 *Welsh Copper*, *Welsh Coal*, *Welsh Slate*, *Anglesey*, *North East Wales* and
-*The Welsh Valleys*. The copper guide anchors to the `great-orme` history theme
-and links the three copper themes. The regional guides anchor to
-`conder-tokens`, `halkyn-minera` and `iron-and-steel` and cross-link the
-commodity guides. The reader's **Start the tour** button applies the guide's
+*The Welsh Valleys*. The four earliest period guides anchor to the
+`neolithic-wales`, `iron-age-wales`, `post-roman-wales` and `medieval-wales`
+themes; the later period guides reuse `roman-mining`, `iron-and-steel`,
+`transport-and-ports` and `labour-and-community`. The copper guide anchors to
+the `great-orme` history theme. The regional guides anchor to `conder-tokens`,
+`halkyn-minera` and `iron-and-steel`. All of them cross-link the commodity
+guides. The reader's **Start the tour** button applies the guide's
 `start_state`; on mobile the reader is a bottom sheet with a Map/Guide toggle.
 
 Guides are authored in `config/guides/*.yaml`, validated during
@@ -51,7 +57,7 @@ move the camera.
 slug: welsh-gold
 title: Welsh Gold
 subtitle: Roman mines, the Dolgellau rush and the royal ring
-order: 1                   # catalogue order, low first
+order: 9                   # catalogue order, low first
 summary: >
   One paragraph for the catalogue and the article header.
 theme: welsh-gold          # existing history theme; supplies image and citations

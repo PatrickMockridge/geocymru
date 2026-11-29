@@ -1,0 +1,254 @@
+slug: twentieth-century
+title: Twentieth-Century Wales
+subtitle: Nationalisation, disaster and the last deep mines
+order: 8
+summary: >
+  The twentieth century took Welsh mining from private ownership to
+  nationalisation and then to closure. This guide follows the disasters at
+  Senghenydd, Gresford and Aberfan, the slate lockout, the 1984–85 strike and
+  the Tower buyout.
+theme: labour-and-community
+subject: Coal and community
+region: Wales
+period: {start_year: 1901, end_year: 2000, display: "1901–2000"}
+review_status: draft
+citation_ids:
+  - cite-hbci-vol4-supple-1987
+  - cite-hbci-vol5-ashworth-1986
+  - cite-aberfan-tribunal-1967
+  - cite-curtis-south-wales-miners-2013
+licence: CC-BY-4.0
+attribution: GeoCymru contributors
+start_state: twentieth-century
+default_layers: [sites, districts, hillshade]
+
+states:
+  twentieth-century:
+    label: Twentieth-century Wales
+    view: {z: 7.4, lat: 52.0, lon: -3.45}
+    filters:
+      commodities: [COAL, SLATE]
+    layers: [sites, districts, hillshade]
+  senghenydd:
+    label: Universal Colliery, Senghenydd
+    view: {z: 13.0, lat: 51.6126, lon: -3.2824}
+    filters:
+      commodities: [COAL]
+      districts: [unassigned]
+    layers: [sites, heritage, hillshade]
+    focus: {kind: site, id: wls:universal-colliery-senghenydd-ea0f8d}
+  gresford:
+    label: Gresford Colliery
+    view: {z: 13.0, lat: 53.0728, lon: -2.9911}
+    filters:
+      commodities: [COAL]
+      districts: [halkyn_minera]
+    layers: [sites, bedrock, heritage, hillshade]
+    focus: {kind: site, id: wls:gresford-colliery-4f13bf}
+  aberfan:
+    label: Aberfan
+    view: {z: 13.0, lat: 51.688, lon: -3.342}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield]
+    layers: [sites, heritage, hillshade, contours]
+    focus: {kind: stop, id: coal, stop: 1}
+  penrhyn-lockout:
+    label: The Penrhyn lockout
+    view: {z: 12.0, lat: 53.17, lon: -4.06}
+    filters:
+      commodities: [SLATE]
+      districts: [slate_belt]
+    layers: [sites, heritage, hillshade]
+    focus: {kind: stop, id: slate, stop: 3}
+  strike:
+    label: The 1984–85 miners' strike
+    view: {z: 8.8, lat: 51.72, lon: -3.45}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield, pembrokeshire_anthracite, south_wales_limestone, unassigned]
+    layers: [sites, districts, hillshade]
+    focus: {kind: stop, id: coal, stop: 3}
+  tower:
+    label: Tower Colliery
+    view: {z: 13.2, lat: 51.727, lon: -3.555}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield]
+    layers: [sites, heritage, hillshade]
+    focus: {kind: site, id: wls:tower-colliery-f19932}
+  big-pit:
+    label: Big Pit
+    view: {z: 13.0, lat: 51.7723, lon: -3.1049}
+    filters:
+      commodities: [COAL]
+      districts: [unassigned]
+    layers: [sites, heritage, hillshade]
+    focus: {kind: site, id: wls:big-pit-coal-mine-4cc13b}
+  twentieth-record:
+    label: Reading the twentieth-century record
+    view: {z: 7.4, lat: 52.0, lon: -3.45}
+    filters:
+      commodities: [COAL, SLATE]
+    layers: [sites, districts, hillshade]
+
+sections:
+  - id: overview
+    title: A century of coal and community
+    state: twentieth-century
+    citation_ids:
+      - cite-hbci-vol4-supple-1987
+      - cite-hbci-vol5-ashworth-1986
+      - cite-curtis-south-wales-miners-2013
+    body: |
+      The twentieth century took Welsh coal from private ownership to
+      nationalisation and then to closure. It also produced the country’s worst
+      mining disasters, its most bitter industrial disputes and the last deep
+      coal mine in Wales.
+
+      The [twentieth-century state](state:twentieth-century) filters the
+      register to coal and slate. The history stops carry the events and
+      organisations; the site pins carry the recorded collieries and quarries.
+  - id: nationalisation
+    title: Nationalisation
+    state: twentieth-century
+    citation_ids:
+      - cite-hbci-vol4-supple-1987
+      - cite-hbci-vol5-ashworth-1986
+      - cite-gilbert-class-community-1992
+    body: |
+      The coal industry was nationalised in 1947 and placed under the National
+      Coal Board. Nationalisation reorganised an industry that had been
+      privately owned and unevenly mechanised, and it changed the scale at which
+      investment and closure decisions were made.
+
+      The history graph records the National Coal Board as an organisation. The
+      map does not show ownership boundaries; it shows recorded sites.
+  - id: disasters
+    title: Senghenydd and Gresford
+    state: senghenydd
+    citation_ids:
+      - cite-senghenydd-report-1914
+      - cite-gresford-report-1937
+      - cite-coflein-senghenydd
+      - cite-coflein-gresford
+    body: |
+      The 1913 explosion at Universal Colliery, Senghenydd, killed 439 people.
+      It remains the worst mining disaster in British history. The official
+      inquiry is the primary authority for the sequence of events.
+
+      The 1934 explosion at Gresford killed 266. Gresford is in the north-east
+      Wales coalfield, not the South Wales field. The [Senghenydd
+      state](state:senghenydd) and the [Gresford state](state:gresford) open the
+      two site records.
+  - id: aberfan
+    title: Aberfan
+    state: aberfan
+    citation_ids:
+      - cite-aberfan-tribunal-1967
+      - cite-aberfan-british-academy
+      - cite-gov-wales-coal-tips
+      - cite-law-commission-coal-tips-2022
+    body: |
+      On 21 October 1966 a coal waste tip above Aberfan collapsed, killing 144
+      people including 116 children. The Tribunal of Inquiry blamed the National
+      Coal Board. The disaster changed how coal waste and tip safety were
+      regulated.
+
+      GeoCymru does not publish coal-tip geometry or attributes. Aberfan is an
+      event and a place in the history graph, not a site record or a tip
+      feature. The [Aberfan state](state:aberfan) opens the history stop; the
+      official GOV.WALES viewer is the place to look for tip records.
+
+      > The absence of a tip layer is deliberate. It is a licence and safety
+      > constraint, not a judgement that the tips are unimportant.
+  - id: slate-lockout
+    title: The Penrhyn lockout
+    state: penrhyn-lockout
+    citation_ids:
+      - cite-jones-quarrymen-1981
+      - cite-lindsay-penrhyn-strike-1987
+      - cite-coflein-penrhyn
+    body: |
+      The Penrhyn quarry lockout of 1900–03 was one of the longest industrial
+      disputes in Welsh history. Quarrymen resisted the management’s attempt to
+      impose new terms, and the dispute divided the quarry communities.
+
+      The [Penrhyn lockout state](state:penrhyn-lockout) opens the slate history
+      stop. The [Welsh Slate guide](guide:welsh-slate?section=communities)
+      follows the quarry communities and their conflicts.
+  - id: strike
+    title: The 1984–85 strike
+    state: strike
+    citation_ids:
+      - cite-hansard-1985-coal-dispute
+      - cite-curtis-south-wales-miners-2013
+      - cite-francis-history-on-our-side-2009
+      - cite-num-wikipedia
+    body: |
+      The 1984–85 miners’ strike was a national NUM dispute over colliery
+      closures. South Wales was a strong centre of support, and the dispute
+      reshaped coalfield communities.
+
+      The strike was not a single event with one local meaning: support,
+      policing, media coverage and community experience varied. The [strike
+      state](state:strike) shows the coalfield context, and the [Welsh Coal
+      guide](guide:welsh-coal?section=strike) follows the national dispute.
+  - id: tower
+    title: Tower Colliery
+    state: tower
+    citation_ids:
+      - cite-tower-wikipedia
+      - cite-hbci-vol5-ashworth-1986
+      - cite-curtis-south-wales-miners-2013
+    body: |
+      Tower Colliery closed in April 1994. A workforce buyout reopened it in
+      January 1995, and it closed finally in January 2008. Tower was the last
+      deep coal mine in Wales and a symbol of worker-owned industry.
+
+      The deep mine is a separate site from the Tower opencast workings in the
+      register. The buyout chronology rests on contemporary reporting; no
+      independent monograph was located. The [Tower state](state:tower) opens
+      the site record.
+  - id: legacy
+    title: Legacy
+    state: twentieth-record
+    citation_ids:
+      - cite-gov-wales-mine-water-heat-2024
+      - cite-gov-wales-coal-tips
+      - cite-gilbert-class-community-1992
+    body: |
+      The closure of the deep mines did not end the story. Mine water, coal
+      tips, reclaimed land and industrial heritage are part of the modern
+      Welsh landscape, and some former workings are now considered for mine
+      water heat.
+
+      The [reading state](state:twentieth-record) returns to the coal and slate
+      view. The map does not publish coal-tip geometry or a mine water heat
+      resource estimate; the Welsh Government and Coal Authority publish those
+      separately.
+  - id: reading
+    title: Reading the twentieth-century map
+    state: twentieth-record
+    citation_ids:
+      - cite-hbci-vol5-ashworth-1986
+      - cite-curtis-south-wales-miners-2013
+      - cite-aberfan-tribunal-1967
+    body: |
+      The register is a mining and quarrying register, not a colliery census.
+      Many coal sites are recorded from a single source, and the map’s
+      confidence and source-count fields should be read before treating a pin as
+      a complete record.
+
+      Senghenydd and Big Pit fall in the Wales-wide `unassigned` district, so
+      their states pair it with a coal filter. Gresford is in the north-east
+      Wales coalfield, and Tower is in the South Wales field.
+
+      The geology is the BGS 1:625,000 regional map. It is not a site-scale
+      survey. No coal production estimate is offered here.
+
+      > `unassigned` is not a region. It is a residual bucket; pair it with a
+      > commodity filter or keep it out of the state.
+
+      Return to the [twentieth-century overview](state:twentieth-century) or
+      return to the [early industrial guide](guide:early-industrial?section=overview).

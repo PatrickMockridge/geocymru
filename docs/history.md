@@ -2,7 +2,7 @@
 
 GeoCymru publishes a curated history graph alongside the site register. It links
 every published site to its district and stated commodities, and links documented
-sites, people, organisations, events, artefacts and places into 17 themes, and links gold/silver reporting units to
+sites, people, organisations, events, artefacts and places into 21 themes, and links gold/silver reporting units to
 districts, commodities, Crown entities and mines.
 
 The graph is a static artifact, not a graph database. It is built from
@@ -30,6 +30,10 @@ metadata, then published as JSON, CSV, Parquet, SQLite and MCP tools.
 | Environment, heritage and the future | Cross-cutting | environment | Mine water, reclamation, museums, critical minerals |
 | Science, survey and geology | Cross-cutting | science | Geological Survey, BGS, RCAHMW, LiDAR |
 | Gold, silver and the Crown | Cross-cutting | law | Royal mines, mints, record loss, Crown Estate |
+| Neolithic Wales | Cross-cutting | period | Graig Lwyd, Mynydd Rhiw, Bryn Celli Ddu |
+| Iron Age Wales | Cross-cutting | period | Tre'r Ceiri, Castell Henllys, Llyn Cerrig Bach |
+| Post-Roman Wales | Cross-cutting | period | Dinas Powys, Offa's Dyke, the Dolaucothi record gap |
+| Medieval Wales | Cross-cutting | period | Cwmystwyth, the Cardiganshire lead field, lordship |
 
 Themes are lenses, not partitions. A site or entity can appear in several themes.
 The `subject` is the sidebar grouping; `lenses` describe the angle and are not
@@ -109,6 +113,10 @@ with attribution; no binary is copied into the dataset.
 ## Limits
 
 - The history is a curated selection, not a complete history of Welsh mining.
+- The site register records mines, quarries and workings, not general
+  archaeology. The Neolithic, Iron Age and post-Roman themes use curated places
+  and stops; they do not create site records for monuments that are not in the
+  register.
 - The 246 sites currently assigned to `unassigned` in the register get district
   context only where their commodity/type supports it; the UI does not invent a
   theme for them.

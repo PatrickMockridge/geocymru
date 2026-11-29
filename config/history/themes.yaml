@@ -1721,3 +1721,278 @@ themes:
         lat: 52.4
         zoom: 7
         citation_ids: [cite-crown-estate-mines-royal, cite-crown-estate-wales-2019, cite-bbc-crown-estate-devolution, cite-hansard-1891-gold-silver-wales]
+
+  # --- period themes: Neolithic to medieval --------------------------------
+  - id: "hist:theme:neolithic-wales"
+    title: Neolithic Wales
+    subtitle: Stone axes, quarries and the first monument builders
+    subject: "Cross-cutting"
+    lenses: [period, resource, place]
+    region: Wales
+    summary: >
+      Long before metal, Neolithic communities quarried stone for axes and
+      built chambered tombs. The mining register has no Neolithic sites, so this
+      theme follows the axe factories and monuments recorded by the Royal
+      Commission.
+    period: {start_year: -4000, end_year: -2500, precision: circa, circa: true, display: "c. 4000–2500 BC"}
+    citation_ids: [cite-lynch-prehistoric-wales-2000, cite-davies-history-wales-2007, cite-coflein-graig-lwyd-407068]
+    review_status: draft
+    stops:
+      - id: graig-lwyd
+        title: Graig Lwyd
+        node_id: "hist:place:graig-lwyd"
+        text:
+          - >
+            Graig Lwyd, above Penmaenmawr, is one of the largest Neolithic stone
+            axe factories known in Wales. Outcrops and scree of a hard igneous
+            rock were worked into roughouts, which were then ground and polished
+            elsewhere.
+          - >
+            The products travelled well beyond the quarry. Coflein records axes
+            of Graig Lwyd rock reaching the Midlands, Yorkshire and the Peak
+            District, which makes the site a rare fixed point in a prehistoric
+            exchange network.
+        entity_ids: ["hist:place:graig-lwyd"]
+        lon: -3.92
+        lat: 53.232
+        zoom: 13
+        citation_ids: [cite-coflein-graig-lwyd-407068, cite-lynch-prehistoric-wales-2000]
+      - id: mynydd-rhiw
+        title: Mynydd Rhiw
+        node_id: "hist:place:mynydd-rhiw"
+        text:
+          - >
+            Mynydd Rhiw, on the Llŷn peninsula, preserves a different kind of
+            quarry landscape. Shallow pits on the ridge were cut to reach hard
+            volcanic and finer-grained rock suitable for stone tools.
+          - >
+            Excavation in the late 1950s showed that the hollows were quarry
+            pits rather than roundhouses. Radiocarbon dates place the working in
+            the fourth millennium BC, and the axes seem to have circulated
+            mainly within the local area.
+        entity_ids: ["hist:place:mynydd-rhiw"]
+        lon: -4.63
+        lat: 52.833
+        zoom: 13
+        citation_ids: [cite-coflein-mynydd-rhiw-302263, cite-lynch-prehistoric-wales-2000]
+      - id: bryn-celli-ddu
+        title: Bryn Celli Ddu
+        node_id: "hist:place:bryn-celli-ddu"
+        text:
+          - >
+            Bryn Celli Ddu is a late Neolithic passage grave on Anglesey. A
+            kerbed mound encloses a stone passage and a central chamber, with a
+            carved stone and a standing pillar inside.
+          - >
+            The tomb is aligned so that the midsummer sunrise reaches into the
+            passage. It shows that Neolithic communities in Wales were shaping
+            large stones for ceremonial architecture, not only for tools.
+        entity_ids: ["hist:place:bryn-celli-ddu"]
+        lon: -4.236
+        lat: 53.207
+        zoom: 13
+        citation_ids: [cite-coflein-bryn-celli-ddu-93827, cite-lynch-prehistoric-wales-2000]
+
+  - id: "hist:theme:iron-age-wales"
+    title: Iron Age Wales
+    subtitle: Hillforts, metalwork and the world before Rome
+    subject: "Cross-cutting"
+    lenses: [period, place, resource]
+    region: Wales
+    summary: >
+      Iron Age communities built hillforts, worked iron and deposited metalwork
+      in lakes and hoards. The mining register does not record these sites; this
+      theme follows the archaeology of the centuries before the Roman conquest.
+    period: {start_year: -800, end_year: 43, precision: circa, circa: true, display: "c. 800 BC–AD 43"}
+    citation_ids: [cite-lynch-prehistoric-wales-2000, cite-davies-history-wales-2007, cite-coflein-tre-r-ceiri-95292]
+    review_status: draft
+    stops:
+      - id: tre-r-ceiri
+        title: Tre'r Ceiri
+        node_id: "hist:place:tre-r-ceiri"
+        text:
+          - >
+            Tre'r Ceiri crowns Yr Eifl on the Llŷn peninsula. Its stone ramparts
+            enclose a dense settlement of roundhouses, making it one of the most
+            impressive Iron Age hillforts in Wales.
+          - >
+            Occupation continued into the Roman period. The site is a defended
+            settlement rather than a mine, and it shows how Iron Age communities
+            organised power and dwelling in the uplands.
+        entity_ids: ["hist:place:tre-r-ceiri"]
+        lon: -4.424
+        lat: 52.955
+        zoom: 13
+        citation_ids: [cite-coflein-tre-r-ceiri-95292, cite-lynch-prehistoric-wales-2000]
+      - id: castell-henllys
+        title: Castell Henllys
+        node_id: "hist:place:castell-henllys"
+        text:
+          - >
+            Castell Henllys is an Iron Age promontory hillfort in Pembrokeshire.
+            Excavation since 1980 has revealed a defended settlement with
+            roundhouses, and parts of the site have been reconstructed.
+          - >
+            The reconstruction is an interpretation, not a standing original.
+            The excavated evidence, including the ramparts and house floors, is
+            the basis for the account of everyday life presented there.
+        entity_ids: ["hist:place:castell-henllys"]
+        lon: -4.746
+        lat: 52.018
+        zoom: 13
+        citation_ids: [cite-coflein-castell-henllys-94989, cite-lynch-prehistoric-wales-2000]
+      - id: llyn-cerrig-bach
+        title: Llyn Cerrig Bach
+        node_id: "hist:place:llyn-cerrig-bach"
+        text:
+          - >
+            Llyn Cerrig Bach is a small lake on Anglesey where a large Iron Age
+            metalwork assemblage was found during wartime construction work. The
+            finds include swords, spearheads, shield fittings and chariot parts.
+          - >
+            The objects were deposited in the water over several generations,
+            probably as votive offerings. The hoard is evidence for craft,
+            warfare and belief, not for mining in the modern sense.
+        entity_ids: ["hist:place:llyn-cerrig-bach"]
+        lon: -4.533
+        lat: 53.25
+        zoom: 13
+        citation_ids: [cite-coflein-llyn-cerrig-bach-401097, cite-lynch-prehistoric-wales-2000]
+
+  - id: "hist:theme:post-roman-wales"
+    title: Post-Roman Wales
+    subtitle: Kingdoms, frontiers and the documentary silence
+    subject: "Cross-cutting"
+    lenses: [period, place, law]
+    region: Wales
+    summary: >
+      After the Roman withdrawal, Wales fragmented into kingdoms and frontier
+      zones. Documentary evidence for mining is almost absent, so this theme
+      reads the surviving places and earthworks rather than inventing a
+      continuous industry.
+    period: {start_year: 410, end_year: 1066, precision: range, display: "AD 410–1066"}
+    citation_ids: [cite-davies-wales-early-middle-ages-1982, cite-davies-history-wales-2007, cite-coflein-dinas-powys-301314]
+    review_status: draft
+    stops:
+      - id: dinas-powys
+        title: Dinas Powys
+        node_id: "hist:place:dinas-powys"
+        text:
+          - >
+            Dinas Powys is a small defended site in the Vale of Glamorgan,
+            excavated by Leslie Alcock in the 1950s. The finds include imported
+            Mediterranean pottery, which points to long-distance exchange in the
+            early medieval period.
+          - >
+            The site was later overlain by a castle, and the interpretation of
+            its sequence has been debated. It is evidence for a princely
+            household, not for a mining settlement.
+        entity_ids: ["hist:place:dinas-powys"]
+        lon: -3.202
+        lat: 51.439
+        zoom: 13
+        citation_ids: [cite-coflein-dinas-powys-301314, cite-davies-wales-early-middle-ages-1982]
+      - id: offas-dyke
+        title: Offa's Dyke
+        node_id: "hist:place:offas-dyke"
+        text:
+          - >
+            Offa's Dyke is a linear earthwork along the Welsh–English frontier,
+            conventionally associated with Offa of Mercia in the late eighth
+            century. It is a frontier work, not a mining landscape.
+          - >
+            The dyke shows that the early medieval world was organised around
+            kingdoms and boundaries. Its course is known in part from surviving
+            earthworks and excavation, not from a single contemporary map.
+        entity_ids: ["hist:place:offas-dyke"]
+        lon: -3.05
+        lat: 52.35
+        zoom: 10
+        citation_ids: [cite-coflein-offas-dyke-306866, cite-davies-wales-early-middle-ages-1982]
+      - id: dolaucothi-gap
+        title: The Dolaucothi record gap
+        node_id: "hist:place:dolaucothi"
+        text:
+          - >
+            Roman gold working at Dolaucothi is well documented. For the
+            centuries after the Roman withdrawal, the record is far thinner:
+            there is no continuous documentary sequence of mining at the site.
+          - >
+            That silence is not proof that no one worked the ground. It means
+            that a post-Roman mining history cannot be written from the present
+            sources without speculation, and this theme does not attempt it.
+        entity_ids: ["hist:place:dolaucothi"]
+        lon: -3.949
+        lat: 52.043
+        zoom: 12
+        citation_ids: [cite-davies-wales-early-middle-ages-1982, cite-davies-history-wales-2007]
+
+  - id: "hist:theme:medieval-wales"
+    title: Medieval Wales
+    subtitle: Lead, silver, monasteries and lordship
+    subject: "Cross-cutting"
+    lenses: [period, resource, place]
+    region: Wales
+    summary: >
+      Medieval Wales was a world of native princes, marcher lords and monastic
+      estates. Lead and silver were worked in several districts, and the
+      documentary record begins to name mines, rents and rights.
+    period: {start_year: 1066, end_year: 1485, precision: range, display: "1066–1485"}
+    focus_districts: [central_wales]
+    focus_commodities: [PB, AG]
+    citation_ids: [cite-davies-age-of-conquest-2000, cite-lewis-lead-mining-1967, cite-coflein-cwmystwyth-115]
+    review_status: draft
+    stops:
+      - id: cwmystwyth
+        title: Cwmystwyth and the Cistercians
+        node_id: "hist:place:cwmystwyth"
+        text:
+          - >
+            Cwmystwyth has one of the longest mining histories in Wales. Coflein
+            records that the site may have prehistoric and medieval origins, and
+            that it was worked in the Roman period and later by Cistercian monks
+            from Strata Florida Abbey.
+          - >
+            The register pin is the later mine, worked from the nineteenth
+            century. The medieval evidence is documented at the place, not in
+            the modern site record, and the guide keeps that distinction.
+        entity_ids: ["hist:place:cwmystwyth"]
+        lon: -3.75
+        lat: 52.417
+        zoom: 13
+        citation_ids: [cite-coflein-cwmystwyth-115, cite-hughes-cwmystwyth-1981, cite-davies-age-of-conquest-2000]
+      - id: cardiganshire-lead
+        title: The Cardiganshire lead field
+        node_id: "hist:place:cardiganshire-orefield"
+        text:
+          - >
+            The lead–silver orefield of Cardiganshire was worked in the medieval
+            period and again on a larger scale in the nineteenth century. The
+            documented district is a regional frame, not a single mine.
+          - >
+            Lewis's study of lead mining in Wales sets out the long chronology.
+            Medieval workings are often obscured by later activity, so the
+            surface remains are not a reliable guide to the earliest phases.
+        entity_ids: ["hist:place:cardiganshire-orefield"]
+        lon: -3.85
+        lat: 52.35
+        zoom: 10
+        citation_ids: [cite-lewis-lead-mining-1967, cite-bick-mid-wales, cite-davies-age-of-conquest-2000]
+      - id: lordship
+        title: Lordship and mineral rights
+        node_id: "hist:place:wales"
+        text:
+          - >
+            Medieval Wales was not a single legal system. Native princes, marcher
+            lords and monastic houses held different rights over land and
+            minerals, and the records of those rights are uneven.
+          - >
+            The Crown's later claim to gold and silver mines grew out of this
+            layered world, but the medieval period should not be read backwards
+            from the Tudor Mines Royal. The guide treats the medieval evidence on
+            its own terms.
+        entity_ids: ["hist:place:wales"]
+        lon: -3.6
+        lat: 52.4
+        zoom: 8
+        citation_ids: [cite-davies-age-of-conquest-2000, cite-davies-history-wales-2007]

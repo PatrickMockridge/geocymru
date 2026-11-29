@@ -1,0 +1,165 @@
+slug: post-roman
+title: Post-Roman Wales
+subtitle: Kingdoms, frontiers and the documentary silence
+order: 4
+summary: >
+  After Rome withdrew, Wales fragmented into kingdoms and frontier zones. This
+  guide reads the surviving places and earthworks, and is explicit about the
+  mining evidence the period does not have.
+theme: post-roman-wales
+subject: Kingdoms
+region: Wales
+period: {start_year: 410, end_year: 1066, display: "AD 410–1066"}
+review_status: draft
+citation_ids:
+  - cite-davies-wales-early-middle-ages-1982
+  - cite-davies-history-wales-2007
+  - cite-coflein-dinas-powys-301314
+licence: CC-BY-4.0
+attribution: GeoCymru contributors
+start_state: post-roman
+default_layers: [bedrock, hillshade, gcr]
+
+states:
+  post-roman:
+    label: Post-Roman Wales
+    view: {z: 7.4, lat: 52.3, lon: -3.5}
+    layers: [bedrock, superficial, faults, hillshade, gcr]
+  dinas-powys:
+    label: Dinas Powys
+    view: {z: 13.0, lat: 51.439, lon: -3.202}
+    layers: [bedrock, hillshade, gcr]
+    focus: {kind: stop, id: post-roman-wales, stop: 0}
+  offas-dyke:
+    label: Offa's Dyke
+    view: {z: 9.5, lat: 52.35, lon: -3.05}
+    layers: [bedrock, superficial, hillshade]
+    focus: {kind: stop, id: post-roman-wales, stop: 1}
+  dolaucothi-gap:
+    label: The Dolaucothi record gap
+    view: {z: 12.0, lat: 52.043, lon: -3.949}
+    layers: [bedrock, heritage, hillshade]
+    focus: {kind: stop, id: post-roman-wales, stop: 2}
+  post-roman-record:
+    label: Reading the post-Roman record
+    view: {z: 7.4, lat: 52.3, lon: -3.5}
+    layers: [bedrock, superficial, faults, hillshade, districts]
+
+sections:
+  - id: overview
+    title: After Rome
+    state: post-roman
+    citation_ids:
+      - cite-davies-wales-early-middle-ages-1982
+      - cite-davies-history-wales-2007
+      - cite-gcr-v36-wales
+    body: |
+      The end of Roman rule in Britain did not produce a single clean break.
+      Towns, villas and military sites declined at different rates, and new
+      kingdoms emerged in the west. In Wales the evidence is dominated by
+      archaeology, a few inscriptions and much later written sources.
+
+      This is the period in which a mining history is hardest to write. The
+      Roman record at Dolaucothi is strong; the post-Roman record is not. The
+      [post-Roman state](state:post-roman) therefore shows the geological and
+      landscape frame, with no site pins.
+  - id: kingdoms
+    title: Kingdoms and peoples
+    state: post-roman
+    citation_ids:
+      - cite-davies-wales-early-middle-ages-1982
+      - cite-davies-history-wales-2007
+    body: |
+      Early medieval Wales was a patchwork of kingdoms and lordships. Their
+      names and boundaries are known in part from later genealogies, laws and
+      chronicles, and in part from archaeology.
+
+      The map cannot draw those boundaries with confidence. The guide uses the
+      broad landscape and the surviving places rather than pretending to a
+      precise political map. The [Dinas Powys state](state:dinas-powys) opens
+      one of the best-known excavated sites.
+  - id: dinas-powys
+    title: Dinas Powys
+    state: dinas-powys
+    citation_ids:
+      - cite-coflein-dinas-powys-301314
+      - cite-davies-wales-early-middle-ages-1982
+    body: |
+      Dinas Powys is a small defended site in the Vale of Glamorgan, excavated
+      by Leslie Alcock in the 1950s. The finds include imported Mediterranean
+      pottery, which points to long-distance exchange in the early medieval
+      period.
+
+      The site was later overlain by a castle, and the interpretation of its
+      sequence has been debated. It is evidence for a princely household, not
+      for a mining settlement. The [Dinas Powys state](state:dinas-powys) opens
+      the history stop.
+  - id: offas-dyke
+    title: Offa's Dyke
+    state: offas-dyke
+    citation_ids:
+      - cite-coflein-offas-dyke-306866
+      - cite-davies-wales-early-middle-ages-1982
+      - cite-davies-history-wales-2007
+    body: |
+      Offa's Dyke is a linear earthwork along the Welsh–English frontier,
+      conventionally associated with Offa of Mercia in the late eighth century.
+      It is a frontier work, not a mining landscape.
+
+      The dyke shows that the early medieval world was organised around
+      kingdoms and boundaries. Its course is known in part from surviving
+      earthworks and excavation, not from a single contemporary map. The
+      [Offa's Dyke state](state:offas-dyke) opens the stop at a representative
+      point on the frontier.
+  - id: dolaucothi-gap
+    title: The Dolaucothi record gap
+    state: dolaucothi-gap
+    citation_ids:
+      - cite-davies-wales-early-middle-ages-1982
+      - cite-davies-history-wales-2007
+      - cite-coflein-dolaucothi-mine
+    body: |
+      Roman gold working at Dolaucothi is well documented. For the centuries
+      after the Roman withdrawal, the record is far thinner: there is no
+      continuous documentary sequence of mining at the site.
+
+      That silence is not proof that no one worked the ground. It means that a
+      post-Roman mining history cannot be written from the present sources
+      without speculation, and this guide does not attempt it. The [Dolaucothi
+      gap state](state:dolaucothi-gap) opens the stop and the heritage layer.
+  - id: norman-edge
+    title: The Norman edge
+    state: post-roman-record
+    citation_ids:
+      - cite-davies-history-wales-2007
+      - cite-davies-age-of-conquest-2000
+    body: |
+      The Norman advance into Wales began before 1066 in the borderlands and
+      continued long after it. Castles, boroughs and marcher lordships reshaped
+      the country’s politics and its records.
+
+      The [medieval guide](guide:medieval?section=overview) begins with that
+      world. The post-Roman guide ends at the point where the documentary record
+      becomes thicker and the mining evidence more substantial.
+  - id: reading
+    title: Reading the post-Roman map
+    state: post-roman-record
+    citation_ids:
+      - cite-davies-wales-early-middle-ages-1982
+      - cite-davies-history-wales-2007
+      - cite-gcr-v36-wales
+    body: |
+      The register is a mining and quarrying register, not an archaeological
+      inventory. Early medieval defended sites and frontier earthworks are not
+      published as site records here. The guide uses curated history stops and
+      geological layers instead.
+
+      The geology is the BGS 1:625,000 regional map. It is not a site-scale
+      survey. No production estimate is offered for this period, because the
+      sources used here do not support one.
+
+      > A gap in the record is a fact about the record. It is not evidence that
+      > mining stopped, and it is not evidence that it continued.
+
+      Return to the [post-Roman overview](state:post-roman) or continue to the
+      [medieval guide](guide:medieval?section=overview).

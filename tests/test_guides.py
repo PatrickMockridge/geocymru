@@ -244,6 +244,14 @@ def test_documents_publish_complete_states() -> None:
 def test_authored_guides_are_structurally_valid() -> None:
     specs = load_guide_specs()
     assert {spec.slug for spec in specs} == {
+        "neolithic",
+        "pre-roman",
+        "roman",
+        "post-roman",
+        "medieval",
+        "early-industrial",
+        "victorian",
+        "twentieth-century",
         "welsh-gold",
         "rheidol-silver",
         "welsh-copper",
@@ -253,7 +261,7 @@ def test_authored_guides_are_structurally_valid() -> None:
         "north-east-wales",
         "welsh-valleys",
     }
-    assert [spec.order for spec in specs] == [1, 2, 3, 4, 5, 6, 7, 8]
+    assert [spec.order for spec in specs] == list(range(1, 17))
     assert validate_structure(specs, default_layers()) == []
 
 

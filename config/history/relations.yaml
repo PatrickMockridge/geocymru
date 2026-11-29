@@ -846,3 +846,81 @@ relations:
     basis: curated:history:birmingham-mint
     citation_ids: [cite-graces-birmingham-mint, cite-conder-token-wikipedia, cite-dykes-provincial-coinage-2004]
     note: Heaton bought Soho equipment in 1850; the firms are distinct.
+
+  # --- period themes: Neolithic to medieval --------------------------------
+  - subject: "hist:place:graig-lwyd"
+    predicate: in_theme
+    object: "hist:theme:neolithic-wales"
+    label: Neolithic axe factory
+    confidence: 0.95
+    basis: curated:period:neolithic-wales
+    citation_ids: [cite-coflein-graig-lwyd-407068, cite-lynch-prehistoric-wales-2000]
+  - subject: "hist:place:tre-r-ceiri"
+    predicate: in_theme
+    object: "hist:theme:iron-age-wales"
+    label: Iron Age hillfort
+    confidence: 0.95
+    basis: curated:period:iron-age-wales
+    citation_ids: [cite-coflein-tre-r-ceiri-95292, cite-lynch-prehistoric-wales-2000]
+  - subject: "hist:place:dinas-powys"
+    predicate: in_theme
+    object: "hist:theme:post-roman-wales"
+    label: Early medieval defended site
+    confidence: 0.9
+    basis: curated:period:post-roman-wales
+    citation_ids: [cite-coflein-dinas-powys-301314, cite-davies-wales-early-middle-ages-1982]
+  - subject: "hist:place:cwmystwyth"
+    predicate: in_theme
+    object: "hist:theme:medieval-wales"
+    label: Medieval and later mining landscape
+    confidence: 0.9
+    basis: curated:period:medieval-wales
+    citation_ids: [cite-coflein-cwmystwyth-115, cite-hughes-cwmystwyth-1981]
+  - subject: "hist:place:graig-lwyd"
+    predicate: located_in
+    object: "hist:place:wales"
+    confidence: 0.95
+    basis: curated:period:neolithic-wales
+    citation_ids: [cite-coflein-graig-lwyd-407068, cite-lynch-prehistoric-wales-2000]
+  - subject: "hist:place:mynydd-rhiw"
+    predicate: located_in
+    object: "hist:place:wales"
+    confidence: 0.95
+    basis: curated:period:neolithic-wales
+    citation_ids: [cite-coflein-mynydd-rhiw-302263, cite-lynch-prehistoric-wales-2000]
+  - subject: "hist:place:bryn-celli-ddu"
+    predicate: located_in
+    object: "hist:place:wales"
+    confidence: 0.95
+    basis: curated:period:neolithic-wales
+    citation_ids: [cite-coflein-bryn-celli-ddu-93827, cite-lynch-prehistoric-wales-2000]
+  - subject: "hist:place:tre-r-ceiri"
+    predicate: located_in
+    object: "hist:place:wales"
+    confidence: 0.95
+    basis: curated:period:iron-age-wales
+    citation_ids: [cite-coflein-tre-r-ceiri-95292, cite-lynch-prehistoric-wales-2000]
+  - subject: "hist:place:castell-henllys"
+    predicate: located_in
+    object: "hist:place:wales"
+    confidence: 0.95
+    basis: curated:period:iron-age-wales
+    citation_ids: [cite-coflein-castell-henllys-94989, cite-lynch-prehistoric-wales-2000]
+  - subject: "hist:place:llyn-cerrig-bach"
+    predicate: located_in
+    object: "hist:place:wales"
+    confidence: 0.95
+    basis: curated:period:iron-age-wales
+    citation_ids: [cite-coflein-llyn-cerrig-bach-401097, cite-lynch-prehistoric-wales-2000]
+  - subject: "hist:place:dinas-powys"
+    predicate: located_in
+    object: "hist:place:wales"
+    confidence: 0.95
+    basis: curated:period:post-roman-wales
+    citation_ids: [cite-coflein-dinas-powys-301314, cite-davies-wales-early-middle-ages-1982]
+  - subject: "hist:place:offas-dyke"
+    predicate: located_in
+    object: "hist:place:wales"
+    confidence: 0.9
+    basis: curated:period:post-roman-wales
+    citation_ids: [cite-coflein-offas-dyke-306866, cite-davies-wales-early-middle-ages-1982]

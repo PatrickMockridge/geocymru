@@ -1,0 +1,179 @@
+slug: neolithic
+title: Neolithic Wales
+subtitle: Stone axes, quarries and the first monument builders
+order: 1
+summary: >
+  Before metal, Neolithic communities quarried stone for axes and built
+  chambered tombs. This guide follows the axe factories at Graig Lwyd and
+  Mynydd Rhiw and the passage grave at Bryn Celli Ddu, and explains why the
+  mining register has no Neolithic pins.
+theme: neolithic-wales
+subject: Stone
+region: Wales
+period: {start_year: -4000, end_year: -2500, display: "c. 4000–2500 BC"}
+review_status: draft
+citation_ids:
+  - cite-lynch-prehistoric-wales-2000
+  - cite-davies-history-wales-2007
+  - cite-coflein-graig-lwyd-407068
+licence: CC-BY-4.0
+attribution: GeoCymru contributors
+start_state: neolithic
+default_layers: [bedrock, hillshade, gcr]
+
+states:
+  neolithic:
+    label: Neolithic Wales
+    view: {z: 7.6, lat: 52.9, lon: -3.8}
+    layers: [bedrock, superficial, faults, hillshade, gcr]
+  graig-lwyd:
+    label: Graig Lwyd axe factory
+    view: {z: 13.0, lat: 53.232, lon: -3.92}
+    layers: [bedrock, hillshade, gcr]
+    focus: {kind: stop, id: neolithic-wales, stop: 0}
+  mynydd-rhiw:
+    label: Mynydd Rhiw axe factory
+    view: {z: 13.0, lat: 52.833, lon: -4.63}
+    layers: [bedrock, hillshade, gcr]
+    focus: {kind: stop, id: neolithic-wales, stop: 1}
+  bryn-celli-ddu:
+    label: Bryn Celli Ddu
+    view: {z: 13.0, lat: 53.207, lon: -4.236}
+    layers: [bedrock, hillshade, gcr]
+    focus: {kind: stop, id: neolithic-wales, stop: 2}
+  neolithic-record:
+    label: Reading the Neolithic record
+    view: {z: 7.6, lat: 52.9, lon: -3.8}
+    layers: [bedrock, superficial, faults, hillshade, districts]
+
+sections:
+  - id: overview
+    title: Wales before metal
+    state: neolithic
+    citation_ids:
+      - cite-lynch-prehistoric-wales-2000
+      - cite-davies-history-wales-2007
+      - cite-gcr-v36-wales
+    body: |
+      The Neolithic is the period in which Welsh communities began to farm,
+      settle and build in stone. It is also the period in which they quarried
+      rock deliberately for tools. Stone axes were not a marginal craft: they
+      were essential equipment, and the places where good rock outcrops were
+      worked became fixed points in a wide exchange network.
+
+      GeoCymru’s register records mines, quarries and workings from the
+      documentary and modern industrial record. It has no Neolithic site
+      records. The [Neolithic Wales state](state:neolithic) therefore shows the
+      geological background and the curated history stops, not a set of pins.
+      That empty site layer is a limit of the register, not evidence that
+      nothing happened.
+
+      The sequence continues with the [pre-Roman guide](guide:pre-roman?section=overview).
+  - id: quarrying
+    title: Graig Lwyd and the axe workshops
+    state: graig-lwyd
+    citation_ids:
+      - cite-coflein-graig-lwyd-407068
+      - cite-lynch-prehistoric-wales-2000
+      - cite-gcr-v36-wales
+    body: |
+      Graig Lwyd, on the hillside above Penmaenmawr, is one of the largest
+      Neolithic stone axe factories known in Wales. Outcrops and natural scree
+      of a hard igneous rock were worked into roughouts. The roughouts were then
+      carried away to be ground and polished into finished axes.
+
+      Coflein records that axes of Graig Lwyd rock reached the Midlands,
+      Yorkshire and the Peak District. That distribution is the strongest
+      evidence that the quarry was producing for exchange, not only for local
+      use. The [Graig Lwyd state](state:graig-lwyd) opens the history stop and
+      keeps the map on the geology of the quarry area.
+  - id: mynydd-rhiw
+    title: Mynydd Rhiw
+    state: mynydd-rhiw
+    citation_ids:
+      - cite-coflein-mynydd-rhiw-302263
+      - cite-lynch-prehistoric-wales-2000
+    body: |
+      Mynydd Rhiw, on the Llŷn peninsula, preserves a different kind of quarry
+      landscape. Shallow pits on the ridge were cut to reach hard volcanic and
+      finer-grained rock suitable for stone tools. Excavation in the late 1950s
+      showed that the hollows were quarry pits rather than roundhouses.
+
+      Radiocarbon dates place the working in the fourth millennium BC. Only a
+      small number of axes of the Mynydd Rhiw rock have been found across
+      Wales, which suggests that the ridge mainly supplied its own area rather
+      than a long-distance market. The [Mynydd Rhiw state](state:mynydd-rhiw)
+      opens that stop.
+  - id: monuments
+    title: Bryn Celli Ddu and stone for the dead
+    state: bryn-celli-ddu
+    citation_ids:
+      - cite-coflein-bryn-celli-ddu-93827
+      - cite-lynch-prehistoric-wales-2000
+    body: |
+      Bryn Celli Ddu is a late Neolithic passage grave on Anglesey. A kerbed
+      mound encloses a stone passage and a central chamber, with a carved stone
+      and a standing pillar inside. The tomb is aligned so that the midsummer
+      sunrise reaches into the passage.
+
+      The monument shows that Neolithic communities were shaping large stones
+      for ceremonial architecture as well as for tools. It is not a mine or a
+      quarry, but it belongs to the same world of deliberate stone use. The
+      [Bryn Celli Ddu state](state:bryn-celli-ddu) opens the stop.
+  - id: exchange
+    title: Axes and exchange
+    state: neolithic-record
+    citation_ids:
+      - cite-coflein-graig-lwyd-407068
+      - cite-lynch-prehistoric-wales-2000
+      - cite-davies-history-wales-2007
+    body: |
+      A stone axe is heavy, breakable and slow to make. Its movement across
+      Britain therefore carries information about exchange, travel and social
+      obligation. Graig Lwyd’s wide distribution is unusually clear evidence
+      for a quarry tied into more than a local network.
+
+      The map cannot draw those routes. It can show the geology that made the
+      quarry possible, and the history stop can hold the distribution evidence.
+      The [reading state](state:neolithic-record) returns to the wider
+      geological frame.
+  - id: after-the-neolithic
+    title: After the Neolithic
+    state: neolithic-record
+    citation_ids:
+      - cite-lynch-prehistoric-wales-2000
+      - cite-davies-history-wales-2007
+    body: |
+      Metalworking arrived in the Bronze Age, and with it the first documented
+      copper mining in Wales. The Great Orme and Copa Hill are the best-known
+      prehistoric mines, and they belong to a different period and a different
+      history theme.
+
+      Follow the [Welsh Copper guide](guide:welsh-copper?section=great-orme) for
+      that story, or open the [Great Orme history
+      theme](theme:great-orme?stop=0). The Neolithic guide stops at the point
+      where stone gives way to metal.
+  - id: reading
+    title: Reading the Neolithic map
+    state: neolithic-record
+    citation_ids:
+      - cite-davies-history-wales-2007
+      - cite-lynch-prehistoric-wales-2000
+      - cite-gcr-v36-wales
+    body: |
+      The register is a mining and quarrying register, not an archaeological
+      inventory. Neolithic axe factories, tombs and hillforts are not published
+      as site records here. The early-period guides use curated history stops
+      and geological layers instead.
+
+      The geology is the BGS 1:625,000 regional map. It is not a site-scale
+      survey of the quarry faces. The guide makes no production estimate for
+      Neolithic axes, because no such estimate is supported by the sources used
+      here.
+
+      > An empty site layer is not an empty landscape. Read the history stop and
+      > the cited record before concluding that a place has no Neolithic
+      > evidence.
+
+      Return to the [Neolithic overview](state:neolithic) or continue to the
+      [pre-Roman guide](guide:pre-roman?section=overview).

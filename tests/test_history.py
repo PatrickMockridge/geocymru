@@ -39,7 +39,7 @@ def _citation(
 
 def test_curated_config_is_valid():
     config = load_history_config()
-    assert len(config.themes) == 17
+    assert len(config.themes) == 21
     assert len(config.entities) >= 60
     assert validate_config(config) == []
     assert {theme.subject for theme in config.themes} == {

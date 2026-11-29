@@ -19,6 +19,11 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 - Three regional guided tours: *Anglesey*, *North East Wales* and *The Welsh
   Valleys*, reusing the existing `conder-tokens`, `halkyn-minera` and
   `iron-and-steel` themes and cross-linking the copper, coal and slate guides.
+- Eight chronological guided tours: *Neolithic Wales*, *Pre-Roman Celtic Wales*,
+  *Roman Wales*, *Post-Roman Wales*, *Medieval Wales*, *Early Industrial Wales*,
+  *Victorian Wales* and *Twentieth-Century Wales*. Four new cited history themes
+  (`neolithic-wales`, `iron-age-wales`, `post-roman-wales`, `medieval-wales`)
+  anchor the earliest periods; the catalogue now lists the chronology first.
 - `config/guides/*.yaml`, the `src/geocymru/guides/` parser/validator/publisher,
   `/data/guides/index.json` and `/data/guides/<slug>.json`, and
   `?guide=<slug>&section=<id>` deep links. Guide links use one

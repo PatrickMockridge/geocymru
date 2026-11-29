@@ -2269,3 +2269,127 @@ citations:
     licence: citation-only
     accessed: "2026-11-28"
     note: In copyright and paywalled; cite only.
+
+  - id: cite-lynch-prehistoric-wales-2000
+    tier: 1
+    scope: national
+    title: Prehistoric Wales
+    authors: Lynch, Frances; Aldhouse-Green, Stephen; Davies, Jeffrey L.
+    year: 2000
+    publisher: Sutton Publishing
+    isbn: "0-7509-2165-X"
+    licence: citation-only
+    accessed: "2026-11-29"
+    note: National synthesis for Neolithic, Bronze Age and Iron Age Wales.
+
+  - id: cite-davies-wales-early-middle-ages-1982
+    tier: 1
+    scope: national
+    title: Wales in the Early Middle Ages
+    authors: Davies, Wendy
+    year: 1982
+    publisher: Leicester University Press
+    isbn: "0-7185-1163-8"
+    licence: citation-only
+    accessed: "2026-11-29"
+    note: National synthesis for post-Roman and early medieval Wales.
+
+  - id: cite-davies-age-of-conquest-2000
+    tier: 1
+    scope: national
+    title: "The Age of Conquest: Wales 1063–1415"
+    authors: Davies, R. R.
+    year: 2000
+    publisher: Oxford University Press
+    isbn: "0-19-820878-2"
+    licence: citation-only
+    accessed: "2026-11-29"
+    note: Paperback edition; first published 1987.
+
+  - id: cite-coflein-graig-lwyd-407068
+    tier: 1
+    scope: site
+    title: Graig Lwyd axe factory
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/407068/
+    licence: OGL-3.0
+    accessed: "2026-11-29"
+    note: NPRN 407068; Neolithic stone axe factory, Penmaenmawr.
+
+  - id: cite-coflein-mynydd-rhiw-302263
+    tier: 1
+    scope: site
+    title: Neolithic axe factory, Mynydd Rhiw
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/302263/
+    licence: OGL-3.0
+    accessed: "2026-11-29"
+    note: NPRN 302263; quarry pits and axe-working evidence on Mynydd Rhiw.
+
+  - id: cite-coflein-bryn-celli-ddu-93827
+    tier: 1
+    scope: site
+    title: Bryn Celli Ddu chambered tomb
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/93827/
+    licence: OGL-3.0
+    accessed: "2026-11-29"
+    note: NPRN 93827; late Neolithic passage grave, Anglesey.
+
+  - id: cite-coflein-tre-r-ceiri-95292
+    tier: 1
+    scope: site
+    title: Tre'r Ceiri hillfort
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/95292/
+    licence: OGL-3.0
+    accessed: "2026-11-29"
+    note: NPRN 95292; Iron Age and Roman hillfort, Llŷn.
+
+  - id: cite-coflein-castell-henllys-94989
+    tier: 1
+    scope: site
+    title: Castell Henllys hillfort
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/94989/
+    licence: OGL-3.0
+    accessed: "2026-11-29"
+    note: NPRN 94989; Iron Age defended settlement, Pembrokeshire.
+
+  - id: cite-coflein-llyn-cerrig-bach-401097
+    tier: 1
+    scope: site
+    title: Llyn Cerrig Bach votive lake
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/401097/
+    licence: OGL-3.0
+    accessed: "2026-11-29"
+    note: NPRN 401097; Iron Age metalwork hoard, Anglesey.
+
+  - id: cite-coflein-dinas-powys-301314
+    tier: 1
+    scope: site
+    title: Dinas Powys fort
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/301314/
+    licence: OGL-3.0
+    accessed: "2026-11-29"
+    note: NPRN 301314; early medieval defended site, Vale of Glamorgan.
+
+  - id: cite-coflein-offas-dyke-306866
+    tier: 1
+    scope: site
+    title: Offa's Dyke
+    authors: RCAHMW / Coflein
+    publisher: RCAHMW / Coflein
+    url: https://coflein.gov.uk/en/site/306866/
+    licence: OGL-3.0
+    accessed: "2026-11-29"
+    note: NPRN 306866; main entry for the linear frontier earthwork.

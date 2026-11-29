@@ -1,0 +1,204 @@
+slug: early-industrial
+title: Early Industrial Wales
+subtitle: Iron, copper, slate and the first industrial landscape
+order: 6
+summary: >
+  Before the railway age, Welsh ironworks, copper mines and slate quarries
+  were already reshaping valleys and ports. This guide follows Merthyr, Parys,
+  Swansea and Penrhyn, and the canals and tramroads that connected them.
+theme: iron-and-steel
+subject: Iron and copper
+region: Wales
+period: {start_year: 1700, end_year: 1837, display: "c. 1700–1837"}
+review_status: draft
+citation_ids:
+  - cite-wilkins-iron-steel-wales-1903
+  - cite-harris-copper-king-1964
+  - cite-gwyn-welsh-slate-2015
+  - cite-evans-miskell-swansea-copper-2020
+licence: CC-BY-4.0
+attribution: GeoCymru contributors
+start_state: early-industrial
+default_layers: [sites, bedrock, faults, hillshade]
+
+states:
+  early-industrial:
+    label: Early industrial Wales
+    view: {z: 7.4, lat: 52.4, lon: -3.6}
+    filters:
+      commodities: [FE, CU, SLATE]
+    layers: [sites, bedrock, faults, hillshade, districts]
+  merthyr:
+    label: Merthyr Tydfil and the ironworks
+    view: {z: 12.5, lat: 51.749, lon: -3.381}
+    filters:
+      commodities: [FE]
+      districts: [south_wales_coalfield, south_wales_limestone]
+    layers: [sites, bedrock, heritage, hillshade]
+    focus: {kind: stop, id: iron-and-steel, stop: 0}
+  parys:
+    label: Parys Mountain
+    view: {z: 12.8, lat: 53.3855, lon: -4.3471}
+    filters:
+      commodities: [CU]
+      districts: [anglesey]
+    layers: [sites, bedrock, heritage, hillshade]
+    focus: {kind: site, id: wls:parys-mountain-393517}
+  swansea:
+    label: Swansea Copperopolis
+    view: {z: 12.0, lat: 51.63, lon: -3.94}
+    filters:
+      commodities: [CU]
+    layers: [heritage, hillshade, wfd_rivers]
+    focus: {kind: stop, id: swansea-smelting, stop: 0}
+  penrhyn:
+    label: Penrhyn Quarry
+    view: {z: 12.5, lat: 53.17, lon: -4.06}
+    filters:
+      commodities: [SLATE]
+      districts: [slate_belt]
+    layers: [sites, bedrock, heritage, hillshade]
+    focus: {kind: site, id: wls:penrhyn-quarry-63d24f}
+  transport:
+    label: Canals and tramroads
+    view: {z: 9.0, lat: 51.7, lon: -3.9}
+    filters:
+      commodities: [FE, CU, COAL]
+      districts: [south_wales_coalfield]
+    layers: [sites, heritage, wfd_rivers, hillshade]
+    focus: {kind: stop, id: transport-and-ports, stop: 1}
+  early-industrial-record:
+    label: Reading the early industrial record
+    view: {z: 7.4, lat: 52.4, lon: -3.6}
+    filters:
+      commodities: [FE, CU, SLATE]
+    layers: [sites, bedrock, faults, hillshade, districts]
+
+sections:
+  - id: overview
+    title: The first industrial landscape
+    state: early-industrial
+    citation_ids:
+      - cite-wilkins-iron-steel-wales-1903
+      - cite-harris-copper-king-1964
+      - cite-gwyn-welsh-slate-2015
+    body: |
+      The industrial revolution reached Wales through iron, copper and slate.
+      Merthyr Tydfil became one of the great iron-making districts of Britain,
+      Parys Mountain dominated the copper trade for a generation, and the
+      slate quarries of the north-west employed thousands.
+
+      The [early industrial state](state:early-industrial) filters the register
+      to iron, copper and slate. It is a view of recorded sites, not a complete
+      census of every works or quarry.
+  - id: merthyr
+    title: Merthyr Tydfil
+    state: merthyr
+    citation_ids:
+      - cite-wilkins-iron-steel-wales-1903
+      - cite-coflein-cyfarthfa
+      - cite-coflein-dowlais
+    body: |
+      Merthyr Tydfil was the centre of the Welsh iron industry. Cyfarthfa,
+      Dowlais and Penydarren were ironworks on a scale that drew labour, capital
+      and transport into the heads of the valleys.
+
+      The history stop names the works as places, not as mine pins. The
+      [Merthyr state](state:merthyr) opens the stop and filters the register to
+      iron sites in the coalfield and limestone districts.
+  - id: parys
+    title: Parys Mountain
+    state: parys
+    citation_ids:
+      - cite-harris-copper-king-1964
+      - cite-coflein-parys
+      - cite-gcr-parys
+    body: |
+      Parys Mountain, near Amlwch, became one of the most productive copper
+      mines of the late eighteenth century. Its ore was worked in open casts and
+      underground, and its company helped finance the wider copper trade.
+
+      The [Parys state](state:parys) opens a site record. The pin is one record
+      in a mineral field, not the whole mine. The [Welsh Copper
+      guide](guide:welsh-copper?section=copper-king) follows the commercial
+      story in more detail.
+  - id: swansea
+    title: Swansea Copperopolis
+    state: swansea
+    citation_ids:
+      - cite-evans-miskell-swansea-copper-2020
+      - cite-cadw-hafod
+      - cite-harris-copper-king-1964
+    body: |
+      Swansea became the centre of British copper smelting. The lower Swansea
+      Valley had water transport, coal and a concentration of smelting skill,
+      and it drew ore from mines in Wales and across the world.
+
+      The [Swansea state](state:swansea) opens the Copperopolis history stop.
+      The map’s heritage layer records surviving industrial features; it is not
+      a complete survey of the works.
+  - id: slate
+    title: Slate
+    state: penrhyn
+    citation_ids:
+      - cite-gwyn-welsh-slate-2015
+      - cite-coflein-penrhyn
+      - cite-richards-slate-quarrying-2007
+    body: |
+      The slate quarries of north-west Wales were already major employers before
+      the railway age. Penrhyn and Dinorwic worked enormous open quarries, and
+      their products travelled by sea and by narrow-gauge railway.
+
+      The [Penrhyn state](state:penrhyn) opens the quarry site record. The
+      [Welsh Slate guide](guide:welsh-slate?section=penrhyn-dinorwic) follows
+      the industry, its communities and its landscapes.
+  - id: transport
+    title: Canals and tramroads
+    state: transport
+    citation_ids:
+      - cite-hadfield-canals-south-wales-1960
+      - cite-wilkins-iron-steel-wales-1903
+      - cite-davies-history-wales-2007
+    body: |
+      Canals and tramroads were built to move heavy materials. The Swansea Canal
+      served the copper and coal trades, while tramroads connected ironworks to
+      quarries, mines and ports.
+
+      The [transport state](state:transport) opens the Swansea Canal history
+      stop. The map does not reconstruct every route; it shows the recorded
+      sites and the watercourses that shaped them.
+  - id: merthyr-rising
+    title: The Merthyr Rising
+    state: merthyr
+    citation_ids:
+      - cite-williams-merthyr-rising-1978
+      - cite-wilkins-iron-steel-wales-1903
+      - cite-hbci-vol3-church-1986
+    body: |
+      In 1831 workers in Merthyr Tydfil rose against wage cuts and conditions
+      during an economic downturn. The rising was suppressed by troops, and it
+      became a landmark in Welsh labour history.
+
+      The [Merthyr state](state:merthyr) opens the ironworks stop. The
+      [Welsh Valleys guide](guide:welsh-valleys?section=merthyr) follows the
+      town and its ironworks in more detail.
+  - id: reading
+    title: Reading the early industrial map
+    state: early-industrial-record
+    citation_ids:
+      - cite-wilkins-iron-steel-wales-1903
+      - cite-harris-copper-king-1964
+      - cite-gwyn-welsh-slate-2015
+    body: |
+      The register records mines, quarries and workings, not every ironworks,
+      smelter or canal. The early industrial pins are a starting point for
+      research, and single-source records should be read with care.
+
+      The geology is the BGS 1:625,000 regional map. It is not a site-scale
+      survey. No production estimate for iron, copper or slate is offered here.
+
+      > The absence of an ironworks pin is not evidence that no ironworks
+      > existed. The history stop may carry the documented place.
+
+      Return to the [early industrial overview](state:early-industrial) or
+      continue to the [Victorian guide](guide:victorian?section=overview).

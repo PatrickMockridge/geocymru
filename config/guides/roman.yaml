@@ -1,0 +1,187 @@
+slug: roman
+title: Roman Wales
+subtitle: Dolaucothi, water power and the Roman mining economy
+order: 3
+summary: >
+  The Roman conquest brought Dolaucothi into a wider imperial economy. This
+  guide follows the gold mine, its water systems and the fort at Pumsaint, and
+  separates the Roman evidence from the later mines recorded in the register.
+theme: roman-mining
+subject: Gold
+region: Wales
+period: {start_year: 43, end_year: 410, display: "AD 43–410"}
+review_status: draft
+citation_ids:
+  - cite-burnham-burnham-dolaucothi-2004
+  - cite-coflein-dolaucothi-mine
+  - cite-gcr-dolaucothi
+  - cite-davies-history-wales-2007
+licence: CC-BY-4.0
+attribution: GeoCymru contributors
+start_state: roman-wales
+default_layers: [bedrock, faults, hillshade, gcr]
+
+states:
+  roman-wales:
+    label: Roman Wales
+    view: {z: 7.4, lat: 52.4, lon: -3.6}
+    layers: [bedrock, superficial, faults, hillshade, gcr]
+  dolaucothi:
+    label: Dolaucothi gold mine
+    view: {z: 13.0, lat: 52.043, lon: -3.949}
+    filters:
+      commodities: [AU]
+      districts: [dolaucothi]
+    layers: [sites, bedrock, heritage, hillshade]
+    focus: {kind: site, id: wls:dolaucothi-74a4a6}
+  dolaucothi-ogofau:
+    label: Dolaucothi Ogofau
+    view: {z: 13.0, lat: 52.043, lon: -3.949}
+    filters:
+      commodities: [AU]
+      districts: [dolaucothi]
+    layers: [sites, heritage, hillshade]
+    focus: {kind: site, id: wls:dolaucothi-ogofau-9a9461}
+  water-power:
+    label: Roman water power at Dolaucothi
+    view: {z: 13.5, lat: 52.043, lon: -3.949}
+    filters:
+      commodities: [AU]
+      districts: [dolaucothi]
+    layers: [sites, heritage, hillshade, wfd_rivers]
+    focus: {kind: stop, id: roman-mining, stop: 1}
+  pumsaint:
+    label: Pumsaint and Luentinum
+    view: {z: 13.0, lat: 52.05, lon: -3.97}
+    filters:
+      commodities: [AU]
+      districts: [dolaucothi]
+    layers: [sites, bedrock, heritage, hillshade]
+    focus: {kind: stop, id: roman-mining, stop: 2}
+  roman-record:
+    label: The Roman mining record
+    view: {z: 12.0, lat: 52.043, lon: -3.949}
+    filters:
+      commodities: [AU]
+      districts: [dolaucothi]
+    layers: [sites, bedrock, faults, heritage, hillshade]
+
+sections:
+  - id: overview
+    title: Rome in Wales
+    state: roman-wales
+    citation_ids:
+      - cite-davies-history-wales-2007
+      - cite-burnham-burnham-dolaucothi-2004
+      - cite-gcr-dolaucothi
+    body: |
+      The Roman conquest of Wales was a long military process, not a single
+      campaign. It brought the region into an imperial economy that demanded
+      metals, and it left a documentary and archaeological record that is far
+      richer than the prehistoric one.
+
+      The best-known Roman mining site in Wales is Dolaucothi, where gold was
+      worked on a scale that required engineered water supply. The [Roman Wales
+      state](state:roman-wales) shows the geological frame rather than a set of
+      modern mine pins.
+  - id: conquest
+    title: Conquest and the army
+    state: roman-wales
+    citation_ids:
+      - cite-davies-history-wales-2007
+      - cite-rib-luentinum-4854
+      - cite-coflein-luentinum-fort
+    body: |
+      The Roman army built forts, roads and supply routes across Wales. Pumsaint
+      is associated with the fort at Luentinum, which stood close to the gold
+      workings at Dolaucothi.
+
+      The army was not only a fighting force. It was also an organisation that
+      could survey, engineer and manage resources. The [Pumsaint
+      state](state:pumsaint) opens the history stop for the fort and its
+      relationship to the mine.
+  - id: dolaucothi
+    title: Dolaucothi
+    state: dolaucothi
+    citation_ids:
+      - cite-burnham-burnham-dolaucothi-2004
+      - cite-coflein-dolaucothi-mine
+      - cite-gcr-dolaucothi
+    body: |
+      Dolaucothi is the principal Roman gold mine in Wales. The workings include
+      open-cast and underground evidence, and the site has been the subject of
+      survey and excavation over many years.
+
+      The register’s Dolaucothi records are not Roman records. They are the
+      later mine sites published in the modern register, and the [Dolaucothi
+      state](state:dolaucothi) opens one of them. The Roman evidence is held in
+      the history stop and the cited archaeological reports.
+  - id: water-power
+    title: Water power and hushing
+    state: water-power
+    citation_ids:
+      - cite-burnham-burnham-dolaucothi-2004
+      - cite-annels-burnham-dolaucothi-1995
+      - cite-gcr-dolaucothi
+    body: |
+      Roman mining at Dolaucothi used water on a large scale. Leats and
+      reservoirs supplied water for washing ore and for hushing, the technique
+      of using a controlled flood to strip soil and expose rock.
+
+      The [water-power state](state:water-power) shows the site and its rivers.
+      The map does not reconstruct the Roman leat network, and the guide does
+      not present the modern watercourses as Roman engineering.
+  - id: pumsaint
+    title: Pumsaint and Luentinum
+    state: pumsaint
+    citation_ids:
+      - cite-coflein-pumsaint-complex
+      - cite-coflein-luentinum-fort
+      - cite-rib-luentinum-4854
+    body: |
+      Pumsaint is the small settlement associated with the Roman fort at
+      Luentinum. The fort and the mine lie close together, which makes the
+      relationship between military control and mineral production a natural
+      question.
+
+      The evidence supports a Roman military and administrative presence. It
+      does not support a simple story in which soldiers mined every ounce of
+      gold themselves. The [Pumsaint state](state:pumsaint) opens the history
+      stop.
+  - id: legacy
+    title: The Roman legacy
+    state: roman-record
+    citation_ids:
+      - cite-burnham-burnham-dolaucothi-2004
+      - cite-davies-history-wales-2007
+      - cite-coflein-dolaucothi-mine
+    body: |
+      Roman mining at Dolaucothi is documented, but the end of Roman rule did
+      not leave a continuous written record of the site. The [post-Roman
+      guide](guide:post-roman?section=dolaucothi-gap) treats that gap
+      explicitly.
+
+      The [Welsh Gold guide](guide:welsh-gold?section=dolaucothi) follows the
+      later history of Dolaucothi and the Dolgellau gold belt. The Roman guide
+      stops at the end of the Roman period.
+  - id: reading
+    title: Reading the Roman map
+    state: roman-record
+    citation_ids:
+      - cite-burnham-burnham-dolaucothi-2004
+      - cite-coflein-dolaucothi-mine
+      - cite-gcr-dolaucothi
+    body: |
+      The register’s Dolaucothi pins are modern site records, not Roman
+      features. The guide uses them as location anchors and keeps the Roman
+      claims in the history stop and the archaeological sources.
+
+      The geology is the BGS 1:625,000 regional map. It is not a site-scale
+      survey of the Roman workings. No production estimate for Roman gold is
+      offered here.
+
+      > A modern site record at a Roman mine is a location, not a date. Read the
+      > history stop before treating the pin as Roman.
+
+      Return to the [Roman overview](state:roman-wales) or continue to the
+      [post-Roman guide](guide:post-roman?section=dolaucothi-gap).

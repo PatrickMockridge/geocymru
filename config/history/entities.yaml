@@ -1080,3 +1080,95 @@ entities:
     dates: {start_year: 1891, end_year: 1891, precision: year, display: "1891"}
     citation_ids: [cite-ag-v-morgan-1891, cite-hansard-1901-welsh-gold-royalties]
     review_status: draft
+
+  # --- period places: Neolithic to medieval --------------------------------
+  - id: "hist:place:graig-lwyd"
+    kind: place
+    label: Graig Lwyd
+    description: >
+      Neolithic stone axe factory on the hillside above Penmaenmawr, where
+      roughouts of a distinctive igneous rock were worked from outcrops and
+      scree and distributed beyond Wales.
+    lat: 53.232
+    lon: -3.92
+    dates: {start_year: -3500, end_year: -2500, precision: circa, circa: true, display: "c. 3500–2500 BC"}
+    citation_ids: [cite-coflein-graig-lwyd-407068, cite-lynch-prehistoric-wales-2000]
+    review_status: draft
+  - id: "hist:place:mynydd-rhiw"
+    kind: place
+    label: Mynydd Rhiw
+    description: >
+      Neolithic axe factory on the Llŷn ridge, with quarry pits and working
+      floors dated to the fourth millennium BC.
+    lat: 52.833
+    lon: -4.63
+    dates: {start_year: -3650, end_year: -3050, precision: circa, circa: true, display: "c. 3650–3050 BC"}
+    citation_ids: [cite-coflein-mynydd-rhiw-302263, cite-lynch-prehistoric-wales-2000]
+    review_status: draft
+  - id: "hist:place:bryn-celli-ddu"
+    kind: place
+    label: Bryn Celli Ddu
+    description: >
+      Late Neolithic passage grave on Anglesey with a kerbed mound, stone
+      passage and a midsummer sunrise alignment.
+    lat: 53.207
+    lon: -4.236
+    dates: {start_year: -3000, end_year: -3000, precision: circa, circa: true, display: "c. 3000 BC"}
+    citation_ids: [cite-coflein-bryn-celli-ddu-93827, cite-lynch-prehistoric-wales-2000]
+    review_status: draft
+  - id: "hist:place:tre-r-ceiri"
+    kind: place
+    label: Tre'r Ceiri
+    description: >
+      Iron Age hillfort on the summit of Yr Eifl, with stone ramparts and a
+      dense settlement of roundhouses.
+    lat: 52.955
+    lon: -4.424
+    dates: {start_year: -100, end_year: 400, precision: circa, circa: true, display: "c. 100 BC–AD 400"}
+    citation_ids: [cite-coflein-tre-r-ceiri-95292, cite-lynch-prehistoric-wales-2000]
+    review_status: draft
+  - id: "hist:place:castell-henllys"
+    kind: place
+    label: Castell Henllys
+    description: >
+      Iron Age promontory hillfort in Pembrokeshire, excavated and partly
+      reconstructed, with roundhouses inside a defended enclosure.
+    lat: 52.018
+    lon: -4.746
+    dates: {start_year: -500, end_year: 50, precision: circa, circa: true, display: "c. 500 BC–AD 50"}
+    citation_ids: [cite-coflein-castell-henllys-94989, cite-lynch-prehistoric-wales-2000]
+    review_status: draft
+  - id: "hist:place:llyn-cerrig-bach"
+    kind: place
+    label: Llyn Cerrig Bach
+    description: >
+      Small Anglesey lake where a major Iron Age metalwork hoard was deposited
+      between the second century BC and the first century AD.
+    lat: 53.25
+    lon: -4.533
+    dates: {start_year: -150, end_year: 60, precision: range, display: "c. 150 BC–AD 60"}
+    citation_ids: [cite-coflein-llyn-cerrig-bach-401097, cite-lynch-prehistoric-wales-2000]
+    review_status: draft
+  - id: "hist:place:dinas-powys"
+    kind: place
+    label: Dinas Powys
+    description: >
+      Small early medieval defended site in the Vale of Glamorgan, excavated by
+      Leslie Alcock and associated with imported Mediterranean pottery.
+    lat: 51.439
+    lon: -3.202
+    dates: {start_year: 400, end_year: 700, precision: range, display: "5th–7th centuries AD"}
+    citation_ids: [cite-coflein-dinas-powys-301314, cite-davies-wales-early-middle-ages-1982]
+    review_status: draft
+  - id: "hist:place:offas-dyke"
+    kind: place
+    label: Offa's Dyke
+    description: >
+      Linear earthwork along the Welsh–English frontier, conventionally
+      associated with Offa of Mercia in the late eighth century. The point is a
+      representative location for a monument that runs for many miles.
+    lat: 52.35
+    lon: -3.05
+    dates: {start_year: 757, end_year: 796, precision: range, display: "late 8th century"}
+    citation_ids: [cite-coflein-offas-dyke-306866, cite-davies-wales-early-middle-ages-1982]
+    review_status: draft

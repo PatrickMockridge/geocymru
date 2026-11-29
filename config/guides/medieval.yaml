@@ -1,0 +1,177 @@
+slug: medieval
+title: Medieval Wales
+subtitle: Lead, silver, monasteries and lordship
+order: 5
+summary: >
+  Medieval Wales was a world of native princes, marcher lords and monastic
+  estates. This guide follows the lead and silver workings at Cwmystwyth and in
+  Cardiganshire, and sets them in the law and lordship of the period.
+theme: medieval-wales
+subject: Lead and silver
+region: Wales
+period: {start_year: 1066, end_year: 1485, display: "1066–1485"}
+review_status: draft
+citation_ids:
+  - cite-davies-age-of-conquest-2000
+  - cite-lewis-lead-mining-1967
+  - cite-coflein-cwmystwyth-115
+  - cite-hughes-cwmystwyth-1981
+licence: CC-BY-4.0
+attribution: GeoCymru contributors
+start_state: medieval
+default_layers: [sites, bedrock, faults, hillshade]
+
+states:
+  medieval:
+    label: Medieval Wales
+    view: {z: 7.4, lat: 52.4, lon: -3.7}
+    filters:
+      commodities: [PB, AG]
+    layers: [sites, bedrock, faults, hillshade, districts]
+  cwmystwyth-medieval:
+    label: Cwmystwyth and the medieval landscape
+    view: {z: 13.0, lat: 52.417, lon: -3.75}
+    filters:
+      commodities: [PB, AG, ZN]
+      districts: [central_wales]
+    layers: [sites, bedrock, heritage, hillshade]
+    focus: {kind: site, id: wls:cwmystwyth-263cbe}
+  cardiganshire-lead:
+    label: The Cardiganshire lead field
+    view: {z: 10.0, lat: 52.4, lon: -3.9}
+    filters:
+      commodities: [PB, AG]
+      districts: [central_wales]
+    layers: [sites, bedrock, heritage, hillshade]
+    focus: {kind: stop, id: medieval-wales, stop: 1}
+  lordship:
+    label: Lordship and mineral rights
+    view: {z: 8.0, lat: 52.4, lon: -3.6}
+    layers: [heritage, hillshade, districts]
+    focus: {kind: stop, id: medieval-wales, stop: 2}
+  medieval-record:
+    label: Reading the medieval record
+    view: {z: 7.4, lat: 52.4, lon: -3.7}
+    filters:
+      commodities: [PB, AG]
+    layers: [sites, bedrock, faults, hillshade, districts]
+
+sections:
+  - id: overview
+    title: Medieval Wales
+    state: medieval
+    citation_ids:
+      - cite-davies-age-of-conquest-2000
+      - cite-davies-history-wales-2007
+      - cite-lewis-lead-mining-1967
+    body: |
+      Medieval Wales was not a single kingdom or a single legal system. Native
+      princes, marcher lords and monastic houses held different rights over land
+      and minerals, and the records of those rights are uneven.
+
+      Lead and silver were worked in several districts. The [medieval
+      state](state:medieval) filters the register to lead and silver sites; it
+      is a view of the later mining record, not a map of medieval workings.
+  - id: lead-silver
+    title: Lead and silver
+    state: medieval
+    citation_ids:
+      - cite-lewis-lead-mining-1967
+      - cite-bick-mid-wales
+      - cite-davies-age-of-conquest-2000
+    body: |
+      Lead was the main product of the Welsh orefields, and silver was often
+      recovered from argentiferous lead ore. The two metals were linked in
+      smelting and in the records, but the scale of medieval production is
+      difficult to reconstruct.
+
+      The Cardiganshire orefield is a regional frame, not a single mine. The
+      [Cardiganshire state](state:cardiganshire-lead) opens the history stop and
+      filters the register to lead and silver sites in the central Wales
+      district.
+  - id: cwmystwyth
+    title: Cwmystwyth
+    state: cwmystwyth-medieval
+    citation_ids:
+      - cite-coflein-cwmystwyth-115
+      - cite-hughes-cwmystwyth-1981
+      - cite-davies-age-of-conquest-2000
+    body: |
+      Cwmystwyth has one of the longest mining histories in Wales. Coflein
+      records that the site may have prehistoric and medieval origins, and that
+      it was worked in the Roman period and later by Cistercian monks from
+      Strata Florida Abbey.
+
+      The register pin is the later mine, worked from the nineteenth century.
+      The medieval evidence is documented at the place, not in the modern site
+      record. The [Cwmystwyth state](state:cwmystwyth-medieval) opens the pin
+      with that distinction in the prose.
+  - id: cistercians
+    title: The Cistercians
+    state: cwmystwyth-medieval
+    citation_ids:
+      - cite-coflein-cwmystwyth-115
+      - cite-hughes-cwmystwyth-1981
+      - cite-davies-age-of-conquest-2000
+    body: |
+      Strata Florida Abbey was one of the great Cistercian houses of Wales. The
+      Cistercians held estates and grazing rights across upland Cardiganshire,
+      and their interest in the Cwmystwyth area is recorded in the mining
+      literature.
+
+      That interest should not be turned into a corporate mining empire. The
+      evidence supports monastic involvement in a mining landscape, not a
+      complete account of every working. The guide keeps the claim at that
+      level.
+  - id: lordship
+    title: Lordship and mineral rights
+    state: lordship
+    citation_ids:
+      - cite-davies-age-of-conquest-2000
+      - cite-davies-history-wales-2007
+    body: |
+      Medieval Wales was not a single legal system. Native princes, marcher
+      lords and monastic houses held different rights over land and minerals,
+      and the records of those rights are uneven.
+
+      The Crown’s later claim to gold and silver mines grew out of this layered
+      world, but the medieval period should not be read backwards from the
+      Tudor Mines Royal. The [lordship state](state:lordship) opens the stop
+      without pretending to a precise legal map.
+  - id: towns-castles
+    title: Towns, castles and the mining landscape
+    state: medieval
+    citation_ids:
+      - cite-davies-age-of-conquest-2000
+      - cite-lewis-lead-mining-1967
+      - cite-davies-history-wales-2007
+    body: |
+      Castles and boroughs were part of the same world as the mines. They
+      provided markets, administration and a demand for metal, and they changed
+      the routes by which ore and lead moved.
+
+      The map’s district layer is interpretive. It groups sites into mining
+      districts, not medieval lordships. The guide uses it as a regional frame
+      and does not claim that a district boundary is a medieval boundary.
+  - id: reading
+    title: Reading the medieval map
+    state: medieval-record
+    citation_ids:
+      - cite-davies-age-of-conquest-2000
+      - cite-coflein-cwmystwyth-115
+      - cite-lewis-lead-mining-1967
+    body: |
+      The register is a mining and quarrying register, not a medieval account
+      roll. Most pins are later workings, and the medieval evidence is often
+      buried beneath them or preserved in documents rather than in surface
+      remains.
+
+      The geology is the BGS 1:625,000 regional map. It is not a site-scale
+      survey. No production estimate for medieval lead or silver is offered
+      here, because the sources used do not support one.
+
+      > The Cwmystwyth pin is a later mine. The medieval claim belongs to the
+      > place and its documented history, not to the modern site record.
+
+      Return to the [medieval overview](state:medieval) or continue to the
+      [early industrial guide](guide:early-industrial?section=overview).

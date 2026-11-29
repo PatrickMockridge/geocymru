@@ -1,0 +1,210 @@
+slug: victorian
+title: Victorian Wales
+subtitle: Coal, slate, gold and the railway age
+order: 7
+summary: >
+  The Victorian period was the high tide of Welsh mineral production. This
+  guide follows coal, slate, gold and lead, the railways and docks that carried
+  them, and the survey science that mapped the ground beneath.
+theme: transport-and-ports
+subject: Coal and slate
+region: Wales
+period: {start_year: 1837, end_year: 1901, display: "1837–1901"}
+review_status: draft
+citation_ids:
+  - cite-strahan-south-wales-coalfield-1899
+  - cite-hbci-vol3-church-1986
+  - cite-gwyn-welsh-slate-2015
+  - cite-hall-gold-merioneth-1988
+licence: CC-BY-4.0
+attribution: GeoCymru contributors
+start_state: victorian
+default_layers: [sites, bedrock, faults, hillshade]
+
+states:
+  victorian:
+    label: Victorian Wales
+    view: {z: 7.2, lat: 52.4, lon: -3.45}
+    filters:
+      commodities: [COAL, SLATE, AU, PB]
+    layers: [sites, bedrock, faults, hillshade, districts]
+  coal:
+    label: The South Wales coalfield
+    view: {z: 8.5, lat: 51.72, lon: -3.45}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield, pembrokeshire_anthracite, south_wales_limestone, unassigned]
+    layers: [sites, bedrock, heritage, hillshade, districts]
+  slate:
+    label: Penrhyn Quarry
+    view: {z: 12.5, lat: 53.17, lon: -4.06}
+    filters:
+      commodities: [SLATE]
+      districts: [slate_belt]
+    layers: [sites, bedrock, heritage, hillshade]
+    focus: {kind: site, id: wls:penrhyn-quarry-63d24f}
+  gold:
+    label: Clogau St David's
+    view: {z: 11.0, lat: 52.75, lon: -3.9}
+    filters:
+      commodities: [AU]
+      districts: [dolgellau_gold_belt]
+    layers: [sites, bedrock, heritage, hillshade]
+    focus: {kind: site, id: wls:clogau-0a01f8}
+  lead:
+    label: Cwmystwyth
+    view: {z: 11.0, lat: 52.417, lon: -3.75}
+    filters:
+      commodities: [PB, AG, ZN]
+      districts: [central_wales]
+    layers: [sites, bedrock, heritage, hillshade]
+    focus: {kind: site, id: wls:cwmystwyth-263cbe}
+  ports:
+    label: Cardiff, Barry and the coal ports
+    view: {z: 10.0, lat: 51.45, lon: -3.17}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield]
+    layers: [sites, heritage, wfd_rivers, hillshade]
+    focus: {kind: stop, id: transport-and-ports, stop: 3}
+  survey:
+    label: The Geological Survey
+    view: {z: 8.5, lat: 52.4, lon: -3.6}
+    layers: [bedrock, faults, hillshade]
+    focus: {kind: stop, id: science-and-survey, stop: 0}
+  victorian-record:
+    label: Reading the Victorian record
+    view: {z: 7.2, lat: 52.4, lon: -3.45}
+    filters:
+      commodities: [COAL, SLATE, AU, PB]
+    layers: [sites, bedrock, faults, hillshade, districts]
+
+sections:
+  - id: overview
+    title: The high tide
+    state: victorian
+    citation_ids:
+      - cite-hbci-vol3-church-1986
+      - cite-strahan-south-wales-coalfield-1899
+      - cite-gwyn-welsh-slate-2015
+    body: |
+      The Victorian period was the high tide of Welsh mineral production. Coal
+      from South Wales, slate from the north-west, gold from the Dolgellau belt
+      and lead from central Wales all reached national and international
+      markets.
+
+      The [Victorian state](state:victorian) filters the register to those four
+      commodities. It is a view of recorded sites, not a production census.
+  - id: coal
+    title: Coal
+    state: coal
+    citation_ids:
+      - cite-strahan-south-wales-coalfield-1899
+      - cite-strahan-coals-south-wales-1908
+      - cite-hbci-vol3-church-1986
+    body: |
+      The South Wales Coalfield was the largest and most densely worked coal
+      field in Wales. Steam coal and anthracite served different markets, and
+      the valleys became the routes into the seams.
+
+      The [coal state](state:coal) opens the coalfield view. The [Welsh Coal
+      guide](guide:welsh-coal?section=coalfield) follows the industry, its
+      communities and its disasters.
+  - id: slate
+    title: Slate
+    state: slate
+    citation_ids:
+      - cite-gwyn-welsh-slate-2015
+      - cite-coflein-penrhyn
+      - cite-richards-slate-quarrying-2007
+    body: |
+      The slate industry expanded massively in the nineteenth century. Penrhyn,
+      Dinorwic and the Blaenau Ffestiniog quarries employed thousands of men and
+      shaped whole communities.
+
+      The [Penrhyn state](state:slate) opens the quarry site record. The [Welsh
+      Slate guide](guide:welsh-slate?section=penrhyn-dinorwic) follows the
+      quarry landscapes and the communities they supported.
+  - id: gold-lead
+    title: Gold and lead
+    state: gold
+    citation_ids:
+      - cite-hall-gold-merioneth-1988
+      - cite-gcr-dolgellau
+      - cite-lewis-lead-mining-1967
+    body: |
+      The Dolgellau gold belt became a focus of speculative mining in the
+      nineteenth century. Clogau and Gwynfynydd were the best-known mines, and
+      their gold later acquired a royal association.
+
+      Lead and silver continued to be worked in central Wales. The [gold
+      state](state:gold) opens Clogau, and the [lead state](state:lead) opens
+      Cwmystwyth. The [Welsh Gold guide](guide:welsh-gold?section=dolgellau)
+      follows the gold belt in detail.
+  - id: railways-docks
+    title: Railways and docks
+    state: ports
+    citation_ids:
+      - cite-barrie-taff-vale-1950
+      - cite-chappell-port-cardiff-1939
+      - cite-hodge-barry-2018
+    body: |
+      Railways and docks were the infrastructure of the mineral economy. The
+      Taff Vale Railway carried coal from the valleys to Cardiff, and Barry
+      Docks were built to handle the export trade.
+
+      The [ports state](state:ports) opens the Cardiff, Barry and coal ports
+      history stop. The map does not reconstruct every railway line; it shows
+      the recorded sites and the watercourses of the ports.
+  - id: science-survey
+    title: Science and survey
+    state: survey
+    citation_ids:
+      - cite-wilson-down-to-earth-1985
+      - cite-geikie-textbook-geology-1882
+      - cite-murchison-silurian-1839
+    body: |
+      The Geological Survey mapped Wales in the nineteenth century. Its officers
+      studied the coal measures, the slate districts and the metal orefields,
+      and their memoirs remain a foundation for later work.
+
+      The [survey state](state:survey) opens the Geological Survey history stop
+      and shows the bedrock and fault layers. The guide does not claim that the
+      survey mapped every mineral deposit.
+  - id: labour
+    title: Labour and unrest
+    state: victorian-record
+    citation_ids:
+      - cite-hbci-vol3-church-1986
+      - cite-jones-quarrymen-1981
+      - cite-davies-cardiff-bute-1981
+    body: |
+      Victorian Wales was also a society of work and conflict. Quarrymen,
+      miners and ironworkers organised to defend wages and conditions, and
+      strikes and lockouts became part of the industrial landscape.
+
+      The [Victorian record state](state:victorian-record) returns to the
+      commodity view. The [Twentieth-Century
+      guide](guide:twentieth-century?section=overview) takes the story into the
+      next century.
+  - id: reading
+    title: Reading the Victorian map
+    state: victorian-record
+    citation_ids:
+      - cite-hbci-vol3-church-1986
+      - cite-strahan-south-wales-coalfield-1899
+      - cite-gwyn-welsh-slate-2015
+    body: |
+      The register is a mining and quarrying register, not a production census.
+      Many Victorian sites are recorded from a single source, and the map’s
+      confidence and source-count fields should be read before treating a pin as
+      a complete record.
+
+      The geology is the BGS 1:625,000 regional map. It is not a site-scale
+      survey. No coal, slate, gold or lead production estimate is offered here.
+
+      > The map shows recorded sites. It does not show every working, and it
+      > does not measure output.
+
+      Return to the [Victorian overview](state:victorian) or continue to the
+      [Twentieth-Century guide](guide:twentieth-century?section=overview).

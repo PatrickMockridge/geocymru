@@ -40,7 +40,9 @@ export function ThemeList({ themes, selectedTheme, onSelectTheme }: ThemeListPro
               >
                 <span>{theme.title}</span>
                 <small>
-                  {theme.documented_sites} documented · {theme.thematic_sites} thematic
+                  {theme.documented_sites + theme.thematic_sites === 0
+                    ? `${theme.stops} stops · curated narrative`
+                    : `${theme.documented_sites} documented · ${theme.thematic_sites} thematic`}
                 </small>
               </button>
             ))}

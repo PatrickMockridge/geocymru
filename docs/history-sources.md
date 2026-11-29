@@ -58,6 +58,14 @@ These works anchor more than one theme:
 - **Law Commission**, *Regulating Coal Tip Safety in Wales* (2022) and the
   **Welsh Government/Coal Authority** Mine Water Heat Opportunity Map (2024) —
   environmental legacy.
+- **Frances Lynch, Stephen Aldhouse-Green and Jeffrey L. Davies**,
+  *Prehistoric Wales* (Sutton, 2000) — Neolithic, Bronze Age and Iron Age
+  synthesis; period themes and prehistoric stops.
+- **Wendy Davies**, *Wales in the Early Middle Ages* (Leicester University
+  Press, 1982) — post-Roman kingdoms, Dinas Powys and the documentary gap.
+- **R. R. Davies**, *The Age of Conquest: Wales 1063–1415* (Oxford University
+  Press, 1987; 2000 paperback) — medieval lordship, Cistercian estates and the
+  medieval lead field.
 - **Legal core**: Case of Mines (1568); Royal Mines Acts 1688 and 1693;
   *Attorney-General v Morgan* (1891); Hansard 1889, 1891, 1901.
 - **RCAHMW/Coflein, Cadw and UNESCO** records; BGS mineral factsheets and
@@ -85,6 +93,10 @@ These works anchor more than one theme:
 | Environment and legacy | Law Commission 2022; Welsh Government mine-water heat 2024; BGS OR/10/14 |
 | Science and survey | Wilson 1985; Secord 1986; BGS 1:625k; NMRW |
 | Precious metals and the Crown | Legal core; Hansard 1889/1891/1901; BGS gold and silver; GCR 36 |
+| Neolithic Wales | Lynch, Aldhouse-Green & Davies 2000; Coflein Graig Lwyd |
+| Iron Age Wales | Lynch, Aldhouse-Green & Davies 2000; Coflein Tre'r Ceiri |
+| Post-Roman Wales | W. Davies 1982; Coflein Dinas Powys |
+| Medieval Wales | R. R. Davies 2000; Lewis 1967; Coflein Cwmystwyth |
 
 ## Corrections and softened claims
 
@@ -111,6 +123,13 @@ These works anchor more than one theme:
 - The environment theme keeps the mine-water-heat claim; critical-mineral
   recovery is not presented as a proven resource.
 - The Tower buyout chronology is marked as contemporary-news sourced.
+- “Celtic” is used as a cultural and linguistic label for the Iron Age, not as
+  a biological or political category; the guide prose says so.
+- The Cwmystwyth medieval claim rests on Coflein 115 and Hughes (1981), which
+  record Cistercian interest at the place. The register pin is the later mine,
+  and the guide keeps the two separate.
+- Post-Roman mining at Dolaucothi is presented as a documentary gap, not as
+  evidence of continuity or of cessation.
 
 ## Verification policy
 

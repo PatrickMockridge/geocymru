@@ -25,6 +25,7 @@ export function GuideMenu({ guides, selectedGuide, disabled = false }: GuideMenu
             className={`guide-menu-item ${selectedGuide === guide.slug ? 'active' : ''}`}
             href={`?guide=${guide.slug}`}
             data-control="topbar.guide"
+            data-guide-slug={guide.slug}
             aria-current={selectedGuide === guide.slug ? 'true' : undefined}
             onClick={(event) => {
               if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
