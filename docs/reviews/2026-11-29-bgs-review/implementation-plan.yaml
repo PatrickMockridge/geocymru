@@ -75,6 +75,8 @@ work_packages:
   - id: BGS-WP-03
     title: "Soil geochemical atlas pilot"
     phase: 1
+    status: pilot_completed
+    pilot_report: "docs/reviews/2026-11-29-bgs-review/pilots/soil-atlas.md"
     datasets: [BGS-SOILATLAS]
     depends_on: [BGS-WP-01]
     owner_decision_required: false
@@ -86,13 +88,13 @@ work_packages:
       - config/expected_counts.yaml
       - tests/test_soil.py
     method: >
-      Download the open 1 km ESRI grid; record the 50 published Topsoil layers
-      (the BGS text says 52 analysed), sample density and interpolation;
-      aggregate to 1 km cells; compare with stream sediment if available;
-      publish a pilot report. Do not create a production criterion unless it
-      adds independent signal.
+      Download the open 1 km ESRI grid; record the 52 downloadable element
+      grids (the WMS exposes 50 Topsoil layers), sample density and
+      interpolation; aggregate to 1 km cells; compare with stream sediment if
+      available; publish a pilot report. Do not create a production criterion
+      unless it adds independent signal.
     acceptance:
-      - "50 published Topsoil layers and the 1 km grid verified from the download, not memory."
+      - "52 element grids and the 1 km grid verified from the download, not memory."
       - "Pilot quantifies coverage and disagreement with stream sediment."
       - "No production criterion or published absolute concentration."
     stop_if: "The grid is not OGL on the download terms or cannot be reproduced."
@@ -238,6 +240,7 @@ work_packages:
   - id: BGS-WP-09
     title: "Validation, counts and documentation"
     phase: 1
+    status: validation_checks_completed
     datasets: [all]
     depends_on: [BGS-WP-01]
     owner_decision_required: false

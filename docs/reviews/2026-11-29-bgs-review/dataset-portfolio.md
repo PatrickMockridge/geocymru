@@ -57,9 +57,9 @@ that the 18 grids, not the survey points, are OGL. Then run a pilot.
 
 ### Soil atlas is the only open dataset, but it is second-best science
 
-The Advanced Soil Geochemical Atlas is 1 km, with 50 published Topsoil element
-layers (the BGS text says 52 analysed), interpolated from about 5,700 topsoil
-samples. BGS and UKSO both say OGL, so it is the only new candidate that is open
+The Advanced Soil Geochemical Atlas is 1 km, with 52 downloadable element grids
+interpolated from about 5,700 topsoil samples; the WMS exposes 50 Topsoil
+layers. BGS and UKSO both say OGL, so it is the only new candidate that is open
 on two independent sources. It is weaker than stream sediment for
 drainage-related mineralisation, has no gold, and must not be combined with
 stream sediment in one score. It is a pilot/comparison, not a headline

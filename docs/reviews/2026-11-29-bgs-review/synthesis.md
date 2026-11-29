@@ -38,7 +38,7 @@ causes: 5 S1, 13 S2, 5 S3**. All 23 merged findings pass
 | 50k vs 625k host | period 173/195 (88.7%); broad lithology 168/186 (90.3%) | T4, 197 valid sites |
 | Stream-sediment discrimination | polymetallic Pb 0.759 / Zn 0.673 / Cu 0.721 vs geology 0.456; Harlech As 0.883 vs 0.712 | T5, descriptive AUC |
 | Stream-sediment elements | 18, no Au/Ag/Mo/F | T5 |
-| Soil atlas | 1 km, 50 published Topsoil layers (BGS text says 52 analysed), no gold, ~5,700 samples | T5 |
+| Soil atlas | 1 km, 52 downloadable element grids (WMS exposes 50), no gold, ~5,700 samples | T5, WP-03 |
 | GeoIndex minerals layers | 46 mixed layers; one site returns four commodity rows | T6 |
 
 ## What the panel agrees on
@@ -73,8 +73,8 @@ causes: 5 S1, 13 S2, 5 S3**. All 23 merged findings pass
   interpolated; it needs a separate criterion id, grouped spatial validation and
   a written OGL confirmation.
 - **Soil atlas is the best licence.** BGS and UKSO both say OGL for the 1 km
-  grid. It is weaker, has no gold, and must not be combined with stream
-  sediment.
+  grid. The archive has 52 element grids; the WMS exposes 50 layers. It is
+  weaker, has no gold, and must not be combined with stream sediment.
 - **WMS display is technically feasible but not a drop-in layer.**
   `addRasterLayer` only builds local `{z}/{x}/{y}.png` tiles
   (`web/src/map/map.ts:257-278`); the declared `image` kind is never rendered;

@@ -44,7 +44,7 @@ changed; only the review harness and docs were added.
 | Candidate | What it could add | Verdict |
 |---|---|---|
 | Stream-sediment 500 m | Pb/Zn/Cu/As pathfinder discrimination; measured AUC 0.67–0.88 vs geology 0.456–0.71 | Confirm licence, then pilot |
-| Soil atlas 1 km | Secondary pathfinder/comparison; 50 published Topsoil layers (BGS text says 52 analysed), no gold | Pilot; do not combine with stream sediment |
+| Soil atlas 1 km | Secondary pathfinder/comparison; 52 downloadable element grids (WMS exposes 50), no gold | Pilot; do not combine with stream sediment |
 | BGS 50k | Host/lithology/fault refinement; 10% host disagreement with 625k | Costed licence decision; no integration |
 | HiRes1 | Magnetic/radiometric context in Halkyn/NE Wales only | Display only; no inference |
 | Anglesey HiRES | Parys Mountain context | Research; no endpoint/licence |

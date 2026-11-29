@@ -118,7 +118,9 @@ dispositions:
     status: pending_owner
   - id: BGS-SOILATLAS
     disposition: pilot
-    next: "Open licence; pilot as a comparison/secondary pathfinder, not combined with stream sediment."
+    next: "Open licence; pilot completed; do not integrate until a held-out test adds signal beyond Pb; never combine with stream sediment."
+    pilot_status: completed
+    pilot_report: "docs/reviews/2026-11-29-bgs-review/pilots/soil-atlas.md"
     status: pending_owner
   - id: BGS-G50K
     disposition: licence_required
@@ -181,8 +183,8 @@ public_claims:
     status: supported_with_caveat
     note: "BGS page says the 18 grids are OGL; data.gov says Licence Not set; written confirmation needed."
   - id: C-BGS-09
-    status: supported
-    note: "BGS and UKSO both say the 1 km soil grid is OGL."
+    status: supported_with_caveat
+    note: "BGS and UKSO both say the 1 km soil grid is OGL; the archive has 52 element grids, the WMS exposes 50."
   - id: C-BGS-10
     status: partly_supported
     note: "Per-layer attribution is in layers.json but not rendered; legal.ts is hardcoded."

@@ -7,7 +7,7 @@ All scripted tasks completed successfully. The answer key reproduced exactly.
 | D | T1 | success | 2,795 resolved / 2,778 published sites; 20,789 grid cells; 107 clusters; 1,265 structure rows; 2,160 associations; 707 reaches; 93/92 targets. |
 | D | T3 | success | 50k covers 100% of Wales; HiRes1 428 sites/1,710 cells; Anglesey 118/963 bbox; other GB services use the Wales bbox. |
 | D | T4 | success | 197 valid 1:50k point queries; period 173/195 (88.7%), broad lithology 168/186 (90.3%); 18 mismatches. |
-| D | T5 | success | Stream sediment: 18 downloadable 500 m grids; soil atlas: 50 published Topsoil layers (BGS text says 52 analysed), 1 km. |
+| D | T5 | success | Stream sediment: 18 downloadable 500 m grids; soil atlas: 52 downloadable 1 km grids (WMS exposes 50). |
 | D | T9 | success | 11 candidate assessments and 9 opportunities; dispositions written. |
 | E | T1 | success | All 8 `GetCapabilities` endpoints resolve; 7 say OGL, GeoIndex minerals is empty. |
 | E | T2 | success | 50k overview blank at 854 B, detail 31,252 B; HiRes1/radon/soil render; boreholes group layer `LayerNotDefined`. |

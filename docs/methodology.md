@@ -103,6 +103,29 @@ Each source is assigned a lane in `config/sources.yaml`:
 permitted source is missing attribution, or if counts drift without a deliberate
 update to `config/expected_counts.yaml`.
 
+### Dataset registry and licence precedence
+
+`config/datasets.yaml` records each reviewed external dataset, its licence
+verdict, what the licence permits (ingest, publication, display, derivation,
+caching), two dated evidence items and a disposition. It does not replace
+`config/sources.yaml`: a dataset becomes a source only when a work package
+starts using it.
+
+When BGS sources disagree, use this precedence:
+
+1. a specific BGS product or WMS page that names the product and the permitted
+   use;
+2. the service `GetCapabilities` `AccessConstraints` and `Fees`;
+3. data.gov.uk catalogue metadata.
+
+The specific product page controls only when it is specific and the owner has
+signed off; otherwise default to the most restrictive lane. The 2026-11-29
+review found data.gov.uk "Licence Not set" on the 1:625k, 50k, HiRes1, radon,
+stream-sediment and GeoIndex records while the BGS pages said OGL. BGS written
+confirmation is required before any new lane change. The 50k vector product
+remains `no_publication`; the 50k WMS is display-only and is not approved.
+
+
 ## Resources, underground model and surface expression
 
 Commodities are collected as evidence rows in `site_commodities`, not as a flat
@@ -300,6 +323,10 @@ area share or base-metal control, publishes no geological tract. See
 
 - The geology layer is 1:625,000; it is a regional overview, not a site-scale
   geological map.
+- The BGS/Rothamsted soil geochemical atlas is a pilot: 52 one-kilometre grids
+  interpolated from about 5,700 topsoil samples (effective resolution about
+  5 km), with no gold. It is not a production precious criterion and is never
+  combined with the stream-sediment grid in one score.
 - Wikidata contains duplicate and sometimes mislabelled items. The resolver
   keeps them separate rather than guessing.
 - Some source names are placeholders such as "Mine 102" or "no data in original
@@ -316,6 +343,10 @@ area share or base-metal control, publishes no geological tract. See
   and listed in `reports/out_of_bounds.csv`; they are not published.
 
 ## Adding a source
+
+The dataset registry in `config/datasets.yaml` is the first gate: record the
+licence verdict, the permitted ingest/publication/display/derive/cache flags,
+two dated evidence items and a disposition before adding a source.
 
 1. Add an entry to `config/sources.yaml` with a lane, licence, attribution and
    access URL.

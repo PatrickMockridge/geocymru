@@ -10,6 +10,7 @@ in `web/public/data/licences.json`.
 | Source | Licence | Lane | Publication |
 |---|---|---|---|
 | BGS Geology 1:625k | Open Government Licence 3.0 | open | Yes, with "Contains British Geological Survey materials © UKRI" |
+| BGS Advanced Soil Geochemical Atlas | Open Government Licence (archive text cites OGL v2; BGS/UKSO pages cite OGL) | open | Pilot only; not yet published |
 | DataMapWales / Natural Resources Wales layers | Open Government Licence 3.0 (verify per layer) | open | Yes, with NRW attribution |
 | Cadw designated historic assets | Open Government Licence 3.0 | open | Yes, with the Cadw attribution |
 | Wikidata | CC0 1.0 | open | Yes |
@@ -22,7 +23,8 @@ in `web/public/data/licences.json`.
 | Wikipedia | CC BY-SA 4.0 | derived_display | Short excerpt plus link only |
 | Disused Coal Tips in Wales | Restricted: personal viewing only | citation | **No** — link out to GOV.WALES |
 | Mindat | All rights reserved | citation | **No** — link out per site |
-| BGS 1:50k, full BritPits, BGS Mineral Resources | Commercial | no_publication | **No** |
+| BGS Geology 1:50k | WMS view OGL/free; vector product commercial; data.gov.uk says Licence Not set | no_publication | **No** — owner decision; WMS display not approved |
+| Full BritPits, BGS Mineral Resources | Commercial | no_publication | **No** |
 | BGS BritPits index | OGL 3.0 (index only) | derived_display | Index facts only; full fields unpublished |
 | Mining Remediation Authority | OGL 3.0 | open | Yes, with MRA attribution |
 | HM Land Registry INSPIRE | OGL 3.0 | open | Title extents only; no proprietor names |
@@ -38,6 +40,7 @@ in `web/public/data/licences.json`.
 ## Attribution strings
 
 - BGS: `Contains British Geological Survey materials © UKRI 2026`
+- BGS soil atlas: `Contains British Geological Survey materials © UKRI 2026; soil atlas © BGS/Rothamsted Research`
 - Natural Resources Wales: `Contains Natural Resources Wales data © Crown copyright and database right 2026`
 - Cadw: `Designated Historic Asset GIS Data, The Welsh Historic Environment Service (Cadw), 2026, licensed under the Open Government Licence`
 - RCAHMW: `Contains RCAHMW / Coflein data © Crown copyright and database right 2026`

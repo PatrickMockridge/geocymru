@@ -158,6 +158,25 @@ sources:
       GeoJSON. Supplied in British National Grid; reproject to WGS84.
     last_verified: 2026-11-28
 
+  bgs_soil_atlas:
+    name: BGS Advanced Soil Geochemical Atlas (England and Wales)
+    publisher: British Geological Survey / Rothamsted Research
+    lane: open
+    ingest_allowed: true
+    publication_allowed: true
+    required: false
+    capabilities: [soil_geochemistry_grid]
+    url: https://www.bgs.ac.uk/download/data-for-each-of-the-elements-in-the-advanced-geochemical-atlas-of-england-and-wales/?wpdmdl=48544
+    attribution: Contains British Geological Survey materials © UKRI; soil atlas © BGS/Rothamsted Research
+    licence: OGL-3.0
+    licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    notes: >
+      52 one-kilometre ASCII grids (515 x 640, EPSG:27700, nodata -1)
+      interpolated from 5,700 topsoil samples. The archive licence text cites
+      OGL v2; the BGS/UKSO pages cite OGL. Pilot only; no production precious
+      criterion until the pilot shows independent signal.
+    last_verified: 2026-11-29
+
   gcr:
     name: Geological Conservation Review Sites
     publisher: Natural Resources Wales / JNCC

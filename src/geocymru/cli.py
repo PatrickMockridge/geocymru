@@ -57,6 +57,14 @@ def geology(force: bool = False):
 
 
 @app.command()
+def soil_atlas(force: bool = False):
+    """Download and pilot the open 1 km soil geochemical atlas."""
+    from geocymru.normalize.soil_atlas import build_soil_atlas
+
+    console.print(build_soil_atlas(force=force))
+
+
+@app.command()
 def infer():
     """Build access, depth, mineral-system, surface and district inference."""
     from geocymru.infer.build import build_inference

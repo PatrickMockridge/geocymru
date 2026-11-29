@@ -370,14 +370,14 @@ datasets:
     sources: [track-d, track-e, track-f]
 
   - id: BGS-SOILATLAS
-    name: "Advanced soil geochemical atlas of England and Wales (1 km; 50 published Topsoil layers)"
+    name: "Advanced soil geochemical atlas of England and Wales (1 km; 52 downloadable element grids)"
     service_type: download_grid
     endpoint: "https://www.bgs.ac.uk/technologies/web-map-services-wms/advanced-soil-geochemical-atlas-wms/"
     coverage:
       extent: "England and Wales; 1 km interpolated grid"
       wales_sites_inside: 2781
       wales_cells_inside: 20789
-    resolution: "1 km grid from ~5,700 topsoil samples; 50 published Topsoil layers (BGS text says 52 analysed elements)"
+    resolution: "1 km grid from ~5,700 topsoil samples; 52 downloadable element grids (WMS exposes 50 Topsoil layers)"
     licence:
       determination: open
       service_metadata: "WMS says OGL"
@@ -401,7 +401,7 @@ datasets:
     licence_sensitive: false
     disposition: pilot
     caveats:
-      - "50 published Topsoil layers; the BGS text says 52 analysed; no gold."
+      - "52 downloadable element grids; the WMS exposes 50 Topsoil layers; no gold."
       - "Interpolated ~26 km2 per sample; effective resolution ~5 km."
       - "Never combine with stream sediment; choose one or validate independence."
     attribution: "Contains British Geological Survey materials (c) UKRI [year]; soil atlas (c) BGS/Rothamsted Research"

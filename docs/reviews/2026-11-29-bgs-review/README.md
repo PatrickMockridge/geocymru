@@ -97,6 +97,8 @@ absent, it says "not available in the public domain" or "licence-restricted".
 - `signoff.yaml` — owner decisions on every S1, licence verdict and integration
   disposition.
 - `licence/` — draft BGS confirmation request and the 50k decision note.
+- `pilots/soil-atlas.md` — WP-03 pilot result (open licence; no production
+  criterion).
 - `implementation-plan.md`/`.yaml` — the deliverable.
 - `evidence-index.json` — hashes of authored and generated evidence.
 

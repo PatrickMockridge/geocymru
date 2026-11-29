@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+from datetime import date
 
 import polars as pl
 import yaml
@@ -22,6 +23,37 @@ from geocymru.settings import (
 
 FORBIDDEN = ("coal_tips", "mindat", "bgs_premium")
 LAYER_KINDS = {"fill", "line", "vector", "image", "raster", "circle"}
+DATASET_LANES = {
+    "open",
+    "open_sharealike",
+    "derived_display",
+    "citation",
+    "per_item",
+    "no_publication",
+}
+DATASET_VERDICTS = {
+    "open",
+    "ogl_view_only",
+    "commercial",
+    "restricted_unclear",
+    "not_applicable",
+}
+DATASET_DISPOSITIONS = {
+    "integrate",
+    "pilot",
+    "licence_required",
+    "display_only",
+    "qa_only",
+    "research",
+    "reject",
+}
+DATASET_FLAGS = (
+    "ingest_allowed",
+    "publication_allowed",
+    "display_allowed",
+    "derive_allowed",
+    "cache_allowed",
+)
 
 
 def _expected() -> dict:
@@ -839,6 +871,59 @@ def check_licences() -> list[str]:
     return errors
 
 
+def check_attribution_totality() -> list[str]:
+    """Every layer must declare a licence and an attribution string."""
+    errors: list[str] = []
+    path = CONFIG_DIR / "layers.yaml"
+    try:
+        layers = yaml.safe_load(path.read_text(encoding="utf-8"))["layers"]
+    except (OSError, KeyError, TypeError, yaml.YAMLError) as exc:
+        return [f"layers.yaml unreadable: {exc}"]
+    for layer in layers:
+        layer_id = layer.get("id", "<unknown>")
+        if not layer.get("licence"):
+            errors.append(f"layers: {layer_id} missing licence")
+        if not layer.get("attribution"):
+            errors.append(f"layers: {layer_id} missing attribution")
+    published = WEB_DATA_DIR / "layers.json"
+    if published.exists():
+        payload = json.loads(published.read_text(encoding="utf-8"))
+        for layer in payload.get("layers", []):
+            layer_id = layer.get("id", "<unknown>")
+            if not layer.get("licence"):
+                errors.append(f"layers.json: {layer_id} missing licence")
+            if not layer.get("attribution"):
+                errors.append(f"layers.json: {layer_id} missing attribution")
+    return errors
+
+
+def check_precious_criteria() -> list[str]:
+    """Radon is not a mineral predictor and must never be a criterion."""
+    path = CONFIG_DIR / "precious" / "deposit_models.yaml"
+    if not path.exists():
+        return ["precious/deposit_models.yaml missing"]
+    try:
+        payload = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as exc:
+        return [f"precious/deposit_models.yaml unreadable: {exc}"]
+    models = payload.get("models", payload) if isinstance(payload, dict) else payload
+    if not isinstance(models, list):
+        return ["precious/deposit_models.yaml has no models list"]
+    errors: list[str] = []
+    for model in models:
+        if not isinstance(model, dict):
+            continue
+        criteria = model.get("criteria") or {}
+        if not isinstance(criteria, dict):
+            continue
+        for key in criteria:
+            if "radon" in str(key).lower():
+                errors.append(
+                    f"precious: model {model.get('id', '<unknown>')} uses a radon criterion"
+                )
+    return errors
+
+
 def check_layers() -> list[str]:
     """The layer contract is closed and matches the generated projection."""
     errors: list[str] = []
@@ -1224,13 +1309,116 @@ def check_terrain_products() -> list[str]:
     return errors[:50]
 
 
+def check_dataset_registry() -> list[str]:
+    """The external-dataset registry is complete and lane-consistent."""
+    path = CONFIG_DIR / "datasets.yaml"
+    if not path.exists():
+        return ["datasets.yaml missing"]
+    try:
+        payload = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as exc:
+        return [f"datasets.yaml unreadable: {exc}"]
+    datasets = payload.get("datasets") if isinstance(payload, dict) else None
+    if not isinstance(datasets, list) or not datasets:
+        return ["datasets.yaml has no datasets"]
+
+    try:
+        sources = yaml.safe_load(
+            (CONFIG_DIR / "sources.yaml").read_text(encoding="utf-8")
+        )["sources"]
+    except (OSError, KeyError, TypeError, yaml.YAMLError) as exc:
+        return [f"sources.yaml unreadable for dataset registry: {exc}"]
+
+    errors: list[str] = []
+    seen: set[str] = set()
+    for item in datasets:
+        if not isinstance(item, dict):
+            errors.append("datasets: entry is not an object")
+            continue
+        dataset_id = item.get("id")
+        if not dataset_id:
+            errors.append("datasets: entry missing id")
+            continue
+        if dataset_id in seen:
+            errors.append(f"datasets: duplicate id {dataset_id}")
+            continue
+        seen.add(dataset_id)
+
+        for field in ("name", "publisher", "attribution", "verified_at"):
+            value = item.get(field)
+            if not isinstance(value, str) or not value.strip():
+                errors.append(f"{dataset_id}: missing {field}")
+
+        lane = item.get("lane")
+        if lane not in DATASET_LANES:
+            errors.append(f"{dataset_id}: unknown lane {lane!r}")
+        verdict = item.get("licence_verdict")
+        if verdict not in DATASET_VERDICTS:
+            errors.append(f"{dataset_id}: unknown licence_verdict {verdict!r}")
+        disposition = item.get("disposition")
+        if disposition not in DATASET_DISPOSITIONS:
+            errors.append(f"{dataset_id}: unknown disposition {disposition!r}")
+
+        flags: dict[str, bool] = {}
+        for flag in DATASET_FLAGS:
+            value = item.get(flag)
+            if not isinstance(value, bool):
+                errors.append(f"{dataset_id}: {flag} must be boolean")
+                flags[flag] = False
+            else:
+                flags[flag] = value
+
+        if lane == "no_publication" and (
+            flags["ingest_allowed"] or flags["publication_allowed"]
+        ):
+            errors.append(
+                f"{dataset_id}: no_publication cannot be ingested or published"
+            )
+        if lane in {"citation", "no_publication"}:
+            for flag in ("publication_allowed", "derive_allowed", "cache_allowed"):
+                if flags[flag]:
+                    errors.append(f"{dataset_id}: {lane} cannot set {flag}")
+        if verdict == "open" and lane not in {"open", "derived_display"}:
+            errors.append(f"{dataset_id}: open verdict needs an open lane")
+        if verdict == "commercial" and lane != "no_publication":
+            errors.append(f"{dataset_id}: commercial verdict needs no_publication")
+        if verdict == "restricted_unclear" and lane == "open":
+            errors.append(f"{dataset_id}: restricted_unclear cannot be open")
+
+        source_id = item.get("source_id")
+        if source_id and source_id not in sources:
+            errors.append(f"{dataset_id}: unknown source_id {source_id}")
+
+        evidence = item.get("evidence")
+        if not isinstance(evidence, list) or len(evidence) < 2:
+            errors.append(f"{dataset_id}: needs at least two evidence items")
+        else:
+            for evidence_item in evidence:
+                if not isinstance(evidence_item, dict):
+                    errors.append(f"{dataset_id}: evidence item is not an object")
+                    continue
+                for field in ("source", "url", "accessed", "quote"):
+                    value = evidence_item.get(field)
+                    if not isinstance(value, str) or not value.strip():
+                        errors.append(f"{dataset_id}: evidence missing {field}")
+
+        try:
+            date.fromisoformat(str(item.get("verified_at")))
+        except ValueError:
+            errors.append(f"{dataset_id}: verified_at is not an ISO date")
+    return errors[:50]
+
+
 def run_all() -> list[str]:
     errors: list[str] = []
     errors.extend(check_counts())
     errors.extend(check_provenance())
     errors.extend(check_geometry())
     errors.extend(check_licences())
+    errors.extend(check_dataset_registry())
     errors.extend(check_layers())
+    errors.extend(check_attribution_totality())
+    errors.extend(check_precious_criteria())
     errors.extend(check_manifest())
     errors.extend(check_inference_coverage())
     errors.extend(check_basis())

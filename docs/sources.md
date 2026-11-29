@@ -16,6 +16,7 @@ recorded in `config/expected_counts.yaml`.
 | RCAHMW / Coflein | NMRW mining and quarrying features | 10,607 | OGL 3.0 | open |
 | Welsh Government | 1 m LiDAR DTM | 3.6 GB | OGL 3.0 | open |
 | British Geological Survey | Geology 1:625k bedrock | 52 (Wales) | OGL 3.0 | open |
+| British Geological Survey / Rothamsted Research | Advanced Soil Geochemical Atlas | 52 1 km grids; 20,637 Wales cells | OGL (archive text cites v2) | open |
 | British Geological Survey | Geology 1:625k superficial | 8 (Wales) | OGL 3.0 | open |
 | British Geological Survey | Mapped faults | 490 (Wales) | OGL 3.0 | open |
 | Natural Resources Wales / JNCC | GCR site boundaries | 474 | OGL 3.0 | open |
@@ -32,6 +33,8 @@ recorded in `config/expected_counts.yaml`.
   `https://datamap.gov.wales/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typename=<TYPE>&outputFormat=json`
 - BGS 625k feature service:
   `https://services3.arcgis.com/7bJVHfju2RXdGZa4/arcgis/rest/services/BGS_625k_geology/FeatureServer`
+- BGS soil atlas archive:
+  `https://www.bgs.ac.uk/download/data-for-each-of-the-elements-in-the-advanced-geochemical-atlas-of-england-and-wales/?wpdmdl=48544`
 - Wikidata SPARQL: `https://query.wikidata.org/sparql`
 - Wikidata products: `https://www.wikidata.org/w/api.php?action=wbgetentities` (P1056/P186, batches of 50)
 - NMRW heritage WFS: `https://datamap.gov.wales/geoserver/ows` with `CQL_FILTER` on `site_type`
@@ -46,10 +49,21 @@ recorded in `config/expected_counts.yaml`.
 |---|---|
 | Disused Coal Tips in Wales | Publisher restricts to personal viewing; no research or commercial use. Link out to GOV.WALES. |
 | Mindat | Terms forbid bulk extraction or copying into another product. Link out per site. |
-| BGS Geology 1:50k | Premium. |
+| BGS Geology 1:50k | Vector product is premium. The WMS view is free but is not approved for display or inference; see `docs/reviews/2026-11-29-bgs-review/`. |
 | BGS BritPits | Premium; the open index is WMS-only and does not expose attributes. |
 | BGS Mineral Resources 1:50k | Premium, about £0.14/km². |
 | Coal Authority vector mine entries | Vector data is priced; only raster WMS is free. |
+
+### BGS licence evidence
+
+The 2026-11-29 BGS dataset review found that data.gov.uk records for the 625k,
+50k, HiRes1, radon, stream-sediment and GeoIndex themes say "Licence Not set"
+and reproduce NERC's prior-permission clause, while the BGS product or WMS pages
+say Open Government Licence. `config/datasets.yaml` records the evidence and the
+precedence rule; `docs/methodology.md` states how conflicts are handled. No new
+BGS lane change should be made without written confirmation. The 50k vector
+product remains `no_publication`, and the 50k WMS view is not approved for
+display or inference.
 
 ## Tenure and corpus sources
 

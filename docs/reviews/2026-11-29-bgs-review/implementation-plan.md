@@ -45,15 +45,19 @@ or kept restrictive. **Stop if no written response.**
 
 ### BGS-WP-03 — Soil geochemical atlas pilot
 
-Download the open 1 km grid; record the 50 published Topsoil layers (the BGS
-text says 52 analysed), sample density and interpolation; aggregate to 1 km
+Download the open 1 km grid; record the 52 downloadable element grids (the WMS
+exposes 50 Topsoil layers), sample density and interpolation; aggregate to 1 km
 cells; compare with stream sediment if available. Pilot only; no production
 criterion unless it adds independent signal. Never combine with stream sediment
 in one score.
 
-**Acceptance:** 50 published layers and 1 km grid verified from the download;
+**Acceptance:** 52 element grids and the 1 km grid verified from the download;
 pilot quantifies coverage and disagreement; no published absolute
 concentration.
+
+**Status:** pilot complete. 52 grids parsed; 20,637 Wales cells; 2,778 sites
+sampled; Pb median 91.5 at metal sites vs 76.1 elsewhere, while Zn, Cu, As and
+Ag are flat or lower. Do not integrate. See `pilots/soil-atlas.md`.
 
 ### BGS-WP-05 — 50k licence decision and costing
 
@@ -75,6 +79,10 @@ denominators. Update `config/expected_counts.yaml` deliberately.
 
 **Acceptance:** `make check`, `make web-check`, `make ci`, `make docs` and
 `geocymru validate` pass; no unexplained count drift.
+
+**Status:** dataset-registry, licence-evidence, attribution-totality and
+radon-criterion checks added. Rendering attribution from `layers.json` remains
+WP-08.
 
 ## Phase 2 — pilot and display foundations
 
