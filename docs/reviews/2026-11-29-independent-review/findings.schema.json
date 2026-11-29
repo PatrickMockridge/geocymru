@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PatrickMockridge/geocymru/reviews/2026-11-29/findings.schema.json",
+  "title": "Independent review finding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "track",
+    "severity",
+    "category",
+    "title",
+    "evidence",
+    "observed",
+    "expected",
+    "impact",
+    "recommendation",
+    "effort",
+    "confidence",
+    "needs_human_signoff",
+    "status"
+  ],
+  "properties": {
+    "id": {"type": "string", "pattern": "^REV-[ABC]-[0-9]{3}$"},
+    "track": {"enum": ["A", "B", "C"]},
+    "severity": {"enum": ["S1", "S2", "S3", "S4"]},
+    "category": {
+      "enum": [
+        "pipeline_integrity",
+        "data_correctness",
+        "inference_value",
+        "doc_config_drift",
+        "information_display",
+        "interaction",
+        "accessibility",
+        "cartography",
+        "performance",
+        "licensing_attribution",
+        "agent_access"
+      ]
+    },
+    "title": {"type": "string", "minLength": 5, "maxLength": 120},
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "enum": ["file_line", "query", "screenshot", "dom", "task", "command", "measurement", "doc"]
+          },
+          "ref": {"type": "string"},
+          "command": {"type": "string"},
+          "query": {"type": "string"},
+          "result": {"type": "string"},
+          "task": {"type": "string"},
+          "quote": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "observed": {"type": "string", "minLength": 5},
+    "expected": {"type": "string", "minLength": 5},
+    "impact": {"type": "string", "minLength": 5},
+    "recommendation": {"type": "string", "minLength": 5},
+    "effort": {"enum": ["S", "M", "L"]},
+    "confidence": {"enum": ["high", "medium", "low"]},
+    "needs_human_signoff": {"type": "boolean"},
+    "human_signoff_reason": {"type": "string"},
+    "external_expert_recommended": {"type": "boolean"},
+    "related": {"type": "array", "items": {"type": "string"}},
+    "status": {"enum": ["proposed", "verified", "rejected", "merged"]},
+    "previously_audited": {"type": "boolean"},
+    "regression": {"type": "boolean"}
+  }
+}

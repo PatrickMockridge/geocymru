@@ -28,21 +28,19 @@ export function PreciousList({
     grouped.set(unit.parent_region, list);
   }
   return (
-    <section className="precious-list">
-      <div className="section-head">
-        <h2>Gold &amp; silver</h2>
-        <button
-          className="link-button"
-          onClick={onToggle}
-          aria-pressed={preciousMode}
-          data-control="sidebar.overlay"
-        >
-          {preciousMode ? 'Hide precious overlay' : 'Show precious overlay'}
-        </button>
-      </div>
+    <div className="precious-list">
+      <button
+        className="link-button"
+        onClick={onToggle}
+        aria-pressed={preciousMode}
+        data-control="sidebar.overlay"
+      >
+        {preciousMode ? 'Hide precious overlay' : 'Show precious overlay'}
+      </button>
       <p className="hint">
         Geological screening tracts and documented production units. Tracts are not resource
-        estimates; units carry the historical production record.
+        estimates; unit P50 values are modelled historical output with an 80% interval, not
+        reserves or resources.
       </p>
       <div className="precious-totals">
         <div>
@@ -52,7 +50,7 @@ export function PreciousList({
         </div>
       </div>
       {[...grouped.entries()].map(([regionId, units]) => (
-        <details key={regionId} className="precious-region" open={regionId === 'central-wales'}>
+        <details key={regionId} className="precious-region">
           <summary>{regions.get(regionId) ?? humanise(regionId)}</summary>
           <div className="precious-buttons">
             {units.map((unit) => (
@@ -74,6 +72,6 @@ export function PreciousList({
           </div>
         </details>
       ))}
-    </section>
+    </div>
   );
 }

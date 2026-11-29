@@ -3,11 +3,11 @@
 
 export const SITE_TYPES = [
   { id: 'mine_underground', label: 'Underground mine', colour: '#b45309' },
-  { id: 'workings', label: 'Workings', colour: '#92400e' },
+  { id: 'workings', label: 'Workings', colour: '#0f766e' },
   { id: 'quarry', label: 'Quarry', colour: '#475569' },
-  { id: 'opencast', label: 'Opencast', colour: '#7c2d12' },
+  { id: 'opencast', label: 'Opencast', colour: '#7e22ce' },
   { id: 'mineralisation', label: 'Mineralisation', colour: '#a16207' },
-  { id: 'unknown', label: 'Unknown', colour: '#9ca3af' },
+  { id: 'unknown', label: 'Unknown', colour: '#6b7280' },
 ];
 
 export const NO_COMMODITY = 'NONE';
@@ -45,6 +45,8 @@ export interface SiteFeature {
   site_type: string;
   status: string;
   commodities: string[];
+  commodities_observed?: string[];
+  commodities_inferred?: string[];
   aliases: string[];
   region: string;
   county: string;
@@ -58,11 +60,20 @@ export interface SiteFeature {
   lon: number;
 }
 
+function parseCommodities(value: unknown, separator: string): string[] {
+  if (Array.isArray(value)) return value as string[];
+  return String(value ?? '')
+    .split(separator)
+    .filter(Boolean);
+}
+
 export function normaliseFeature(properties: Record<string, unknown>, lon: number, lat: number): SiteFeature {
-  const rawCommodities = properties.commodities;
-  const commodities = Array.isArray(rawCommodities)
-    ? (rawCommodities as string[])
-    : String(rawCommodities ?? '').split(',').filter(Boolean);
+  const commodities = parseCommodities(
+    properties.commodities_stated ?? properties.commodities,
+    ',',
+  );
+  const commoditiesObserved = parseCommodities(properties.commodities_observed, ',');
+  const commoditiesInferred = parseCommodities(properties.commodities_inferred, ',');
   const rawAliases = properties.aliases;
   const aliases = Array.isArray(rawAliases)
     ? (rawAliases as string[])
@@ -73,6 +84,8 @@ export function normaliseFeature(properties: Record<string, unknown>, lon: numbe
     site_type: String(properties.site_type ?? 'unknown'),
     status: String(properties.status ?? 'unknown'),
     commodities,
+    commodities_observed: commoditiesObserved,
+    commodities_inferred: commoditiesInferred,
     aliases,
     region: String(properties.region ?? ''),
     county: String(properties.county ?? ''),

@@ -63,6 +63,7 @@ export const HISTORY_SITE_HIGHLIGHT = 'history-site-highlight';
 export const PRECIOUS_UNITS_SOURCE = 'precious-units';
 export const PRECIOUS_TRACTS_SOURCE = 'precious-tracts';
 export const PRECIOUS_SITES_SOURCE = 'precious-sites';
+export const PRECIOUS_TARGETS_SOURCE = 'precious-targets';
 const preciousBounds = new Map<string, [[number, number], [number, number]]>();
 export let preciousLayersReady: Promise<void> = Promise.resolve();
 
@@ -366,6 +367,12 @@ function addGeologyLayers(map: MlMap, config: LayerConfig, base: string): void {
             config.colour ?? '#3f3528',
           ] as unknown as ExpressionSpecification)
         : config.colour ?? '#3f3528';
+    const lineWidth =
+      config.id === 'alluvial_gold'
+        ? (['match', ['get', 'class'], 'high', 2.8, 'moderate', 2.0, 'low', 1.4, 1.8] as unknown as ExpressionSpecification)
+        : config.id === 'mine_structure'
+          ? 3.0
+          : (['interpolate', ['linear'], ['zoom'], 5, 0.6, 10, 1.6] as unknown as ExpressionSpecification);
     map.addLayer({
       id: `geo-${config.id}-line`,
       type: 'line',
@@ -374,9 +381,9 @@ function addGeologyLayers(map: MlMap, config: LayerConfig, base: string): void {
       layout: { visibility: visible },
       paint: {
         'line-color': lineColour,
-        'line-width': ['interpolate', ['linear'], ['zoom'], 5, 0.6, 10, 1.6],
+        'line-width': lineWidth,
         'line-dasharray': config.dash ?? [3, 2],
-        'line-opacity': config.opacity ?? 0.7,
+        'line-opacity': config.opacity ?? 0.85,
       },
     });
   } else if (config.kind === 'circle') {
@@ -512,11 +519,12 @@ function _boundsFromFeature(feature: { geometry?: { coordinates?: unknown }; pro
 }
 
 export async function addPreciousLayers(map: MlMap, base: string): Promise<void> {
-  const [units, tracts, sites] = await Promise.all([
+  const [units, tracts, sites, targets] = await Promise.all([
     fetch(`${base}data/precious/units.geojson`).then((r) => (r.ok ? r.json() : null)),
     fetch(`${base}data/precious/tracts.geojson`).then((r) => (r.ok ? r.json() : null)),
     fetch(`${base}data/precious/sites.geojson`).then((r) => (r.ok ? r.json() : null)),
-  ]).catch(() => [null, null, null]);
+    fetch(`${base}data/precious/targets.geojson`).then((r) => (r.ok ? r.json() : null)),
+  ]).catch(() => [null, null, null, null]);
   if (!units) return;
   for (const feature of units.features ?? []) {
     const id = String(feature.properties?.id ?? '');
@@ -530,6 +538,7 @@ export async function addPreciousLayers(map: MlMap, base: string): Promise<void>
   addSource(PRECIOUS_UNITS_SOURCE, units);
   if (tracts) addSource(PRECIOUS_TRACTS_SOURCE, tracts);
   if (sites) addSource(PRECIOUS_SITES_SOURCE, sites);
+  if (targets) addSource(PRECIOUS_TARGETS_SOURCE, targets);
 
   const hidden = { visibility: 'none' as const };
   map.addLayer(
@@ -626,6 +635,45 @@ export async function addPreciousLayers(map: MlMap, base: string): Promise<void>
         CIRCLE_LAYER,
       );
     }
+  }
+  if (targets) {
+    const targetColour: maplibregl.ExpressionSpecification = [
+      'match',
+      ['get', 'synthesis'],
+      'gold',
+      '#d97706',
+      'silver',
+      '#64748b',
+      '#9ca3af',
+    ];
+    map.addLayer(
+      {
+        id: 'precious-targets-fill',
+        type: 'fill',
+        source: PRECIOUS_TARGETS_SOURCE,
+        layout: hidden,
+        paint: {
+          'fill-color': targetColour,
+          'fill-opacity': 0.18,
+        },
+      },
+      CIRCLE_LAYER,
+    );
+    map.addLayer(
+      {
+        id: 'precious-targets-line',
+        type: 'line',
+        source: PRECIOUS_TARGETS_SOURCE,
+        layout: hidden,
+        paint: {
+          'line-color': targetColour,
+          'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1.2, 10, 2.4],
+          'line-dasharray': [3, 2],
+          'line-opacity': 0.9,
+        },
+      },
+      CIRCLE_LAYER,
+    );
   }
   if (sites) {
     map.addLayer({

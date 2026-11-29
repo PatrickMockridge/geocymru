@@ -20,6 +20,12 @@ export interface SiteStructure {
   strike_deg: number | null;
   linearity: number | null;
   fault_alignment: number | null;
+  cluster_confidence: number | null;
+  trend_confidence: number | null;
+  length_km: number | null;
+  width_km: number | null;
+  valley_share: number | null;
+  fault_distance_m: number | null;
   distance_to_axis_m: number | null;
   along_axis_km: number | null;
   probe_count: number;
@@ -29,6 +35,14 @@ export interface SiteStructure {
   associations: StructureAssociation[];
   basis: string;
   confidence: number | null;
+}
+
+export interface CommodityEvidence {
+  commodity: string;
+  evidence_class: string;
+  basis: string;
+  confidence: number | null;
+  model_ref: string;
 }
 
 export interface Inference {
@@ -41,8 +55,15 @@ export interface Inference {
   style_id: string;
   landform: string;
   surface_expression: string;
+  surface_confidence?: number | null;
+  surface_basis?: string;
   host_period: string;
   host_lithology: string;
+  host_process?: string;
+  host_environment?: string;
+  feature_period?: string;
+  feature_period_precision?: string;
+  heritage_evidence?: string;
   host_unit: string;
   host_code: string;
   host_distance_m: number | null;
@@ -53,9 +74,15 @@ export interface Inference {
   cover: boolean;
   cover_description: string;
   commodities_stated: string[];
+  commodities_observed: string[];
   commodities_inferred: string[];
+  commodities_all?: string[];
+  commodity_evidence?: CommodityEvidence[];
   elevation_m: number | null;
   slope_deg: number | null;
+  aspect_class?: string;
+  tpi_500m?: number | null;
+  relative_elev_1km?: number | null;
   confidence: number;
   basis: string;
   structure?: SiteStructure | null;

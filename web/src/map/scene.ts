@@ -17,6 +17,7 @@ import {
   CONFIG_LAYER_IDS,
   HISTORY_LAYER_IDS,
   PRECIOUS_SITE_LAYER_IDS,
+  PRECIOUS_TARGET_LAYER_IDS,
   PRECIOUS_TRACT_LAYER_IDS,
   PRECIOUS_UNIT_LAYER_IDS,
   familyOf,
@@ -91,7 +92,7 @@ export function siteColourExpression(mode: ColourMode): ExpressionSpecification 
     'match',
     ['get', property],
     ...Object.entries(palette).flat(),
-    '#9ca3af',
+    '#6b7280',
   ] as unknown as ExpressionSpecification;
 }
 
@@ -212,6 +213,15 @@ export function buildScene(state: UiState, config: readonly LayerConfig[]): Scen
   }
   for (const layerId of PRECIOUS_TRACT_LAYER_IDS) {
     put(layerId, { visible: preciousOn && !preciousUnit });
+  }
+  const synthesisOn = state.synthesis !== 'off';
+  for (const layerId of PRECIOUS_TARGET_LAYER_IDS) {
+    put(layerId, {
+      visible: synthesisOn,
+      filter: synthesisOn
+        ? (['==', ['get', 'synthesis'], state.synthesis] as unknown as FilterSpecification)
+        : null,
+    });
   }
 
   const { siteIds, districtId, unitId } = highlightSelection(state);

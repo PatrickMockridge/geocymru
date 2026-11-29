@@ -6,6 +6,7 @@ import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
   COMMODITY_UNIVERSE,
+  DEFAULT_FILTERS,
   NO_COMMODITY,
   SITE_TYPE_UNIVERSE,
   buildSiteFilter,
@@ -37,7 +38,15 @@ function evaluate(filterState: FilterState, site: FilterableSite): boolean {
       { zoom: 10 },
       {
         type: 1,
-        properties: { ...site, commodities_key: commodityKey(site.commodities) },
+        properties: {
+          ...site,
+          commodities_key: commodityKey(site.commodities),
+          district_id: site.district_id ?? 'unassigned',
+          source_ids: '|minescan|',
+          p_start: site.first_year ?? 0,
+          p_end: site.last_year ?? 9999,
+          confidence: site.confidence ?? 1,
+        },
       },
     ),
   );
@@ -64,7 +73,7 @@ describe('map filter and JavaScript predicate agree', () => {
     for (const types of typeSets) {
       for (const commodities of commoditySets) {
         for (const minSources of [1, 2, 3]) {
-          const filterState = { types, commodities, minSources };
+          const filterState = { ...DEFAULT_FILTERS, types, commodities, minSources };
           for (const site of fixtures) {
             expect(
               evaluate(filterState, site),
@@ -85,7 +94,7 @@ describe('map filter and JavaScript predicate agree', () => {
         fc.subarray(COMMODITY_UNIVERSE),
         fc.integer({ min: 1, max: 3 }),
         (types, commodities, minSources) => {
-          const filterState = { types, commodities, minSources };
+          const filterState = { ...DEFAULT_FILTERS, types, commodities, minSources };
           for (const site of fixtures) {
             expect(evaluate(filterState, site)).toBe(siteMatches(site, filterState));
           }

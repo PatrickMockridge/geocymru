@@ -15,6 +15,9 @@ import polars as pl
 from geocymru.precious.models import PreciousConfig, ProductionEntry
 
 OZ_PER_GRAM = 1 / 31.1034768
+INTERVAL_QUANTILES = (0.10, 0.50, 0.90)
+UNDERREPORTING_UPLIFT_MEDIAN = 0.08
+UNDERREPORTING_UPLIFT_SIGMA = 0.8
 
 PARENTS = {
     "au-harlech-dome": {
@@ -64,7 +67,9 @@ PRIOR_ONLY_UNITS = {
 
 
 def _quantiles(draw: np.ndarray) -> tuple[float, float, float]:
-    p10, p50, p90 = (float(value) for value in np.quantile(draw, [0.1, 0.5, 0.9]))
+    p10, p50, p90 = (
+        float(value) for value in np.quantile(draw, INTERVAL_QUANTILES)
+    )
     return p10, p50, p90
 
 
@@ -194,15 +199,19 @@ def build_estimates(
         elif aggregates:
             aggregate = aggregates[0]
             recorded = float(aggregate.ounces or total_site_anchor)
-            uplift = rng.lognormal(mean=math.log(0.08), sigma=0.8, size=draws)
+            uplift = rng.lognormal(
+                mean=math.log(UNDERREPORTING_UPLIFT_MEDIAN),
+                sigma=UNDERREPORTING_UPLIFT_SIGMA,
+                size=draws,
+            )
             total_draw = recorded * (1 + uplift)
             tier = "anchored"
             prior_only = False
             confidence = 0.7
             assumptions = {
                 "recorded_oz": recorded,
-                "underreporting_uplift_median": 0.08,
-                "underreporting_uplift_sigma": 0.8,
+                "underreporting_uplift_median": UNDERREPORTING_UPLIFT_MEDIAN,
+                "underreporting_uplift_sigma": UNDERREPORTING_UPLIFT_SIGMA,
                 "draws": draws,
                 "seed": config.assumptions.model.seed,
             }

@@ -1,0 +1,361 @@
+# Track A opportunity register - "what more can be inferred"
+# Priority in synthesis = value x evidence_strength x readiness / risk,
+# readiness: warehouse 5, normalise 4, declared_not_ingested 2, new_source/calibration 1.
+# Every item names a surface and an acceptance test; no "more AI" or "more data"
+# without one. No item adds a new source; items that would are marked out_of_scope.
+
+- id: OPP-A-01
+  signal: "NMRW feature period joined to sites"
+  data_location: "data/normalized/src_nmrw.parquet (period); src/geocymru/infer/heritage.py; data/normalized/site_features.parquet"
+  method: >-
+    Carry period and a period precision from each joined NMRW feature
+    (Post Medieval 8,466; 19th Century 336; Modern 734; Roman 16) into
+    site_features and a new site_period field. Present it as "Feature period
+    (NMRW)" - an activity period, not a working date - and never overwrite
+    first_year/last_year. Cap 0.75 because period is broad and a feature may
+    predate or postdate the working.
+  value: 4
+  evidence_strength: 4
+  data_readiness: warehouse
+  risk: 2
+  confidence_cap: "<=0.75"
+  disposition: now
+  surface: "Site panel period row + register period facet"
+  acceptance_test: >-
+    >=1,000 currently undated sites gain an NMRW period; the row is labelled
+    "feature period" with precision; a validator check keeps it out of
+    sites.first_year; a spot check against 20 Coflein records.
+  rationale: >-
+    10,202 of 10,607 NMRW records are dated and 1,381 joined feature rows carry
+    a period, yet 2,182 of 2,795 sites show no date. This is the cheapest
+    defensible dating gain in the warehouse.
+
+- id: OPP-A-02
+  signal: "NMRW evidence-class weighting in the heritage join and surface expression"
+  data_location: "data/normalized/src_nmrw.parquet (evidence); src/geocymru/infer/heritage.py:69-80; infer/surface.py"
+  method: >-
+    Weight feature confidence by evidence class: Earthwork > Other Structure /
+    Ruin > Documents > Cropmark/Buried, with Complex downweighted as now.
+    Feed the weighted feature set into surface_expression. Publish evidence
+    class on site_features so the weighting is auditable. Cap 0.85; do not
+    change the 150 m join radius.
+  value: 4
+  evidence_strength: 3
+  data_readiness: warehouse
+  risk: 3
+  confidence_cap: "<=0.85"
+  disposition: now
+  surface: "site_features.evidence_class; site panel heritage list; surface-expression confidence"
+  acceptance_test: >-
+    Documents-only rows within 25 m fall below earthwork rows; report the
+    before/after count of surface-expression class changes; no site's stated
+    commodity changes.
+  rationale: >-
+    The current confidence ignores evidence class (Documents-only 25 m = 0.85,
+    the same as Earthwork), contradicting layers.yaml. The data is already in
+    the warehouse and the fix is a weight table, not a new source.
+
+- id: OPP-A-03
+  signal: "Per-site nearest-fault strike and orientation"
+  data_location: "data/normalized/geology_faults.parquet (WKT lines, Fault_type); site_geology.fault_distance_m/fault_type"
+  method: >-
+    For each site, compute the strike (0-180) and length of the nearest mapped
+    1:625k fault, plus distance and fault type, and publish as
+    nearest_fault_strike_deg / nearest_fault_length_km. Present beside the
+    structural trend as "regional fault grain", not a site structure. Cap 0.6
+    because a 1:625k fault line has kilometre positional uncertainty and the
+    register point is not survey control.
+  value: 4
+  evidence_strength: 3
+  data_readiness: warehouse
+  risk: 3
+  confidence_cap: "<=0.60"
+  disposition: next
+  surface: "Site panel structural setting + trend popover context"
+  acceptance_test: >-
+    Strike is populated for the 2,776 host-bearing sites; the Anglesey cluster
+    (strike 80.6, fault alignment 0.90) returns a nearest fault consistent with
+    the E-W trend; the field is labelled "regional fault grain" and never used
+    as a vein orientation.
+  rationale: >-
+    Fault geometry is in the warehouse but only a distance and a two-value type
+    are stored. A geologist reading a trend wants the local fault grain; it is
+    derivable read-only from the existing WKT.
+
+- id: OPP-A-04
+  signal: "Per-site igneous proximity and Au/Ag affinity"
+  data_location: "data/normalized/geology_igneous.parquet (18 units, ag_affinity/au_affinity); precious_grid igneous_felsic_distance_m/volcanic_host_ag"
+  method: >-
+    Compute distance to the nearest igneous polygon and its composition
+    (felsic/mafic, volcanic/intrusive) for every site; flag Au/Ag affinity from
+    the curated unit table. Present as a host-context line with the igneous
+    unit and distance; use it as a support term in the site model only where
+    host_system_match is true. Cap 0.7.
+  value: 4
+  evidence_strength: 3
+  data_readiness: warehouse
+  risk: 3
+  confidence_cap: "<=0.70"
+  disposition: next
+  surface: "Site panel host context; precious screening support"
+  acceptance_test: >-
+    Every site within 2 km of an igneous polygon shows it; Parys Mountain
+    returns the Anglesey volcanic unit; no commodity is inferred from igneous
+    proximity alone.
+  rationale: >-
+    Igneous affinity is already used in the 1 km precious grid but is invisible
+    at site level, where a geologist evaluates VMS/epithermal setting. The
+    curated affinity table already exists.
+
+- id: OPP-A-05
+  signal: "BGS depositional PROCESS / ENVIRONMENT surfaced per site"
+  data_location: "data/normalized/site_geology.parquet (process, environment, 4,338 rows populated)"
+  method: >-
+    Display host process and environment with period/lithology, and use
+    environment (marine vs fluvial vs glacial) as a context term in mineral
+    style matching. This is a description, not an inference; cap the existing
+    host confidence, do not add a new number.
+  value: 3
+  evidence_strength: 4
+  data_readiness: warehouse
+  risk: 1
+  confidence_cap: "<=0.85"
+  disposition: now
+  surface: "Site panel host rock section; district profile host context"
+  acceptance_test: >-
+    The host row shows process and environment for >=95% of host-bearing sites;
+    no change to commodity or host confidence; field-utilisation gate no longer
+    reports the columns unused.
+  rationale: >-
+    Fully populated and completely unused. Low risk, immediate interpretive
+    value, and it makes the existing host model more legible.
+
+- id: OPP-A-06
+  signal: "Terrain tpi_500m, relative_elev_1km and aspect_class surfaced and used"
+  data_location: "data/normalized/site_terrain.parquet (2,774 rows populated); src/geocymru/infer/surface.py (uses tpi_100 only)"
+  method: >-
+    Add aspect class, TPI-500 and relative elevation to the surface-expression
+    inputs (e.g. distinguish a ridge shaft field from a plateau working) and to
+    the site panel. Cap the surface-expression confidence at 0.7 and keep depth
+    a class.
+  value: 3
+  evidence_strength: 3
+  data_readiness: warehouse
+  risk: 1
+  confidence_cap: "<=0.70"
+  disposition: now
+  surface: "Site panel surface expression; district surface mix"
+  acceptance_test: >-
+    The three fields render for >=95% of sites; report the before/after count of
+    surface-expression changes; no site's access/depth class changes without a
+    documented rule.
+  rationale: >-
+    Three published terrain metrics are dead weight. Aspect and relative
+    elevation are standard mining-terrain descriptors and already paid for.
+
+- id: OPP-A-07
+  signal: "Activity-date timeline and period filter"
+  data_location: "data/normalized/sites.parquet (first_year/last_year, 559 complete); OPP-A-01 NMRW period"
+  method: >-
+    Build a period facet from first_year/last_year plus NMRW feature period,
+    with a precision flag (decade/century/broad). Present a timeline scrubber
+    and a period filter; sites with only a feature period are shown as
+    "feature period", not as a working date. Cap 0.7.
+  value: 4
+  evidence_strength: 3
+  data_readiness: normalise
+  risk: 2
+  confidence_cap: "<=0.70"
+  disposition: next
+  surface: "Sidebar period facet; map time filter; site panel period row"
+  acceptance_test: >-
+    A period selection filters the register deterministically (URL state
+    round-trips); sites with only an NMRW period are visibly distinguished;
+    the existing first_year/last_year fields are unchanged.
+  rationale: >-
+    Only 559 sites have both dates, but NMRW period lifts coverage. A temporal
+    dimension is the obvious missing axis for a mining register, and no new
+    source is needed.
+
+- id: OPP-A-08
+  signal: "Secondary-commodity inference on partially stated sites"
+  data_location: "data/normalized/site_commodities.parquet; src/geocymru/infer/neighbours.py; config/precious/*"
+  method: >-
+    Allow the neighbour/district rule to add a second commodity to a site that
+    already has a stated one (e.g. Ag to a Pb-only Central Wales site), always
+    as a separate inferred row, never promoting it. Needs calibration: hold out
+    stated commodities, measure precision/recall by district, and cap at 0.55
+    with an explicit "secondary inference" label.
+  value: 5
+  evidence_strength: 3
+  data_readiness: calibration
+  risk: 4
+  confidence_cap: "<=0.55"
+  disposition: research
+  surface: "Site panel inferred chips (secondary), filter hint"
+  acceptance_test: >-
+    A held-out evaluation on the 2,386 stated rows reports precision and
+    recall by district; only districts above a documented threshold are
+    enabled; no inferred row enters sites.commodities.
+  rationale: >-
+    1,959 sites have a stated commodity and therefore receive no inference at
+    all, so a Pb-only site in a silver district never shows inferred Ag. This
+    is the largest untapped inference, but it needs calibration and a public
+    explanation, hence research rather than now.
+
+- id: OPP-A-09
+  signal: "Wire the existing gold/silver target synthesis tables to the dead pills"
+  data_location: "data/normalized/precious_gold_targets.parquet (93 rows); precious_silver_targets.parquet (92 rows)"
+  method: >-
+    Make setSynthesis select a target layer (93/92 rows with score, score_geology,
+    score_evidence, score_support, confidence, calibration_status, why, caveats)
+    and a summary panel. Show the synthesis decomposition and the
+    "uncalibrated_ranking" status; cap 0.85 and never call a target a resource.
+  value: 5
+  evidence_strength: 4
+  data_readiness: warehouse
+  risk: 2
+  confidence_cap: "<=0.85"
+  disposition: now
+  surface: "Map layer + sidebar synthesis panel; URL ?synthesis=gold|silver"
+  acceptance_test: >-
+    Clicking Gold produces a non-zero map diff and a target panel; every target
+    row shows its score decomposition and calibration_status; the control has a
+    contracts test that it changes the Scene.
+  rationale: >-
+    The tables are built, published in the data package and fully specified,
+    while the pills change only the URL. This is the single highest-value,
+    lowest-risk fix in the register and it closes REV-A-001.
+
+- id: OPP-A-10
+  signal: "Link the 5,342 unmatched NMRW mine/quarry records to the register"
+  data_location: "data/normalized/src_nmrw.parquet; site_features.parquet; sites.parquet"
+  method: >-
+    Resolve NMRW mine/quarry/coal/slate/colliery records >150 m from any site
+    by name + district + nearest-working rules, as heritage links or as
+    candidate sites (never merging OSM). Keep a match_method and confidence,
+    cap 0.8, and do not create a new site without a source row.
+  value: 5
+  evidence_strength: 4
+  data_readiness: normalise
+  risk: 4
+  confidence_cap: "<=0.80"
+  disposition: next
+  surface: "Heritage layer linkage; register completeness report"
+  acceptance_test: >-
+    Report the number of newly linked records and the number promoted to
+    candidate sites; every new site has a site_sources row; a manual check of
+    25 links per district; no duplicate sites.
+  rationale: >-
+    Half the NMRW mine/quarry records are not within 150 m of any register
+    site. Many are separate features of known sites, but the size of the gap
+    (5,342) is a completeness signal the README currently hides by claiming all
+    10,607 are joined.
+
+- id: OPP-A-11
+  signal: "Superficial-cover-aware host confidence and a concealed-host flag"
+  data_location: "data/normalized/site_geology.parquet role=cover (1,562 rows); site_inference.json cover/cover_description"
+  method: >-
+    Where cover is present (56% of sites; glacigenic diamicton 947), lower the
+    host confidence and add a "concealed host" flag; show the cover type in the
+    host section. Cap 0.8; keep the host unit but label it an interpretation
+    beneath cover.
+  value: 3
+  evidence_strength: 4
+  data_readiness: warehouse
+  risk: 2
+  confidence_cap: "<=0.80"
+  disposition: now
+  surface: "Site panel host rock; host-confidence badge"
+  acceptance_test: >-
+    Every covered site shows the cover type and a concealed-host flag; host
+    confidence for covered sites is lower than for exposed sites at the same
+    distance; no commodity changes.
+  rationale: >-
+    Over half the register sits under superficial cover, which is a first-order
+    uncertainty for any 1:625k host interpretation, yet it is a single clause
+    in a hint today.
+
+- id: OPP-A-12
+  signal: "Quarry exposure class surfaced per probe"
+  data_location: "data/normalized/quarry_exposure.parquet (4,224 quarries; 8 exposure classes)"
+  method: >-
+    Show the exposure class and weight for the probe behind a host fallback or
+    association (carbonate 109, felsic volcanic 84, mafic volcanic 56, felsic
+    intrusive 48, mafic intrusive 51). Use it to explain why a probe is a good
+    or poor analogue. Cap 0.8; no new commodity.
+  value: 3
+  evidence_strength: 3
+  data_readiness: warehouse
+  risk: 2
+  confidence_cap: "<=0.80"
+  disposition: later
+  surface: "Site panel host/association rows; probe popover"
+  acceptance_test: >-
+    Every probe-host site names its exposure class; the 5 host-fallback sites
+    and 527 association sites render it; no change to probe confidence.
+  rationale: >-
+    The exposure class is already used inside the rules but never shown, so a
+    reader cannot tell a volcanic-host quarry from a sedimentary one.
+
+- id: OPP-A-13
+  signal: "Alluvial calibration with at least five documented localities"
+  data_location: "config/precious/alluvial_localities.yaml (1 locality); public-domain/OGL alluvial gold literature"
+  method: >-
+    Add documented alluvial localities (not lode occurrences) with a licence
+    lane, snap to reaches, and compute capture/lift only when >=5 exist.
+    Until then keep calibration_status uncalibrated. This is calibration, not
+    a new inference.
+  value: 5
+  evidence_strength: 2
+  data_readiness: calibration
+  risk: 4
+  confidence_cap: "n/a (no numeric output until calibrated)"
+  disposition: research
+  surface: "Reach panel calibration row; precious validation.json"
+  acceptance_test: >-
+    Five or more documented localities with citations; a documented capture and
+    lift with a null model; the uncalibrated label removed only after the
+    threshold is met.
+  rationale: >-
+    The 707-reach layer is the app's most distinctive screening product and is
+    explicitly uncalibrated. No amount of model work fixes that; only
+    localities do. Defer, do not present as a defect.
+
+- id: OPP-A-14
+  signal: "3D lode/vein geometry from geophysics or geochemistry"
+  data_location: "not in the warehouse"
+  method: >-
+    A true 3D vein model would need gravity/magnetics/IP, drilling or
+    geochemistry and a mineral-system model. Not available in the public domain
+    at the required resolution.
+  value: 5
+  evidence_strength: 1
+  data_readiness: new_source
+  risk: 5
+  confidence_cap: "n/a"
+  disposition: out_of_scope
+  surface: "none until data exists"
+  acceptance_test: "n/a"
+  rationale: >-
+    Deferred rather than a defect: the current trend layer is correctly framed
+    as an alignment of workings. Do not let the app imply a vein model.
+
+- id: OPP-A-15
+  signal: "Site-scale host geology from BGS 1:50k or BritPits"
+  data_location: "config/sources.yaml bgs_premium (no_publication), britpits_index (derived_display)"
+  method: >-
+    A site-scale host polygon or quarry face would replace the 1:625k proxy,
+    but BGS 1:50k is licence-restricted and BritPits is derived-display only.
+    Not publishable under the current lanes.
+  value: 4
+  evidence_strength: 1
+  data_readiness: new_source
+  risk: 2
+  confidence_cap: "n/a"
+  disposition: out_of_scope
+  surface: "none under current licences"
+  acceptance_test: "n/a"
+  rationale: >-
+    Licence-restricted, not a missing feature. Keep the 1:625k proxy and its
+    caveat; revisit only if a publication lane is negotiated.

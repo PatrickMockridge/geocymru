@@ -38,6 +38,8 @@ export const MAP_LAYER_IDS = [
   'precious-tracts-brownfield-line',
   'precious-sites-circles',
   'precious-sites-symbol',
+  'precious-targets-fill',
+  'precious-targets-line',
   'history-focus-circles',
   'history-focus-labels',
   'history-site-highlight',
@@ -130,6 +132,8 @@ export const LAYER_KIND: Record<MapLayerId, FeatureKind | 'decorative'> = {
   'precious-tracts-geology-line': 'tract',
   'precious-tracts-brownfield-fill': 'tract',
   'precious-tracts-brownfield-line': 'tract',
+  'precious-targets-fill': 'precious-target',
+  'precious-targets-line': 'precious-target',
   'precious-sites-circles': 'precious-site',
   'precious-sites-symbol': 'precious-site',
   'history-focus-circles': 'history-stop',
@@ -161,6 +165,7 @@ export const CLICK_PRIORITY: readonly FeatureKind[] = [
   'district',
   'precious-unit',
   'tract',
+  'precious-target',
   'superficial',
   'bedrock',
 ];
@@ -225,6 +230,9 @@ export function recordKey(
     return `tract:${
       text(properties.tract_id ?? properties.model_id ?? properties.label) || fallback
     }`;
+  }
+  if (kind === 'precious-target') {
+    return `target:${text(properties.target_id ?? properties.label) || fallback}`;
   }
   if (kind === 'alluvial-reach') {
     const wbid = text(properties.wbid);
@@ -427,13 +435,36 @@ export const FEATURE_SPECS: { readonly [K in FeatureKind]: FeatureSpec & { kind:
       ),
     legend: { group: 'marks', label: 'Screening tract', shape: 'outline', colour: '#b45309' },
   },
+  'precious-target': {
+    kind: 'precious-target',
+    click: 'info',
+    layers: ['precious-targets-fill', 'precious-targets-line'],
+    cursor: 'help',
+    toPopover: (hit) =>
+      popover(
+        'precious-target',
+        hit,
+        text(hit.properties.label, 'Target synthesis'),
+        `${text(hit.properties.synthesis)} synthesis`,
+        [
+          { label: 'Score', value: text(hit.properties.score) },
+          { label: 'Geology', value: text(hit.properties.score_geology) },
+          { label: 'Evidence', value: text(hit.properties.score_evidence) },
+          { label: 'Support', value: text(hit.properties.score_support) },
+          { label: 'Calibration', value: text(hit.properties.calibration_status) },
+          { label: 'Rank', value: text(hit.properties.rank) },
+          { label: 'Caveat', value: text(hit.properties.caveats) },
+        ],
+      ),
+    legend: { group: 'marks', label: 'Target synthesis', shape: 'outline', colour: '#d97706' },
+  },
   'alluvial-reach': {
     kind: 'alluvial-reach',
     click: 'select',
     layers: ['geo-alluvial_gold-line', 'geo-alluvial_gold-hit'],
     cursor: 'pointer',
     toAction: (hit) => ({ type: 'openReach', wbid: text(hit.properties.wbid) }),
-    legend: { group: 'marks', label: 'Alluvial gold estimate', shape: 'line', colour: '#b8860b' },
+    legend: { group: 'marks', label: 'Alluvial gold estimate', shape: 'line', colour: '#7a5c00' },
   },
   'mine-trend': {
     kind: 'mine-trend',
@@ -445,7 +476,9 @@ export const FEATURE_SPECS: { readonly [K in FeatureKind]: FeatureSpec & { kind:
         'mine-trend',
         hit,
         text(hit.properties.name, 'Interpreted mine trend'),
-        `${text(hit.properties.n_sites, '?')} recorded metal sites`,
+        `${text(hit.properties.n_sites, '?')} sites · ${
+          text(hit.properties.n_anchors, '?')
+        } anchors`,
         [
           { label: 'Dominant commodity', value: text(hit.properties.dominant_commodity) },
           {
@@ -456,7 +489,15 @@ export const FEATURE_SPECS: { readonly [K in FeatureKind]: FeatureSpec & { kind:
           },
           { label: 'Linearity', value: text(hit.properties.linearity) },
           { label: 'Fault alignment', value: text(hit.properties.fault_alignment) },
-          { label: 'Confidence', value: text(hit.properties.confidence) },
+          { label: 'Cluster confidence', value: text(hit.properties.confidence) },
+          { label: 'Trend confidence', value: text(hit.properties.trend_confidence) },
+          { label: 'Length', value: text(hit.properties.length_km) },
+          { label: 'Width', value: text(hit.properties.width_km) },
+          { label: 'Valley share', value: text(hit.properties.valley_share) },
+          {
+            label: 'Caveat',
+            value: 'Alignment of recorded workings and mapped faults, not a vein or resource.',
+          },
           { label: 'Basis', value: text(hit.properties.basis) },
         ],
       ),

@@ -1,0 +1,181 @@
+reviewer: A
+track: "Mining and economic geology, inference value"
+review_sha: 74f07d5bbab3ec1ac2f1c993249f6f45ddaac2e6
+run_id: "2026-11-29"
+base_url: "http://127.0.0.1:4174/"
+viewport: 1440x757 (headless Chromium usable viewport; provided shots 1440x900)
+tasks:
+  - id: T1
+    result: failure_data
+    started_at: "2026-11-29T01:18:00Z"
+    duration_s: 900
+    viewport: 1440x757
+    url: "?site=wls%3Aparys-mountain-393517"
+    observed: >-
+      The structural setting for Parys Mountain shows cluster "Anglesey and Parys
+      Mountain CU cluster 1 · 11 sites", role anchor, trend E–W (81°), linearity
+      0.96, fault alignment 0.90 and convergence 0.46. The badge reads
+      "inferred 46%" — the site convergence score. The cluster confidence (0.70),
+      trend confidence (0.66), anchor count (9), trend length (3.64 km) and width
+      (0.80 km) are not shown; anchors appear only inside the machine basis
+      string. The trend line itself is barely visible at z10–11; its popover
+      shows n_sites but not n_anchors and omits the "not a mapped vein" caveat
+      that the site panel carries.
+    expected: >-
+      The line is an alignment of recorded workings against 1:625k faults, not
+      a mapped vein or resource; cluster name, anchor count, confidence and
+      limits are visible.
+    evidence:
+      - {type: screenshot, ref: "shots/04-structure-on.png"}
+      - {type: measurement, ref: "out/track-a/captures/t1-parys-site.png"}
+      - {type: file_line, ref: "web/src/components/DetailPanel.tsx:234-261"}
+      - {type: file_line, ref: "web/src/interaction/registry.ts:443-467"}
+      - {type: query, ref: "mine_clusters cl:anglesey:1; site_structure confidence==convergence 1265/1265"}
+    severity_candidate: S2
+    notes: >-
+      The normative meaning is present in the site-panel hint and layers.yaml;
+      the unitless scores and the missing anchor/trend confidence are the
+      failure. See REV-A-005.
+
+  - id: T2
+    result: success
+    started_at: "2026-11-29T01:34:00Z"
+    duration_s: 420
+    viewport: 1440x757
+    url: "?reach=GB111067051630"
+    observed: >-
+      Ffrauer reach: HIGH, 5.1 km, rank 113 geology, rank 603 evidence.
+      Scores: geology/terrain 67%, recorded evidence 1%, confidence 75%.
+      Component bars, model weights, gradient, nearest Au occurrence (18.6 km),
+      upstream area, calibration status and citations are shown.
+      Caveat text says screening estimate, not a resource, uncalibrated (one
+      documented locality), absence of a high class is not evidence of absence.
+      The class thresholds (0.62/0.48) and the rule that evidence never changes
+      the class are not in the panel; "Confidence 75%" is a data-completeness
+      heuristic, not a probability.
+    expected: >-
+      A relative screening score with documented thresholds; uncalibrated
+      because fewer than five documented localities; not a resource or panning
+      guide; absence is not evidence of absence.
+    evidence:
+      - {type: screenshot, ref: "shots/03-alluvial-on.png"}
+      - {type: measurement, ref: "out/track-a/captures/t2-panel.png"}
+      - {type: file_line, ref: "web/src/components/ReachPanel.tsx:92-152"}
+      - {type: doc, ref: "docs/precious-metals.md:104"}
+      - {type: query, ref: "precious/alluvial.json counts 707/186/377/144; confidence 0.75 for 664 of 707"}
+    severity_candidate: S3
+    notes: >-
+      Task is completable. The residual gaps are the class thresholds/geology-only
+      statement (REV-A-014) and the confidence semantics (REV-A-010).
+
+  - id: T3
+    result: failure_data
+    started_at: "2026-11-29T01:41:00Z"
+    duration_s: 600
+    viewport: 1440x757
+    url: "?unit=unit%3Arheidol-valley"
+    observed: >-
+      Rheidol Valley: parent record 2.57–3.06 Moz (P50 2.70 Moz), recorded floor
+      2.50 Moz, 20,000 draws; silver unit rows share 14%, 18% etc. with recorded
+      floors. The panel never names P10/P50/P90, never says 80%, never says
+      "not reserves or resources", and does not show estimate confidence
+      (0.70) or anchor count. The same unit file also contains sibling units'
+      estimates (Ystwyth 489 koz, Van 817 koz, Goginan 265 koz, Dylife 175 koz,
+      unallocated 565 koz), rendered as unlabelled "Silver" rows.
+    expected: >-
+      Modelled historical output with an 80% interval and a recorded floor; not
+      reserves/resources; prior-only or zero-anchor state disclosed.
+    evidence:
+      - {type: screenshot, ref: "shots/07-precious-unit.png"}
+      - {type: measurement, ref: "out/track-a/captures/great-orme-prior.png"}
+      - {type: measurement, ref: "out/track-a/captures/ne-wales.png"}
+      - {type: file_line, ref: "web/src/lib/precious.ts:219-225"}
+      - {type: file_line, ref: "web/src/components/PreciousPanel.tsx:202-211"}
+      - {type: query, ref: "web/public/data/precious/units/rheidol-valley.json contains 7 foreign estimates"}
+    severity_candidate: S1
+    notes: >-
+      Interval values are correct (80% quantiles, seed 20261128 in assumptions),
+      but the labels and caveat are missing. The sibling-estimate contamination
+      is the S1 (REV-A-003); the labelling gap is REV-A-013.
+
+  - id: T4
+    result: failure_data
+    started_at: "2026-11-29T01:52:00Z"
+    duration_s: 540
+    viewport: 1440x757
+    url: "?site=wls%3Aaber-rhuddnant-3e1bca"
+    observed: >-
+      Aber Rhuddnant displays "Silver / Lead" as active chips and "Silver ·
+      inferred / Lead · inferred" beneath them, although the site has no stated
+      commodity: sites.commodities = [] and both site_commodities rows are
+      inferred. The duplicate comes from search-index.json `c` mixing evidence
+      classes. Abbey Consols (stated AG/PB/ZN) shows no inferred chips. Query:
+      0 sites have both stated and inferred; 802 sites have inferred only.
+      Inferred chips carry no per-commodity basis or confidence.
+    expected: >-
+      Stated/observed are source facts; inferred is labelled and never promoted;
+      no site has both, and the reason is stated.
+    evidence:
+      - {type: screenshot, ref: "out/track-a/captures/t4-inferred.png"}
+      - {type: screenshot, ref: "out/track-a/captures/t4-stated.png"}
+      - {type: query, ref: "search-index c = AG,PB; site_commodities evidence_class=inferred; sites.commodities = []"}
+      - {type: file_line, ref: "src/geocymru/publish/publish.py:1762-1785"}
+      - {type: file_line, ref: "web/src/components/DetailPanel.tsx:101-104"}
+    severity_candidate: S1
+    notes: >-
+      The zero-overlap is intentional (inference only where no stated/observed
+      commodity exists), but the UI does not say so and promotes inferred rows
+      to stated on the URL/search route (REV-A-002, REV-A-006).
+
+  - id: T5
+    result: success
+    started_at: "2026-11-29T02:04:00Z"
+    duration_s: 360
+    viewport: 1440x757
+    url: "?site=wls%3Aadit-coast-w-of-torllwyn-588482"
+    observed: >-
+      Host rock (quarry exposure), inferred 75%: Cambrian, Metasedimentary Rock,
+      unit UC-MSDR, Low-Grade Meta-Siliciclastic. Hint says supplied by a quarry
+      in the same mapped bedrock unit, regional 1:625k, not site-scale. The
+      district-model mismatch warning is shown. The associations list names
+      Porthwen Brickworks: Silica Quarry at 214 m, same unit. The probe record
+      id (quarry:40737) appears only inside the collapsed "why" basis; the host
+      section itself shows no probe id.
+    expected: >-
+      Same mapped BGS unit; regional 1:625k outcrop proxy, not site-scale
+      geology; probe id and confidence visible.
+    evidence:
+      - {type: screenshot, ref: "shots/06-site-probe-host.png"}
+      - {type: measurement, ref: "out/track-a/captures/t5-panel.png"}
+      - {type: file_line, ref: "web/src/components/DetailPanel.tsx:188-231"}
+    severity_candidate: S3
+    notes: >-
+      The geological caveat is unusually good. The residual gap is provenance
+      presentation: the probe id/association id is in the basis string only,
+      and the probe name sits under Structural setting rather than Host rock.
+
+  - id: T8
+    result: failure_control
+    started_at: "2026-11-29T02:12:00Z"
+    duration_s: 300
+    viewport: 1440x757
+    url: "?z=8&lat=52.7&lon=-3.9 then click sidebar.synthesis-gold / sidebar.synthesis-silver"
+    observed: >-
+      Clicking Gold changes the URL to
+      ?z=8.00&lat=52.7000&lon=-3.9000&layers=sites%2Cbedrock%2Cfaults%2Chillshade&synthesis=gold
+      and sets the pill active. The map area is pixel-identical (0 differing
+      pixels of 646,050). Silver behaves the same. No layer, legend or panel
+      reads the synthesis state; the only consumers are reduce.ts and url.ts.
+    expected: >-
+      The control's label matches its effect; if the URL changes and the map
+      does not, that is a trust defect.
+    evidence:
+      - {type: measurement, ref: "out/track-a/captures/t8-before.png vs t8-after-gold.png; diff 0 px"}
+      - {type: screenshot, ref: "out/track-a/captures/t8-after-gold.png"}
+      - {type: file_line, ref: "web/src/interaction/reduce.ts:439-440"}
+      - {type: doc, ref: "audits/synthesis_consumers.csv:1-2"}
+      - {type: file_line, ref: "web/src/components/Sidebar.tsx:287-309"}
+    severity_candidate: S1
+    notes: >-
+      Deterministic: URL-only change with a zero map diff, plus a static call
+      graph showing no Scene consumer. See REV-A-001.

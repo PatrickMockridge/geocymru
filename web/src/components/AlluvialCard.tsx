@@ -12,9 +12,8 @@ interface AlluvialCardProps {
 
 export function AlluvialCard({ index, enabled, available, onToggle }: AlluvialCardProps) {
   return (
-    <section className="alluvial-card">
+    <div className="alluvial-card">
       <p className="eyebrow">Model estimate</p>
-      <h2>Alluvial gold</h2>
       <p className="lede">
         Direct alluvial gold deposit information is not available in the public domain. This
         layer estimates prospectivity from open geology, faults, LiDAR terrain, WFD catchments
@@ -58,6 +57,6 @@ export function AlluvialCard({ index, enabled, available, onToggle }: AlluvialCa
       {!available && (
         <p className="hint">The detail layer is not available in this build.</p>
       )}
-    </section>
+    </div>
   );
 }

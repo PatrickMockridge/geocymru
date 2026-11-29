@@ -3,7 +3,9 @@
 
 import {
   COMMODITY_UNIVERSE,
+  DISTRICT_UNIVERSE,
   LAYER_UNIVERSE,
+  SITE_SOURCE_UNIVERSE,
   SITE_TYPE_UNIVERSE,
   decodeSet,
   encodeSet,
@@ -28,6 +30,11 @@ export const DEFAULT_URL_MODEL: UrlModel = {
     types: [...SITE_TYPE_UNIVERSE],
     commodities: [...COMMODITY_UNIVERSE],
     minSources: 1,
+    districts: [...DISTRICT_UNIVERSE],
+    sources: [...SITE_SOURCE_UNIVERSE],
+    yearMin: 0,
+    yearMax: 9999,
+    minConfidence: 0,
   },
   layers: null,
   query: '',
@@ -124,6 +131,11 @@ export function parseUrl(search: string): UrlModel {
       types: decodeSet(params.get('types'), SITE_TYPE_UNIVERSE),
       commodities: decodeSet(params.get('commodities'), COMMODITY_UNIVERSE),
       minSources: Math.min(3, Math.max(1, Math.round(number(params.get('min'), 1)))),
+      districts: decodeSet(params.get('districts'), DISTRICT_UNIVERSE),
+      sources: decodeSet(params.get('sources'), SITE_SOURCE_UNIVERSE),
+      yearMin: Math.max(0, Math.round(number(params.get('year_min'), 0))),
+      yearMax: Math.min(9999, Math.round(number(params.get('year_max'), 9999))),
+      minConfidence: Math.min(1, Math.max(0, number(params.get('conf'), 0))),
     },
     layers: parseLayers(params.get('layers')),
     query: params.get('q') ?? '',
@@ -181,6 +193,15 @@ export function toSearchParams(model: UrlModel): string {
   if (types !== 'all') params.set('types', types);
   const commodities = encodeSet(model.filters.commodities, COMMODITY_UNIVERSE);
   if (commodities !== 'all') params.set('commodities', commodities);
+  const districts = encodeSet(model.filters.districts, DISTRICT_UNIVERSE);
+  if (districts !== 'all') params.set('districts', districts);
+  const sources = encodeSet(model.filters.sources, SITE_SOURCE_UNIVERSE);
+  if (sources !== 'all') params.set('sources', sources);
+  if (model.filters.yearMin > 0) params.set('year_min', String(model.filters.yearMin));
+  if (model.filters.yearMax < 9999) params.set('year_max', String(model.filters.yearMax));
+  if (model.filters.minConfidence > 0) {
+    params.set('conf', String(model.filters.minConfidence));
+  }
   const layers = encodeLayers(model.layers);
   if (layers !== null) params.set('layers', layers);
   if (model.filters.minSources > 1) params.set('min', String(model.filters.minSources));

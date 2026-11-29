@@ -45,6 +45,7 @@ export const FEATURE_KIND_LABELS: Record<FeatureKind, string> = {
   'history-stop': 'History stop',
   'alluvial-reach': 'Alluvial gold estimate',
   'mine-trend': 'Interpreted mine trend',
+  'precious-target': 'Target synthesis',
 };
 
 export function featureKindLabel(kind: FeatureKind): string {

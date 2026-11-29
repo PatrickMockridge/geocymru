@@ -21,6 +21,9 @@ export interface SearchEntryLike {
   readonly a: readonly string[];
   readonly t: string;
   readonly c: readonly string[];
+  readonly cs?: readonly string[];
+  readonly co?: readonly string[];
+  readonly ci?: readonly string[];
   readonly r: string;
   readonly y: number | null;
   readonly lat: number | null;
@@ -44,7 +47,9 @@ export function siteFromSearchEntry(
     name: entry.n,
     site_type: entry.t,
     status: entry.st ?? 'unknown',
-    commodities: [...entry.c],
+    commodities: [...(entry.cs ?? entry.c)],
+    commodities_observed: [...(entry.co ?? [])],
+    commodities_inferred: [...(entry.ci ?? [])],
     aliases: [...entry.a],
     region: entry.r,
     county: entry.county ?? '',

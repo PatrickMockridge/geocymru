@@ -1,0 +1,324 @@
+reviewer: C
+review_sha: 74f07d5bbab3ec1ac2f1c993249f6f45ddaac2e6
+run_id: '2026-11-29'
+app: http://127.0.0.1:4174/
+method: >
+  Read-only Chromium 157 driven over the DevTools protocol (headless, CDP),
+  plus static source reading inside the frozen snapshot. The shared app was
+  never written to. Timestamps and durations are approximate wall-clock values
+  for this review session, not instrumented task timings.
+tasks:
+  - id: T1
+    task: Find a published mine trend; report its strike, linearity, cluster and what the line means.
+    result: misinterpretation
+    started_at: '2026-11-29T00:56:00Z'
+    duration_s: 600
+    viewport: 1440x900
+    url: '?layers=mine_structure&z=13&lat=53.384069&lon=-4.358427'
+    observed: >
+      The layer is default-off and its checkbox is 2.8 screens down. At z8-10
+      the 73 trend lines are thin, dashed and faint (a structure-only render
+      changes only 1,333 pixels of an 1,102x842 map versus a no-layer render).
+      At z13 the Anglesey and Parys Mountain CU cluster 1 line is legible. Its
+      popover gives name, "11 recorded metal sites", dominant commodity CU,
+      strike 80.6 degrees, linearity 0.9629, fault alignment 0.8986, confidence
+      0.7 and the raw basis rule:structure.cluster;anchors=9;... . There is no
+      labelled anchor count, no length/width, no statement that the line is an
+      alignment of recorded workings against 1:625k faults and not a mapped
+      vein or resource, and linearity/alignment/confidence are unitless.
+    expected: >
+      A trend is readable as an alignment of recorded workings, with cluster,
+      anchor count, confidence and limits visible on the trend itself.
+    evidence:
+      - {type: screenshot, ref: 'out/track-c/evidence/screens/T1-trend-popover.png'}
+      - {type: screenshot, ref: 'out/track-c/evidence/screens/T1-structure-z13.png'}
+      - {type: screenshot, ref: 'out/track-c/evidence/screens/LV-structure.png'}
+      - {type: dom, ref: 'out/track-c/evidence/dom/T1-trend.json'}
+      - {type: measurement, ref: 'out/track-c/evidence/dom/console-net-structure.json', result: 'No failed requests; only a software-WebGL warning.'}
+    severity_candidate: S3
+    notes: >
+      A user who finds the line is likely to read it as a vein. The site panel
+      does carry the normative caveat; the map popover, where the trend is
+      actually discovered, does not. Related finding REV-C-009.
+
+  - id: T2
+    task: Enable alluvial gold; find a high-class reach; explain the class.
+    result: success
+    started_at: '2026-11-29T01:00:00Z'
+    duration_s: 420
+    viewport: 1440x900
+    url: '?layers=alluvial_gold,sites&z=9&lat=52.7&lon=-3.9 then ?reach=GB111067051630'
+    observed: >
+      The layer is default-off and is not in the Layers checklist; its only
+      toggle is the AlluvialCard at y=1,597 (1.8 screens down). With the URL
+      layer on, 707 reaches render as thin gold dashes with no on-map key. The
+      Ffrauer reach panel is excellent: "ALLUVIAL GOLD ESTIMATE - UNCALIBRATED",
+      class HIGH, length 5.1 km, rank 113 geology / 603 evidence, a prominent
+      "screening estimate, not a resource ... uncalibrated (one documented
+      alluvial locality). Absence of a high class is not evidence of absence"
+      caveat, component scores, calibration status and citations.
+    expected: >
+      A relative screening score with documented thresholds, uncalibrated
+      because fewer than five documented localities, never a resource or
+      panning guide, and absence is not evidence of absence.
+    evidence:
+      - {type: screenshot, ref: 'out/track-c/evidence/screens/T2-alluvial-card.png'}
+      - {type: screenshot, ref: 'out/track-c/evidence/screens/T2-reach.png'}
+      - {type: dom, ref: 'out/track-c/evidence/dom/T2-alluvial.json'}
+      - {type: dom, ref: 'out/track-c/evidence/dom/T2-reach.json'}
+      - {type: measurement, ref: 'out/track-c/evidence/cdp/colourmath.py', result: 'Class palette contrast and CVD measured; see REV-C-007.'}
+    severity_candidate: S4
+    notes: >
+      The reach panel meets the normative caveat better than any other panel.
+      The class cut-offs (high >=0.62, moderate >=0.48 geology score) are in
+      src/geocymru/precious/watercourses.py:414-417 but are not stated in the
+      panel. Discoverability and class contrast are the failures; see
+      REV-C-005, REV-C-006 and REV-C-007.
+
+  - id: T3
+    task: Open a silver estimate; interpret P10/P50/P90.
+    result: misinterpretation
+    started_at: '2026-11-29T01:04:00Z'
+    duration_s: 480
+    viewport: 1440x900
+    url: '?unit=unit%3Arheidol-valley'
+    observed: >
+      The Rheidol Valley panel leads with the Central Wales Orefield "Parent
+      record" P50 2.70 Moz and then six unlabelled "Silver" rows plus an
+      unallocated residual; every unit panel shows the same eight rows (checked
+      with Dylife). Rheidol's own P50 is 0.39 Moz (share 14%). The three numbers
+      2.57 / 2.70 / 3.06 Moz are not labelled as P10/P50/P90 or as an 80%
+      interval; the panel contains no "80%", "P10", "P50", "P90", "interval",
+      "confidence", "reserve" or "resource" text. "recorded floor: 2.50 Moz"
+      is present.
+    expected: >
+      Modelled historical output with an 80% interval and a recorded floor, not
+      reserves or resources, with the selected unit's own estimate identified
+      and prior-only/zero-anchor state disclosed.
+    evidence:
+      - {type: screenshot, ref: 'out/track-c/evidence/screens/T3-precious-top.png'}
+      - {type: screenshot, ref: 'out/track-c/evidence/screens/T3-precious-bottom.png'}
+      - {type: dom, ref: 'out/track-c/evidence/dom/T3-precious.json'}
+      - {type: dom, ref: 'out/track-c/evidence/dom/unit-siblings.json'}
+      - {type: query, query: 'web/public/data/precious/units/rheidol-valley.json', result: 'Rheidol p50 390564.54 oz (share 0.1445); parent p50 2702143.21 oz.'}
+    severity_candidate: S1
+    notes: >
+      Two defects combine: misattribution of the parent/sibling rows
+      (REV-C-003) and the missing interval/label framing (REV-C-004). The
+      recorded floor is correct and the "historical and modelled / not a
+      geological claim" note is present.
+
+  - id: T4
+    task: Compare a site with an inferred commodity and a site with a stated commodity; check whether any site has both.
+    result: misinterpretation
+    started_at: '2026-11-29T01:08:00Z'
+    duration_s: 300
+    viewport: 1440x900
+    url: '?site=wls%3Aaber-rhuddnant-3e1bca and ?site=wls%3Aabbey-consols-57047f'
+    observed: >
+      Aber Rhuddnant has inference commodities_stated=[] and
+      commodities_inferred=[AG,PB], yet the panel shows Silver and Lead as
+      solid active chips and then Silver . inferred and Lead . inferred. The
+      fallback at DetailPanel.tsx:101 uses site.commodities when
+      commodities_stated is empty; the search index has c=[AG,PB]. Abbey
+      Consols (stated AG/PB/ZN) shows only active chips, which is correct. The
+      answer key says no site has both stated and inferred; the UI manufactures
+      that appearance for Aber Rhuddnant. No per-commodity basis is shown.
+    expected: >
+      Stated/observed are source facts; inferred is labelled and never
+      promoted; in the current build no site has both.
+    evidence:
+      - {type: screenshot, ref: 'out/track-c/evidence/screens/T4-wls_aber-rhuddnant-3e1bca.png'}
+      - {type: screenshot, ref: 'out/track-c/evidence/screens/T4-wls_abbey-consols-57047f.png'}
+      - {type: dom, ref: 'out/track-c/evidence/dom/T4-commodities.json'}
+      - {type: query, query: 'web/public/data/site_inference.json', result: '0 sites with both commodities_stated and commodities_inferred.'}
+    severity_candidate: S1
+    notes: >
+      Related finding REV-C-002. The inferred chip tooltip does carry "Inferred,
+      not stated by a source", but the solid active chip is unqualified and
+      appears first.
+
+  - id: T5
+    task: Find a site whose host rock comes from a quarry probe; explain why.
+    result: success
+    started_at: '2026-11-29T01:10:00Z'
+    duration_s: 300
+    viewport: 1440x900
+    url: '?site=wls%3Aadit-coast-w-of-torllwyn-588482'
+    observed: >
+      The panel labels "HOST ROCK (QUARRY EXPOSURE)" with "INFERRED 75%",
+      "Cambrian - Metasedimentary Rock", Unit UC-MSDR, "Supplied by a quarry in
+      the same mapped bedrock unit; the site's own BGS point was missing or only
+      a nearest match. Regional 1:625k, not site-scale", and an amber note that
+      the 1:625k host does not match the district model, so the style is
+      district-level. Probe names appear in Structural setting; the exact probe
+      id (quarry:40737) is only inside the raw basis string behind the "why"
+      disclosure, not a labelled field.
+    expected: >
+      Same mapped BGS unit, regional 1:625k outcrop proxy, not site-scale
+      geology, with probe id and confidence visible.
+    evidence:
+      - {type: screenshot, ref: 'out/track-c/evidence/screens/T5-probe-top.png'}
+      - {type: screenshot, ref: 'out/track-c/evidence/screens/T5-probe-why.png'}
+      - {type: dom, ref: 'out/track-c/evidence/dom/T5-probe.json'}
+      - {type: dom, ref: 'out/track-c/evidence/dom/T5-probe-why.json'}
+    severity_candidate: S3
+    notes: >
+      Strong disclosure. Minor gap: the probe id is only in the raw basis
+      string. There is no way to find quarry-probe sites except by opening
+      sites one at a time (no host_source filter).
+
+  - id: T6
+    task: Filter to gold sites with 2+ sources; test district/period/source/confidence filters; test reset and empty set.
+    result: success
+    started_at: '2026-11-29T01:12:00Z'
+    duration_s: 360
+    viewport: 1440x900
+    url: '?commodities=AU&min=2'
+    observed: >
+      "Showing 71 of 2,778 sites" matches the answer key (gold 109, 2+ sources
+      71). Type, commodity and min-sources filters work and update the count;
+      "Reset filters - show all" returns to 2,778. District, period, source and
+      confidence filters do not exist. An empty set
+      (?types=quarry&commodities=AU&min=3) shows "Showing 0 of 2,778 sites" with
+      no explicit empty-state message on the map. The active gold/2+ filters
+      are not visible near the count; the controls are 3.6-3.9k px down.
+    expected: >
+      Existing commodity/type/source-count filters work; missing filters are
+      recorded; reset semantics are stated; the empty set is explained.
+    evidence:
+      - {type: screenshot, ref: 'out/track-c/evidence/screens/T6-gold-2src.png'}
+      - {type: screenshot, ref: 'out/track-c/evidence/screens/T6-empty-type.png'}
+      - {type: dom, ref: 'out/track-c/evidence/dom/T6-filters.json'}
+      - {type: file_line, ref: 'web/src/components/Sidebar.tsx:338'}
+    severity_candidate: S2
+    notes: >
+      Related findings REV-C-013 (filter state not summarised) and REV-C-014
+      (missing district/period/source/confidence filters). The empty state is
+      weak but the count says 0.
+
+  - id: T7
+    task: Compare two district profiles.
+    result: success
+    started_at: '2026-11-29T01:15:00Z'
+    duration_s: 240
+    viewport: 1440x900
+    url: '?district=central_wales and ?district=halkyn_minera'
+    observed: >
+      Central Wales (769 sites) and Halkyn-Minera (400 sites) profiles show
+      stated commodity counts (e.g. Lead 397 vs 204), separately labelled
+      inferred commodity counts (Lead 333 vs 142), access/depth/surface mixes,
+      elevation, dates, model name and citations. Confidence is shown as
+      "PROFILE 80%" and "MODEL 80%" with no statement that it is profile
+      strength rather than site probability. The "MEASURED PROFILE" heading
+      sits above both stated commodities and the inferred model sections.
+    expected: >
+      Site counts, stated vs inferred commodities, approximate curated basis;
+      district confidence is district-level, not site confidence.
+    evidence:
+      - {type: screenshot, ref: 'out/track-c/evidence/screens/T7-central_wales.png'}
+      - {type: screenshot, ref: 'out/track-c/evidence/screens/T7-halkyn_minera.png'}
+      - {type: dom, ref: 'out/track-c/evidence/dom/T7-districts.json'}
+      - {type: file_line, ref: 'web/src/components/DistrictPanel.tsx:98'}
+    severity_candidate: S3
+    notes: >
+      Stated and inferred counts are explicitly separated, which is the main
+      requirement. The profile-strength meaning of 80% is not surfaced; see
+      REV-C-018.
+
+  - id: T8
+    task: Click the Gold and Silver Target synthesis pills; observe URL and map.
+    result: failure_control
+    started_at: '2026-11-29T01:17:00Z'
+    duration_s: 180
+    viewport: 1440x900
+    url: '?synthesis=gold then ?synthesis=silver'
+    observed: >
+      Clicking Gold adds synthesis=gold to the URL and gives the pill an active
+      class. The screenshots before/Gold/Silver are pixel-identical (0 differing
+      pixels of 1,296,000); body text length is unchanged (4,342). There is no
+      synthesis consumer in web/src/map or web/src/lib; only url.ts:255 and
+      reduce.ts:466 reference it. The LAYER_UNIVERSE does contain gold_targets
+      and silver_targets, but no code wires them to the pills or the Scene.
+    expected: >
+      The control label must match the rendered effect; a URL-only change is a
+      trust defect.
+    evidence:
+      - {type: screenshot, ref: 'out/track-c/evidence/screens/T8-before.png'}
+      - {type: screenshot, ref: 'out/track-c/evidence/screens/T8-gold.png'}
+      - {type: screenshot, ref: 'out/track-c/evidence/screens/T8-silver.png'}
+      - {type: dom, ref: 'out/track-c/evidence/dom/T8-synthesis.json'}
+      - {type: file_line, ref: 'audits/synthesis_consumers.csv'}
+    severity_candidate: S1
+    notes: >
+      Dead control confirmed by pixel diff and static call graph. Related
+      finding REV-C-001.
+
+  - id: T9
+    task: Use MCP sql_query, precious_clusters and the download links.
+    result: failure_control
+    started_at: '2026-11-29T01:19:00Z'
+    duration_s: 300
+    viewport: 1440x900
+    url: 'http://127.0.0.1:4174/ + MCP server'
+    observed: >
+      sql_query("SELECT count(*) FROM sites") returns 2,795. precious_overview
+      returns 13 reporting units, 80 tracts, 20,789 grid cells and 19
+      estimates. precious_clusters() returns [] with the docstring
+      "Compatibility placeholder; sparsity clusters are not yet published",
+      although web/public/data/precious/clusters.geojson has 31 features.
+      The 18 documented download/document paths checked return the expected
+      content and bytes (sites.geojson/csv/parquet, sqlite, datapackage,
+      history graph, precious index/provinces/estimates, llms.txt, clusters,
+      district profiles, citations). An undocumented or mistyped /data path
+      (e.g. data/precious/clusters.csv, data/definitely-missing.csv) returns
+      HTTP 200 with the 795-byte SPA index.html and Content-Type text/html, not
+      404.
+    expected: >
+      Warehouse queries return evidence; placeholder tools and missing files
+      are contract defects; llms.txt paths resolve.
+    evidence:
+      - {type: dom, ref: 'out/track-c/evidence/dom/T9-mcp.json'}
+      - {type: dom, ref: 'out/track-c/evidence/dom/T9-downloads.json'}
+      - {type: query, query: 'GET http://127.0.0.1:4174/data/definitely-missing.csv', result: 'HTTP 200 text/html SPA index, 795 bytes'}
+      - {type: command, command: 'uv run python -c "from geocymru.mcp.server import precious_clusters; print(precious_clusters())"', result: '[]'}
+      - {type: doc, ref: 'web/public/data/llms.txt'}
+    severity_candidate: S2
+    notes: >
+      No documented download link is broken. Contract defects: precious_clusters
+      is a placeholder versus the published cluster files (REV-C-015), and
+      missing /data paths return a 200 SPA page instead of 404 (REV-C-019). The
+      UI also never surfaces the clusters.
+
+  - id: T10
+    task: Open a site with no returned sources on mobile 390x844; inspect empty/loading and focus.
+    result: failure_control
+    started_at: '2026-11-29T01:21:00Z'
+    duration_s: 420
+    viewport: 390x844
+    url: '?site=wls%3Aabbey-consols-a0f710'
+    observed: >
+      The published build has one source for this site, so the no-source state
+      is not reachable through the data; blocking site_sources.csv makes the
+      Source records section show "Loading source records..." indefinitely
+      (still after 6 s), because DetailPanel.tsx:360 uses the loading hint for
+      any empty list and has no loaded/error state. The panel is a 366x409
+      bottom sheet (scrollHeight 1,861). The MapLibre attribution control
+      (y682-766) paints over the panel (y403-812). The header is 58 px tall but
+      its buttons are 66 px (y=-5..62). After opening the panel, Tab reaches the
+      panel close and then the off-canvas sidebar's search and theme controls.
+    expected: >
+      "No source records", not perpetual "Loading..."; focus visible and the
+      panel usable on mobile.
+    evidence:
+      - {type: screenshot, ref: 'out/track-c/evidence/screens/T10-mobile-site.png'}
+      - {type: screenshot, ref: 'out/track-c/evidence/screens/T10-mobile-loading-blocked.png'}
+      - {type: dom, ref: 'out/track-c/evidence/dom/T10-mobile.json'}
+      - {type: dom, ref: 'out/track-c/evidence/dom/T10-loading.json'}
+      - {type: dom, ref: 'out/track-c/evidence/dom/overlap.json'}
+    severity_candidate: S4
+    notes: >
+      Focus outlines are visible (auto 1px or 2px amber) and the panel scrolls.
+      The failures are the perpetual loading state (REV-C-010), off-canvas tab
+      order (REV-C-011), attribution overlap (REV-C-012) and header overflow
+      (REV-C-016).

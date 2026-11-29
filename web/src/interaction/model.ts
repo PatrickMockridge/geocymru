@@ -71,6 +71,7 @@ export const FEATURE_KINDS = [
   'history-stop',
   'alluvial-reach',
   'mine-trend',
+  'precious-target',
 ] as const;
 
 export type FeatureKind = (typeof FEATURE_KINDS)[number];
@@ -242,6 +243,14 @@ export type Action =
   | { readonly type: 'allCommodities' }
   | { readonly type: 'noCommodities' }
   | { readonly type: 'setMinSources'; readonly value: number }
+  | { readonly type: 'toggleDistrict'; readonly value: string }
+  | { readonly type: 'allDistricts' }
+  | { readonly type: 'noDistricts' }
+  | { readonly type: 'toggleSource'; readonly value: string }
+  | { readonly type: 'allSources' }
+  | { readonly type: 'noSources' }
+  | { readonly type: 'setYearRange'; readonly min: number; readonly max: number }
+  | { readonly type: 'setMinConfidence'; readonly value: number }
   | { readonly type: 'resetFilters' }
   | { readonly type: 'setQuery'; readonly value: string }
   | { readonly type: 'setLayer'; readonly id: string; readonly value: boolean }

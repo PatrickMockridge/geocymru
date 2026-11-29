@@ -1,64 +1,8 @@
-# Published assumptions for the Bayesian production model. These are priors,
-# not measurements. Change them deliberately and record why.
+# Published assumptions for the reachable production model. Only keys read by
+# `precious/accounting.py` belong here; the 80% interval and the flat
+# under-reporting uplift are constants in that module and are described in
+# `docs/precious-metals.md`. Size-class, cluster-sparsity, Crown-bias and
+# prior-only adjustments are a research track, not part of this model.
 model:
   draws: 20000
   seed: 20261128
-  interval: [0.10, 0.90]
-  min_prior_mean: 0.05
-  max_prior_mean: 0.95
-
-candidates:
-  site_types: [mine_underground, workings, mineralisation]
-  exclude_commodities: [COAL, SLATE, STONE, SAND_GRAVEL, CALCITE]
-  pathfinder_commodities: [CU, PB, ZN, AS, BA]
-  max_distance_to_province_km: 0
-
-size_classes:
-  small:
-    max_recorded_features: 1
-    q_prior_mean: 0.35
-    pi_prior_mean: 0.30
-    pi_concentration: 8
-    output_sigma: 1.6
-  medium:
-    max_recorded_features: 3
-    q_prior_mean: 0.55
-    pi_prior_mean: 0.45
-    pi_concentration: 10
-    output_sigma: 1.4
-  large:
-    max_recorded_features: 99
-    q_prior_mean: 0.75
-    pi_prior_mean: 0.65
-    pi_concentration: 12
-    output_sigma: 1.2
-
-adjustments:
-  cluster_sparsity_weight: 0.35
-  crown_bias_weight: 0.20
-  prior_only_penalty: 0.25
-  size_bias:
-    small: 0.75
-    medium: 0.85
-    large: 0.95
-
-scenarios:
-  low_multiplier: 0.75
-  high_multiplier: 1.35
-
-reporting_bias_notes:
-  crown_and_incomplete_records: >
-    Crown gold/silver rights, incomplete mine records and aggregated returns;
-    the 1891 Hansard return is the strongest single indicator.
-  crown_silver_not_recorded: >
-    Silver was often not recorded separately from lead, and the Mineral
-    Statistics did not record silver at 3 oz/ton of ore or less.
-  copper_dominant_silver_unrecorded: >
-    Copper production is documented; silver was not recorded as a separate
-    product.
-  ancient_and_incomplete_records: >
-    Roman and later workings; no continuous production series.
-  silver_trace_only: >
-    Silver is present at trace levels only; no quantitative anchor.
-  incomplete_records: >
-    Fragmentary mine records; prior-only or wide intervals.

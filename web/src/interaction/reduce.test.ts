@@ -3,6 +3,7 @@
 
 import { describe, expect, it } from 'vitest';
 import type { SiteFeature } from '../lib/data';
+import { DEFAULT_FILTERS } from '../lib/filters';
 import type { Action, FeatureHit, PinChoice, ThemeExtent, UiState } from './model';
 import { INITIAL_STATE, reduce } from './reduce';
 
@@ -28,9 +29,9 @@ const site: SiteFeature = {
 const state: UiState = {
   ...INITIAL_STATE,
   filters: {
+    ...DEFAULT_FILTERS,
     types: ['mine_underground', 'workings', 'quarry', 'opencast', 'mineralisation', 'unknown'],
     commodities: ['PB'],
-    minSources: 1,
   },
   layers: {
     visibility: { sites: true, bedrock: true },

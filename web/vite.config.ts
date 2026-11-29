@@ -1,8 +1,31 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
+
+// The preview server's SPA fallback otherwise returns index.html with HTTP 200
+// for a missing /data/* file. A published data path must 404, not look like a
+// valid document.
+const dataNotFound: Plugin = {
+  name: 'data-not-found',
+  configurePreviewServer(server) {
+    server.middlewares.use((request, response, next) => {
+      const url = (request.url ?? '').split('?')[0];
+      if (!url.startsWith('/data/')) return next();
+      const file = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist', url);
+      if (!fs.existsSync(file)) {
+        response.statusCode = 404;
+        response.end('Not found');
+        return;
+      }
+      next();
+    });
+  },
+};
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), dataNotFound],
   base: process.env.VITE_BASE ?? '/',
   build: {
     outDir: 'dist',

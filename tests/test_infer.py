@@ -1,12 +1,65 @@
 # SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-from geocymru.infer.build import _apply_probe_hosts
-from geocymru.infer.heritage import _commodities, _feature_types
+import polars as pl
+
+from geocymru.infer.build import _apply_probe_hosts, _observed_display, _refresh_joins
+from geocymru.infer.heritage import (
+    _commodities,
+    _confidence,
+    _feature_types,
+    _period_precision,
+)
 from geocymru.infer.neighbours import NeighbourIndex
 from geocymru.infer.rules import access_type, depth_class
 from geocymru.infer.surface import landform, surface_expression
 from geocymru.normalize.vocabulary import parse_products
+
+
+def test_heritage_evidence_weighting_and_period_precision():
+    assert _confidence(25, "Earthwork") > _confidence(25, "Documents")
+    assert _confidence(25, "Documents") > _confidence(25, "Cropmark")
+    assert _period_precision("Post Medieval") == "period"
+    assert _period_precision("19th Century") == "century"
+    assert _period_precision("Post Medieval; 19th Century") == "broad"
+    assert _period_precision("") == "unknown"
+
+
+def test_observed_display_does_not_repeat_stated_codes():
+    observed = {"a": {"PB", "ZN"}, "b": {"AG"}, "c": {"CU"}}
+    stated = {"a": {"PB"}, "b": set(), "c": {"CU", "AG"}}
+
+    assert _observed_display(observed, stated) == {
+        "a": {"ZN"},
+        "b": {"AG"},
+        "c": set(),
+    }
+
+
+def test_refresh_joins_includes_heritage(monkeypatch):
+    calls = []
+    sites = pl.DataFrame({"site_id": ["wls:test"]})
+    monkeypatch.setattr(
+        "geocymru.infer.build.build_site_geology",
+        lambda value: calls.append(("geology", value)),
+    )
+    monkeypatch.setattr(
+        "geocymru.infer.build.build_districts",
+        lambda value: calls.append(("districts", value)),
+    )
+    monkeypatch.setattr(
+        "geocymru.infer.build.build_quarry_exposure",
+        lambda: calls.append(("quarry", None)),
+    )
+    monkeypatch.setattr(
+        "geocymru.infer.build.build_heritage",
+        lambda value: calls.append(("heritage", value)),
+    )
+
+    _refresh_joins(sites)
+
+    assert [name for name, _ in calls] == ["geology", "districts", "quarry", "heritage"]
+    assert calls[0][1] is sites and calls[1][1] is sites and calls[3][1] is sites
 
 
 def _index(candidates):

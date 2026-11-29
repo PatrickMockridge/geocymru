@@ -1,5 +1,6 @@
-# Interpretive gold and silver provinces. Geometry is the existing approximate
-# district polygon, clipped to Wales. Provinces are screening areas, not
+# Production-entry and surface-indicator mapping for the reachable accounting
+# model. The withdrawn v1 province geometry/fairway/cluster builder is retired:
+# this file is not a published province map. Provinces are screening areas, not
 # statutory or site-scale boundaries.
 #
 # `accounting_unit` prevents double counting where map provinces overlap:

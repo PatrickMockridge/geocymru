@@ -68,6 +68,25 @@ describe('siteMatches', () => {
     expect(siteMatches(coal, filters({ commodities: ['CO'] }))).toBe(false);
   });
 
+  it('applies district, source, year and confidence gates', () => {
+    const dated: FilterableSite = {
+      ...gold,
+      district_id: 'central_wales',
+      source_ids: ['minescan'],
+      first_year: 1850,
+      last_year: 1900,
+      confidence: 0.8,
+    };
+    expect(siteMatches(dated, filters({ districts: ['central_wales'] }))).toBe(true);
+    expect(siteMatches(dated, filters({ districts: ['anglesey'] }))).toBe(false);
+    expect(siteMatches(dated, filters({ sources: ['minescan'] }))).toBe(true);
+    expect(siteMatches(dated, filters({ sources: ['wikidata'] }))).toBe(false);
+    expect(siteMatches(dated, filters({ yearMin: 1800, yearMax: 1900 }))).toBe(true);
+    expect(siteMatches(dated, filters({ yearMin: 1901 }))).toBe(false);
+    expect(siteMatches(dated, filters({ minConfidence: 0.7 }))).toBe(true);
+    expect(siteMatches(dated, filters({ minConfidence: 0.9 }))).toBe(false);
+  });
+
   it('selects unresolved sites only with NONE', () => {
     expect(siteMatches(unresolved, filters({ commodities: [NO_COMMODITY] }))).toBe(true);
     expect(siteMatches(gold, filters({ commodities: [NO_COMMODITY] }))).toBe(false);

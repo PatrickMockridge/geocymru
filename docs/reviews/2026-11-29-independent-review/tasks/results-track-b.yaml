@@ -1,0 +1,182 @@
+reviewer: B
+review_sha: 74f07d5bbab3ec1ac2f1c993249f6f45ddaac2e6
+run_id: "2026-11-29"
+environment:
+  app: "http://127.0.0.1:4174/"
+  viewport: 1440x900
+  browser: "Chromium 157.0.8103.50 (Playwright), headless"
+  note: "started_at values are capture-window timestamps, not per-step stopwatch records."
+tasks:
+  - id: T1
+    result: success
+    started_at: "2026-11-29T01:00:00Z"
+    duration_s: 420
+    viewport: 1440x900
+    url: "?layers=mine_structure,sites&z=13&lat=53.384073&lon=-4.358429"
+    observed: >-
+      The dashed trend line renders. Clicking it opens a popover titled
+      "Anglesey and Parys Mountain CU cluster 1" with "11 recorded metal sites",
+      dominant commodity CU, strike 80.6 deg, linearity 0.9629, fault alignment
+      0.8986, confidence 0.7 and basis
+      "rule:structure.cluster;anchors=9;linearity=0.9629;fault_alignment=0.8986;trend=80.6".
+      The anchor count is only inside the raw basis string, and the popover itself
+      does not repeat the "alignment of recorded workings, not a vein/resource"
+      caveat; that caveat is in the site panel and layer title.
+    expected: >-
+      Trend is visible as an alignment of recorded workings against 1:625k
+      faults, with cluster, anchor count, confidence and limits disclosed.
+    evidence:
+      - {type: screenshot, ref: "out/b/t1-popover3.png"}
+      - {type: screenshot, ref: "shots/04-structure-on.png"}
+      - {type: query, ref: "tasks/answer-key.yaml#T1", result: "strike 80.6; linearity 0.9629; n_anchors 9; n_sites 11; confidence 0.7; trend_confidence 0.66"}
+      - {type: file_line, ref: "web/src/interaction/registry.ts:438-466", quote: "mine-trend popover rows: dominant commodity, strike, linearity, fault alignment, confidence, basis"}
+    severity_candidate: S3
+    notes: >-
+      Good: the trend is a first-class clickable feature with quantitative
+      evidence. Minor gap: no labelled anchor-count row and the limit sentence is
+      off-popover. Not raised as a separate finding because the normative caveat
+      is present in the site panel and the layer is named "Interpreted mine trends".
+
+  - id: T2
+    result: success
+    started_at: "2026-11-29T01:01:00Z"
+    duration_s: 240
+    viewport: 1440x900
+    url: "?reach=GB111067051630&layers=alluvial_gold,sites&z=12&lat=52.974&lon=-3.435"
+    observed: >-
+      The reach panel says "ALLUVIAL GOLD ESTIMATE . UNCALIBRATED", class HIGH,
+      5.1 km, rank 113 geology / rank 603 evidence, and shows geology/evidence/
+      confidence scores plus the drivers. The caveat says the score is a
+      screening estimate, not a resource, inferred from open data and
+      uncalibrated (one documented alluvial locality), that absence of a high
+      class is not evidence of absence, and that access needs permission and
+      protected-site rules. The sidebar card repeats the one-locality caveat.
+    expected: >-
+      A relative screening score with documented thresholds, uncalibrated status,
+      not a resource or panning guide, absence not evidence of absence.
+    evidence:
+      - {type: screenshot, ref: "out/b/t2-reach.png"}
+      - {type: screenshot, ref: "shots/03-alluvial-on.png"}
+      - {type: task, ref: "out/b/t2-reach.txt", quote: "Alluvial gold estimate / uncalibrated / HIGH / A screening estimate, not a resource ... uncalibrated (one documented alluvial locality)"}
+      - {type: query, ref: "web/public/data/precious/alluvial.json", result: "counts: reaches 707, high 186, moderate 377, low 144; calibration_status uncalibrated_insufficient_validation"}
+    severity_candidate: none
+    notes: "Layer is default-off (config/layers.yaml:181), but the sidebar card and ?reach= deep link make it reachable; not treated as a defect."
+
+  - id: T3
+    result: failure_data
+    started_at: "2026-11-29T01:01:30Z"
+    duration_s: 260
+    viewport: 1440x900
+    url: "?unit=unit%3Arheidol-valley"
+    observed: >-
+      The panel shows the parent and child estimates with three numbers per bar,
+      a recorded floor, allocation share, 20,000 draws and a RECORDED ANCHORS
+      list (Cwmerfin, Bronfloyd, Brynyrafr, Bwlch Consols). It never says the
+      range is an 80% interval or labels the numbers P10/P50/P90; the published
+      precious/index.json also drops p10_oz. The unallocated residual is badged
+      "ANCHORED PRIOR ONLY" while showing a 522 koz recorded floor.
+    expected: >-
+      P10-P90 as an 80% interval, recorded output as a floor, prior-only or
+      zero-anchor state disclosed, anchors visible.
+    evidence:
+      - {type: screenshot, ref: "shots/07-precious-unit.png"}
+      - {type: task, ref: "out/b/t3-unit.txt", quote: "2.57 Moz - 3.06 Moz . 20,000 draws / recorded floor: 2.50 Moz / ANCHORED PRIOR ONLY"}
+      - {type: file_line, ref: "web/src/lib/precious.ts:219-225", quote: "formatInterval returns p10 - p90 with no 80% or quantile label"}
+      - {type: query, ref: "tasks/answer-key.yaml#T3", result: "p10 371642.37; p50 390564.54; p90 442839.79; recorded 361347.0; n_draws 20000; prior_only false"}
+    severity_candidate: S3
+    notes: "Anchors and recorded floor are disclosed; the missing 80% label and the prior_only mislabel are findings REV-B-011 and REV-B-005."
+
+  - id: T4
+    result: failure_data
+    started_at: "2026-11-29T01:01:45Z"
+    duration_s: 300
+    viewport: 1440x900
+    url: "?site=wls%3Aaber-rhuddnant-3e1bca and ?site=wls%3Aabbey-consols-57047f and ?site=wls%3Ablaen-twrch-a6bd27"
+    observed: >-
+      The inferred-only site shows "Silver . inferred" and "Lead . inferred"
+      chips; the stated-only site shows plain Silver/Lead/Zinc chips. SQL
+      confirms no site has both stated and inferred commodities (the inference
+      rule returns no rows when any stated/observed set exists). The inferred
+      chips carry only a title, not their per-commodity basis/model. A site whose
+      only commodity is NMRW "observed" (Blaen Twrch, PB) renders a plain "Lead"
+      chip, identical to a stated commodity.
+    expected: >-
+      Stated and inferred are distinguished and never promoted; inferred basis is
+      visible; state whether a site can have both.
+    evidence:
+      - {type: screenshot, ref: "out/b/t4-inferred.png"}
+      - {type: screenshot, ref: "out/b/t4-stated.png"}
+      - {type: screenshot, ref: "out/b/t4-observed.png"}
+      - {type: task, ref: "out/b/t4-inferred.txt", quote: "Silver . inferred / Lead . inferred; no basis row"}
+      - {type: query, command: "select count(*) from (stated sites intersect inferred sites)", result: "0; inference is suppressed whenever stated_set is non-empty (infer/rules.py:136)"}
+    severity_candidate: S2
+    notes: "Supports REV-B-006 (observed shown as stated) and REV-B-012 (no per-commodity basis). The no-overlap state is a deliberate rule, not a bug."
+
+  - id: T5
+    result: success
+    started_at: "2026-11-29T01:02:00Z"
+    duration_s: 220
+    viewport: 1440x900
+    url: "?site=wls%3Aadit-coast-w-of-torllwyn-588482"
+    observed: >-
+      The panel says "HOST ROCK (QUARRY EXPOSURE) INFERRED 75%", Cambrian /
+      Metasedimentary Rock, unit UC-MSDR, "Supplied by a quarry in the same
+      mapped bedrock unit; the site's own BGS point was missing or only a
+      nearest match. Regional 1:625k, not site-scale." It lists the quarry
+      associations (Porthwen Brickworks: Silica Quarry, same host, 214 m) and
+      notes the district model does not match. The probe association id
+      (quarry:40737) is not displayed; the quarry name is.
+    expected: >-
+      Same mapped BGS unit; regional 1:625k outcrop proxy, not site-scale
+      geology; probe id and confidence visible.
+    evidence:
+      - {type: screenshot, ref: "shots/06-site-probe-host.png"}
+      - {type: task, ref: "out/b/t5-probe.txt", quote: "HOST ROCK (QUARRY EXPOSURE) INFERRED 75% ... Regional 1:625k, not site-scale ... Porthwen Brickworks: Silica Quarry"}
+      - {type: query, ref: "tasks/answer-key.yaml#T5", result: "host_source probe; host_code UC-MSDR; host_confidence 0.75; basis rule:host.probe:assoc...quarry:40737"}
+    severity_candidate: none
+    notes: "Minor gap: the association id is in site_inference.host_basis but not rendered; the quarry name and confidence are visible."
+
+  - id: T8
+    result: failure_control
+    started_at: "2026-11-29T01:02:30Z"
+    duration_s: 180
+    viewport: 1440x900
+    url: "?z=8.00&lat=52.7000&lon=-3.9000&layers=sites%2Cbedrock%2Cfaults%2Chillshade"
+    observed: >-
+      Clicking Gold sets ?synthesis=gold and paints the Gold pill active; the
+      map canvas SHA-256 is identical to the off state and to silver. The URL
+      changes but the map does not. Code shows setSynthesis only calls withUrl
+      and no scene/layerPlan/map consumer reads state.synthesis.
+    expected: "The control label matches its rendered effect; a URL-only change is a trust defect."
+    evidence:
+      - {type: screenshot, ref: "out/b/t8-gold.png"}
+      - {type: command, command: "Playwright canvas screenshot hash, off vs gold vs silver", result: "159b31b03a130371b78e094ad4f21a2e087ebc66e5844c8d2a67ba2e6383ecf7 for all three; off_eq_gold true; off_eq_silver true"}
+      - {type: file_line, ref: "web/src/interaction/reduce.ts:439-440", quote: "case 'setSynthesis': return withUrl({ ...state, synthesis: action.value }, 'replace');"}
+      - {type: doc, ref: "audits/synthesis_consumers.csv", quote: "only reduce.ts and url.ts reference synthesis"}
+    severity_candidate: S1
+    notes: "Finding REV-B-002. The published precious_gold_targets (93) and precious_silver_targets (92) tables exist and are unused by the UI."
+
+  - id: T9
+    result: success
+    started_at: "2026-11-29T01:04:00Z"
+    duration_s: 240
+    viewport: n/a
+    url: "MCP stdio functions over data/warehouse/geocymru.duckdb; HTTP downloads"
+    observed: >-
+      sql_query("select count(*) from sites") returns 2795; precious_overview
+      returns 13 units / 80 tracts / 20,789 grid cells / 19 estimates;
+      precious_provinces() returns the 13 unit rows; precious_estimates returns
+      p10/p50/p90, prior_only, anchors and assumptions. precious_clusters()
+      always returns []. Every path in llms.txt and the sidebar download links
+      returns HTTP 200 on the pinned build, but the five province/fairway/
+      cluster/indicator artefacts are 15:05-16:07 files absent from manifest.json
+      and datapackage.json, i.e. stale rather than regenerated.
+    expected: >-
+      Warehouse queries return evidence; placeholder tools and broken links are
+      recorded; llms.txt paths resolve.
+    evidence:
+      - {type: command, command: "PYTHONPATH=src python -c 'from geocymru.mcp import server; print(server.precious_clusters())'", result: "[]"}
+      - {type: query, command: "curl -o /dev/null -w %{http_code} for every llms.txt /data path", result: "all 200 on the pinned build"}
+      - {type: query, command: "stat mtimes + datapackage/manifest membership", result: "provinces/fairways/clusters/indicators 2026-11-28 15:06, precious_provinces.csv 16:07; none in manifest/datapackage"}
+    severity_candidate: S3
+    notes: "Supports REV-B-015 (placeholder tool) and REV-B-004 (stale/non-reproducible province artefacts)."

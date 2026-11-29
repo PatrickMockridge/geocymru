@@ -1,0 +1,197 @@
+reviewer: C
+review_sha: 74f07d5bbab3ec1ac2f1c993249f6f45ddaac2e6
+scale: '0 = absent, 1 = partial/only after hunting, 2 = strong'
+max_total: 10
+method: >
+  Scored from read-only app observation at 1440x900 and static source/config
+  reading. "Discoverable at first load" means visible or one obvious action
+  from the default 1440x900 view, without scrolling the sidebar.
+differentiators:
+  - id: alluvial-gold
+    name: Alluvial gold screening
+    scores:
+      computed: 2
+      surfaced: 2
+      discoverable_first_load: 1
+      explained: 2
+      differentiated: 2
+    total: 9
+    evidence:
+      computed: >
+        707 named WFD reaches in 3 classes (186 high / 377 moderate / 144 low),
+        built from geology, faults, LiDAR, catchments and occurrences
+        (web/public/data/precious/alluvial.json; config/layers.yaml:180-197).
+      surfaced: >
+        Gold dashed map layer, AlluvialCard counts, and a reach panel with class,
+        rank, component scores and calibration (out/track-c/evidence/screens/T2-reach.png).
+      discoverable_first_load: >
+        Default-off; not in the Layers checklist; the only toggle is the
+        AlluvialCard at y=1,597 in an 842 px viewport; no on-map legend
+        (out/track-c/evidence/dom/T2-alluvial.json, default-1440.json).
+      explained: >
+        Best caveat in the app: "screening estimate, not a resource ...
+        uncalibrated (one documented alluvial locality) ... absence of a high
+        class is not evidence of absence" (AlluvialCard.tsx; T2-reach panel).
+      differentiated: >
+        Model-derived prospectivity with no public direct deposit layer; unlike
+        the register or history layers, it is clearly a model output.
+    note: >
+      Strongest computed/explained model output; weakest on first-load
+      discoverability and class legibility (REV-C-005/006/007).
+
+  - id: precious-au-ag
+    name: Precious gold and silver estimates
+    scores:
+      computed: 2
+      surfaced: 1
+      discoverable_first_load: 1
+      explained: 1
+      differentiated: 2
+    total: 7
+    evidence:
+      computed: >
+        13 reporting units, 80 tracts, 20,789 grid cells, 19 estimates with
+        20,000 draws and an 80% interval (precious/index.json; MCP
+        precious_overview counts confirmed).
+      surfaced: >
+        Overlay, unit list and unit/site panels exist, but the unit panel shows
+        the orefield parent total and six unlabelled sibling rows for every unit
+        (REV-C-003) and the intervals are unlabelled (REV-C-004).
+      discoverable_first_load: >
+        The "Show precious overlay" link sits at the bottom edge (y=876) and the
+        unit list starts below the fold; the Units rows are at y~1,000+.
+      explained: >
+        "Production is historical and modelled ... not a geological claim" and
+        "recorded floor" are present, but no 80%/P10-P90 label and no "not
+        reserves or resources" text in the panel.
+      differentiated: >
+        Bayesian historical-output estimates with recorded floors and separate
+        Au/Ag accounting units; not replicated by the register data alone.
+    note: >
+      High information value, but the panel's attribution and interval framing
+      undermine it (REV-C-003/004/018).
+
+  - id: structural-trends
+    name: Interpreted mine trends and clusters
+    scores:
+      computed: 2
+      surfaced: 1
+      discoverable_first_load: 0
+      explained: 1
+      differentiated: 2
+    total: 6
+    evidence:
+      computed: >
+        73 trend lines over 107 clusters / 1,286 anchors; pmtiles metadata shows
+        count=73 with strike_deg, linearity, fault_alignment, n_anchors,
+        n_sites and confidence (mine_structure.pmtiles metadata).
+      surfaced: >
+        A line layer and a popover exist, but at z8-10 the lines are faint
+        (1,333 changed pixels versus a no-layer render) and the popover is only
+        found by clicking a ~1.6 px dashed line.
+      discoverable_first_load: >
+        Default-off and the "Interpreted mine trends" checkbox is at y=2,387,
+        near the bottom of the 4,527 px sidebar; there is no card or map key.
+      explained: >
+        The popover gives name, strike, linearity, fault alignment, confidence
+        and raw basis, but no anchor-count field and no "not a mapped vein or
+        resource" caveat (REV-C-009).
+      differentiated: >
+        Inferred structure from recorded workings against 1:625k faults is a
+        distinctive derived product.
+    note: >
+      Most differentiated inference but lowest first-load discoverability; the
+      legend swatch #8b5e34 is not one of the five colours actually drawn.
+
+  - id: history-graph
+    name: Curated history graph
+    scores:
+      computed: 2
+      surfaced: 2
+      discoverable_first_load: 2
+      explained: 2
+      differentiated: 2
+    total: 10
+    evidence:
+      computed: >
+        17 themes, 106 entities, 127 relations, 53 site links, 213 citations,
+        80 stops (history/index.json and coverage report; theme panel observed).
+      surfaced: >
+        ThemeList is the first sidebar block and the theme panel renders the
+        narrative, stops, documented sites, Commons image with per-file licence
+        and citations.
+      discoverable_first_load: >
+        "MINING HISTORY" begins at y=361 and the Copper themes are expanded on
+        first load (shots/01-default-desktop.png).
+      explained: >
+        Theme panel states curated prose is GeoCymru synthesis with citations;
+        documented vs thematic links are labelled (ThemePanel.tsx:292).
+      differentiated: >
+        The only narrative-graph differentiator that is fully surfaced and
+        explained at first load.
+    note: >
+      Best-served differentiator. Its 479 px height is also the main reason the
+      layer controls are pushed down.
+
+  - id: tenure
+    name: Stewardship and mineral tenure
+    scores:
+      computed: 2
+      surfaced: 1
+      discoverable_first_load: 0
+      explained: 2
+      differentiated: 2
+    total: 7
+    evidence:
+      computed: >
+        13 assets, 3 mineral rights and 1 permit in the warehouse; Parys
+        Mountain, Clogau, Dolaucothi and Aberpergwm records observed.
+      surfaced: >
+        A Stewardship section appears in site panels with operator, status,
+        rights and "Open asset"/"Open stewardship record"; asset/org panels
+        exist. There is no sidebar tenure entry or index.
+      discoverable_first_load: >
+        Only reachable by opening a site and scrolling to Stewardship; no
+        tenure search, list or map layer. Parys Mountain shows it, but a
+        first-time user cannot know it exists.
+      explained: >
+        Explicit "This is not a register of ownership"; cited, dated
+        assertions with status dimensions (tenure.md; observed Parys panel).
+      differentiated: >
+        Cited, dated tenure assertions are a distinct product that most mining
+        registers do not carry.
+    note: >
+      Well explained where found; discoverability is the gap.
+
+  - id: open-data-mcp
+    name: Open data downloads and MCP
+    scores:
+      computed: 2
+      surfaced: 1
+      discoverable_first_load: 2
+      explained: 1
+      differentiated: 2
+    total: 8
+    evidence:
+      computed: >
+        2,778 published sites with 18 documented download/document paths that
+        return the expected content; SQLite, Parquet, GeoJSON, datapackage and
+        an MCP server (sql_query returns 2,795 rows).
+      surfaced: >
+        "Agent data notes" is a top-right header link to llms.txt; the Data
+        download list is at y=4,205 in the sidebar. MCP tools are only described
+        in llms.txt, not surfaced in the UI.
+      discoverable_first_load: >
+        The Agent data notes link is visible at first load; llms.txt is
+        comprehensive (data files, rules, measured vs inferred, MCP tools).
+      explained: >
+        llms.txt explains licences, rules and paths, but precious_clusters is a
+        placeholder returning [] while clusters.geojson has 31 features
+        (REV-C-015) and missing /data paths return the app HTML with 200
+        (REV-C-019).
+      differentiated: >
+        One open dataset plus an agent-facing MCP server is a genuine
+        differentiator.
+    note: >
+      Strongest first-load pointer after history; the MCP contract drift and
+      the distant Data list keep it from 10/10.

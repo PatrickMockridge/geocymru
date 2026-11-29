@@ -32,7 +32,11 @@ describe('interaction contracts', () => {
   });
 
   it('includes every registry mark in the legend', () => {
-    const sections = legendSections({ colourBy: 'site_type', precious: { kind: 'off' } });
+    const sections = legendSections({
+      colourBy: 'site_type',
+      precious: { kind: 'off' },
+      synthesis: 'gold',
+    });
     const markLabels = new Set(
       sections.find((section) => section.id === 'marks')?.items.map((item) => item.label) ?? [],
     );

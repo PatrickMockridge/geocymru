@@ -77,15 +77,23 @@ export function DetailPanel({
   onOpenProvince,
   onShowSite,
 }: DetailPanelProps) {
-  const [sources, setSources] = useState<SourceLink[]>([]);
+  const [sources, setSources] = useState<SourceLink[] | null>(null);
+  const [sourceError, setSourceError] = useState(false);
   const [inference, setInference] = useState<Inference | null>(null);
   const [features, setFeatures] = useState<FeatureRow[]>([]);
 
   useEffect(() => {
     let cancelled = false;
-    sourcesFor(base, site.site_id).then((rows) => {
-      if (!cancelled) setSources(rows);
-    });
+    sourcesFor(base, site.site_id)
+      .then((rows) => {
+        if (!cancelled) setSources(rows);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setSourceError(true);
+          setSources([]);
+        }
+      });
     loadInference(base).then((all) => {
       if (!cancelled) setInference(all[site.site_id] ?? null);
     });
@@ -101,7 +109,17 @@ export function DetailPanel({
   const stated = inference?.commodities_stated?.length
     ? inference.commodities_stated
     : site.commodities;
+  const observed = inference?.commodities_observed ?? site.commodities_observed ?? [];
   const inferred = inference?.commodities_inferred ?? [];
+  const evidenceTitle = (commodity: string, fallback: string): string => {
+    const evidence = inference?.commodity_evidence?.find(
+      (item) => item.commodity === commodity,
+    );
+    if (!evidence) return fallback;
+    const confidence =
+      evidence.confidence == null ? '' : `; confidence ${(evidence.confidence * 100).toFixed(0)}%`;
+    return `${fallback} · ${evidence.evidence_class}; ${evidence.basis}${confidence}`;
+  };
   const period = [site.first_year || null, site.last_year || null].filter(Boolean);
   const depthRange =
     inference?.depth_min_m != null && inference?.depth_max_m != null
@@ -135,12 +153,28 @@ export function DetailPanel({
             {commodityLabel(commodity)}
           </span>
         ))}
+        {observed.map((commodity) => (
+          <span
+            key={commodity}
+            className="chip observed"
+            title={evidenceTitle(
+              commodity,
+              'Observed in the heritage record; not a stated commodity',
+            )}
+          >
+            {commodityLabel(commodity)} · observed
+          </span>
+        ))}
         {inferred.map((commodity) => (
-          <span key={commodity} className="chip inferred" title="Inferred, not stated by a source">
+          <span
+            key={commodity}
+            className="chip inferred"
+            title={evidenceTitle(commodity, 'Inferred, not stated by a source')}
+          >
             {commodityLabel(commodity)} · inferred
           </span>
         ))}
-        {stated.length === 0 && inferred.length === 0 && (
+        {stated.length === 0 && observed.length === 0 && inferred.length === 0 && (
           <span className="hint">No commodity recorded or inferred.</span>
         )}
       </div>
@@ -155,11 +189,25 @@ export function DetailPanel({
             </dd>
           </>
         )}
+        {inference?.feature_period && (
+          <>
+            <dt>Feature period (NMRW)</dt>
+            <dd>
+              {inference.feature_period}
+              {inference.feature_period_precision
+                ? ` · ${inference.feature_period_precision}`
+                : ''}
+              {inference.heritage_evidence
+                ? ` · ${inference.heritage_evidence}`
+                : ''}
+            </dd>
+          </>
+        )}
         <dt>Status</dt>
         <dd>{site.status}</dd>
         <dt>Sources</dt>
         <dd>
-          {site.n_sources} · confidence {site.confidence.toFixed(2)}
+          {site.n_sources} · corroboration {Math.round(site.confidence * 100)}%
         </dd>
         <dt>Coordinates</dt>
         <dd>
@@ -194,6 +242,7 @@ export function DetailPanel({
                 : 'Host rock'}{' '}
               <EvidenceBadge
                 kind={inference.host_source === 'probe' ? 'inferred' : 'observed'}
+                label={inference.host_source === 'probe' ? 'quarry probe' : 'host match'}
                 confidence={inference.host_confidence}
                 basis={inference.host_basis}
               />
@@ -202,6 +251,15 @@ export function DetailPanel({
               {inference.host_period || 'Unknown period'} ·{' '}
               {inference.host_lithology || 'lithology not recorded'}
             </p>
+            {(inference.host_process || inference.host_environment) && (
+              <p className="hint">
+                {inference.host_process ? `Process: ${inference.host_process}` : ''}
+                {inference.host_process && inference.host_environment ? ' · ' : ''}
+                {inference.host_environment
+                  ? `Environment: ${inference.host_environment}`
+                  : ''}
+              </p>
+            )}
             {inference.host_source === 'probe' ? (
               <p className="hint">
                 {inference.host_code ? `Unit ${inference.host_code}` : ''}
@@ -237,7 +295,13 @@ export function DetailPanel({
                 Structural setting{' '}
                 <EvidenceBadge
                   kind="inferred"
-                  confidence={inference.structure.confidence}
+                  label="cluster"
+                  confidence={
+                    inference.structure.cluster_id
+                      ? (inference.structure.cluster_confidence ??
+                        inference.structure.confidence)
+                      : inference.structure.convergence_score
+                  }
                   basis={inference.structure.basis}
                 />
               </h3>
@@ -248,15 +312,35 @@ export function DetailPanel({
                   {inference.structure.n_sites != null
                     ? ` · ${inference.structure.n_sites} sites`
                     : ''}
+                  {inference.structure.n_anchors != null
+                    ? ` · ${inference.structure.n_anchors} anchors`
+                    : ''}
                 </dd>
                 <dt>Role</dt>
                 <dd>{inference.structure.role.replaceAll('_', ' ')}</dd>
                 <dt>Trend</dt>
                 <dd>{strikeLabel(inference.structure.strike_deg)}</dd>
+                <dt>Trend confidence</dt>
+                <dd>{scoreLabel(inference.structure.trend_confidence)}</dd>
                 <dt>Linearity</dt>
                 <dd>{scoreLabel(inference.structure.linearity)}</dd>
                 <dt>Fault alignment</dt>
                 <dd>{scoreLabel(inference.structure.fault_alignment)}</dd>
+                <dt>Trend extent</dt>
+                <dd>
+                  {inference.structure.length_km != null
+                    ? `${inference.structure.length_km.toFixed(2)} km long`
+                    : 'unknown'}
+                  {inference.structure.width_km != null
+                    ? ` · ${inference.structure.width_km.toFixed(2)} km wide`
+                    : ''}
+                </dd>
+                <dt>Valley share</dt>
+                <dd>
+                  {inference.structure.valley_share != null
+                    ? `${Math.round(inference.structure.valley_share * 100)}% of anchors`
+                    : 'unknown'}
+                </dd>
                 <dt>Convergence</dt>
                 <dd>{scoreLabel(inference.structure.convergence_score)}</dd>
               </dl>
@@ -287,7 +371,13 @@ export function DetailPanel({
 
           <div className="model-section">
             <h3>
-              Underground model <EvidenceBadge kind="inferred" confidence={inference.confidence} />
+              Underground model{' '}
+              <EvidenceBadge
+                kind="inferred"
+                label="underground model"
+                confidence={inference.confidence}
+                basis={inference.basis}
+              />
             </h3>
             <dl className="facts">
               <dt>Access</dt>
@@ -308,7 +398,12 @@ export function DetailPanel({
           <div className="model-section">
             <h3>
               Surface expression{' '}
-              <EvidenceBadge kind="inferred" confidence={inference.confidence} />
+              <EvidenceBadge
+                kind="inferred"
+                label="surface model"
+                confidence={inference.surface_confidence}
+                basis={inference.surface_basis}
+              />
             </h3>
             <dl className="facts">
               <dt>Landform</dt>
@@ -321,6 +416,17 @@ export function DetailPanel({
               <dd>
                 {inference.elevation_m != null ? `${inference.elevation_m} m` : 'unknown'}
                 {inference.slope_deg != null ? ` · slope ${inference.slope_deg.toFixed(1)}°` : ''}
+              </dd>
+              <dt>Aspect</dt>
+              <dd>{inference.aspect_class || 'unknown'}</dd>
+              <dt>Local relief</dt>
+              <dd>
+                TPI-500 {inference.tpi_500m != null ? inference.tpi_500m.toFixed(1) : 'unknown'}
+                {' · '}
+                1 km relative{' '}
+                {inference.relative_elev_1km != null
+                  ? inference.relative_elev_1km.toFixed(1)
+                  : 'unknown'}
               </dd>
             </dl>
             {features.length > 0 ? (
@@ -357,9 +463,13 @@ export function DetailPanel({
 
       <div className="source-block">
         <h3>Source records</h3>
-        {sources.length === 0 && <p className="hint">Loading source records…</p>}
+        {sources === null && <p className="hint">Loading source records…</p>}
+        {sourceError && <p className="hint">Could not load source records.</p>}
+        {sources?.length === 0 && !sourceError && (
+          <p className="hint">No source records.</p>
+        )}
         <ul>
-          {sources.map((link) => (
+          {sources?.map((link) => (
             <li key={`${link.source_id}:${link.source_record_id}`}>
               <a href={sourceUrl(link)} target="_blank" rel="noreferrer">
                 {SOURCE_LABELS[link.source_id] ?? link.source_id}

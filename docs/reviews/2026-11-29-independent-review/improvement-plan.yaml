@@ -1,0 +1,1131 @@
+review_sha: 74f07d5bbab3ec1ac2f1c993249f6f45ddaac2e6
+run_id: '2026-11-29'
+basis:
+  findings: 35
+  severity:
+    S1: 6
+    S2: 14
+    S3: 8
+    S4: 7
+  sources: 51
+  merged_root_causes: 12
+status: plan only; owner commits; no product code or data modified
+decision_summary:
+  top_actions:
+  - sequence: 1
+    wp: WP-01
+    action: Rebuild the NMRW heritage join in the data chain so a clean checkout reproduces
+      site_features and observed commodities.
+  - sequence: 2
+    wp: WP-02
+    action: Preserve stated/observed/inferred evidence classes end-to-end; stop promoting
+      inferred/observed rows to stated.
+  - sequence: 3
+    wp: WP-03
+    action: Correct precious unit attribution so a unit panel shows that unit's own
+      estimate first.
+  - sequence: 4
+    wp: WP-04
+    action: Wire the target-synthesis control to a rendered Scene or remove the pills
+      and URL key.
+  - sequence: 5
+    wp: WP-05
+    action: Add count, manifest and clean-room gates for the flagship outputs.
+  do_not:
+  - Add a new inference (secondary commodities, new sources, site-scale geology) before
+    the trust gates are green and without a confidence cap, basis and acceptance test.
+  - Merge OSM records into sites, republish coal-tip geometry/attributes, or promote
+    inferred/observed commodities into sites.commodities.
+  - Increase the NMRW join radius without a measured precision check.
+  - Present a trend as a vein, the 1:625k host as site geology, or a precious estimate
+    as reserves/resources.
+  - Describe the review as expert-validated or claim accessibility conformance from
+    measured barriers.
+  - Bulk-copy HMLR title registers or publish individual proprietors.
+  human_signoff_items:
+  - finding: REV-M-003
+    item: Precious unit attribution wording
+  - finding: REV-M-004
+    item: NMRW joined-count claim
+  - finding: REV-M-007
+    item: 'Owner decision 2026-11-29: withdraw the unapplied published priors and document the flat-uplift model; priors are a research track.'
+  - finding: REV-M-008
+    item: Estimate tier/prior-only semantics
+  - finding: REV-M-009
+    item: Confidence wording
+  - finding: REV-M-010
+    item: Interval/reserves wording
+  - finding: REV-M-013
+    item: Heritage evidence weighting
+  - finding: REV-M-017
+    item: Alluvial class plausibility
+  - finding: REV-M-012
+    item: Province model retention
+  - finding: REV-M-021
+    item: Province model retention
+  - finding: REV-M-011
+    item: Palette/CVD remediation
+  - finding: REV-M-027
+    item: Palette/CVD remediation
+  - finding: REV-M-029
+    item: Keyboard focus remediation
+  - finding: REV-M-034
+    item: Keyboard operability remediation
+work_packages:
+- id: WP-01
+  theme: pipeline_integrity
+  title: Rebuild the NMRW heritage join in the data chain
+  findings:
+  - REV-M-020
+  - REV-M-023
+  problem: build_inference never calls build_heritage; a clean checkout loses feature
+    rows, observed commodities and feature-derived classifications.
+  evidence:
+  - src/geocymru/infer/build.py:99-105
+  - src/geocymru/infer/heritage.py:97,178-179
+  - reports/review/2026-11-29/audits/repro_clean_infer.json
+  files:
+  - src/geocymru/infer/build.py
+  - src/geocymru/cli.py
+  - Makefile
+  - config/expected_counts.yaml
+  changes:
+  - Call build_heritage(sites) inside build_inference or add a geocymru heritage step
+    between resolve and infer.
+  - Write both parquets before consumers load them.
+  - Record joined/matched/unmatched counts.
+  tests_gates:
+  - Unit test that build_inference calls build_heritage.
+  - 'Clean-room CI job: delete both parquets, run infer, assert they exist and counts
+    match.'
+  acceptance_criteria:
+  - Clean-room infer writes site_features.parquet with 1,767 +/- documented rows and
+    site_commodities_nmrw.parquet.
+  - site_inference contains >=143 rule:access.nmrw* rows in the clean run.
+  - Clean-room counts match the pinned build within tolerance.
+  - CI fails if either file is absent.
+  dependencies: []
+  effort: M
+  sequence: 1
+  risk: 'medium: join changes downstream structure/commodity counts; compare deliberately.'
+- id: WP-02
+  theme: data_correctness
+  title: Preserve stated/observed/inferred evidence classes end-to-end
+  findings:
+  - REV-M-002
+  - REV-M-006
+  problem: The public site contract unions all evidence classes; inferred-only and
+    observed-only sites render as stated.
+  evidence:
+  - src/geocymru/publish/publish.py:1762-1785
+  - web/src/interaction/selectors.ts:47
+  - web/src/components/DetailPanel.tsx:101-104
+  - src/geocymru/infer/build.py:37-43,296
+  files:
+  - src/geocymru/publish/publish.py
+  - src/geocymru/infer/build.py
+  - web/src/interaction/selectors.ts
+  - web/src/components/DetailPanel.tsx
+  - src/geocymru/mcp/server.py
+  changes:
+  - Publish commodities_stated, commodities_observed, commodities_inferred and commodities_all,
+    or per-commodity objects with evidence_class/basis/model_ref/confidence.
+  - Keep commodities_stated stated-only; use commodities_all only for filters with
+    an includes-inferred hint.
+  - Render observed/inferred badges with basis; expose the same in MCP.
+  tests_gates:
+  - Publish-contract test.
+  - Vitest inferred-only and observed-only fixtures.
+  - MCP snapshot.
+  acceptance_criteria:
+  - site_inference.json exposes distinct evidence classes.
+  - An inferred-only fixture renders zero active chips.
+  - An observed-only fixture renders an observed badge.
+  - Every inferred chip has basis and confidence.
+  - make web-check green.
+  dependencies:
+  - WP-01
+  effort: M
+  sequence: 2
+  risk: 'medium: public contract change; document or version for MCP consumers.'
+- id: WP-03
+  theme: data_correctness
+  title: Correct precious unit attribution
+  findings:
+  - REV-M-003
+  problem: Unit files include sibling estimates sharing a parent_record_id; panels
+    show them under the selected unit.
+  evidence:
+  - src/geocymru/publish/publish.py:974-978
+  - web/src/components/PreciousPanel.tsx:91
+  - web/public/data/precious/units/rheidol-valley.json
+  files:
+  - src/geocymru/publish/publish.py
+  - web/src/components/PreciousPanel.tsx
+  changes:
+  - Publish only unit_id == selected in estimates.
+  - Add separate parent_record and unallocated blocks with area names.
+  - Label the opened unit's row first; keep share visible.
+  tests_gates:
+  - 'Publication test: every row has unit_id == unit:<slug> or explicit parent/unallocated
+    scope.'
+  - Vitest that Rheidol and Dylife tables differ.
+  acceptance_criteria:
+  - Rheidol panel shows Rheidol's 390 koz row as the selected unit.
+  - Ystwyth/Van rows are absent or labelled context.
+  - Parent total is in a separate block.
+  - No row lacks an owning-unit label.
+  dependencies: []
+  effort: S
+  sequence: 3
+  risk: 'low-medium: public attribution changes; owner sign-off.'
+- id: WP-04
+  theme: interaction
+  title: Make the target-synthesis control real or remove it
+  findings:
+  - REV-M-001
+  - REV-M-022
+  problem: Gold/Silver pills change only ?synthesis=; no Scene/MapLibre consumer reads
+    it.
+  evidence:
+  - web/src/interaction/reduce.ts:439-440
+  - web/src/map/scene.ts:59-67
+  - web/src/interaction/contracts.ts:102-103
+  - reports/review/2026-11-29/audits/synthesis_consumers.csv
+  files:
+  - web/src/map/scene.ts
+  - web/src/map/layerPlan.ts
+  - web/src/map/map.ts
+  - web/src/interaction/registry.ts
+  - web/src/interaction/contracts.ts
+  - web/src/components/Sidebar.tsx
+  - src/geocymru/publish/publish.py
+  changes:
+  - Add synthesis to Scene and target layer specs/legend.
+  - Render score decomposition, calibration_status and caveats.
+  - Or remove the pills and URL key.
+  - Optionally add a model selector over the 40 screening columns.
+  tests_gates:
+  - 'Scene conformance: every result=toggle action changes a Scene field.'
+  - make web-check.
+  - make web-e2e for URL round-trip and non-zero map diff.
+  acceptance_criteria:
+  - Clicking Gold changes the Scene and the map diff is non-zero.
+  - Target panel shows score components and calibration status.
+  - ?synthesis=gold round-trips.
+  - No result=toggle action is a no-op.
+  dependencies: []
+  effort: M
+  sequence: 4
+  risk: 'medium: must respect the pure Scene boundary and pin/area priority.'
+- id: WP-05
+  theme: pipeline_integrity
+  title: Add count, manifest and clean-room gates
+  findings:
+  - REV-M-023
+  - REV-M-021
+  - REV-M-004
+  problem: Only source tables are count-gated; site, commodity, feature, estimate,
+    target and history counts are ungated; stale artefacts pass validate.
+  evidence:
+  - src/geocymru/validate/checks.py:32-58,1194
+  - reports/review/2026-11-29/audits/validator_coverage.csv
+  files:
+  - config/expected_counts.yaml
+  - src/geocymru/validate/checks.py
+  - src/geocymru/publish/publish.py
+  changes:
+  - Add expected-count entries for sites, site_commodities, site_features, precious_estimates,
+    precious_tracts, precious_gold_targets, precious_silver_targets, history_nodes,
+    history_edges.
+  - Require site_features.
+  - Reconcile manifest/datapackage membership and counts.
+  - Add the clean-room job.
+  tests_gates:
+  - 'pytest: deleting site_features fails validate.'
+  - 'pytest: a count change fails.'
+  - make check.
+  - CI clean-room job.
+  acceptance_criteria:
+  - validate fails on an ungated count change.
+  - validate fails when site_features is missing.
+  - Every advertised download is in the manifest/datapackage.
+  - Clean-room infer passes count checks.
+  dependencies:
+  - WP-01
+  effort: M
+  sequence: 5
+  risk: 'medium: set expected values from a known-good build.'
+- id: WP-06
+  theme: doc_config_drift
+  title: Correct public counts and anchors
+  findings:
+  - REV-M-004
+  - REV-M-024
+  - REV-M-025
+  problem: README and docs carry wrong NMRW, dedup, history and MapLibre counts.
+  evidence:
+  - README.md:30,43
+  - docs/rendering-standard.md:246
+  - config/sources.yaml:65
+  files:
+  - README.md
+  - config/sources.yaml
+  - docs/rendering-standard.md
+  - docs/history.md
+  - docs/reviews/2026-11-29-independent-review/claims-register.md
+  changes:
+  - Rewrite claims with verified denominators.
+  - Generate counts in publish where practical.
+  - Update claims-register statuses.
+  tests_gates:
+  - Docs count check against the warehouse or a reviewed count record.
+  - mdbook build.
+  acceptance_criteria:
+  - README states 10,607 records screened and 1,717 joined to 1,024 sites.
+  - Dedup counts are 943/90.
+  - History stops are 79.
+  - Rendering standard says 40 in both places.
+  - make docs is clean.
+  dependencies:
+  - WP-05
+  effort: S
+  sequence: 6
+  risk: 'low: owner approves wording.'
+- id: WP-07
+  theme: information_display
+  title: Label estimates, prior-only status and confidence
+  findings:
+  - REV-M-008
+  - REV-M-009
+  - REV-M-010
+  problem: Intervals are unlabelled; prior_only contradicts tier; five scores are
+    called confidence and shown as bare percentages.
+  evidence:
+  - web/src/lib/precious.ts:219-225
+  - web/src/components/PreciousPanel.tsx:150,174
+  - web/src/components/PreciousEstimateBar.tsx:18
+  - web/src/components/DetailPanel.tsx:162
+  - web/src/components/EvidenceBadge.tsx:25
+  - src/geocymru/precious/accounting.py:273,299
+  files:
+  - web/src/lib/precious.ts
+  - web/src/components/PreciousPanel.tsx
+  - web/src/components/PreciousEstimateBar.tsx
+  - web/src/components/PreciousList.tsx
+  - web/src/components/EvidenceBadge.tsx
+  - web/src/components/DetailPanel.tsx
+  - web/src/components/DistrictPanel.tsx
+  - web/src/components/ReachPanel.tsx
+  - src/geocymru/precious/accounting.py
+  - src/geocymru/publish/publish.py
+  changes:
+  - Add 80% interval (P10-P90), P10/P50/P90 and not-reserves/not-resources copy.
+  - Keep p10_oz in index.json.
+  - Separate tier/prior_only/residual flags; add a no-anchor badge.
+  - Rename confidence per surface and add a not-a-probability note.
+  tests_gates:
+  - Vitest panel copy snapshots.
+  - 'pytest invariant: tier=anchored implies anchors>0 or recorded_oz>0.'
+  - Test that anchors==0 implies a prior/grade-only badge.
+  acceptance_criteria:
+  - Every interval is labelled 80% (P10-P90).
+  - Not-reserves copy appears wherever a P50 is shown.
+  - No ANCHORED PRIOR ONLY row with zero anchors.
+  - NE Wales 8.25 Moz row is no-anchor/prior and shows confidence.
+  - No bare confidence NN% without a named measure or caveat.
+  dependencies:
+  - WP-05
+  effort: M
+  sequence: 7
+  risk: 'medium: owner sign-off on wording and status meaning.'
+- id: WP-08
+  theme: doc_config_drift
+  title: Make published assumptions and config match the reachable model
+  findings:
+  - REV-M-007
+  - REV-M-021
+  problem: Published priors are not applied; criteria.yaml is unread; landforms.yaml
+    is duplicated.
+  evidence:
+  - src/geocymru/precious/accounting.py:66-67,123-124,197
+  - config/precious/assumptions.yaml:16-43
+  - src/geocymru/infer/surface.py:13-25
+  - reports/review/2026-11-29/audits/orphan_modules.csv
+  files:
+  - src/geocymru/precious/accounting.py
+  - config/precious/assumptions.yaml
+  - config/precious/criteria.yaml
+  - web/public/data/precious/assumptions.json
+  - web/public/data/llms.txt
+  - src/geocymru/infer/surface.py
+  - config/precious/README.md
+  changes:
+  - 'Withdraw the unapplied priors and state the flat-uplift model (owner decision
+    2026-11-29); move size-class/sparsity/Crown settings to a research note.'
+  - Load landforms through its loader or delete the duplicate YAML; retire the
+    unreachable criteria/specialist-lens config and the province geometry builder;
+    keep provinces.yaml as the production-entry mapping.
+  - Add a published-assumption reader test.
+  tests_gates:
+  - 'pytest: every assumptions.json key has a production reader.'
+  - Config-reachability test.
+  acceptance_criteria:
+  - No published assumption key is unread by reachable code.
+  - Unreachable criteria/specialist-lens config and the province geometry builder are retired.
+  - llms.txt and assumptions.json match the computed flat-uplift model.
+  dependencies:
+  - WP-07
+  effort: L
+  sequence: 8
+  risk: 'high: implementing priors changes every estimate; research and owner sign-off.'
+- id: WP-09
+  theme: information_display
+  title: Fix structural and surface-model confidence and basis
+  findings:
+  - REV-M-005
+  - REV-M-016
+  problem: Structural badge shows convergence rather than cluster/trend confidence;
+    surface badge shows the underground model's confidence; bases hidden.
+  evidence:
+  - web/src/components/DetailPanel.tsx:234-261,288-311
+  - web/src/interaction/registry.ts:438-467
+  files:
+  - src/geocymru/infer/structure.py
+  - src/geocymru/infer/build.py
+  - web/src/components/DetailPanel.tsx
+  - web/src/interaction/registry.ts
+  changes:
+  - Carry cluster/trend confidence, anchors, length/width and valley share into tiles.
+  - Show them in the panel and popover; copy the trend caveat.
+  - Carry surface.confidence and each model's basis.
+  tests_gates:
+  - pytest tile-field test.
+  - Vitest surface badge test.
+  - Scene/registry conformance.
+  acceptance_criteria:
+  - Parys shows 0.70 cluster, 0.66 trend, 9 anchors, 3.64 km.
+  - Surface badge equals site_surface.confidence.
+  - Both model sections show a basis.
+  - Popover carries the caveat.
+  dependencies: []
+  effort: S
+  sequence: 9
+  risk: 'low-medium: owner sign-off on structural wording.'
+- id: WP-10
+  theme: inference_value
+  title: Surface computed-unused fields
+  findings:
+  - REV-M-015
+  - REV-M-022
+  problem: BGS process/environment, three terrain metrics and 40 screening columns
+    are computed and unused.
+  evidence:
+  - src/geocymru/infer/geology.py:92-93
+  - src/geocymru/infer/surface.py:28-51
+  - web/src/components/DetailPanel.tsx:313-325
+  - reports/review/2026-11-29/audits/field_utilisation.csv
+  files:
+  - web/src/components/DetailPanel.tsx
+  - src/geocymru/infer/surface.py
+  - src/geocymru/publish/publish.py
+  - web/src/map/layerPlan.ts
+  - web/src/interaction/registry.ts
+  changes:
+  - Show host process/environment and aspect/TPI-500/relative elevation.
+  - Add a model selector or synthesis model view over the grid columns, or drop them
+    and document export-only fields.
+  tests_gates:
+  - Field-utilisation gate.
+  - Vitest panel rows.
+  - Publish test for any new export.
+  acceptance_criteria:
+  - '>=95% of host-bearing sites show process and environment.'
+  - The three terrain fields render for >=95% of sites.
+  - Per-model grid evidence is reachable or the unused columns are removed.
+  - No change to commodity or host confidence.
+  dependencies:
+  - WP-04
+  effort: M
+  sequence: 10
+  risk: low.
+- id: WP-11
+  theme: inference_value
+  title: Use NMRW period and evidence class
+  findings:
+  - REV-M-013
+  - REV-M-014
+  problem: NMRW period and evidence class are ingested but unused; documents-only
+    features get earthwork confidence.
+  evidence:
+  - src/geocymru/infer/heritage.py:69-80,132
+  - src/geocymru/infer/heritage.py:15-37
+  files:
+  - src/geocymru/infer/heritage.py
+  - web/src/components/DetailPanel.tsx
+  - web/src/components/Sidebar.tsx
+  - web/src/lib/filters.ts
+  changes:
+  - Add feature_period/feature_period_precision and evidence_class to site_features.
+  - Weight confidence by evidence class with a documented cap.
+  - Add a Feature period panel row and period facet; never overwrite first_year.
+  tests_gates:
+  - pytest documents-only < earthwork at 25 m.
+  - pytest period never enters sites.first_year.
+  - Vitest period row.
+  acceptance_criteria:
+  - '>=1,000 undated sites gain an NMRW feature period.'
+  - The row is labelled feature period with precision.
+  - Documents-only confidence is below earthwork at the same distance.
+  - Before/after surface-class change count is reported.
+  dependencies:
+  - WP-01
+  effort: M
+  sequence: 11
+  risk: 'medium: heritage/surface model change; owner sign-off.'
+- id: WP-12
+  theme: information_display
+  title: Add district/period filters and summarise active filters
+  findings:
+  - REV-M-031
+  - REV-M-032
+  problem: Only type/commodity/min-sources filters exist; active filters are not summarised.
+  evidence:
+  - web/src/interaction/contracts.ts:106-108
+  - web/src/components/Sidebar.tsx:417-430
+  - reports/review/2026-11-29/audits/control_usage.csv
+  files:
+  - web/src/interaction/model.ts
+  - web/src/interaction/contracts.ts
+  - web/src/interaction/reduce.ts
+  - web/src/interaction/url.ts
+  - web/src/lib/filters.ts
+  - web/src/components/Sidebar.tsx
+  changes:
+  - Add district, year-range, source and confidence filters with URL parameters.
+  - Show active-filter chips near the count with clear controls.
+  tests_gates:
+  - Vitest reducer/URL round-trip.
+  - make web-check.
+  - make web-e2e for filter selection and empty set.
+  acceptance_criteria:
+  - District and year-range filters exist and round-trip.
+  - Active filters are named near the count.
+  - Reset clears all filters.
+  - Empty set shows no sites, not a map bug.
+  dependencies:
+  - WP-11
+  effort: L
+  sequence: 12
+  risk: 'medium: state-model change must follow docs/state-model.md.'
+- id: WP-13
+  theme: agent_access
+  title: Repair the MCP and data-download contract
+  findings:
+  - REV-M-012
+  - REV-M-021
+  - REV-M-035
+  problem: precious_clusters returns []; province artefacts are stale and unmanifested;
+    missing /data paths return 200 HTML.
+  evidence:
+  - src/geocymru/mcp/server.py:824-840
+  - src/geocymru/precious/build.py:110-129
+  - web/public/data/llms.txt
+  - reports/review/2026-11-29/reviewer-evidence/c/dom/T9-downloads.json
+  files:
+  - src/geocymru/mcp/server.py
+  - src/geocymru/precious/build.py
+  - src/geocymru/publish/publish.py
+  - web/public/data/llms.txt
+  - static server config
+  changes:
+  - 'Retire the province/fairway/cluster/indicator model and delete the stale links
+    (owner decision 2026-11-29); do not wire the v1 builders.'
+  - Remove or return an explicit not_published status for the placeholder tools.
+  - Generate llms.txt tools from the registry.
+  - Return 404 for missing /data/*.
+  tests_gates:
+  - MCP contract test.
+  - Publish manifest test.
+  - HTTP 404 test.
+  acceptance_criteria:
+  - precious_clusters returns current cluster rows or an explicit not_published status; the stale v1 file is rebuilt or removed.
+  - Every advertised download is built and hashed.
+  - Missing /data/* returns 404.
+  - llms.txt and the server registry agree.
+  dependencies:
+  - WP-05
+  effort: M
+  sequence: 13
+  risk: 'medium: retire only after removing all links and tests; no replacement model is promised.'
+- id: WP-14
+  theme: cartography
+  title: Fix layer legibility, legend decoding and palette/CVD
+  findings:
+  - REV-M-011
+  - REV-M-027
+  - REV-M-017
+  problem: Alluvial/trend lines are faint and low-contrast; the legend shows one swatch
+    for multi-class layers; site-type CVD pairs are near-identical.
+  evidence:
+  - config/layers.yaml:184-223
+  - web/src/map/map.ts:361-372
+  - web/src/interaction/registry.ts:433,470
+  - web/src/interaction/legend.ts
+  - web/src/lib/colours.ts:7
+  - reports/review/2026-11-29/audits/colour_cvd.csv
+  files:
+  - config/layers.yaml
+  - web/src/map/map.ts
+  - web/src/interaction/registry.ts
+  - web/src/interaction/legend.ts
+  - web/src/lib/colours.ts
+  - web/src/components/ReachPanel.tsx
+  changes:
+  - Increase line width/opacity or add a halo; darken the alluvial palette to >=3:1.
+  - Add class/commodity legend swatches; make the legend Scene-aware.
+  - Add a second channel for CVD pairs.
+  - State class thresholds and the geology-only rule.
+  tests_gates:
+  - make web-check.
+  - Colour audit harness.
+  - make web-e2e layer-on visibility.
+  - Legend conformance test.
+  acceptance_criteria:
+  - Alluvial classes reach >=3:1.
+  - High/moderate differ by >=deltaE 10 under CVD or carry a second channel.
+  - Legend decodes class/commodity and hides hidden layers.
+  - Reach panel states thresholds and geology-only rule.
+  dependencies: []
+  effort: M
+  sequence: 14
+  risk: 'medium: human accessibility sign-off.'
+- id: WP-15
+  theme: interaction
+  title: Fix interaction, focus and layout defects
+  findings:
+  - REV-M-019
+  - REV-M-028
+  - REV-M-029
+  - REV-M-030
+  - REV-M-033
+  - REV-M-034
+  problem: Perpetual loading state; off-canvas tab order; attribution overlap; mobile
+    header overflow; search keyboard; duplicate labels.
+  evidence:
+  - web/src/components/DetailPanel.tsx:360
+  - web/src/styles.css:51,1128
+  - web/src/components/Sidebar.tsx:189-191
+  - reports/review/2026-11-29/reviewer-evidence/c/dom/
+  files:
+  - web/src/components/DetailPanel.tsx
+  - web/src/components/Sidebar.tsx
+  - web/src/components/PreciousPanel.tsx
+  - web/src/styles.css
+  - web/src/App.tsx
+  changes:
+  - Add loading/error/empty state.
+  - Mark the closed sidebar inert and manage panel focus.
+  - Fix panel/attribution stacking and mobile header height.
+  - Implement combobox keyboard navigation.
+  - Render depth/prior-only once.
+  tests_gates:
+  - Vitest empty/error state.
+  - make web-e2e at 390x844 and 1440x900.
+  - Keyboard-only e2e.
+  - Human AT check.
+  acceptance_criteria:
+  - Failed fetch shows Could not load source records; empty shows No source records.
+  - Closed sidebar is not tabbable.
+  - Attribution does not overlap the panel.
+  - Arrow/Enter operate search with aria-activedescendant.
+  - Depth and prior-only appear once.
+  dependencies: []
+  effort: M
+  sequence: 15
+  risk: 'low-medium: human keyboard/AT sign-off.'
+- id: WP-16
+  theme: information_architecture
+  title: Reorient the first screen and sidebar hierarchy
+  findings:
+  - REV-M-018
+  - REV-M-026
+  problem: The lede names only sources; the sidebar is 4,527 px tall in 842 px; layers/legend/filters
+    are 2-5 screens down.
+  evidence:
+  - web/src/components/Sidebar.tsx:159-162
+  - reports/review/2026-11-29/reviewer-evidence/c/dom/default-1440.json
+  files:
+  - web/src/components/Sidebar.tsx
+  - web/src/styles.css
+  - web/src/components/ThemeList.tsx
+  - web/src/components/PreciousList.tsx
+  changes:
+  - Rewrite the lede to state the integrated register and inferred models.
+  - Move a compact Layers+Legend block above Mining history or make it sticky.
+  - Collapse long catalogues by default; summarise active state near the count.
+  tests_gates:
+  - make web-e2e first-load snapshot.
+  - 'Layout test: Layers and legend within one viewport.'
+  - mdbook build.
+  acceptance_criteria:
+  - First screen names the register and inferred structural/underground models.
+  - Layers and legend are reachable within one viewport or one click.
+  - Catalogues are collapsed by default.
+  - Active filters/layers are summarised near the count.
+  dependencies:
+  - WP-14
+  - WP-12
+  effort: M
+  sequence: 16
+  risk: 'low-medium: changes the uniqueness proposition; review with owner.'
+opportunity_register:
+- id: OPP-15
+  signal: Trend/cluster evidence panel
+  value: 4
+  evidence_strength: 4
+  data_readiness: warehouse
+  readiness_score: 5
+  risk: 1
+  score: 80.0
+  disposition: now
+  sources:
+  - OPP-B-04
+  rationale: Data exists and the trend is clickable; promote anchor count, trend confidence,
+    length/width and the caveat to a panel.
+- id: OPP-05
+  signal: BGS process/environment per site
+  value: 3
+  evidence_strength: 4
+  data_readiness: warehouse
+  readiness_score: 5
+  risk: 1
+  score: 60.0
+  disposition: now
+  sources:
+  - OPP-A-05
+  rationale: Fully populated and unused; low risk, immediate interpretive value.
+- id: OPP-19
+  signal: Alluvial reach list/download
+  value: 3
+  evidence_strength: 4
+  data_readiness: warehouse
+  readiness_score: 5
+  risk: 1
+  score: 60.0
+  disposition: later
+  sources:
+  - OPP-B-09
+  rationale: Map and panel work; a ranked list adds discovery without new data.
+- id: OPP-09
+  signal: Wire target synthesis
+  value: 5
+  evidence_strength: 4
+  data_readiness: warehouse
+  readiness_score: 5
+  risk: 2
+  score: 50.0
+  disposition: now
+  sources:
+  - OPP-A-09
+  - OPP-B-02
+  rationale: 93/92 targets are built and published; only the Scene consumer is missing.
+    Fixes REV-M-001.
+- id: OPP-14
+  signal: Screening-grid per-model evidence
+  value: 4
+  evidence_strength: 5
+  data_readiness: warehouse
+  readiness_score: 5
+  risk: 2
+  score: 50.0
+  disposition: now
+  sources:
+  - OPP-B-03
+  rationale: 40 model columns x 20,789 cells are invisible; largest block of unused
+    computed evidence.
+- id: OPP-17
+  signal: Per-commodity evidence contract
+  value: 4
+  evidence_strength: 5
+  data_readiness: warehouse
+  readiness_score: 5
+  risk: 2
+  score: 50.0
+  disposition: now
+  sources:
+  - OPP-B-06
+  rationale: The reason for every inferred/observed row is stored; the contract flattens
+    it. Fixes REV-M-002/006.
+- id: OPP-06
+  signal: Terrain TPI-500/aspect/relative elevation
+  value: 3
+  evidence_strength: 3
+  data_readiness: warehouse
+  readiness_score: 5
+  risk: 1
+  score: 45.0
+  disposition: now
+  sources:
+  - OPP-A-06
+  rationale: Three published terrain metrics are dead weight.
+- id: OPP-01
+  signal: NMRW feature period
+  value: 4
+  evidence_strength: 4
+  data_readiness: warehouse
+  readiness_score: 5
+  risk: 2
+  score: 40.0
+  disposition: now
+  sources:
+  - OPP-A-01
+  rationale: Cheapest defensible dating gain; 2,182 sites undated.
+- id: OPP-11
+  signal: Superficial-cover host confidence
+  value: 3
+  evidence_strength: 4
+  data_readiness: warehouse
+  readiness_score: 5
+  risk: 2
+  score: 30.0
+  disposition: now
+  sources:
+  - OPP-A-11
+  rationale: 56% of sites sit under cover; a single clause in a hint today.
+- id: OPP-16
+  signal: Province/fairway/cluster pipeline
+  value: 5
+  evidence_strength: 4
+  data_readiness: warehouse
+  readiness_score: 5
+  risk: 4
+  score: 25.0
+  disposition: next
+  sources:
+  - OPP-B-05
+  rationale: Builders exist but the model may be superseded; decide retention first.
+- id: OPP-07
+  signal: Activity-date timeline/filter
+  value: 4
+  evidence_strength: 3
+  data_readiness: normalise
+  readiness_score: 4
+  risk: 2
+  score: 24.0
+  disposition: next
+  sources:
+  - OPP-A-07
+  rationale: Only 559 sites have both dates; NMRW period lifts coverage.
+- id: OPP-12
+  signal: Quarry exposure class per probe
+  value: 3
+  evidence_strength: 3
+  data_readiness: warehouse
+  readiness_score: 5
+  risk: 2
+  score: 22.5
+  disposition: later
+  sources:
+  - OPP-A-12
+  rationale: Exposure class is used in rules but never shown.
+- id: OPP-02
+  signal: NMRW evidence-class weighting
+  value: 4
+  evidence_strength: 3
+  data_readiness: warehouse
+  readiness_score: 5
+  risk: 3
+  score: 20.0
+  disposition: now
+  sources:
+  - OPP-A-02
+  rationale: Current confidence contradicts the stated evidence hierarchy.
+- id: OPP-03
+  signal: Nearest-fault strike/orientation
+  value: 4
+  evidence_strength: 3
+  data_readiness: warehouse
+  readiness_score: 5
+  risk: 3
+  score: 20.0
+  disposition: next
+  sources:
+  - OPP-A-03
+  rationale: Fault geometry is stored but only distance and a two-value type are used.
+- id: OPP-04
+  signal: Igneous proximity/Au-Ag affinity
+  value: 4
+  evidence_strength: 3
+  data_readiness: warehouse
+  readiness_score: 5
+  risk: 3
+  score: 20.0
+  disposition: next
+  sources:
+  - OPP-A-04
+  rationale: Affinity is used in the grid but invisible at site level.
+- id: OPP-10
+  signal: Link unmatched NMRW records
+  value: 5
+  evidence_strength: 4
+  data_readiness: normalise
+  readiness_score: 4
+  risk: 4
+  score: 20.0
+  disposition: next
+  sources:
+  - OPP-A-10
+  - OPP-B-07
+  rationale: Half of NMRW mine/quarry records are outside 150 m; needs measured precision,
+    not a blind radius increase.
+- id: OPP-08
+  signal: Secondary-commodity inference
+  value: 5
+  evidence_strength: 3
+  data_readiness: calibration
+  readiness_score: 1
+  risk: 4
+  score: 3.75
+  disposition: research
+  sources:
+  - OPP-A-08
+  - OPP-B-01
+  rationale: Largest untapped inference, but needs a held-out precision test and a
+    cap <=0.55. A said research; B said next; synthesis chooses research.
+- id: OPP-18
+  signal: Size-class/sparsity/Crown priors
+  value: 4
+  evidence_strength: 3
+  data_readiness: calibration
+  readiness_score: 1
+  risk: 4
+  score: 3.0
+  disposition: research
+  sources:
+  - OPP-B-08
+  rationale: Project's own reporting-probability rule; changes every estimate, needs
+    back-test.
+- id: OPP-13
+  signal: Alluvial calibration with >=5 localities
+  value: 5
+  evidence_strength: 2
+  data_readiness: calibration
+  readiness_score: 1
+  risk: 4
+  score: 2.5
+  disposition: research
+  sources:
+  - OPP-A-13
+  rationale: No model work fixes uncalibrated status; only documented localities do.
+- id: OPP-20
+  signal: 3D lode/vein geometry
+  value: 5
+  evidence_strength: 1
+  data_readiness: new_source
+  readiness_score: null
+  risk: 5
+  score: null
+  disposition: out_of_scope
+  sources:
+  - OPP-A-14
+  rationale: Needs geophysics/drilling/geochemistry not available in the public domain
+    at the required resolution.
+- id: OPP-21
+  signal: Site-scale BGS/BritPits host
+  value: 4
+  evidence_strength: 1
+  data_readiness: new_source
+  readiness_score: null
+  risk: 2
+  score: null
+  disposition: out_of_scope
+  sources:
+  - OPP-A-15
+  rationale: BGS 1:50k is licence-restricted; BritPits is derived-display only.
+traceability:
+- finding: REV-M-001
+  severity: S1
+  wp: WP-04
+  file: web/src/map/scene.ts
+  test: Scene conformance; web-e2e
+- finding: REV-M-002
+  severity: S1
+  wp: WP-02
+  file: src/geocymru/publish/publish.py
+  test: publish contract; UI fixture
+- finding: REV-M-003
+  severity: S1
+  wp: WP-03
+  file: src/geocymru/publish/publish.py
+  test: unit publication test
+- finding: REV-M-004
+  severity: S1
+  wp: WP-05, WP-06
+  file: README.md; config/expected_counts.yaml
+  test: count gate; docs
+- finding: REV-M-005
+  severity: S2
+  wp: WP-09
+  file: web/src/components/DetailPanel.tsx
+  test: structure field test
+- finding: REV-M-006
+  severity: S2
+  wp: WP-02
+  file: src/geocymru/infer/build.py
+  test: evidence contract
+- finding: REV-M-007
+  severity: S1
+  wp: WP-08
+  file: src/geocymru/precious/accounting.py
+  test: assumption-consumption test
+- finding: REV-M-008
+  severity: S2
+  wp: WP-07
+  file: src/geocymru/precious/accounting.py
+  test: prior-only invariant
+- finding: REV-M-009
+  severity: S2
+  wp: WP-07
+  file: web/src/components/EvidenceBadge.tsx
+  test: label snapshot
+- finding: REV-M-010
+  severity: S3
+  wp: WP-07
+  file: web/src/lib/precious.ts
+  test: interval copy test
+- finding: REV-M-011
+  severity: S3
+  wp: WP-14
+  file: config/layers.yaml
+  test: colour audit; web-e2e
+- finding: REV-M-012
+  severity: S2
+  wp: WP-13
+  file: src/geocymru/mcp/server.py
+  test: MCP contract
+- finding: REV-M-013
+  severity: S2
+  wp: WP-11
+  file: src/geocymru/infer/heritage.py
+  test: evidence weighting test
+- finding: REV-M-014
+  severity: S2
+  wp: WP-11
+  file: src/geocymru/infer/heritage.py
+  test: period test
+- finding: REV-M-015
+  severity: S2
+  wp: WP-10
+  file: web/src/components/DetailPanel.tsx
+  test: field utilisation
+- finding: REV-M-016
+  severity: S2
+  wp: WP-09
+  file: web/src/components/DetailPanel.tsx
+  test: surface confidence test
+- finding: REV-M-017
+  severity: S3
+  wp: WP-14
+  file: web/src/components/ReachPanel.tsx
+  test: copy test
+- finding: REV-M-018
+  severity: S3
+  wp: WP-16
+  file: web/src/components/Sidebar.tsx
+  test: first-load e2e
+- finding: REV-M-019
+  severity: S4
+  wp: WP-15
+  file: web/src/components/DetailPanel.tsx
+  test: render snapshot
+- finding: REV-M-020
+  severity: S1
+  wp: WP-01
+  file: src/geocymru/infer/build.py
+  test: clean-room CI
+- finding: REV-M-021
+  severity: S2
+  wp: WP-05, WP-13
+  file: src/geocymru/precious/build.py
+  test: manifest gate
+- finding: REV-M-022
+  severity: S2
+  wp: WP-04, WP-10
+  file: web/src/map/layerPlan.ts
+  test: grid consumer test
+- finding: REV-M-023
+  severity: S2
+  wp: WP-05
+  file: src/geocymru/validate/checks.py
+  test: validate count test
+- finding: REV-M-024
+  severity: S3
+  wp: WP-06
+  file: README.md
+  test: docs count check
+- finding: REV-M-025
+  severity: S4
+  wp: WP-06
+  file: docs/rendering-standard.md
+  test: docs check
+- finding: REV-M-026
+  severity: S3
+  wp: WP-16
+  file: web/src/components/Sidebar.tsx
+  test: layout e2e
+- finding: REV-M-027
+  severity: S4
+  wp: WP-14
+  file: web/src/lib/colours.ts
+  test: colour audit
+- finding: REV-M-028
+  severity: S3
+  wp: WP-15
+  file: web/src/components/DetailPanel.tsx
+  test: empty/error test
+- finding: REV-M-029
+  severity: S4
+  wp: WP-15
+  file: web/src/styles.css
+  test: keyboard e2e
+- finding: REV-M-030
+  severity: S4
+  wp: WP-15
+  file: web/src/styles.css
+  test: layout test
+- finding: REV-M-031
+  severity: S3
+  wp: WP-12
+  file: web/src/components/Sidebar.tsx
+  test: filter state test
+- finding: REV-M-032
+  severity: S2
+  wp: WP-12
+  file: web/src/interaction/contracts.ts
+  test: filter URL test
+- finding: REV-M-033
+  severity: S4
+  wp: WP-15
+  file: web/src/styles.css
+  test: 390 px layout test
+- finding: REV-M-034
+  severity: S4
+  wp: WP-15
+  file: web/src/components/Sidebar.tsx
+  test: keyboard e2e
+- finding: REV-M-035
+  severity: S2
+  wp: WP-13
+  file: static server config
+  test: 404 test
+non_goals:
+- No new source outside config/sources.yaml or a new licence lane.
+- No OSM records in the open sites table.
+- No coal-tip geometry or attributes; link out only.
+- No site-scale geology claim from the 1:625k host or district model.
+- No reserves/resources language for precious estimates.
+- No ownership register; tenure stays cited, dated assertions with no proprietors/officers/PSCs.
+- No new inference without a confidence cap, basis and acceptance test.
+- No accessibility conformance claim without a human audit.
+- No human-expert validation claim.

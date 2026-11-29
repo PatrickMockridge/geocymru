@@ -33,6 +33,20 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 - Gold/silver screening gains a record-derived `structure` brownfield criterion
   and extends silver support to `max(quarry_exposure, structure_support)`; the
   geology-only headline and tract table are unchanged.
+- Independent review artefacts under `docs/reviews/2026-11-29-independent-review/`
+  with a verified findings set, owner sign-off queue and improvement plan.
+- Evidence-class contract for commodities (`commodities_stated`,
+  `commodities_observed`, `commodities_inferred`, `commodities_all` and
+  per-commodity `commodity_evidence`), with observed/inferred chips in the site
+  panel.
+- Real gold/silver target synthesis: 93 gold and 92 silver targets render from
+  `precious/targets.geojson` through `state.synthesis`, with score, calibration
+  and caveat popovers.
+- Per-unit model-evidence table for the 10 deposit models, and BGS
+  process/environment plus terrain aspect/TPI-500/relative-elevation in the
+  site panel.
+- District, source, year-range and confidence filters with URL parameters and
+  an active-filter summary.
 
 ### Changed
 
@@ -50,9 +64,27 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
   and the sidebar.
 - `selection-site-halo` is a derived layer, not part of the `sites` config
   family.
+- The NMRW heritage join is wired into `build_inference`; a clean `infer`
+  rebuilds `site_features` and observed commodities.
+- Precious estimates now publish only the reachable flat-uplift model; the
+  withdrawn v1 province/fairway/cluster/indicator builders, criteria config and
+  specialist lenses are retired, and the stale artefacts and MCP aliases are
+  removed.
+- The sidebar puts Layers and the map legend first, collapses the history and
+  precious catalogues by default, and names the integrated inference register in
+  the lede.
+- Site-type, access and alluvial palettes are CVD-separated and meet a 3:1
+  graphics-contrast floor.
 
 ### Fixed
 
+- Inferred and observed commodities no longer render as stated; precious unit
+  panels show only the selected unit plus parent/unallocated rows; intervals are
+  labelled 80% P10–P90 with a not-reserves caveat.
+- Source records distinguish loading, empty and error states; the closed mobile
+  sidebar is hidden from the tab order; search supports Arrow keys and Enter.
+- Missing `/data/*` paths return 404 in preview instead of the app HTML with
+  HTTP 200.
 - Alluvial reach scoring no longer references the removed `catchment` local,
   which raised `NameError` after the per-catchment feature hoist.
 - Reaches are dissolved and line-merged before sampling, so the documented

@@ -47,7 +47,6 @@ def load_precious_config(config_dir: Path | None = None) -> PreciousConfig:
             "citations": load_citations(),
             "models": _read(root / "deposit_models.yaml").get("models", []),
             "provinces": _read(root / "provinces.yaml").get("provinces", []),
-            "lenses": _read(root / "specialist_lenses.yaml").get("lenses", []),
             "production": _read(root / "production.yaml").get("entries", []),
             "indicators": _read(root / "surface_indicators.yaml").get("indicators", []),
             "units": _read(root / "reporting_units.yaml").get("units", []),

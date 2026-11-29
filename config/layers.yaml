@@ -182,11 +182,11 @@ layers:
     colour: "#b8860b"
     colour_by: class
     colours:
-      high: "#b8860b"
-      moderate: "#d4a72c"
-      low: "#9a8a63"
+      high: "#7a5c00"
+      moderate: "#9a6b0f"
+      low: "#6f6248"
     dash: [2, 2]
-    opacity: 0.85
+    opacity: 0.95
     licence: OGL-3.0
     attribution: Natural Resources Wales; British Geological Survey; Welsh Government LiDAR
     description: >

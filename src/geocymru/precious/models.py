@@ -132,50 +132,15 @@ class SurfaceIndicator(BaseModel):
     citation_ids: list[str] = Field(default_factory=list)
 
 
-class SizeClass(BaseModel):
-    max_recorded_features: int
-    q_prior_mean: float
-    pi_prior_mean: float
-    pi_concentration: float
-    output_sigma: float
-
-
 class ModelAssumptions(BaseModel):
     draws: int = 20000
     seed: int = 20261128
-    interval: list[float] = Field(default_factory=lambda: [0.10, 0.90])
-    min_prior_mean: float = 0.05
-    max_prior_mean: float = 0.95
-
-
-class Candidates(BaseModel):
-    site_types: list[str] = Field(
-        default_factory=lambda: ["mine_underground", "workings", "mineralisation"]
-    )
-    exclude_commodities: list[str] = Field(default_factory=list)
-    pathfinder_commodities: list[str] = Field(default_factory=list)
-    max_distance_to_province_km: float = 0.0
-
-
-class Adjustments(BaseModel):
-    cluster_sparsity_weight: float = 0.35
-    crown_bias_weight: float = 0.20
-    prior_only_penalty: float = 0.25
-    size_bias: dict[str, float] = Field(default_factory=dict)
-
-
-class Scenarios(BaseModel):
-    low_multiplier: float = 0.75
-    high_multiplier: float = 1.35
 
 
 class Assumptions(BaseModel):
+    """Only the settings the reachable accounting model actually reads."""
+
     model: ModelAssumptions = Field(default_factory=ModelAssumptions)
-    candidates: Candidates = Field(default_factory=Candidates)
-    size_classes: dict[str, SizeClass]
-    adjustments: Adjustments = Field(default_factory=Adjustments)
-    scenarios: Scenarios = Field(default_factory=Scenarios)
-    reporting_bias_notes: dict[str, str] = Field(default_factory=dict)
 
 
 class PreciousConfig(BaseModel):

@@ -130,6 +130,9 @@ def get_site_inference(site_id: str) -> dict:
         "host_period": row.get("host_period"),
         "host_lithology": row.get("host_lithology"),
         "host_system_match": row.get("host_system_match"),
+        "feature_period": row.get("feature_period"),
+        "feature_period_precision": row.get("feature_period_precision"),
+        "heritage_evidence": row.get("heritage_evidence"),
         "elevation_m": row.get("elevation_m"),
         "slope_deg": row.get("slope_deg"),
         "confidence": row.get("inference_confidence"),
@@ -157,7 +160,7 @@ def commodity_evidence(
     commodity: str, stated_only: bool = True, min_confidence: float = 0.5
 ) -> list[dict]:
     """Sites with evidence for a commodity, with basis and confidence."""
-    clause = "AND c.is_inferred = false" if stated_only else ""
+    clause = "AND c.evidence_class = 'stated'" if stated_only else ""
     return _rows(
         f"""SELECT c.site_id, s.canonical_name, c.commodity, c.evidence_class,
                    c.role, c.confidence, c.basis, s.n_sources
@@ -662,13 +665,6 @@ def precious_units(parent: str | None = None, commodity: str | None = None) -> l
     )
 
 
-def precious_provinces(model: str | None = None, commodity: str | None = None) -> list[dict]:
-    """Compatibility alias for the documented reporting units."""
-    if model:
-        return [row for row in precious_units(commodity=commodity) if row["deposit_model"] == model]
-    return precious_units(commodity=commodity)
-
-
 def precious_unit(unit_id: str) -> dict:
     """One reporting unit with its estimates and cited anchors."""
     unit_id = unit_id if unit_id.startswith("unit:") else f"unit:{unit_id}"
@@ -717,33 +713,6 @@ def precious_region(region_id: str) -> dict:
         "independent production total; use the unit or parent-record estimates."
     )
     return region
-
-
-def precious_province(province_id: str) -> dict:
-    """Compatibility alias for a reporting unit or parent region."""
-    if province_id.startswith("prov:"):
-        legacy = {
-            "prov:dolgellau-gold-belt": "unit:harlech-gold",
-            "prov:coed-y-brenin": "unit:harlech-gold",
-            "prov:harlech-dome": "unit:harlech-gold",
-            "prov:halkyn-minera": "unit:ne-wales",
-            "prov:anglesey-parys": "unit:parys",
-            "prov:dolaucothi": "unit:dolaucothi",
-            "prov:great-orme": "unit:great-orme",
-            "prov:llangynog": "unit:llangynog",
-            "prov:llanrwst": "unit:llanrwst",
-            "prov:north-east-wales": "unit:ne-wales",
-        }
-        regions = {
-            "prov:central-wales": "central-wales",
-            "prov:mid-wales": "central-wales",
-            "prov:snowdonia": "snowdonia",
-            "prov:west-wales": "west-wales",
-        }
-        if province_id in regions:
-            return precious_region(regions[province_id])
-        province_id = legacy.get(province_id, province_id)
-    return precious_unit(province_id)
 
 
 def precious_tracts(
@@ -819,24 +788,6 @@ def precious_estimates(
             ORDER BY unit_id, scope, p50_oz DESC LIMIT 1000""",
         params,
     )
-
-
-def precious_evidence(unit_id: str) -> dict:
-    """Cited anchors, estimates and screening tracts for one reporting unit."""
-    unit = precious_unit(unit_id)
-    return {
-        "unit_id": unit_id,
-        "anchors": unit.get("anchors", []),
-        "estimates": unit.get("estimates", []),
-        "tracts": unit.get("tracts", []),
-        "notes": unit.get("notes", ""),
-    }
-
-
-def precious_clusters(unit_id: str | None = None) -> list[dict]:
-    """Compatibility placeholder; sparsity clusters are not yet published."""
-    del unit_id
-    return []
 
 
 def precious_validation() -> list[dict]:
@@ -1170,11 +1121,6 @@ screening estimates, not reserves, resources, grades or investment advice.
 """
 
 
-def _precious_index_resource() -> str:
-    path = WEB_DATA_DIR / "precious" / "index.json"
-    return path.read_text(encoding="utf-8") if path.exists() else "{}"
-
-
 def _precious_units_resource() -> str:
     path = WEB_DATA_DIR / "precious" / "units.geojson"
     return path.read_text(encoding="utf-8") if path.exists() else "{}"
@@ -1321,12 +1267,8 @@ def build_server():
         precious_unit,
         precious_tracts,
         precious_tract,
-        precious_provinces,
-        precious_province,
         precious_for_site,
         precious_estimates,
-        precious_evidence,
-        precious_clusters,
         precious_validation,
         history_search,
         history_get,
@@ -1360,7 +1302,6 @@ def build_server():
     server.resource("geocymru://history/citations")(_history_citations_resource)
     server.resource("geocymru://precious/schema")(_precious_schema)
     server.resource("geocymru://precious/units")(_precious_units_resource)
-    server.resource("geocymru://precious/provinces")(_precious_index_resource)
     server.resource("geocymru://precious/assumptions")(_precious_assumptions_resource)
     server.resource("geocymru://tenure/schema")(_tenure_schema)
     server.resource("geocymru://tenure/display-policy")(_tenure_display_policy)

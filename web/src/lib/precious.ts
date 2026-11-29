@@ -81,12 +81,22 @@ export interface PreciousTract {
   geom_wkt?: string;
 }
 
+export interface PreciousModelEvidence {
+  model: string;
+  cells: number;
+  mean_geology: number;
+  mean_brownfield: number;
+  mean_support: number;
+  mean_confidence: number;
+}
+
 export interface PreciousUnitDetail {
   unit: PreciousUnit;
   region: PreciousRegion;
   estimates: PreciousEstimate[];
   anchors: PreciousAnchor[];
   tracts: PreciousTract[];
+  model_evidence?: PreciousModelEvidence[];
 }
 
 export interface PreciousIndex {
@@ -221,5 +231,5 @@ export function formatInterval(row: {
   p50_oz: number;
   p90_oz: number;
 }): string {
-  return `${formatOz(row.p10_oz)} – ${formatOz(row.p90_oz)}`;
+  return `${formatOz(row.p10_oz)} – ${formatOz(row.p90_oz)} (80% interval, P10–P90)`;
 }

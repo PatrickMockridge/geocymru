@@ -39,17 +39,50 @@ export const COMMODITY_UNIVERSE: string[] = [
   ...COMMODITIES.map((commodity) => commodity.id),
   NO_COMMODITY,
 ];
+// Keep in sync with reference/districts.yaml. The sidebar fetches the names.
+export const DISTRICT_UNIVERSE: string[] = [
+  'great_orme',
+  'dolaucothi',
+  'coed_y_brenin',
+  'dolgellau_gold_belt',
+  'anglesey',
+  'south_wales_coalfield',
+  'pembrokeshire_anthracite',
+  'harlech_dome',
+  'halkyn_minera',
+  'snowdonia',
+  'slate_belt',
+  'llanharry',
+  'welsh_borderland',
+  'central_wales',
+  'south_wales_limestone',
+  'west_wales',
+  'north_east_wales',
+  'mid_wales',
+  'unassigned',
+];
+export const SITE_SOURCE_UNIVERSE: string[] = ['minescan', 'metal_mines', 'wikidata'];
 
 export type FilterState = {
   types: string[];
   commodities: string[];
   minSources: number;
+  districts: string[];
+  sources: string[];
+  yearMin: number;
+  yearMax: number;
+  minConfidence: number;
 };
 
 export const DEFAULT_FILTERS: FilterState = {
   types: [...SITE_TYPE_UNIVERSE],
   commodities: [...COMMODITY_UNIVERSE],
   minSources: 1,
+  districts: [...DISTRICT_UNIVERSE],
+  sources: [...SITE_SOURCE_UNIVERSE],
+  yearMin: 0,
+  yearMax: 9999,
+  minConfidence: 0,
 };
 
 /** The site fields the gate reads. */
@@ -57,6 +90,11 @@ export interface FilterableSite {
   site_type: string;
   commodities: string[];
   n_sources: number;
+  district_id?: string;
+  source_ids?: string[];
+  first_year?: number;
+  last_year?: number;
+  confidence?: number;
 }
 
 export function siteCommodityCodes(raw: unknown): string[] {
@@ -79,7 +117,20 @@ export function siteMatches(site: FilterableSite, filters: FilterState): boolean
   if (!filters.types.includes(site.site_type)) return false;
   const allowed = commoditySet(site);
   if (!allowed.some((code) => filters.commodities.includes(code))) return false;
-  return site.n_sources >= filters.minSources;
+  if (site.n_sources < filters.minSources) return false;
+  if (!filters.districts.includes(site.district_id ?? 'unassigned')) return false;
+  if (site.source_ids !== undefined) {
+    const sources = Array.isArray(site.source_ids)
+      ? site.source_ids
+      : String(site.source_ids ?? '')
+          .split('|')
+          .filter(Boolean);
+    if (!sources.some((source) => filters.sources.includes(source))) return false;
+  }
+  if ((site.first_year ?? 0) < filters.yearMin) return false;
+  if ((site.last_year ?? 9999) > filters.yearMax) return false;
+  if ((site.confidence ?? 0) < filters.minConfidence) return false;
+  return true;
 }
 
 /**
@@ -100,11 +151,29 @@ export function buildSiteFilter(filters: FilterState): FilterSpecification {
         ]),
       ]
     : ['boolean', false];
+  const districtExpression = filters.districts.length
+    ? ['in', ['get', 'district_id'], ['literal', filters.districts]]
+    : ['boolean', false];
+  const sourceExpression = filters.sources.length
+    ? [
+        'any',
+        ...filters.sources.map((source) => [
+          'in',
+          `|${source}|`,
+          ['coalesce', ['get', 'source_ids'], '||'],
+        ]),
+      ]
+    : ['boolean', false];
   return [
     'all',
     ['>=', ['get', 'n_sources'], filters.minSources],
+    ['>=', ['coalesce', ['get', 'confidence'], 0], filters.minConfidence],
+    ['>=', ['coalesce', ['get', 'p_start'], 0], filters.yearMin],
+    ['<=', ['coalesce', ['get', 'p_end'], 9999], filters.yearMax],
     typeExpression,
     commodityExpression,
+    districtExpression,
+    sourceExpression,
   ] as unknown as FilterSpecification;
 }
 

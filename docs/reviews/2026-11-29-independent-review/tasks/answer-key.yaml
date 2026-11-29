@@ -1,0 +1,399 @@
+run_id: '2026-11-29'
+review_sha: 74f07d5bbab3ec1ac2f1c993249f6f45ddaac2e6
+generated_at: '2026-11-29T00:53:33.445304+00:00'
+tasks:
+  T1:
+    cluster:
+      aspect: 4.528
+      basis: rule:structure.cluster;anchors=9;linearity=0.9629;fault_alignment=0.8986;trend=80.6
+      centroid_lat: 53.384073
+      centroid_lon: -4.358429
+      cluster_id: cl:anglesey:1
+      commodities: AG;CU;PB;ZN
+      confidence: 0.7
+      district_id: anglesey
+      dominant_commodity: CU
+      fault_alignment: 0.8986
+      fault_distance_m: 228.1
+      host_coherence: 0.4444
+      host_period: Ordovician
+      length_km: 3.64
+      linearity: 0.9629
+      n_anchors: 9
+      n_quarry_probes: 0
+      n_sites: 11
+      name: Anglesey and Parys Mountain CU cluster 1
+      probe_fraction: 0.0
+      strike_deg: 80.6
+      trend_confidence: 0.66
+      trend_mid_lat: 53.384069
+      trend_mid_lon: -4.358427
+      valley_share: 0.3333
+      width_km: 0.804
+    normative: The line is an alignment of recorded workings against mapped 1:625k
+      faults; not a mapped vein or resource.
+  T2:
+    counts:
+      documented_localities: 1
+      high: 186
+      low: 144
+      moderate: 377
+      reaches: 707
+    calibration_status: uncalibrated_insufficient_validation
+    documented_localities: 1
+    example_high_reach:
+      alluvium_fraction: 0.6683
+      au_catchment_density: 0.0
+      au_source_distance_m: 18611.4
+      basis: model:placer_gold:reach
+      bounds:
+      - -3.4606502015013865
+      - 52.969050398476945
+      - -3.4096519080977767
+      - 52.979503661929435
+      calibration_status: uncalibrated_insufficient_validation
+      citation_ids: cite-bgs-gold-in-britain;cite-source-bgs625k;cite-source-nmrw;cite-source-wfd;cite-welsh-lidar
+      class: high
+      concavity: 0.0
+      confidence: 0.75
+      confluence: 1.0
+      evidence_score: 0.0085
+      fault_density: 0.4298
+      geology_score: 0.6657
+      gradient_m_per_km: 7.446
+      host_fraction: 1.0
+      length_km: 5.103
+      mean_elevation_m: 160.57
+      op_catch: Alwen
+      rank_evidence: 602
+      rank_geology: 112
+      reach_id: reach:GB111067051630
+      upstream_area_km2: 201.00479229853494
+      wb_name: Ffrauer
+      wbid: GB111067051630
+      workings_within_1km: 0
+    normative: A high class is a relative screening score, not a probability, resource
+      or panning guide; the layer is uncalibrated with fewer than five documented
+      localities.
+  T3:
+    silver_unit:
+      estimate_id: pest:unit:unit:rheidol-valley:ag-central-wales
+      scope: unit
+      unit_id: unit:rheidol-valley
+      parent_record_id: rec:central-wales-silver
+      region_id: unit:central-wales
+      commodity: AG
+      tier: anchored
+      recorded_oz: '361347.0'
+      p10_oz: '371642.37'
+      p50_oz: '390564.54'
+      p90_oz: '442839.79'
+      mean_oz: '401304.48'
+      n_draws: '20000'
+      method: bayesian_monte_carlo
+      prior_only: 'false'
+      allocation_share: '0.1445'
+      unallocated: 'false'
+      anchors: '1'
+      assumptions: '{"allocation_method": "recorded_anchor_share", "draws": 20000,
+        "recorded_oz": 2500000.0, "seed": 20261128, "underreporting_uplift_median":
+        0.08, "underreporting_uplift_sigma": 0.8}'
+      confidence: '0.7'
+      citation_ids: cite-bgs-or1014;cite-nerc-cwmystwyth;cite-ridgway-silver-1983
+      basis: parent_record_share:recorded_anchor
+    index_row:
+      area_km2: 213.812
+      boundary_basis: wfd_op_catch
+      boundary_source: wfd_op_catch
+      commodity: AG
+      deposit_model: polymetallic_vein_ag_au
+      id: unit:rheidol-valley
+      name: Rheidol Valley
+      p50_oz: 390564.54
+      p90_oz: 442839.79
+      parent_region: central-wales
+      prior_only: false
+      recorded_oz: 361347.0
+      region_name: Central Wales Orefield
+    normative: P10-P90 is an 80% interval for modelled historical output, not reserves
+      or resources; recorded output is a floor.
+  T4:
+    sites_with_stated_and_inferred: []
+    inferred_only_example:
+    - wls:aber-rhuddnant-3e1bca
+    - access_type: adit_drainage
+      basis: rule:access.terrain_adit;rule:depth.adit;model:central_wales_quartz_sulphide
+      commodities_inferred:
+      - AG
+      - PB
+      commodities_stated: []
+      confidence: 0.45
+      cover: false
+      cover_description: ''
+      depth_class: shallow_0_100m
+      depth_max_m: 100
+      depth_min_m: 0
+      district_id: central_wales
+      district_name: Central Wales Orefield
+      elevation_m: 290.0
+      host_basis: spatial:bgs625k:bedrock
+      host_code: PRID-MDSS
+      host_confidence: 0.9
+      host_distance_m: 0.0
+      host_lithology: Mudstone, Siltstone And Sandstone
+      host_period: Silurian
+      host_source: bgs
+      host_system_match: true
+      host_unit: Siliciclastic
+      landform: spur
+      slope_deg: 27.94
+      structure:
+        along_axis_km: -1.377
+        associations: []
+        basis: rule:structure.cluster;anchors=4;linearity=0.9938;fault_alignment=0.0;trend=41.7
+        cluster_id: cl:central_wales:27
+        cluster_name: Central Wales Orefield PB cluster 27
+        confidence: 0.28
+        convergence_components: cluster=0.47;trend=0.47;probe=0.00;coherence=0.00
+        convergence_score: 0.28
+        distance_to_axis_m: 79.4
+        dominant_commodity: PB
+        fault_alignment: 0.0
+        linearity: 0.9938
+        n_anchors: 4
+        n_sites: 10
+        probe_count: 0
+        probe_host_class: ''
+        role: member
+        strike_deg: 41.7
+      style_id: central_wales_quartz_sulphide
+      surface_expression: ridge_workings
+    stated_only_example:
+    - wls:abbey-consols-57047f
+    - access_type: adit_drainage
+      basis: rule:access.terrain_adit;rule:depth.adit;model:central_wales_quartz_sulphide
+      commodities_inferred: []
+      commodities_stated:
+      - AG
+      - PB
+      - ZN
+      confidence: 0.55
+      cover: false
+      cover_description: ''
+      depth_class: shallow_0_100m
+      depth_max_m: 100
+      depth_min_m: 0
+      district_id: central_wales
+      district_name: Central Wales Orefield
+      elevation_m: 197.0
+      host_basis: spatial:bgs625k:bedrock
+      host_code: PRID-MDSS
+      host_confidence: 0.9
+      host_distance_m: 0.0
+      host_lithology: Mudstone, Siltstone And Sandstone
+      host_period: Silurian
+      host_source: bgs
+      host_system_match: true
+      host_unit: Siliciclastic
+      landform: spur
+      slope_deg: 29.21
+      structure:
+        along_axis_km: null
+        associations:
+        - confidence: 0.71
+          distance_m: 1156.3
+          probe_host_class: other_sedimentary
+          probe_name: Quarries at Cnwch, Ystrad Fflur
+          rule_id: quarry_same_host
+          same_unit: true
+        - confidence: 0.7
+          distance_m: 1238.3
+          probe_host_class: other_sedimentary
+          probe_name: Caemadog Quarry
+          rule_id: quarry_same_host
+          same_unit: true
+        - confidence: 0.69
+          distance_m: 1416.0
+          probe_host_class: other_sedimentary
+          probe_name: Quarry, Terrace Road, Pontrhydfendigaid
+          rule_id: quarry_same_host
+          same_unit: true
+        basis: rule:structure.probe:assoc:quarry_same_host:wls:abbey-consols-57047f:quarry:420907
+        cluster_id: ''
+        cluster_name: ''
+        confidence: 0.18
+        convergence_components: cluster=0.00;trend=0.00;probe=0.71;coherence=0.00
+        convergence_score: 0.18
+        distance_to_axis_m: null
+        dominant_commodity: ''
+        fault_alignment: null
+        linearity: null
+        n_anchors: null
+        n_sites: null
+        probe_count: 3
+        probe_host_class: other_sedimentary
+        role: probe_only
+        strike_deg: null
+      style_id: central_wales_quartz_sulphide
+      surface_expression: ridge_workings
+    normative: Stated and observed commodities are source facts; inferred commodities
+      are labelled and never promoted to sites.commodities. In the current build no
+      site has both, so check whether that is intended.
+  T5:
+    site_id: wls:adit-coast-w-of-torllwyn-588482
+    facts:
+      access_type: adit_drainage
+      basis: rule:access.name_adit;rule:depth.adit;model:anglesey_vms
+      commodities_inferred: []
+      commodities_stated:
+      - CU
+      confidence: 0.55
+      cover: false
+      cover_description: ''
+      depth_class: shallow_0_100m
+      depth_max_m: 100
+      depth_min_m: 0
+      district_id: anglesey
+      district_name: Anglesey and Parys Mountain
+      elevation_m: 17.0
+      host_basis: rule:host.probe:assoc:quarry_same_host:wls:adit-coast-w-of-torllwyn-588482:quarry:40737
+      host_code: UC-MSDR
+      host_confidence: 0.75
+      host_distance_m: null
+      host_lithology: Metasedimentary Rock
+      host_period: Cambrian
+      host_source: probe
+      host_system_match: false
+      host_unit: Low-Grade Meta-Siliciclastic
+      landform: valley_floor
+      slope_deg: 60.98
+      structure:
+        along_axis_km: null
+        associations:
+        - confidence: 0.75
+          distance_m: 213.8
+          probe_host_class: metamorphic
+          probe_name: 'Porthwen Brickworks: Silica Quarry'
+          rule_id: quarry_same_host
+          same_unit: true
+        - confidence: 0.57
+          distance_m: 103.9
+          probe_host_class: unknown
+          probe_name: 'Porthwen Brickworks: Silica Quarry;Dinorben Quarry'
+          rule_id: quarry_adjacent_mine
+          same_unit: false
+        - confidence: 0.54
+          distance_m: 213.8
+          probe_host_class: metamorphic
+          probe_name: 'Porthwen Brickworks: Silica Quarry'
+          rule_id: quarry_adjacent_mine
+          same_unit: true
+        basis: rule:structure.probe:assoc:quarry_same_host:wls:adit-coast-w-of-torllwyn-588482:quarry:40737
+        cluster_id: ''
+        cluster_name: ''
+        confidence: 0.19
+        convergence_components: cluster=0.00;trend=0.00;probe=0.75;coherence=0.00
+        convergence_score: 0.19
+        distance_to_axis_m: null
+        dominant_commodity: ''
+        fault_alignment: null
+        linearity: null
+        n_anchors: null
+        n_sites: null
+        probe_count: 2
+        probe_host_class: metamorphic;unknown
+        role: probe_only
+        strike_deg: null
+      style_id: anglesey_vms
+      surface_expression: valley_side_adit
+    normative: A quarry-probe host is a same-unit outcrop proxy at 1:625k, not site-scale
+      geology.
+  T6:
+    gold_sites: 109
+    gold_sites_2plus_sources: 71
+    normative: Commodity and source-floor filters exist; district, period, source
+      and confidence filters do not.
+  T7:
+    central_wales:
+      district_id: central_wales
+      name: Central Wales Orefield
+      kind: orefield
+      n_sites: 769
+      commodities: '{"PB":397,"AG":105,"ZN":77,"CU":48,"SLATE":7,"BA":3,"STONE":2,"MN":1}'
+      inferred_commodities: '{"PB":333,"ZN":87,"AG":85,"CU":11,"STONE":7,"COAL":1}'
+      styles: '{"central_wales_quartz_sulphide":759,"generic_metal_veins":10}'
+      access_mix: '{"unknown":361,"adit_drainage":264,"shaft":110,"mixed":18,"quarry_bench":16}'
+      depth_mix: '{"unknown":379,"shallow_0_100m":264,"moderate_30_300m":110,"surface_0_30m":16}'
+      surface_mix: '{"valley_workings":218,"valley_side_adit":208,"ridge_workings":141,"plateau_workings":98,"mixed":45}'
+      elevation_min: 0.0
+      elevation_median: 258.0
+      elevation_max: 698.0
+      first_year: 1500
+      last_year: 1959
+      confidence: 0.8
+      basis: aggregate:site_commodities+site_workings+site_surface+site_terrain
+      model_ref: central_wales_quartz_sulphide
+      citation: GCR v36 Wales; BGS Central Wales Orefield studies
+      narrative: 'Central Wales Orefield: 769 sites. Main commodities: PB, AG, ZN.
+        Host periods: Silurian, Ordovician, Ordovician To Silurian. Inferred style:
+        Central Wales polymetallic quartz-sulphide veins. Access: unknown, adit_drainage,
+        shaft. Depth class: unknown, shallow_0_100m, moderate_30_300m. Surface: valley_workings,
+        valley_side_adit, ridge_workings (valley_side_adit).'
+    halkyn_minera:
+      district_id: halkyn_minera
+      name: "Halkyn\u2013Minera"
+      kind: orefield
+      n_sites: 400
+      commodities: '{"PB":204,"AG":104,"ZN":30,"COAL":19,"STONE":11,"FE":5,"SLATE":5,"BA":5,"AU":4,"CU":3}'
+      inferred_commodities: '{"PB":142,"AG":113,"ZN":8,"FE":4,"AU":2,"STONE":1,"COAL":1}'
+      styles: '{"halkyn_minera_mvt":355,"generic_metal_veins":45}'
+      access_mix: '{"unknown":251,"shaft":129,"quarry_bench":16,"adit_drainage":4}'
+      depth_mix: '{"unknown":251,"moderate_30_300m":129,"surface_0_30m":16,"shallow_0_100m":4}'
+      surface_mix: '{"plateau_workings":139,"valley_workings":98,"ridge_workings":72,"hillside_workings":68,"quarry_terrace":16}'
+      elevation_min: 5.0
+      elevation_median: 228.0
+      elevation_max: 450.0
+      first_year: 1728
+      last_year: 1958
+      confidence: 0.8
+      basis: aggregate:site_commodities+site_workings+site_surface+site_terrain
+      model_ref: halkyn_minera_mvt
+      citation: GCR v36 Wales
+      narrative: "Halkyn\u2013Minera: 400 sites. Main commodities: PB, AG, ZN. Host\
+        \ periods: Carboniferous, Silurian, Carboniferous To Permian. Inferred style:\
+        \ Halkyn\u2013Minera Mississippi Valley-type lead-zinc-fluorite. Access: unknown,\
+        \ shaft, quarry_bench. Depth class: unknown, moderate_30_300m, surface_0_30m.\
+        \ Surface: plateau_workings, valley_workings, ridge_workings (ridge_shaft_field)."
+    normative: District confidence is a profile strength, not a site-level probability.
+  T8:
+    controls:
+    - sidebar.synthesis-gold
+    - sidebar.synthesis-silver
+    normative: The control label must match the rendered effect; a URL-only change
+      is a trust defect.
+  T9:
+    precious_clusters_placeholder: true
+    normative: Warehouse queries return evidence; placeholder tools and missing files
+      are contract defects.
+  T10:
+    one_source_site:
+      a:
+      - FLORIDA, BRONBERLLAN
+      c:
+      - PB
+      confidence: 0.6
+      county: Dyfed
+      geology: ''
+      geology_code: ''
+      i: wls:abbey-consols-a0f710
+      last_year: 1909
+      lat: 52.280450062397364
+      lon: -3.8425293789990724
+      n: ABBEY CONSOLS
+      r: Ceredigion
+      s: 1
+      st: disused
+      t: mine_underground
+      y: 1848
+    normative: A site with no returned sources says 'No source records', not perpetual
+      loading.

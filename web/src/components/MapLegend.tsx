@@ -29,8 +29,7 @@ export function MapLegend({
   onClearHighlight,
 }: MapLegendProps) {
   return (
-    <section className="map-legend">
-      <h2>Map legend</h2>
+    <div className="map-legend">
       {sections.map((section) => (
         <div className="legend-section" key={section.id}>
           <h3>{section.title}</h3>
@@ -69,6 +68,6 @@ export function MapLegend({
           </button>
         </div>
       )}
-    </section>
+    </div>
   );
 }

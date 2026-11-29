@@ -5,17 +5,16 @@ This directory holds the interpretive, project-authored material behind
 
 - `deposit_models.yaml` — published deposit-model lenses: targets, host rocks,
   criteria weights and output priors.
-- `provinces.yaml` — 13 screening provinces, their districts, accounting units,
-  themes and reporting-bias class.
-- `criteria.yaml` — how evidence is normalised to 0–1.
-- `specialist_lenses.yaml` — the expert-lens panel. These are published
-  screening models encoded as rules, not named individuals.
+- `provinces.yaml` — production-entry and surface-indicator mapping to accounting
+  units. The withdrawn v1 province geometry/fairway builder is retired; this is
+  not a published province map.
 - `surface_indicators.yaml` — documented quartz, gossan and host-rock localities
   that cannot be derived at 1:625k.
 - `production.yaml` — cited recorded output and grade-based inputs. Individual
   facts only; no bulk extract.
-- `assumptions.yaml` — priors, size classes, cluster and Crown-bias adjustments,
-  draws and interval definition.
+- `assumptions.yaml` — draws and seed only. The 80% P10–P90 quantiles and the
+  flat under-reporting uplift are constants in `precious/accounting.py`; the
+  size-class, cluster-sparsity and Crown-bias priors are a research track.
 
 Rules:
 

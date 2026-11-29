@@ -4,6 +4,8 @@
 import {
   COMMODITY_UNIVERSE,
   DEFAULT_FILTERS,
+  DISTRICT_UNIVERSE,
+  SITE_SOURCE_UNIVERSE,
   SITE_TYPE_UNIVERSE,
   clampMinSources,
 } from '../lib/filters';
@@ -44,9 +46,11 @@ export const INITIAL_STATE: UiState = {
   highlight: { kind: 'none' },
   popover: null,
   filters: {
+    ...DEFAULT_FILTERS,
     types: [...DEFAULT_FILTERS.types],
     commodities: [...DEFAULT_FILTERS.commodities],
-    minSources: DEFAULT_FILTERS.minSources,
+    districts: [...DEFAULT_FILTERS.districts],
+    sources: [...DEFAULT_FILTERS.sources],
   },
   query: '',
   layers: { visibility: {}, defaults: {} },
@@ -367,14 +371,81 @@ export function reduce(state: UiState, action: Action, lookups: Lookups = EMPTY_
         },
         'replace',
       );
+    case 'toggleDistrict':
+      return withUrl(
+        {
+          ...state,
+          filters: {
+            ...state.filters,
+            districts: toggle(state.filters.districts, action.value),
+          },
+        },
+        'replace',
+      );
+    case 'allDistricts':
+      return withUrl(
+        {
+          ...state,
+          filters: { ...state.filters, districts: [...DISTRICT_UNIVERSE] },
+        },
+        'replace',
+      );
+    case 'noDistricts':
+      return withUrl({ ...state, filters: { ...state.filters, districts: [] } }, 'replace');
+    case 'toggleSource':
+      return withUrl(
+        {
+          ...state,
+          filters: {
+            ...state.filters,
+            sources: toggle(state.filters.sources, action.value),
+          },
+        },
+        'replace',
+      );
+    case 'allSources':
+      return withUrl(
+        {
+          ...state,
+          filters: { ...state.filters, sources: [...SITE_SOURCE_UNIVERSE] },
+        },
+        'replace',
+      );
+    case 'noSources':
+      return withUrl({ ...state, filters: { ...state.filters, sources: [] } }, 'replace');
+    case 'setYearRange':
+      return withUrl(
+        {
+          ...state,
+          filters: {
+            ...state.filters,
+            yearMin: Math.max(0, Math.min(action.min, action.max)),
+            yearMax: Math.min(9999, Math.max(action.min, action.max)),
+          },
+        },
+        'replace',
+      );
+    case 'setMinConfidence':
+      return withUrl(
+        {
+          ...state,
+          filters: {
+            ...state.filters,
+            minConfidence: Math.max(0, Math.min(1, action.value)),
+          },
+        },
+        'replace',
+      );
     case 'resetFilters':
       return withUrl(
         {
           ...state,
           filters: {
+            ...DEFAULT_FILTERS,
             types: [...DEFAULT_FILTERS.types],
             commodities: [...DEFAULT_FILTERS.commodities],
-            minSources: DEFAULT_FILTERS.minSources,
+            districts: [...DEFAULT_FILTERS.districts],
+            sources: [...DEFAULT_FILTERS.sources],
           },
           query: '',
         },

@@ -92,15 +92,21 @@ export function ReachPanel({ wbid, base, onClose, onShow }: ReachPanelProps) {
           <div className="precious-caveat alluvial-caveat">
             <strong>A screening estimate, not a resource.</strong> Direct deposit information is
             not public; this score is inferred from open data and is uncalibrated (one documented
-            alluvial locality). Absence of a high class is not evidence of absence. Access needs
-            the landowner&apos;s permission and protected sites and river rules apply.
+            alluvial locality). Class thresholds are high ≥0.62, moderate 0.48–0.62 and low
+            0.35–0.48; the class is set by the geology/terrain score and recorded evidence never
+            changes it. Absence of a high class is not evidence of absence. Access needs the
+            landowner&apos;s permission and protected sites and river rules apply.
           </div>
 
           <div className="model-section">
             <h3>Scores</h3>
             <ScoreRow label="Geology and terrain" value={reach.geology_score} />
             <ScoreRow label="Recorded evidence" value={reach.evidence_score} />
-            <ScoreRow label="Confidence" value={reach.confidence} />
+            <ScoreRow
+              label="Data completeness"
+              value={reach.confidence}
+              note="Data completeness score, not a probability."
+            />
           </div>
 
           <div className="model-section">

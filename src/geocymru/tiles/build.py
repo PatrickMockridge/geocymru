@@ -40,6 +40,11 @@ def _sites_geojson(source: Path, dest: Path) -> int:
     commodity_rows: dict[str, list[str]] = {}
     for row in pl.read_parquet(NORMALIZED_DIR / "site_commodities.parquet").to_dicts():
         commodity_rows.setdefault(row["site_id"], []).append(row["commodity"])
+    source_rows: dict[str, list[str]] = {}
+    sources_path = NORMALIZED_DIR / "site_sources.parquet"
+    if sources_path.exists():
+        for row in pl.read_parquet(sources_path).to_dicts():
+            source_rows.setdefault(row["site_id"], []).append(row["source_id"])
     features = []
     for row in frame.to_dicts():
         inferred = inference.get(row["site_id"], {})
@@ -76,6 +81,7 @@ def _sites_geojson(source: Path, dest: Path) -> int:
                     "n_sources": row["n_sources"],
                     "confidence": row["confidence"],
                     "district_id": inferred.get("district_id") or "",
+                    "source_ids": "|" + "|".join(sorted(source_rows.get(row["site_id"], []))) + "|",
                     "access_type": inferred.get("access_type") or "",
                     "depth_class": inferred.get("depth_class") or "",
                     "style_id": inferred.get("style_id") or "",
@@ -359,9 +365,12 @@ def build_tiles() -> dict[str, Path]:
                 "n_sites",
                 "strike_deg",
                 "length_km",
+                "width_km",
                 "linearity",
                 "fault_alignment",
+                "valley_share",
                 "confidence",
+                "trend_confidence",
                 "basis",
             ],
         )

@@ -15,14 +15,7 @@ def load_thresholds() -> dict:
         return yaml.safe_load(handle)
 
 
-THRESHOLDS = {
-    "ridge_tpi": 5.0,
-    "spur_tpi": 2.0,
-    "slope_flat_deg": 3.0,
-    "lower_slope_tpi": -2.0,
-    "valley_tpi": -5.0,
-    "pit_roughness": 6.0,
-}
+THRESHOLDS = load_thresholds()
 
 
 def landform(

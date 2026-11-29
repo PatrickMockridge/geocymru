@@ -9,12 +9,11 @@ from geocymru.mcp.server import (
     history_search,
     history_theme,
     history_themes,
-    precious_clusters,
     precious_estimates,
     precious_for_site,
     precious_overview,
-    precious_province,
-    precious_provinces,
+    precious_unit,
+    precious_units,
     precious_validation,
     site_history,
 )
@@ -61,9 +60,9 @@ def test_precious_tools_when_warehouse_is_built():
         pytest.skip("precious warehouse not built")
     overview = precious_overview()
     assert overview["counts"]["precious_reporting_units"] >= 13
-    units = precious_provinces()
+    units = precious_units()
     assert len(units) >= 13
-    unit = precious_province("unit:harlech-gold")
+    unit = precious_unit("unit:harlech-gold")
     assert unit["estimates"]
     assert unit["anchors"]
     site = precious_for_site("wls:clogau-0a01f8")
@@ -71,5 +70,4 @@ def test_precious_tools_when_warehouse_is_built():
     rows = precious_estimates(unit_id="unit:central-wales", commodity="AG")
     assert rows
     assert all(row["p10_oz"] <= row["p50_oz"] <= row["p90_oz"] for row in rows)
-    assert isinstance(precious_clusters("unit:ne-wales"), list)
     assert precious_validation()

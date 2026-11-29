@@ -39,8 +39,8 @@ function params(search) {
 
 const preview = spawn(
   'npm',
-  ['run', 'preview', '--', '--host', '127.0.0.1', '--port', '4173'],
-  { stdio: 'ignore' },
+  ['run', 'preview', '--', '--host', '127.0.0.1', '--port', '4173', '--strictPort'],
+  { stdio: 'ignore', detached: true },
 );
 const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'geocymru-chrome-'));
 let chromium;
@@ -80,7 +80,11 @@ try {
       errors.push(message.params?.exceptionDetails?.text ?? 'runtime exception');
     }
     if (message.method === 'Log.entryAdded' && message.params?.entry?.level === 'error') {
-      errors.push(message.params.entry.text);
+      // Missing raster tiles outside the source coverage are expected; the
+      // explicit /data/* contract check below covers download 404s.
+      if (!String(message.params.entry.text).includes('Failed to load resource')) {
+        errors.push(message.params.entry.text);
+      }
     }
   };
   const send = (method, paramsPayload = {}) =>
@@ -90,6 +94,10 @@ try {
       socket.send(JSON.stringify({ id, method, params: paramsPayload }));
     });
   await new Promise((resolve) => (socket.onopen = resolve));
+  const missingData = await fetch(`${URL}data/__definitely_missing__.csv`);
+  if (missingData.status !== 404) {
+    throw new Error(`missing /data path returned ${missingData.status}, not 404`);
+  }
   await send('Page.enable');
   await send('Runtime.enable');
   await send('Log.enable');
@@ -158,6 +166,40 @@ try {
   await waitForSelector('#site-search');
   await waitForSelector('.theme-group');
   await waitForSelector('body[data-map-ready="true"]');
+
+  const layout = await evaluate(`(() => {
+    const summaries = [...document.querySelectorAll('.sidebar-section > summary')];
+    const heading = summaries.find((item) => item.textContent?.includes('Layers'));
+    const legend = summaries.find((item) => item.textContent?.includes('Map legend'));
+    const sidebar = document.querySelector('.sidebar');
+    const box = (element) => {
+      if (!element) return null;
+      const rect = element.getBoundingClientRect();
+      return { top: rect.top, bottom: rect.bottom, height: rect.height };
+    };
+    return {
+      layers: box(heading),
+      legend: box(legend),
+      openSections: document.querySelectorAll('.sidebar-section[open]').length,
+      viewport: window.innerHeight,
+      sidebarTop: sidebar?.scrollTop ?? 0,
+    };
+  })()`);
+  if (!layout.layers || layout.layers.top > layout.viewport) {
+    throw new Error(`Layers is not in the first viewport: ${JSON.stringify(layout)}`);
+  }
+  if (!layout.legend || layout.legend.top > layout.viewport * 1.5) {
+    throw new Error(`Map legend is more than one scroll away: ${JSON.stringify(layout)}`);
+  }
+  if (layout.openSections !== 1) {
+    throw new Error(`only Layers should start open: ${JSON.stringify(layout)}`);
+  }
+  const openCatalogues = await evaluate(
+    `document.querySelectorAll('.theme-group[open], .precious-region[open]').length`,
+  );
+  if (openCatalogues !== 0) {
+    throw new Error(`long catalogues should start collapsed; ${openCatalogues} are open`);
+  }
 
   const sourceHref = await evaluate(
     `document.querySelector('[data-control="footer.source-code"]')?.getAttribute('href')`,
@@ -250,6 +292,15 @@ try {
   await waitForSelector('body[data-map-ready="true"]');
   await waitForSelector('.precious-panel h2');
   await waitForSelector('[data-control="panel.show-unit"]');
+  const preciousText = await evaluate(
+    `document.querySelector('.precious-panel')?.textContent ?? ''`,
+  );
+  if (!preciousText.includes('80% interval (P10–P90)')) {
+    throw new Error(`precious interval label missing: ${preciousText.slice(0, 160)}`);
+  }
+  if (!preciousText.includes('not reserves or resources')) {
+    throw new Error(`precious reserves caveat missing: ${preciousText.slice(0, 160)}`);
+  }
   const beforeUnit = await search();
   await evaluate(`document.querySelector('[data-control="panel.show-unit"]')?.click()`);
   await sleep(1400);
@@ -344,6 +395,84 @@ try {
   );
   if (!trendText.includes(trend.name)) {
     throw new Error(`mine trend popover did not open: ${trendText.slice(0, 120)}`);
+  }
+
+  const targetFeatures = await (await fetch(`${URL}data/precious/targets.geojson`)).json();
+  const goldTarget = targetFeatures.features.find(
+    (item) => item.properties?.synthesis === 'gold',
+  );
+  if (!goldTarget) throw new Error('no gold target fixture');
+  const targetRing =
+    goldTarget.geometry.type === 'Polygon'
+      ? goldTarget.geometry.coordinates[0]
+      : goldTarget.geometry.coordinates;
+  const targetLon = targetRing[0][0];
+  const targetLat = targetRing[0][1];
+  await send('Page.navigate', {
+    url: `${URL}?e2e=1&layers=sites&synthesis=gold&z=9&lat=${targetLat}&lon=${targetLon}`,
+  });
+  await waitForSelector('body[data-map-ready="true"]');
+  for (let index = 0; index < 80; index += 1) {
+    const ready = await evaluate(`(() => {
+      const map = window.__geocymruMap;
+      if (!map?.getLayer('precious-targets-fill')) return false;
+      if (map.getLayoutProperty('precious-targets-fill', 'visibility') === 'none') return false;
+      return map.isSourceLoaded('precious-targets');
+    })()`);
+    if (ready) break;
+    await sleep(250);
+  }
+  const targetState = await evaluate(`(() => {
+    const map = window.__geocymruMap;
+    return {
+      layer: !!map?.getLayer('precious-targets-fill'),
+      visible: map?.getLayoutProperty('precious-targets-fill', 'visibility'),
+      filter: map?.getFilter('precious-targets-fill'),
+      sourceFeatures: map ? map.querySourceFeatures('precious-targets').length : 0,
+    };
+  })()`);
+  if (!targetState.layer || targetState.visible === 'none') {
+    throw new Error(`target synthesis layer is not visible: ${JSON.stringify(targetState)}`);
+  }
+  if (targetState.sourceFeatures < 1) {
+    throw new Error(`target synthesis source is empty: ${JSON.stringify(targetState)}`);
+  }
+  await evaluate(`document.querySelector('[data-control="sidebar.synthesis-silver"]')?.click()`);
+  await sleep(600);
+  const silverSearch = await search();
+  if (silverSearch.synthesis !== 'silver') {
+    throw new Error(`silver synthesis did not set the URL: ${JSON.stringify(silverSearch)}`);
+  }
+  const silverFilter = await evaluate(
+    `window.__geocymruMap?.getFilter('precious-targets-fill')`,
+  );
+  if (!JSON.stringify(silverFilter).includes('silver')) {
+    throw new Error(`silver synthesis did not change the target filter: ${silverFilter}`);
+  }
+
+  await send('Page.navigate', {
+    url: `${URL}?e2e=1&districts=central_wales&sources=minescan&year_min=1800&year_max=1900&conf=0.5`,
+  });
+  await waitForSelector('body[data-map-ready="true"]');
+  const filterState = await search();
+  if (
+    filterState.districts !== 'central_wales' ||
+    filterState.sources !== 'minescan' ||
+    filterState.year_min !== '1800' ||
+    filterState.year_max !== '1900' ||
+    filterState.conf !== '0.5'
+  ) {
+    throw new Error(`filter URL did not round-trip: ${JSON.stringify(filterState)}`);
+  }
+  const siteFilter = await evaluate(
+    `JSON.stringify(window.__geocymruMap?.getFilter('sites-circles'))`,
+  );
+  if (
+    !siteFilter.includes('central_wales') ||
+    !siteFilter.includes('minescan') ||
+    !siteFilter.includes('p_start')
+  ) {
+    throw new Error(`site filter did not include the new gates: ${siteFilter}`);
   }
 
   const inference = await (await fetch(`${URL}data/site_inference.json`)).json();
@@ -490,6 +619,10 @@ try {
     /* ignore */
   }
   chromium?.kill('SIGTERM');
-  preview.kill('SIGTERM');
+  try {
+    process.kill(-preview.pid, 'SIGTERM');
+  } catch {
+    preview.kill('SIGTERM');
+  }
   fs.rmSync(userDir, { recursive: true, force: true });
 }

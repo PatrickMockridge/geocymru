@@ -102,7 +102,11 @@ export function DistrictPanel({
           <div className="model-section">
             <h3>
               Measured profile{' '}
-              <EvidenceBadge kind="stated" label="profile" confidence={profile.confidence} />
+              <EvidenceBadge
+                kind="stated"
+                label="profile strength"
+                confidence={profile.confidence}
+              />
             </h3>
             <Mix
               title="Commodities"
@@ -121,7 +125,11 @@ export function DistrictPanel({
           <div className="model-section">
             <h3>
               Inferred underground and surface model{' '}
-              <EvidenceBadge kind="inferred" label="model" confidence={profile.confidence} />
+              <EvidenceBadge
+                kind="inferred"
+                label="district model"
+                confidence={profile.confidence}
+              />
             </h3>
             <Mix title="Access" entries={parseMix(profile.access_mix)} labels={ACCESS_LABELS} />
             <Mix title="Depth class" entries={parseMix(profile.depth_mix)} labels={DEPTH_LABELS} />

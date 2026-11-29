@@ -163,16 +163,22 @@ reconciled at the parent level, never by summing quantiles.
 Each estimate carries an 80% P10–P90 interval, `n_draws`, method, assumptions,
 citations and a confidence. `recorded_oz` is a floor. A unit with no anchor is
 `prior_only` and is labelled as such in the API and UI; it is not a measurement.
-Au and Ag are separate ledgers and are never added together.
+The reachable model applies a flat lognormal under-reporting uplift and hardcoded
+P10/P50/P90 quantiles; size-class, cluster-sparsity and Crown-bias priors are not
+applied and are a research track. Au and Ag are separate ledgers and are never
+added together.
 
 Current output: 19 estimates from 23 anchors. The old Central Wales gap is now a
 parent-record reconciliation plus an explicit unallocated row.
 
 ## Publication and consumers
 
-- `precious/index.json`, `units.geojson`, `tracts.geojson`, `sites.geojson`
+- `precious/index.json`, `units.geojson`, `tracts.geojson`, `sites.geojson`,
+  `targets.geojson`
 - `precious/units/<slug>.json`, `citations.json`, `assumptions.json`,
-  `validation.json`, `coverage.json`
+  `validation.json`, `coverage.json`. Unit detail also carries `model_evidence`:
+  mean geology, brownfield, support and confidence scores for every deposit
+  model over the unit's screening-grid cells.
 - Flat `precious_reporting_units`, `precious_regions`, `precious_site_units`,
   `precious_estimates`, `precious_site_anchors`, `precious_production`,
   `precious_validation`, `precious_grid`, `precious_tracts`,
@@ -181,9 +187,8 @@ parent-record reconciliation plus an explicit unallocated row.
 
 MCP tools: `precious_overview`, `precious_units`, `precious_unit`,
 `precious_tracts`, `precious_tract`, `precious_for_site`, `precious_estimates`,
-`precious_validation`; legacy `precious_provinces`/`precious_province` map to
-units or parent regions. Resources: `geocymru://precious/schema`, `/units`,
-`/provinces` (index), `/assumptions`.
+`precious_validation`. Resources: `geocymru://precious/schema`, `/units`,
+`/assumptions`.
 
 Tenure records link precious assets to cited rights and operating status; see
 [tenure.md](tenure.md). The web map draws unit outlines and both tract layers. Deep links use

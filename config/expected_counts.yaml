@@ -80,3 +80,67 @@ counts:
     tolerance: 0.20
     table: site_associations.parquet
     required: false
+
+  # Flagship outputs. Added after the independent review (2026-11-29): these
+  # were previously published without a drift guard. Values are the verified
+  # counts at review commit 74f07d5; update deliberately on a source refresh.
+  sites:
+    records: 2795
+    exact: false
+    tolerance: 0.05
+    table: sites.parquet
+    required: true
+  site_commodities:
+    records: 3611
+    exact: false
+    tolerance: 0.05
+    table: site_commodities.parquet
+    required: true
+  site_features:
+    records: 1767
+    exact: false
+    tolerance: 0.10
+    table: site_features.parquet
+    required: true
+  precious_grid:
+    records: 20789
+    exact: false
+    tolerance: 0.05
+    table: precious_grid.parquet
+    required: true
+  precious_estimates:
+    records: 19
+    exact: false
+    tolerance: 0.25
+    table: precious_estimates.parquet
+    required: true
+  precious_tracts:
+    records: 80
+    exact: false
+    tolerance: 0.25
+    table: precious_tracts.parquet
+    required: true
+  precious_gold_targets:
+    records: 93
+    exact: false
+    tolerance: 0.20
+    table: precious_gold_targets.parquet
+    required: true
+  precious_silver_targets:
+    records: 92
+    exact: false
+    tolerance: 0.20
+    table: precious_silver_targets.parquet
+    required: true
+  history_nodes:
+    records: 2949
+    exact: false
+    tolerance: 0.05
+    table: history_nodes.parquet
+    required: true
+  history_edges:
+    records: 7551
+    exact: false
+    tolerance: 0.05
+    table: history_edges.parquet
+    required: true

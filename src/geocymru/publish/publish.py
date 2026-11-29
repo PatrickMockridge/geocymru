@@ -17,7 +17,7 @@ import duckdb
 import orjson
 import polars as pl
 import yaml
-from shapely import wkt
+from shapely import contains_xy, wkt
 from shapely.geometry import mapping
 
 from geocymru.history.models import THEME_SUBJECTS
@@ -72,25 +72,39 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def _feature(row: dict, commodities_all: list[str]) -> dict:
+def _feature(
+    row: dict, commodities: dict[str, list[str]], source_ids: list[str]
+) -> dict:
     geometry = None
     if row.get("geom_wkt"):
         geometry = mapping(wkt.loads(row["geom_wkt"]))
     elif row.get("lon") is not None and row.get("lat") is not None:
         geometry = {"type": "Point", "coordinates": [row["lon"], row["lat"]]}
     properties = {key: row.get(key) for key in SITE_FIELDS if key != "geom_wkt"}
-    properties["commodities_all"] = ",".join(commodities_all)
-    properties["commodities_key"] = commodity_key(commodities_all)
+    properties["commodities_all"] = ",".join(commodities["all"])
+    properties["commodities_stated"] = ",".join(commodities["stated"])
+    properties["commodities_observed"] = ",".join(commodities["observed"])
+    properties["commodities_inferred"] = ",".join(commodities["inferred"])
+    properties["commodities_key"] = commodity_key(commodities["all"])
+    properties["district_id"] = row.get("district_id") or ""
+    properties["source_ids"] = "|" + "|".join(sorted(source_ids)) + "|" if source_ids else "||"
+    properties["p_start"] = row.get("first_year") or 0
+    properties["p_end"] = row.get("last_year") or 9999
     return {"type": "Feature", "id": row["site_id"], "geometry": geometry, "properties": properties}
 
 
-def _search_index_row(row: dict, commodities: list[str]) -> dict:
+def _search_index_row(
+    row: dict, commodities: dict[str, list[str]], source_ids: list[str]
+) -> dict:
     return {
         "i": row["site_id"],
         "n": row["canonical_name"],
         "a": row.get("aliases") or [],
         "t": row["site_type"],
-        "c": commodities,
+        "c": commodities["all"],
+        "cs": commodities["stated"],
+        "co": commodities["observed"],
+        "ci": commodities["inferred"],
         "r": row["region"],
         "y": row["first_year"],
         "lat": row["lat"],
@@ -102,6 +116,8 @@ def _search_index_row(row: dict, commodities: list[str]) -> dict:
         "geology_code": row.get("geology_code") or "",
         "last_year": row.get("last_year"),
         "confidence": row.get("confidence"),
+        "district_id": row.get("district_id") or "",
+        "source_ids": sorted(source_ids),
     }
 
 
@@ -728,6 +744,7 @@ def _publish_precious(con: duckdb.DuckDBPyConnection, files: list[str]) -> dict[
             "boundary_basis": row["boundary_basis"],
             "area_km2": row["area_km2"],
             "recorded_oz": unit_estimate.get(row["unit_id"], {}).get("recorded_oz"),
+            "p10_oz": unit_estimate.get(row["unit_id"], {}).get("p10_oz"),
             "p50_oz": unit_estimate.get(row["unit_id"], {}).get("p50_oz"),
             "p90_oz": unit_estimate.get(row["unit_id"], {}).get("p90_oz"),
             "prior_only": unit_estimate.get(row["unit_id"], {}).get("prior_only"),
@@ -862,9 +879,13 @@ def _publish_precious(con: duckdb.DuckDBPyConnection, files: list[str]) -> dict[
                 assumptions[path.stem] = yaml.safe_load(handle)
     assumptions["method"] = {
         "screening": "geology-only membership model; record-derived brownfield layer separate",
-        "production": "Bayesian Monte Carlo at parent-record and unit level",
+        "production": (
+            "Bayesian Monte Carlo at parent-record and unit level; flat lognormal "
+            "under-reporting uplift on recorded totals"
+        ),
         "recorded_floor": "recorded output is a floor; unallocated residual is explicit",
-        "intervals": "80% credible interval P10-P90",
+        "intervals": "80% percentile interval P10-P90 (quantiles 0.10/0.50/0.90)",
+        "priors": "size-class, cluster-sparsity and Crown-bias priors are not applied",
     }
     _write_json(root / "assumptions.json", assumptions)
     files.append("precious/assumptions.json")
@@ -963,17 +984,99 @@ def _publish_precious(con: duckdb.DuckDBPyConnection, files: list[str]) -> dict[
     )
     files.append("precious/alluvial.json")
 
+    target_features: list[dict] = []
+    for synthesis_name, filename in (
+        ("gold", "precious_gold_targets.parquet"),
+        ("silver", "precious_silver_targets.parquet"),
+    ):
+        source = NORMALIZED_DIR / filename
+        if not source.exists():
+            continue
+        for target in pl.read_parquet(source).to_dicts():
+            if not target.get("geom_wkt"):
+                continue
+            target_features.append(
+                _wkt_feature(
+                    target,
+                    {
+                        "target_id": target.get("target_id"),
+                        "synthesis": synthesis_name,
+                        "target_kind": target.get("target_kind"),
+                        "label": target.get("label"),
+                        "area_km2": target.get("area_km2"),
+                        "score": target.get("score"),
+                        "score_geology": target.get("score_geology"),
+                        "score_evidence": target.get("score_evidence"),
+                        "score_support": target.get("score_support"),
+                        "dominant_model": target.get("dominant_model"),
+                        "confidence": target.get("confidence"),
+                        "calibration_status": target.get("calibration_status"),
+                        "rank": target.get("rank"),
+                        "caveats": target.get("caveats"),
+                        "basis": target.get("basis"),
+                    },
+                )
+            )
+    if target_features:
+        _write_json(
+            root / "targets.geojson",
+            {"type": "FeatureCollection", "features": target_features},
+        )
+        files.append("precious/targets.geojson")
+
+    grid = payload.get("precious_grid") or []
+    model_names = sorted(
+        {
+            column.split("_", 1)[1]
+            for column in (grid[0].keys() if grid else [])
+            if column.startswith("geology_")
+        }
+    )
     units_dir = root / "units"
     units_dir.mkdir(parents=True, exist_ok=True)
     for row in units:
         unit_id = row["unit_id"]
         slug = _unit_slug(unit_id)
-        unit_estimates = [
+        unit_geom = wkt.loads(row["geom_wkt"]) if row.get("geom_wkt") else None
+        cells = (
+            [cell for cell in grid if contains_xy(unit_geom, cell["lon"], cell["lat"])]
+            if unit_geom is not None
+            else []
+        )
+        model_evidence = []
+        for model in model_names:
+            geology = [float(cell[f"geology_{model}"]) for cell in cells]
+            brownfield = [float(cell[f"brownfield_{model}"]) for cell in cells]
+            support = [float(cell[f"support_{model}"]) for cell in cells]
+            confidence = [float(cell[f"confidence_{model}"]) for cell in cells]
+            if not cells:
+                continue
+            model_evidence.append(
+                {
+                    "model": model,
+                    "cells": len(cells),
+                    "mean_geology": round(sum(geology) / len(geology), 4),
+                    "mean_brownfield": round(sum(brownfield) / len(brownfield), 4),
+                    "mean_support": round(sum(support) / len(support), 4),
+                    "mean_confidence": round(sum(confidence) / len(confidence), 4),
+                }
+            )
+        model_evidence.sort(
+            key=lambda item: (-item["mean_geology"], item["model"])
+        )
+        own_estimates = [
+            estimate for estimate in estimates if estimate["unit_id"] == unit_id
+        ]
+        parent_records = {
+            estimate["parent_record_id"]
+            for estimate in own_estimates
+            if estimate["parent_record_id"]
+        }
+        unit_estimates = own_estimates + [
             estimate
             for estimate in estimates
-            if estimate["unit_id"] == unit_id
-            or estimate["parent_record_id"]
-            in {item["parent_record_id"] for item in estimates if item["unit_id"] == unit_id}
+            if estimate["parent_record_id"] in parent_records
+            and estimate["scope"] in {"parent_record", "unallocated"}
         ]
         unit_anchors = [anchor for anchor in anchors if anchor["unit_id"] == unit_id]
         unit_tracts = [tract for tract in tracts if row["name"] in tract["label"]]
@@ -985,6 +1088,7 @@ def _publish_precious(con: duckdb.DuckDBPyConnection, files: list[str]) -> dict[
                 "estimates": unit_estimates,
                 "anchors": unit_anchors,
                 "tracts": unit_tracts,
+                "model_evidence": model_evidence,
             },
         )
         files.append(f"precious/units/{slug}.json")
@@ -1457,8 +1561,25 @@ def _site_inference_json() -> dict:
     structure = optional("site_structure")
     clusters = optional("mine_clusters")
     associations = optional("site_associations")
+    surfaces = optional("site_surface")
+    commodity_rows = optional("site_commodities")
+    commodity_evidence: dict[str, list[dict]] = collections.defaultdict(list)
+    if commodity_rows.height:
+        for row in commodity_rows.to_dicts():
+            commodity_evidence[row["site_id"]].append(
+                {
+                    "commodity": row.get("commodity"),
+                    "evidence_class": row.get("evidence_class"),
+                    "basis": row.get("basis"),
+                    "confidence": row.get("confidence"),
+                    "model_ref": row.get("model_ref"),
+                }
+            )
     structure_by_site = (
         {row["site_id"]: row for row in structure.to_dicts()} if structure.height else {}
+    )
+    surface_by_site = (
+        {row["site_id"]: row for row in surfaces.to_dicts()} if surfaces.height else {}
     )
     cluster_by_id = (
         {row["cluster_id"]: row for row in clusters.to_dicts()} if clusters.height else {}
@@ -1487,6 +1608,7 @@ def _site_inference_json() -> dict:
         host = host_by_site.get(site_id, {})
         cover = cover_by_site.get(site_id, {})
         st = structure_by_site.get(site_id)
+        surface = surface_by_site.get(site_id, {})
         host_source = row.get("host_source") or ("bgs" if host else "none")
         host_unit = host.get("unit_name") or ""
         host_code = host.get("unit_code") or ""
@@ -1516,6 +1638,12 @@ def _site_inference_json() -> dict:
                 "strike_deg": st.get("strike_deg"),
                 "linearity": st.get("linearity"),
                 "fault_alignment": st.get("fault_alignment"),
+                "cluster_confidence": st.get("cluster_confidence"),
+                "trend_confidence": st.get("trend_confidence"),
+                "length_km": cluster.get("length_km"),
+                "width_km": cluster.get("width_km"),
+                "valley_share": cluster.get("valley_share"),
+                "fault_distance_m": cluster.get("fault_distance_m"),
                 "distance_to_axis_m": st.get("distance_to_axis_m"),
                 "along_axis_km": st.get("along_axis_km"),
                 "probe_count": st.get("probe_count"),
@@ -1546,8 +1674,15 @@ def _site_inference_json() -> dict:
             "style_id": row["style_id"],
             "landform": row["landform"],
             "surface_expression": row["surface_expression"],
+            "surface_confidence": surface.get("confidence"),
+            "surface_basis": surface.get("basis") or "",
             "host_period": host_period,
             "host_lithology": host_lithology,
+            "host_process": host.get("process") or "",
+            "host_environment": host.get("environment") or "",
+            "feature_period": row.get("feature_period") or "",
+            "feature_period_precision": row.get("feature_period_precision") or "",
+            "heritage_evidence": row.get("heritage_evidence") or "",
             "host_unit": host_unit,
             "host_code": host_code,
             "host_distance_m": (
@@ -1560,9 +1695,19 @@ def _site_inference_json() -> dict:
             "cover": bool(cover),
             "cover_description": cover.get("unit_name") or "",
             "commodities_stated": row["commodities_stated"],
+            "commodities_observed": row.get("commodities_observed") or [],
             "commodities_inferred": row["commodities_inferred"],
+            "commodities_all": sorted(
+                set(row["commodities_stated"])
+                | set(row.get("commodities_observed") or [])
+                | set(row["commodities_inferred"])
+            ),
+            "commodity_evidence": commodity_evidence.get(site_id, []),
             "elevation_m": ground.get("elevation_m"),
             "slope_deg": ground.get("slope_deg"),
+            "aspect_class": ground.get("aspect_class") or "",
+            "tpi_500m": ground.get("tpi_500m"),
+            "relative_elev_1km": ground.get("relative_elev_1km"),
             "confidence": row["confidence"],
             "basis": row["basis"],
             "structure": structure_payload,
@@ -1633,14 +1778,11 @@ retained on every record.
 - /data/history_edges.csv — flat edge list
 - /data/history_nodes.csv — flat node list
 - /data/site_history.csv — site-to-history links
-- /data/precious/index.json — gold/silver province catalogue and Wales totals
-- /data/precious/provinces.geojson — interpretive deposit provinces
-- /data/precious/fairways.geojson — confidence fairways
-- /data/precious/clusters.geojson — under-recorded site clusters
-- /data/precious/indicators.geojson — surface indicators
+- /data/precious/index.json — gold/silver reporting-unit catalogue and Wales totals
+- /data/precious/targets.geojson — current gold/silver synthesis targets
 - /data/precious/sites.geojson — per-site modelled output and interval
-- /data/precious_provinces.csv — province evidence and confidence
-- /data/precious_estimates.csv — province, accounting-unit and site estimates
+- /data/precious/assumptions.json — draws, seed and the reachable method
+- /data/precious_estimates.csv — unit and parent-record estimates
 - /data/precious_production.csv — cited production ledger
 
 ## History graph
@@ -1656,18 +1798,18 @@ Commons with per-file licence and attribution.
 
 ## Gold and silver prospectivity
 The precious-metals layer groups Welsh gold and silver occurrences into 13
-interpretive provinces and confidence fairways, then models historical output
-with a Bayesian Monte Carlo. Recorded output is a floor; small mines and sparse
-clusters lower the reporting prior. Intervals are 80% credible intervals
-(P10-P90). Overlapping gold provinces share accounting units so they are not
-double counted. Upstream sources are BGS 1:625k, LiDAR, NMRW, GCR/RIG and cited
-production anchors. See `docs/precious-metals.md`.
+non-overlapping reporting units, then models historical output with a Bayesian
+Monte Carlo. Recorded output is a floor; the reachable model applies a flat
+lognormal under-reporting uplift and hardcoded P10/P50/P90 quantiles. Size-class,
+cluster-sparsity and Crown-bias priors are not applied. Intervals are 80%
+percentile intervals (P10-P90), not reserves or resources. Upstream sources are
+BGS 1:625k, LiDAR, NMRW, GCR/RIG and cited production anchors. See
+`docs/precious-metals.md`.
 
-MCP precious tools: `precious_overview`, `precious_provinces`,
-`precious_province`, `precious_for_site`, `precious_estimates`,
-`precious_evidence`, `precious_clusters`, `precious_validation`. Resources:
-`geocymru://precious/schema`, `geocymru://precious/provinces`,
-`geocymru://precious/assumptions`.
+MCP precious tools: `precious_overview`, `precious_units`, `precious_unit`,
+`precious_tracts`, `precious_tract`, `precious_for_site`,
+`precious_estimates`, `precious_validation`. Resources:
+`geocymru://precious/schema`, `geocymru://precious/assumptions`.
 
 MCP history tools: `history_search`, `history_get`, `history_relations`,
 `history_neighbourhood`, `site_history`, `history_themes`, `history_theme`,
@@ -1750,7 +1892,12 @@ def publish() -> dict[str, int]:
         raise FileNotFoundError("run `geocymru build` before `geocymru publish`")
 
     con = duckdb.connect(str(db_path), read_only=True)
-    sites = _rows(con, "SELECT * FROM sites WHERE is_published ORDER BY site_id")
+    sites = _rows(
+        con,
+        """SELECT s.*, d.district_id
+           FROM sites s LEFT JOIN site_districts d USING (site_id)
+           WHERE s.is_published ORDER BY s.site_id""",
+    )
     links = _rows(
         con,
         """SELECT l.* FROM site_sources l
@@ -1759,27 +1906,52 @@ def publish() -> dict[str, int]:
            ORDER BY l.site_id, l.source_id""",
     )
     snapshots = _rows(con, "SELECT * FROM source_snapshots ORDER BY source_id")
+    sources_by_site: dict[str, list[str]] = {}
+    for row in links:
+        sources_by_site.setdefault(row["site_id"], []).append(row["source_id"])
     commodity_rows = _rows(
         con,
-        """SELECT c.site_id, c.commodity FROM site_commodities c
+        """SELECT c.site_id, c.commodity, c.evidence_class FROM site_commodities c
            JOIN sites s USING (site_id)
            WHERE s.is_published ORDER BY c.site_id, c.commodity""",
     )
-    commodities_by_site: dict[str, list[str]] = {}
+    commodities_by_site: dict[str, dict[str, list[str]]] = {}
     for row in commodity_rows:
-        commodities_by_site.setdefault(row["site_id"], []).append(row["commodity"])
+        bucket = commodities_by_site.setdefault(
+            row["site_id"],
+            {"all": [], "stated": [], "observed": [], "inferred": []},
+        )
+        bucket["all"].append(row["commodity"])
+        if row["evidence_class"] in {"stated", "observed", "inferred"}:
+            bucket[row["evidence_class"]].append(row["commodity"])
+
+    def commodities_for(site_id: str) -> dict[str, list[str]]:
+        return commodities_by_site.get(
+            site_id, {"all": [], "stated": [], "observed": [], "inferred": []}
+        )
 
     WEB_DATA_DIR.mkdir(parents=True, exist_ok=True)
     sites_geojson = {
         "type": "FeatureCollection",
         "name": "geocymru_sites",
-        "features": [_feature(row, commodities_by_site.get(row["site_id"], [])) for row in sites],
+        "features": [
+            _feature(
+                row,
+                commodities_for(row["site_id"]),
+                sources_by_site.get(row["site_id"], []),
+            )
+            for row in sites
+        ],
     }
     _write_json(WEB_DATA_DIR / "sites.geojson", sites_geojson)
     _write_json(
         WEB_DATA_DIR / "search-index.json",
         [
-            _search_index_row(row, commodities_by_site.get(row["site_id"], []))
+            _search_index_row(
+                row,
+                commodities_for(row["site_id"]),
+                sources_by_site.get(row["site_id"], []),
+            )
             for row in sites
         ],
     )

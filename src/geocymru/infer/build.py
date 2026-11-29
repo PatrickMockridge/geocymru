@@ -13,6 +13,7 @@ import polars as pl
 from geocymru.infer.districts import build_districts
 from geocymru.infer.exposure import build_quarry_exposure
 from geocymru.infer.geology import build_site_geology
+from geocymru.infer.heritage import build_heritage
 from geocymru.infer.models import load_district_specs, load_mineral_systems
 from geocymru.infer.neighbours import NeighbourIndex
 from geocymru.infer.rules import access_type, depth_class, infer_commodities, match_system
@@ -68,6 +69,32 @@ def _by_site(frame: pl.DataFrame, column: str) -> dict[str, list[dict]]:
     return grouped
 
 
+def _commodity_sets(frame: pl.DataFrame) -> dict[str, set[str]]:
+    grouped: dict[str, set[str]] = collections.defaultdict(set)
+    if frame.height == 0:
+        return grouped
+    for row in frame.select("site_id", "commodity").to_dicts():
+        grouped[row["site_id"]].add(row["commodity"])
+    return grouped
+
+
+def _modal_text(rows: list[dict], field: str) -> str:
+    counts = collections.Counter(
+        str(row.get(field) or "") for row in rows if row.get(field)
+    )
+    return counts.most_common(1)[0][0] if counts else ""
+
+
+def _observed_display(
+    observed: dict[str, set[str]], stated: dict[str, set[str]]
+) -> dict[str, set[str]]:
+    """Observed codes add to the panel only when they are not already stated."""
+    return {
+        site_id: codes - stated.get(site_id, set())
+        for site_id, codes in observed.items()
+    }
+
+
 def _apply_probe_hosts(
     host_by_site: dict[str, dict], probe_hosts: dict[str, dict]
 ) -> int:
@@ -96,13 +123,19 @@ def _apply_probe_hosts(
     return fallbacks
 
 
+def _refresh_joins(sites: pl.DataFrame) -> None:
+    """Rebuild every join that inference reads, so a clean `infer` is whole."""
+    build_site_geology(sites)
+    build_districts(sites)
+    build_quarry_exposure()
+    build_heritage(sites)
+
+
 def build_inference() -> dict[str, int]:
     sites = pl.read_parquet(NORMALIZED_DIR / "sites.parquet")
     # These joins are inputs to inference and were previously built only by
     # hand or by an older pipeline; refresh them so a clean `infer` is whole.
-    build_site_geology(sites)
-    build_districts(sites)
-    build_quarry_exposure()
+    _refresh_joins(sites)
     geology = _load("site_geology.parquet")
     terrain = _load("site_terrain.parquet")
     districts = _load("site_districts.parquet")
@@ -122,10 +155,18 @@ def build_inference() -> dict[str, int]:
     )
     features_by_site = _by_site(features, "site_id")
 
-    stated = _read_commodities()
-    stated_by_site: dict[str, set[str]] = collections.defaultdict(set)
-    for row in stated.to_dicts():
-        stated_by_site[row["site_id"]].add(row["commodity"])
+    commodities_frame = _read_commodities()
+    stated_by_site = _commodity_sets(_load("site_commodities_stated.parquet"))
+    observed_by_site = _commodity_sets(_load("site_commodities_nmrw.parquet"))
+    # Show an observed commodity only when it adds to the stated set; a stated
+    # commodity always wins the display. The union remains the anchor set.
+    observed_display_by_site = _observed_display(observed_by_site, stated_by_site)
+    # Structural anchors and neighbour inference use stated OR observed
+    # commodities; only the published evidence fields are split by class.
+    anchor_by_site: dict[str, set[str]] = collections.defaultdict(set)
+    for source in (stated_by_site, observed_by_site):
+        for site_id, codes in source.items():
+            anchor_by_site[site_id] |= codes
 
     host_by_site: dict[str, dict] = {}
     for site_id, rows in geology_by_site.items():
@@ -138,7 +179,7 @@ def build_inference() -> dict[str, int]:
         geology_by_site,
         terrain_by_site,
         district_by_site,
-        stated_by_site,
+        anchor_by_site,
         district_names,
     )
     host_probe_fallbacks = _apply_probe_hosts(
@@ -146,13 +187,13 @@ def build_inference() -> dict[str, int]:
     )
     neighbour_index = NeighbourIndex(
         sites.to_dicts(),
-        dict(stated_by_site),
+        dict(anchor_by_site),
         host_by_site,
         district_by_site,
         trends_by_site=structure.trend_by_site,
     )
     unresolved_before = sum(
-        1 for site in sites.to_dicts() if not stated_by_site.get(site["site_id"])
+        1 for site in sites.to_dicts() if not anchor_by_site.get(site["site_id"])
     )
 
     inferred_rows: list[dict] = []
@@ -168,11 +209,19 @@ def build_inference() -> dict[str, int]:
         district = district_by_site.get(site_id, {"district_id": "unassigned"})
         district_id = district["district_id"]
         district_system = district_specs.get(district_id, {}).get("system_id")
-        feature_types = {row["feature_type"] for row in features_by_site.get(site_id, [])}
+        site_features = features_by_site.get(site_id, [])
+        feature_types = {row["feature_type"] for row in site_features}
+        feature_period = _modal_text(site_features, "feature_period")
+        feature_period_precision = _modal_text(
+            site_features, "feature_period_precision"
+        )
+        heritage_evidence = _modal_text(site_features, "evidence_class")
+        anchor_set = anchor_by_site.get(site_id, set())
         stated_set = stated_by_site.get(site_id, set())
+        observed_set = observed_display_by_site.get(site_id, set())
 
         style_id, style_basis, style_conf = match_system(
-            site, host, stated_set, district_system, systems
+            site, host, anchor_set, district_system, systems
         )
         host_period = (host.get("period") or "").casefold()
         host_lithology = (host.get("lithology") or "").casefold()
@@ -189,24 +238,24 @@ def build_inference() -> dict[str, int]:
         system_access = systems.get(district_system or "", {}).get("access_style", "")
         access, access_basis, access_conf = access_type(
             site, feature_types, district_id, landform_class,
-            ground.get("slope_deg"), stated_set, system_access,
+            ground.get("slope_deg"), anchor_set, system_access,
         )
         depth, depth_min, depth_max, depth_basis, depth_conf = depth_class(
-            access, district_id, stated_set
+            access, district_id, anchor_set
         )
         surface, surface_conf = surface_expression(
             access, landform_class, feature_types, site.get("site_type") or ""
         )
 
         system_commodities = set(systems.get(district_system or "", {}).get("commodities", []))
-        if district_system and stated_set and not (stated_set & system_commodities):
+        if district_system and anchor_set and not (anchor_set & system_commodities):
             conflict_rows.append(
                 {
                     "site_id": site_id,
                     "name": site["canonical_name"],
                     "district_id": district_id,
                     "district_system": district_system,
-                    "commodities": ",".join(sorted(stated_set)),
+                    "commodities": ",".join(sorted(anchor_set)),
                 }
             )
 
@@ -214,11 +263,11 @@ def build_inference() -> dict[str, int]:
             neighbour_index.support(
                 site, site.get("site_type") or "unknown", district_id, host, district_system
             )
-            if not stated_set
+            if not anchor_set
             else None
         )
         for row in infer_commodities(
-            site, host, district_system, systems, stated_set, support
+            site, host, district_system, systems, anchor_set, support
         ):
             inferred_rows.append(
                 {
@@ -289,11 +338,15 @@ def build_inference() -> dict[str, int]:
                 "surface_expression": surface,
                 "host_period": host.get("period") or "",
                 "host_lithology": host.get("lithology") or "",
+                "feature_period": feature_period,
+                "feature_period_precision": feature_period_precision,
+                "heritage_evidence": heritage_evidence,
                 "host_system_match": host_match,
                 "host_source": host_source,
                 "host_probe_id": host_probe_id,
                 "host_basis": host_basis,
                 "commodities_stated": sorted(stated_set),
+                "commodities_observed": sorted(observed_set),
                 "commodities_inferred": sorted(set(inferred_here)),
                 "confidence": round(min(access_conf, depth_conf, style_conf), 2),
                 "basis": f"{access_basis};{depth_basis};{style_basis}",
@@ -302,7 +355,7 @@ def build_inference() -> dict[str, int]:
 
     all_commodities = _dedupe_commodities(
         pl.concat(
-            [stated, pl.DataFrame(inferred_rows, schema={
+            [commodities_frame, pl.DataFrame(inferred_rows, schema={
                 "site_id": pl.String, "commodity": pl.String, "role": pl.String,
                 "evidence_class": pl.String, "source_id": pl.String,
                 "source_record_id": pl.String, "raw_value": pl.String,
@@ -311,7 +364,7 @@ def build_inference() -> dict[str, int]:
             })],
             how="vertical_relaxed",
         )
-    ) if inferred_rows else stated
+    ) if inferred_rows else commodities_frame
     all_commodities.write_parquet(NORMALIZED_DIR / "site_commodities.parquet")
 
     resolved_sites = set(all_commodities["site_id"].to_list())

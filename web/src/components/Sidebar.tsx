@@ -1,19 +1,25 @@
 // SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import {
   COMMODITIES,
   COMMODITY_LABELS,
   NO_COMMODITY,
   SITE_TYPES,
+  SOURCE_LABELS,
 } from '../lib/data';
-import { COMMODITY_UNIVERSE, SITE_TYPE_UNIVERSE } from '../lib/filters';
+import {
+  COMMODITY_UNIVERSE,
+  DISTRICT_UNIVERSE,
+  SITE_SOURCE_UNIVERSE,
+  SITE_TYPE_UNIVERSE,
+} from '../lib/filters';
 import type { AlluvialIndex } from '../lib/alluvial';
 import type { HistoryThemeIndex } from '../lib/history';
 import type { PreciousIndex } from '../lib/precious';
 import type { LayerConfig } from '../map/map';
-import { commodityLabel, siteTypeLabel } from '../interaction/labels';
+import { commodityLabel, humanise, siteTypeLabel } from '../interaction/labels';
 import { highlightLabel, legendSections } from '../interaction/legend';
 import { useDispatch, useUiState } from '../interaction/runtime';
 import { layerVisible } from '../interaction/selectors';
@@ -31,6 +37,9 @@ export interface SearchEntry {
   a: string[];
   t: string;
   c: string[];
+  cs?: string[];
+  co?: string[];
+  ci?: string[];
   r: string;
   y: number | null;
   lat: number | null;
@@ -38,6 +47,8 @@ export interface SearchEntry {
   s?: number;
   st?: string;
   county?: string;
+  district_id?: string;
+  source_ids?: string[];
   geology?: string;
   geology_code?: string;
   last_year?: number | null;
@@ -66,30 +77,65 @@ interface SidebarProps {
   onToggleAlluvial: () => void;
 }
 
-function SectionHead({
+function searchCommodityText(entry: SearchEntry): string {
+  const stated = (entry.cs ?? []).map(commodityLabel);
+  const observed = (entry.co ?? []).map((code) => `${commodityLabel(code)} · observed`);
+  const inferred = (entry.ci ?? []).map((code) => `${commodityLabel(code)} · inferred`);
+  const all = [...stated, ...observed, ...inferred];
+  return all.length > 0 ? all.join(', ') : siteTypeLabel(entry.t);
+}
+
+function SidebarSection({
   title,
+  summary,
   onAll,
   onNone,
-  summary,
+  defaultOpen = false,
+  children,
 }: {
   title: string;
-  onAll: () => void;
-  onNone: () => void;
   summary?: string;
+  onAll?: () => void;
+  onNone?: () => void;
+  defaultOpen?: boolean;
+  children: ReactNode;
 }) {
   return (
-    <div className="section-head">
-      <h2>{title}</h2>
-      <div className="section-actions">
-        <button className="link-button" onClick={onAll}>
-          All
-        </button>
-        <button className="link-button" onClick={onNone}>
-          None
-        </button>
+    <details className="sidebar-section" open={defaultOpen}>
+      <summary>
+        <span className="sidebar-section-title">{title}</span>
         {summary && <span className="section-count">{summary}</span>}
-      </div>
-    </div>
+        {(onAll || onNone) && (
+          <span className="section-actions" onClick={(event) => event.stopPropagation()}>
+            {onAll && (
+              <button
+                className="link-button"
+                onClick={(event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  onAll();
+                }}
+              >
+                All
+              </button>
+            )}
+            {onNone && (
+              <button
+                className="link-button"
+                onClick={(event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  onNone();
+                }}
+              >
+                None
+              </button>
+            )}
+          </span>
+        )}
+      </summary>
+      <div className="sidebar-section-body">{children}</div>
+    </details>
   );
 }
 
@@ -125,6 +171,7 @@ export function Sidebar({
   const highlight = useUiState((value) => value.highlight);
   const dispatch = useDispatch();
   const [focused, setFocused] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
 
   const results = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -143,6 +190,28 @@ export function Sidebar({
   const layersOn = genericLayers.filter((layer) =>
     layerVisible(visibility, defaults, layer.id, layer.default === true),
   ).length;
+  const activeFilters: string[] = [];
+  if (filters.types.length < SITE_TYPE_UNIVERSE.length) {
+    activeFilters.push(`${filters.types.length} site type${filters.types.length === 1 ? '' : 's'}`);
+  }
+  if (filters.commodities.length < COMMODITY_UNIVERSE.length) {
+    activeFilters.push(
+      `${filters.commodities.length} commodit${filters.commodities.length === 1 ? 'y' : 'ies'}`,
+    );
+  }
+  if (filters.minSources > 1) activeFilters.push(`${filters.minSources}+ sources`);
+  if (filters.districts.length < DISTRICT_UNIVERSE.length) {
+    activeFilters.push(`${filters.districts.length} district${filters.districts.length === 1 ? '' : 's'}`);
+  }
+  if (filters.sources.length < SITE_SOURCE_UNIVERSE.length) {
+    activeFilters.push(`${filters.sources.length} source${filters.sources.length === 1 ? '' : 's'}`);
+  }
+  if (filters.yearMin > 0 || filters.yearMax < 9999) {
+    activeFilters.push(`${filters.yearMin || '…'}–${filters.yearMax === 9999 ? '…' : filters.yearMax}`);
+  }
+  if (filters.minConfidence > 0) {
+    activeFilters.push(`confidence ≥ ${Math.round(filters.minConfidence * 100)}%`);
+  }
 
   return (
     <aside className="sidebar">
@@ -157,14 +226,18 @@ export function Sidebar({
       </div>
 
       <p className="lede">
-        {total.toLocaleString()} sites consolidated from MINESCAN, NRW Metal Mines and Wikidata.
-        Every site keeps its source records.
+        One register of {total.toLocaleString()} mine, quarry and working sites, with per-site
+        host rock, inferred underground and structural models, alluvial gold screening and
+        gold/silver reporting units. Every statement keeps its source record.
       </p>
 
       <p className="showing">
         Showing <strong>{visibleCount.toLocaleString()}</strong> of{' '}
         {total.toLocaleString()} sites
       </p>
+      {activeFilters.length > 0 && (
+        <p className="active-filters">Active: {activeFilters.join(' · ')}</p>
+      )}
 
       <div className="search-wrap">
         <label className="field-label" htmlFor="site-search">
@@ -179,7 +252,15 @@ export function Sidebar({
           aria-expanded={focused}
           aria-controls="search-results"
           aria-autocomplete="list"
-          onChange={(event) => dispatch({ type: 'setQuery', value: event.target.value })}
+          aria-activedescendant={
+            activeIndex >= 0 && results[activeIndex]
+              ? `search-result-${activeIndex}`
+              : undefined
+          }
+          onChange={(event) => {
+            setActiveIndex(-1);
+            dispatch({ type: 'setQuery', value: event.target.value });
+          }}
           onFocus={() => setFocused(true)}
           onBlur={(event) => {
             if (!event.currentTarget.parentElement?.contains(event.relatedTarget as Node | null)) {
@@ -187,7 +268,29 @@ export function Sidebar({
             }
           }}
           onKeyDown={(event) => {
-            if (event.key === 'Escape') setFocused(false);
+            if (event.key === 'Escape') {
+              setFocused(false);
+              setActiveIndex(-1);
+              return;
+            }
+            if (event.key === 'ArrowDown' && results.length > 0) {
+              event.preventDefault();
+              setActiveIndex((current) => (current + 1) % results.length);
+              return;
+            }
+            if (event.key === 'ArrowUp' && results.length > 0) {
+              event.preventDefault();
+              setActiveIndex(
+                (current) => (current <= 0 ? results.length - 1 : current - 1),
+              );
+              return;
+            }
+            if (event.key === 'Enter' && activeIndex >= 0 && results[activeIndex]) {
+              event.preventDefault();
+              onPick(results[activeIndex]);
+              dispatch({ type: 'setQuery', value: '' });
+              setActiveIndex(-1);
+            }
           }}
         />
         {focused && results.length > 0 && (
@@ -195,8 +298,9 @@ export function Sidebar({
             {results.map((entry) => (
               <li key={entry.i}>
                 <button
+                  id={`search-result-${results.indexOf(entry)}`}
                   role="option"
-                  aria-selected={false}
+                  aria-selected={results.indexOf(entry) === activeIndex}
                   data-control="sidebar.search-result"
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => {
@@ -206,7 +310,7 @@ export function Sidebar({
                 >
                   <span>{entry.n}</span>
                   <small>
-                    {entry.c.map(commodityLabel).join(', ') || siteTypeLabel(entry.t)}
+                    {searchCommodityText(entry)}
                     {entry.r ? ` · ${entry.r}` : ''}
                   </small>
                 </button>
@@ -223,34 +327,13 @@ export function Sidebar({
         Reset filters · show all
       </button>
 
-      <ThemeList
-        themes={themes}
-        selectedTheme={selectedTheme}
-        onSelectTheme={onSelectTheme}
-      />
-
-      <PreciousList
-        index={precious}
-        selectedProvince={selectedProvince}
-        preciousMode={preciousMode}
-        onSelectProvince={onSelectProvince}
-        onToggle={onTogglePrecious}
-      />
-
-      <AlluvialCard
-        index={alluvial}
-        enabled={alluvialOn}
-        available={alluvialAvailable}
-        onToggle={onToggleAlluvial}
-      />
-
-      <section>
-        <SectionHead
-          title="Layers"
-          onAll={() => dispatch({ type: 'allLayers' })}
-          onNone={() => dispatch({ type: 'noLayers' })}
-          summary={`${layersOn}/${genericLayers.length}`}
-        />
+      <SidebarSection
+        title="Layers"
+        onAll={() => dispatch({ type: 'allLayers' })}
+        onNone={() => dispatch({ type: 'noLayers' })}
+        summary={`${layersOn}/${genericLayers.length}`}
+        defaultOpen
+      >
         <div className="check-list">
           {genericLayers.map((layer) => (
             <label key={layer.id} className="check">
@@ -269,10 +352,83 @@ export function Sidebar({
             </label>
           ))}
         </div>
-      </section>
+      </SidebarSection>
 
-      <section>
-        <h2>Terrain</h2>
+      <SidebarSection
+        title="Map legend"
+        summary={`Colour: ${colourBy.replaceAll('_', ' ')}`}
+      >
+        <label className="field-label" htmlFor="colour-by">
+          Colour sites by
+        </label>
+        <select
+          id="colour-by"
+          className="select-input"
+          data-control="sidebar.colour"
+          value={colourBy}
+          onChange={(event) =>
+            dispatch({
+              type: 'setColourBy',
+              value: event.target.value as 'site_type' | 'access_type' | 'depth_class',
+            })
+          }
+        >
+          <option value="site_type">Site type</option>
+          <option value="access_type">Access type</option>
+          <option value="depth_class">Depth class</option>
+        </select>
+        <p className="hint">The legend below follows this choice.</p>
+        <MapLegend
+          sections={legendSections({
+            colourBy,
+            precious: preciousState,
+            synthesis,
+            visibleLayers: genericLayers
+              .filter((layer) =>
+                layerVisible(visibility, defaults, layer.id, layer.default === true),
+              )
+              .map((layer) => layer.id),
+          })}
+          geology={legend}
+          highlightLabel={highlightLabel(highlight)}
+          onClearHighlight={() => dispatch({ type: 'clearHighlight' })}
+        />
+      </SidebarSection>
+
+      <SidebarSection
+        title="Alluvial gold"
+        summary={alluvial ? `${alluvial.counts.reaches} reaches` : 'model estimate'}
+      >
+        <AlluvialCard
+          index={alluvial}
+          enabled={alluvialOn}
+          available={alluvialAvailable}
+          onToggle={onToggleAlluvial}
+        />
+      </SidebarSection>
+
+      <SidebarSection
+        title="Gold & silver"
+        summary={precious ? `${precious.counts.units} units` : undefined}
+      >
+        <PreciousList
+          index={precious}
+          selectedProvince={selectedProvince}
+          preciousMode={preciousMode}
+          onSelectProvince={onSelectProvince}
+          onToggle={onTogglePrecious}
+        />
+      </SidebarSection>
+
+      <SidebarSection title="Mining history" summary={`${themes.length} themes`}>
+        <ThemeList
+          themes={themes}
+          selectedTheme={selectedTheme}
+          onSelectTheme={onSelectTheme}
+        />
+      </SidebarSection>
+
+      <SidebarSection title="Terrain">
         <label className="check">
           <input
             type="checkbox"
@@ -282,10 +438,9 @@ export function Sidebar({
           />
           3D terrain
         </label>
-      </section>
+      </SidebarSection>
 
-      <section>
-        <h2>Target synthesis</h2>
+      <SidebarSection title="Target synthesis">
         <div className="button-row">
           <button
             className={synthesis === 'gold' ? 'pill active' : 'pill'}
@@ -306,42 +461,14 @@ export function Sidebar({
             Silver
           </button>
         </div>
-      </section>
+      </SidebarSection>
 
-      <section>
-        <h2>Colour sites by</h2>
-        <select
-          className="select-input"
-          aria-label="Colour sites by"
-          data-control="sidebar.colour"
-          value={colourBy}
-          onChange={(event) =>
-            dispatch({
-              type: 'setColourBy',
-              value: event.target.value as 'site_type' | 'access_type' | 'depth_class',
-            })
-          }
-        >
-          <option value="site_type">Site type</option>
-          <option value="access_type">Access type</option>
-          <option value="depth_class">Depth class</option>
-        </select>
-      </section>
-
-      <MapLegend
-        sections={legendSections({ colourBy, precious: preciousState })}
-        geology={legend}
-        highlightLabel={highlightLabel(highlight)}
-        onClearHighlight={() => dispatch({ type: 'clearHighlight' })}
-      />
-
-      <section>
-        <SectionHead
-          title="Site type"
-          onAll={() => dispatch({ type: 'allTypes' })}
-          onNone={() => dispatch({ type: 'noTypes' })}
-          summary={`${filters.types.length}/${SITE_TYPE_UNIVERSE.length}`}
-        />
+      <SidebarSection
+        title="Site type"
+        onAll={() => dispatch({ type: 'allTypes' })}
+        onNone={() => dispatch({ type: 'noTypes' })}
+        summary={`${filters.types.length}/${SITE_TYPE_UNIVERSE.length}`}
+      >
         <div className="check-list">
           {SITE_TYPES.map((type) => (
             <label key={type.id} className="check">
@@ -356,15 +483,14 @@ export function Sidebar({
             </label>
           ))}
         </div>
-      </section>
+      </SidebarSection>
 
-      <section>
-        <SectionHead
-          title="Commodity"
-          onAll={() => dispatch({ type: 'allCommodities' })}
-          onNone={() => dispatch({ type: 'noCommodities' })}
-          summary={`${filters.commodities.length}/${COMMODITY_UNIVERSE.length}`}
-        />
+      <SidebarSection
+        title="Commodity"
+        onAll={() => dispatch({ type: 'allCommodities' })}
+        onNone={() => dispatch({ type: 'noCommodities' })}
+        summary={`${filters.commodities.length}/${COMMODITY_UNIVERSE.length}`}
+      >
         <div className="chip-group">
           <h3>Metals</h3>
           <div className="chips">
@@ -411,10 +537,9 @@ export function Sidebar({
             </button>
           </div>
         </div>
-      </section>
+      </SidebarSection>
 
-      <section>
-        <h2>Corroboration</h2>
+      <SidebarSection title="Corroboration">
         <label className="range-row">
           <input
             type="range"
@@ -433,10 +558,110 @@ export function Sidebar({
           Two or more independent sources is a strong signal that a site is real and correctly
           placed.
         </p>
-      </section>
+      </SidebarSection>
 
-      <section>
-        <h2>Data</h2>
+      <SidebarSection
+        title="District"
+        onAll={() => dispatch({ type: 'allDistricts' })}
+        onNone={() => dispatch({ type: 'noDistricts' })}
+        summary={`${filters.districts.length}/${DISTRICT_UNIVERSE.length}`}
+      >
+        <details className="filter-details">
+          <summary>Choose districts</summary>
+          <div className="check-list">
+            {DISTRICT_UNIVERSE.map((district) => (
+              <label key={district} className="check">
+                <input
+                  type="checkbox"
+                  checked={filters.districts.includes(district)}
+                  data-control="sidebar.filter-district"
+                  onChange={() => dispatch({ type: 'toggleDistrict', value: district })}
+                />
+                {humanise(district)}
+              </label>
+            ))}
+          </div>
+        </details>
+      </SidebarSection>
+
+      <SidebarSection title="Period">
+        <div className="range-row">
+          <input
+            type="number"
+            className="select-input"
+            aria-label="Earliest year"
+            data-control="sidebar.year-min"
+            min={0}
+            max={9999}
+            value={filters.yearMin}
+            onChange={(event) =>
+              dispatch({
+                type: 'setYearRange',
+                min: Number(event.target.value),
+                max: filters.yearMax,
+              })
+            }
+          />
+          <span>to</span>
+          <input
+            type="number"
+            className="select-input"
+            aria-label="Latest year"
+            data-control="sidebar.year-max"
+            min={0}
+            max={9999}
+            value={filters.yearMax}
+            onChange={(event) =>
+              dispatch({
+                type: 'setYearRange',
+                min: filters.yearMin,
+                max: Number(event.target.value),
+              })
+            }
+          />
+        </div>
+        <p className="hint">Sites with no recorded date pass only while the range is open.</p>
+      </SidebarSection>
+
+      <SidebarSection
+        title="Sources"
+        onAll={() => dispatch({ type: 'allSources' })}
+        onNone={() => dispatch({ type: 'noSources' })}
+        summary={`${filters.sources.length}/${SITE_SOURCE_UNIVERSE.length}`}
+      >
+        <div className="check-list">
+          {SITE_SOURCE_UNIVERSE.map((source) => (
+            <label key={source} className="check">
+              <input
+                type="checkbox"
+                checked={filters.sources.includes(source)}
+                data-control="sidebar.filter-source"
+                onChange={() => dispatch({ type: 'toggleSource', value: source })}
+              />
+              {SOURCE_LABELS[source] ?? humanise(source)}
+            </label>
+          ))}
+        </div>
+      </SidebarSection>
+
+      <SidebarSection title="Minimum confidence">
+        <label className="range-row">
+          <input
+            type="range"
+            min={0}
+            max={0.8}
+            step={0.05}
+            value={filters.minConfidence}
+            data-control="sidebar.min-confidence"
+            onChange={(event) =>
+              dispatch({ type: 'setMinConfidence', value: Number(event.target.value) })
+            }
+          />
+          <span>{Math.round(filters.minConfidence * 100)}%</span>
+        </label>
+      </SidebarSection>
+
+      <SidebarSection title="Data" summary="Downloads">
         <ul className="data-links">
           <li>
             <a href={`${BASE}data/sites.geojson`}>Download GeoJSON</a>
@@ -466,7 +691,7 @@ export function Sidebar({
             <a href={`${BASE}data/precious/index.json`}>Download precious-metals index</a>
           </li>
           <li>
-            <a href={`${BASE}data/precious_provinces.csv`}>Download prospectivity provinces</a>
+            <a href={`${BASE}data/precious/targets.geojson`}>Download synthesis targets</a>
           </li>
           <li>
             <a href={`${BASE}data/precious_estimates.csv`}>Download modelled production</a>
@@ -475,7 +700,7 @@ export function Sidebar({
             <a href={`${BASE}data/llms.txt`}>Agent data notes</a>
           </li>
         </ul>
-      </section>
+      </SidebarSection>
 
       <footer className="sidebar-footer">
         <p>

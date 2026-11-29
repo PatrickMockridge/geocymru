@@ -124,11 +124,11 @@ export function PreciousPanel({
       <div className="chip-row">
         <span className="chip">{unit.area_km2.toLocaleString()} km²</span>
         <span className="chip">{humanise(unit.boundary_basis)}</span>
-        {unit.prior_only && <span className="badge prior-only">prior only</span>}
       </div>
 
       <div className="precious-caveat">
-        <strong>Production is historical and modelled.</strong> The unit is a reporting boundary,
+        <strong>Production is historical and modelled.</strong> Intervals are 80% P10–P90 for
+        modelled historical output, not reserves or resources. The unit is a reporting boundary,
         not a geological claim. Parent records are not summed with child units; an explicit
         unallocated residual is kept where the record cannot be split.
       </div>
@@ -159,6 +159,12 @@ export function PreciousPanel({
               </strong>
               <span className={`badge ${row.tier}`}>{humanise(row.tier)}</span>
               {row.prior_only && <span className="badge prior-only">prior only</span>}
+              {row.anchors === 0 && <span className="badge prior-only">no anchor</span>}
+              {row.anchors > 0 && (
+                <span className="chip">
+                  {row.anchors} anchor{row.anchors === 1 ? '' : 's'}
+                </span>
+              )}
             </div>
             {row.scope === 'scenario' ? (
               <p className="hint">Scenario: {formatOz(row.p50_oz)} {row.source_variants}</p>
@@ -179,6 +185,45 @@ export function PreciousPanel({
           </div>
         ))}
       </div>
+
+      {detail.model_evidence && detail.model_evidence.length > 0 && (
+        <div className="model-section">
+          <h3>Model evidence</h3>
+          <details>
+            <summary>
+              Mean screening-grid scores for {detail.model_evidence.length} deposit models in
+              this unit
+            </summary>
+            <table className="model-evidence">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Geology</th>
+                  <th>Brownfield</th>
+                  <th>Support</th>
+                  <th>Confidence</th>
+                </tr>
+              </thead>
+              <tbody>
+                {detail.model_evidence.map((row) => (
+                  <tr key={row.model}>
+                    <td>{humanise(row.model)}</td>
+                    <td>{row.mean_geology.toFixed(2)}</td>
+                    <td>{row.mean_brownfield.toFixed(2)}</td>
+                    <td>{row.mean_support.toFixed(2)}</td>
+                    <td>{row.mean_confidence.toFixed(2)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="hint">
+              Screening scores, not probabilities or resources. The geology column is the
+              geology-only screen; brownfield adds recorded-site evidence; support adds quarry
+              and structural evidence.
+            </p>
+          </details>
+        </div>
+      )}
 
       <div className="model-section">
         <h3>Recorded anchors</h3>

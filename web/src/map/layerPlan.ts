@@ -84,10 +84,16 @@ export const PRECIOUS_SITE_LAYER_IDS = [
   'precious-sites-symbol',
 ] as const satisfies readonly MapLayerId[];
 
+export const PRECIOUS_TARGET_LAYER_IDS = [
+  'precious-targets-fill',
+  'precious-targets-line',
+] as const satisfies readonly MapLayerId[];
+
 export const PRECIOUS_ALL_LAYER_IDS = [
   ...PRECIOUS_UNIT_LAYER_IDS,
   ...PRECIOUS_TRACT_LAYER_IDS,
   ...PRECIOUS_SITE_LAYER_IDS,
+  ...PRECIOUS_TARGET_LAYER_IDS,
 ] as const satisfies readonly MapLayerId[];
 
 export const HISTORY_LAYER_IDS = [

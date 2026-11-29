@@ -26,9 +26,9 @@ It ships three things from one pipeline:
 
 ## What is in the first release
 
-- 2,778 published mine, quarry and working sites from MINESCAN (1,393), NRW
-  Metal Mines (1,470) and Wikidata (1,055), deduplicated to 937 two-source and
-  92 three-source sites.
+- 2,778 published mine, quarry and working sites (2,795 resolved in total) from
+  MINESCAN (1,393), NRW Metal Mines (1,470) and Wikidata (1,055), deduplicated
+  to 943 two-source and 90 three-source sites.
 - **1,944 sites with a stated commodity**, including 531 stated coal and 112
   stated slate, after adding Wikidata P1056 products and NMRW mine types.
   Including inferred and observed evidence, 2,755 sites have a commodity; 23
@@ -40,8 +40,11 @@ It ships three things from one pipeline:
   function of interaction state, with effects as values. See
   `docs/rendering-standard.md`, `docs/state-model.md` and
   `docs/ui-interaction.md`.
-- **10,607 NMRW heritage features** joined to sites: adits, shafts, levels,
-  spoil, leats, inclines, engine houses and water wheels.
+- **10,607 NMRW heritage records screened**, of which **1,717 are joined to
+  1,024 sites** (1,767 feature rows) at the 150 m join with an ambiguity guard:
+  adits, shafts, levels, spoil, leats, inclines, engine houses and water wheels.
+  Records not matched to a site remain in the heritage layer but are not used as
+  site evidence.
 - **Per-site host rock** from BGS 1:625k, plus superficial cover and nearest
   fault.
 - **Per-site terrain** from the Welsh 1 m LiDAR DTM: elevation, slope, aspect,
@@ -62,11 +65,12 @@ It ships three things from one pipeline:
   environment and heritage, and science and survey. Every published site is a
   graph node with district and stated-commodity context; documented people,
   organisations, events, artefacts and places are cited.
-- **Gold and silver prospectivity**: 13 deposit provinces, confidence fairways,
-  under-recorded clusters, surface indicators and a Bayesian historical
-  production model with 80% intervals. Recorded output is a floor; small mines
-  and sparse clusters lower the reporting prior. The history theme
-  `precious-metals-and-the-crown` links the law, mints, coinage and record loss.
+- **Gold and silver prospectivity**: 13 non-overlapping reporting units,
+  synthesis targets and a Bayesian historical production model with 80%
+  intervals. Recorded output is a floor; the reachable model applies a flat
+  under-reporting uplift and does not apply size-class, cluster-sparsity or
+  Crown-bias priors. The history theme `precious-metals-and-the-crown` links the
+  law, mints, coinage and record loss.
 - BGS bedrock, superficial deposits and faults; 474 GCR sites and 840 RIGS.
 
 **Measured vs inferred.** Everything from a source is `stated` or `observed`.
@@ -133,9 +137,9 @@ Tools: `search_sites`, `get_site`, `get_site_inference`, `commodity_evidence`,
 `list_districts`, `district_profile`, `districts_near`, `inference_explain`,
 `mine_clusters`, `mine_cluster`, `nearby`, `sites_in_bbox`, `commodity_summary`,
 `timeline`, `precious_overview`,
-`precious_provinces`, `precious_province`, `precious_for_site`,
-`precious_estimates`, `precious_evidence`, `precious_clusters`,
-`precious_validation`, `history_search`,
+`precious_units`, `precious_unit`, `precious_tracts`, `precious_tract`,
+`precious_for_site`, `precious_estimates`, `precious_validation`,
+`history_search`,
 `history_get`, `history_relations`, `history_neighbourhood`, `site_history`,
 `history_themes`, `history_theme`, `history_timeline`, `history_citations`,
 `geology_at`, `sources_for_site`, and a guarded read-only `sql_query`. Resources:

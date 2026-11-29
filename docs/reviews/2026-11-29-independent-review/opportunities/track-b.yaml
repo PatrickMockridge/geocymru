@@ -1,0 +1,176 @@
+# Track B opportunity register — data science, pipeline integrity, uncertainty
+# Priority in the synthesis is value x evidence_strength x data_readiness / risk.
+# data_readiness: 5 warehouse, 4 normalise, 2 declared_not_ingested, 1 new_source/calibration.
+- id: OPP-B-01
+  signal: "Inferred commodities for sites that already have stated/observed commodities"
+  data_location: "data/normalized/site_commodities.parquet; site_features.parquet; site_geology.parquet; src/geocymru/infer/rules.py:128-137"
+  method: >-
+    Remove the `if stated: return []` short-circuit for a separate, clearly
+    labelled inferred layer: run the district-model and neighbour rules on the
+    1,959 stated/observed sites, write evidence_class=inferred rows with basis,
+    model_ref and confidence, cap at 0.85, and never promote them to
+    sites.commodities or seed a cluster/trend.
+  value: 5
+  evidence_strength: 4
+  data_readiness: warehouse
+  risk: 3
+  confidence_cap: "<=0.85"
+  disposition: next
+  rationale: >-
+    Currently 802 inferred-only sites get co-product/pathfinder inference while
+    1,959 stated/observed sites get none. The inputs (host, district, neighbours,
+    features) are already in the warehouse; the risk is double-counting or
+    contaminating the stated register, so keep the inferred plane separate and
+    publish a precision check against held-out stated commodities.
+
+- id: OPP-B-02
+  signal: "Published gold/silver synthesis targets (93 gold, 92 silver geometries) are not rendered"
+  data_location: "data/normalized/precious_gold_targets.parquet; precious_silver_targets.parquet; web/public/data/precious/index.json"
+  method: >-
+    Consume UiState.synthesis in buildScene/layerPlan and add target layers
+    (fill/outline plus label) to the existing map, with the same confidence cap
+    and caveat language as the tract layer. Keep the control URL state and make
+    it affect the Scene.
+  value: 5
+  evidence_strength: 5
+  data_readiness: warehouse
+  risk: 2
+  confidence_cap: "<=0.85"
+  disposition: now
+  rationale: >-
+    The tables and geometries are already built and published; the only missing
+    piece is the Scene/layer consumer. Fixes the S1 trust defect REV-B-002 and
+    makes the app's flagship "target synthesis" control real.
+
+- id: OPP-B-03
+  signal: "40 per-model screening-grid evidence columns are computed but never shown"
+  data_location: "data/normalized/precious_grid.parquet (geology_/brownfield_/support_/confidence_ x 10 models)"
+  method: >-
+    Add a model selector (or let the synthesis pill choose a model) that reads
+    geology_<model>, support_<model> and confidence_<model> for the selected
+    cell/unit and shows them in the precious panel or a raster style. Or stop
+    computing/publishing the unused columns.
+  value: 4
+  evidence_strength: 5
+  data_readiness: warehouse
+  risk: 2
+  confidence_cap: "<=0.85"
+  disposition: now
+  rationale: >-
+    All 40 columns are fully populated across 20,789 cells and exported as a
+    9 MB CSV, but only ag_synthesis/au_synthesis are read. This is the largest
+    block of unused computed evidence in the warehouse and the most direct answer
+    to "are we making the most of the information".
+
+- id: OPP-B-04
+  signal: "Trend/cluster evidence is richer than the popover exposes"
+  data_location: "data/normalized/mine_clusters.parquet; site_structure.parquet; web/src/interaction/registry.ts:438-466"
+  method: >-
+    Promote the trend popover to a panel/section with labelled anchor count,
+    valley_share, host_coherence, fault types, trend_confidence, length/width and
+    the "alignment of workings, not a vein/resource" caveat; link to the member
+    sites and their structure rows.
+  value: 4
+  evidence_strength: 4
+  data_readiness: warehouse
+  risk: 1
+  confidence_cap: "<=0.85"
+  disposition: now
+  rationale: >-
+    The data already exists and the trend is clickable, but anchor count is only
+    inside the raw basis string and the limit sentence sits elsewhere. A small
+    presentation change turns a good feature into auditable evidence.
+
+- id: OPP-B-05
+  signal: "Province/fairway/under-recorded-cluster/indicator evidence pipeline is written but not wired"
+  data_location: "src/geocymru/precious/provinces.py:119,216,309; src/geocymru/precious/evidence.py:175; data/normalized/precious_provinces.parquet (stale 15:05)"
+  method: >-
+    Call build_fairways/build_clusters/build_indicators/build_evidence from
+    build_precious, write precious_provinces/evidence/fairways/clusters/indicators,
+    add them to PRECIOUS_TABLES, manifest.json and datapackage.json, and update
+    llms.txt. If the model is retired, delete the stale files and the links.
+  value: 5
+  evidence_strength: 4
+  data_readiness: warehouse
+  risk: 4
+  confidence_cap: "<=0.85"
+  disposition: next
+  rationale: >-
+    The builders exist and the stale outputs are still advertised, but the
+    province model may be superseded; decide first whether to keep it. Wiring it
+    restores the under-recording and fairway evidence the contract promises.
+
+- id: OPP-B-06
+  signal: "Per-commodity evidence should be a public contract field"
+  data_location: "data/normalized/site_commodities.parquet (basis, model_ref, confidence, evidence_class); web/src/components/DetailPanel.tsx:101-143"
+  method: >-
+    Publish site_inference.json commodities as objects (commodity, evidence_class,
+    basis, model_ref, confidence) or add commodities_observed plus a
+    commodity_evidence table; render the basis in the chip details and expose it
+    in MCP.
+  value: 4
+  evidence_strength: 5
+  data_readiness: warehouse
+  risk: 2
+  confidence_cap: "<=0.85"
+  disposition: now
+  rationale: >-
+    The pipeline already stores the reason for every inferred and observed row;
+    the JSON/UI flatten it away. This fixes REV-B-006 and REV-B-012 and gives the
+    evidence-class semantics B4 asks for.
+
+- id: OPP-B-07
+  signal: "Only 1,767 of 10,607 NMRW records join to a site at 150 m"
+  data_location: "data/normalized/src_nmrw.parquet; site_features.parquet; src/geocymru/infer/heritage.py:97-163"
+  method: >-
+    Publish matched/unmatched counts and test a second-tier linkage: feature to
+    nearest site at 150-500 m with a lower confidence, or feature-to-district
+    context where no site matches. Keep the single-nearest/ambiguity rule and do
+    not create sites from NMRW.
+  value: 4
+  evidence_strength: 4
+  data_readiness: normalise
+  risk: 3
+  confidence_cap: "<=0.85"
+  disposition: next
+  rationale: >-
+    8,890 records are currently unused for site evidence. A wider join would add
+    access/surface evidence, but the 60 m ambiguity guard and 150 m radius were
+    chosen to avoid false attribution, so this needs a measured precision check,
+    not a blind radius increase.
+
+- id: OPP-B-08
+  signal: "Size-class, sparsity and Crown-bias priors are published but not implemented"
+  data_location: "config/precious/assumptions.yaml; src/geocymru/precious/estimates.py (unreachable); src/geocymru/precious/accounting.py"
+  method: >-
+    Either port the size-class/sparsity/Crown-bias/prior-penalty logic into
+    accounting.build_estimates and publish a low/high sensitivity, or remove it
+    from assumptions.json/llms.txt and describe the flat-uplift model. Calibrate
+    against held-out recorded totals before claiming an improvement.
+  value: 4
+  evidence_strength: 3
+  data_readiness: calibration
+  risk: 4
+  confidence_cap: "<=0.85"
+  disposition: research
+  rationale: >-
+    This is the project's own reporting-probability rule, but applying it changes
+    every modelled estimate and needs a calibration/back-test design; not a quick
+    wiring change. Research first, then implement with a published sensitivity.
+
+- id: OPP-B-09
+  signal: "707 alluvial reaches, 186 high, have no ranked list/download"
+  data_location: "data/normalized/precious_watercourses.parquet; web/public/data/precious/alluvial.json"
+  method: >-
+    Add a reach list/table sorted by class and rank, a CSV download in manifest
+    and datapackage, and retain the ?reach= deep link. Keep the one-locality
+    calibration caveat adjacent to every list.
+  value: 3
+  evidence_strength: 4
+  data_readiness: warehouse
+  risk: 1
+  confidence_cap: "<=0.85"
+  disposition: later
+  rationale: >-
+    The map and reach panel work well; a list adds discovery without new data.
+    Lower priority than the flagship target/synthesis and evidence-contract work.

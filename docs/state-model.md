@@ -58,13 +58,21 @@ For a site `s`, define
 ## 3. Gates and visibility
 
 ```
-typeGate_S(t)      = [t ∈ S.T]
-commodityGate_S(k) = [κ(k) ∩ S.C ≠ ∅]
-sourceGate_S(n)    = [n ≥ S.m]
+typeGate_S(t)        = [t ∈ S.T]
+commodityGate_S(k)   = [κ(k) ∩ S.C ≠ ∅]
+corroborationGate_S(n) = [n ≥ S.m]
+districtGate_S(d)    = [d ∈ S.D]
+sourceGate_S(s)      = [s ∩ S.SRC ≠ ∅]
+yearGate_S(a,b)      = [a ≥ S.y0] · [b ≤ S.y1]
+confidenceGate_S(c)  = [c ≥ S.cmin]
 
-visible_S(s)       = typeGate_S(s.type)
-                     · commodityGate_S(s.commodities)
-                     · sourceGate_S(s.n_sources)
+visible_S(s)         = typeGate_S(s.type)
+                       · commodityGate_S(s.commodities)
+                       · corroborationGate_S(s.n_sources)
+                       · districtGate_S(s.district_id)
+                       · sourceGate_S(s.source_ids)
+                       · yearGate_S(s.first_year, s.last_year)
+                       · confidenceGate_S(s.confidence)
 layerVisible_S(l)  = S.L(l)
 ```
 
@@ -84,11 +92,23 @@ noCommodities      = λS. S[C := ∅]
 
 setMinSources(n)   = λS. S[m := clamp(n, 1, 3)]
 
+toggleDistrict(d)  = λS. S[D := S.D △ {d}]
+allDistricts       = λS. S[D := DistrictId]
+noDistricts        = λS. S[D := ∅]
+
+toggleSource(x)    = λS. S[SRC := S.SRC △ {x}]
+allSources         = λS. S[SRC := SourceId]
+noSources          = λS. S[SRC := ∅]
+
+setYearRange(a,b)  = λS. S[y0 := min(a,b), y1 := max(a,b)]
+setMinConfidence(c)= λS. S[cmin := clamp(c, 0, 1)]
+
 toggleLayer(l)     = λS. S[L := S.L[l ↦ ¬S.L(l)]]
 allLayers          = λS. S[L := λ_. 1]
 noLayers           = λS. S[L := λ_. 0]
 
-resetFilters       = λS. S[T := TypeId, C := U_C, m := 1]
+resetFilters       = λS. S[T := TypeId, C := U_C, m := 1, D := DistrictId,
+                            SRC := SourceId, y0 := 0, y1 := 9999, cmin := 0]
 ```
 
 `resetFilters` deliberately leaves `L` unchanged. Resetting filters and resetting
@@ -188,16 +208,26 @@ commodityExpr = C = ∅ ? ['boolean', false]
                            ['in', `|${c}|`,
                              ['coalesce', ['get','commodities_key'], '|NONE|']])]
 
-filter = ['all', ['>=', ['get','n_sources'], m], typeExpr, commodityExpr]
+filter = ['all',
+          ['>=', ['get','n_sources'], m],
+          ['>=', ['coalesce', ['get','confidence'], 0], cmin],
+          ['>=', ['coalesce', ['get','p_start'], 0], y0],
+          ['<=', ['coalesce', ['get','p_end'], 9999], y1],
+          typeExpr, commodityExpr,
+          districtExpr, sourceExpr]
 ```
+
+`districtExpr` is an `in` test over `district_id`; `sourceExpr` is an `any` of
+`['in', '|source|', ['coalesce', ['get','source_ids'], '||']]`. Empty district,
+source or commodity sets emit `['boolean', false]`.
 
 The delimiters make `|CO|` distinct from `|COAL|`; the previous substring test
 matched cobalt when the user asked for coal. An empty set emits
 `['boolean', false]`, so it matches nothing rather than omitting the clause.
 
-The JavaScript `siteMatches` reads the `commodities` array from the search index,
-which is built from the full `site_commodities` evidence (stated, observed and
-inferred), so the count in the sidebar and the map filter agree.
+The JavaScript `siteMatches` reads `cs`/`co`/`ci` and `source_ids` from the
+search index, so the count in the sidebar and the map filter agree. `cs` is
+stated-only; observed and inferred commodities remain separate.
 
 ## 8. Layers
 
@@ -231,6 +261,10 @@ and is implemented once as `layerVisible` in
 ?z=&lat=&lon=
 &types=all|none|mine_underground,workings
 &commodities=all|none|AU,PB,NONE
+&districts=all|none|central_wales,anglesey
+&sources=all|none|minescan,wikidata
+&year_min=0..9999&year_max=0..9999
+&conf=0..1
 &layers=all|none|sites,bedrock
 &min=1|2|3
 &q=<search text>

@@ -62,9 +62,11 @@ sources:
     licence: OGL-3.0
     licence_url: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
     notes: >
-      Filtered with CQL to 10,368 mining and quarrying records out of 112,894.
-      Record types include MINE, QUARRY, COAL, SLATE, LEVEL, ADIT, SHAFT,
-      SPOIL, HEAP, INCLINE, LEAT, TRAM, ENGINE, WATER WHEEL, HUSH.
+      10,607 mining and quarrying records are ingested (10,368 matched the
+      initial CQL filter out of 112,894). Of these, 1,717 records join to 1,024
+      sites at 150 m; the rest remain unmatched heritage features. Record types
+      include MINE, QUARRY, COAL, SLATE, LEVEL, ADIT, SHAFT, SPOIL, HEAP,
+      INCLINE, LEAT, TRAM, ENGINE, WATER WHEEL, HUSH.
     last_verified: 2026-11-28
 
   wfd_catchments:

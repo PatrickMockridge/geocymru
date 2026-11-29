@@ -4,7 +4,13 @@
 import { SITE_TYPES } from '../lib/data';
 import { ACCESS_HEX, DEPTH_HEX, HERITAGE_HEX, PRECIOUS_HEX } from '../lib/colours';
 import { ACCESS_LABELS, DEPTH_LABELS, FEATURE_LABELS } from '../lib/inference';
-import type { ColourMode, FeatureKind, Highlight, PreciousOverlay } from './model';
+import type {
+  ColourMode,
+  FeatureKind,
+  Highlight,
+  PreciousOverlay,
+  SynthesisMode,
+} from './model';
 import { FEATURE_SPECS } from './registry';
 
 export type LegendShape = 'circle' | 'diamond' | 'square' | 'triangle' | 'outline' | 'line';
@@ -32,6 +38,7 @@ const MARK_KINDS: readonly FeatureKind[] = [
   'district',
   'precious-unit',
   'tract',
+  'precious-target',
   'fault',
   'alluvial-reach',
   'mine-trend',
@@ -42,9 +49,12 @@ const MARK_KINDS: readonly FeatureKind[] = [
 export function legendSections(state: {
   readonly colourBy: ColourMode;
   readonly precious: PreciousOverlay;
+  readonly synthesis?: SynthesisMode;
+  readonly visibleLayers?: readonly string[];
 }): LegendSection[] {
   const marks: LegendItem[] = [];
   for (const kind of MARK_KINDS) {
+    if (kind === 'precious-target' && (state.synthesis ?? 'off') === 'off') continue;
     const legend = FEATURE_SPECS[kind].legend;
     if (legend) {
       marks.push({
@@ -96,6 +106,31 @@ export function legendSections(state: {
       })),
     },
   ];
+
+  if (state.visibleLayers?.includes('alluvial_gold')) {
+    sections.push({
+      id: 'alluvial-class',
+      title: 'Alluvial gold class',
+      items: [
+        { id: 'alluvial:high', label: 'High', shape: 'line', colour: '#7a5c00' },
+        { id: 'alluvial:moderate', label: 'Moderate', shape: 'line', colour: '#9a6b0f' },
+        { id: 'alluvial:low', label: 'Low', shape: 'line', colour: '#6f6248' },
+      ],
+    });
+  }
+  if (state.visibleLayers?.includes('mine_structure')) {
+    sections.push({
+      id: 'trend-commodity',
+      title: 'Interpreted trend commodity',
+      items: [
+        { id: 'trend:AU', label: 'Gold', shape: 'line', colour: '#b8860b' },
+        { id: 'trend:AG', label: 'Silver', shape: 'line', colour: '#6b7280' },
+        { id: 'trend:PB', label: 'Lead', shape: 'line', colour: '#4b5563' },
+        { id: 'trend:ZN', label: 'Zinc', shape: 'line', colour: '#7c6f64' },
+        { id: 'trend:CU', label: 'Copper', shape: 'line', colour: '#b45309' },
+      ],
+    });
+  }
 
   if (state.precious.kind !== 'off') {
     sections.push({

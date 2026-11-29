@@ -1,7 +1,6 @@
 // SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { useEffect, useState } from 'react';
 import type { HistoryThemeIndex } from '../lib/history';
 
 interface ThemeListProps {
@@ -11,12 +10,6 @@ interface ThemeListProps {
 }
 
 export function ThemeList({ themes, selectedTheme, onSelectTheme }: ThemeListProps) {
-  const [openGroups, setOpenGroups] = useState<Set<string>>(new Set());
-  useEffect(() => {
-    if (themes.length > 0) {
-      setOpenGroups((current) => (current.size > 0 ? current : new Set([themes[0].subject])));
-    }
-  }, [themes]);
   const groups = new Map<string, HistoryThemeIndex[]>();
   for (const theme of themes) {
     const list = groups.get(theme.subject) ?? [];
@@ -28,27 +21,13 @@ export function ThemeList({ themes, selectedTheme, onSelectTheme }: ThemeListPro
   const ordered = [...groups.keys()];
   if (themes.length === 0) return null;
   return (
-    <section className="theme-list">
-      <h2>Mining history</h2>
+    <div className="theme-list">
       <p className="hint">
         Curated stories across Welsh mining. Documented links are cited; district context is not a
         site-level claim.
       </p>
       {ordered.map((group) => (
-        <details
-          key={group}
-          className="theme-group"
-          open={openGroups.has(group)}
-          onToggle={(event) => {
-            const open = event.currentTarget.open;
-            setOpenGroups((current) => {
-              const next = new Set(current);
-              if (open) next.add(group);
-              else next.delete(group);
-              return next;
-            });
-          }}
-        >
+        <details key={group} className="theme-group">
           <summary>{group}</summary>
           <div className="theme-buttons">
             {(groups.get(group) ?? []).map((theme) => (
@@ -68,6 +47,6 @@ export function ThemeList({ themes, selectedTheme, onSelectTheme }: ThemeListPro
           </div>
         </details>
       ))}
-    </section>
+    </div>
   );
 }

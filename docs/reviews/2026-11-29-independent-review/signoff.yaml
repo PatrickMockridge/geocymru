@@ -1,0 +1,77 @@
+# Owner sign-off queue — every verified S1, 2026-11-29
+# Decision is deliberately `pending_owner` for all entries. The synthesis editor
+# did not have, and does not fabricate, owner approval.
+# recommended_action: fix_now | fix_next | accept_risk | reject
+review_sha: "74f07d5bbab3ec1ac2f1c993249f6f45ddaac2e6"
+run_id: "2026-11-29"
+policy: "One entry per verified S1. S1 downgrades require a recorded reason in adjudication.yaml; none were downgraded."
+owner_decisions:
+  decided_at: "2026-11-29"
+  scope: "All 16 work packages, phased; execution stops after WP-05, WP-09, WP-12 and WP-16 for review."
+  target_synthesis: "Wire the Gold/Silver control to the existing 93 gold / 92 silver target tables."
+  precious_v1_and_priors: "Retire the withdrawn precious-v1 artefacts and withdraw the unapplied published priors; document the flat-uplift model. Priors return only as a research track."
+entries:
+  - id: REV-M-001
+    title: "Gold/Silver target-synthesis pills change the URL only; no Scene consumer"
+    severity: S1
+    decision: pending_owner
+    recommended_action: fix_now
+    reason: >-
+      Deterministic false affordance and the only UI route to 93 gold / 92 silver
+      published targets. Either wire state.synthesis to Scene/layerPlan or remove
+      the control and URL key before release.
+    human_signoff_required: false
+  - id: REV-M-002
+    title: "Public site contract flattens stated/observed/inferred"
+    severity: S1
+    decision: pending_owner
+    recommended_action: fix_now
+    reason: >-
+      802 inferred-only and 15 observed-only sites display a different evidence
+      class than the data carries, contrary to the stated rule that inferred
+      commodities never enter sites.commodities. Fix the public contract and the
+      panel fallback together.
+    human_signoff_required: false
+  - id: REV-M-003
+    title: "Precious unit panels attribute sibling units' production to the selected unit"
+    severity: S1
+    decision: pending_owner
+    recommended_action: fix_now
+    reason: >-
+      Public production figures are attributed to the wrong named unit (7x-15x
+      overstatement). The fix is small but changes which figures are published
+      under each unit, so the owner must approve the corrected attribution
+      wording.
+    human_signoff_required: true
+  - id: REV-M-004
+    title: "README claims 10,607 NMRW features joined; 1,767 rows on 1,024 sites are joined"
+    severity: S1
+    decision: pending_owner
+    recommended_action: fix_now
+    reason: >-
+      Sixfold overstatement of the README's main heritage proposition, not caught
+      by any gate. Correct the claim, config/sources.yaml and the count audit,
+      and add a joined-feature gate. Owner must approve public wording.
+    human_signoff_required: true
+  - id: REV-M-007
+    title: "Published uncertainty config and method are not consumed by the reachable estimator"
+    severity: S1
+    decision: pending_owner
+    recommended_action: fix_next
+    reason: >-
+      Published assumptions.json/llms.txt advertise a size/sparsity/Crown/prior
+      model that accounting.py does not run; this repeats a prior-audit P1 and
+      breaches the reporting-probability rule. The fix requires an owner decision
+      between implementing the published prior (with sensitivity) and withdrawing
+      it, so it is sequenced after the trust fixes but before new inference.
+    human_signoff_required: true
+  - id: REV-M-020
+    title: "Clean infer cannot rebuild the NMRW feature join or observed commodities"
+    severity: S1
+    decision: pending_owner
+    recommended_action: fix_now
+    reason: >-
+      A clean checkout loses 1,767 feature rows, 43 observed commodity rows and
+      143 feature-derived classifications. Wire build_heritage into the data
+      chain and add a clean-room CI check before any release built from source.
+    human_signoff_required: false

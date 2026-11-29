@@ -55,6 +55,39 @@ def check_counts() -> list[str]:
     return errors
 
 
+def check_manifest() -> list[str]:
+    """Every advertised published file must exist and match the site count."""
+    errors: list[str] = []
+    path = WEB_DATA_DIR / "manifest.json"
+    if not path.exists():
+        return ["manifest.json missing"]
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    for relative in (manifest.get("files") or {}):
+        if not (WEB_DATA_DIR / relative).exists():
+            errors.append(f"manifest advertises missing file: {relative}")
+
+    sites_path = NORMALIZED_DIR / "sites.parquet"
+    if sites_path.exists():
+        published = pl.read_parquet(sites_path).filter(pl.col("is_published")).height
+        if manifest.get("site_count") != published:
+            errors.append(
+                f"manifest site_count {manifest.get('site_count')} != published {published}"
+            )
+
+    layers_path = WEB_DATA_DIR / "layers.json"
+    if layers_path.exists():
+        layers = json.loads(layers_path.read_text(encoding="utf-8"))
+        for layer in layers.get("layers", []):
+            relative = layer.get("pmtiles")
+            if (
+                layer.get("available") is not False
+                and relative
+                and not (WEB_DATA_DIR / relative).exists()
+            ):
+                errors.append(f"layers.json advertises missing tile: {relative}")
+    return errors
+
+
 def check_provenance() -> list[str]:
     errors: list[str] = []
     sites_path = NORMALIZED_DIR / "sites.parquet"
@@ -1198,6 +1231,7 @@ def run_all() -> list[str]:
     errors.extend(check_geometry())
     errors.extend(check_licences())
     errors.extend(check_layers())
+    errors.extend(check_manifest())
     errors.extend(check_inference_coverage())
     errors.extend(check_basis())
     errors.extend(check_separation())

@@ -20,15 +20,21 @@ export function PreciousEstimateBar({ p10, p50, p90, recorded = 0, label }: Prec
   return (
     <div className="estimate-bar-block">
       {label && <div className="estimate-label">{label}</div>}
-      <div className="estimate-bar" title={`${formatOz(p10)} – ${formatOz(p90)}`}>
+      <div className="estimate-interval-label">
+        80% interval (P10–P90) · modelled historical output, not reserves or resources
+      </div>
+      <div
+        className="estimate-bar"
+        title={`${formatOz(p10)} – ${formatOz(p90)} (80% interval, P10–P90)`}
+      >
         <span className="estimate-range" style={{ left: `${left}%`, width: `${Math.max(right - left, 1)}%` }} />
         <span className="estimate-median" style={{ left: `${middle}%` }} />
         {recorded > 0 && <span className="estimate-floor" style={{ left: `${floor}%` }} />}
       </div>
       <div className="estimate-values">
-        <span>{formatOz(p10)}</span>
-        <strong>{formatOz(p50)}</strong>
-        <span>{formatOz(p90)}</span>
+        <span><small>P10</small> {formatOz(p10)}</span>
+        <strong><small>P50</small> {formatOz(p50)}</strong>
+        <span><small>P90</small> {formatOz(p90)}</span>
       </div>
       {recorded > 0 && <div className="estimate-recorded">recorded floor: {formatOz(recorded)}</div>}
     </div>

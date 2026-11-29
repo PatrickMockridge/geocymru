@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { describe, expect, it } from 'vitest';
+import { DEFAULT_FILTERS } from '../lib/filters';
 import { DEFAULT_URL_MODEL, parseUrl, toSearchParams } from './url';
 
 describe('url codec', () => {
@@ -111,11 +112,36 @@ describe('url codec', () => {
     });
   });
 
+  it('round-trips district, source, year and confidence filters', () => {
+    const model = {
+      ...DEFAULT_URL_MODEL,
+      filters: {
+        ...DEFAULT_FILTERS,
+        districts: ['central_wales'],
+        sources: ['minescan'],
+        yearMin: 1800,
+        yearMax: 1900,
+        minConfidence: 0.5,
+      },
+    };
+    const parsed = parseUrl(toSearchParams(model));
+    expect(parsed.filters.districts).toEqual(['central_wales']);
+    expect(parsed.filters.sources).toEqual(['minescan']);
+    expect(parsed.filters.yearMin).toBe(1800);
+    expect(parsed.filters.yearMax).toBe(1900);
+    expect(parsed.filters.minConfidence).toBe(0.5);
+  });
+
   it('round-trips filters, layers, colour and overlay', () => {
     const model = {
       ...DEFAULT_URL_MODEL,
       view: { z: 9.5, lat: 52.4, lon: -3.8 },
-      filters: { types: ['quarry'], commodities: ['PB'], minSources: 2 },
+      filters: {
+        ...DEFAULT_FILTERS,
+        types: ['quarry'],
+        commodities: ['PB'],
+        minSources: 2,
+      },
       layers: { sites: true, bedrock: false },
       query: 'lead',
       colourBy: 'access_type' as const,

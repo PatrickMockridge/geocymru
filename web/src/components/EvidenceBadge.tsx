@@ -18,10 +18,14 @@ const LABELS = {
 };
 
 export function EvidenceBadge({ kind, confidence, basis, label }: EvidenceBadgeProps) {
+  const measure = label ?? LABELS[kind];
   return (
     <span className="evidence">
-      <span className={`badge ${kind}`}>
-        {label ?? LABELS[kind]}
+      <span
+        className={`badge ${kind}`}
+        title={`${measure} — a model score, not a probability`}
+      >
+        {measure}
         {confidence != null ? ` ${Math.round(confidence * 100)}%` : ''}
       </span>
       {basis && (

@@ -38,7 +38,8 @@ COMMODITY_RULES = [
 
 SITE_FEATURE_COLUMNS = [
     "site_id", "feature_type", "source_id", "source_record_id", "name", "url",
-    "distance_m", "match_method", "confidence",
+    "distance_m", "match_method", "confidence", "feature_period",
+    "feature_period_precision", "evidence_class",
 ]
 
 COMMODITY_COLUMNS = [
@@ -66,6 +67,32 @@ def _commodities(site_type: str) -> list[str]:
     return found
 
 
+def _evidence_weight(evidence: str) -> float:
+    value = evidence.strip().casefold()
+    if value == "earthwork":
+        return 1.0
+    if value in {"other structure", "ruin", "building", "excavated feature"}:
+        return 0.95
+    if value in {"documents", "documentary"}:
+        return 0.78
+    if value in {"cropmark", "buried", "cropmark/buried"}:
+        return 0.6
+    if value == "complex":
+        return 0.85
+    return 0.8
+
+
+def _period_precision(period: str) -> str:
+    value = period.strip()
+    if not value:
+        return "unknown"
+    if ";" in value:
+        return "broad"
+    if "century" in value.casefold():
+        return "century"
+    return "period"
+
+
 def _confidence(distance: float, evidence: str) -> float:
     if distance <= 25:
         value = 0.9
@@ -75,8 +102,7 @@ def _confidence(distance: float, evidence: str) -> float:
         value = 0.65
     else:
         value = 0.45
-    if evidence.strip().casefold() == "complex":
-        value *= 0.85
+    value *= _evidence_weight(evidence)
     return min(value, 0.85)
 
 
@@ -142,6 +168,11 @@ def build_heritage(sites: pl.DataFrame | None = None) -> tuple[pl.DataFrame, pl.
                     "distance_m": round(nearest_distance, 1),
                     "match_method": "nearest_within_150m",
                     "confidence": confidence,
+                    "feature_period": record.get("period") or "",
+                    "feature_period_precision": _period_precision(
+                        record.get("period") or ""
+                    ),
+                    "evidence_class": record.get("evidence") or "",
                 }
             )
         if nearest_distance <= 100:
@@ -166,6 +197,8 @@ def build_heritage(sites: pl.DataFrame | None = None) -> tuple[pl.DataFrame, pl.
         "site_id": pl.String, "feature_type": pl.String, "source_id": pl.String,
         "source_record_id": pl.String, "name": pl.String, "url": pl.String,
         "distance_m": pl.Float64, "match_method": pl.String, "confidence": pl.Float64,
+        "feature_period": pl.String, "feature_period_precision": pl.String,
+        "evidence_class": pl.String,
     }).select(SITE_FEATURE_COLUMNS)
     commodities = pl.DataFrame(commodity_rows, schema={
         "site_id": pl.String, "commodity": pl.String, "role": pl.String,

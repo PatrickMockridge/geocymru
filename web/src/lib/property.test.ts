@@ -63,9 +63,9 @@ describe('filter algebra properties', () => {
       { site_type: 'workings', commodities: [], n_sources: 1 },
     ];
     const top: FilterState = {
+      ...DEFAULT_FILTERS,
       types: [...SITE_TYPE_UNIVERSE],
       commodities: [...COMMODITY_UNIVERSE],
-      minSources: 1,
     };
     for (const site of fixtures) expect(siteMatches(site, top)).toBe(true);
   });
@@ -100,7 +100,7 @@ describe('filter algebra properties', () => {
           const model = {
             ...DEFAULT_URL_MODEL,
             view: { z: 8, lat: 52.4, lon: -3.7 },
-            filters: { types, commodities, minSources },
+            filters: { ...DEFAULT_FILTERS, types, commodities, minSources },
             layers,
           };
           const parsed = parseUrl(`?${toSearchParams(model)}`);

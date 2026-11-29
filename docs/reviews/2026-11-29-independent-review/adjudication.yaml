@@ -1,0 +1,296 @@
+# Adjudication — independent review synthesis, 2026-11-29
+# Review commit: 74f07d5bbab3ec1ac2f1c993249f6f45ddaac2e6
+# Synthesis editor did not write the app and did not run the three reviewer tracks.
+# All S1/S2 claims below were re-read against source/config/generated data at 74f07d5;
+# nothing was accepted on reviewer trust. No finding was fixed at 74f07d5.
+
+run:
+  review_sha: "74f07d5bbab3ec1ac2f1c993249f6f45ddaac2e6"
+  run_id: "2026-11-29"
+  verification_command: "uv run python scripts/review/verify.py docs/reviews/2026-11-29-independent-review/findings/track-*.jsonl"
+  verification_result: "51 findings, 12 schema/evidence-path failures (0 unsupported claims after re-check)"
+  merged_verification_command: "uv run python scripts/review/verify.py docs/reviews/2026-11-29-independent-review/findings/merged.jsonl"
+  merged_verification_result: "35 findings, 0 failures"
+  evidence_root: "reports/review/2026-11-29/reviewer-evidence/"
+
+# The 12 verifier failures were evidence-path or evidence-type defects, not unsupported
+# claims. Each was resolved by reading the cited artefact or rerunning the measurement.
+evidence_resolutions:
+  - id: REV-A-013
+    defect: "PreciousEstimateBar.tsx:267 is out of range (file has 36 lines)"
+    resolution: "Corrected to PreciousEstimateBar.tsx:18 (the title attribute). Claim re-verified: formatInterval returns only p10-p90; no 80%/P10/P50/P90 label exists."
+    outcome: verified
+  - id: REV-A-015
+    defect: "Measurement ref 'contrast against paper #f6f2e8' is not a file"
+    resolution: "Recomputed contrast independently: high 2.91:1, moderate 2.01:1, low 3.03:1. Attached to REV-M-011 with a command evidence entry."
+    outcome: verified
+  - id: REV-A-016
+    defect: "Measurement ref 'CDP layout at 1440x757' is not a file"
+    resolution: "Replaced with the Track C DOM capture reviewer-evidence/c/dom/default-1440.json (sidebar 4,527 px vs 842 px; section tops reproduce)."
+    outcome: verified
+  - id: REV-B-010
+    defect: "S3 finding had no task/screenshot/DOM/measurement evidence type"
+    resolution: "Merged with REV-A-004 (which passes with query + doc). Added measurement ref audits/count_reconciliation.csv in REV-M-004."
+    outcome: merged
+  - id: REV-B-013
+    defect: "S3 finding had no task/screenshot/DOM/measurement evidence type"
+    resolution: "Added measurement ref audits/count_reconciliation.csv in REV-M-024. Counts re-queried: 943/90 published sites; 79 history stops."
+    outcome: verified
+  - id: REV-B-014
+    defect: "Ref 'docs/rendering-standard.md:246 vs :81' is not a line range; S3 needed an S3 evidence type"
+    resolution: "Split into two file_line refs and a measurement ref. Count re-verified at 40 unique ids. Downgraded to S4 (documentation-only)."
+    outcome: downgraded
+  - id: REV-B-015
+    defect: "S3 finding had no task/screenshot/DOM/measurement evidence type"
+    resolution: "Merged with REV-C-015 (S2, which carries DOM/command evidence). Re-ran precious_clusters -> [] and counted clusters.geojson -> 31 features."
+    outcome: merged
+  - id: REV-C-001
+    defect: "measurement entry had no ref"
+    resolution: "Re-verified with Track B's identical canvas SHA-256 for off/gold/silver and Track C's 0/1,296,000 pixel diff; evidence repointed to reviewer-evidence/c/screens/."
+    outcome: merged
+  - id: REV-C-005
+    defect: "measurement entry had no ref"
+    resolution: "Repointed to reviewer-evidence/c/dom/default-1440.json; section positions and 4,527/842 scroll heights reproduce."
+    outcome: verified
+  - id: REV-C-007
+    defect: "measurement entry had no ref"
+    resolution: "Repointed to the CVD/contrast audit and recomputed contrast. Note: the generated colour_cvd.csv does not include the alluvial palette, so the deltaE values are the reviewer's browser measurement; the contrast values were independently recomputed."
+    outcome: merged
+  - id: REV-C-012
+    defect: "measurement entry had no ref"
+    resolution: "Repointed to reviewer-evidence/c/dom/overlap.json; panel/attribution rectangles reproduce."
+    outcome: verified
+  - id: REV-C-013
+    defect: "measurement entry had no ref"
+    resolution: "Repointed to reviewer-evidence/c/dom/default-1440.json and T6-filters.json."
+    outcome: verified
+
+# Where tracks disagreed, the synthesis records the decision. Default is the lower
+# severity when the impact is ambiguous; no S1 was downgraded without a recorded reason.
+conflicts:
+  - topic: "Precious unit sibling estimates"
+    tracks: {A: REV-A-003, C: REV-C-003}
+    conflict: "Both call it S1; A describes the publisher predicate, C describes the panel filter and the identical Rheidol/Dylife tables."
+    decision: "Same root cause (unit detail includes sibling estimates). Merged as REV-M-003, S1. Both mechanisms are real and the fix is at the publisher plus the panel."
+  - topic: "NMRW count claim"
+    tracks: {A: "REV-A-004 (S1)", B: "REV-B-010 (S3)"}
+    conflict: "Same false denominator; A rates the public-claim impact S1, B rates the documentation drift S3."
+    decision: "Merged as REV-M-004. Kept S1: the claim is the README's main evidence for the 'richest per-site heritage' proposition, is wrong roughly sixfold, and no gate catches it. B's lower rating reflected presentation, not the size of the overstatement."
+  - topic: "Alluvial/trend layer legibility"
+    tracks: {A: "REV-A-015 (S3)", C: "REV-C-006 (S3), REV-C-007 (S4)"}
+    conflict: "A and C agree the layers are illegible; C splits contrast/CVD into a separate accessibility finding."
+    decision: "Merged A-015 + C-006 + C-007 as REV-M-011, S3 (the highest verified). C-008 (site-type palette CVD) is a different palette and stays separate as REV-M-027."
+  - topic: "Published assumptions not implemented"
+    tracks: {B: "REV-B-003 (S1), REV-B-007 (S2)"}
+    conflict: "Same root cause (published config/method is not read by reachable code); B rated the uncertainty-model impact S1 and the config reachability S2."
+    decision: "Merged as REV-M-007, S1. The public assumptions.json advertises a model the reachable estimator does not run, and this repeats a prior-audit P1."
+  - topic: "Secondary-commodity inference readiness"
+    tracks: {A: "OPP-A-08", B: "OPP-B-01"}
+    conflict: "A says calibration/new data (readiness 1, research); B says warehouse-ready (readiness 5, next)."
+    decision: "Research. The inputs are in the warehouse, but enabling secondary inference without a held-out precision test would breach the evidence rule. Readiness is scored 1 because calibration is the gate."
+  - topic: "Inferred as stated: mechanism"
+    tracks: {A: "REV-A-002", B: "REV-B-006", C: "REV-C-002"}
+    conflict: "A and C describe inferred-only sites; B describes observed-only sites. They are different code paths (search-index union; build_inference stated/observed concatenation)."
+    decision: "Merged as REV-M-002 because the public contract flattens evidence classes in both paths and the fix is the same: publish stated/observed/inferred separately. Per-commodity basis remains a separate finding (REV-M-006)."
+
+# Severity changes vs the reviewer filings.
+severity_decisions:
+  - id: REV-B-014
+    from: S3
+    to: S4
+    reason: "Documentation-only count; no runtime or conformance-test effect. Carried as REV-M-025."
+  - id: REV-A-004 + REV-B-010
+    from: "S1 (A) / S3 (B)"
+    to: S1
+    reason: "Merged. Sixfold public-claim overstatement that no gate catches; retained S1."
+  - id: REV-B-003 + REV-B-007
+    from: "S1 / S2"
+    to: S1
+    reason: "Merged. Published uncertainty method is not the method computed; prior-audit P1 repeats."
+  - id: REV-A-015 + REV-C-006 + REV-C-007
+    from: "S3 / S3 / S4"
+    to: S3
+    reason: "Merged. Layer illegibility is the primary impact; contrast/CVD evidence supports the same palette defect."
+  - id: REV-B-015 + REV-C-015
+    from: "S3 / S2"
+    to: S2
+    reason: "Merged. Agent contract advertises unpublished/stale evidence; C rated the user/agent impact S2."
+
+# S1/S2 re-verification log. Each row was checked by reading code/data or rerunning
+# the cited query; the 'result' is the synthesis editor's own observation.
+reverified:
+  - id: REV-B-001
+    severity: S1
+    check: "grep build_heritage across src/, cli.py, Makefile; AST call graph; read audits/repro_clean_infer.json"
+    result: "build_heritage has no caller outside its definition. Clean-room infer loses site_features and site_commodities_nmrw. Confirmed."
+  - id: REV-A-001 / REV-B-002 / REV-C-001
+    severity: S1
+    check: "grep synthesis across web/src; read scene.ts Scene; read audits/synthesis_consumers.csv"
+    result: "Only reduce.ts, url.ts and Sidebar.tsx reference synthesis; Scene has no synthesis field. Confirmed."
+  - id: REV-A-002 / REV-B-006 / REV-C-002
+    severity: S1
+    check: "duckdb site_commodities/sites; read publish.py 1762-1785; read selectors.ts:47 and DetailPanel.tsx:101-104; read infer/build.py:37-43"
+    result: "Aber Rhuddnant: inferred AG/PB only, sites.commodities=[], search-index c=[AG,PB]. Blaen Twrch: observed PB only, site_inference commodities_stated=['PB']. 802 inferred-only, 15 observed-only. Confirmed."
+  - id: REV-A-003 / REV-C-003
+    severity: S1
+    check: "read publish.py:974-978 and PreciousPanel.tsx:91; query the Rheidol unit JSON"
+    result: "8 estimates, 7 with foreign unit_id; panel shows them under the selected unit. Confirmed."
+  - id: REV-A-004 / REV-B-010
+    severity: S1
+    check: "duckdb read_parquet src_nmrw and site_features"
+    result: "10,607 records; 1,767 feature rows; 1,024 sites; 1,717 NPRNs. README.md:43 says all 10,607 are joined. Confirmed."
+  - id: REV-B-003 / REV-B-007
+    severity: S1
+    check: "grep assumption keys and criteria.yaml; read accounting.py; read orphan_modules.csv; read assumptions.json"
+    result: "Keys used only in test-only models.py; accounting.py uses flat lognormal uplift; criteria.yaml unread; assumptions.json publishes the unused keys. Confirmed."
+  - id: REV-A-005 / REV-C-009
+    severity: S2
+    check: "duckdb site_structure and mine_clusters; read DetailPanel.tsx:234-261 and registry.ts:438-467"
+    result: "Parys confidence 0.46 == convergence; cluster 0.70, trend 0.66, 9 anchors, 3.64 km; popover omits them. Confirmed."
+  - id: REV-A-006 / REV-B-012
+    severity: S2
+    check: "duckdb site_commodities; read infer/build.py:296 and DetailPanel.tsx:138-142"
+    result: "1,182 inferred rows carry basis/model_ref/confidence; site_inference publishes names only. Confirmed."
+  - id: REV-A-007
+    severity: S2
+    check: "read heritage.py:69-80,132; join site_features to src_nmrw.evidence"
+    result: "Within 25 m Documents 0.85 (407) and Earthwork 0.85 (139); aggregate Documents 0.783 vs Earthwork 0.652. Confirmed."
+  - id: REV-A-008
+    severity: S2
+    check: "read heritage.py for period; duckdb period and site dates"
+    result: "period has no consumer; 1,381 joined Post Medieval; 2,182/2,795 sites have no first_year. Confirmed."
+  - id: REV-A-009
+    severity: S2
+    check: "duckdb site_geology/site_terrain; grep process/environment/tpi_500m in UI and surface.py"
+    result: "All fields populated; no consumer. Confirmed."
+  - id: REV-A-010 / REV-C-018
+    severity: S2
+    check: "duckdb sites confidence; read build.py:250, watercourses.py:403; query alluvial confidence; read EvidenceBadge.tsx:25"
+    result: "0.60/0.90 source-count step; min(access,depth,style); 664/707 reaches at 0.75; badges render bare percentages. Confirmed."
+  - id: REV-A-011 / REV-B-005
+    severity: S2
+    check: "duckdb precious_estimates; read accounting.py:273,299"
+    result: "NE Wales zero-anchor prior_only=false, 8.25 Moz; unallocated residual prior_only=true with 522 koz recorded; Nantymwyn 0-0 anchored. Confirmed."
+  - id: REV-A-012
+    severity: S2
+    check: "duckdb site_surface join site_inference; read DetailPanel.tsx:288-311"
+    result: "252/2,795 equal; means 0.461 vs 0.331; both badges use inference.confidence. Confirmed."
+  - id: REV-A-013 / REV-B-011 / REV-C-004
+    severity: S3
+    check: "read precious.ts:219-225, PreciousPanel.tsx, PreciousEstimateBar.tsx; query index.json keys"
+    result: "No 80%/P10/P50/P90 string; index.json omits p10_oz. Confirmed."
+  - id: REV-A-014
+    severity: S3
+    check: "read watercourses.py:413-418, ReachPanel.tsx; read docs/precious-metals.md:104"
+    result: "Thresholds 0.62/0.48 in code/docs, absent from panel; Ffrauer HIGH at 67% geology/1% evidence. Confirmed."
+  - id: REV-A-015 / REV-C-006 / REV-C-007
+    severity: S3
+    check: "recompute contrast; read layers.yaml, map.ts:361-372, registry.ts:433,470, legend.ts"
+    result: "Alluvial contrast 2.91/2.01/3.03; line width 0.6-1.6 px; single-swatch legends; legend does not filter visibility. Confirmed."
+  - id: REV-A-016
+    severity: S3
+    check: "read Sidebar.tsx:159-162; read reviewer-evidence/c/dom/default-1440.json"
+    result: "Lede names only the three sources; alluvial at 1,597 px and synthesis at 2,496 px in an 842 px viewport. Confirmed."
+  - id: REV-B-004
+    severity: S2
+    check: "AST reference scan; stat artefacts; grep manifest/datapackage"
+    result: "build_* defined but never called; artefacts stale 2026-11-28; absent from manifest/datapackage. Confirmed."
+  - id: REV-B-008
+    severity: S2
+    check: "duckdb precious_grid; grep the 40 column names"
+    result: "40 model columns x 20,789 rows; 0 consumers. Confirmed."
+  - id: REV-B-009
+    severity: S2
+    check: "read checks.py:32-58,1194; grep site_features; read validator_coverage.csv"
+    result: "check_counts reads only expected_counts.yaml; site_features is never validated; validate exits 0 on the pinned build. Confirmed."
+  - id: REV-C-014
+    severity: S2
+    check: "read contracts.ts:106-108; read reviewer-evidence/c/dom/T6-filters.json; read t6-filters.mjs"
+    result: "Only type/commodity/min-sources controls. The DOM 'source:true' flag is a false positive: the selector [data-control*='source'] matches 'sidebar.min-sources'."
+  - id: REV-C-015
+    severity: S2
+    check: "run precious_clusters; count clusters.geojson; read server.py:824-840"
+    result: "[] returned; 31 features on disk; no UI reader. Confirmed."
+  - id: REV-C-019
+    severity: S2
+    check: "read reviewer-evidence/c/dom/T9-downloads.json"
+    result: "/data/definitely-missing.csv and /data/precious/clusters.csv return 200 text/html SPA index. Confirmed."
+
+# Prior-audit cross-check. Closed items are not reopened unless current code contradicts.
+prior_audit_crosscheck:
+  - finding: REV-M-007
+    prior: "docs/audit-precious-v1.md P1 'documented method is not implemented'"
+    status: "regression: true. Current accounting.py still does not read the published size/sparsity/Crown/prior assumptions."
+  - finding: REV-M-008
+    prior: "docs/audit-precious-v1.md P1 'Halkyn-Minera 8.18 Moz Ag P50 has zero recorded support but confidence 0.6 above prior-only'"
+    status: "regression: true. NE Wales still shows a zero-anchor grade-based P50 without a prior-only badge."
+  - finding: REV-M-012 and REV-M-021
+    prior: "docs/audit-precious-v1.md 'What must change: retire precious_provinces and precious_fairways'"
+    status: "regression: true. The province/fairway/cluster/indicator artefacts are still advertised and still have no reachable builder."
+  - finding: REV-M-011
+    prior: "docs/ui-audit.md 'No legend for ... colours | Fixed: registry-generated legend'"
+    status: "previously_audited: true, regression: false. The base legend exists; the narrower class/commodity-swatch gap was not the closed item."
+  - finding: REV-M-009 and REV-M-010
+    prior: "docs/audit-precious-v1.md criticised fabricated precision but did not address interval labels or confidence semantics"
+    status: "new display findings; previously_audited: false."
+  - finding: REV-M-034
+    prior: "docs/ui-audit.md fixed search blur/roles/Escape"
+    status: "new: keyboard selection (Arrow/Enter/aria-activedescendant) was never claimed fixed."
+  - finding: REV-M-029
+    prior: "docs/ui-audit.md says map-canvas keyboard access is out of scope"
+    status: "different issue: off-canvas sidebar tab order, not map-canvas access."
+
+# Merge map: original ids -> merged/verified id.
+merges:
+  REV-M-001: [REV-A-001, REV-B-002, REV-C-001]
+  REV-M-002: [REV-A-002, REV-B-006, REV-C-002]
+  REV-M-003: [REV-A-003, REV-C-003]
+  REV-M-004: [REV-A-004, REV-B-010]
+  REV-M-005: [REV-A-005, REV-C-009]
+  REV-M-006: [REV-A-006, REV-B-012]
+  REV-M-007: [REV-B-003, REV-B-007]
+  REV-M-008: [REV-A-011, REV-B-005]
+  REV-M-009: [REV-A-010, REV-C-018]
+  REV-M-010: [REV-A-013, REV-B-011, REV-C-004]
+  REV-M-011: [REV-A-015, REV-C-006, REV-C-007]
+  REV-M-012: [REV-B-015, REV-C-015]
+singletons:
+  REV-M-013: [REV-A-007]
+  REV-M-014: [REV-A-008]
+  REV-M-015: [REV-A-009]
+  REV-M-016: [REV-A-012]
+  REV-M-017: [REV-A-014]
+  REV-M-018: [REV-A-016]
+  REV-M-019: [REV-A-017]
+  REV-M-020: [REV-B-001]
+  REV-M-021: [REV-B-004]
+  REV-M-022: [REV-B-008]
+  REV-M-023: [REV-B-009]
+  REV-M-024: [REV-B-013]
+  REV-M-025: [REV-B-014]
+  REV-M-026: [REV-C-005]
+  REV-M-027: [REV-C-008]
+  REV-M-028: [REV-C-010]
+  REV-M-029: [REV-C-011]
+  REV-M-030: [REV-C-012]
+  REV-M-031: [REV-C-013]
+  REV-M-032: [REV-C-014]
+  REV-M-033: [REV-C-016]
+  REV-M-034: [REV-C-017]
+  REV-M-035: [REV-C-019]
+
+counts:
+  input_findings: 51
+  merged_root_causes: 12
+  merged_source_findings: 28
+  standalone_verified: 23
+  output_findings: 35
+  rejected: 0
+  downgraded: 1
+  severity_output: {S1: 6, S2: 14, S3: 8, S4: 7}
+
+rejected_claims: []
+notes:
+  - "No reviewer claim was found unsupported. Every S1/S2 reproduced at 74f07d5."
+  - "The review is AI-only; no human expert validated geology, estimates, tenure or accessibility conformance."
+  - "Generated reviewer snapshots live under /tmp and are copied into reports/review/2026-11-29/reviewer-evidence/ for the evidence index."

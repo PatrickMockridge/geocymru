@@ -65,7 +65,7 @@ export function PreciousSection({ siteId, base, onOpenProvince }: PreciousSectio
       )}
       <p className="hint">
         {row.unit_p50_oz != null
-          ? `${formatInterval({ p10_oz: row.unit_p10_oz ?? 0, p50_oz: row.unit_p50_oz, p90_oz: row.unit_p90_oz ?? row.unit_p50_oz })} · unit estimate, not a site measurement`
+          ? `${formatInterval({ p10_oz: row.unit_p10_oz ?? 0, p50_oz: row.unit_p50_oz, p90_oz: row.unit_p90_oz ?? row.unit_p50_oz })} · unit estimate, not a site measurement, not reserves or resources`
           : 'No unit interval.'}
         {row.recorded_oz > 0 ? ` · this mine's cited floor ${formatOz(row.recorded_oz)}` : ''}
       </p>
