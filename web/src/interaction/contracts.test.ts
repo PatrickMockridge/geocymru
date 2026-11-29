@@ -27,6 +27,18 @@ describe('interaction contracts', () => {
     expect(byId.get('panel.show-reach')?.actionType).toBe('showReachOnMap');
   });
 
+  it('registers the guide controls', () => {
+    const byId = new Map(CONTROL_CONTRACTS.map((contract) => [contract.id, contract]));
+    expect(byId.get('topbar.guide')?.actionType).toBe('openGuide');
+    expect(byId.get('sidebar.guide')?.actionType).toBe('openGuide');
+    expect(byId.get('guide.close')?.actionType).toBe('closeGuide');
+    expect(byId.get('guide.section')?.actionType).toBe('setGuideSection');
+    expect(byId.get('guide.explore')?.actionType).toBe('applyGuideState');
+    expect(byId.get('guide.state-link')?.actionType).toBe('applyGuideState');
+    expect(byId.get('guide.theme-link')?.actionType).toBe('openTheme');
+    expect(byId.get('guide.open')?.actionType).toBe('openGuide');
+  });
+
   it('does not use the ambiguous Locate verb', () => {
     expect(CONTROL_CONTRACTS.every((contract) => contract.label !== 'Locate')).toBe(true);
   });

@@ -7,6 +7,8 @@ import { AssetPanel } from './components/AssetPanel';
 import { DetailPanel } from './components/DetailPanel';
 import { DistrictPanel } from './components/DistrictPanel';
 import { EntityPanel } from './components/EntityPanel';
+import { GuideMenu } from './components/GuideMenu';
+import { GuidePanel } from './components/GuidePanel';
 import { OrgPanel } from './components/OrgPanel';
 import { PinChoicePanel } from './components/PinChoicePanel';
 import { ReachPanel } from './components/ReachPanel';
@@ -17,6 +19,7 @@ import { PreciousPanel } from './components/PreciousPanel';
 import { loadAlluvial, type AlluvialIndex, type AlluvialReach } from './lib/alluvial';
 import type { LegendItem } from './lib/data';
 import { siteMatches } from './lib/filters';
+import { loadGuideIndex, type GuideIndexEntry } from './lib/guides';
 import { loadHistoryIndex, themeSlug, type HistoryThemeIndex } from './lib/history';
 import {
   loadPreciousIndex,
@@ -57,6 +60,8 @@ export default function App() {
   const [layers, setLayers] = useState<LayerConfig[]>([]);
   const [legend, setLegend] = useState<LegendItem[]>([]);
   const [themes, setThemes] = useState<HistoryThemeIndex[]>([]);
+  const [guides, setGuides] = useState<GuideIndexEntry[]>([]);
+  const [guidesLoaded, setGuidesLoaded] = useState(false);
   const [precious, setPrecious] = useState<PreciousIndex | null>(null);
   const [preciousLoaded, setPreciousLoaded] = useState(false);
   const [alluvial, setAlluvial] = useState<AlluvialIndex | null>(null);
@@ -69,6 +74,7 @@ export default function App() {
   const [controller, setController] = useState<MapController | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [preciousReady, setPreciousReady] = useState(0);
+  const [ready, setReady] = useState(false);
   const hydrated = useRef(false);
 
   useEffect(() => {
@@ -81,6 +87,10 @@ export default function App() {
       .then((rows: LegendItem[]) => setLegend(rows))
       .catch(() => setLegend([]));
     loadHistoryIndex(BASE).then(setThemes).catch(() => setThemes([]));
+    loadGuideIndex(BASE)
+      .then(setGuides)
+      .catch(() => setGuides([]))
+      .finally(() => setGuidesLoaded(true));
     loadPreciousIndex(BASE)
       .then(setPrecious)
       .catch(() => setPrecious(null))
@@ -136,8 +146,9 @@ export default function App() {
         );
         return asset?.id ?? null;
       },
+      guide: (slug) => guides.some((item) => item.slug === slug),
     }),
-    [index, precious, alluvial, themes, tenure, initial.view.lat, initial.view.lon],
+    [index, precious, alluvial, themes, guides, tenure, initial.view.lat, initial.view.lon],
   );
 
   useEffect(() => {
@@ -148,11 +159,29 @@ export default function App() {
   useEffect(() => {
     if (!controller) return;
     if (hydrated.current) return;
-    if (!index.length || !themes.length || !preciousLoaded || !alluvialLoaded || !tenureLoaded)
+    if (
+      !index.length ||
+      !themes.length ||
+      !guidesLoaded ||
+      !preciousLoaded ||
+      !alluvialLoaded ||
+      !tenureLoaded
+    )
       return;
     hydrated.current = true;
     dispatch({ type: 'hydrate', state: initial });
-  }, [controller, index, themes, preciousLoaded, alluvialLoaded, tenureLoaded, initial, dispatch]);
+    setReady(true);
+  }, [
+    controller,
+    index,
+    themes,
+    guidesLoaded,
+    preciousLoaded,
+    alluvialLoaded,
+    tenureLoaded,
+    initial,
+    dispatch,
+  ]);
 
   useEffect(() => {
     const onPop = () => dispatch({ type: 'hydrate', state: parseUrl(window.location.search) });
@@ -326,6 +355,11 @@ export default function App() {
           </div>
         </div>
         <div className="topbar-actions">
+          <GuideMenu
+            guides={guides}
+            selectedGuide={state.guide?.slug ?? null}
+            disabled={!ready}
+          />
           <button className="ghost-button mobile-only" onClick={() => setSidebarOpen(true)}>
             Filters
           </button>
@@ -345,6 +379,9 @@ export default function App() {
           layers={layers}
           legend={legend}
           themes={themes}
+          guides={guides}
+          guidesReady={ready}
+          selectedGuide={state.guide?.slug ?? null}
           selectedTheme={selectedTheme}
           onSelectTheme={(themeId) => {
             openTheme(themeId);
@@ -369,6 +406,15 @@ export default function App() {
           onToggleAlluvial={() => dispatch({ type: 'toggleLayer', id: 'alluvial_gold' })}
         />
       </div>
+
+      {state.guide && (
+        <GuidePanel
+          slug={state.guide.slug}
+          section={state.guide.section}
+          base={BASE}
+          guides={guides}
+        />
+      )}
 
       <main className="map-wrap">
         <div ref={container} className="map" />

@@ -299,6 +299,23 @@ algebra drives the sidebar, panels and map clicks; see
 URL state, and the single MapLibre boundary, are normative in
 `docs/rendering-standard.md`.
 
+## Guided tours
+
+`config/guides/*.yaml` holds cited long-form guides. Each guide links to an
+existing history theme, which supplies its image and citation set; every
+section cites at least one source and every guide has a tier-1/2 anchor. Prose
+is original GeoCymru synthesis, CC BY 4.0, and no Wikipedia article text is
+copied.
+
+A guide's named map states are published as complete `UrlStateModel` values:
+`view`, `filters`, `layers`, `query`, `colourBy`, `precious`, `terrain3d`,
+`synthesis` and `focus`. `geocymru publish` expands every authored state against
+the warehouse and rejects unknown sites, districts, units, reaches, themes,
+stops, citations, layers and cross-guide links. `geocymru validate` checks that
+the published JSON is current. At runtime a guide link is one
+`applyGuideState` action through the same reducer and `applyUrlModel` helper as
+`hydrate`; there is no second filter path. See `docs/guides.md`.
+
 ## Gold and silver prospectivity
 
 `geocymru precious` builds three separate things from the same 1:625k geology,

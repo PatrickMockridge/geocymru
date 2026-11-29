@@ -65,6 +65,10 @@ It ships three things from one pipeline:
   environment and heritage, and science and survey. Every published site is a
   graph node with district and stated-commodity context; documented people,
   organisations, events, artefacts and places are cited.
+- **Guided tours**: cited long-form articles beside the map. Inline links apply a
+  named, complete map state or open a record panel; the guides are *Welsh Gold*,
+  *Silver in the Rheidol Valley and Ceredigion*, *Welsh Copper*, *Welsh Coal*
+  and *Welsh Slate*.
 - **Gold and silver prospectivity**: 13 non-overlapping reporting units,
   synthesis targets and a Bayesian historical production model with 80%
   intervals. Recorded output is a floor; the reachable model applies a flat
@@ -178,6 +182,8 @@ Published under `web/public/data/`:
 | `history/graph.json` | Full history node/edge graph |
 | `history/themes/<id>.json` | Story stops, documented sites and citations |
 | `history/citations.json` | History bibliography |
+| `guides/index.json` | Guided tours and their start states |
+| `guides/<slug>.json` | Article blocks, named map states and citations |
 | `history_nodes.csv` | History nodes with evidence and citations |
 | `history_edges.csv` | Documented, thematic and structural edges |
 | `site_history.csv` | Site-to-history links |

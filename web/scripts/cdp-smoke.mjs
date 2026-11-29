@@ -608,6 +608,192 @@ try {
     throw new Error(`area click did not open the district: ${JSON.stringify(districtFocus)}`);
   }
 
+  await send('Page.navigate', { url: `${URL}?e2e=1` });
+  await waitForSelector('body[data-map-ready="true"]');
+  await waitForSelector('.guide-menu');
+  await evaluate(`document.querySelector('.guide-menu > summary')?.click()`);
+  await waitForSelector('[data-control="topbar.guide"]');
+  const openedGuide = await evaluate(
+    `(() => {
+      const link = [...document.querySelectorAll('[data-control="topbar.guide"]')]
+        .find((item) => item.textContent?.includes('Welsh Gold'));
+      if (!link) return false;
+      link.click();
+      return true;
+    })()`,
+  );
+  if (!openedGuide) throw new Error('Welsh Gold guide link not found');
+  await waitForSelector('.guide-panel h1');
+  await waitForSelector('[data-guide-state="dolgellau-gold"]');
+  const guideOpen = await search();
+  if (guideOpen.guide !== 'welsh-gold') {
+    throw new Error(`guide did not open: ${JSON.stringify(guideOpen)}`);
+  }
+  if (guideOpen.commodities !== 'AU' || guideOpen.synthesis !== 'gold') {
+    throw new Error(`guide start state not applied: ${JSON.stringify(guideOpen)}`);
+  }
+  if (Number(guideOpen.z) !== 7.1) {
+    throw new Error(`guide start state did not set the camera: ${JSON.stringify(guideOpen)}`);
+  }
+
+  await evaluate(
+    `(() => {
+      const link = [...document.querySelectorAll('[data-control="guide.section"]')]
+        .find((item) => item.textContent?.includes('Clogau St David'));
+      if (!link) return false;
+      link.click();
+      return true;
+    })()`,
+  );
+  await sleep(300);
+  const toc = await search();
+  if (toc.section !== 'clogau') {
+    throw new Error(`guide section did not update: ${JSON.stringify(toc)}`);
+  }
+
+  await evaluate(
+    `document.querySelector('[data-guide-state="dolgellau-gold"]')?.click()`,
+  );
+  await sleep(1500);
+  const dolgellau = await search();
+  if (dolgellau.guide !== 'welsh-gold') {
+    throw new Error(`guide closed on a state link: ${JSON.stringify(dolgellau)}`);
+  }
+  if (
+    dolgellau.commodities !== 'AU' ||
+    !String(dolgellau.districts ?? '').includes('dolgellau_gold_belt')
+  ) {
+    throw new Error(`guide state filters not applied: ${JSON.stringify(dolgellau)}`);
+  }
+  if (Number(dolgellau.z) !== 9.2) {
+    throw new Error(`guide state camera not applied: ${JSON.stringify(dolgellau)}`);
+  }
+  if (dolgellau.section !== 'clogau') {
+    throw new Error(`guide state dropped the reading section: ${JSON.stringify(dolgellau)}`);
+  }
+
+  await evaluate(`document.querySelector('[data-guide-state="clogau"]')?.click()`);
+  await sleep(1500);
+  const clogau = await search();
+  if (!clogau.site || clogau.guide !== 'welsh-gold') {
+    throw new Error(`site state did not keep the guide: ${JSON.stringify(clogau)}`);
+  }
+  if (
+    !(await evaluate(
+      `!!document.querySelector('.guide-panel') && !!document.querySelector('.detail')`,
+    ))
+  ) {
+    throw new Error('guide and site panel did not coexist');
+  }
+
+  await evaluate('history.back()');
+  await sleep(1000);
+  const guideBack = await search();
+  if (guideBack.site || guideBack.guide !== 'welsh-gold') {
+    throw new Error(`Back did not restore the guide: ${JSON.stringify(guideBack)}`);
+  }
+  if (!String(guideBack.districts ?? '').includes('dolgellau_gold_belt')) {
+    throw new Error(`Back did not restore the guide filters: ${JSON.stringify(guideBack)}`);
+  }
+
+  await evaluate(`document.querySelector('[data-control="guide.close"]')?.click()`);
+  await sleep(600);
+  if (await evaluate(`!!document.querySelector('.guide-panel')`)) {
+    throw new Error('guide panel stayed open after close');
+  }
+  const closed = await search();
+  if (closed.guide) throw new Error(`close kept guide= in the URL: ${JSON.stringify(closed)}`);
+  if (closed.commodities !== 'AU') {
+    throw new Error(`close changed the filters: ${JSON.stringify(closed)}`);
+  }
+
+  await evaluate(`document.querySelector('.guide-menu > summary')?.click()`);
+  await waitForSelector('[data-control="topbar.guide"]');
+  const guideTitles = await evaluate(
+    `[...document.querySelectorAll('[data-control="topbar.guide"]')].map(
+      (item) => item.textContent ?? '',
+    )`,
+  );
+  for (const title of ['Welsh Gold', 'Welsh Copper', 'Welsh Coal', 'Welsh Slate']) {
+    if (!guideTitles.some((text) => text.includes(title))) {
+      throw new Error(`Guides menu is missing ${title}: ${JSON.stringify(guideTitles)}`);
+    }
+  }
+  const openedCoal = await evaluate(
+    `(() => {
+      const link = [...document.querySelectorAll('[data-control="topbar.guide"]')]
+        .find((item) => item.textContent?.includes('Welsh Coal'));
+      if (!link) return false;
+      link.click();
+      return true;
+    })()`,
+  );
+  if (!openedCoal) throw new Error('Welsh Coal guide link not found');
+  await waitForSelector('.guide-panel h1');
+  await waitForSelector('[data-guide-state="big-pit"]');
+  const coalOpen = await search();
+  if (coalOpen.guide !== 'welsh-coal' || coalOpen.commodities !== 'COAL') {
+    throw new Error(`coal guide did not open: ${JSON.stringify(coalOpen)}`);
+  }
+  if (Number(coalOpen.z) !== 7.2) {
+    throw new Error(
+      `coal guide start state did not set the camera: ${JSON.stringify(coalOpen)}`,
+    );
+  }
+
+  await evaluate(`document.querySelector('[data-guide-state="big-pit"]')?.click()`);
+  await sleep(1500);
+  const bigPit = await search();
+  if (bigPit.guide !== 'welsh-coal') {
+    throw new Error(`coal guide closed on a state link: ${JSON.stringify(bigPit)}`);
+  }
+  if (bigPit.site !== 'wls:big-pit-coal-mine-4cc13b' || bigPit.commodities !== 'COAL') {
+    throw new Error(`Big Pit state not applied: ${JSON.stringify(bigPit)}`);
+  }
+  if (
+    !(await evaluate(
+      `!!document.querySelector('.guide-panel') && !!document.querySelector('.detail')`,
+    ))
+  ) {
+    throw new Error('coal guide and Big Pit panel did not coexist');
+  }
+
+  await evaluate(`document.querySelector('[data-control="guide.close"]')?.click()`);
+  await sleep(600);
+  const coalClosed = await search();
+  if (coalClosed.guide) {
+    throw new Error(`coal close kept guide= in the URL: ${JSON.stringify(coalClosed)}`);
+  }
+  if (coalClosed.commodities !== 'COAL') {
+    throw new Error(`coal close changed the filters: ${JSON.stringify(coalClosed)}`);
+  }
+
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+  await send('Page.navigate', { url: `${URL}?guide=welsh-gold&e2e=1` });
+  await waitForSelector('.guide-panel h1');
+  const bottomSheet = await evaluate(
+    `getComputedStyle(document.querySelector('.guide-panel')).position`,
+  );
+  if (bottomSheet !== 'fixed') {
+    throw new Error(`mobile guide is not a fixed sheet: ${bottomSheet}`);
+  }
+  await evaluate(`document.querySelector('.guide-sheet-toggle')?.click()`);
+  await sleep(300);
+  if (!(await evaluate(`document.querySelector('.guide-panel')?.classList.contains('sheet-hidden')`))) {
+    throw new Error('mobile guide did not collapse');
+  }
+  await evaluate(`document.querySelector('.guide-sheet-toggle')?.click()`);
+  await sleep(300);
+  if (await evaluate(`document.querySelector('.guide-panel')?.classList.contains('sheet-hidden')`)) {
+    throw new Error('mobile guide did not reopen');
+  }
+  await send('Emulation.clearDeviceMetricsOverride');
+
   if (errors.length > 0) {
     throw new Error(`console errors: ${errors.join(' | ')}`);
   }

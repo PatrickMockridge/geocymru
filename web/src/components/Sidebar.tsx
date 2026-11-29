@@ -16,6 +16,7 @@ import {
   SITE_TYPE_UNIVERSE,
 } from '../lib/filters';
 import type { AlluvialIndex } from '../lib/alluvial';
+import type { GuideIndexEntry } from '../lib/guides';
 import type { HistoryThemeIndex } from '../lib/history';
 import type { PreciousIndex } from '../lib/precious';
 import type { LayerConfig } from '../map/map';
@@ -26,6 +27,7 @@ import { layerVisible } from '../interaction/selectors';
 import { LICENCE_URL, SOURCE_CODE_LABEL, SOURCE_CODE_URL } from '../lib/legal';
 import { AlluvialCard } from './AlluvialCard';
 import { MapLegend } from './MapLegend';
+import { GuideList } from './GuideList';
 import { ThemeList } from './ThemeList';
 import { PreciousList } from './PreciousList';
 
@@ -64,6 +66,9 @@ interface SidebarProps {
   layers: LayerConfig[];
   legend: { period: string; colour: string; count: number }[];
   themes: HistoryThemeIndex[];
+  guides: readonly GuideIndexEntry[];
+  guidesReady: boolean;
+  selectedGuide: string | null;
   selectedTheme: string | null;
   onSelectTheme: (themeId: string) => void;
   precious: PreciousIndex | null;
@@ -148,6 +153,9 @@ export function Sidebar({
   layers,
   legend,
   themes,
+  guides,
+  guidesReady,
+  selectedGuide,
   selectedTheme,
   onSelectTheme,
   precious,
@@ -417,6 +425,15 @@ export function Sidebar({
           preciousMode={preciousMode}
           onSelectProvince={onSelectProvince}
           onToggle={onTogglePrecious}
+        />
+      </SidebarSection>
+
+      <SidebarSection title="Guided tours" summary={`${guides.length} guides`}>
+        <GuideList
+          guides={guides}
+          selectedGuide={selectedGuide}
+          disabled={!guidesReady}
+          onOpen={onClose}
         />
       </SidebarSection>
 

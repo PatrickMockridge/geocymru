@@ -24,7 +24,7 @@ recorded in `config/expected_counts.yaml`.
 | Natural Resources Wales | WFD river waterbody catchments, cycle 3 | 717 | OGL 3.0 | open |
 | Office for National Statistics | Wales country boundary | 1 | OGL 3.0 | open |
 | OpenStreetMap | Quarries, shafts, adits | not yet ingested | ODbL 1.0 | open_sharealike |
-| GeoCymru contributors | Curated history narratives, relations and precious-metal synthesis | `config/history/`, `config/precious/` | CC BY 4.0 | open |
+| GeoCymru contributors | Curated history narratives, guides and precious-metal synthesis | `config/history/`, `config/guides/`, `config/precious/` | CC BY 4.0 | open |
 | Wikimedia Commons | Allowlisted history images | per-file | per-file (PD/CC0/CC BY/CC BY-SA) | open |
 
 ## Endpoints
@@ -113,6 +113,14 @@ Wikipedia is cited and linked, never copied. Wikidata QIDs are verified at build
 time; mismatches go to `reports/history_wikidata_suggestions.csv`. The full
 evaluation and foundational corpus are in
 [history-sources.md](history-sources.md).
+
+## Guides
+
+`config/guides/` is project-authored prose under CC BY 4.0. It is not a new
+external source: every guide links to a history theme and cites the bibliography
+in `config/history/citations.yaml`. Guide images reuse the theme's allowlisted
+Commons file and keep its per-file licence and attribution. The published JSON
+is `/data/guides/index.json` and `/data/guides/<slug>.json`.
 
 ## Precious-metals citations
 

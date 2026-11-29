@@ -1775,6 +1775,8 @@ retained on every record.
 - /data/history/graph.json — full history node/edge graph
 - /data/history/themes/<id>.json — theme stops, documented sites and citations
 - /data/history/citations.json — bibliography
+- /data/guides/index.json — guided tours catalogue and their start states
+- /data/guides/<slug>.json — article blocks, named canonical map states and citations
 - /data/history_edges.csv — flat edge list
 - /data/history_nodes.csv — flat node list
 - /data/site_history.csv — site-to-history links
@@ -1795,6 +1797,15 @@ and places to curated history themes. Rows use:
 Curated prose is project-authored synthesis with citations. No Wikipedia article
 text and no coal-tip geometry are published. Images are hotlinked from Wikimedia
 Commons with per-file licence and attribution.
+
+## Guides
+`guides/index.json` lists the guided tours. Each `guides/<slug>.json` contains
+typed article blocks, resolved citations and named map states. A state is a
+complete canonical map state (`view`, `filters`, `layers`, `query`, `colourBy`,
+`precious`, `terrain3d`, `synthesis`, `focus`); apply it atomically rather than
+merging its filters. Guide prose is original GeoCymru synthesis, CC BY 4.0, with
+per-section citations; images keep their per-file Commons licence. See
+`docs/guides.md`.
 
 ## Gold and silver prospectivity
 The precious-metals layer groups Welsh gold and silver occurrences into 13
@@ -2072,6 +2083,9 @@ def publish() -> dict[str, int]:
     precious_counts = _publish_precious(con, files)
     tenure_counts = _publish_tenure(con, files)
     corpus_counts = _publish_corpus(con, files)
+    from geocymru.guides.publish import publish_guides
+
+    guide_counts = publish_guides(con, files)
     con.close()
 
     for stale in ("hillshade.png", "hillshade.json"):
@@ -2114,6 +2128,7 @@ def publish() -> dict[str, int]:
         "terrain_tiles": terrain_stats,
         "tenure": tenure_counts,
         "corpus": corpus_counts,
+        "guides": guide_counts,
     }
     _write_json(WEB_DATA_DIR / "manifest.json", manifest)
 
@@ -2147,4 +2162,5 @@ def publish() -> dict[str, int]:
         **precious_counts,
         **tenure_counts,
         **corpus_counts,
+        **guide_counts,
     }

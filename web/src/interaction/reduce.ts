@@ -14,11 +14,12 @@ import type {
   Action,
   Effect,
   FeatureHit,
-  Focus,
+  GuideRef,
   Highlight,
   Lookups,
   Transition,
   UiState,
+  UrlStateModel,
 } from './model';
 import { FEATURE_SPECS } from './registry';
 import {
@@ -26,6 +27,7 @@ import {
   DEFAULT_PRECIOUS,
   DEFAULT_URL_MODEL,
   resolveFocus,
+  resolveGuide,
   resolvePrecious,
   urlModelOf,
 } from './url';
@@ -39,6 +41,7 @@ const EMPTY_LOOKUPS: Lookups = {
   district: () => false,
   org: () => null,
   asset: () => null,
+  guide: () => false,
 };
 
 export const INITIAL_STATE: UiState = {
@@ -58,6 +61,7 @@ export const INITIAL_STATE: UiState = {
   precious: DEFAULT_PRECIOUS,
   terrain3d: false,
   synthesis: 'off',
+  guide: null,
   sidebarOpen: false,
   view: DEFAULT_URL_MODEL.view,
   notice: null,
@@ -90,9 +94,73 @@ function stopIndex(value: number): number {
   return Math.min(20, Math.max(0, Math.round(value)));
 }
 
-function resolvedFocus(action: Action, lookups: Lookups): Focus | null {
-  if (action.type !== 'hydrate') return null;
-  return resolveFocus(action.state.focus, lookups);
+/** Apply one complete canonical state. Used by hydrate and by guide links. */
+export function applyUrlModel(
+  state: UiState,
+  model: UrlStateModel,
+  lookups: Lookups,
+  guide: GuideRef | null,
+): { state: UiState; unresolvedFocus: boolean } {
+  const focus = resolveFocus(model.focus, lookups);
+  const precious = resolvePrecious(model.precious, lookups);
+  const unresolvedFocus = model.focus.kind !== 'none' && focus.kind === 'none';
+  const layers = model.layers
+    ? {
+        ...state.layers,
+        visibility: { ...state.layers.defaults, ...model.layers },
+      }
+    : state.layers;
+  return {
+    state: {
+      ...state,
+      focus,
+      precious,
+      filters: {
+        ...model.filters,
+        types: [...model.filters.types],
+        commodities: [...model.filters.commodities],
+        districts: [...model.filters.districts],
+        sources: [...model.filters.sources],
+      },
+      query: model.query,
+      layers,
+      colourBy: model.colourBy,
+      terrain3d: model.terrain3d,
+      synthesis: model.synthesis,
+      view: model.view,
+      guide,
+      notice: unresolvedFocus
+        ? 'The linked record could not be found.'
+        : state.notice,
+    },
+    unresolvedFocus,
+  };
+}
+
+function guideTransition(
+  state: UiState,
+  model: UrlStateModel,
+  guide: GuideRef | null,
+  label: string,
+  lookups: Lookups,
+): Transition {
+  const applied = applyUrlModel(state, model, lookups, guide);
+  const notice = applied.unresolvedFocus
+    ? 'The linked record could not be found.'
+    : label;
+  const next = { ...applied.state, notice };
+  const effects: Effect[] = [
+    {
+      kind: 'flyTo',
+      center: [model.view.lon, model.view.lat],
+      zoom: model.view.z,
+      exact: true,
+    },
+    { kind: 'terrainPitch', enabled: model.terrain3d },
+    { kind: 'writeUrl', mode: 'push', model: urlModelOf(next) },
+  ];
+  if (notice) effects.push({ kind: 'notice', message: notice });
+  return { state: next, effects };
 }
 
 export function reduce(state: UiState, action: Action, lookups: Lookups = EMPTY_LOOKUPS): Transition {
@@ -511,32 +579,44 @@ export function reduce(state: UiState, action: Action, lookups: Lookups = EMPTY_
       return withUrl({ ...state, synthesis: action.value }, 'replace');
     case 'viewChanged':
       return withUrl({ ...state, view: action.view }, 'replace');
+    case 'openGuide':
+      if (!lookups.guide(action.slug)) {
+        return plain({ ...state, notice: 'Guide not found.' });
+      }
+      return guideTransition(
+        state,
+        action.model,
+        { slug: action.slug, section: action.section ?? null },
+        action.label,
+        lookups,
+      );
+    case 'closeGuide':
+      if (!state.guide) return plain(state);
+      return withUrl({ ...state, guide: null }, 'push');
+    case 'setGuideSection':
+      if (!state.guide) return plain(state);
+      return withUrl(
+        { ...state, guide: { ...state.guide, section: action.section } },
+        'push',
+      );
+    case 'applyGuideState':
+      return guideTransition(
+        state,
+        action.model,
+        state.guide,
+        action.label,
+        lookups,
+      );
     case 'hydrate': {
-      const focus = resolvedFocus(action, lookups) ?? { kind: 'none' };
-      const precious = resolvePrecious(action.state.precious, lookups);
-      const unresolvedFocus = action.state.focus.kind !== 'none' && focus.kind === 'none';
-      const layers = action.state.layers
-        ? {
-            ...state.layers,
-            visibility: {
-              ...state.layers.defaults,
-              ...action.state.layers,
-            },
-          }
-        : state.layers;
+      const guide = resolveGuide(action.state.guide, lookups);
+      const unresolvedGuide = action.state.guide !== null && guide === null;
+      const applied = applyUrlModel(state, action.state, lookups, guide);
       return plain(
         {
-          ...state,
-          focus,
-          precious,
-          filters: action.state.filters,
-          query: action.state.query,
-          layers,
-          colourBy: action.state.colourBy,
-          terrain3d: action.state.terrain3d,
-          synthesis: action.state.synthesis,
-          view: action.state.view,
-          notice: unresolvedFocus ? 'The linked record could not be found.' : state.notice,
+          ...applied.state,
+          notice: unresolvedGuide
+            ? 'The linked guide could not be found.'
+            : applied.state.notice,
         },
         [{ kind: 'terrainPitch', enabled: action.state.terrain3d }],
       );

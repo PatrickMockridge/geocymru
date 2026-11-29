@@ -227,20 +227,21 @@ sources:
     last_verified: 2026-11-28
 
   geocymru_curated:
-    name: GeoCymru curated history
+    name: GeoCymru curated history and guides
     publisher: GeoCymru contributors
     lane: open
     ingest_allowed: false
     publication_allowed: true
     required: false
-    capabilities: [curated_history, citations, precious_prospectivity]
+    capabilities: [curated_history, citations, precious_prospectivity, guides]
     url: https://github.com/PatrickMockridge/geocymru
     attribution: GeoCymru contributors
     licence: CC-BY-4.0
     licence_url: https://creativecommons.org/licenses/by/4.0/
     notes: >
-      Project-authored synthesis in config/history/. Not a historical source in
-      itself; every claim cites one or more external sources.
+      Project-authored synthesis in config/history/ and config/guides/. Not a
+      historical source in itself; every claim cites one or more external
+      sources, and guide images keep their per-file Commons licence.
     last_verified: 2026-11-28
 
   wikimedia_commons:

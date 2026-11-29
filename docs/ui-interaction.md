@@ -105,10 +105,36 @@ documented and thematic site and fits their combined bounds. **Show stop on map*
 flies to one stop. This prevents a Wales-wide theme such as Welsh gold from
 collapsing to a single Dolaucothi point.
 
+## Guides
+
+A guide is a reading surface, not a focus. It opens in a wide pane over the
+sidebar and keeps the map interactive. `?guide=<slug>&section=<id>` selects it;
+the guide can remain open while a site, theme, district, unit or reach panel is
+selected.
+
+- Inline map links are real `<a>` elements. Their `href` is the canonical state
+  URL from `toSearchParams`; a normal click dispatches one `applyGuideState`
+  action, while modifier/middle clicks open the deep link in a new tab.
+- A named state is a complete `UrlStateModel`. The publisher expands it; the
+  browser never merges a partial filter state.
+- `openGuide` applies the guide's published start state. `applyGuideState`
+  retains the current guide and section. Both use an exact `flyTo`; `hydrate`
+  still does not move the camera.
+- Theme links dispatch `openTheme`; cross-guide links dispatch `openGuide` with
+  the target's start state; citation links scroll to the article bibliography.
+- The reader never writes filters, the URL or the camera directly. All changes
+  are actions interpreted by `effects.ts`.
+
+Controls: `topbar.guide`, `sidebar.guide`, `guide.close`, `guide.section`,
+`guide.explore`, `guide.state-link`, `guide.theme-link`, `guide.open`.
+
 ## URL and history
 
 - One focus key is emitted: `site`, `district`, `theme` (+`stop`), `entity`,
   `unit`, `org` or `asset`. `province` is accepted as a legacy alias only.
+- `guide` and `section` are a separate reading surface, not a focus. Opening or
+  closing a guide, changing section and applying a guide state use
+  `pushState`; the guide remains in the URL while focus and filters change.
 - A history stop pin emits `?theme=<slug>&stop=<n>&view=stop`; the same URL
   without `view=stop` keeps the theme-at-stop panel. The record list is
   state-only and emits no focus key.
@@ -130,7 +156,9 @@ Raw ids, slugs and snake_case are not used as button text. Verbs are explicit:
 **Show stop on map**, **Show precious unit on map**, **Show alluvial reach on map**,
 **Open stewardship record**, **Open asset**,
 **Show asset on map**, **Choose record**, **Clear highlight**,
-**View record / View dataset**, **View passage**. "Locate" is not used.
+**View record / View dataset**, **View passage**, **Open guide**,
+**Close guide**, **Start the tour**, **Show this on the map**. "Locate" is not
+used.
 
 ## Gates
 
@@ -144,6 +172,8 @@ Raw ids, slugs and snake_case are not used as button text. Verbs are explicit:
   the pin standard (an offset pin click opens the site, a co-located group lists
   records, an empty area opens the district), that theme/site selection does not
   move the camera, theme extent and show-site do, and Back/Forward restore focus.
+  The guide flow opens a tour, applies a state link, keeps the guide beside a
+  site panel, restores it on Back and closes without changing filters.
 - `make web-check` runs `gate:ui`; `make web-e2e` runs `gate:e2e`;
   `make check-all` runs both.
 

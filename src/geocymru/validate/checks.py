@@ -1444,8 +1444,10 @@ def run_all() -> list[str]:
     errors.extend(check_precious_watercourses())
     errors.extend(check_precious_targets())
     from geocymru.validate.corpus import run_corpus_checks
+    from geocymru.validate.guides import run_guide_checks
     from geocymru.validate.tenure import run_tenure_checks
 
     errors.extend(run_tenure_checks())
     errors.extend(run_corpus_checks())
+    errors.extend(run_guide_checks())
     return errors

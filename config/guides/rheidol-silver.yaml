@@ -1,0 +1,218 @@
+slug: rheidol-silver
+title: Silver in the Rheidol Valley and Ceredigion
+subtitle: Cwmystwyth, the Rheidol mines and the Aberystwyth mint
+order: 2
+summary: >
+  The Rheidol and Ystwyth valleys were part of the Central Wales orefield.
+  This guide follows lead, zinc and silver from the mines to the Aberystwyth
+  mint, and explains what the map’s recorded and modelled figures mean.
+theme: rheidol-silver
+subject: Lead, zinc and silver
+region: Ceredigion
+period: {start_year: 1637, end_year: 1933, display: "1637–1933"}
+review_status: draft
+citation_ids:
+  - cite-jones-1922
+  - cite-nerc-cwmystwyth
+  - cite-ridgway-silver-1983
+  - cite-boon-cardiganshire-1993
+licence: CC-BY-4.0
+attribution: GeoCymru contributors
+start_state: central-wales-silver
+default_layers: [sites, bedrock, faults, hillshade]
+
+states:
+  central-wales-silver:
+    label: Lead, zinc and silver sites in Central Wales
+    view: {z: 8.2, lat: 52.42, lon: -3.9}
+    filters:
+      commodities: [AG, PB, ZN]
+      districts: [central_wales]
+    layers: [sites, bedrock, faults, hillshade, districts]
+    synthesis: silver
+  silver-recorded:
+    label: Recorded lead, zinc and silver sites in Central Wales
+    view: {z: 8.2, lat: 52.42, lon: -3.9}
+    filters:
+      commodities: [AG, PB, ZN]
+      districts: [central_wales]
+    layers: [sites, bedrock, faults, hillshade, districts]
+  cwmystwyth:
+    label: Cwmystwyth in the Ystwyth valley
+    view: {z: 12.8, lat: 52.356, lon: -3.761}
+    filters:
+      commodities: [AG, PB, ZN]
+      districts: [central_wales]
+    layers: [sites, bedrock, faults, hillshade]
+    precious: unit:ystwyth-valley
+    focus: {kind: site, id: wls:cwmystwyth-263cbe}
+  ystwyth-valley:
+    label: Ystwyth Valley reporting unit
+    view: {z: 10.5, lat: 52.36, lon: -3.82}
+    filters:
+      commodities: [AG, PB, ZN]
+      districts: [central_wales]
+    layers: [sites, bedrock, faults, hillshade]
+    precious: unit:ystwyth-valley
+    focus: {kind: unit, id: unit:ystwyth-valley}
+  cwm-rheidol:
+    label: Cwm Rheidol mine record
+    view: {z: 13, lat: 52.387, lon: -3.869}
+    filters:
+      commodities: [AG, PB, ZN]
+      districts: [central_wales]
+    layers: [sites, bedrock, faults, hillshade]
+    focus: {kind: site, id: wls:cwm-rheidol-b8f1eb}
+  rheidol-valley:
+    label: Rheidol Valley reporting unit
+    view: {z: 10.8, lat: 52.42, lon: -3.9}
+    filters:
+      commodities: [AG, PB, ZN]
+      districts: [central_wales]
+    layers: [sites, bedrock, faults, hillshade]
+    precious: unit:rheidol-valley
+    focus: {kind: unit, id: unit:rheidol-valley}
+  goginan:
+    label: Goginan and Melindwr reporting unit
+    view: {z: 11.5, lat: 52.41, lon: -3.93}
+    filters:
+      commodities: [AG, PB, ZN]
+      districts: [central_wales]
+    layers: [sites, bedrock, faults, hillshade]
+    precious: unit:goginan-melindwr
+    focus: {kind: unit, id: unit:goginan-melindwr}
+  goginan-mine:
+    label: Goginan mine record
+    view: {z: 13, lat: 52.418, lon: -3.928}
+    filters:
+      commodities: [AG, PB, ZN]
+      districts: [central_wales]
+    layers: [sites, bedrock, faults, hillshade]
+    focus: {kind: site, id: wls:goginan-e8bd91}
+  aberystwyth-mint:
+    label: The Aberystwyth mint
+    view: {z: 13, lat: 52.415, lon: -4.083}
+    filters:
+      commodities: [AG, PB, ZN]
+      districts: [central_wales]
+    layers: [sites, bedrock, hillshade]
+    focus: {kind: stop, id: rheidol-silver, stop: 2}
+  silver-targets:
+    label: Silver target synthesis
+    view: {z: 8.2, lat: 52.42, lon: -3.9}
+    filters:
+      commodities: [AG]
+      districts: [central_wales]
+    layers: [sites, bedrock, faults, hillshade, districts]
+    synthesis: silver
+
+sections:
+  - id: overview
+    title: The Central Wales orefield
+    state: central-wales-silver
+    citation_ids:
+      - cite-jones-1922
+      - cite-gcr-v36-wales
+      - cite-ridgway-silver-1983
+    body: |
+      The Rheidol and Ystwyth valleys lie within the Central Wales orefield, a
+      district of lead–zinc–silver veins worked from prehistory into the twentieth
+      century. Silver was usually a by-product of lead mining, and its importance
+      varied from mine to mine.
+
+      The district layer gives the regional context. The site pins are individual
+      records, and a lead mine is not automatically a silver mine. Start with
+      [recorded sites](state:silver-recorded) before adding the modelled
+      [silver target synthesis](state:silver-targets).
+  - id: cwmystwyth
+    title: Cwmystwyth and the Ystwyth valley
+    state: cwmystwyth
+    citation_ids:
+      - cite-nerc-cwmystwyth
+      - cite-jones-1922
+      - cite-cwmystwyth-wikipedia
+    body: |
+      Cwmystwyth lies in the Ystwyth valley, not the Rheidol proper. Its main ores
+      were galena and sphalerite: lead dominated until about 1884, after which zinc
+      became more important. Recorded silver production was 33,509 ounces between
+      1848 and 1916, relatively low compared with mines north of the Rheidol.
+
+      The valley’s mining landscape includes hushing channels, adits and processing
+      floors. Open the [Cwmystwyth mine record](state:cwmystwyth), the
+      [Ystwyth Valley reporting unit](state:ystwyth-valley), or the
+      [Cwmystwyth history stop](theme:rheidol-silver?stop=0).
+  - id: rheidol
+    title: The Rheidol mines
+    state: rheidol-valley
+    citation_ids:
+      - cite-nerc-cwmystwyth
+      - cite-walesher-rheidol
+      - cite-ridgway-silver-1983
+      - cite-jones-1922
+    body: |
+      Mines on the south side of the Rheidol valley were consolidated as Rheidol
+      United Mines in 1855, and working continued until 1933. Cwm Rheidol worked
+      zinc from 1900 to 1912. The valley’s mines are part of the Central Wales
+      quartz–sulphide vein system.
+
+      The [Rheidol Valley reporting unit](state:rheidol-valley) records 361,347
+      ounces of silver and models a median of about 390,600 ounces. That is a
+      modelled historical output, **not** a reserve or resource. Open the
+      [Cwm Rheidol mine record](state:cwm-rheidol) or the
+      [Rheidol mines history stop](theme:rheidol-silver?stop=1).
+  - id: goginan
+    title: Goginan and Melindwr
+    state: goginan
+    citation_ids:
+      - cite-jones-1922
+      - cite-ridgway-silver-1983
+      - cite-walesher-rheidol
+    body: |
+      Goginan and Melindwr form another reporting unit in the Central Wales
+      orefield. The unit records 244,904 ounces of silver and models a median of
+      about 264,700 ounces. As with the Rheidol unit, the interval describes
+      modelled historical output under stated assumptions.
+
+      [Goginan and Melindwr](state:goginan) shows the unit boundary and its
+      estimates; the [Goginan mine record](state:goginan-mine) shows one site
+      inside it.
+  - id: mint
+    title: Aberystwyth and the mint
+    state: aberystwyth-mint
+    citation_ids:
+      - cite-morrieson-aberystwith-1913
+      - cite-boon-cardiganshire-1993
+      - cite-jones-1922
+    body: |
+      Charles I’s indenture of 30 July 1637 licensed Thomas Bushell to coin Welsh
+      silver at Aberystwyth Castle. The mint operated until 1642 and produced
+      halfcrowns, shillings and smaller silver. Its privy mark was the open book,
+      and its coins carry the Prince of Wales’s plumes.
+
+      The mint is a documented Aberystwyth institution; the sources consulted do
+      not support an Edward I mint there. Its silver is documented as coming from
+      Cardiganshire lead–silver mines generally. The map does not claim that
+      Cwmystwyth or any single mine supplied a particular coinage. The
+      [Aberystwyth mint history stop](theme:rheidol-silver?stop=2) holds the
+      coinage evidence.
+  - id: evidence
+    title: What the silver figures mean
+    state: silver-recorded
+    citation_ids:
+      - cite-jones-1922
+      - cite-ridgway-silver-1983
+      - cite-nerc-cwmystwyth
+    body: |
+      The register separates recorded production from modelled output. Recorded
+      ounces are a floor taken from cited historical accounts. Reporting-unit
+      estimates use a Bayesian Monte Carlo model with an 80% interval and stated
+      assumptions. They are **modelled historical output**, never reserves or
+      resources.
+
+      Gold and silver remain separate ledgers, and overlapping provinces are not
+      double counted. The [silver target synthesis](state:silver-targets) is a
+      favourability surface built from geology, structure and nearby records; it
+      is a screening aid, not a measurement.
+
+      > Read the interval, the assumptions and the evidence class before reading
+      > the median. A prior-only row is not a measurement.

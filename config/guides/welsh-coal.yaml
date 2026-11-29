@@ -1,0 +1,286 @@
+slug: welsh-coal
+title: Welsh Coal
+subtitle: The South Wales Coalfield, its communities and its disasters
+order: 4
+summary: >
+  Coal dominated the South Wales economy for two centuries and left a landscape
+  of collieries, valleys and tips. This guide follows the coalfield from steam
+  coal and anthracite to Aberfan, the 1984–85 strike and the Tower buyout, and
+  explains what the map’s coal layer can and cannot show.
+theme: coal
+subject: Coal
+region: Wales
+period: {start_year: 1800, end_year: 2008, display: "19th century–2008"}
+review_status: draft
+citation_ids:
+  - cite-hbci-vol3-church-1986
+  - cite-morris-williams-coal-1958
+  - cite-strahan-south-wales-coalfield-1899
+  - cite-aberfan-tribunal-1967
+licence: CC-BY-4.0
+attribution: GeoCymru contributors
+start_state: wales-coal
+default_layers: [sites, bedrock, faults, hillshade]
+
+states:
+  wales-coal:
+    label: Coal sites across Wales
+    view: {z: 7.2, lat: 52.4, lon: -3.45}
+    filters:
+      commodities: [COAL]
+    layers: [sites, bedrock, faults, hillshade, districts]
+  south-wales-coalfield:
+    label: Coal sites in South Wales
+    view: {z: 8.4, lat: 51.72, lon: -3.45}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield, pembrokeshire_anthracite, south_wales_limestone, unassigned]
+    layers: [sites, bedrock, superficial, faults, heritage, hillshade, districts]
+  coal-recorded:
+    label: Recorded coal sites in South Wales
+    view: {z: 8.4, lat: 51.72, lon: -3.45}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield, pembrokeshire_anthracite, south_wales_limestone, unassigned]
+    layers: [sites, bedrock, faults, hillshade, districts]
+  big-pit:
+    label: Big Pit and the Blaenavon landscape
+    view: {z: 13.0, lat: 51.7723, lon: -3.1049}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield, south_wales_limestone, unassigned]
+    layers: [sites, bedrock, heritage, hillshade]
+    focus: {kind: site, id: wls:big-pit-coal-mine-4cc13b}
+  aberfan:
+    label: Aberfan
+    view: {z: 13.0, lat: 51.688, lon: -3.342}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield, unassigned]
+    layers: [sites, heritage, hillshade, contours]
+    focus: {kind: stop, id: coal, stop: 1}
+  senghenydd:
+    label: Universal Colliery, Senghenydd
+    view: {z: 13.0, lat: 51.6126, lon: -3.2824}
+    filters:
+      commodities: [COAL]
+      districts: [unassigned]
+    layers: [sites, heritage, hillshade]
+    focus: {kind: site, id: wls:universal-colliery-senghenydd-ea0f8d}
+  gresford:
+    label: Gresford Colliery
+    view: {z: 13.0, lat: 53.0728, lon: -2.9911}
+    filters:
+      commodities: [COAL]
+      districts: [halkyn_minera]
+    layers: [sites, bedrock, heritage, hillshade]
+    focus: {kind: site, id: wls:gresford-colliery-4f13bf}
+  strike:
+    label: The 1984–85 miners’ strike
+    view: {z: 8.8, lat: 51.72, lon: -3.45}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield, pembrokeshire_anthracite, south_wales_limestone, unassigned]
+    layers: [sites, districts, hillshade]
+    focus: {kind: stop, id: coal, stop: 3}
+  tower:
+    label: Tower Colliery
+    view: {z: 13.2, lat: 51.727, lon: -3.555}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield]
+    layers: [sites, heritage, hillshade]
+    focus: {kind: site, id: wls:tower-colliery-f19932}
+  mine-water:
+    label: Coal, water and mine water heat
+    view: {z: 9.0, lat: 51.72, lon: -3.45}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield]
+    layers: [sites, bedrock, faults, wfd_rivers, hillshade]
+
+sections:
+  - id: overview
+    title: Coal in Wales
+    state: wales-coal
+    citation_ids:
+      - cite-hbci-vol3-church-1986
+      - cite-morris-williams-coal-1958
+      - cite-strahan-south-wales-coalfield-1899
+    body: |
+      Coal is the commodity that most directly shaped modern Wales. The South
+      Wales Coalfield was the largest and most densely worked, but coal was also
+      mined in Pembrokeshire, north-east Wales and smaller fields. The map’s
+      coal filter shows more than 500 recorded sites across Wales; it is a
+      register of documented collieries and workings, not a complete census.
+
+      The coalfield’s two great products were steam coal and anthracite. Steam
+      coal from the eastern valleys supplied ships, railways and industry;
+      anthracite from the west burned smokelessly and had different markets. The
+      [South Wales Coalfield](state:south-wales-coalfield) state follows the main
+      field, while the Wales-wide view shows the other coal districts.
+  - id: coalfield
+    title: The South Wales Coalfield
+    state: south-wales-coalfield
+    citation_ids:
+      - cite-strahan-south-wales-coalfield-1899
+      - cite-strahan-coals-south-wales-1908
+      - cite-hbci-vol3-church-1986
+    body: |
+      The South Wales Coalfield is a Carboniferous Coal Measures basin. Its seams
+      outcrop around the rim of the field and dip inward, which is why the
+      valleys became the routes into the coal. The geological memoirs describe
+      the succession and the working of the seams; Strahan’s study of the coals
+      explains the anthracite district in the west.
+
+      The field is not a single mine or a single landscape. Steam coal, house
+      coal and anthracite were worked in different areas, and the map’s district
+      filter separates the coalfield from the Pembrokeshire anthracite field.
+      Big Pit and several Blaenavon sites fall just outside the coalfield polygon
+      used by the district layer, so their states include the unassigned
+      district.
+  - id: big-pit
+    title: Big Pit and Blaenavon
+    state: big-pit
+    citation_ids:
+      - cite-coflein-big-pit
+      - cite-blaenavon-unesco
+      - cite-blaenavon-nomination-1999
+    body: |
+      Big Pit is a colliery in the Blaenavon Industrial Landscape, inscribed by
+      UNESCO in 2000. It is now a mining museum; the site record is the colliery,
+      not the museum. The Blaenavon landscape also includes ironworks, quarries,
+      railways and workers’ housing, and the nomination dossier sets out the
+      industrial ensemble.
+
+      Open the [Big Pit site record](state:big-pit) or the [coalfield theme
+      stop](theme:coal?stop=0). The map’s heritage layer shows recorded shafts,
+      adits, levels and spoil features; it is an NMRW record, not a complete
+      surface survey.
+  - id: aberfan
+    title: Aberfan and coal-tip safety
+    state: aberfan
+    citation_ids:
+      - cite-aberfan-tribunal-1967
+      - cite-aberfan-british-academy
+      - cite-law-commission-coal-tips-2022
+      - cite-gov-wales-coal-tips
+    body: |
+      On 21 October 1966 a coal waste tip above Aberfan collapsed, killing 144
+      people including 116 children. The Tribunal of Inquiry blamed the National
+      Coal Board. The disaster changed how coal waste and tip safety were
+      regulated, and the Law Commission’s 2022 report sets out the modern
+      regulatory debate.
+
+      GeoCymru does not publish coal-tip geometry or attributes. Aberfan is an
+      event and a place in the history graph, not a site record or a tip feature.
+      The map state opens the [Aberfan history stop](theme:coal?stop=1); the
+      official GOV.WALES viewer is the place to look for tip records.
+
+      > The absence of a tip layer is deliberate. It is a licence and safety
+      > constraint, not a judgement that the tips are unimportant.
+  - id: disasters
+    title: Senghenydd and Gresford
+    state: senghenydd
+    citation_ids:
+      - cite-senghenydd-report-1914
+      - cite-gresford-report-1937
+      - cite-coflein-senghenydd
+      - cite-coflein-gresford
+    body: |
+      Senghenydd and Gresford are the two disasters most often named in the Welsh
+      coalfield’s history. The 1913 explosion at Universal Colliery, Senghenydd,
+      killed 439 people, the worst mining disaster in British history. The 1934
+      explosion at Gresford killed 266.
+
+      The official inquiries remain the primary authorities. The history graph
+      links the events to the recorded collieries and to the
+      labour-and-community thread, not to every coal site. Open the
+      [Senghenydd site record](state:senghenydd) or the
+      [Gresford site record](state:gresford).
+
+      > Gresford is in the north-east Wales coalfield, not the South Wales
+      > field. The Wales-wide coal view is the honest frame for both disasters.
+  - id: strike
+    title: The 1984–85 strike
+    state: strike
+    citation_ids:
+      - cite-hansard-1985-coal-dispute
+      - cite-curtis-south-wales-miners-2013
+      - cite-francis-history-on-our-side-2009
+      - cite-num-wikipedia
+    body: |
+      The 1984–85 miners’ strike was a national NUM dispute over colliery
+      closures. South Wales was a strong centre of support, and the dispute
+      reshaped coalfield communities. The strike was not a single event with one
+      local meaning: support, policing, media coverage and community experience
+      varied.
+
+      The history graph records the event and its organisations; it does not
+      claim that every colliery participated in the same way. The
+      [strike state](state:strike) shows the coalfield context, and the
+      [strike theme stop](theme:coal?stop=3) holds the narrative.
+  - id: tower
+    title: Tower Colliery and the buyout
+    state: tower
+    citation_ids:
+      - cite-tower-wikipedia
+      - cite-tower-bbc
+      - cite-tower-guardian
+      - cite-hbci-vol5-ashworth-1986
+    body: |
+      Tower Colliery closed on 22 April 1994. A workforce buyout reopened it in
+      January 1995, and it closed finally on 25 January 2008. Tower was the last
+      deep coal mine in Wales and a symbol of worker-owned industry. The deep
+      mine is a separate site from the Tower opencast workings in the register.
+
+      The buyout chronology rests on contemporary news reports; no independent
+      monograph was located. The map’s [Tower site record](state:tower) and the
+      [Tower theme stop](theme:coal?stop=4) give the site and the narrative.
+
+      > The site pin is the colliery record. It is not a claim that the workings,
+      > the opencast site and the museum are the same place.
+  - id: fuel
+    title: Coal and the copper furnace
+    state: south-wales-coalfield
+    citation_ids:
+      - cite-cadw-hafod
+      - cite-evans-miskell-swansea-copper-2020
+      - cite-hbci-vol3-church-1986
+    body: |
+      Coal was the fuel that made Swansea’s copper smelters possible. The lower
+      Swansea Valley had water transport and ore-blending skill, but it also
+      needed a reliable supply of coal from inland Welsh collieries. The copper
+      industry’s furnaces connected the coalfield to a global ore trade.
+
+      The [copper guide](guide:welsh-copper?section=swansea) follows that
+      connection in detail. The [coalfield state](state:south-wales-coalfield)
+      shows the coal district that supplied the fuel; the map does not claim that
+      a particular colliery supplied a particular works.
+
+      > Fuel supply is a regional relationship in the sources, not a
+      > reconstructed wagon-by-wagon chain.
+  - id: reading
+    title: Reading the coal map
+    state: coal-recorded
+    citation_ids:
+      - cite-hbci-vol3-church-1986
+      - cite-coflein-big-pit
+      - cite-law-commission-coal-tips-2022
+      - cite-gov-wales-mine-water-heat-2024
+    body: |
+      The coal layer is a register of documented sites, not a colliery census.
+      Every coal site in the open register is a single-source Wikidata record, so
+      the layer is a starting point for research rather than a complete
+      inventory. The history graph adds documented collieries and district
+      context; it does not fill every gap.
+
+      The map does not publish coal-tip geometry or attributes, and it does not
+      publish a coal production estimate. Mine water is a different kind of
+      legacy: the [mine water state](state:mine-water) shows the coalfield and
+      its rivers, and the Welsh Government and Coal Authority’s mine water heat
+      opportunity map describes a potential heat resource in flooded workings,
+      not a reserve of coal.
+
+      > Read the source count and confidence before treating a coal pin as a
+      > complete record. The register is deliberately conservative.

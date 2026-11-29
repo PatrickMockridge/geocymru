@@ -1,0 +1,271 @@
+slug: welsh-slate
+title: Welsh Slate
+subtitle: Penrhyn, Dinorwic and the North Wales slate landscape
+order: 5
+summary: >
+  The North Wales slate belt roofed the world. This guide follows the quarries
+  at Penrhyn, Dinorwic, Blaenau Ffestiniog and Nantlle, the communities that
+  worked them, and the UNESCO landscape that now frames their future.
+theme: slate
+subject: Slate
+region: Wales
+period: {start_year: 1780, end_year: 2021, display: "18th century–2021"}
+review_status: draft
+citation_ids:
+  - cite-gwyn-welsh-slate-2015
+  - cite-richards-slate-quarrying-2007
+  - cite-unesco-slate
+  - cite-jones-quarrymen-1981
+licence: CC-BY-4.0
+attribution: GeoCymru contributors
+start_state: wales-slate
+default_layers: [sites, bedrock, faults, hillshade]
+
+states:
+  wales-slate:
+    label: Slate sites across Wales
+    view: {z: 7.3, lat: 52.9, lon: -3.9}
+    filters:
+      commodities: [SLATE]
+    layers: [sites, bedrock, faults, hillshade, districts]
+  slate-belt:
+    label: The North Wales slate belt
+    view: {z: 8.8, lat: 53.08, lon: -4.05}
+    filters:
+      commodities: [SLATE]
+      districts: [slate_belt, snowdonia, harlech_dome]
+    layers: [sites, bedrock, faults, heritage, hillshade, districts, contours]
+  slate-recorded:
+    label: Recorded slate sites in North Wales
+    view: {z: 8.8, lat: 53.08, lon: -4.05}
+    filters:
+      commodities: [SLATE]
+      districts: [slate_belt, snowdonia, harlech_dome]
+    layers: [sites, bedrock, faults, hillshade, districts]
+  penrhyn:
+    label: Penrhyn Quarry
+    view: {z: 13.2, lat: 53.167, lon: -4.067}
+    filters:
+      commodities: [SLATE]
+      districts: [slate_belt]
+    layers: [sites, bedrock, heritage, hillshade]
+    focus: {kind: site, id: wls:penrhyn-quarry-63d24f}
+  dinorwic:
+    label: Dinorwic Quarry
+    view: {z: 13.2, lat: 53.1231, lon: -4.096}
+    filters:
+      commodities: [SLATE]
+      districts: [slate_belt]
+    layers: [sites, bedrock, heritage, hillshade]
+    focus: {kind: site, id: wls:dinorwic-quarry-9d3b31}
+  blaenau:
+    label: Blaenau Ffestiniog and Llechwedd
+    view: {z: 13.0, lat: 53.0021, lon: -3.9347}
+    filters:
+      commodities: [SLATE]
+      districts: [slate_belt]
+    layers: [sites, bedrock, heritage, hillshade]
+    focus: {kind: site, id: wls:llechwedd-quarry-549f50}
+  nantlle:
+    label: Nantlle and Dorothea Quarry
+    view: {z: 13.0, lat: 53.0544, lon: -4.2397}
+    filters:
+      commodities: [SLATE]
+      districts: [slate_belt]
+    layers: [sites, heritage, hillshade]
+    focus: {kind: site, id: wls:dorothea-quarry-b01646}
+  lockout:
+    label: The Penrhyn lockout
+    view: {z: 12.0, lat: 53.167, lon: -4.067}
+    filters:
+      commodities: [SLATE]
+      districts: [slate_belt]
+    layers: [sites, heritage, hillshade]
+    focus: {kind: stop, id: slate, stop: 3}
+  unesco:
+    label: The UNESCO Slate Landscape
+    view: {z: 9.0, lat: 53.08, lon: -4.0}
+    filters:
+      commodities: [SLATE]
+      districts: [slate_belt, snowdonia, harlech_dome]
+    layers: [sites, heritage, hillshade, districts]
+    focus: {kind: stop, id: slate, stop: 4}
+  landscape:
+    label: Reading the quarry landscape
+    view: {z: 11.0, lat: 53.08, lon: -4.1}
+    filters:
+      commodities: [SLATE]
+      districts: [slate_belt]
+    layers: [sites, bedrock, heritage, hillshade, hypsometric, contours]
+    terrain3d: true
+
+sections:
+  - id: overview
+    title: Slate in Wales
+    state: wales-slate
+    citation_ids:
+      - cite-gwyn-welsh-slate-2015
+      - cite-richards-slate-quarrying-2007
+      - cite-unesco-slate
+    body: |
+      Slate is a low-grade metamorphic rock that splits into thin sheets along
+      cleavage. Wales has quarried it for centuries, but the industry’s scale in
+      the nineteenth century came from the North Wales slate belt, where
+      Penrhyn, Dinorwic and the Blaenau Ffestiniog quarries supplied roofing
+      slate to Britain and overseas.
+
+      The map’s slate filter shows more than 100 recorded sites across Wales. The
+      North Wales belt is the main story, but slate was also worked in mid and
+      west Wales. Open the [Wales-wide slate view](state:wales-slate) or the
+      [North Wales slate belt](state:slate-belt).
+
+      > Slate is not a metal ore. The map’s depth model and the precious-metal
+      > overlays do not apply to slate quarries; quarrying is a surface industry.
+  - id: geology
+    title: The North Wales slate belt
+    state: slate-belt
+    citation_ids:
+      - cite-gwyn-welsh-slate-2015
+      - cite-m-williams-slate-industry
+      - cite-richards-slate-quarrying-2007
+    body: |
+      The North Wales slate belt follows Cambrian and Ordovician rocks that were
+      deformed and cleaved during the Caledonian orogeny. Quarrymen worked the
+      rock along cleavage planes, and the quality of the slate depended on the
+      texture and structure of the outcrop. The belt is not one continuous
+      quarry: it is a series of districts and veins worked from many separate
+      openings.
+
+      The map’s bedrock layer gives the regional setting, and the heritage layer
+      shows recorded inclines, leats, terraces and spoil. Neither layer is a
+      quarry-by-quarry geological map.
+
+      > The 1:625,000 bedrock layer is regional context. It is not a site-scale
+      > quarry geology map.
+  - id: penrhyn-dinorwic
+    title: Penrhyn and Dinorwic
+    state: penrhyn
+    citation_ids:
+      - cite-coflein-penrhyn
+      - cite-coflein-dinorwic
+      - cite-jones-quarrymen-1981
+      - cite-unesco-slate
+    body: |
+      Penrhyn Quarry, near Bethesda, was one of the world’s largest slate
+      quarries. Its workings and waste tips dominate the landscape around the
+      Ogwen valley. Dinorwic Quarry, near Llanberis, was another giant; its
+      terraces, inclines and workshops are part of the UNESCO Slate Landscape,
+      and its workshops now house the National Slate Museum.
+
+      Both quarries were served by narrow-gauge railways and by sea transport.
+      Open the [Penrhyn site record](state:penrhyn), the
+      [Dinorwic site record](state:dinorwic), the
+      [Nantlle state](state:nantlle), or the
+      [Penrhyn theme stop](theme:slate?stop=0).
+
+      > The quarry is not the same as the town. Penrhyn’s workforce lived in
+      > Bethesda and the surrounding villages; the site record marks the
+      > workings.
+  - id: blaenau
+    title: Blaenau Ffestiniog and Llechwedd
+    state: blaenau
+    citation_ids:
+      - cite-cadw-blaenau-ffestiniog-2016
+      - cite-coflein-llechwedd
+      - cite-boyd-festiniog-1975
+      - cite-unesco-slate
+    body: |
+      Blaenau Ffestiniog was a slate town built around quarrying and the
+      Ffestiniog Railway. Llechwedd Quarry is now a visitor attraction, and the
+      town’s landscape of slate tips, inclines and terraced housing is part of
+      the UNESCO Slate Landscape of Northwest Wales.
+
+      The town’s quarries include Llechwedd, Oakeley, Maenofferen and others;
+      the map’s slate filter shows the cluster as separate site records. Open the
+      [Blaenau state](state:blaenau) or the
+      [Blaenau Ffestiniog theme stop](theme:slate?stop=2).
+
+      > Llechwedd’s underground caverns are a visitor experience in a
+      > slate-quarry landscape; the site record is the quarry, not the tour.
+  - id: communities
+    title: Quarry communities and the Penrhyn lockout
+    state: lockout
+    citation_ids:
+      - cite-lindsay-penrhyn-strike-1987
+      - cite-jones-quarrymen-1981
+      - cite-penrhyn-wikipedia
+    body: |
+      The quarrymen’s communities built chapels, libraries, quarrymen’s
+      institutes and unions. The 1900–03 lockout at Penrhyn was one of the
+      longest disputes in Welsh industrial history; Lord Penrhyn’s refusal to
+      recognise the quarrymen’s union shaped the politics of the slate belt.
+
+      The dispute is a quarrymen’s story, not an underground metal-mining one.
+      Open the [Penrhyn lockout theme stop](theme:slate?stop=3) or the
+      [lockout state](state:lockout). The
+      [coal guide](guide:welsh-coal?section=strike) follows a later labour
+      dispute in a different industry.
+
+      > The lockout was not a single-cause event. Wages, union recognition,
+      > management and community politics all mattered.
+  - id: unesco
+    title: The UNESCO Slate Landscape
+    state: unesco
+    citation_ids:
+      - cite-unesco-slate
+      - cite-unesco-slate-icomos
+    body: |
+      In 2021 the Slate Landscape of Northwest Wales was inscribed as a UNESCO
+      World Heritage Site. The designation recognises the quarries, transport
+      systems and communities that made the region a global slate producer.
+      ICOMOS’s evaluation sets out the case and the attributes that carry
+      Outstanding Universal Value.
+
+      The inscription is a heritage story, not a claim that slate working
+      continues at every quarry. Some sites are museums, some are derelict and
+      some remain active in other uses. Open the
+      [UNESCO state](state:unesco) or the
+      [UNESCO theme stop](theme:slate?stop=4).
+
+      > World Heritage status is a designation, not a planning permission or a
+      > production estimate.
+  - id: landscape
+    title: Reading the quarry landscape
+    state: landscape
+    citation_ids:
+      - cite-gwyn-welsh-slate-2015
+      - cite-coflein-penrhyn
+      - cite-richards-slate-quarrying-2007
+    body: |
+      The quarry landscape is best read at a human scale: stepped benches, spoil
+      tips, inclines, leats and the remains of mills and workshops. The heritage
+      layer records many of these features; the hillshade and terrain view make
+      the relief legible. The map’s terrain state tilts the view, but it does not
+      turn the LiDAR into a quarry survey.
+
+      Open the [quarry landscape state](state:landscape) and compare it with the
+      [Penrhyn site record](state:penrhyn). Gwyn’s synthesis is the best starting
+      point for the archaeology and history of the industry.
+
+      > The map is a landscape reading aid. It is not a substitute for a measured
+      > survey or a conservation plan.
+  - id: reading
+    title: Reading the slate map
+    state: slate-recorded
+    citation_ids:
+      - cite-richards-slate-quarrying-2007
+      - cite-gwyn-welsh-slate-2015
+      - cite-unesco-slate
+    body: |
+      The slate layer is a register of documented sites, not a production
+      census. Every slate site in the open register is a single-source Wikidata
+      record, so the layer is a starting point rather than a complete inventory.
+      The map distinguishes quarry sites from underground workings, but many
+      quarries contain both surface and underground working.
+
+      GeoCymru publishes no slate production estimate, and the precious-metal
+      overlays do not apply. The UNESCO designation is a heritage boundary; it
+      is not a resource boundary.
+
+      > Read the site type, source count and confidence before treating a quarry
+      > pin as the whole quarry. The register is deliberately conservative.

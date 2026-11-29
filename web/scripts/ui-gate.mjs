@@ -92,6 +92,9 @@ for (const file of walk(SRC)) {
   if ((inMap || inInteraction) && /generated_at/.test(text)) {
     violations.push(`${rel}: generated_at is publication metadata, not a render input`);
   }
+  if (/dangerouslySetInnerHTML|\.innerHTML\s*=/.test(text)) {
+    violations.push(`${rel}: raw HTML injection is not allowed; render typed spans`);
+  }
 
   const visit = (node) => {
     if (inInteraction && node.kind === ts.SyntaxKind.AnyKeyword) {

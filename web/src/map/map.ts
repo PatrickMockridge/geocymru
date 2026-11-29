@@ -722,7 +722,7 @@ export function focusPreciousProvince(map: MlMap, provinceId: string): void {
 
 export interface MapController {
   applyPaint(state: UiState): void;
-  flyTo(center: LonLat, zoom?: number): void;
+  flyTo(center: LonLat, zoom?: number, exact?: boolean): void;
   fitBounds(bounds: Bounds, options?: { padding?: number; maxZoom?: number }): void;
   fitUnit(unitId: string): void;
   terrainPitch(enabled: boolean): void;
@@ -995,10 +995,10 @@ export async function createMap(
           applyPaint(state) {
             applyScene(map, buildScene(state, configs), popup);
           },
-          flyTo(center, zoom) {
+          flyTo(center, zoom, exact = false) {
             map.flyTo({
               center: [center[0], center[1]],
-              zoom: Math.max(map.getZoom(), zoom ?? 12),
+              zoom: exact ? (zoom ?? map.getZoom()) : Math.max(map.getZoom(), zoom ?? 12),
               duration: 900,
             });
           },

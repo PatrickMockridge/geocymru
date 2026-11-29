@@ -1,0 +1,173 @@
+# Guides
+
+A guide is a long-form, cited article that opens beside the live map. Its
+inline links apply a **named canonical map state** or open a record panel. The
+current guides are *Welsh Gold*, *Silver in the Rheidol Valley and Ceredigion*,
+*Welsh Copper*, *Welsh Coal* and *Welsh Slate*. The copper guide anchors to the
+`great-orme` history theme and links the three copper themes. The reader's
+**Start the tour** button applies the guide's `start_state`; on mobile the
+reader is a bottom sheet with a Map/Guide toggle.
+
+Guides are authored in `config/guides/*.yaml`, validated during
+`geocymru publish`, and published as:
+
+- `web/public/data/guides/index.json` — the catalogue and each guide's start
+  state;
+- `web/public/data/guides/<slug>.json` — article blocks, named states, the
+  linked history theme and the resolved citations.
+
+The browser loads the JSON through `web/src/lib/guides.ts`. Nothing under
+`web/public/data/` is edited by hand.
+
+## One state, one transition path
+
+A guide does not have its own filter model. A named state is a complete
+`UrlStateModel`: the same shape as `UrlModel` without the `guide` field. It
+carries `view`, `filters`, `layers`, `query`, `colourBy`, `precious`,
+`terrain3d`, `synthesis` and `focus`.
+
+The publisher expands every authored state to that complete shape. At runtime a
+link dispatches one action, `applyGuideState`, and `reduce.ts` applies it through
+the same `applyUrlModel` helper used by `hydrate`. The map filter, sidebar
+counts and URL are projections of the resulting `UiState`. There is no merge
+step and no component-side filter assembly.
+
+`openGuide` applies the guide's published `start_state` in the same transition;
+`closeGuide` clears only the reading surface and leaves filters, focus and camera
+untouched. `guide` and `section` live in `UiState`/`UrlModel`, beside `focus`, so
+a guide can stay open while a site, theme, district, unit or reach panel is
+selected.
+
+Opening a guide is the one guide action that moves the camera. `applyGuideState`
+also moves it, using an exact `flyTo` so a Wales-wide state can zoom out.
+`hydrate` keeps the existing rule: it restores focus and filters but does not
+move the camera.
+
+## Source schema
+
+```yaml
+slug: welsh-gold
+title: Welsh Gold
+subtitle: Roman mines, the Dolgellau rush and the royal ring
+order: 1                   # catalogue order, low first
+summary: >
+  One paragraph for the catalogue and the article header.
+theme: welsh-gold          # existing history theme; supplies image and citations
+subject: Gold              # optional override
+region: Wales              # optional override
+period: {start_year: 75, end_year: 1998, display: "Roman period–1998"}
+review_status: draft       # draft | reviewed
+citation_ids: [cite-bgs-gold-in-britain]
+licence: CC-BY-4.0
+attribution: GeoCymru contributors
+start_state: wales-gold
+default_layers: [sites, bedrock, faults, hillshade]
+
+states:
+  wales-gold:
+    label: Gold sites across Wales
+    view: {z: 7.1, lat: 52.45, lon: -3.6}
+    filters:
+      commodities: [AU]
+    layers: [sites, bedrock, faults, hillshade, districts]
+    synthesis: gold
+
+sections:
+  - id: overview
+    title: Wales’s gold at a glance
+    state: wales-gold
+    citation_ids: [cite-bgs-gold-in-britain]
+    body: |
+      Welsh gold comes from a small number of deposits. The best-known are
+      [Dolaucothi](state:dolaucothi-gold) and the
+      [Dolgellau Gold Belt](state:dolgellau-gold).
+```
+
+### States
+
+- `view` is required: `z`, `lat`, `lon`, within Wales.
+- `filters` may name `types`, `commodities`, `districts`, `sources`,
+  `minSources`, `yearMin`, `yearMax`, `minConfidence`. Omitted dimensions are
+  expanded once, at publish time, to the full universe.
+- `layers` is the visible list. It may only name the 14 real config layers;
+  omitted layers are `false`. The publisher emits all 17 URL layer ids and keeps
+  `gold_targets`, `silver_targets` and `quarry_exposure` false.
+- `precious` is `off`, `all` or `unit:<slug>`.
+- `synthesis` is `off`, `gold` or `silver`.
+- `focus` is `none`, `site`, `district`, `theme`, `stop`, `entity`, `unit`,
+  `reach`, `org` or `asset`, with an `id` and, for themes/stops, a `stop`.
+
+A state that focuses a site must keep the `sites` layer visible and must pass its
+own filters; the publisher rejects a link that selects a hidden record.
+
+### Body syntax
+
+The body is restricted Markdown-lite. Supported blocks:
+
+- paragraphs separated by blank lines;
+- `###` subheads;
+- `-` unordered list items;
+- `>` callouts;
+- `**bold**` and `*italic*`.
+
+Supported links:
+
+| Target | Result |
+|---|---|
+| `state:<id>` | Apply a named map state. |
+| `theme:<slug>?stop=n` | Open the history theme at a stop. |
+| `guide:<slug>?section=<id>` | Open another guide at a section. |
+| `cite:<citation-id>` | Jump to the article bibliography. |
+| `https://…` | External source. |
+
+Raw HTML, `http://`, protocol-relative URLs, `javascript:` and unknown schemes
+are rejected. React renders typed spans as text nodes; no HTML is produced.
+
+## Publication and validation
+
+`src/geocymru/guides/` contains the pydantic models, parser, config loader,
+cross-domain validator and publisher.
+
+`geocymru publish` calls `publish_guides` after the history and precious tables
+are published. It builds reference sets from the warehouse:
+
+- published sites, their type, stated commodities, district and sources;
+- districts from `reference/districts.yaml` and `site_districts`;
+- precious reporting units and alluvial reaches;
+- history themes, stops, entities and citations;
+- tenure organisations and assets when present;
+- the 14 config layers.
+
+It then validates every state focus, layer, commodity, district, source, unit,
+reach, theme, stop, entity, org, asset, citation and cross-guide link. Every
+section needs at least one citation; every guide needs a tier-1/2 anchor. A
+`cite:` link must be listed on its section.
+
+`geocymru validate` re-runs the same checks against the normalised parquet and
+also checks that `index.json` and each `<slug>.json` are present and current.
+Stale output fails deliberately; run `geocymru publish`, never hand-edit.
+
+## Editorial rules
+
+- Guide prose is original GeoCymru synthesis. Wikipedia may be cited and linked,
+  never copied.
+- Every section cites its sources; every guide has a tier-1/2 anchor.
+- Do not overclaim: recorded production is a floor, modelled output is not a
+  reserve/resource, inferred commodities stay capped at 0.85, alluvial screening
+  is uncalibrated and is not a panning guide.
+- Reuse the history theme's Commons image. Guide images keep their per-file
+  licence and attribution; add no new image sources.
+- The guide licence is CC BY 4.0 with “GeoCymru contributors”; see
+  `DATA_LICENSE.md`.
+
+## Adding a guide
+
+1. Add `config/guides/<slug>.yaml` with a `theme` that already exists in
+   `config/history/themes.yaml`.
+2. Add a state for each map view the article needs, including at least one
+   `start_state`.
+3. Write the sections and cite each one.
+4. Use `state:` links for anything that should change the map; use `theme:` and
+   `guide:` links for reading navigation.
+5. Run `uv run geocymru publish` and `uv run geocymru validate`.
+6. Run `make check`, `make web-check` and `make web-e2e`.

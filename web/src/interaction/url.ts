@@ -13,6 +13,7 @@ import {
 import type {
   ColourMode,
   Focus,
+  GuideRef,
   Lookups,
   PreciousOverlay,
   SynthesisMode,
@@ -43,11 +44,21 @@ export const DEFAULT_URL_MODEL: UrlModel = {
   terrain3d: false,
   synthesis: 'off',
   focus: { kind: 'none' },
+  guide: null,
 };
 
 function decodeSynthesis(value: string | null): SynthesisMode {
   if (value === 'gold' || value === 'silver') return value;
   return 'off';
+}
+
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function decodeGuide(params: URLSearchParams): GuideRef | null {
+  const slug = params.get('guide');
+  if (!slug || !SLUG.test(slug)) return null;
+  const section = params.get('section');
+  return { slug, section: section && SLUG.test(section) ? section : null };
 }
 
 function number(value: string | null, fallback: number): number {
@@ -144,6 +155,7 @@ export function parseUrl(search: string): UrlModel {
     terrain3d: params.get('dem3d') === '1',
     synthesis: decodeSynthesis(params.get('synthesis')),
     focus: decodeFocus(params),
+    guide: decodeGuide(params),
   };
 }
 
@@ -213,6 +225,10 @@ export function toSearchParams(model: UrlModel): string {
   }
   if (model.terrain3d) params.set('dem3d', '1');
   if (model.synthesis !== 'off') params.set('synthesis', model.synthesis);
+  if (model.guide) {
+    params.set('guide', model.guide.slug);
+    if (model.guide.section) params.set('section', model.guide.section);
+  }
 
   const focus = encodeFocus(model.focus);
   if (focus) {
@@ -275,6 +291,7 @@ export function urlModelOf(state: UiState): UrlModel {
     terrain3d: state.terrain3d,
     synthesis: state.synthesis,
     focus,
+    guide: state.guide,
   };
 }
 
@@ -326,4 +343,11 @@ export function resolvePrecious(
   if (overlay.kind !== 'unit') return overlay;
   const unitId = lookups.unit(overlay.unitId);
   return unitId ? { kind: 'unit', unitId } : { kind: 'off' };
+}
+
+export function resolveGuide(
+  guide: GuideRef | null,
+  lookups: Lookups,
+): GuideRef | null {
+  return guide && lookups.guide(guide.slug) ? guide : null;
 }

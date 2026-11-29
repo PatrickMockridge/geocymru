@@ -100,6 +100,7 @@ export interface Lookups {
   district(districtId: string): boolean;
   org(orgId: string): string | null;
   asset(assetId: string): string | null;
+  guide(slug: string): boolean;
 }
 
 export type Focus =
@@ -150,6 +151,12 @@ export type Highlight =
       readonly siteIds: readonly string[];
     };
 
+/** A guide article open beside the map. Reading surface, not a focus. */
+export interface GuideRef {
+  readonly slug: string;
+  readonly section: string | null;
+}
+
 export interface UiState {
   readonly focus: Focus;
   readonly highlight: Highlight;
@@ -161,6 +168,7 @@ export interface UiState {
   readonly precious: PreciousOverlay;
   readonly terrain3d: boolean;
   readonly synthesis: SynthesisMode;
+  readonly guide: GuideRef | null;
   readonly sidebarOpen: boolean;
   readonly view: MapView;
   readonly notice: string | null;
@@ -178,7 +186,8 @@ export type UrlFocus =
   | { readonly kind: 'org'; readonly id: string }
   | { readonly kind: 'asset'; readonly id: string };
 
-export interface UrlModel {
+/** The complete canonical map state. Published guide states are this shape. */
+export interface UrlStateModel {
   readonly view: MapView;
   readonly filters: FilterState;
   readonly layers: Readonly<Record<string, boolean>> | null;
@@ -188,6 +197,10 @@ export interface UrlModel {
   readonly terrain3d: boolean;
   readonly synthesis: SynthesisMode;
   readonly focus: UrlFocus;
+}
+
+export interface UrlModel extends UrlStateModel {
+  readonly guide: GuideRef | null;
 }
 
 export type Action =
@@ -266,12 +279,31 @@ export type Action =
   | { readonly type: 'setTerrain3d'; readonly value: boolean }
   | { readonly type: 'setSynthesis'; readonly value: SynthesisMode }
   | { readonly type: 'viewChanged'; readonly view: MapView }
+  | {
+      readonly type: 'openGuide';
+      readonly slug: string;
+      readonly section?: string;
+      readonly model: UrlStateModel;
+      readonly label: string;
+    }
+  | { readonly type: 'closeGuide' }
+  | { readonly type: 'setGuideSection'; readonly section: string }
+  | {
+      readonly type: 'applyGuideState';
+      readonly model: UrlStateModel;
+      readonly label: string;
+    }
   | { readonly type: 'hydrate'; readonly state: UrlModel }
   | { readonly type: 'notice'; readonly message: string }
   | { readonly type: 'closeNotice' };
 
 export type Effect =
-  | { readonly kind: 'flyTo'; readonly center: LonLat; readonly zoom?: number }
+  | {
+      readonly kind: 'flyTo';
+      readonly center: LonLat;
+      readonly zoom?: number;
+      readonly exact?: boolean;
+    }
   | {
       readonly kind: 'fitBounds';
       readonly bounds: Bounds;

@@ -12,9 +12,11 @@ import { PassageView } from './PassageView';
 export function CitationList({
   citations,
   base,
+  anchorIds = false,
 }: {
   citations: Citation[];
   base?: string;
+  anchorIds?: boolean;
 }) {
   const [active, setActive] = useState<{ workId: string; passageId: string } | null>(
     null,
@@ -28,7 +30,10 @@ export function CitationList({
           <h4>{group.heading}</h4>
           <ul className="citation-list">
             {group.citations.map((citation) => (
-              <li key={citation.citation_id}>
+              <li
+                key={citation.citation_id}
+                id={anchorIds ? `cite-${citation.citation_id}` : undefined}
+              >
                 {citation.url ? (
                   <a href={citation.url} target="_blank" rel="noreferrer">
                     {citation.title}

@@ -12,7 +12,7 @@ export interface FitOptions {
 export interface MapPort {
   /** Idempotent projection of state onto layers, filters, halos and popover. */
   applyPaint(state: UiState): void;
-  flyTo(center: LonLat, zoom?: number): void;
+  flyTo(center: LonLat, zoom?: number, exact?: boolean): void;
   fitBounds(bounds: Bounds, options?: FitOptions): void;
   fitUnit(unitId: string): void;
   terrainPitch(enabled: boolean): void;
@@ -39,7 +39,7 @@ function applyEffect(
 ): void {
   switch (effect.kind) {
     case 'flyTo':
-      ports.map.flyTo(effect.center, effect.zoom);
+      ports.map.flyTo(effect.center, effect.zoom, effect.exact);
       break;
     case 'fitBounds':
       ports.map.fitBounds(effect.bounds, {

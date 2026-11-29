@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 
 ### Added
 
+- Guided tours: cited, Wikipedia-style guide articles in a split reading pane,
+  with typed inline links that apply complete canonical map states and select
+  records. First guides: *Welsh Gold* and *Silver in the Rheidol Valley and
+  Ceredigion*.
+- Three further guided tours: *Welsh Copper*, *Welsh Coal* and *Welsh Slate*,
+  with named states for the Great Orme, Parys Mountain, Swansea, the South Wales
+  coalfield, Aberfan, Penrhyn, Dinorwic and the UNESCO slate landscape.
+- `config/guides/*.yaml`, the `src/geocymru/guides/` parser/validator/publisher,
+  `/data/guides/index.json` and `/data/guides/<slug>.json`, and
+  `?guide=<slug>&section=<id>` deep links. Guide links use one
+  `applyGuideState` transition through the existing `applyUrlModel`; there is no
+  second filter path.
+- `docs/guides.md` and the guide content contract in `config/guides/README.md`.
 - Pure `Scene` value in `web/src/map/scene.ts` and the `applyScene`
   interpreter in `web/src/map/map.ts`.
 - Data-free CI for Python lint/types/tests, the web gate, the production build,

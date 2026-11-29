@@ -4,6 +4,7 @@
 - [History graph](history.md)
 - [History sources and tiers](history-sources.md)
 - [History vocabulary](history-vocabulary.md)
+- [Guided tours](guides.md)
 - [Mineral tenure and site stewardship](tenure.md)
 - [Source corpus](corpus.md)
 - [Gold and silver prospectivity](precious-metals.md)

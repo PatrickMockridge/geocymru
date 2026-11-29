@@ -278,6 +278,7 @@ and is implemented once as `layerVisible` in
 &asset=<asset_slug>
 &colour=site_type|access_type|depth_class
 &precious=all|unit:<slug>
+&guide=<slug>&section=<section-id>
 ```
 
 `province=<slug>` is accepted as a legacy alias for `unit` and is never
@@ -324,6 +325,24 @@ reach=<wbid>                       → alluvial gold estimate panel
 A transient `pin-choice` focus lists records at one point. It is state-only,
 encodes as no focus, and is cleared when a record is chosen or the list is
 closed.
+
+### Guide reading surface
+
+`guide=<slug>` opens the guide reader and is not a focus key. It can coexist
+with exactly one focus, so a guide stays open while a site, theme, district,
+unit or reach panel is selected. `section=<section-id>` is the reading anchor
+and is ignored without `guide`.
+
+A guide link carries a complete `UrlStateModel` (the `UrlModel` shape without
+`guide`) and dispatches one `applyGuideState` action. The reducer applies it
+through the same `applyUrlModel` helper as `hydrate`; there is no partial merge
+and no second filter path. `openGuide` applies the published start state in the
+same transition; `applyGuideState` retains `guide` and `section`. Both use an
+exact `flyTo`, so a Wales-wide state can zoom out. `hydrate` keeps its
+no-camera rule.
+
+`urlModelOf` always copies `guide`, so opening a site, theme or filter change
+keeps the article open and leaves `guide=` in the URL.
 
 `theme` uses the slug form (`conder-tokens`), not the full graph id
 (`hist:theme:conder-tokens`). `unit` uses the slug form (`harlech-gold`), not
@@ -382,6 +401,7 @@ group.
 | JS predicate = MapLibre expression (I7) | `web/src/lib/filterEquivalence.test.ts` | `npm run gate:ui` |
 | Toggle involution, top/bottom, URL (I3/I9) | `web/src/lib/property.test.ts` | `npm run gate:ui` |
 | Focus/action transitions, layer defaults | `web/src/interaction/reduce.test.ts` | `npm run gate:ui` |
+| Guide state, hydrate parity, exact flyTo, URL codec | `web/src/interaction/guide.test.ts` | `npm run gate:ui` |
 | URL all/none/subset/layers/focus | `web/src/interaction/url.test.ts` | `npm run gate:ui` |
 | Feature registry, arbitration, legend coverage | `web/src/interaction/registry.test.ts` | `npm run gate:ui` |
 | Boundary rules and banned escape hatches | `web/scripts/ui-gate.mjs` | `npm run gate:ui` |

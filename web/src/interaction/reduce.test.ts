@@ -73,6 +73,7 @@ describe('interaction reducer', () => {
       district: () => false,
       org: () => null,
       asset: () => null,
+      guide: () => true,
     };
     const transition = reduce(
       state,
@@ -245,6 +246,7 @@ describe('interaction reducer', () => {
       org: (value: string) =>
         value === 'tenure:org:anglesey-mining-plc' ? value : null,
       asset: () => null,
+      guide: () => true,
     };
     const hydrated = reduce(
       state,
@@ -259,6 +261,7 @@ describe('interaction reducer', () => {
           precious: { kind: 'off' },
           terrain3d: false,
           synthesis: 'off',
+          guide: null,
           focus: { kind: 'org', id: 'tenure:org:anglesey-mining-plc' },
         },
       },
@@ -279,6 +282,7 @@ describe('interaction reducer', () => {
           precious: { kind: 'off' },
           terrain3d: false,
           synthesis: 'off',
+          guide: null,
           focus: { kind: 'asset', id: 'tenure:asset:missing' },
         },
       },
@@ -375,6 +379,7 @@ describe('interaction reducer', () => {
       district: () => false,
       org: () => null,
       asset: () => null,
+      guide: () => true,
     };
     const hit: FeatureHit = {
       kind: 'history-stop',
