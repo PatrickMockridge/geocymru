@@ -1,0 +1,379 @@
+slug: welsh-valleys
+title: The Welsh Valleys
+subtitle: Merthyr, the Rhondda and the South Wales coalfield
+order: 8
+summary: >
+  The south Wales valleys were first an iron landscape and then a coal one.
+  This guide follows Merthyr’s ironworks, Blaenavon, the Rhondda collieries,
+  Aberfan, Senghenydd, the 1984–85 strike and Tower, and explains how the map
+  separates works, mines and communities.
+theme: iron-and-steel
+subject: Iron, coal and community
+region: South Wales valleys
+period: {start_year: 1750, end_year: 2008, display: "1750–2008"}
+review_status: draft
+citation_ids:
+  - cite-hbci-vol3-church-1986
+  - cite-wilkins-iron-steel-wales-1903
+  - cite-aberfan-tribunal-1967
+  - cite-curtis-south-wales-miners-2013
+  - cite-blaenavon-unesco
+licence: CC-BY-4.0
+attribution: GeoCymru contributors
+start_state: welsh-valleys
+default_layers: [sites, bedrock, faults, hillshade]
+
+states:
+  welsh-valleys:
+    label: Coal and iron sites in the South Wales valleys
+    view: {z: 9.0, lat: 51.72, lon: -3.45}
+    filters:
+      commodities: [COAL, FE]
+      districts: [south_wales_coalfield, south_wales_limestone]
+    layers: [sites, bedrock, faults, hillshade, districts]
+  valleys-recorded:
+    label: Recorded coal and iron sites in the valleys
+    view: {z: 9.0, lat: 51.72, lon: -3.45}
+    filters:
+      commodities: [COAL, FE]
+      districts: [south_wales_coalfield, south_wales_limestone]
+    layers: [sites, bedrock, faults, hillshade, districts]
+  valleys-coal-wide:
+    label: Coal sites including unassigned records
+    view: {z: 8.8, lat: 51.72, lon: -3.45}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield, south_wales_limestone, unassigned]
+    layers: [sites, districts, hillshade]
+  coalfield-geology:
+    label: The coalfield basin
+    view: {z: 9.2, lat: 51.72, lon: -3.45}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield, south_wales_limestone]
+    layers: [sites, bedrock, superficial, faults, hillshade, contours, districts]
+    terrain3d: true
+  merthyr:
+    label: Merthyr Tydfil and the ironworks
+    view: {z: 12.5, lat: 51.749, lon: -3.381}
+    filters:
+      commodities: [FE]
+      districts: [south_wales_coalfield, south_wales_limestone]
+    layers: [sites, bedrock, faults, heritage, hillshade, districts]
+    focus: {kind: entity, id: hist:place:cyfarthfa-ironworks}
+  dowlais:
+    label: Dowlais Ironworks
+    view: {z: 12.5, lat: 51.749, lon: -3.381}
+    filters:
+      commodities: [FE]
+      districts: [south_wales_coalfield, south_wales_limestone]
+    layers: [sites, bedrock, heritage, hillshade]
+    focus: {kind: entity, id: hist:place:dowlais-ironworks}
+  blaenavon:
+    label: Blaenavon iron and coal landscape
+    view: {z: 12.5, lat: 51.773, lon: -3.085}
+    filters:
+      commodities: [FE, COAL]
+      districts: [south_wales_coalfield, south_wales_limestone]
+    layers: [sites, heritage, hillshade, districts]
+    focus: {kind: stop, id: iron-and-steel, stop: 1}
+  big-pit:
+    label: Big Pit
+    view: {z: 13.0, lat: 51.7723, lon: -3.1049}
+    filters:
+      commodities: [COAL]
+      districts: [unassigned]
+    layers: [sites, heritage, hillshade]
+    focus: {kind: site, id: wls:big-pit-coal-mine-4cc13b}
+  senghenydd:
+    label: Universal Colliery, Senghenydd
+    view: {z: 13.0, lat: 51.6126, lon: -3.2824}
+    filters:
+      commodities: [COAL]
+      districts: [unassigned]
+    layers: [sites, heritage, hillshade]
+    focus: {kind: site, id: wls:universal-colliery-senghenydd-ea0f8d}
+  aberfan:
+    label: Aberfan
+    view: {z: 13.0, lat: 51.688, lon: -3.342}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield]
+    layers: [sites, heritage, hillshade, contours]
+    focus: {kind: stop, id: coal, stop: 1}
+  rhondda:
+    label: The Rhondda collieries
+    view: {z: 12.8, lat: 51.6915, lon: -3.6122}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield]
+    layers: [sites, heritage, hillshade]
+    focus: {kind: site, id: wls:north-rhondda-colliery-ad6d46}
+  strike:
+    label: The 1984–85 miners’ strike
+    view: {z: 8.8, lat: 51.72, lon: -3.45}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield]
+    layers: [sites, districts, hillshade]
+    focus: {kind: stop, id: coal, stop: 3}
+  tower:
+    label: Tower Colliery
+    view: {z: 13.0, lat: 51.727, lon: -3.555}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield]
+    layers: [sites, heritage, hillshade]
+    focus: {kind: site, id: wls:tower-colliery-f19932}
+
+sections:
+  - id: overview
+    title: The valleys as an industrial landscape
+    state: welsh-valleys
+    citation_ids:
+      - cite-wilkins-iron-steel-wales-1903
+      - cite-strahan-south-wales-coalfield-1899
+      - cite-hbci-vol3-church-1986
+    body: |
+      The south Wales valleys were shaped by two industries in sequence. Merthyr
+      Tydfil and its ironworks came first, drawing on local ironstone, limestone
+      and coal; from the later nineteenth century the coalfield’s collieries
+      became the dominant employer. The start state filters both coal and iron,
+      because the valleys story cannot be told with only one commodity.
+
+      Wilkins covers the Welsh iron trade and Strahan the coalfield geology; the
+      coal-industry synthesis sets out the national industry. Open the
+      [valleys state](state:welsh-valleys) or the
+      [recorded sites state](state:valleys-recorded). The
+      [Welsh Coal guide](guide:welsh-coal?section=overview) gives the
+      commodity-wide view, and the
+      [copper guide](guide:welsh-copper?section=swansea) follows the smelting
+      economy at the coalfield’s edge.
+  - id: coalfield
+    title: The coalfield basin
+    state: coalfield-geology
+    citation_ids:
+      - cite-strahan-south-wales-coalfield-1899
+      - cite-strahan-coals-south-wales-1908
+      - cite-hbci-vol3-church-1986
+    body: |
+      The South Wales Coalfield is a Carboniferous Coal Measures basin. Its seams
+      outcrop around the rim of the field and dip inward, which is why the
+      valleys became the routes into the coal. Steam coal from the eastern
+      valleys and anthracite from the west served different markets.
+
+      Strahan’s district memoir describes the succession, and his study of the
+      coals explains the anthracite district; the coal-industry synthesis
+      supplies the trade context. Open the
+      [coalfield geology state](state:coalfield-geology) or the
+      [Welsh Coal coalfield section](guide:welsh-coal?section=coalfield). The
+      1:625,000 bedrock layer is regional context, not a seam-level survey.
+  - id: merthyr
+    title: Merthyr Tydfil and the ironworks
+    state: merthyr
+    citation_ids:
+      - cite-coflein-cyfarthfa
+      - cite-coflein-dowlais
+      - cite-wilkins-iron-steel-wales-1903
+      - cite-williams-merthyr-rising-1978
+    body: |
+      Cyfarthfa, Dowlais and Penydarren made Merthyr Tydfil one of the great
+      iron towns of the early nineteenth century. The works drew on local
+      ironstone, limestone and coal, and they were processing sites rather than
+      mines. The register has no Cyfarthfa or Dowlais ironworks site record, so
+      this guide uses the history graph’s place entities rather than pretending
+      a mine pin is the works.
+
+      [Coflein’s Cyfarthfa record](cite:cite-coflein-cyfarthfa) and
+      [Dowlais record](cite:cite-coflein-dowlais) anchor the works, and Wilkins
+      covers the Welsh iron trade. In 1831 ironworkers and miners rose against
+      wage cuts and debt; Williams’s monograph is the standard account of the
+      Merthyr Rising. Open the [Merthyr state](state:merthyr), the
+      [Dowlais state](state:dowlais), the
+      [Merthyr theme stop](theme:iron-and-steel?stop=0) or the
+      [Merthyr Rising stop](theme:iron-and-steel?stop=4).
+  - id: blaenavon
+    title: Blaenavon
+    state: blaenavon
+    citation_ids:
+      - cite-blaenavon-unesco
+      - cite-blaenavon-nomination-1999
+      - cite-hbci-vol3-church-1986
+    body: |
+      Blaenavon’s ironworks, coal mines, railway and workers’ housing form the
+      Blaenavon Industrial Landscape, inscribed by UNESCO in 2000. Big Pit is
+      the best-known colliery in the landscape and is now the national coal
+      museum. The designation recognises an ensemble of industry and community;
+      it is a heritage boundary, not a resource boundary.
+
+      The [UNESCO designation](cite:cite-blaenavon-unesco) and the
+      [nomination dossier](cite:cite-blaenavon-nomination-1999) anchor the
+      landscape, and the coal-industry synthesis gives the industry context.
+      Open the [Blaenavon state](state:blaenavon), the
+      [Big Pit state](state:big-pit) or the
+      [Blaenavon theme stop](theme:iron-and-steel?stop=1). The
+      [Welsh Coal guide](guide:welsh-coal?section=big-pit) covers Big Pit in
+      detail.
+  - id: big-pit
+    title: Big Pit and the unassigned district
+    state: big-pit
+    citation_ids:
+      - cite-blaenavon-unesco
+      - cite-blaenavon-nomination-1999
+      - cite-hbci-vol3-church-1986
+    body: |
+      Big Pit is a colliery record, not the museum that now occupies it. The
+      site sits just outside the coalfield polygon used by the district layer,
+      so the register assigns it to the residual `unassigned` district. This
+      state therefore filters `unassigned` together with coal, rather than
+      using `unassigned` as a regional filter.
+
+      Open the [Big Pit state](state:big-pit) or the
+      [Blaenavon state](state:blaenavon). The
+      [Welsh Coal guide](guide:welsh-coal?section=big-pit) sets out the site and
+      its museum history.
+  - id: rhondda
+    title: The Rhondda collieries
+    state: rhondda
+    citation_ids:
+      - cite-morris-williams-coal-1958
+      - cite-strahan-south-wales-coalfield-1899
+      - cite-hbci-vol3-church-1986
+    body: |
+      The Rhondda valleys were among the most densely worked parts of the
+      coalfield. The register records North Rhondda, Rhondda Main, Glenrhondda
+      and Dyffryn Rhondda collieries as individual sites. There is no Rhondda
+      history entity in the curated graph, so the guide focuses the North
+      Rhondda site record and lets the map carry the local detail.
+
+      Morris and Williams cover the regional coal industry, Strahan the
+      geology, and the coal-industry synthesis the wider trade. Open the
+      [Rhondda state](state:rhondda) or the
+      [Welsh Coal coalfield section](guide:welsh-coal?section=coalfield).
+  - id: aberfan
+    title: Aberfan and tip safety
+    state: aberfan
+    citation_ids:
+      - cite-aberfan-tribunal-1967
+      - cite-hbci-vol5-ashworth-1986
+      - cite-gov-wales-coal-tips
+      - cite-law-commission-coal-tips-2022
+    body: |
+      On 21 October 1966 a coal waste tip above Aberfan collapsed, killing 144
+      people including 116 children. The Tribunal of Inquiry blamed the National
+      Coal Board. The disaster changed how coal waste and tip safety were
+      regulated, and the Law Commission’s 2022 report sets out the modern
+      regulatory debate.
+
+      GeoCymru does not publish coal-tip geometry or attributes. Aberfan is an
+      event and a place in the history graph, not a site record or a tip
+      feature. Open the [Aberfan state](state:aberfan) or the
+      [Aberfan history stop](theme:coal?stop=1); the official GOV.WALES viewer
+      is the place to look for tip records. The
+      [Welsh Coal guide](guide:welsh-coal?section=aberfan) covers the disaster
+      in detail.
+
+      > The absence of a tip layer is deliberate. It is a licence and safety
+      > constraint, not a judgement that the tips are unimportant.
+  - id: senghenydd
+    title: Senghenydd
+    state: senghenydd
+    citation_ids:
+      - cite-senghenydd-report-1914
+      - cite-coflein-senghenydd
+      - cite-hbci-vol3-church-1986
+    body: |
+      On 14 October 1913 an explosion at Universal Colliery, Senghenydd, killed
+      439 people, the worst mining disaster in British history. The official
+      report is the primary authority, and the Coflein record anchors the
+      colliery. Like Big Pit, the site is in the register’s `unassigned`
+      district, so this state filters `unassigned` with coal.
+
+      Open the [Senghenydd state](state:senghenydd) or the
+      [Senghenydd and Gresford theme stop](theme:coal?stop=2). The
+      [Welsh Coal guide](guide:welsh-coal?section=disasters) compares the two
+      disasters.
+  - id: strike
+    title: The 1984–85 strike
+    state: strike
+    citation_ids:
+      - cite-curtis-south-wales-miners-2013
+      - cite-francis-history-on-our-side-2009
+      - cite-gilbert-class-community-1992
+      - cite-hbci-vol5-ashworth-1986
+    body: |
+      The 1984–85 miners’ strike was a national NUM dispute over colliery
+      closures. South Wales was a strong centre of support, and the dispute
+      reshaped coalfield communities. Support, policing, media coverage and
+      community experience varied, and the history graph does not claim that
+      every colliery participated in the same way.
+
+      Curtis, Francis and Gilbert support that differentiated picture; the
+      nationalised-industry volume gives the NCB context. Open the
+      [strike state](state:strike) or the
+      [strike theme stop](theme:coal?stop=3). The
+      [Welsh Coal guide](guide:welsh-coal?section=strike) follows the dispute.
+  - id: tower
+    title: Tower Colliery
+    state: tower
+    citation_ids:
+      - cite-tower-wikipedia
+      - cite-hbci-vol5-ashworth-1986
+      - cite-curtis-south-wales-miners-2013
+    body: |
+      Tower Colliery closed on 22 April 1994. A workforce buyout reopened it in
+      January 1995, and it closed finally on 25 January 2008. Tower was the last
+      deep coal mine in Wales and a symbol of worker-owned industry. The deep
+      mine is a separate site from the Tower opencast workings in the register.
+
+      The buyout chronology rests on contemporary reporting; no independent
+      monograph was located. The nationalised-industry volume and Curtis give
+      context. Open the [Tower state](state:tower) or the
+      [Tower theme stop](theme:coal?stop=4). The
+      [Welsh Coal guide](guide:welsh-coal?section=tower) gives the site story.
+
+      > The site pin is the colliery record. It is not a claim that the
+      > workings, the opencast site and the museum are the same place.
+  - id: community
+    title: Class, community and collective action
+    state: valleys-coal-wide
+    citation_ids:
+      - cite-gilbert-class-community-1992
+      - cite-curtis-south-wales-miners-2013
+      - cite-francis-history-on-our-side-2009
+    body: |
+      Coalfield communities were not uniform. The comparative literature
+      stresses different experiences of work, migration, chapel and union
+      life, and collective action across the valleys. Gilbert’s study, Curtis’s
+      monograph and Francis’s strike history support that differentiated view
+      across different periods.
+
+      Open the [wide coal state](state:valleys-coal-wide) or the
+      [strike state](state:strike). The
+      [Welsh Coal guide](guide:welsh-coal?section=strike) follows the 1984–85
+      dispute, and the [North East Wales guide](guide:north-east-wales?section=coalfield)
+      turns to a different coalfield.
+  - id: reading
+    title: Reading the valleys map
+    state: valleys-coal-wide
+    citation_ids:
+      - cite-strahan-south-wales-coalfield-1899
+      - cite-hbci-vol3-church-1986
+      - cite-morris-williams-coal-1958
+      - cite-coflein-senghenydd
+    body: |
+      The coal layer is a register, not a census. More than 300 coal sites sit in
+      the coalfield district, many of them single-source Wikidata records at
+      confidence 0.6. The `unassigned` district contains sites across Wales, so
+      the wide state always pairs it with coal; Big Pit and Senghenydd are
+      unassigned, which is why their states filter `unassigned` explicitly.
+      Ironstone records are workings rather than ironworks.
+
+      GeoCymru publishes no coal or iron production estimate. Open the
+      [wide coal state](state:valleys-coal-wide) or the
+      [recorded sites state](state:valleys-recorded). The
+      [Welsh Coal reading section](guide:welsh-coal?section=reading) applies the
+      same caution to the commodity-wide layer.
+
+      > `unassigned` is not a Valleys district. It is a Wales-wide residual
+      > bucket; pair it with a commodity filter or keep it out of the state.

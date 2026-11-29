@@ -1,0 +1,268 @@
+slug: anglesey
+title: Anglesey
+subtitle: Parys Mountain, Mona and the island’s copper economy
+order: 6
+summary: >
+  Anglesey’s copper made Parys Mountain one of the industrial revolution’s great
+  mines and put the island at the centre of the British copper trade. This guide
+  follows the Great Lode, the Copper King, the Mona mine and the island’s wider
+  mineral landscape.
+theme: conder-tokens
+subject: Copper
+region: Anglesey
+period: {start_year: 1768, end_year: 1900, display: "1768–1900"}
+review_status: draft
+citation_ids:
+  - cite-harris-copper-king-1964
+  - cite-coflein-parys
+  - cite-gcr-parys
+  - cite-gcr-v36-wales
+  - cite-gwyn-welsh-slate-2015
+licence: CC-BY-4.0
+attribution: GeoCymru contributors
+start_state: anglesey
+default_layers: [sites, bedrock, faults, hillshade]
+
+states:
+  anglesey:
+    label: Mining sites in the Anglesey district
+    view: {z: 9.8, lat: 53.3, lon: -4.35}
+    filters:
+      districts: [anglesey]
+    layers: [sites, bedrock, faults, hillshade, districts]
+  anglesey-recorded:
+    label: Recorded sites in the Anglesey district
+    view: {z: 9.8, lat: 53.3, lon: -4.35}
+    filters:
+      districts: [anglesey]
+    layers: [sites, bedrock, faults, hillshade]
+  parys:
+    label: Parys Mountain
+    view: {z: 12.8, lat: 53.3855, lon: -4.3471}
+    filters:
+      commodities: [CU]
+      districts: [anglesey]
+    layers: [sites, bedrock, faults, hillshade, gcr, heritage]
+    focus: {kind: site, id: wls:parys-mountain-393517}
+  great-lode:
+    label: The Great Lode
+    view: {z: 12.0, lat: 53.389, lon: -4.348}
+    filters:
+      commodities: [CU]
+      districts: [anglesey]
+    layers: [sites, heritage, hillshade, districts]
+    focus: {kind: stop, id: conder-tokens, stop: 0}
+  copper-king:
+    label: Thomas Williams and the Copper King
+    view: {z: 11.0, lat: 53.389, lon: -4.348}
+    filters:
+      commodities: [CU]
+      districts: [anglesey]
+    layers: [sites, bedrock, faults, hillshade, districts]
+    focus: {kind: stop, id: conder-tokens, stop: 1}
+  mona:
+    label: The Mona mine
+    view: {z: 13.0, lat: 53.3874, lon: -4.3427}
+    filters:
+      commodities: [CU]
+      districts: [anglesey]
+    layers: [sites, heritage, hillshade]
+    focus: {kind: site, id: wls:mona-f6dd18}
+  amlwch:
+    label: Amlwch and the ore trade
+    view: {z: 13.0, lat: 53.41, lon: -4.35}
+    filters:
+      commodities: [CU]
+      districts: [anglesey]
+    layers: [sites, heritage, hillshade]
+    focus: {kind: entity, id: hist:place:amlwch}
+  tokens:
+    label: The Druid penny and the token trade
+    view: {z: 11.0, lat: 53.389, lon: -4.348}
+    filters:
+      commodities: [CU]
+      districts: [anglesey]
+    layers: [sites, heritage, hillshade]
+    focus: {kind: stop, id: conder-tokens, stop: 3}
+  penmon-slate:
+    label: Penmon and the island’s slate
+    view: {z: 12.5, lat: 53.31, lon: -4.06}
+    filters:
+      commodities: [SLATE]
+      districts: [anglesey]
+    layers: [sites, heritage, hillshade]
+    focus: {kind: site, id: wls:penmon-parc-quarry-ac7fc3}
+
+sections:
+  - id: overview
+    title: Anglesey’s mining district
+    state: anglesey
+    citation_ids:
+      - cite-harris-copper-king-1964
+      - cite-coflein-parys
+      - cite-gcr-parys
+      - cite-gcr-v36-wales
+    body: |
+      Anglesey is one of Wales’s most distinctive mining landscapes. Its copper
+      district includes Parys Mountain, south of Amlwch, and the Mona mine, and
+      in the late eighteenth century the island was central to the British
+      copper trade. The map’s Anglesey district is an approximate circle, not a
+      statutory boundary; it also clips a strip of the Gwynedd mainland, so the
+      start state is deliberately commodity-neutral rather than a claim that
+      every pin in the circle is a copper mine.
+
+      The [Anglesey district](state:anglesey) shows the regional frame, while
+      the [recorded sites state](state:anglesey-recorded) removes the district
+      outlines. The [copper guide](guide:welsh-copper?section=parys) follows the
+      metal beyond the island, and the
+      [North East Wales guide](guide:north-east-wales?section=overview) turns to
+      a different Welsh orefield.
+  - id: parys
+    title: Parys Mountain
+    state: parys
+    citation_ids:
+      - cite-coflein-parys
+      - cite-gcr-parys
+      - cite-parys-wikipedia
+      - cite-harris-copper-king-1964
+    body: |
+      Parys Mountain is a copper deposit that was long known before it became
+      one of the great mines of the industrial revolution. The mine was worked
+      in open casts and underground, and its colourful spoil and deep pits
+      remain part of the landscape. The [GCR chapter](cite:cite-gcr-parys)
+      describes the mineralisation, while the
+      [Coflein record](cite:cite-coflein-parys) anchors the site and its
+      workings.
+
+      The site pin is one record in a mineral field, not the whole mine. Open
+      the [Parys Mountain state](state:parys) or the
+      [Great Lode theme stop](theme:conder-tokens?stop=0) for the historical
+      narrative.
+  - id: great-lode
+    title: The Great Lode
+    state: great-lode
+    citation_ids:
+      - cite-parys-wikipedia
+      - cite-coflein-parys
+      - cite-harris-copper-king-1964
+    body: |
+      On 2 March 1768 the miner Rowland Pugh found the Great Lode at Parys
+      Mountain. The discovery turned a long-known copper outcrop into one of the
+      most productive copper mines of the late eighteenth century. Harris’s
+      study of Thomas Williams sets the discovery in the wider commercial
+      story.
+
+      Open the [Great Lode state](state:great-lode) to focus the discovery, or
+      read the [theme stop](theme:conder-tokens?stop=0) for the same episode in
+      the history graph.
+  - id: copper-king
+    title: Thomas Williams, the Copper King
+    state: copper-king
+    citation_ids:
+      - cite-harris-copper-king-1964
+      - cite-dwb-thomas-williams
+    body: |
+      Thomas Williams of Llanidan became the active partner of the Parys Mine
+      Company in the 1770s. He combined Anglesey ore with smelting and sales
+      networks, and his control of Parys and Mona copper made him the leading
+      figure in the British copper trade. Contemporaries called him the Copper
+      King.
+
+      The [Dictionary of Welsh Biography](cite:cite-dwb-thomas-williams) gives
+      the biographical outline; Harris’s biography is the detailed study. Open
+      the [Copper King state](state:copper-king) or the
+      [theme stop](theme:conder-tokens?stop=1).
+  - id: mona
+    title: The Mona mine
+    state: mona
+    citation_ids:
+      - cite-harris-copper-king-1964
+      - cite-coflein-parys
+      - cite-gcr-v36-wales
+    body: |
+      The Mona mine was worked alongside Parys and appears in the register as
+      several separate records rather than one point. Its copper, with
+      associated lead, zinc and silver, made the Amlwch district a mineral field
+      rather than a single mine. The GCR volume sets out the regional
+      mineralisation, and Harris follows the companies and their markets.
+
+      Open the [Mona state](state:mona) or compare it with the
+      [Parys state](state:parys). The pins are records of workings, not a
+      surveyed mine plan.
+  - id: amlwch
+    title: Amlwch and the ore trade
+    state: amlwch
+    citation_ids:
+      - cite-harris-copper-king-1964
+      - cite-parys-wikipedia
+    body: |
+      Amlwch was the port and town that served the Parys and Mona mines. Ore
+      moved from the island to smelters and markets elsewhere, and the town’s
+      growth was tied to the copper trade. The town is a history place, not a
+      mine record, so the map focuses the place entity rather than inventing a
+      site pin.
+
+      Open the [Amlwch state](state:amlwch) or the
+      [token state](state:tokens) for the next part of the island’s copper
+      story.
+  - id: tokens
+    title: Copper tokens and the Druid penny
+    state: tokens
+    citation_ids:
+      - cite-conder-token-wikipedia
+      - cite-dykes-provincial-coinage-2004
+      - cite-harris-copper-king-1964
+    body: |
+      In the 1780s Britain lacked enough low-denomination copper coin for
+      everyday trade. From 1787 the Parys Mine Company issued its own copper
+      tokens, including the hooded-Druid penny, to pay workers and circulate its
+      copper. Other merchants, mines and towns followed, and the private token
+      series became known as Conder tokens after James Conder’s 1798 catalogue.
+
+      The [Druid penny stop](theme:conder-tokens?stop=3) describes the coin, and
+      the [Conder craze stop](theme:conder-tokens?stop=4) follows the wider
+      series. Open the [token state](state:tokens) or the
+      [copper guide’s token section](guide:welsh-copper?section=tokens).
+
+      > Sources differ on whether the first Parys tokens were struck at the
+      > company’s own mint or at Matthew Boulton’s Soho Mint. The graph records
+      > Birmingham rather than asserting one workshop.
+  - id: other-minerals
+    title: Slate and stone
+    state: penmon-slate
+    citation_ids:
+      - cite-gwyn-welsh-slate-2015
+      - cite-richards-slate-quarrying-2007
+      - cite-gcr-v36-wales
+    body: |
+      Copper is not the island’s only mineral story. The open register records
+      slate quarries at Penmon and Dinmor, part of the wider Welsh slate
+      industry rather than the copper district. Gwyn’s synthesis and Richards’s
+      study of slate quarrying set out the industry’s technology and markets.
+
+      Open the [Penmon slate state](state:penmon-slate) or the
+      [slate guide’s geology section](guide:welsh-slate?section=geology). The
+      slate pins are separate records from the copper workings.
+  - id: reading
+    title: Reading the Anglesey map
+    state: anglesey-recorded
+    citation_ids:
+      - cite-gcr-v36-wales
+      - cite-coflein-parys
+      - cite-harris-copper-king-1964
+      - cite-gwyn-welsh-slate-2015
+    body: |
+      The Anglesey layer is a register of documented sites, not a census of
+      every working. Many records are single-source, and the district circle
+      includes a mainland strip, so read the district, commodity and source
+      count before treating a pin as a complete mine. The map publishes no
+      copper production estimate, and the gold and silver overlays are separate
+      precious-metal ledgers rather than copper figures.
+
+      Open the [recorded sites state](state:anglesey-recorded) or return to the
+      [district state](state:anglesey). The
+      [copper guide’s reading section](guide:welsh-copper?section=reading)
+      explains the same limits for the metal as a whole.
+
+      > The district is an interpretive area, not a statutory boundary. The
+      > register is deliberately conservative.

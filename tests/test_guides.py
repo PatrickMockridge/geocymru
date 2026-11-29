@@ -249,8 +249,11 @@ def test_authored_guides_are_structurally_valid() -> None:
         "welsh-copper",
         "welsh-coal",
         "welsh-slate",
+        "anglesey",
+        "north-east-wales",
+        "welsh-valleys",
     }
-    assert [spec.order for spec in specs] == [1, 2, 3, 4, 5]
+    assert [spec.order for spec in specs] == [1, 2, 3, 4, 5, 6, 7, 8]
     assert validate_structure(specs, default_layers()) == []
 
 

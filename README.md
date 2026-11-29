@@ -67,8 +67,8 @@ It ships three things from one pipeline:
   organisations, events, artefacts and places are cited.
 - **Guided tours**: cited long-form articles beside the map. Inline links apply a
   named, complete map state or open a record panel; the guides are *Welsh Gold*,
-  *Silver in the Rheidol Valley and Ceredigion*, *Welsh Copper*, *Welsh Coal*
-  and *Welsh Slate*.
+  *Silver in the Rheidol Valley and Ceredigion*, *Welsh Copper*, *Welsh Coal*,
+  *Welsh Slate*, *Anglesey*, *North East Wales* and *The Welsh Valleys*.
 - **Gold and silver prospectivity**: 13 non-overlapping reporting units,
   synthesis targets and a Bayesian historical production model with 80%
   intervals. Recorded output is a floor; the reachable model applies a flat

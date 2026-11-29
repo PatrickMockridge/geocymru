@@ -3,10 +3,12 @@
 A guide is a long-form, cited article that opens beside the live map. Its
 inline links apply a **named canonical map state** or open a record panel. The
 current guides are *Welsh Gold*, *Silver in the Rheidol Valley and Ceredigion*,
-*Welsh Copper*, *Welsh Coal* and *Welsh Slate*. The copper guide anchors to the
-`great-orme` history theme and links the three copper themes. The reader's
-**Start the tour** button applies the guide's `start_state`; on mobile the
-reader is a bottom sheet with a Map/Guide toggle.
+*Welsh Copper*, *Welsh Coal*, *Welsh Slate*, *Anglesey*, *North East Wales* and
+*The Welsh Valleys*. The copper guide anchors to the `great-orme` history theme
+and links the three copper themes. The regional guides anchor to
+`conder-tokens`, `halkyn-minera` and `iron-and-steel` and cross-link the
+commodity guides. The reader's **Start the tour** button applies the guide's
+`start_state`; on mobile the reader is a bottom sheet with a Map/Guide toggle.
 
 Guides are authored in `config/guides/*.yaml`, validated during
 `geocymru publish`, and published as:

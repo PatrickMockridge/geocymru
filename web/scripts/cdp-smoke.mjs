@@ -714,7 +714,15 @@ try {
       (item) => item.textContent ?? '',
     )`,
   );
-  for (const title of ['Welsh Gold', 'Welsh Copper', 'Welsh Coal', 'Welsh Slate']) {
+  for (const title of [
+    'Welsh Gold',
+    'Welsh Copper',
+    'Welsh Coal',
+    'Welsh Slate',
+    'Anglesey',
+    'North East Wales',
+    'The Welsh Valleys',
+  ]) {
     if (!guideTitles.some((text) => text.includes(title))) {
       throw new Error(`Guides menu is missing ${title}: ${JSON.stringify(guideTitles)}`);
     }
@@ -766,6 +774,68 @@ try {
   }
   if (coalClosed.commodities !== 'COAL') {
     throw new Error(`coal close changed the filters: ${JSON.stringify(coalClosed)}`);
+  }
+
+  await evaluate(`document.querySelector('.guide-menu > summary')?.click()`);
+  await waitForSelector('[data-control="topbar.guide"]');
+  const openedAnglesey = await evaluate(
+    `(() => {
+      const link = [...document.querySelectorAll('[data-control="topbar.guide"]')]
+        .find((item) => item.textContent?.includes('Anglesey'));
+      if (!link) return false;
+      link.click();
+      return true;
+    })()`,
+  );
+  if (!openedAnglesey) throw new Error('Anglesey guide link not found');
+  await waitForSelector('.guide-panel h1');
+  await waitForSelector('[data-guide-state="parys"]');
+  const angleseyOpen = await search();
+  if (
+    angleseyOpen.guide !== 'anglesey' ||
+    angleseyOpen.districts !== 'anglesey'
+  ) {
+    throw new Error(`Anglesey guide did not open: ${JSON.stringify(angleseyOpen)}`);
+  }
+  if (Number(angleseyOpen.z) !== 9.8) {
+    throw new Error(
+      `Anglesey start state did not set the camera: ${JSON.stringify(angleseyOpen)}`,
+    );
+  }
+
+  await evaluate(`document.querySelector('[data-guide-state="parys"]')?.click()`);
+  await sleep(1500);
+  const parys = await search();
+  if (parys.guide !== 'anglesey') {
+    throw new Error(`Anglesey guide closed on a state link: ${JSON.stringify(parys)}`);
+  }
+  if (
+    parys.site !== 'wls:parys-mountain-393517' ||
+    parys.commodities !== 'CU' ||
+    parys.districts !== 'anglesey'
+  ) {
+    throw new Error(`Parys state not applied: ${JSON.stringify(parys)}`);
+  }
+  if (
+    !(await evaluate(
+      `!!document.querySelector('.guide-panel') && !!document.querySelector('.detail')`,
+    ))
+  ) {
+    throw new Error('Anglesey guide and Parys panel did not coexist');
+  }
+
+  await evaluate(`document.querySelector('[data-control="guide.close"]')?.click()`);
+  await sleep(600);
+  const angleseyClosed = await search();
+  if (angleseyClosed.guide) {
+    throw new Error(
+      `Anglesey close kept guide= in the URL: ${JSON.stringify(angleseyClosed)}`,
+    );
+  }
+  if (angleseyClosed.commodities !== 'CU' || angleseyClosed.districts !== 'anglesey') {
+    throw new Error(
+      `Anglesey close changed the filters: ${JSON.stringify(angleseyClosed)}`,
+    );
   }
 
   await send('Emulation.setDeviceMetricsOverride', {

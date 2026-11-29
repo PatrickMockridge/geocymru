@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 - Three further guided tours: *Welsh Copper*, *Welsh Coal* and *Welsh Slate*,
   with named states for the Great Orme, Parys Mountain, Swansea, the South Wales
   coalfield, Aberfan, Penrhyn, Dinorwic and the UNESCO slate landscape.
+- Three regional guided tours: *Anglesey*, *North East Wales* and *The Welsh
+  Valleys*, reusing the existing `conder-tokens`, `halkyn-minera` and
+  `iron-and-steel` themes and cross-linking the copper, coal and slate guides.
 - `config/guides/*.yaml`, the `src/geocymru/guides/` parser/validator/publisher,
   `/data/guides/index.json` and `/data/guides/<slug>.json`, and
   `?guide=<slug>&section=<id>` deep links. Guide links use one
