@@ -69,11 +69,28 @@ export interface GuideState {
   readonly model: UrlStateModel;
 }
 
+export type GuideGroup = 'mineral' | 'geographical' | 'historical';
+
+export const GUIDE_GROUP_ORDER = ['mineral', 'geographical', 'historical'] as const;
+
+export const GUIDE_GROUP_LABELS: Record<GuideGroup, string> = {
+  mineral: 'Mineral',
+  geographical: 'Geographical',
+  historical: 'Historical',
+};
+
+export interface GuideMenuSection {
+  readonly id: GuideGroup | 'other' | null;
+  readonly label: string;
+  readonly guides: readonly GuideIndexEntry[];
+}
+
 export interface GuideIndexEntry {
   readonly slug: string;
   readonly title: string;
   readonly subtitle: string;
   readonly summary: string;
+  readonly group: GuideGroup | null;
   readonly subject: string;
   readonly region: string;
   readonly period: GuidePeriod;
@@ -382,6 +399,31 @@ function normaliseImage(value: unknown): GuideImage {
   };
 }
 
+function guideGroupOf(value: unknown): GuideGroup | null {
+  return value === 'mineral' || value === 'geographical' || value === 'historical'
+    ? value
+    : null;
+}
+
+export function groupGuides(
+  guides: readonly GuideIndexEntry[],
+): GuideMenuSection[] {
+  if (guides.length === 0) return [];
+  if (guides.every((guide) => guide.group === null)) {
+    return [{ id: null, label: '', guides }];
+  }
+  const sections: GuideMenuSection[] = GUIDE_GROUP_ORDER.map((group) => ({
+    id: group,
+    label: GUIDE_GROUP_LABELS[group],
+    guides: guides.filter((guide) => guide.group === group),
+  }));
+  const other = guides.filter((guide) => guide.group === null);
+  if (other.length > 0) {
+    sections.push({ id: 'other', label: 'Other guides', guides: other });
+  }
+  return sections.filter((section) => section.guides.length > 0);
+}
+
 export function normaliseGuideIndex(value: unknown): GuideIndexEntry[] {
   const payload = record(value);
   const rows = payload?.guides;
@@ -399,6 +441,7 @@ export function normaliseGuideIndex(value: unknown): GuideIndexEntry[] {
       title,
       subtitle: text(source.subtitle),
       summary: text(source.summary),
+      group: guideGroupOf(source.group),
       subject: text(source.subject),
       region: text(source.region),
       period: normalisePeriod(source.period),

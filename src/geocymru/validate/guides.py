@@ -165,13 +165,19 @@ def run_guide_checks() -> list[str]:
         )
     for spec in specs:
         row = by_slug.get(spec.slug)
-        if isinstance(row, dict) and spec.start_state in spec.states:
-            expected_start = expand_state(spec, spec.states[spec.start_state])
-            if row.get("start_state") != expected_start:
+        if isinstance(row, dict):
+            if row.get("group") != spec.group:
                 errors.append(
-                    f"guides: {spec.slug} index start_state is stale; "
+                    f"guides: {spec.slug} index group is stale; "
                     "run `geocymru publish`"
                 )
+            if spec.start_state in spec.states:
+                expected_start = expand_state(spec, spec.states[spec.start_state])
+                if row.get("start_state") != expected_start:
+                    errors.append(
+                        f"guides: {spec.slug} index start_state is stale; "
+                        "run `geocymru publish`"
+                    )
         detail_path = root / f"{spec.slug}.json"
         detail = _load_json(detail_path)
         if not isinstance(detail, dict):

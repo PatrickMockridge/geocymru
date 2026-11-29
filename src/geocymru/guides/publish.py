@@ -253,6 +253,7 @@ def _documents(
                 "title": spec.title.strip(),
                 "subtitle": spec.subtitle.strip(),
                 "summary": spec.summary.strip(),
+                "group": spec.group,
                 "subject": subject,
                 "region": region,
                 "period": period,

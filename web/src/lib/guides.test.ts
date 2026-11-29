@@ -3,7 +3,12 @@
 
 import { describe, expect, it } from 'vitest';
 import { LAYER_UNIVERSE } from './filters';
-import { normaliseGuide, normaliseGuideIndex, normaliseUrlState } from './guides';
+import {
+  groupGuides,
+  normaliseGuide,
+  normaliseGuideIndex,
+  normaliseUrlState,
+} from './guides';
 
 const model = {
   view: { z: 9, lat: 52.7, lon: -3.9 },
@@ -125,6 +130,7 @@ describe('guide normalisation', () => {
         {
           slug: 'welsh-gold',
           title: 'Welsh Gold',
+          group: 'mineral',
           start_state: model,
           section_count: 1,
           state_count: 1,
@@ -135,6 +141,44 @@ describe('guide normalisation', () => {
     });
     expect(rows).toHaveLength(1);
     expect(rows[0].slug).toBe('welsh-gold');
+    expect(rows[0].group).toBe('mineral');
     expect(rows[0].licence).toBe('CC-BY-4.0');
+  });
+
+  it('keeps guides with a missing or unknown group', () => {
+    const rows = normaliseGuideIndex({
+      guides: [
+        { slug: 'old', title: 'Old', start_state: model },
+        { slug: 'odd', title: 'Odd', group: 'something', start_state: model },
+      ],
+    });
+    expect(rows.map((row) => row.group)).toEqual([null, null]);
+  });
+
+  it('groups guides in menu order with an other fallback', () => {
+    const guides = normaliseGuideIndex({
+      guides: [
+        { slug: 'gold', title: 'Gold', group: 'mineral', start_state: model },
+        { slug: 'valleys', title: 'Valleys', group: 'geographical', start_state: model },
+        { slug: 'roman', title: 'Roman', group: 'historical', start_state: model },
+        { slug: 'old', title: 'Old', start_state: model },
+      ],
+    });
+    expect(groupGuides(guides).map((section) => section.id)).toEqual([
+      'mineral',
+      'geographical',
+      'historical',
+      'other',
+    ]);
+    expect(groupGuides(guides).map((section) => section.guides.length)).toEqual([
+      1, 1, 1, 1,
+    ]);
+  });
+
+  it('falls back to a flat list when no guide has a group', () => {
+    const guides = normaliseGuideIndex({
+      guides: [{ slug: 'old', title: 'Old', start_state: model }],
+    });
+    expect(groupGuides(guides)).toEqual([{ id: null, label: '', guides }]);
   });
 });

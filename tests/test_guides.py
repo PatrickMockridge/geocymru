@@ -16,6 +16,7 @@ from geocymru.guides.config import (
 )
 from geocymru.guides.models import (
     COMMODITY_UNIVERSE,
+    GUIDE_GROUPS,
     URL_LAYER_UNIVERSE,
     GuideParseError,
     GuideSpec,
@@ -33,6 +34,7 @@ def guide_spec(**overrides: object) -> GuideSpec:
         "title": "Test Guide",
         "subtitle": "A test",
         "summary": "A test guide.",
+        "group": "mineral",
         "theme": "welsh-gold",
         "start_state": "gold",
         "citation_ids": ["cite-a"],
@@ -234,6 +236,7 @@ def test_validate_requires_citations() -> None:
 def test_documents_publish_complete_states() -> None:
     index, details = _documents([guide_spec()], references(), default_layers())
     assert index["counts"]["guides"] == 1
+    assert index["guides"][0]["group"] == "mineral"
     detail = details["test-guide"]
     assert detail["start_state"] == detail["states"]["gold"]["model"]
     assert detail["states"]["gold"]["model"]["filters"]["commodities"] == ["AU"]
@@ -262,7 +265,37 @@ def test_authored_guides_are_structurally_valid() -> None:
         "welsh-valleys",
     }
     assert [spec.order for spec in specs] == list(range(1, 17))
+    assert {spec.slug for spec in specs if spec.group == "historical"} == {
+        "neolithic",
+        "pre-roman",
+        "roman",
+        "post-roman",
+        "medieval",
+        "early-industrial",
+        "victorian",
+        "twentieth-century",
+    }
+    assert {spec.slug for spec in specs if spec.group == "mineral"} == {
+        "welsh-gold",
+        "rheidol-silver",
+        "welsh-copper",
+        "welsh-coal",
+        "welsh-slate",
+    }
+    assert {spec.slug for spec in specs if spec.group == "geographical"} == {
+        "anglesey",
+        "north-east-wales",
+        "welsh-valleys",
+    }
     assert validate_structure(specs, default_layers()) == []
+
+
+def test_guide_groups_match_web_menu() -> None:
+    text = (ROOT / "web/src/lib/guides.ts").read_text(encoding="utf-8")
+    block = re.search(r"GUIDE_GROUP_ORDER = \[(.*?)\] as const;", text, re.S)
+    assert block is not None
+    web_groups = re.findall(r"'([^']+)'", block.group(1))
+    assert tuple(web_groups) == GUIDE_GROUPS
 
 
 def test_layer_universe_matches_web_filters() -> None:

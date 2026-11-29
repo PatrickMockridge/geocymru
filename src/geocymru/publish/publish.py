@@ -1799,7 +1799,8 @@ text and no coal-tip geometry are published. Images are hotlinked from Wikimedia
 Commons with per-file licence and attribution.
 
 ## Guides
-`guides/index.json` lists the guided tours. Each `guides/<slug>.json` contains
+`guides/index.json` lists the guided tours, each tagged with a `group`
+(`mineral`, `geographical` or `historical`). Each `guides/<slug>.json` contains
 typed article blocks, resolved citations and named map states. A state is a
 complete canonical map state (`view`, `filters`, `layers`, `query`, `colourBy`,
 `precious`, `terrain3d`, `synthesis`, `focus`); apply it atomically rather than

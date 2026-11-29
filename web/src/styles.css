@@ -1352,11 +1352,41 @@ section h2 {
   top: 36px;
   right: 0;
   width: 320px;
+  max-height: min(70vh, 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 8px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--card);
   box-shadow: var(--shadow);
+}
+
+.guide-group > summary {
+  cursor: pointer;
+  padding: 7px 9px 5px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.guide-group + .guide-group {
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+  padding-top: 4px;
+}
+
+.guide-group-count {
+  float: right;
+  font-weight: 400;
+}
+
+.guide-group-items {
+  display: grid;
+  gap: 2px;
+  padding-bottom: 4px;
 }
 
 .guide-menu-item {
@@ -1506,6 +1536,8 @@ section h2 {
     left: 12px;
     right: 12px;
     width: auto;
+    max-height: calc(100vh - 76px);
+    max-height: calc(100dvh - 76px);
   }
 }
 

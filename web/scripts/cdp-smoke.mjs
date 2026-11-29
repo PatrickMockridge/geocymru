@@ -161,6 +161,18 @@ try {
     });
     await sleep(400);
   };
+  const openGuide = async (slug) =>
+    evaluate(`(() => {
+      const menu = document.querySelector('details.guide-menu');
+      if (!menu) return false;
+      if (!menu.open) menu.querySelector(':scope > summary')?.click();
+      const link = menu.querySelector('[data-guide-slug="${slug}"]');
+      if (!link) return false;
+      const group = link.closest('details.guide-group');
+      if (group) group.open = true;
+      link.click();
+      return true;
+    })()`);
 
   await send('Page.navigate', { url: URL });
   await waitForSelector('#site-search');
@@ -611,16 +623,7 @@ try {
   await send('Page.navigate', { url: `${URL}?e2e=1` });
   await waitForSelector('body[data-map-ready="true"]');
   await waitForSelector('.guide-menu');
-  await evaluate(`document.querySelector('.guide-menu > summary')?.click()`);
-  await waitForSelector('[data-control="topbar.guide"]');
-  const openedGuide = await evaluate(
-    `(() => {
-      const link = document.querySelector('[data-guide-slug="welsh-gold"]');
-      if (!link) return false;
-      link.click();
-      return true;
-    })()`,
-  );
+  const openedGuide = await openGuide('welsh-gold');
   if (!openedGuide) throw new Error('Welsh Gold guide link not found');
   await waitForSelector('.guide-panel h1');
   await waitForSelector('[data-guide-state="dolgellau-gold"]');
@@ -634,6 +637,15 @@ try {
   if (Number(guideOpen.z) !== 7.1) {
     throw new Error(`guide start state did not set the camera: ${JSON.stringify(guideOpen)}`);
   }
+
+  await evaluate(`document.querySelector('.guide-menu > summary')?.click()`);
+  await sleep(200);
+  const activeGroupOpen = await evaluate(
+    `document.querySelector('[data-guide-group="mineral"]')?.open ?? false`,
+  );
+  if (!activeGroupOpen) throw new Error('active guide group did not open');
+  await evaluate(`document.querySelector('.guide-menu > summary')?.click()`);
+  await sleep(150);
 
   await evaluate(
     `(() => {
@@ -735,14 +747,21 @@ try {
       throw new Error(`Guides menu is missing ${slug}: ${JSON.stringify(guideSlugs)}`);
     }
   }
-  const openedCoal = await evaluate(
-    `(() => {
-      const link = document.querySelector('[data-guide-slug="welsh-coal"]');
-      if (!link) return false;
-      link.click();
-      return true;
-    })()`,
+  const guideGroups = await evaluate(
+    `[...document.querySelectorAll('.guide-group')].map((item) => ({
+      id: item.getAttribute('data-guide-group'),
+      count: item.querySelector('.guide-group-count')?.textContent ?? '',
+    }))`,
   );
+  const expectedGroups = [
+    { id: 'mineral', count: '5' },
+    { id: 'geographical', count: '3' },
+    { id: 'historical', count: '8' },
+  ];
+  if (JSON.stringify(guideGroups) !== JSON.stringify(expectedGroups)) {
+    throw new Error(`Guides menu groups are wrong: ${JSON.stringify(guideGroups)}`);
+  }
+  const openedCoal = await openGuide('welsh-coal');
   if (!openedCoal) throw new Error('Welsh Coal guide link not found');
   await waitForSelector('.guide-panel h1');
   await waitForSelector('[data-guide-state="big-pit"]');
@@ -783,16 +802,7 @@ try {
     throw new Error(`coal close changed the filters: ${JSON.stringify(coalClosed)}`);
   }
 
-  await evaluate(`document.querySelector('.guide-menu > summary')?.click()`);
-  await waitForSelector('[data-control="topbar.guide"]');
-  const openedAnglesey = await evaluate(
-    `(() => {
-      const link = document.querySelector('[data-guide-slug="anglesey"]');
-      if (!link) return false;
-      link.click();
-      return true;
-    })()`,
-  );
+  const openedAnglesey = await openGuide('anglesey');
   if (!openedAnglesey) throw new Error('Anglesey guide link not found');
   await waitForSelector('.guide-panel h1');
   await waitForSelector('[data-guide-state="parys"]');
@@ -844,16 +854,7 @@ try {
     );
   }
 
-  await evaluate(`document.querySelector('.guide-menu > summary')?.click()`);
-  await waitForSelector('[data-control="topbar.guide"]');
-  const openedNeolithic = await evaluate(
-    `(() => {
-      const link = document.querySelector('[data-guide-slug="neolithic"]');
-      if (!link) return false;
-      link.click();
-      return true;
-    })()`,
-  );
+  const openedNeolithic = await openGuide('neolithic');
   if (!openedNeolithic) throw new Error('Neolithic guide link not found');
   await waitForSelector('.guide-panel h1');
   await waitForSelector('[data-guide-state="graig-lwyd"]');
@@ -887,16 +888,7 @@ try {
     throw new Error(`Graig Lwyd state shows sites: ${JSON.stringify(graigLwyd)}`);
   }
 
-  await evaluate(`document.querySelector('.guide-menu > summary')?.click()`);
-  await waitForSelector('[data-control="topbar.guide"]');
-  const openedTwentieth = await evaluate(
-    `(() => {
-      const link = document.querySelector('[data-guide-slug="twentieth-century"]');
-      if (!link) return false;
-      link.click();
-      return true;
-    })()`,
-  );
+  const openedTwentieth = await openGuide('twentieth-century');
   if (!openedTwentieth) throw new Error('Twentieth-century guide link not found');
   await waitForSelector('.guide-panel h1');
   await waitForSelector('[data-guide-state="senghenydd"]');

@@ -7,7 +7,9 @@ Celtic Wales*, *Roman Wales*, *Post-Roman Wales*, *Medieval Wales*, *Early
 Industrial Wales*, *Victorian Wales* and *Twentieth-Century Wales*. These are
 followed by *Welsh Gold*, *Silver in the Rheidol Valley and Ceredigion*,
 *Welsh Copper*, *Welsh Coal*, *Welsh Slate*, *Anglesey*, *North East Wales* and
-*The Welsh Valleys*. The four earliest period guides anchor to the
+*The Welsh Valleys*. The topbar menu groups the catalogue as **Mineral**,
+**Geographical** and **Historical**; `order` still controls the flat catalogue
+and the sidebar list. The four earliest period guides anchor to the
 `neolithic-wales`, `iron-age-wales`, `post-roman-wales` and `medieval-wales`
 themes; the later period guides reuse `roman-mining`, `iron-and-steel`,
 `transport-and-ports` and `labour-and-community`. The copper guide anchors to
@@ -58,6 +60,7 @@ slug: welsh-gold
 title: Welsh Gold
 subtitle: Roman mines, the Dolgellau rush and the royal ring
 order: 9                   # catalogue order, low first
+group: mineral             # mineral | geographical | historical
 summary: >
   One paragraph for the catalogue and the article header.
 theme: welsh-gold          # existing history theme; supplies image and citations
@@ -171,7 +174,8 @@ Stale output fails deliberately; run `geocymru publish`, never hand-edit.
 ## Adding a guide
 
 1. Add `config/guides/<slug>.yaml` with a `theme` that already exists in
-   `config/history/themes.yaml`.
+   `config/history/themes.yaml` and a `group` of `mineral`, `geographical` or
+   `historical`.
 2. Add a state for each map view the article needs, including at least one
    `start_state`.
 3. Write the sections and cite each one.

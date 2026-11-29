@@ -8,6 +8,9 @@ expands its named map states and publishes the article to
 
 - Every guide links to an existing history theme in `config/history/themes.yaml`.
   The theme supplies the hero image, subject, region, period and citations.
+- Every guide declares one `group`: `mineral`, `geographical` or `historical`.
+  The topbar menu groups by it; `order` still controls the order inside a group
+  and the flat sidebar list.
 - Every section has at least one citation. Every guide has at least one tier-1
   or tier-2 citation anchor.
 - Prose is original GeoCymru synthesis. Wikipedia may be cited and linked, never

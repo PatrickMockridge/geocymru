@@ -72,7 +72,8 @@ It ships three things from one pipeline:
   *Medieval Wales*, *Early Industrial Wales*, *Victorian Wales* and
   *Twentieth-Century Wales*, followed by *Welsh Gold*, *Silver in the Rheidol
   Valley and Ceredigion*, *Welsh Copper*, *Welsh Coal*, *Welsh Slate*,
-  *Anglesey*, *North East Wales* and *The Welsh Valleys*.
+  *Anglesey*, *North East Wales* and *The Welsh Valleys*. The topbar menu groups
+  them as Mineral, Geographical and Historical.
 - **Gold and silver prospectivity**: 13 non-overlapping reporting units,
   synthesis targets and a Bayesian historical production model with 80%
   intervals. Recorded output is a floor; the reachable model applies a flat

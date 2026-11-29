@@ -33,6 +33,9 @@ URL_LAYER_UNIVERSE = (
 
 CONFIG_LAYER_IDS = URL_LAYER_UNIVERSE[:14]
 
+GUIDE_GROUPS = ("mineral", "geographical", "historical")
+GuideGroup = Literal["mineral", "geographical", "historical"]
+
 SITE_TYPE_UNIVERSE = (
     "mine_underground",
     "workings",
@@ -181,6 +184,7 @@ class GuideSpec(BaseModel):
     subtitle: str = ""
     summary: str
     order: int = 100
+    group: GuideGroup
     theme: str
     subject: str | None = None
     region: str | None = None

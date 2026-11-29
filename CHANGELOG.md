@@ -71,6 +71,9 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 
 ### Changed
 
+- The Guides dropdown groups tours as Mineral, Geographical and Historical.
+  Every guide now declares a required `group` in `config/guides/*.yaml`, and the
+  published index carries it.
 - `geocymru infer` now refreshes `site_geology`, `site_districts` and
   `quarry_exposure` before inference; the quarry-exposure builder moved from
   `precious/exposure.py` to `infer/exposure.py`. A clean `infer` no longer
