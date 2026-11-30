@@ -1,0 +1,393 @@
+slug: south-wales
+title: South Wales
+subtitle: Copperopolis, the coal ports and the limestone question
+order: 18
+group: geographical
+summary: >
+  South Wales is usually told through its valleys. This guide follows the coast:
+  Swansea's copper smelters, the Cardiff and Barry coal ports, Llanharry's iron
+  ore and the misleading "South Wales Limestone" district. It explains how the
+  industrial coast was built, what the register does not record, and what
+  deindustrialisation left behind.
+theme: swansea-smelting
+subject: Copper, coal ports and industrial minerals
+region: South Wales
+period: {start_year: 1700, end_year: 2021, display: "1700–2021"}
+review_status: draft
+citation_ids:
+  - cite-evans-miskell-swansea-copper-2020
+  - cite-cadw-hafod
+  - cite-francis-swansea-copper-1881
+  - cite-hilton-lower-swansea-1967
+  - cite-strahan-south-wales-coalfield-1899
+  - cite-davies-cardiff-bute-1981
+  - cite-chappell-port-cardiff-1939
+  - cite-hodge-barry-2018
+  - cite-sibly-haematites-1927
+  - cite-ggat-llanharry-ironmine
+  - cite-wilkins-iron-steel-wales-1903
+  - cite-bgs-limestone-factsheet-2006
+  - cite-bgs-limestone-dossier-1982
+  - cite-source-metal-mines
+  - cite-geocymru-districts
+  - cite-curtis-south-wales-miners-2013
+  - cite-beatty-fothergill-gore-state-coalfields-2019
+  - cite-ons-census-2021-wales-population
+  - cite-welsh-government-regional-gva-2024
+licence: CC-BY-4.0
+attribution: GeoCymru contributors
+start_state: south-wales-coast
+default_layers: [sites, bedrock, faults, hillshade]
+
+states:
+  south-wales-coast:
+    label: Copper and iron sites on the South Wales coast
+    view: {z: 8.6, lat: 51.65, lon: -3.6}
+    filters:
+      commodities: [CU, FE]
+      districts: [south_wales_coalfield, south_wales_limestone, llanharry]
+    layers: [sites, bedrock, faults, hillshade, districts]
+
+  south-wales-recorded:
+    label: Recorded copper and iron sites on the South Wales coast
+    view: {z: 8.6, lat: 51.65, lon: -3.6}
+    filters:
+      commodities: [CU, FE]
+      districts: [south_wales_coalfield, south_wales_limestone, llanharry]
+    layers: [sites, bedrock, faults, hillshade]
+
+  swansea:
+    label: Swansea Copperopolis
+    view: {z: 13.2, lat: 51.64, lon: -3.93}
+    filters:
+      commodities: [CU]
+      districts: [south_wales_coalfield]
+    layers: [bedrock, faults, hillshade, districts, heritage]
+    terrain3d: true
+    focus: {kind: stop, id: swansea-smelting, stop: 0}
+
+  hafod:
+    label: Hafod, Morfa and the lower Swansea Valley
+    view: {z: 14.0, lat: 51.64, lon: -3.93}
+    filters:
+      commodities: [CU]
+      districts: [south_wales_coalfield]
+    layers: [heritage, hillshade, wfd_rivers, districts]
+    focus: {kind: stop, id: swansea-smelting, stop: 1}
+
+  cardiff-port:
+    label: Cardiff, Bute and the coal port
+    view: {z: 11.0, lat: 51.45, lon: -3.16}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield]
+    layers: [sites, heritage, hillshade, districts, railways, railways_heritage, railways_historic]
+    focus: {kind: entity, id: hist:place:cardiff-docks}
+
+  barry-port:
+    label: Barry and the export trade
+    view: {z: 11.5, lat: 51.4, lon: -3.27}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield]
+    layers: [sites, heritage, hillshade, railways, railways_heritage, railways_historic]
+    focus: {kind: entity, id: hist:place:barry-docks}
+
+  llanharry:
+    label: Llanharry iron ore
+    view: {z: 13.0, lat: 51.52547, lon: -3.43131}
+    filters:
+      commodities: [FE]
+      districts: [llanharry]
+    layers: [sites, bedrock, faults, heritage, hillshade]
+    focus: {kind: site, id: wls:llanharry-fefedf}
+
+  limestone-district:
+    label: Coal and lead records inside the South Wales Limestone district
+    view: {z: 9.5, lat: 51.62, lon: -3.6}
+    filters:
+      commodities: [COAL, PB]
+      districts: [south_wales_limestone]
+    layers: [sites, bedrock, superficial, faults, hillshade, districts]
+    terrain3d: true
+    focus: {kind: district, id: south_wales_limestone}
+
+  limestone-context:
+    label: Limestone and lime across Wales
+    view: {z: 8.0, lat: 51.8, lon: -3.6}
+    filters:
+      commodities: [STONE, CALCITE]
+    layers: [sites, bedrock, districts, hillshade]
+    focus: {kind: stop, id: stone-and-industrial-minerals, stop: 1}
+
+  south-wales-postindustrial:
+    label: The post-industrial South Wales coast
+    view: {z: 8.8, lat: 51.65, lon: -3.6}
+    filters:
+      commodities: [CU, FE]
+      districts: [south_wales_coalfield, south_wales_limestone, llanharry]
+    layers: [sites, districts, hillshade]
+    terrain3d: true
+
+  south-wales-reading:
+    label: Reading the South Wales coast register
+    view: {z: 8.6, lat: 51.65, lon: -3.6}
+    filters:
+      commodities: [CU, FE]
+      districts: [south_wales_coalfield, south_wales_limestone, llanharry]
+    layers: [sites, bedrock, faults, hillshade, districts]
+
+sections:
+  - id: overview
+    title: The industrial coast, not the valleys
+    state: south-wales-coast
+    citation_ids:
+      - cite-evans-miskell-swansea-copper-2020
+      - cite-davies-cardiff-bute-1981
+      - cite-strahan-south-wales-coalfield-1899
+    body: |
+      South Wales is usually told through Merthyr, the Rhondda, Aberfan and
+      Tower. This guide deliberately takes the coast as its frame: Swansea,
+      Cardiff, Barry, Llanharry and the limestone belt. The coast was an
+      industrial system before it was a set of mining districts. Copper smelting
+      drew ore and coal to the lower Swansea Valley, the coal ports moved the
+      coalfield's product to the world, and iron ore and limestone supplied
+      furnaces and lime kilns.
+
+      The [coast state](state:south-wales-coast) shows copper and iron records
+      across the southern districts. It is a register view, not a claim that
+      every pin is a works, a dock or a furnace. The register's copper and iron
+      pins are mine and working records; the processing works are carried by the
+      history graph.
+
+      The valleys labour and disaster narrative is not repeated here. The
+      [Welsh Valleys guide](guide:welsh-valleys?section=overview) follows the
+      interior, the [Welsh Coal guide](guide:welsh-coal?section=overview)
+      follows the commodity, and the
+      [twentieth-century guide](guide:twentieth-century?section=overview)
+      follows the political chronology. This guide asks a different question:
+      how the coast worked as an export and processing system.
+  - id: copperopolis
+    title: Swansea Copperopolis
+    state: swansea
+    citation_ids:
+      - cite-evans-miskell-swansea-copper-2020
+      - cite-francis-swansea-copper-1881
+      - cite-cadw-hafod
+    body: |
+      By the end of the eighteenth century the lower Swansea Valley was the
+      world centre of copper smelting. In the nineteenth century it held a
+      dominant share of world smelting, and the town acquired the name
+      Copperopolis. The advantage was a conjunction rather than a single
+      resource: coal from inland Welsh collieries, water transport on the Tawe
+      and the canal, and the skill to blend ores from many sources.
+
+      The [Swansea state](state:swansea) deliberately hides the sites layer. The
+      register's copper pins are mine and working records, not smelter
+      footprints. The state opens the Copperopolis theme stop instead. Francis's
+      1881 account is the contemporary regional description; Evans and Miskell's
+      modern history explains the global trade and the technology.
+
+      Swansea did not mine most of the ore it smelted. Ore came from Cornwall,
+      Anglesey, North America, Cuba, Australia and South America, and the
+      [global ore stop](theme:swansea-smelting?stop=3) makes that point. The
+      Welsh copper guide carries the full smelting mechanism; this section is
+      about why the smelters were on this coast.
+  - id: hafod-morfa
+    title: Hafod, Morfa and the works
+    state: hafod
+    citation_ids:
+      - cite-cadw-hafod
+      - cite-evans-miskell-swansea-copper-2020
+      - cite-francis-swansea-copper-1881
+    body: |
+      Hafod was established by Vivian & Sons in 1808–09. Morfa began as a
+      rolling mill in 1828 and added smelting in the 1830s. The two works
+      amalgamated in 1924 and closed in 1980, ending Swansea's copper-smelting
+      era. The [Hafod state](state:hafod) opens the history place and keeps the
+      river and district layers visible.
+
+      The register has no Hafod or Morfa copperworks site pin. That is not a
+      gap to be filled with a nearby mine record: the works were processing
+      sites, and the history graph carries them as places. Cadw's account and
+      the history theme supply the documented locations and chronology.
+
+      !> **Basis:** Register — the published register has no Hafod or Morfa copperworks site pin; Cadw and the history graph document the works as places.
+      !> **Confidence:** High — the absence of a site record and the presence of history places are both explicit.
+      !> **Caveat:** The map's copper pins are regional mine records, not works footprints; do not infer a works location from a nearby pin.
+
+      The [Hafod stop](theme:swansea-smelting?stop=1) and
+      [Morfa stop](theme:swansea-smelting?stop=2) carry the works detail. The
+      [Welsh Copper guide](guide:welsh-copper?section=swansea) sets the smelting
+      process in its wider Welsh context.
+  - id: cardiff
+    title: Cardiff, Bute and the coal port
+    state: cardiff-port
+    citation_ids:
+      - cite-davies-cardiff-bute-1981
+      - cite-chappell-port-cardiff-1939
+      - cite-strahan-south-wales-coalfield-1899
+    body: |
+      Cardiff became a global coal port through railway and dock development. The
+      Bute estate's control of land and docks shaped the town's growth, and the
+      Taff Vale Railway linked the docks to the coalfield. The port was a coastal
+      interface, not a mine: coal came down the valleys by rail and was shipped
+      out.
+
+      The [Cardiff state](state:cardiff-port) opens the Cardiff Docks history
+      entity and switches on the railway overlays. Port capacity and railway
+      access shaped which valleys and collieries could sell at a profit, which is
+      the transport-and-ports story rather than a repeat of the valleys labour
+      narrative. Davies's study of Cardiff and the Bute estate and Chappell's
+      port history are the regional anchors.
+
+      The [ports theme stop](theme:transport-and-ports?stop=3) and the
+      [Victorian railways and docks section](guide:victorian?section=railways-docks)
+      carry the wider chronology. The [coal growth section](guide:welsh-coal?section=growth)
+      explains how the export trade changed the collieries inland.
+  - id: barry
+    title: Barry and the export trade
+    state: barry-port
+    citation_ids:
+      - cite-hodge-barry-2018
+      - cite-chappell-port-cardiff-1939
+      - cite-davies-cardiff-bute-1981
+    body: |
+      Barry Docks opened in 1889, developed by the Barry Railway to handle the
+      expanding coal export trade. It was a late competitor to Cardiff, and its
+      success shows how port competition and railway access could redirect
+      trade. A new dock and a new railway could change the fortunes of
+      collieries and valleys.
+
+      The [Barry state](state:barry-port) opens the Barry Docks history entity
+      and switches on the historic railway overlays. The docks are history
+      places; the register has no dock polygons or shipping layer. The section
+      cross-links the [ports theme stop](theme:transport-and-ports?stop=3) and
+      the [Victorian ports section](guide:victorian?section=railways-docks)
+      rather than repeating the general port narrative.
+
+      Hodge's study of Barry, its railway and port is the specific anchor;
+      Chappell and Davies supply the Cardiff comparison. The point is not that
+      Barry was larger or smaller than Cardiff, but that the export system was
+      competitive and built.
+  - id: llanharry
+    title: Llanharry and the iron ore
+    state: llanharry
+    citation_ids:
+      - cite-sibly-haematites-1927
+      - cite-ggat-llanharry-ironmine
+      - cite-wilkins-iron-steel-wales-1903
+    body: |
+      Llanharry, in the Vale of Glamorgan, was an iron-ore mining area worked in
+      the nineteenth and twentieth centuries. Sibly's memoir describes the South
+      Wales haematites, and the GGAT record anchors the ironstone mine. The
+      [Llanharry state](state:llanharry) opens the site record.
+
+      The register pin is a workings record with stated iron, one source and a
+      moderate confidence. It is an ore working, not an ironworks. The Llanharry
+      district also contains lead, coal and other records, so the state filters
+      iron to avoid presenting a general district view as an iron-ore title.
+
+      > The register has no ironworks pins; Llanharry is an ore working, not a
+      > furnace.
+
+      Wilkins's history of the Welsh iron and steel trades supplies the
+      processing context. The [Merthyr section](guide:welsh-valleys?section=merthyr)
+      and the [early industrial Merthyr section](guide:early-industrial?section=merthyr)
+      follow the ironworks themselves; this section follows the ore that fed
+      them.
+  - id: limestone
+    title: The "South Wales Limestone" that is mostly coal and lead
+    state: limestone-district
+    citation_ids:
+      - cite-bgs-limestone-factsheet-2006
+      - cite-bgs-limestone-dossier-1982
+      - cite-geocymru-districts
+      - cite-source-metal-mines
+    body: |
+      The district named `south_wales_limestone` is a quarry area in the GeoCymru
+      config, centred on the Bridgend–Pyle–Ogmore belt. The name suggests a
+      limestone-quarry catalogue. The register's records there are dominated by
+      coal and lead, with many unclassified; the district is a belt label, not a
+      commodity class.
+
+      Limestone and lime were real South Wales industries. The BGS factsheet and
+      dossier describe the resource and its uses, and the history theme carries
+      the limestone and lime stops. The register's site filter reads stated
+      commodities, so an observed quarry tag without a stated stone or calcite
+      code does not appear when the filter is set to limestone.
+
+      !> **Basis:** Register — the south_wales_limestone district is a quarry-area label whose published records are dominated by coal and lead, with many unclassified.
+      !> **Confidence:** High — the register's stated-commodity mix is explicit.
+      !> **Caveat:** The site filter reads stated commodities; a district label is not a quarry catalogue, and an observed quarry tag may not be filterable.
+
+      The [district state](state:limestone-district) shows what the register
+      actually contains, while the [Wales-wide limestone state](state:limestone-context)
+      shows the stone and calcite records elsewhere. The
+      [limestone stop](theme:stone-and-industrial-minerals?stop=0) and
+      [lime stop](theme:stone-and-industrial-minerals?stop=1) carry the industry
+      context.
+  - id: deindustrial
+    title: Coastal deindustrialisation
+    state: south-wales-postindustrial
+    citation_ids:
+      - cite-hilton-lower-swansea-1967
+      - cite-evans-miskell-swansea-copper-2020
+      - cite-hodge-barry-2018
+      - cite-curtis-south-wales-miners-2013
+      - cite-ons-census-2021-wales-population
+      - cite-welsh-government-regional-gva-2024
+      - cite-beatty-fothergill-gore-state-coalfields-2019
+    body: |
+      The coast's heavy industries contracted later than the valleys' coal.
+      Swansea copper smelting ended in 1980 with the Hafod–Morfa closure, and
+      the coal ports lost the export trade that had built them. The
+      [post-industrial state](state:south-wales-postindustrial) keeps the coastal
+      frame and tilts the terrain, rather than repeating the valleys' post-coal
+      view.
+
+      The Lower Swansea Valley Project studied the polluted landscape and became
+      a landmark in industrial reclamation; Hilton's account is the contemporary
+      study. The post-industrial coast was not a clean service transition.
+      Cardiff grew as a service and administrative centre, but coalfield studies
+      and ONS and regional GVA data record uneven outcomes and concentrated
+      deprivation.
+
+      !> **Basis:** Cited record — census and regional GVA data describe population, employment and output change; the map has no population layer.
+      !> **Confidence:** Medium — the patterns are measured, but their causes and local incidence are debated.
+      !> **Caveat:** Regional GVA and census figures describe Wales or broad regions, not the coast as a single place.
+
+      The [Welsh Valleys after-coal section](guide:welsh-valleys?section=after)
+      and the [twentieth-century deindustrialisation section](guide:twentieth-century?section=deindustrialisation)
+      carry the interior and national stories. This section follows the coast's
+      own ending: smelters, docks and the reclamation of the lower valley.
+  - id: reading
+    title: Reading the South Wales coast map
+    state: south-wales-reading
+    citation_ids:
+      - cite-evans-miskell-swansea-copper-2020
+      - cite-strahan-south-wales-coalfield-1899
+      - cite-source-metal-mines
+      - cite-geocymru-districts
+    body: |
+      The register's South Wales pins are mines, workings and quarries. It has no
+      South Wales ironworks, copperworks, docks, Aberfan or Gower quarry pins.
+      The copperworks and docks are history entities and theme stops, and the map
+      states focus those rather than misusing a site pin.
+
+      The district layers are interpretive. The coalfield polygon, the limestone
+      quarry area and the Llanharry orefield are lenses, not statutory
+      boundaries. The limestone label is especially misleading: it describes an
+      area, not a commodity. The site filter reads stated commodities, while
+      district profiles and site panels may include observed or inferred
+      evidence.
+
+      > The register is a mine and quarry register; the history graph carries
+      > works, ports and events as places, events and theme stops.
+
+      The geology is the BGS 1:625,000 regional map, not a site-scale survey, and
+      no copper, coal or iron production total is published here. The
+      [Welsh Coal reading section](guide:welsh-coal?section=reading), the
+      [Welsh Copper reading section](guide:welsh-copper?section=reading) and the
+      [Welsh Valleys reading section](guide:welsh-valleys?section=reading) show
+      how the same limits apply to the commodity and interior guides.

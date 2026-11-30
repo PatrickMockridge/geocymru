@@ -1,0 +1,427 @@
+slug: mid-wales
+title: Mid Wales
+subtitle: The Central Wales orefield, from Dylife to the Rheidol
+order: 17
+group: geographical
+summary: >
+  Mid Wales is not a single mining district. It is a dispersed field of lead,
+  zinc, silver and barytes workings across the Central Wales orefield, from
+  Dylife and Van to Nantymwyn and Llangynog. This guide reads the field through
+  its host rock, its Crown mineral law and its uneven register, and defers the
+  Rheidol and Aberystwyth mine story to the silver guide.
+theme: rheidol-silver
+subject: Lead, zinc, silver and barytes
+region: Mid Wales
+period: {start_year: 1568, end_year: 1937, display: "1568–1937"}
+review_status: draft
+citation_ids:
+  - cite-jones-1922
+  - cite-lewis-lead-mining-1967
+  - cite-gcr-v36-wales
+  - cite-murchison-silurian-1839
+  - cite-ball-nutt-1976
+  - cite-bick-mid-wales
+  - cite-collins-barium-minerals-1972
+  - cite-hughes-cwmystwyth-1981
+  - cite-lord-rich-mountains-2018
+  - cite-walesher-rheidol
+  - cite-case-of-mines-1568
+  - cite-morrieson-aberystwith-1913
+  - cite-boon-cardiganshire-1993
+licence: CC-BY-4.0
+attribution: GeoCymru contributors
+start_state: mid-wales
+default_layers: [sites, bedrock, faults, hillshade]
+
+states:
+  mid-wales:
+    label: Lead, zinc, silver and barytes sites in mid Wales
+    view: {z: 8.4, lat: 52.45, lon: -3.75}
+    filters:
+      commodities: [PB, AG, ZN, BA]
+      districts: [central_wales, mid_wales]
+    layers: [sites, bedrock, faults, hillshade, districts]
+
+  mid-wales-recorded:
+    label: Recorded metal sites in mid Wales
+    view: {z: 8.4, lat: 52.45, lon: -3.75}
+    filters:
+      commodities: [PB, AG, ZN, BA]
+      districts: [central_wales, mid_wales]
+    layers: [sites, bedrock, faults, hillshade]
+
+  central-wales-field:
+    label: The Central Wales orefield
+    view: {z: 8.0, lat: 52.4, lon: -3.7}
+    filters:
+      commodities: [PB, AG, ZN]
+      districts: [central_wales]
+    layers: [sites, bedrock, superficial, faults, hillshade, districts, contours]
+    terrain3d: true
+    focus: {kind: district, id: central_wales}
+
+  dylife:
+    label: Dylife and the northern field
+    view: {z: 12.8, lat: 52.53251, lon: -3.68203}
+    filters:
+      commodities: [PB, AG, ZN, BA]
+      districts: [central_wales]
+    layers: [sites, bedrock, faults, heritage, hillshade]
+    terrain3d: true
+    precious: unit:dylife
+    focus: {kind: site, id: wls:dylife-adf203}
+
+  dylife-unit:
+    label: The Dylife silver reporting unit
+    view: {z: 10.5, lat: 52.53, lon: -3.68}
+    filters:
+      commodities: [PB, AG, ZN]
+      districts: [central_wales]
+    layers: [sites, bedrock, faults, hillshade, districts]
+    precious: unit:dylife
+    focus: {kind: unit, id: unit:dylife}
+
+  van-llanidloes:
+    label: Van and Llanidloes
+    view: {z: 12.5, lat: 52.4787, lon: -3.56219}
+    filters:
+      commodities: [PB]
+      districts: [central_wales]
+    layers: [sites, bedrock, faults, heritage, hillshade]
+    precious: unit:van-llanidloes
+    focus: {kind: site, id: wls:van-c197dd}
+
+  van-unit:
+    label: The Van and Llanidloes silver reporting unit
+    view: {z: 10.2, lat: 52.48, lon: -3.56}
+    filters:
+      commodities: [PB, AG]
+      districts: [central_wales]
+    layers: [sites, bedrock, districts, hillshade]
+    precious: unit:van-llanidloes
+    focus: {kind: unit, id: unit:van-llanidloes}
+
+  nantymwyn:
+    label: Nantymwyn and the Tywi
+    view: {z: 12.8, lat: 52.0852, lon: -3.77104}
+    filters:
+      commodities: [PB, ZN]
+      districts: [central_wales]
+    layers: [sites, bedrock, faults, heritage, hillshade]
+    precious: unit:nantymwyn
+    focus: {kind: site, id: wls:nantymwyn-f9abc4}
+
+  nantymwyn-unit:
+    label: The Nantymwyn silver reporting unit
+    view: {z: 10.5, lat: 52.09, lon: -3.77}
+    filters:
+      commodities: [PB, ZN]
+      districts: [central_wales]
+    layers: [sites, bedrock, districts, hillshade]
+    precious: unit:nantymwyn
+    focus: {kind: unit, id: unit:nantymwyn}
+
+  llangynog:
+    label: Llangynog and the Berwyn edge
+    view: {z: 12.8, lat: 52.81961, lon: -3.40521}
+    filters:
+      commodities: [PB, AG]
+      districts: [mid_wales]
+    layers: [sites, bedrock, faults, heritage, hillshade]
+    terrain3d: true
+    precious: unit:llangynog
+    focus: {kind: site, id: wls:llangynog-b20320}
+
+  llangynog-unit:
+    label: The Llangynog silver reporting unit
+    view: {z: 10.5, lat: 52.82, lon: -3.4}
+    filters:
+      commodities: [PB, AG]
+      districts: [mid_wales]
+    layers: [sites, bedrock, districts, hillshade]
+    precious: unit:llangynog
+    focus: {kind: unit, id: unit:llangynog}
+
+  eastern-rim:
+    label: Cwmystwyth, Rheidol and the eastern rim
+    view: {z: 10.8, lat: 52.39, lon: -3.82}
+    filters:
+      commodities: [PB, AG, ZN]
+      districts: [central_wales]
+    layers: [sites, bedrock, faults, hillshade, districts]
+    precious: unit:ystwyth-valley
+    focus: {kind: unit, id: unit:ystwyth-valley}
+
+  aberystwyth-mint:
+    label: The Aberystwyth mint and the mineral law
+    view: {z: 13.0, lat: 52.415, lon: -4.083}
+    filters:
+      commodities: [PB, AG]
+      districts: [central_wales]
+    layers: [sites, heritage, hillshade]
+    focus: {kind: stop, id: rheidol-silver, stop: 2}
+
+  mid-wales-reading:
+    label: Reading the mid Wales register
+    view: {z: 8.4, lat: 52.45, lon: -3.75}
+    filters:
+      commodities: [PB, AG, ZN, BA]
+      districts: [central_wales, mid_wales]
+    layers: [sites, bedrock, faults, hillshade, districts]
+
+sections:
+  - id: overview
+    title: A field, not a mine
+    state: mid-wales
+    citation_ids:
+      - cite-jones-1922
+      - cite-gcr-v36-wales
+      - cite-bick-mid-wales
+    body: |
+      Mid Wales is usually described through a handful of famous mines, but the
+      register shows something more interesting: hundreds of lead, zinc, silver
+      and barytes workings spread across the uplands of Cardiganshire and
+      Montgomeryshire. The subject is the field, not a single shaft. The
+      [Mid Wales state](state:mid-wales) is the place to begin, and the
+      [recorded-sites state](state:mid-wales-recorded) strips the district
+      outlines away.
+
+      Lead was the marketed product for most of the field's history. Zinc became
+      important at several mines, silver was recovered as a by-product, and
+      barytes was worked as a separate industrial mineral. Those four products
+      did not arrive together, and the register does not turn every lead working
+      into a silver mine. Jones's survey of north Cardiganshire and west
+      Montgomeryshire remains the essential district frame, and Bick's
+      five-part study is the standard mine-level guide.
+
+      This guide reads the field through its host rock, a handful of case-study
+      mines and the Crown's mineral law. It deliberately does not retell the
+      Rheidol and Aberystwyth story: the
+      [silver guide](guide:rheidol-silver?section=overview) carries the mine
+      sequence and the accounting, and the
+      [medieval guide](guide:medieval?section=lead-silver) carries the earlier
+      lead field. The northern edge runs into the Dolgellau gold belt and the
+      Corris slate district; those belong to the
+      [Welsh gold](guide:welsh-gold?section=overview) and
+      [Welsh slate](guide:welsh-slate?section=overview) guides.
+  - id: geology
+    title: Host rock and the quartz–sulphide veins
+    state: central-wales-field
+    citation_ids:
+      - cite-gcr-v36-wales
+      - cite-murchison-silurian-1839
+      - cite-ball-nutt-1976
+      - cite-jones-1922
+    body: |
+      The orefield is hosted by Lower Palaeozoic mudstones, siltstones and
+      greywackes. Murchison's *Silurian System* gave the succession its
+      historical stratigraphic frame, and the GCR volume describes the
+      mineralisation as a quartz–sulphide vein system. The productive structures
+      are steep fractures and faults that brought lead, zinc and silver minerals
+      into reach of the workings.
+
+      The [orefield state](state:central-wales-field) tilts the ground and
+      switches on the regional bedrock and superficial layers. The 1:625,000
+      geology is context, not a mine-scale survey: it shows the host succession,
+      not the individual vein. The district polygon is interpretive too. It
+      marks a model orefield, not a surveyed mining title.
+
+      Topography matters as much as stratigraphy. The field is drained by the
+      Severn, Wye, Ystwyth, Rheidol and Tywi systems, and the dispersed pattern
+      of adits, levels and water-powered works follows those valleys. The
+      [Dylife barytes stop](theme:stone-and-industrial-minerals?stop=3) is a
+      useful reminder that the same ground carried more than one mineral
+      economy. Ball and Nutt's reconnaissance and Jones's memoir describe the
+      district at different scales; neither is a complete underground map.
+  - id: dylife
+    title: Dylife, barytes and the northern field
+    state: dylife
+    citation_ids:
+      - cite-jones-1922
+      - cite-collins-barium-minerals-1972
+      - cite-bick-mid-wales
+      - cite-gcr-v36-wales
+    body: |
+      Dylife sits high in the northern part of the field, where lead and zinc
+      workings spread across the hills above the Twymyn. The
+      [Dylife state](state:dylife) opens both the site record and the Dylife
+      silver reporting unit. The pin is a mine record: it identifies a working,
+      not a production account.
+
+      Barytes is the complication. Dylife is also part of the mid Wales barytes
+      story, and Collins's mineral dossier treats barium minerals as an
+      industrial product rather than a lead or silver one. The register's Dylife
+      pin carries lead, silver, copper and zinc; it does not carry a barytes
+      code. That absence is a record-keeping fact, not a statement that barytes
+      was never worked there.
+
+      The [Dylife unit state](state:dylife-unit) shows the reporting geometry.
+      The unit has a recorded silver floor and a modelled interval; it is a
+      historical-output model, not a reserve. The
+      [reading state](state:mid-wales-reading) returns to what the register can
+      and cannot show.
+
+      !> **Basis:** Register — the Dylife pin lists lead, silver, copper and zinc; barytes is documented separately as a mid Wales industrial mineral.
+      !> **Confidence:** High — the commodity codes and the separate barytes literature are explicit.
+      !> **Caveat:** A missing barytes code on this pin does not prove barytes was absent; it means the register does not record it at this record.
+  - id: van-llanidloes
+    title: Van, Llanidloes and the lead market
+    state: van-llanidloes
+    citation_ids:
+      - cite-jones-1922
+      - cite-bick-mid-wales
+      - cite-ball-nutt-1976
+    body: |
+      Van, near Llanidloes, anchors the eastern part of the field. The
+      [Van state](state:van-llanidloes) opens the mine record, and the
+      [Van unit state](state:van-unit) shows the reporting unit that groups the
+      surrounding veins. Llanidloes was a market and processing town as well as
+      a mining place; the lead trade gave the district its commercial centre.
+
+      The reporting unit is an accounting geometry. It has a recorded silver
+      floor and a modelled interval, and the model adds an under-reporting
+      component where the record is thin. That is a statement about the
+      historical record, not a resource estimate. The
+      [silver evidence section](guide:rheidol-silver?section=evidence) sets out
+      the assumptions, and the
+      [Victorian lead section](guide:victorian?section=gold-lead) puts the lead
+      trade in its wider period context.
+
+      Jones's memoir covers the district and Bick's study follows the individual
+      mines. The guide does not claim that Van supplied a named mint or a named
+      smelter: the sources support a regional silver story, not a per-mine
+      supply chain.
+  - id: nantymwyn
+    title: Nantymwyn and the Tywi
+    state: nantymwyn
+    citation_ids:
+      - cite-jones-1922
+      - cite-bick-mid-wales
+      - cite-gcr-v36-wales
+    body: |
+      Nantymwyn, near Rhandirmwyn in the Tywi valley, is one of the longer-lived
+      mines in the field. The [Nantymwyn state](state:nantymwyn) opens the site
+      record, and the [unit state](state:nantymwyn-unit) shows the reporting
+      geometry around it. The mine worked lead and zinc; the register does not
+      give it a separate silver total.
+
+      That absence is worth taking seriously. A lead–zinc mine need not have a
+      recoverable silver figure, and a missing figure is not proof that the ore
+      was silver-free. The reporting unit records the gap instead of filling it
+      with a guess. The distinction between a recorded floor and a modelled
+      interval is the same one that governs the rest of the precious-metals
+      work.
+
+      The [Central Wales field state](state:central-wales-field) shows how
+      Nantymwyn sits relative to the main orefield. The mine is at the southern
+      edge of the district model, which is a reminder that the polygon is a
+      working boundary rather than a geological one.
+  - id: llangynog
+    title: Llangynog and the Berwyn edge
+    state: llangynog
+    citation_ids:
+      - cite-jones-1922
+      - cite-bick-mid-wales
+      - cite-gcr-v36-wales
+    body: |
+      Llangynog lies in the Berwyn range, and the register assigns it to the
+      broad `mid_wales` district rather than the `central_wales` orefield. That
+      is not an error: the orefield is not a single polygon. The
+      [Llangynog state](state:llangynog) shows the workings record, which carries
+      lead and silver from one source and a moderate confidence.
+
+      The [Llangynog unit state](state:llangynog-unit) shows the reporting
+      geometry. This unit has no recorded silver anchor, so its estimate is
+      prior-led. A prior-only figure is useful for accounting and misleading as
+      a statement about the ground: it does not show that Llangynog silver was
+      worked at scale. The wide interval is the honest part of the result.
+
+      !> **Basis:** Model — the Llangynog reporting unit has no recorded silver anchor and returns a prior-led estimate.
+      !> **Confidence:** Low — the unit is prior-only and the interval is wide.
+      !> **Caveat:** A prior-only estimate is not a reserve, resource or recovered total; it does not show that Llangynog silver was worked at scale.
+  - id: eastern-rim
+    title: The eastern rim, Cwmystwyth and the Rheidol
+    state: eastern-rim
+    citation_ids:
+      - cite-hughes-cwmystwyth-1981
+      - cite-lord-rich-mountains-2018
+      - cite-walesher-rheidol
+    body: |
+      Cwmystwyth and the Rheidol mines belong to the same Central Wales vein
+      system as the northern field, but they sit in different valleys. The
+      [eastern-rim state](state:eastern-rim) opens the Ystwyth Valley reporting
+      unit and keeps the map at field scale. This guide stops there: the
+      mine-level sequence, the silver figures and the Aberystwyth mint are the
+      [silver guide's](guide:rheidol-silver?section=cwmystwyth) subject.
+
+      The Ystwyth and Rheidol are one orefield and two valleys. Cwmystwyth's
+      workings lie in the Ystwyth; the Rheidol mines lie north of the watershed.
+      Hughes's study of Cwmystwyth and Lord's account of Cwm Rheidol and
+      Ystumtuen describe the mine scale, while the Wales HER record supplies the
+      site context. The [Cwmystwyth theme stop](theme:rheidol-silver?stop=0) and
+      the [Rheidol stop](theme:rheidol-silver?stop=1) carry the detailed history.
+
+      The [medieval Cwmystwyth section](guide:medieval?section=cwmystwyth) covers
+      the earlier lead field. The point here is the bridge: the same vein system
+      can be read at field scale or at mine scale, and the two readings answer
+      different questions.
+  - id: mint-law
+    title: The Aberystwyth mint and the mineral law
+    state: aberystwyth-mint
+    citation_ids:
+      - cite-case-of-mines-1568
+      - cite-morrieson-aberystwith-1913
+      - cite-boon-cardiganshire-1993
+      - cite-lewis-lead-mining-1967
+    body: |
+      The Crown's claim to gold and silver mines is the legal frame for the
+      field. The Case of Mines in 1568 held that mines of gold and silver
+      belonged to the Crown by prerogative, and that claim shaped how silver was
+      treated long after the lead trade had become a private business. The
+      [mint state](state:aberystwyth-mint) opens the Aberystwyth story at the
+      castle.
+
+      Charles I's indenture of 30 July 1637 licensed Thomas Bushell to coin
+      Welsh silver at Aberystwyth Castle. The mint operated until 1642 and
+      struck halfcrowns, shillings and smaller silver with the open-book privy
+      mark. The silver is documented as coming from Cardiganshire lead–silver
+      mines generally; the sources do not identify a single mine as the mint's
+      supplier.
+
+      > Crown ownership is a legal claim, not a per-mine supply record.
+
+      Morrieson's numismatic account and Boon's study of Cardiganshire silver
+      set out the coinage and bullion side; Lewis's history of lead mining
+      supplies the industry context. The
+      [silver guide's mint section](guide:rheidol-silver?section=mint) carries
+      the coinage detail, and the
+      [Mines Royal stop](theme:mines-royal?stop=0) and
+      [Crown metals stop](theme:precious-metals-and-the-crown?stop=0) carry the
+      wider legal story.
+  - id: reading
+    title: Reading the mid Wales register
+    state: mid-wales-reading
+    citation_ids:
+      - cite-jones-1922
+      - cite-bick-mid-wales
+      - cite-ball-nutt-1976
+    body: |
+      The mid Wales register is a record of documented workings, not a
+      production census. Many entries are single-source Minescan or Metal Mines
+      records, and a single-source record can be a real working with a thin
+      paper trail. The [reading state](state:mid-wales-reading) shows the
+      commodity and district filters that produce the guide's view.
+
+      The district layers are interpretive. `central_wales` is an orefield
+      polygon; `mid_wales` is a broad area that catches workings outside the
+      main circle. Neither is a geological contact or a statutory boundary. The
+      site filter reads stated commodities, so observed or inferred evidence can
+      be present in a record without appearing in the filter.
+
+      The precious reporting units are separate geometries. They have recorded
+      floors and modelled intervals, and some units are prior-led. The
+      [silver guide's evidence section](guide:rheidol-silver?section=evidence)
+      explains the accounting, and the
+      [North East Wales reading section](guide:north-east-wales?section=reading)
+      shows how a different orefield handles the same register limits. The
+      field is a register of workings, not a production ledger.

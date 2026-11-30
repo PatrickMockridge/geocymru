@@ -294,8 +294,10 @@ def test_authored_guides_are_structurally_valid() -> None:
         "anglesey",
         "north-east-wales",
         "welsh-valleys",
+        "mid-wales",
+        "south-wales",
     }
-    assert [spec.order for spec in specs] == list(range(1, 17))
+    assert [spec.order for spec in specs] == list(range(1, 19))
     assert {spec.slug for spec in specs if spec.group == "historical"} == {
         "neolithic",
         "pre-roman",
@@ -317,6 +319,8 @@ def test_authored_guides_are_structurally_valid() -> None:
         "anglesey",
         "north-east-wales",
         "welsh-valleys",
+        "mid-wales",
+        "south-wales",
     }
     assert validate_structure(specs, default_layers()) == []
 

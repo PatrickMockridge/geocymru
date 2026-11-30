@@ -884,6 +884,8 @@ try {
     'anglesey',
     'north-east-wales',
     'welsh-valleys',
+    'mid-wales',
+    'south-wales',
   ]) {
     if (!guideSlugs.includes(slug)) {
       throw new Error(`Guides menu is missing ${slug}: ${JSON.stringify(guideSlugs)}`);
@@ -897,11 +899,25 @@ try {
   );
   const expectedGroups = [
     { id: 'mineral', count: '5' },
-    { id: 'geographical', count: '3' },
+    { id: 'geographical', count: '5' },
     { id: 'historical', count: '8' },
   ];
   if (JSON.stringify(guideGroups) !== JSON.stringify(expectedGroups)) {
     throw new Error(`Guides menu groups are wrong: ${JSON.stringify(guideGroups)}`);
+  }
+  for (const [slug, zoom] of [
+    ['mid-wales', 8.4],
+    ['south-wales', 8.6],
+  ]) {
+    const opened = await openGuide(slug);
+    if (!opened) throw new Error(`${slug} guide link not found`);
+    await waitForSelector('.guide-panel h1');
+    const state = await search();
+    if (state.guide !== slug || Number(state.z) !== zoom) {
+      throw new Error(`${slug} guide start state not applied: ${JSON.stringify(state)}`);
+    }
+    await evaluate(`document.querySelector('[data-control="guide.close"]')?.click()`);
+    await sleep(600);
   }
   const openedCoal = await openGuide('welsh-coal');
   if (!openedCoal) throw new Error('Welsh Coal guide link not found');

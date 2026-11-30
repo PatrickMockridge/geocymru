@@ -29,6 +29,14 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 - Three regional guided tours: *Anglesey*, *North East Wales* and *The Welsh
   Valleys*, reusing the existing `conder-tokens`, `halkyn-minera` and
   `iron-and-steel` themes and cross-linking the copper, coal and slate guides.
+- Two further geographical guided tours: *Mid Wales* and *South Wales*. *Mid
+  Wales* reads the Central Wales orefield as a dispersed
+  lead–zinc–silver–barytes field, reuses the `rheidol-silver` theme and
+  cross-links the silver and medieval guides. *South Wales* follows Swansea
+  Copperopolis, the Cardiff and Barry coal ports, Llanharry iron ore and the
+  misleading `south_wales_limestone` district, reuses `swansea-smelting` and
+  cross-links the valleys, coal, copper and Victorian guides. The geographical
+  group now has five tours; the catalogue order now runs to 18.
 - Eight chronological guided tours: *Neolithic Wales*, *Pre-Roman Celtic Wales*,
   *Roman Wales*, *Post-Roman Wales*, *Medieval Wales*, *Early Industrial Wales*,
   *Victorian Wales* and *Twentieth-Century Wales*. Four new cited history themes
