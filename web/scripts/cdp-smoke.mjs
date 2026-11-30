@@ -215,6 +215,23 @@ try {
       sidebarTop: sidebar?.scrollTop ?? 0,
     };
   })()`);
+  const alluvialGrouping = await evaluate(`(() => {
+    const section = [...document.querySelectorAll('.sidebar-section')].find((item) =>
+      item.querySelector('summary')?.textContent?.includes('Gold & silver'),
+    );
+    if (!section) return null;
+    return {
+      headings: [...section.querySelectorAll('.sidebar-subsection h3')].map(
+        (heading) => heading.textContent ?? '',
+      ),
+    };
+  })()`);
+  if (!alluvialGrouping?.headings.some((heading) => heading.includes('Alluvial gold'))) {
+    throw new Error(
+      `Alluvial gold is not a Gold & silver subheading: ${JSON.stringify(alluvialGrouping)}`,
+    );
+  }
+
   if (!layout.layers || layout.layers.top > layout.viewport) {
     throw new Error(`Layers is not in the first viewport: ${JSON.stringify(layout)}`);
   }
@@ -439,20 +456,35 @@ try {
   for (let index = 0; index < 80; index += 1) {
     railwayPoint = await evaluate(`(() => {
       const map = window.__geocymruMap;
+      const center = map.project(map.getCenter());
       const features = map.queryRenderedFeatures({ layers: ['geo-railways-line'] });
+      let best = null;
+      let bestDistance = Infinity;
       for (const feature of features) {
         const geometry = feature.geometry;
         const coordinates = geometry.type === 'LineString'
           ? geometry.coordinates
           : geometry.type === 'MultiLineString'
-            ? geometry.coordinates[0]
+            ? geometry.coordinates.flat()
             : [];
-        if (coordinates.length) {
-          const point = coordinates[Math.floor(coordinates.length / 2)];
-          return { lon: point[0], lat: point[1] };
+        for (const point of coordinates) {
+          const screen = map.project(point);
+          if (
+            screen.x < 0 ||
+            screen.y < 0 ||
+            screen.x > innerWidth ||
+            screen.y > innerHeight
+          ) {
+            continue;
+          }
+          const distance = (screen.x - center.x) ** 2 + (screen.y - center.y) ** 2;
+          if (distance < bestDistance) {
+            bestDistance = distance;
+            best = { lon: point[0], lat: point[1] };
+          }
         }
       }
-      return null;
+      return best;
     })()`);
     if (railwayPoint) break;
     await sleep(250);
@@ -490,6 +522,26 @@ try {
   );
   if (!railwayText.includes('Gauge') || !railwayText.includes('OpenStreetMap')) {
     throw new Error(`railway popover did not open: ${railwayText.slice(0, 160)}`);
+  }
+
+  await send('Page.navigate', {
+    url: `${URL}?e2e=1&layers=railways_heritage&z=13&lat=52.9307&lon=-4.1283`,
+  });
+  await waitForSelector('body[data-map-ready="true"]');
+  for (let index = 0; index < 80; index += 1) {
+    if (await evaluate(`!!window.__geocymruMap?.getLayer('geo-railways_heritage-line')`)) break;
+    await sleep(250);
+  }
+  let heritageCount = 0;
+  for (let index = 0; index < 80; index += 1) {
+    heritageCount = await evaluate(
+      `window.__geocymruMap?.queryRenderedFeatures({ layers: ['geo-railways_heritage-line'] }).length ?? 0`,
+    );
+    if (heritageCount > 0) break;
+    await sleep(250);
+  }
+  if (heritageCount === 0) {
+    throw new Error('heritage railway layer rendered no features');
   }
 
   const targetFeatures = await (await fetch(`${URL}data/precious/targets.geojson`)).json();

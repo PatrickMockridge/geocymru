@@ -30,6 +30,7 @@ export const LAYER_UNIVERSE: string[] = [
   'alluvial_gold',
   'mine_structure',
   'railways',
+  'railways_heritage',
   'railways_historic',
   'gold_targets',
   'silver_targets',

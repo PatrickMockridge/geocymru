@@ -50,12 +50,13 @@ recorded in `config/expected_counts.yaml`.
 The railway overlay is fetched from Overpass with `out tags geom` in the Wales
 bounding box, then clipped to the ONS Wales boundary. It keeps `railway=*`
 current, heritage and closed ways, excludes `service=yard|siding|spur|crossover|loop`,
-and publishes two derived PMTiles:
+and publishes three derived PMTiles:
 
-- `osm/railways_current.pmtiles` — current and heritage lines;
+- `osm/railways_current.pmtiles` — current lines;
+- `osm/railways_heritage.pmtiles` — preserved and heritage lines;
 - `osm/railways_historic.pmtiles` — disused, abandoned and razed lines.
 
-The two layers are published as a separate ODbL collection under `data/osm/`
+The three layers are published as a separate ODbL collection under `data/osm/`
 and `web/public/data/osm/`, with `osm/NOTICE.txt`. They are never merged into
 the `sites` register or `site_sources`. Gauge is often absent or multi-valued
 and only a minority of closed ways carry start/end dates; the overlay is not a

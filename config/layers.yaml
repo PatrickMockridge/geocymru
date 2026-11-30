@@ -223,7 +223,7 @@ layers:
       probes are outcrop proxies, not site investigations.
 
   - id: railways
-    title: Railways — current and heritage
+    title: Railways — current
     kind: line
     pmtiles: osm/railways_current.pmtiles
     source_layer: railways_current
@@ -243,11 +243,38 @@ layers:
     licence: ODbL-1.0
     attribution: "© OpenStreetMap contributors"
     description: >
-      Current, branch, light-rail and preserved railway lines from
-      OpenStreetMap, with narrow-gauge lines emphasised. Yards, sidings, spurs
-      and crossovers are excluded. Published as a separate ODbL collection;
-      never merged into the site register. Coverage is OSM coverage, not a
-      complete network.
+      Current, branch, light-rail, rack and funicular railway lines from
+      OpenStreetMap, with narrow-gauge lines emphasised. Preserved and heritage
+      lines have their own layer. Yards, sidings, spurs and crossovers are
+      excluded. Published as a separate ODbL collection; never merged into the
+      site register. Coverage is OSM coverage, not a complete network.
+
+  - id: railways_heritage
+    title: Heritage railways
+    kind: line
+    pmtiles: osm/railways_heritage.pmtiles
+    source_layer: railways_heritage
+    min_zoom: 7
+    max_zoom: 13
+    default: false
+    colour: "#0f766e"
+    colour_by: gauge_class
+    colours:
+      narrow: "#0d9488"
+      standard: "#475569"
+      mixed: "#a16207"
+      broad: "#7c3aed"
+      unknown: "#94a3b8"
+    dash: [1, 0]
+    opacity: 0.9
+    licence: ODbL-1.0
+    attribution: "© OpenStreetMap contributors"
+    description: >
+      Preserved and heritage railway lines from OpenStreetMap, with
+      narrow-gauge lines emphasised. Current lines and closed trackbeds have
+      their own layers. Yards, sidings, spurs and crossovers are excluded.
+      Published as a separate ODbL collection; never merged into the site
+      register. Coverage is OSM coverage, not a complete network.
 
   - id: railways_historic
     title: Historic railway lines (closed)

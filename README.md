@@ -44,9 +44,10 @@ It ships three things from one pipeline:
   `docs/rendering-standard.md`, `docs/state-model.md` and
   `docs/ui-interaction.md`.
 - **Railway overlay:** 7,162 current, heritage and closed railway ways clipped
-  to Wales, published as two narrow-gauge-emphasised ODbL layers under
-  `data/osm/`. Derived from OpenStreetMap and never merged into the site
-  register; coverage and dating reflect OSM, not a complete railway history.
+  to Wales, published as three narrow-gauge-emphasised ODbL layers under
+  `data/osm/`. Current, heritage and closed lines are separate toggles. Derived
+  from OpenStreetMap and never merged into the site register; coverage and
+  dating reflect OSM, not a complete railway history.
 - **10,607 NMRW heritage records screened**, of which **1,717 are joined to
   1,024 sites** (1,767 feature rows) at the 150 m join with an ambiguity guard:
   adits, shafts, levels, spoil, leats, inclines, engine houses and water wheels.

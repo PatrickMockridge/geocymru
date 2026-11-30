@@ -27,13 +27,14 @@ URL_LAYER_UNIVERSE = (
     "alluvial_gold",
     "mine_structure",
     "railways",
+    "railways_heritage",
     "railways_historic",
     "gold_targets",
     "silver_targets",
     "quarry_exposure",
 )
 
-CONFIG_LAYER_IDS = URL_LAYER_UNIVERSE[:16]
+CONFIG_LAYER_IDS = URL_LAYER_UNIVERSE[:17]
 
 GUIDE_GROUPS = ("mineral", "geographical", "historical")
 GuideGroup = Literal["mineral", "geographical", "historical"]

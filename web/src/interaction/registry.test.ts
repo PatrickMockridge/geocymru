@@ -99,9 +99,11 @@ describe('feature registry', () => {
     expect(arbitrate([feature('hillshade-raster')], [-3.8, 52.4])).toBeNull();
   });
 
-  it('maps both railway layers to the railway kind', () => {
+  it('maps every railway layer to the railway kind', () => {
     expect(LAYER_KIND['geo-railways-line']).toBe('railway-line');
     expect(LAYER_KIND['geo-railways-hit']).toBe('railway-line');
+    expect(LAYER_KIND['geo-railways_heritage-line']).toBe('railway-line');
+    expect(LAYER_KIND['geo-railways_heritage-hit']).toBe('railway-line');
     expect(LAYER_KIND['geo-railways_historic-line']).toBe('railway-line');
     expect(LAYER_KIND['geo-railways_historic-hit']).toBe('railway-line');
   });

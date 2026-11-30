@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 
 ### Added
 
+- The alluvial-gold control is now a subheading inside the Gold & silver
+  sidebar section rather than a separate top-level section.
+- Current, heritage and closed railway lines are separate map layers and
+  sidebar toggles; the heritage layer has its own PMTiles source.
 - Published GeoCymru documentation: a task-oriented user guide, the data and
   methodology notes, and a technical reference, built with mdBook and served at
   `/geocymru/docs/`. The map topbar now links to it in a new tab, and the
@@ -30,11 +34,12 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
   *Victorian Wales* and *Twentieth-Century Wales*. Four new cited history themes
   (`neolithic-wales`, `iron-age-wales`, `post-roman-wales`, `medieval-wales`)
   anchor the earliest periods; the catalogue now lists the chronology first.
-- Welsh railway overlay: current/heritage and historic closed lines from
+- Welsh railway overlay: current, heritage and historic closed lines from
   OpenStreetMap, with narrow gauge emphasised, click popovers for gauge, status
-  and dates, and a gauge legend. Published as a separate ODbL collection under
-  `data/osm/` and `web/public/data/osm/` with `osm/NOTICE.txt`; never merged
-  into the site register. The Victorian, Welsh Slate, Early Industrial, Welsh
+  and dates, and a gauge legend. Current, heritage and closed lines are separate
+  toggles. Published as a separate ODbL collection under `data/osm/` and
+  `web/public/data/osm/` with `osm/NOTICE.txt`; never merged into the site
+  register. The Victorian, Welsh Slate, Early Industrial, Welsh
   Coal and Welsh Valleys guides use the new layers.
 - Full editorial rewrite of all sixteen guided tours as argued, causal stories,
   with a new `!>` "GeoCymru inference" block that separates cited fact, model

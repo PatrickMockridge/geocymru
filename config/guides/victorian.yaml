@@ -28,7 +28,7 @@ states:
     view: {z: 7.2, lat: 52.4, lon: -3.45}
     filters:
       commodities: [COAL, SLATE, AU, PB]
-    layers: [sites, bedrock, faults, hillshade, districts, railways, railways_historic]
+    layers: [sites, bedrock, faults, hillshade, districts, railways, railways_heritage, railways_historic]
   coal:
     label: The South Wales coalfield
     view: {z: 8.5, lat: 51.72, lon: -3.45}
@@ -43,7 +43,7 @@ states:
     filters:
       commodities: [SLATE]
       districts: [slate_belt]
-    layers: [sites, bedrock, heritage, hillshade, railways, railways_historic]
+    layers: [sites, bedrock, heritage, hillshade, railways, railways_heritage, railways_historic]
     focus: {kind: site, id: wls:penrhyn-quarry-63d24f}
   gold:
     label: Clogau St David's
@@ -86,7 +86,7 @@ states:
     filters:
       commodities: [COAL]
       districts: [south_wales_coalfield]
-    layers: [sites, heritage, wfd_rivers, hillshade, railways, railways_historic]
+    layers: [sites, heritage, wfd_rivers, hillshade, railways, railways_heritage, railways_historic]
     focus: {kind: stop, id: transport-and-ports, stop: 3}
   survey:
     label: The Geological Survey
@@ -213,12 +213,12 @@ sections:
       could sell its coal at a profit.
 
       The [ports state](state:ports) opens the Cardiff, Barry and coal ports
-      history stop and switches on both railway overlays. *Railways — current
-      and heritage* and *Historic railway lines (closed)* are OpenStreetMap
-      data, not a complete historical reconstruction. They show named lines
-      where OSM records them, exclude yards, sidings, spurs and crossovers, and
-      only a minority of closed lines carry start or end dates. Narrow-gauge
-      lines are drawn in the strongest colour.
+      history stop and switches on the three railway overlays. *Railways —
+      current*, *Heritage railways* and *Historic railway lines (closed)* are
+      OpenStreetMap data, not a complete historical reconstruction. They show
+      named lines where OSM records them, exclude yards, sidings, spurs and
+      crossovers, and only a minority of closed lines carry start or end dates.
+      Narrow-gauge lines are drawn in the strongest colour.
   - id: science-survey
     title: Science and survey
     state: survey

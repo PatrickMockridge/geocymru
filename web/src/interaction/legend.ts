@@ -121,6 +121,7 @@ export function legendSections(state: {
   }
   if (
     state.visibleLayers?.includes('railways') ||
+    state.visibleLayers?.includes('railways_heritage') ||
     state.visibleLayers?.includes('railways_historic')
   ) {
     sections.push({
@@ -129,15 +130,27 @@ export function legendSections(state: {
       items: [
         {
           id: 'railway:current-narrow',
-          label: 'Current / heritage — narrow',
+          label: 'Current — narrow',
           shape: 'line',
           colour: '#c2410c',
         },
         {
           id: 'railway:current-standard',
-          label: 'Current / heritage — standard',
+          label: 'Current — standard',
           shape: 'line',
           colour: '#334155',
+        },
+        {
+          id: 'railway:heritage-narrow',
+          label: 'Heritage — narrow',
+          shape: 'line',
+          colour: '#0d9488',
+        },
+        {
+          id: 'railway:heritage-standard',
+          label: 'Heritage — standard',
+          shape: 'line',
+          colour: '#475569',
         },
         {
           id: 'railway:historic-narrow',

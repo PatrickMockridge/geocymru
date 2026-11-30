@@ -56,6 +56,8 @@ export const MAP_LAYER_IDS = [
   'geo-mine_structure-hit',
   'geo-railways-line',
   'geo-railways-hit',
+  'geo-railways_heritage-line',
+  'geo-railways_heritage-hit',
   'geo-railways_historic-line',
   'geo-railways_historic-hit',
 ] as const;
@@ -156,6 +158,8 @@ export const LAYER_KIND: Record<MapLayerId, FeatureKind | 'decorative'> = {
   'geo-mine_structure-hit': 'mine-trend',
   'geo-railways-line': 'railway-line',
   'geo-railways-hit': 'railway-line',
+  'geo-railways_heritage-line': 'railway-line',
+  'geo-railways_heritage-hit': 'railway-line',
   'geo-railways_historic-line': 'railway-line',
   'geo-railways_historic-hit': 'railway-line',
 };
@@ -537,6 +541,8 @@ export const FEATURE_SPECS: { readonly [K in FeatureKind]: FeatureSpec & { kind:
     layers: [
       'geo-railways-line',
       'geo-railways-hit',
+      'geo-railways_heritage-line',
+      'geo-railways_heritage-hit',
       'geo-railways_historic-line',
       'geo-railways_historic-hit',
     ],

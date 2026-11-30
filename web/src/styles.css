@@ -222,13 +222,27 @@ summary:focus-visible {
   margin-bottom: 8px;
 }
 
-.chip-group h3 {
+.chip-group h3,
+.sidebar-subsection h3 {
   margin: 0 0 5px;
   color: var(--muted);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.sidebar-subsection {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.sidebar-subsection h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .chip-none {

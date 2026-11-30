@@ -368,7 +368,9 @@ function addGeologyLayers(map: MlMap, config: LayerConfig, base: string): void {
           ] as unknown as ExpressionSpecification)
         : config.colour ?? '#3f3528';
     const lineWidth =
-      config.id === 'railways' || config.id === 'railways_historic'
+      config.id === 'railways' ||
+      config.id === 'railways_heritage' ||
+      config.id === 'railways_historic'
         ? ([
             'match',
             ['get', 'gauge_class'],
@@ -440,6 +442,7 @@ function addGeologyLayers(map: MlMap, config: LayerConfig, base: string): void {
     config.id === 'alluvial_gold' ||
     config.id === 'mine_structure' ||
     config.id === 'railways' ||
+    config.id === 'railways_heritage' ||
     config.id === 'railways_historic'
   ) {
     map.addLayer({
@@ -455,6 +458,7 @@ function addGeologyLayers(map: MlMap, config: LayerConfig, base: string): void {
             ? 12
             : config.id === 'mine_structure' ||
                 config.id === 'railways' ||
+                config.id === 'railways_heritage' ||
                 config.id === 'railways_historic'
               ? 10
               : 8,

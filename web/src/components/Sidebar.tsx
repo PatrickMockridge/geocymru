@@ -404,18 +404,6 @@ export function Sidebar({
       </SidebarSection>
 
       <SidebarSection
-        title="Alluvial gold"
-        summary={alluvial ? `${alluvial.counts.reaches} reaches` : 'model estimate'}
-      >
-        <AlluvialCard
-          index={alluvial}
-          enabled={alluvialOn}
-          available={alluvialAvailable}
-          onToggle={onToggleAlluvial}
-        />
-      </SidebarSection>
-
-      <SidebarSection
         title="Gold & silver"
         summary={precious ? `${precious.counts.units} units` : undefined}
       >
@@ -426,6 +414,20 @@ export function Sidebar({
           onSelectProvince={onSelectProvince}
           onToggle={onTogglePrecious}
         />
+        <div className="sidebar-subsection">
+          <h3>
+            Alluvial gold
+            {alluvial && (
+              <span className="section-count">{alluvial.counts.reaches} reaches</span>
+            )}
+          </h3>
+          <AlluvialCard
+            index={alluvial}
+            enabled={alluvialOn}
+            available={alluvialAvailable}
+            onToggle={onToggleAlluvial}
+          />
+        </div>
       </SidebarSection>
 
       <SidebarSection title="Guided tours" summary={`${guides.length} guides`}>

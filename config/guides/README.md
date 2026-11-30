@@ -21,7 +21,7 @@ expands its named map states and publishes the article to
   universes. Never assume the browser merges a partial state.
 - A state that focuses a site must keep the `sites` layer visible and must pass
   its own filters.
-- Only the 16 real config layers may appear in `layers`. `synthesis` controls the
+- Only the 17 real config layers may appear in `layers`. `synthesis` controls the
   gold/silver target overlay; it is not a layer.
 - Use restricted Markdown-lite only: paragraphs, `###` subheads, `-` lists,
   `>` callouts, `!>` inference blocks, `**bold**`, `*italic*`, and the typed

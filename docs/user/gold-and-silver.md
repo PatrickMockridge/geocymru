@@ -19,9 +19,10 @@ related screening layers on the map.
 
 ## Alluvial gold
 
-The **Alluvial gold** section toggles the modelled reaches and opens a card
-with the reach count. A reach is a screening result, not a measured
-concentration. Select a reach to open its panel.
+**Alluvial gold** is a subheading inside the **Gold & silver** section. It
+toggles the modelled reaches and opens a card with the reach count. A reach is
+a screening result, not a measured concentration. Select a reach to open its
+panel.
 
 ## Target synthesis
 

@@ -417,16 +417,28 @@ def build_tiles() -> dict[str, Path]:
             "attribution",
         ]
         rail_frame = pl.read_parquet(rail_source)
-        for layer_group, source_layer, name, min_zoom in (
-            ("current", "railways_current", "railways_current", 6),
-            ("historic", "railways_historic", "railways_historic", 7),
+        for name, source_layer, predicate, min_zoom in (
+            (
+                "railways_current",
+                "railways_current",
+                (pl.col("layer") == "current") & (pl.col("status") == "current"),
+                6,
+            ),
+            (
+                "railways_heritage",
+                "railways_heritage",
+                (pl.col("layer") == "current") & (pl.col("status") == "heritage"),
+                7,
+            ),
+            (
+                "railways_historic",
+                "railways_historic",
+                pl.col("layer") == "historic",
+                7,
+            ),
         ):
             local = OSM_DIR / f"{name}.geojson"
-            _frame_geojson(
-                rail_frame.filter(pl.col("layer") == layer_group),
-                local,
-                rail_columns,
-            )
+            _frame_geojson(rail_frame.filter(predicate), local, rail_columns)
             outputs[name] = _to_pmtiles(
                 local,
                 source_layer,

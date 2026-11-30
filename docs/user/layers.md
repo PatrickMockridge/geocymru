@@ -22,8 +22,9 @@ The layer list follows `config/layers.yaml`:
   topography.
 - **Alluvial gold screening (estimate)** — modelled reaches, not a resource.
 - **Interpreted mine trends** — structural clusters and trend lines.
-- **Railways — current and heritage** and **Historic railway lines (closed)** —
-  OpenStreetMap lines, with narrow gauge emphasised by colour and width.
+- **Railways — current**, **Heritage railways** and **Historic railway lines
+  (closed)** — OpenStreetMap lines, with narrow gauge emphasised by colour and
+  width. Current, preserved and closed alignments are separate toggles.
 
 The railway layers come from OpenStreetMap and are published as a separate
 ODbL collection. Yards, sidings, spurs and crossovers are excluded. Coverage
@@ -39,8 +40,8 @@ and dates reflect OSM mapping, not a complete railway history. See
 - **Depth class** — the inferred depth band, never a point measurement.
 
 The legend below the selector follows that choice. It also includes the
-geological unit key when a geology layer is visible, and a gauge key when
-either railway layer is visible. Clicking a legend entry highlights the
+geological unit key when a geology layer is visible, and a gauge key when any
+railway layer is visible. Clicking a legend entry highlights the
 corresponding map features where the layer supports it; **Clear highlight**
 removes the highlight.
 
