@@ -5,7 +5,8 @@ history of Wales. It consolidates sources that are otherwise split across the
 British Geological Survey, DataMapWales, Natural Resources Wales, Wikidata,
 Wikipedia and OpenStreetMap into a single, source-attributed register of mine,
 quarry and working sites, alongside the regional geological base map, geosite
-designations, heritage features, railway lines and a curated history graph.
+designations, heritage features, current, preserved and historical railway
+lines, and a curated history graph.
 
 It ships three things from one pipeline:
 

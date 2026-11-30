@@ -150,7 +150,17 @@ counts:
     tolerance: 0.15
     table: src_osm_railways.parquet
   osm_railways:
-    records: 7162
+    records: 8879
+    exact: false
+    tolerance: 0.12
+    table: railways.parquet
+  src_ohm_railways:
+    records: 557
+    exact: false
+    tolerance: 0.12
+    table: src_ohm_railways.parquet
+  ohm_railways:
+    records: 465
     exact: false
     tolerance: 0.10
-    table: railways.parquet
+    table: ohm_railways.parquet

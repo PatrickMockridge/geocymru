@@ -28,14 +28,14 @@ states:
     view: {z: 7.3, lat: 52.9, lon: -3.9}
     filters:
       commodities: [SLATE]
-    layers: [sites, bedrock, faults, hillshade, districts, railways, railways_heritage, railways_historic]
+    layers: [sites, bedrock, faults, hillshade, districts, railways, railways_heritage, railways_historic, railways_historical]
   slate-belt:
     label: The North Wales slate belt
     view: {z: 8.8, lat: 53.08, lon: -4.05}
     filters:
       commodities: [SLATE]
       districts: [slate_belt, snowdonia, harlech_dome]
-    layers: [sites, bedrock, faults, heritage, hillshade, districts, contours, railways, railways_heritage, railways_historic]
+    layers: [sites, bedrock, faults, heritage, hillshade, districts, contours, railways, railways_heritage, railways_historic, railways_historical]
   slate-recorded:
     label: Recorded slate sites in North Wales
     view: {z: 8.8, lat: 53.08, lon: -4.05}
@@ -49,7 +49,7 @@ states:
     filters:
       commodities: [SLATE]
       districts: [slate_belt]
-    layers: [sites, bedrock, heritage, hillshade, railways, railways_heritage, railways_historic]
+    layers: [sites, bedrock, heritage, hillshade, railways, railways_heritage, railways_historic, railways_historical]
     terrain3d: true
     focus: {kind: site, id: wls:penrhyn-quarry-63d24f}
   dinorwic:
@@ -58,7 +58,7 @@ states:
     filters:
       commodities: [SLATE]
       districts: [slate_belt]
-    layers: [sites, bedrock, heritage, hillshade, railways, railways_heritage, railways_historic]
+    layers: [sites, bedrock, heritage, hillshade, railways, railways_heritage, railways_historic, railways_historical]
     terrain3d: true
     focus: {kind: site, id: wls:dinorwic-quarry-9d3b31}
   blaenau:
@@ -67,7 +67,7 @@ states:
     filters:
       commodities: [SLATE]
       districts: [slate_belt]
-    layers: [sites, bedrock, heritage, hillshade, railways, railways_heritage, railways_historic]
+    layers: [sites, bedrock, heritage, hillshade, railways, railways_heritage, railways_historic, railways_historical]
     terrain3d: true
     focus: {kind: site, id: wls:llechwedd-quarry-549f50}
   nantlle:
@@ -76,7 +76,7 @@ states:
     filters:
       commodities: [SLATE]
       districts: [slate_belt]
-    layers: [sites, heritage, hillshade, railways, railways_heritage, railways_historic]
+    layers: [sites, heritage, hillshade, railways, railways_heritage, railways_historic, railways_historical]
     focus: {kind: site, id: wls:dorothea-quarry-b01646}
   lockout:
     label: The Penrhyn lockout
@@ -100,7 +100,7 @@ states:
     filters:
       commodities: [SLATE]
       districts: [slate_belt]
-    layers: [sites, bedrock, heritage, hillshade, hypsometric, contours, railways, railways_heritage, railways_historic]
+    layers: [sites, bedrock, heritage, hillshade, hypsometric, contours, railways, railways_heritage, railways_historic, railways_historical]
     terrain3d: true
 
 sections:
@@ -168,9 +168,10 @@ sections:
       and its workshops now house the National Slate Museum.
 
       Both quarries were served by narrow-gauge railways and by sea transport.
-      The railway overlay distinguishes those quarry lines from the
-      Ffestiniog's longer public route; both appear as narrow gauge, but the
-      map records alignment, not ownership or traffic. Penrhyn's advantage was
+      The railway layers distinguish those quarry lines from the Ffestiniog's
+      longer public route; both appear as narrow gauge, but the map records
+      alignment, not ownership or traffic. The former and historical layers add
+      closed quarry branches and dated routes where the sources record them. Penrhyn's advantage was
       not only the rock: it was the ability to move finished slates to a port.
       Open the [Penrhyn site record](state:penrhyn),
       the [Dinorwic site record](state:dinorwic), the
@@ -197,8 +198,8 @@ sections:
       The town's quarries include Llechwedd, Oakeley, Maenofferen and others;
       the map's slate filter shows the cluster as separate site records. The
       Ffestiniog and Welsh Highland are the two narrow-gauge lines in the
-      current and heritage overlays; the historic layer adds closed quarry
-      branches. Open the [Blaenau state](state:blaenau) or the
+      current and preserved layers; the former and historical layers add closed
+      quarry branches and dated routes. Open the [Blaenau state](state:blaenau) or the
       [Blaenau Ffestiniog theme stop](theme:slate?stop=2).
 
       > Llechwedd's underground caverns are a visitor experience in a

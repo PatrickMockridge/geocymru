@@ -81,7 +81,7 @@ states:
     filters:
       commodities: [COAL]
       districts: [south_wales_coalfield]
-    layers: [sites, heritage, hillshade, districts, railways, railways_heritage, railways_historic]
+    layers: [sites, heritage, hillshade, districts, railways, railways_heritage, railways_historic, railways_historical]
     focus: {kind: entity, id: hist:place:cardiff-docks}
 
   barry-port:
@@ -90,7 +90,7 @@ states:
     filters:
       commodities: [COAL]
       districts: [south_wales_coalfield]
-    layers: [sites, heritage, hillshade, railways, railways_heritage, railways_historic]
+    layers: [sites, heritage, hillshade, railways, railways_heritage, railways_historic, railways_historical]
     focus: {kind: entity, id: hist:place:barry-docks}
 
   llanharry:
@@ -235,7 +235,7 @@ sections:
       out.
 
       The [Cardiff state](state:cardiff-port) opens the Cardiff Docks history
-      entity and switches on the railway overlays. Port capacity and railway
+      entity and switches on the four railway layers. Port capacity and railway
       access shaped which valleys and collieries could sell at a profit, which is
       the transport-and-ports story rather than a repeat of the valleys labour
       narrative. Davies's study of Cardiff and the Bute estate and Chappell's
@@ -260,7 +260,7 @@ sections:
       collieries and valleys.
 
       The [Barry state](state:barry-port) opens the Barry Docks history entity
-      and switches on the historic railway overlays. The docks are history
+      and switches on the former and historical railway layers. The docks are history
       places; the register has no dock polygons or shipping layer. The section
       cross-links the [ports theme stop](theme:transport-and-ports?stop=3) and
       the [Victorian ports section](guide:victorian?section=railways-docks)

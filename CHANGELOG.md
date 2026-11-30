@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 
 ### Added
 
+- Deeper Welsh railway coverage: the OSM normaliser now retains closed and
+  industrial sidings, spurs and yards (recovering 758 in-Wales service-filtered
+  ways), classifies mainline, industrial, incline and tramroad lines, and adds
+  numeric dates and eras. The former OSM layer is coloured by class.
+- OpenHistoricalMap is a new separate CC0 railway collection: 465 clipped,
+  dated line ways, filtered to CC0/public-domain elements, published under
+  `data/ohm/` and `web/public/data/ohm/` with its own notice. It is not merged
+  with OSM or the site register.
+- A fourth railway toggle, *Historical network (OpenHistoricalMap)*, and a
+  dedicated *Welsh Railways* guide explaining the mineral network, preserved
+  survivors and the two collections.
 - The alluvial-gold control is now a subheading inside the Gold & silver
   sidebar section rather than a separate top-level section.
 - Current, heritage and closed railway lines are separate map layers and

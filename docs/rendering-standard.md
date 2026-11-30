@@ -77,8 +77,8 @@ LayerPatch  = <layerId, z, visible, filter?, paint?>
 Two id spaces MUST remain distinct:
 
 - **`ConfigLayerId`** — exactly the `id` set in `config/layers.yaml`
-  (currently 17 ids). It is the user-facing toggle plane.
-- **`MapLayerId`** — the closed 48-id union in
+  (currently 18 ids). It is the user-facing toggle plane.
+- **`MapLayerId`** — the closed 50-id union in
   `web/src/interaction/registry.ts`, one entry per MapLibre layer (symbols,
   halos, hit layers and labels are separate ids). `layerPlan.ts` maps one
   `ConfigLayerId` to one or more `MapLayerId`s.
@@ -245,7 +245,7 @@ config/layers.yaml
 - `publish.py` MUST NOT add render-time data to `layers.json`; it adds only
   `available`.
 - `web/src/map/layerPlan.ts` is the static bridge between the config ids and
-  the 48 MapLibre ids. It is constants only; it performs no I/O. `familyOf(id)`
+  the 50 MapLibre ids. It is constants only; it performs no I/O. `familyOf(id)`
   is the single visibility mapping; `selection-site-halo` is derived, not part
   of the `sites` toggle family.
 - `web/src/map/scene.ts` builds the render value from `UiState` and the parsed

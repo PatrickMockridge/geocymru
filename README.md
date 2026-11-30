@@ -43,11 +43,14 @@ It ships three things from one pipeline:
   function of interaction state, with effects as values. See
   `docs/rendering-standard.md`, `docs/state-model.md` and
   `docs/ui-interaction.md`.
-- **Railway overlay:** 7,162 current, heritage and closed railway ways clipped
-  to Wales, published as three narrow-gauge-emphasised ODbL layers under
-  `data/osm/`. Current, heritage and closed lines are separate toggles. Derived
-  from OpenStreetMap and never merged into the site register; coverage and
-  dating reflect OSM, not a complete railway history.
+- **Railway overlay:** 8,879 current, preserved and former OpenStreetMap
+  railway ways clipped to Wales, plus 465 OpenHistoricalMap line ways, 312 of
+  them with start or end dates.
+  The OSM layers are a separate ODbL collection under `data/osm/`, with current,
+  preserved and former toggles; the former layer retains closed industrial
+  spurs, sidings, inclines and tramroads and colours them by class. The OHM
+  layer is a separate CC0 collection under `data/ohm/`, coloured by era. Neither
+  is merged into the site register or a complete railway history.
 - **10,607 NMRW heritage records screened**, of which **1,717 are joined to
   1,024 sites** (1,767 feature rows) at the 150 m join with an ambiguity guard:
   adits, shafts, levels, spoil, leats, inclines, engine houses and water wheels.
@@ -80,10 +83,10 @@ It ships three things from one pipeline:
   *Medieval Wales*, *Early Industrial Wales*, *Victorian Wales* and
   *Twentieth-Century Wales*, followed by *Welsh Gold*, *Silver in the Rheidol
   Valley and Ceredigion*, *Welsh Copper*, *Welsh Coal*, *Welsh Slate*,
-  *Anglesey*, *North East Wales*, *The Welsh Valleys*, *Mid Wales* and *South
-  Wales*. The topbar menu groups them as Mineral, Geographical and Historical.
-  Each guide separates cited fact from model output and labelled GeoCymru
-  inference.
+  *Anglesey*, *North East Wales*, *The Welsh Valleys*, *Mid Wales*, *South
+  Wales* and *Welsh Railways*. The topbar menu groups them as Mineral,
+  Geographical and Historical. Each guide separates cited fact from model
+  output and labelled GeoCymru inference.
 - **Gold and silver prospectivity**: 13 non-overlapping reporting units,
   synthesis targets and a Bayesian historical production model with 80%
   intervals. Recorded output is a floor; the reachable model applies a flat
@@ -114,7 +117,8 @@ uv run geocymru ingest --source all
 uv run geocymru normalize
 uv run geocymru geology          # BGS 625k + Wales boundary
 uv run geocymru designations     # GCR + RIGS
-uv run geocymru railways         # OSM current/heritage/closed lines (ODbL)
+uv run geocymru railways         # OSM current/preserved/former lines (ODbL)
+uv run geocymru ohm              # OHM historical railway lines (CC0)
 uv run geocymru nmrw             # 10k mining heritage features
 uv run geocymru resolve
 uv run geocymru lidar            # 3.6 GB Welsh 1 m DTM
@@ -196,6 +200,10 @@ Published under `web/public/data/`:
 | `site_associations.csv` | Quarry and stoneworking probes linked to metal mines |
 | `districts.geojson` | Approximate mining districts |
 | `district_profiles.json` | Measured profile and inferred model per district |
+| `osm/railways_current.pmtiles` | Current OSM railway lines (ODbL) |
+| `osm/railways_heritage.pmtiles` | Preserved and tourist OSM lines (ODbL) |
+| `osm/railways_historic.pmtiles` | Former OSM lines, including industrial branches (ODbL) |
+| `ohm/railways.pmtiles` | Dated historical railway lines (CC0) |
 | `history/index.json` | History themes, counts and period |
 | `history/graph.json` | Full history node/edge graph |
 | `history/themes/<id>.json` | Story stops, documented sites and citations |

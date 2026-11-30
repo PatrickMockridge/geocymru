@@ -121,12 +121,11 @@ export function legendSections(state: {
   }
   if (
     state.visibleLayers?.includes('railways') ||
-    state.visibleLayers?.includes('railways_heritage') ||
-    state.visibleLayers?.includes('railways_historic')
+    state.visibleLayers?.includes('railways_heritage')
   ) {
     sections.push({
       id: 'railway-gauge',
-      title: 'Railway gauge',
+      title: 'Railway gauge and current use',
       items: [
         {
           id: 'railway:current-narrow',
@@ -141,28 +140,34 @@ export function legendSections(state: {
           colour: '#334155',
         },
         {
+          id: 'railway:current-industrial',
+          label: 'Current — industrial',
+          shape: 'line',
+          colour: '#b45309',
+        },
+        {
+          id: 'railway:current-incline',
+          label: 'Current — incline',
+          shape: 'line',
+          colour: '#be123c',
+        },
+        {
+          id: 'railway:current-tramroad',
+          label: 'Current — tramroad',
+          shape: 'line',
+          colour: '#6d28d9',
+        },
+        {
           id: 'railway:heritage-narrow',
-          label: 'Heritage — narrow',
+          label: 'Preserved — narrow',
           shape: 'line',
           colour: '#0d9488',
         },
         {
           id: 'railway:heritage-standard',
-          label: 'Heritage — standard',
+          label: 'Preserved — standard',
           shape: 'line',
           colour: '#475569',
-        },
-        {
-          id: 'railway:historic-narrow',
-          label: 'Closed — narrow',
-          shape: 'line',
-          colour: '#b45309',
-        },
-        {
-          id: 'railway:historic-standard',
-          label: 'Closed — standard',
-          shape: 'line',
-          colour: '#64748b',
         },
         { id: 'railway:mixed', label: 'Mixed / dual gauge', shape: 'line', colour: '#a16207' },
         {
@@ -171,6 +176,32 @@ export function legendSections(state: {
           shape: 'line',
           colour: '#94a3b8',
         },
+      ],
+    });
+  }
+  if (state.visibleLayers?.includes('railways_historic')) {
+    sections.push({
+      id: 'railway-class',
+      title: 'Former railway class',
+      items: [
+        { id: 'railway:mainline', label: 'Mainline / branch', shape: 'line', colour: '#475569' },
+        { id: 'railway:industrial', label: 'Industrial / mineral', shape: 'line', colour: '#b45309' },
+        { id: 'railway:incline', label: 'Incline', shape: 'line', colour: '#be123c' },
+        { id: 'railway:tramroad', label: 'Tramroad', shape: 'line', colour: '#6d28d9' },
+        { id: 'railway:class-unknown', label: 'Class not recorded', shape: 'line', colour: '#a8a29e' },
+      ],
+    });
+  }
+  if (state.visibleLayers?.includes('railways_historical')) {
+    sections.push({
+      id: 'railway-era',
+      title: 'Historical railway era',
+      items: [
+        { id: 'railway:pre-1850', label: 'Before 1850', shape: 'line', colour: '#7c2d12' },
+        { id: 'railway:1850-1900', label: '1850–1900', shape: 'line', colour: '#b45309' },
+        { id: 'railway:1900-1950', label: '1900–1950', shape: 'line', colour: '#0f766e' },
+        { id: 'railway:post-1950', label: '1950 onwards', shape: 'line', colour: '#4338ca' },
+        { id: 'railway:era-unknown', label: 'Era not recorded', shape: 'line', colour: '#94a3b8' },
       ],
     });
   }

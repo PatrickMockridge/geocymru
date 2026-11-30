@@ -38,9 +38,37 @@ CURRENT_RAILWAY = {
     "funicular",
 }
 CLOSED_RAILWAY = {"disused", "abandoned", "razed"}
-EXCLUDED_SERVICE = {"yard", "siding", "spur", "crossover", "loop"}
+OLD_EXCLUDED_SERVICE = {"yard", "siding", "spur", "crossover", "loop"}
+ALWAYS_EXCLUDED_SERVICE = {"crossover", "loop"}
 STATUS_VALUES = {"current", "heritage", "disused", "abandoned", "razed"}
 GAUGE_CLASSES = {"narrow", "standard", "mixed", "broad", "unknown"}
+RAILWAY_CLASSES = {
+    "mainline",
+    "industrial",
+    "incline",
+    "tramroad",
+    "preserved",
+    "unknown",
+}
+RENDER_CLASSES = {
+    "narrow",
+    "standard",
+    "mixed",
+    "broad",
+    "unknown",
+    "industrial",
+    "incline",
+    "tramroad",
+}
+ERA_VALUES = {"pre-1850", "1850-1900", "1900-1950", "post-1950", "unknown"}
+DATE_BASES = {"start", "end", "start+end", "none"}
+
+_INDUSTRIAL_NAME = re.compile(
+    r"\b(quarry|colliery|mine|mineral|ironworks|steelworks|tinplate|"
+    r"lime|brickworks|brick works|dock|wharf|tramroad|tramway)\b",
+    re.IGNORECASE,
+)
+_YEAR = re.compile(r"(?<!\d)(\d{4})(?!\d)")
 
 _GAUGE_NUMBER = re.compile(r"(\d+(?:[.,]\d+)?)")
 _FEET_INCHES = re.compile(
@@ -57,8 +85,11 @@ RAW_SCHEMA = {
     "name": pl.String,
     "label": pl.String,
     "railway": pl.String,
+    "railway_class": pl.String,
+    "render_class": pl.String,
     "usage": pl.String,
     "service": pl.String,
+    "service_recovered": pl.Boolean,
     "gauge_raw": pl.String,
     "gauge_mm": pl.Int64,
     "gauge_values": pl.String,
@@ -70,6 +101,11 @@ RAW_SCHEMA = {
     "layer": pl.String,
     "start_date": pl.String,
     "end_date": pl.String,
+    "start_year": pl.Int64,
+    "end_year": pl.Int64,
+    "era": pl.String,
+    "era_label": pl.String,
+    "date_basis": pl.String,
     "operator": pl.String,
     "owner": pl.String,
     "electrified": pl.String,
@@ -188,9 +224,133 @@ def _service_values(tags: dict[str, object]) -> list[str]:
     ]
 
 
-def is_excluded_service(tags: dict[str, object]) -> bool:
-    """True for yards, sidings, spurs, crossovers and loops."""
-    return any(value in EXCLUDED_SERVICE for value in _service_values(tags))
+def _effective_railway(tags: dict[str, object]) -> str:
+    """Return the railway type, using a lifecycle sub-tag when needed."""
+    railway = _text(tags.get("railway")).casefold()
+    if railway in CLOSED_RAILWAY or not railway:
+        for key in (
+            "abandoned:railway",
+            "disused:railway",
+            "razed:railway",
+            "historic:railway",
+        ):
+            value = _text(tags.get(key)).casefold()
+            if value:
+                return value
+    return railway
+
+
+def _is_closed(tags: dict[str, object]) -> bool:
+    railway = _text(tags.get("railway")).casefold()
+    lifecycle, _ = _lifecycle(tags)
+    return railway in CLOSED_RAILWAY or lifecycle in CLOSED_RAILWAY
+
+
+def _is_industrial(tags: dict[str, object]) -> bool:
+    if _text(tags.get("usage")).casefold() == "industrial":
+        return True
+    name = _text(tags.get("name")) or _text(tags.get("ref"))
+    return bool(_INDUSTRIAL_NAME.search(name))
+
+
+def is_excluded_service(
+    tags: dict[str, object],
+    *,
+    closed: bool | None = None,
+    industrial: bool | None = None,
+) -> bool:
+    """Return True when a way is not part of the railway line network.
+
+    Crossovers and loops are always excluded. Yards, sidings and spurs are
+    excluded on current and preserved passenger lines, but retained when the
+    way is closed or industrial, because those are the quarry, colliery and
+    works connections that the historical layer exists to show.
+    """
+    values = _service_values(tags)
+    if any(value in ALWAYS_EXCLUDED_SERVICE for value in values):
+        return True
+    if closed is None:
+        closed = _is_closed(tags)
+    if industrial is None:
+        industrial = _is_industrial(tags)
+    if "yard" in values and not industrial:
+        return True
+    return any(value in {"siding", "spur"} for value in values) and not (
+        closed or industrial
+    )
+
+
+def service_recovered(tags: dict[str, object]) -> bool:
+    """True when the old service filter dropped a way the new rule keeps."""
+    values = _service_values(tags)
+    old_excluded = any(value in OLD_EXCLUDED_SERVICE for value in values)
+    return old_excluded and not is_excluded_service(tags)
+
+
+def parse_year(value: object) -> int | None:
+    """Parse the first plausible four-digit year from an OSM date string."""
+    match = _YEAR.search(_text(value))
+    if not match:
+        return None
+    year = int(match.group(1))
+    return year if 1500 <= year <= 2100 else None
+
+
+def era_for(start_year: int | None, end_year: int | None) -> tuple[str, str, str]:
+    """Return (era, era label, date basis) for a line."""
+    if start_year is not None and end_year is not None:
+        if start_year <= end_year:
+            anchor, basis = start_year, "start+end"
+        else:
+            anchor, basis = end_year, "end"
+    elif start_year is not None:
+        anchor, basis = start_year, "start"
+    elif end_year is not None:
+        anchor, basis = end_year, "end"
+    else:
+        return "unknown", "Unknown date", "none"
+    if anchor < 1850:
+        return "pre-1850", "Before 1850", basis
+    if anchor < 1900:
+        return "1850-1900", "1850-1900", basis
+    if anchor < 1950:
+        return "1900-1950", "1900-1950", basis
+    return "post-1950", "1950 onwards", basis
+
+
+def classify_railway_class(
+    tags: dict[str, object],
+    status: str,
+    query_layer: str,
+) -> str:
+    """Classify a way for the current and former railway layers."""
+    effective = _effective_railway(tags)
+    if status == "heritage":
+        return "preserved"
+    if effective in {"tram", "tramway", "tramroad"}:
+        return "tramroad"
+    if effective == "incline":
+        return "incline"
+    if _is_industrial(tags) or any(
+        value in {"yard", "siding", "spur"} for value in _service_values(tags)
+    ):
+        return "industrial"
+    if effective in CURRENT_RAILWAY or effective in CLOSED_RAILWAY:
+        return "mainline"
+    if query_layer == "historic":
+        return "mainline"
+    return "unknown"
+
+
+def render_class(railway_class: str, gauge_class: str) -> str:
+    """Choose the current-layer colour class, preserving narrow-gauge emphasis."""
+    if railway_class in {"incline", "tramroad"}:
+        return railway_class
+    if gauge_class == "narrow":
+        return "narrow"
+    if railway_class == "industrial":
+        return "industrial"
+    return gauge_class if gauge_class in RENDER_CLASSES else "unknown"
 
 
 def _lifecycle(tags: dict[str, object]) -> tuple[str, str]:
@@ -249,13 +409,22 @@ def _feature(tags: dict[str, object], query_layer: str) -> dict[str, object]:
     gauge_mm, gauge_values = parse_gauge(gauge_raw)
     gauge_class = classify_gauge(railway, gauge_values, lifecycle_railway)
     status, heritage, layer = classify_status(tags, query_layer)
+    start_date = _text(tags.get("start_date"))
+    end_date = _text(tags.get("end_date"))
+    start_year = parse_year(start_date)
+    end_year = parse_year(end_date)
+    era, era_label, date_basis = era_for(start_year, end_year)
+    railway_class = classify_railway_class(tags, status, query_layer)
     name = _text(tags.get("name")) or _text(tags.get("ref"))
     return {
         "name": name,
         "label": name or "Unnamed railway line",
         "railway": railway,
+        "railway_class": railway_class,
+        "render_class": render_class(railway_class, gauge_class),
         "usage": _text(tags.get("usage")),
         "service": _text(tags.get("service")),
+        "service_recovered": service_recovered(tags),
         "gauge_raw": gauge_raw,
         "gauge_mm": gauge_mm,
         "gauge_values": ";".join(str(value) for value in gauge_values),
@@ -265,8 +434,13 @@ def _feature(tags: dict[str, object], query_layer: str) -> dict[str, object]:
         "status_label": status.replace("_", " ").title(),
         "heritage": heritage,
         "layer": layer,
-        "start_date": _text(tags.get("start_date")),
-        "end_date": _text(tags.get("end_date")),
+        "start_date": start_date,
+        "end_date": end_date,
+        "start_year": start_year,
+        "end_year": end_year,
+        "era": era,
+        "era_label": era_label,
+        "date_basis": date_basis,
         "operator": _text(tags.get("operator")),
         "owner": _text(tags.get("owner")),
         "electrified": _text(tags.get("electrified")),
@@ -317,7 +491,11 @@ def _raw_row(
 
 
 def _clean_row(raw: dict[str, Any], geometry: BaseGeometryType, wales_wgs) -> dict[str, Any] | None:
-    if is_excluded_service({"service": raw["service"]}):
+    if is_excluded_service(
+        raw,
+        closed=raw["layer"] == "historic",
+        industrial=raw["railway_class"] == "industrial",
+    ):
         return None
     clipped = make_valid(geometry.intersection(wales_wgs))
     parts = _line_parts(clipped)

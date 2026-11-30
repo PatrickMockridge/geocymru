@@ -20,6 +20,7 @@ in `web/public/data/licences.json`.
 | RCAHMW / Coflein NMRW | Open Government Licence 3.0 | open | Yes, with RCAHMW attribution |
 | Welsh Government LiDAR | Open Government Licence 3.0 | open | Yes, with Welsh Government attribution |
 | OpenStreetMap | ODbL 1.0 | open_sharealike | Separate `data/osm/` collection only; railway PMTiles and `web/public/data/osm/NOTICE.txt`; never merged into the site register |
+| OpenHistoricalMap | CC0 1.0 | open | Separate `data/ohm/` collection only; railway PMTiles and `web/public/data/ohm/NOTICE.txt`; non-CC0 elements excluded; never merged with OSM or the site register |
 | Wikipedia | CC BY-SA 4.0 | derived_display | Short excerpt plus link only |
 | Disused Coal Tips in Wales | Restricted: personal viewing only | citation | **No** — link out to GOV.WALES |
 | Mindat | All rights reserved | citation | **No** — link out per site |
@@ -46,6 +47,7 @@ in `web/public/data/licences.json`.
 - RCAHMW: `Contains RCAHMW / Coflein data © Crown copyright and database right 2026`
 - LiDAR: `Contains Welsh Government LiDAR data © Crown copyright and database right 2026`
 - OSM: `© OpenStreetMap contributors, ODbL 1.0`
+- OHM: `OpenHistoricalMap contributors, CC0 1.0`
 - Wikipedia: `Text adapted from Wikipedia, CC BY-SA 4.0`
 - Curated history, guides and precious-metal synthesis: `GeoCymru curated history and guides, CC BY 4.0`
 - Prospectivity geometry: `Contains British Geological Survey materials © UKRI 2026; GeoCymru synthesis CC BY 4.0`

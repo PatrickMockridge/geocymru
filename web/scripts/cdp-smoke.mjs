@@ -544,6 +544,81 @@ try {
     throw new Error('heritage railway layer rendered no features');
   }
 
+  await send('Page.navigate', {
+    url: `${URL}?e2e=1&layers=railways_historical&z=12&lat=51.6894&lon=-3.4048`,
+  });
+  await waitForSelector('body[data-map-ready="true"]');
+  for (let index = 0; index < 80; index += 1) {
+    if (await evaluate(`!!window.__geocymruMap?.getLayer('geo-railways_historical-line')`)) break;
+    await sleep(250);
+  }
+  let ohmPoint = null;
+  for (let index = 0; index < 80; index += 1) {
+    ohmPoint = await evaluate(`(() => {
+      const map = window.__geocymruMap;
+      const center = map.project(map.getCenter());
+      const features = map.queryRenderedFeatures({ layers: ['geo-railways_historical-line'] });
+      let best = null;
+      let bestDistance = Infinity;
+      for (const feature of features) {
+        const geometry = feature.geometry;
+        const coordinates = geometry.type === 'LineString'
+          ? geometry.coordinates
+          : geometry.type === 'MultiLineString'
+            ? geometry.coordinates.flat()
+            : [];
+        for (const point of coordinates) {
+          const screen = map.project(point);
+          if (
+            screen.x < 0 ||
+            screen.y < 0 ||
+            screen.x > innerWidth ||
+            screen.y > innerHeight
+          ) {
+            continue;
+          }
+          const distance = (screen.x - center.x) ** 2 + (screen.y - center.y) ** 2;
+          if (distance < bestDistance) {
+            bestDistance = distance;
+            best = { lon: point[0], lat: point[1] };
+          }
+        }
+      }
+      return best;
+    })()`);
+    if (ohmPoint) break;
+    await sleep(250);
+  }
+  if (!ohmPoint) throw new Error('no rendered OHM railway line to click');
+  const ohmScreen = await projectPoint(ohmPoint.lon, ohmPoint.lat);
+  await clickAt(ohmScreen.x, ohmScreen.y);
+  await waitForSelector('.map-popover');
+  const ohmText = await evaluate(
+    `document.querySelector('.map-popover')?.textContent ?? ''`,
+  );
+  if (!ohmText.includes('OpenHistoricalMap') || !ohmText.includes('CC0')) {
+    throw new Error(`OHM railway popover did not open: ${ohmText.slice(0, 160)}`);
+  }
+
+  await send('Page.navigate', {
+    url: `${URL}?e2e=1&layers=railways_historic&z=13&lat=51.786&lon=-4.014`,
+  });
+  await waitForSelector('body[data-map-ready="true"]');
+  let industrialRendered = false;
+  for (let index = 0; index < 80; index += 1) {
+    industrialRendered = await evaluate(`(() => {
+      const map = window.__geocymruMap;
+      if (!map?.getLayer('geo-railways_historic-line')) return false;
+      return map.queryRenderedFeatures({ layers: ['geo-railways_historic-line'] })
+        .some((feature) => feature.properties.railway_class === 'industrial');
+    })()`);
+    if (industrialRendered) break;
+    await sleep(250);
+  }
+  if (!industrialRendered) {
+    throw new Error('former railway layer rendered no industrial lines at Rhos Colliery');
+  }
+
   const targetFeatures = await (await fetch(`${URL}data/precious/targets.geojson`)).json();
   const goldTarget = targetFeatures.features.find(
     (item) => item.properties?.synthesis === 'gold',
@@ -886,6 +961,7 @@ try {
     'welsh-valleys',
     'mid-wales',
     'south-wales',
+    'welsh-railways',
   ]) {
     if (!guideSlugs.includes(slug)) {
       throw new Error(`Guides menu is missing ${slug}: ${JSON.stringify(guideSlugs)}`);
@@ -900,7 +976,7 @@ try {
   const expectedGroups = [
     { id: 'mineral', count: '5' },
     { id: 'geographical', count: '5' },
-    { id: 'historical', count: '8' },
+    { id: 'historical', count: '9' },
   ];
   if (JSON.stringify(guideGroups) !== JSON.stringify(expectedGroups)) {
     throw new Error(`Guides menu groups are wrong: ${JSON.stringify(guideGroups)}`);
@@ -908,6 +984,7 @@ try {
   for (const [slug, zoom] of [
     ['mid-wales', 8.4],
     ['south-wales', 8.6],
+    ['welsh-railways', 7.5],
   ]) {
     const opened = await openGuide(slug);
     if (!opened) throw new Error(`${slug} guide link not found`);

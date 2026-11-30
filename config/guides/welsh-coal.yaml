@@ -29,14 +29,14 @@ states:
     view: {z: 7.2, lat: 52.4, lon: -3.45}
     filters:
       commodities: [COAL]
-    layers: [sites, bedrock, faults, hillshade, districts, railways_historic]
+    layers: [sites, bedrock, faults, hillshade, districts, railways_historic, railways_historical]
   south-wales-coalfield:
     label: Coal sites in South Wales
     view: {z: 8.4, lat: 51.72, lon: -3.45}
     filters:
       commodities: [COAL]
       districts: [south_wales_coalfield, pembrokeshire_anthracite, south_wales_limestone, unassigned]
-    layers: [sites, bedrock, superficial, faults, heritage, hillshade, districts, railways_historic]
+    layers: [sites, bedrock, superficial, faults, heritage, hillshade, districts, railways_historic, railways_historical]
     terrain3d: true
   coal-recorded:
     label: Recorded coal sites in South Wales
@@ -182,9 +182,10 @@ sections:
       The migration was not only Welsh. Families came from England and further
       afield, and the coalfield became a mixed industrial society. The ports
       grew with the trade: Cardiff and Barry became coal-export cities, and the
-      valleys were connected to them by railways. The historic railway layer
-      shows the named valley and port lines that carried that coal; it is OSM
-      coverage, not a complete railway history.
+      valleys were connected to them by railways. The former railway layer shows
+      the named valley and port lines, plus colliery branches and sidings where
+      OSM records them; the historical layer adds dated routes. It is coverage,
+      not a complete railway history.
 
       The map can show the collieries and the ports; it cannot show the
       migration. That is why the census and the coalfield studies matter here.

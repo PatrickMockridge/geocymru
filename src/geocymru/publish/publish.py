@@ -1834,6 +1834,8 @@ MCP history tools: `history_search`, `history_get`, `history_relations`,
   viewing, so the map links out to the official GOV.WALES viewer instead.
 - OpenStreetMap features are never merged into this register; they are published
   separately under ODbL 1.0 with attribution.
+- OpenHistoricalMap railway lines are a separate CC0 collection under `ohm/`;
+  they are not OpenStreetMap and are never merged into the register.
 - BGS 1:50k geology, BritPits and BGS Mineral Resources are premium products and
   are excluded. The geology layer is BGS 1:625k under the Open Government Licence.
 - Every site carries `n_sources` and `confidence`. Treat `confidence < 0.7` as a
@@ -2028,6 +2030,23 @@ def publish() -> dict[str, int]:
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_text(notice, encoding="utf-8")
 
+    if any(layer.get("licence") == "CC0-1.0" for layer in layers):
+        notice = (
+            "OpenHistoricalMap data\n"
+            "OpenHistoricalMap contributors, CC0 1.0\n"
+            "https://www.openhistoricalmap.org/copyright\n"
+            "https://creativecommons.org/publicdomain/zero/1.0/\n\n"
+            "These derived PMTiles are a separate CC0 collection. They are not "
+            "part of the GeoCymru site register and are not the OpenStreetMap "
+            "ODbL collection. Elements with explicit non-CC0 licences are "
+            "excluded. They record OpenHistoricalMap coverage, not a complete "
+            "railway history.\n"
+        )
+        for root in (WEB_DATA_DIR, DATA_DIR):
+            destination = root / "ohm" / "NOTICE.txt"
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_text(notice, encoding="utf-8")
+
     files = [
         "sites.geojson",
         "sites.csv",
@@ -2040,6 +2059,8 @@ def publish() -> dict[str, int]:
     ]
     if (WEB_DATA_DIR / "osm" / "NOTICE.txt").exists():
         files.append("osm/NOTICE.txt")
+    if (WEB_DATA_DIR / "ohm" / "NOTICE.txt").exists():
+        files.append("ohm/NOTICE.txt")
     for name in (
         "geology_bedrock.geojson",
         "geology_superficial.geojson",

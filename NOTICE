@@ -33,6 +33,7 @@ Third-party data attribution
 - CC0 1.0: Wikidata.
 - CC BY 4.0: GeoCymru curated history and precious-metal synthesis.
 - ODbL 1.0: OpenStreetMap, published only in the separate `osm/` collection.
+- CC0 1.0: OpenHistoricalMap, published only in the separate `ohm/` collection.
 - CC BY-SA 4.0: Wikipedia excerpts, published only as derived display text.
 - Per-file PD, CC0, CC BY or CC BY-SA: Wikimedia Commons images, hotlinked
   with per-file attribution.

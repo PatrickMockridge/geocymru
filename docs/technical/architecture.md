@@ -7,15 +7,17 @@ read different projections of it.
 ## Data flow
 
 ```text
-ingest -> normalize -> geology -> designations -> nmrw -> resolve
-       -> lidar -> terrain -> infer -> precious -> history -> tenure
-       -> corpus-index -> build -> tiles -> publish -> validate
+ingest -> normalize -> geology -> designations -> catchments -> rivers
+       -> railways -> ohm -> nmrw -> resolve -> lidar -> terrain -> infer
+       -> precious -> history -> tenure -> corpus-index -> build -> tiles
+       -> publish -> validate
 ```
 
 - `ingest` fetches raw source payloads through polite, cached adapters.
 - `normalize` writes typed Parquet source tables and the site tables.
-- `geology`, `designations`, `nmrw`, `catchments`, `rivers` and `railways`
-  normalise the supporting spatial layers.
+- `geology`, `designations`, `nmrw`, `catchments`, `rivers`, `railways` and
+  `ohm` normalise the supporting spatial layers. `railways` writes the ODbL OSM
+  collection; `ohm` writes the separate CC0 OpenHistoricalMap collection.
 - `resolve` deduplicates source records into the published site register and
   writes `site_sources`.
 - `lidar`, `terrain`, `infer`, `precious`, `history` and `tenure` derive the
@@ -68,7 +70,9 @@ URL changes are effects interpreted once by
 
 The site register and its derived tables are one collection. OpenStreetMap
 railway lines are ODbL and are published separately under `data/osm/` and
-`web/public/data/osm/`, with their own notice. OSM records never enter the
+`web/public/data/osm/`, with their own notice. OpenHistoricalMap railway lines
+are CC0 and are published separately under `data/ohm/` and
+`web/public/data/ohm/`, with their own notice. Neither source enters the
 `sites` table or `site_sources`; `geocymru validate` enforces the separation.
 
 Code is AGPL-3.0-or-later. Data keeps its source licences. See

@@ -31,7 +31,9 @@ per-record attribution is in the data and the licence inventory is in
 [Sources and licences](../sources.md) and [Licensing](../licence.md).
 
 OpenStreetMap railway PMTiles are a separate ODbL collection under `osm/`,
-with their own `NOTICE.txt`. They are not merged into the site register.
+with their own `NOTICE.txt`. OpenHistoricalMap railway PMTiles are a separate
+CC0 collection under `ohm/`, with their own notice. Neither is merged into the
+site register.
 
 Inferred fields keep their `basis` and `confidence`. A downloaded inference is
 still an inference: see [Reading the map honestly](reading-the-map.md).

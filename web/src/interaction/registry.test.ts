@@ -106,6 +106,8 @@ describe('feature registry', () => {
     expect(LAYER_KIND['geo-railways_heritage-hit']).toBe('railway-line');
     expect(LAYER_KIND['geo-railways_historic-line']).toBe('railway-line');
     expect(LAYER_KIND['geo-railways_historic-hit']).toBe('railway-line');
+    expect(LAYER_KIND['geo-railways_historical-line']).toBe('railway-line');
+    expect(LAYER_KIND['geo-railways_historical-hit']).toBe('railway-line');
   });
 
   it('prefers a railway line over a district but not a pin', () => {
@@ -117,7 +119,10 @@ describe('feature registry', () => {
     ).toBe('site');
   });
 
-  it('keys railway records by OSM way id', () => {
+  it('keys railway records by source record id', () => {
+    expect(recordKey('railway-line', { source_record_id: 'osm:way:123' })).toBe(
+      'railway:osm:way:123',
+    );
     expect(recordKey('railway-line', { osm_id: 123 })).toBe('railway:123');
     expect(recordKey('railway-line', {})).toBe('');
   });
@@ -133,8 +138,11 @@ describe('feature registry', () => {
         osm_id: 123,
         label: 'Ffestiniog Railway',
         status_label: 'Heritage',
+        railway_class: 'preserved',
+        era_label: '1850-1900',
         gauge_label: '597 mm (narrow gauge)',
         length_km: 1.2,
+        licence: 'ODbL-1.0',
         osm_url: 'https://www.openstreetmap.org/way/123',
       },
     });
@@ -142,5 +150,26 @@ describe('feature registry', () => {
     expect(popover.rows.map((row) => row.value)).toContain('597 mm (narrow gauge)');
     expect(popover.rows.map((row) => row.value).join(' ')).toContain('Not a complete');
     expect(popover.record?.href).toBe('https://www.openstreetmap.org/way/123');
+  });
+
+  it('links OHM railway features to OpenHistoricalMap', () => {
+    const spec = FEATURE_SPECS['railway-line'];
+    if (spec.click !== 'info') throw new Error('railway-line must be informational');
+    const popover = spec.toPopover({
+      kind: 'railway-line',
+      layerId: 'geo-railways_historical-line',
+      lngLat: [-3.4, 51.7],
+      properties: {
+        ohm_id: 456,
+        source_record_id: 'ohm:way:456',
+        label: 'Taff Vale Railway',
+        status_label: 'Disused',
+        era_label: '1850-1900',
+        licence: 'CC0-1.0',
+        ohm_url: 'https://www.openhistoricalmap.org/way/456',
+      },
+    });
+    expect(popover.record?.href).toBe('https://www.openhistoricalmap.org/way/456');
+    expect(popover.record?.label).toBe('View on OpenHistoricalMap');
   });
 });

@@ -231,26 +231,29 @@ layers:
     max_zoom: 13
     default: false
     colour: "#334155"
-    colour_by: gauge_class
+    colour_by: render_class
     colours:
       narrow: "#c2410c"
       standard: "#334155"
       mixed: "#a16207"
       broad: "#7c3aed"
       unknown: "#94a3b8"
+      industrial: "#b45309"
+      incline: "#be123c"
+      tramroad: "#6d28d9"
     dash: [1, 0]
     opacity: 0.9
     licence: ODbL-1.0
     attribution: "© OpenStreetMap contributors"
     description: >
-      Current, branch, light-rail, rack and funicular railway lines from
-      OpenStreetMap, with narrow-gauge lines emphasised. Preserved and heritage
-      lines have their own layer. Yards, sidings, spurs and crossovers are
-      excluded. Published as a separate ODbL collection; never merged into the
-      site register. Coverage is OSM coverage, not a complete network.
+      Current, branch, light-rail, industrial and funicular railway lines from
+      OpenStreetMap, with narrow-gauge lines emphasised. Preserved lines and
+      former lines have their own layers. Published as a separate ODbL
+      collection; never merged into the site register. Coverage is OSM
+      coverage, not a complete network.
 
   - id: railways_heritage
-    title: Heritage railways
+    title: Preserved / tourist railways
     kind: line
     pmtiles: osm/railways_heritage.pmtiles
     source_layer: railways_heritage
@@ -270,14 +273,14 @@ layers:
     licence: ODbL-1.0
     attribution: "© OpenStreetMap contributors"
     description: >
-      Preserved and heritage railway lines from OpenStreetMap, with
-      narrow-gauge lines emphasised. Current lines and closed trackbeds have
-      their own layers. Yards, sidings, spurs and crossovers are excluded.
-      Published as a separate ODbL collection; never merged into the site
-      register. Coverage is OSM coverage, not a complete network.
+      Preserved and tourist railway lines from OpenStreetMap, with narrow-gauge
+      lines emphasised. These are the surviving operating lines, not the
+      historical network. Former lines and the dated historical network have
+      their own layers. Published as a separate ODbL collection; never merged
+      into the site register.
 
   - id: railways_historic
-    title: Historic railway lines (closed)
+    title: Former railway lines (OSM)
     kind: line
     pmtiles: osm/railways_historic.pmtiles
     source_layer: railways_historic
@@ -285,19 +288,46 @@ layers:
     max_zoom: 13
     default: false
     colour: "#64748b"
-    colour_by: gauge_class
+    colour_by: railway_class
     colours:
-      narrow: "#b45309"
-      standard: "#64748b"
-      mixed: "#a16207"
-      broad: "#6d28d9"
+      mainline: "#475569"
+      industrial: "#b45309"
+      incline: "#be123c"
+      tramroad: "#6d28d9"
+      preserved: "#0f766e"
       unknown: "#a8a29e"
-    dash: [3, 3]
+    dash: [3, 2]
     opacity: 0.8
     licence: ODbL-1.0
     attribution: "© OpenStreetMap contributors"
     description: >
-      Closed railway lines mapped in OpenStreetMap as disused, abandoned or
-      razed, including surviving trackbed alignments. Narrow gauge emphasised.
-      Coverage reflects OSM mapping, not a complete historical reconstruction;
-      dates are recorded only where tagged.
+      Former railway lines mapped in OpenStreetMap as disused, abandoned or
+      razed, including industrial spurs, sidings, inclines and tramroads where
+      mapped. Coloured by class. Coverage reflects OSM mapping, not a complete
+      historical reconstruction; dates are recorded only where tagged.
+
+  - id: railways_historical
+    title: Historical network (OpenHistoricalMap)
+    kind: line
+    pmtiles: ohm/railways.pmtiles
+    source_layer: railways_historical
+    min_zoom: 5
+    max_zoom: 13
+    default: false
+    colour: "#94a3b8"
+    colour_by: era
+    colours:
+      pre-1850: "#7c2d12"
+      1850-1900: "#b45309"
+      1900-1950: "#0f766e"
+      post-1950: "#4338ca"
+      unknown: "#94a3b8"
+    dash: [5, 2]
+    opacity: 0.85
+    licence: CC0-1.0
+    attribution: OpenHistoricalMap contributors, CC0 1.0
+    description: >
+      Dated historical railway lines from OpenHistoricalMap, clipped to Wales
+      and coloured by construction era. This is a separate CC0 collection, not
+      the OpenStreetMap ODbL layer and not a complete quarry network; OSM
+      carries most surviving trackbed and industrial detail.

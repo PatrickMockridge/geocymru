@@ -22,13 +22,17 @@ The layer list follows `config/layers.yaml`:
   topography.
 - **Alluvial gold screening (estimate)** — modelled reaches, not a resource.
 - **Interpreted mine trends** — structural clusters and trend lines.
-- **Railways — current**, **Heritage railways** and **Historic railway lines
-  (closed)** — OpenStreetMap lines, with narrow gauge emphasised by colour and
-  width. Current, preserved and closed alignments are separate toggles.
+- **Railways — current**, **Preserved / tourist railways**, **Former railway
+  lines (OSM)** and **Historical network (OpenHistoricalMap)** — four separate
+  railway toggles. The OSM current and preserved layers show what operates
+  today; the former layer shows closed trackbeds, industrial spurs, inclines
+  and tramroads where OSM records them, coloured by class; the OHM layer shows
+  dated historical routes, coloured by era.
 
-The railway layers come from OpenStreetMap and are published as a separate
-ODbL collection. Yards, sidings, spurs and crossovers are excluded. Coverage
-and dates reflect OSM mapping, not a complete railway history. See
+The three OpenStreetMap railway layers are a separate ODbL collection. The
+OpenHistoricalMap layer is a separate CC0 collection. Neither is a complete
+railway history: OSM carries the surviving and mapped industrial detail, while
+OHM is strongest on dated main and branch lines. See
 [Sources and licences](../sources.md).
 
 ## The legend
@@ -40,8 +44,8 @@ and dates reflect OSM mapping, not a complete railway history. See
 - **Depth class** — the inferred depth band, never a point measurement.
 
 The legend below the selector follows that choice. It also includes the
-geological unit key when a geology layer is visible, and a gauge key when any
-railway layer is visible. Clicking a legend entry highlights the
+geological unit key when a geology layer is visible, and a gauge, class or era
+key when the relevant railway layer is visible. Clicking a legend entry highlights the
 corresponding map features where the layer supports it; **Clear highlight**
 removes the highlight.
 

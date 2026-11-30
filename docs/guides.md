@@ -7,9 +7,9 @@ Celtic Wales*, *Roman Wales*, *Post-Roman Wales*, *Medieval Wales*, *Early
 Industrial Wales*, *Victorian Wales* and *Twentieth-Century Wales*. These are
 followed by *Welsh Gold*, *Silver in the Rheidol Valley and Ceredigion*,
 *Welsh Copper*, *Welsh Coal*, *Welsh Slate*, *Anglesey*, *North East Wales*,
-*The Welsh Valleys*, *Mid Wales* and *South Wales*. The topbar menu groups the
-catalogue as **Mineral**, **Geographical** and **Historical**; `order` still
-controls the flat catalogue and the sidebar list. The four earliest period
+*The Welsh Valleys*, *Mid Wales*, *South Wales* and *Welsh Railways*. The menu
+groups the catalogue as **Mineral**, **Geographical** and **Historical**;
+`order` still controls the flat catalogue and the sidebar list. The four earliest period
 guides anchor to the `neolithic-wales`, `iron-age-wales`, `post-roman-wales`
 and `medieval-wales` themes; the later period guides reuse `roman-mining`,
 `iron-and-steel`, `transport-and-ports` and `labour-and-community`. The copper
@@ -17,8 +17,9 @@ guide anchors to the `great-orme` history theme. The regional guides anchor to
 `conder-tokens`, `halkyn-minera`, `iron-and-steel`, `rheidol-silver` and
 `swansea-smelting`; *Mid Wales* defers the mine-level Rheidol and mint story to
 the silver guide, and *South Wales* defers the valleys labour and disaster
-narrative to the valleys, coal and twentieth-century guides. All of them
-cross-link the commodity guides. The reader's **Start the tour** button applies
+narrative to the valleys, coal and twentieth-century guides. *Welsh Railways*
+anchors to `transport-and-ports` and cross-links the regional and commodity
+guides. All of them cross-link the commodity guides. The reader's **Start the tour** button applies
 the guide's `start_state`; on mobile the reader is a bottom sheet with a
 Map/Guide toggle.
 
@@ -104,8 +105,8 @@ sections:
 - `filters` may name `types`, `commodities`, `districts`, `sources`,
   `minSources`, `yearMin`, `yearMax`, `minConfidence`. Omitted dimensions are
   expanded once, at publish time, to the full universe.
-- `layers` is the visible list. It may only name the 17 real config layers;
-  omitted layers are `false`. The publisher emits all 20 URL layer ids and keeps
+- `layers` is the visible list. It may only name the 18 real config layers;
+  omitted layers are `false`. The publisher emits all 21 URL layer ids and keeps
   `gold_targets`, `silver_targets` and `quarry_exposure` false.
 - `precious` is `off`, `all` or `unit:<slug>`.
 - `synthesis` is `off`, `gold` or `silver`.
@@ -177,7 +178,7 @@ are published. It builds reference sets from the warehouse:
 - precious reporting units and alluvial reaches;
 - history themes, stops, entities and citations;
 - tenure organisations and assets when present;
-- the 17 config layers.
+- the 18 config layers.
 
 It then validates every state focus, layer, commodity, district, source, unit,
 reach, theme, stop, entity, org, asset, citation and cross-guide link. Every

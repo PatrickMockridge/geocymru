@@ -23,7 +23,8 @@ recorded in `config/expected_counts.yaml`.
 | Natural Resources Wales | RIGS | 840 | OGL 3.0 | open |
 | Natural Resources Wales | WFD river waterbody catchments, cycle 3 | 717 | OGL 3.0 | open |
 | Office for National Statistics | Wales country boundary | 1 | OGL 3.0 | open |
-| OpenStreetMap | Railway lines (current, heritage, closed) | 7,162 mapped ways in Wales (2026-11-30) | ODbL 1.0 | open_sharealike |
+| OpenStreetMap | Railway lines (current, preserved, former) | 8,879 mapped ways in Wales (2026-11-30) | ODbL 1.0 | open_sharealike |
+| OpenHistoricalMap | Historical railway lines | 465 CC0 line ways in Wales (2026-11-30) | CC0 1.0 | open |
 | OpenStreetMap | Quarries, shafts, adits | not yet ingested | ODbL 1.0 | open_sharealike |
 | GeoCymru contributors | Curated history narratives, guides and precious-metal synthesis | `config/history/`, `config/guides/`, `config/precious/` | CC BY 4.0 | open |
 | Wikimedia Commons | Allowlisted history images | per-file | per-file (PD/CC0/CC BY/CC BY-SA) | open |
@@ -44,23 +45,43 @@ recorded in `config/expected_counts.yaml`.
 - ONS boundary:
   `https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Countries_December_2024_Boundaries_UK_BGC/FeatureServer/0`
 - Overpass API (OSM railway lines): `https://overpass-api.de/api/interpreter`
+- Overpass API (OpenHistoricalMap railway lines):
+  `https://overpass-api.openhistoricalmap.org/api/interpreter`
 
 ## OpenStreetMap railway lines
 
-The railway overlay is fetched from Overpass with `out tags geom` in the Wales
-bounding box, then clipped to the ONS Wales boundary. It keeps `railway=*`
-current, heritage and closed ways, excludes `service=yard|siding|spur|crossover|loop`,
-and publishes three derived PMTiles:
+The OSM railway layers are fetched from Overpass with `out tags geom` in the
+Wales bounding box, then clipped to the ONS Wales boundary. The clean table
+keeps current, preserved and closed ways and publishes three PMTiles:
 
-- `osm/railways_current.pmtiles` — current lines;
-- `osm/railways_heritage.pmtiles` — preserved and heritage lines;
-- `osm/railways_historic.pmtiles` — disused, abandoned and razed lines.
+- `osm/railways_current.pmtiles` — current and current industrial lines;
+- `osm/railways_heritage.pmtiles` — preserved and tourist lines;
+- `osm/railways_historic.pmtiles` — former lines, including industrial spurs,
+  sidings, inclines and tramroads where OSM records them.
 
-The three layers are published as a separate ODbL collection under `data/osm/`
-and `web/public/data/osm/`, with `osm/NOTICE.txt`. They are never merged into
-the `sites` register or `site_sources`. Gauge is often absent or multi-valued
-and only a minority of closed ways carry start/end dates; the overlay is not a
+Closed and industrial sidings, spurs and yards are retained; passenger and
+preserved station sidings remain excluded, as do crossovers and loops. Each
+line carries `railway_class` (`mainline`, `industrial`, `incline`, `tramroad`,
+`preserved` or `unknown`) and an era derived from its start/end dates where
+present. The three layers are a separate ODbL collection under `data/osm/` and
+`web/public/data/osm/`, with `osm/NOTICE.txt`. They are never merged into the
+`sites` register or `site_sources`. Gauge is often absent or multi-valued and
+only a minority of closed ways carry start/end dates; the layers are not a
 complete railway history.
+
+## OpenHistoricalMap railway lines
+
+OHM is a separate CC0 historical source, not a mirror of OSM. The fetch uses
+`way["railway"]` with `out tags geom`, clips to Wales and keeps line-like ways
+only. Elements with an explicit non-CC0 licence, including NLS-derived tracing,
+are excluded and listed in `reports/ohm_licence_exclusions.csv`. The current
+clean table has 465 line ways, 261 named, 312 with a start or end date and 142
+with a gauge; its PMTiles are `ohm/railways.pmtiles`.
+
+The OHM layer is published under `data/ohm/` and `web/public/data/ohm/` with
+`ohm/NOTICE.txt`. It is never merged with OSM or the site register. OHM is
+strongest on dated main and branch lines; OSM carries most surviving trackbed
+and industrial detail. Neither source is a complete historical reconstruction.
 
 ## Excluded sources
 

@@ -148,6 +148,14 @@ def railways(force: bool = False):
 
 
 @app.command()
+def ohm(force: bool = False):
+    """Fetch and normalise OpenHistoricalMap railway lines."""
+    from geocymru.normalize.ohm_railways import normalize_ohm_railways
+
+    console.print(f"[green]ohm railways[/green]: {normalize_ohm_railways(force=force)}")
+
+
+@app.command()
 def resolve():
     """Deduplicate source records into sites."""
     from geocymru.normalize.entity_resolution import resolve as run

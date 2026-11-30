@@ -49,6 +49,7 @@ export const CONFIG_LAYER_IDS = [
   'railways',
   'railways_heritage',
   'railways_historic',
+  'railways_historical',
 ] as const;
 
 export type ConfigLayerId = (typeof CONFIG_LAYER_IDS)[number];
@@ -71,6 +72,7 @@ export const CONFIG_LAYER_FAMILY: Record<ConfigLayerId, readonly MapLayerId[]> =
   railways: ['geo-railways-line', 'geo-railways-hit'],
   railways_heritage: ['geo-railways_heritage-line', 'geo-railways_heritage-hit'],
   railways_historic: ['geo-railways_historic-line', 'geo-railways_historic-hit'],
+  railways_historical: ['geo-railways_historical-line', 'geo-railways_historical-hit'],
 };
 
 export const PRECIOUS_UNIT_LAYER_IDS = [

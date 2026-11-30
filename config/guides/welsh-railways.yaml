@@ -1,0 +1,317 @@
+slug: welsh-railways
+title: Welsh Railways
+subtitle: Tramroads, quarry lines and the industrial network
+order: 19
+group: historical
+summary: >
+  Wales's railways were built to move minerals before they were built to move
+  people. This guide follows the tramroads, narrow-gauge quarry lines, colliery
+  branches, mainlines and export docks that made the industrial network, and
+  separates the preserved survivors from the older lines that have gone.
+theme: transport-and-ports
+subject: Railways
+region: Wales
+period: {start_year: 1790, end_year: 2026, display: "1790s–present"}
+review_status: draft
+citation_ids:
+  - cite-hbci-vol3-church-1986
+  - cite-boyd-festiniog-1975
+  - cite-rchs-penydarren-tramroad-2003
+  - cite-wilkins-iron-steel-wales-1903
+  - cite-gwyn-welsh-slate-2015
+  - cite-unesco-slate
+  - cite-strahan-south-wales-coalfield-1899
+  - cite-sibly-haematites-1927
+  - cite-bick-mid-wales
+  - cite-davies-cardiff-bute-1981
+  - cite-hodge-barry-2018
+  - cite-chappell-port-cardiff-1939
+licence: CC-BY-4.0
+attribution: GeoCymru contributors
+start_state: wales-network
+default_layers: [sites, bedrock, faults, hillshade]
+
+states:
+  wales-network:
+    label: The Welsh railway network
+    view: {z: 7.5, lat: 52.4, lon: -3.8}
+    layers:
+      [sites, bedrock, faults, hillshade, districts, railways, railways_heritage, railways_historic, railways_historical]
+
+  tramroads:
+    label: Tramroads and early plateways
+    view: {z: 9.0, lat: 51.75, lon: -3.4}
+    layers: [sites, heritage, hillshade, railways_historic]
+    focus: {kind: stop, id: transport-and-ports, stop: 0}
+
+  quarry-lines:
+    label: Narrow-gauge quarry lines in the slate belt
+    view: {z: 8.6, lat: 52.9, lon: -3.9}
+    filters:
+      commodities: [SLATE]
+      districts: [slate_belt, snowdonia]
+    layers:
+      [sites, heritage, hillshade, railways, railways_heritage, railways_historic, railways_historical]
+    focus: {kind: stop, id: transport-and-ports, stop: 2}
+
+  colliery-branches:
+    label: Colliery and mineral branches in the South Wales coalfield
+    view: {z: 8.5, lat: 51.72, lon: -3.45}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield]
+    layers:
+      [sites, heritage, hillshade, districts, railways, railways_historic, railways_historical]
+
+  ports:
+    label: Mainlines and the coal ports
+    view: {z: 9.0, lat: 51.45, lon: -3.17}
+    filters:
+      commodities: [COAL]
+      districts: [south_wales_coalfield]
+    layers:
+      [sites, heritage, hillshade, districts, railways, railways_heritage, railways_historic, railways_historical]
+    focus: {kind: stop, id: transport-and-ports, stop: 3}
+
+  historical-network:
+    label: The dated historical network
+    view: {z: 7.5, lat: 52.4, lon: -3.8}
+    layers: [districts, hillshade, railways_historical]
+
+  preserved:
+    label: Preserved and tourist railways
+    view: {z: 8.5, lat: 52.98, lon: -3.94}
+    layers: [sites, heritage, hillshade, railways, railways_heritage]
+    focus: {kind: stop, id: transport-and-ports, stop: 2}
+
+  railway-record:
+    label: Reading the railway record
+    view: {z: 7.5, lat: 52.4, lon: -3.8}
+    layers:
+      [sites, bedrock, faults, hillshade, districts, railways, railways_heritage, railways_historic, railways_historical]
+
+sections:
+  - id: overview
+    title: A mineral railway system, not a passenger story
+    state: wales-network
+    citation_ids:
+      - cite-hbci-vol3-church-1986
+      - cite-boyd-festiniog-1975
+      - cite-rchs-penydarren-tramroad-2003
+    body: |
+      Wales's railway history is usually told through its passenger mainlines
+      and its preserved tourist lines. The industrial network came first and was
+      larger. Quarries, collieries, ironworks, limestone quarries and ports were
+      connected by tramroads, inclines, private branches and narrow-gauge lines
+      that rarely carried a paying passenger. The [Welsh network
+      state](state:wales-network) switches on the current, preserved, former and
+      historical layers together, because no single layer tells the story.
+
+      The network was built around bulk. Slate had to reach a port; coal had to
+      reach a dock; iron ore and limestone had to reach a furnace. A quarry or
+      colliery without a rail or tramroad connection was a different economic
+      proposition from one with a connection. The transport theme follows that
+      logic from the Penydarren Tramroad to the Cardiff and Barry docks; this
+      guide follows the same lines on the map.
+
+      The layers are not interchangeable. The current and preserved layers show
+      what survives and operates today; the former OSM layer shows closed and
+      industrial trackbeds where OpenStreetMap records them; the
+      OpenHistoricalMap layer shows dated historical routes. None is a complete
+      reconstruction.
+
+      !> **Basis:** Register — the four railway layers come from two separate collections; OSM is ODbL and OpenHistoricalMap is CC0.
+      !> **Confidence:** High — the provenance and licence of every layer are explicit.
+      !> **Caveat:** A line absent from the map may still have existed; absence means neither source records it, not that it never existed.
+  - id: tramroads
+    title: Plateways before steam
+    state: tramroads
+    citation_ids:
+      - cite-rchs-penydarren-tramroad-2003
+      - cite-wilkins-iron-steel-wales-1903
+      - cite-coflein-merthyr-tramroad
+    body: |
+      The earliest industrial railways in Wales were tramroads and plateways:
+      horse-drawn or gravity lines with rails, built to carry iron, coal and
+      limestone before the steam locomotive was practical. The Penydarren
+      Tramroad at Merthyr Tydfil is the famous example because Trevithick's 1804
+      locomotive ran on it, but the tramroad itself was part of a wider network
+      of private industrial transport.
+
+      The [tramroad state](state:tramroads) opens the Penydarren history stop and
+      shows the former railway layer. OSM records some tramroads and inclines as
+      closed lines, often with a lifecycle sub-tag rather than a primary
+      `railway=tramroad` tag. The OpenHistoricalMap layer adds dated routes where
+      its contributors have mapped them.
+
+      The Railway and Canal Historical Society's account of the Penydarren
+      Tramroad and Wilkins's history of the Welsh iron trade describe the early
+      system; the Coflein record anchors the Merthyr tramroad. Early tramroads
+      are much less completely mapped than the later steam railways, so the
+      layer is a record of what has been mapped, not a complete plateway survey.
+  - id: quarry-lines
+    title: Narrow gauge and the slate quarries
+    state: quarry-lines
+    citation_ids:
+      - cite-boyd-festiniog-1975
+      - cite-gwyn-welsh-slate-2015
+      - cite-unesco-slate
+    body: |
+      The slate industry produced the most visible narrow-gauge railways in
+      Wales. The Ffestiniog Railway carried slate from Blaenau Ffestiniog to
+      Porthmadog from 1836, and its success encouraged a network of quarry lines,
+      inclines and tramways across the slate belt. Penrhyn, Dinorwic, the
+      Nantlle quarries and the Corris district each had their own internal
+      railways and their own connections to ports or mainlines.
+
+      The [quarry-lines state](state:quarry-lines) filters slate sites in the
+      slate belt and Snowdonia and switches on the preserved and former layers.
+      The narrow-gauge colour and width in the current and preserved layers make
+      the quarry lines easy to distinguish from standard-gauge mainlines. The
+      former layer adds closed quarry branches and inclines where OSM records
+      them; the OHM layer adds dated routes at a broader scale.
+
+      Boyd's history of the Ffestiniog Railway is the standard mine-level study;
+      Gwyn's history of Welsh slate sets the industry in its commercial context,
+      and the UNESCO slate landscape citation covers the surviving
+      quarry-and-railway landscape. The quarry is not the same as the railway:
+      the site pin marks the working, while the line is the transport
+      infrastructure.
+  - id: colliery-branches
+    title: Colliery and mineral branches
+    state: colliery-branches
+    citation_ids:
+      - cite-hbci-vol3-church-1986
+      - cite-strahan-south-wales-coalfield-1899
+      - cite-sibly-haematites-1927
+      - cite-bick-mid-wales
+    body: |
+      The South Wales coalfield was served by a dense pattern of colliery
+      branches, sidings and private lines connecting pits to mainlines, canals
+      and docks. Many of those connections are short: a branch of a few hundred
+      metres could determine whether a colliery could sell its coal. The former
+      OSM layer now retains closed and industrial sidings, spurs and yards that
+      the earlier map excluded, and colours them as industrial rather than
+      mainline.
+
+      The [colliery-branches state](state:colliery-branches) filters coal sites
+      in the coalfield and shows the former and historical layers. Strahan's
+      coalfield memoir and the coal-industry synthesis describe the geology and
+      the trade; Sibly's haematite memoir covers the iron-ore side, and Bick's
+      mid-Wales studies supply the smaller metal mines and tramroads outside the
+      coalfield.
+
+      The map cannot show every branch. Some were never mapped; others are
+      represented by a short siding or a named spur. The industrial class is a
+      guide to what the line was for, not a surveyed ownership record.
+  - id: mainline-ports
+    title: Mainlines, docks and export
+    state: ports
+    citation_ids:
+      - cite-davies-cardiff-bute-1981
+      - cite-hodge-barry-2018
+      - cite-chappell-port-cardiff-1939
+      - cite-hbci-vol3-church-1986
+    body: |
+      The coal ports were the other end of the industrial network. The Taff Vale
+      Railway carried coal from the valleys to Cardiff Docks, and the Bute
+      estate's control of land and docks shaped the town's growth. Barry Docks
+      opened in 1889, developed by the Barry Railway to handle the expanding
+      export trade, and became a late competitor to Cardiff.
+
+      The [ports state](state:ports) opens the Cardiff, Barry and coal ports
+      history stop and switches on all four railway layers. The current and
+      preserved layers show the surviving mainline and tourist lines; the former
+      OSM layer shows closed branches and industrial connections; the OHM layer
+      shows dated historical routes. The [Victorian railways and docks
+      section](guide:victorian?section=railways-docks) and the [Welsh Coal growth
+      section](guide:welsh-coal?section=growth) carry the wider port and coalfield
+      chronology.
+
+      Davies's study of Cardiff and the Bute estate, Chappell's port history and
+      Hodge's Barry study describe the port system; the coal-industry synthesis
+      supplies the trade context. The docks themselves are history places, not
+      site pins: the register records mines and quarries, not dock walls.
+  - id: historical-network
+    title: A dated historical network
+    state: historical-network
+    citation_ids:
+      - cite-boyd-festiniog-1975
+      - cite-rchs-penydarren-tramroad-2003
+      - cite-hbci-vol3-church-1986
+      - cite-gwyn-welsh-slate-2015
+    body: |
+      The OpenHistoricalMap layer is the only railway layer with a
+      construction-era colour. Its lines carry `start_date` and sometimes
+      `end_date` tags, and the map groups them into before 1850, 1850–1900,
+      1900–1950 and 1950 onwards. The [historical-network
+      state](state:historical-network) shows that layer alone.
+
+      OHM is strongest on main and branch lines, including the Taff Vale,
+      Rhymney, Vale of Neath, Brecon and Merthyr and Cambrian routes. It has
+      fewer quarry tramways and inclines than the OSM former layer, and it is not
+      a complete reconstruction. The layer is useful for the broad sequence:
+      early mainlines, the late-Victorian expansion, the twentieth-century
+      closures and the preserved lines that reopened after 1950.
+
+      The era is a derived colour, not a live time filter. A line with only a
+      start date is coloured by that date; a line with neither date is grey. The
+      map does not pretend to show the network at any chosen year.
+
+      !> **Basis:** Model — era is derived from the first four-digit year in the source start or end date.
+      !> **Confidence:** Medium — the dates are source-tagged and unevenly present.
+      !> **Caveat:** A missing date produces a grey line, not a claim that the line is undated in reality.
+  - id: preserved
+    title: What survives, and what preservation means
+    state: preserved
+    citation_ids:
+      - cite-boyd-festiniog-1975
+      - cite-gwyn-welsh-slate-2015
+      - cite-unesco-slate
+    body: |
+      The preserved railways are the survivors. The Ffestiniog, Welsh Highland,
+      Talyllyn, Vale of Rheidol, Snowdon Mountain, Brecon Mountain and other
+      tourist lines keep a fragment of the industrial network operating. They
+      are important, but they are not a representative sample of what existed.
+      A preserved line may follow the alignment of a quarry railway, a
+      passenger route or a hybrid of both.
+
+      The [preserved state](state:preserved) switches on the current and
+      preserved layers around the Ffestiniog and Welsh Highland. The narrow
+      gauge remains visible in the colour and width. The [Welsh Slate
+      guide](guide:welsh-slate?section=penrhyn-dinorwic) follows the quarry
+      landscape; this section is about what the railway layer can and cannot
+      say.
+
+      Preservation is a late-twentieth-century choice, not a continuation of the
+      industrial system. The Ffestiniog's slate traffic ended long before the
+      tourist railway became a heritage attraction. The line's survival is a
+      fact about heritage and volunteering as much as about engineering.
+  - id: reading
+    title: Reading the railway map honestly
+    state: railway-record
+    citation_ids:
+      - cite-hbci-vol3-church-1986
+      - cite-boyd-festiniog-1975
+      - cite-davies-cardiff-bute-1981
+    body: |
+      The railway layers are records of mapped lines, not a complete historical
+      GIS. OSM carries current, preserved and former lines, including closed
+      industrial spurs where contributors have mapped them. OHM carries dated
+      historical routes, strongest on main and branch lines. The two collections
+      overlap and disagree in places; the map does not merge or reconcile them.
+
+      The site filters do not apply to railway layers. Use the layer toggles and
+      the railway legend; the site filters apply to the mine, quarry and working
+      register. The class and era colours are interpretations of tags, not
+      statutory categories. A line with no gauge tag is not necessarily
+      standard gauge, and a line with no date is not necessarily undated.
+
+      The guide's claims rest on the cited railway, slate, coal, iron and port
+      histories; the linework rests on OSM and OHM. Neither source is complete,
+      and neither is a substitute for a surveyed railway history. Use the
+      [Early Industrial transport section](guide:early-industrial?section=transport),
+      the [Welsh Valleys coalfield section](guide:welsh-valleys?section=coalfield),
+      the [Mid Wales Van section](guide:mid-wales?section=van-llanidloes) and the
+      [South Wales Cardiff section](guide:south-wales?section=cardiff) for the
+      regional narratives.

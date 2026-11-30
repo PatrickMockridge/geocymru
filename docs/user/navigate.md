@@ -48,7 +48,8 @@ polygon:
   district or unit.
 - **Heritage features, geology polygons, faults and railway lines** open an
   informational popover anchored to the feature. Railway popovers include the
-  gauge, status, recorded dates and mapped length.
+  gauge, class, era, recorded dates, source and mapped length; OpenStreetMap
+  and OpenHistoricalMap features link to their own records.
 - **Co-located pins** open a short list, one entry per record, rather than
   choosing one arbitrarily.
 - Clicking the map background dismisses a popover. It does not close a record

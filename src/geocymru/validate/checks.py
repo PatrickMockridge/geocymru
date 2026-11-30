@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import date
 
 import polars as pl
@@ -25,6 +26,19 @@ FORBIDDEN = ("coal_tips", "mindat", "bgs_premium")
 LAYER_KINDS = {"fill", "line", "vector", "image", "raster", "circle"}
 RAILWAY_STATUSES = {"current", "heritage", "disused", "abandoned", "razed"}
 RAILWAY_GAUGES = {"narrow", "standard", "mixed", "broad", "unknown"}
+RAILWAY_CLASSES = {"mainline", "industrial", "incline", "tramroad", "preserved", "unknown"}
+RENDER_CLASSES = {
+    "narrow",
+    "standard",
+    "mixed",
+    "broad",
+    "unknown",
+    "industrial",
+    "incline",
+    "tramroad",
+}
+RAILWAY_ERAS = {"pre-1850", "1850-1900", "1900-1950", "post-1950", "unknown"}
+DATE_BASES = {"start", "end", "start+end", "none"}
 DATASET_LANES = {
     "open",
     "open_sharealike",
@@ -1265,6 +1279,23 @@ def check_rivers() -> list[str]:
     return errors[:50]
 
 
+def _railway_service_invalid(service: str, railway_class: str, status: str) -> bool:
+    values = {
+        part.strip().casefold()
+        for part in re.split(r"[;|]", service or "")
+        if part.strip()
+    }
+    if values & {"crossover", "loop"}:
+        return True
+    if "yard" in values and railway_class != "industrial":
+        return True
+    closed = status in {"disused", "abandoned", "razed"}
+    return bool(
+        values & {"siding", "spur"}
+        and not (closed or railway_class == "industrial")
+    )
+
+
 def check_railways() -> list[str]:
     """The separate ODbL railway layer is present, clean and bounded."""
     errors: list[str] = []
@@ -1298,6 +1329,14 @@ def check_railways() -> list[str]:
         errors.append("railways: status and layer group disagree")
     if railways.filter(~pl.col("gauge_class").is_in(list(RAILWAY_GAUGES))).height:
         errors.append("railways: unknown gauge class")
+    if railways.filter(~pl.col("railway_class").is_in(list(RAILWAY_CLASSES))).height:
+        errors.append("railways: unknown railway class")
+    if railways.filter(~pl.col("render_class").is_in(list(RENDER_CLASSES))).height:
+        errors.append("railways: unknown render class")
+    if railways.filter(~pl.col("era").is_in(list(RAILWAY_ERAS))).height:
+        errors.append("railways: unknown era")
+    if railways.filter(~pl.col("date_basis").is_in(list(DATE_BASES))).height:
+        errors.append("railways: unknown date basis")
     if railways.filter(pl.col("length_km") <= 0).height:
         errors.append("railways: non-positive length")
     if railways.filter(pl.col("n_parts") < 1).height:
@@ -1308,7 +1347,14 @@ def check_railways() -> list[str]:
         errors.append("railways: wrong licence lane")
     if railways.filter(pl.col("attribution").str.len_chars() == 0).height:
         errors.append("railways: missing attribution")
-    if railways.filter(pl.col("service").str.contains("siding|yard|spur|crossover|loop")).height:
+    invalid_service = [
+        row
+        for row in railways.select(["service", "railway_class", "status"]).to_dicts()
+        if _railway_service_invalid(
+            row["service"] or "", row["railway_class"] or "", row["status"] or ""
+        )
+    ]
+    if invalid_service:
         errors.append("railways: excluded service in clean table")
     for row in railways.head(200).to_dicts():
         geometry = wkt.loads(row["geom_wkt"])
@@ -1319,10 +1365,26 @@ def check_railways() -> list[str]:
     current = railways.filter(pl.col("layer") == "current").height
     historic = railways.filter(pl.col("layer") == "historic").height
     narrow = railways.filter(pl.col("gauge_class") == "narrow").height
-    if current < 1200 or historic < 600 or narrow < 200:
+    industrial = railways.filter(pl.col("railway_class") == "industrial").height
+    recovered = railways.filter(pl.col("service_recovered")).height
+    named = railways.filter(pl.col("name").str.len_chars() > 0).height
+    dated = railways.filter(
+        pl.col("start_year").is_not_null() | pl.col("end_year").is_not_null()
+    ).height
+    if (
+        current < 1200
+        or historic < 3200
+        or narrow < 200
+        or industrial < 300
+        or recovered < 700
+        or named < 2000
+        or dated < 120
+    ):
         errors.append(
-            f"railways: coverage floors not met (current {current}, "
-            f"historic {historic}, narrow {narrow})"
+            "railways: coverage floors not met "
+            f"(current {current}, historic {historic}, narrow {narrow}, "
+            f"industrial {industrial}, recovered {recovered}, named {named}, "
+            f"dated {dated})"
         )
     site_sources = NORMALIZED_DIR / "site_sources.parquet"
     if site_sources.exists():
@@ -1332,6 +1394,129 @@ def check_railways() -> list[str]:
         ).height:
             errors.append("railways: OSM leaked into site_sources")
     return errors[:50]
+
+
+def check_ohm() -> list[str]:
+    """The separate CC0 OpenHistoricalMap railway table is clean and bounded."""
+    errors: list[str] = []
+    raw_path = NORMALIZED_DIR / "src_ohm_railways.parquet"
+    path = NORMALIZED_DIR / "ohm_railways.parquet"
+    if not raw_path.exists() or not path.exists():
+        errors.append("ohm: normalised tables missing")
+        return errors
+    raw = pl.read_parquet(raw_path)
+    ohm = pl.read_parquet(path)
+    if raw.height == 0 or ohm.height == 0:
+        errors.append("ohm: empty table")
+        return errors
+    if ohm["ohm_id"].n_unique() != ohm.height:
+        errors.append("ohm: duplicate OHM ids")
+    if ohm["source_record_id"].n_unique() != ohm.height:
+        errors.append("ohm: duplicate source record ids")
+    if ohm.filter(pl.col("licence") != "CC0-1.0").height:
+        errors.append("ohm: wrong licence")
+    if ohm.filter(pl.col("licence_lane") != "open").height:
+        errors.append("ohm: wrong licence lane")
+    if ohm.filter(pl.col("attribution").str.len_chars() == 0).height:
+        errors.append("ohm: missing attribution")
+    for column in ("railway_class", "gauge_class", "status", "era", "date_basis"):
+        values = {
+            "railway_class": RAILWAY_CLASSES,
+            "gauge_class": RAILWAY_GAUGES,
+            "status": RAILWAY_STATUSES,
+            "era": RAILWAY_ERAS,
+            "date_basis": DATE_BASES,
+        }[column]
+        if ohm.filter(~pl.col(column).is_in(list(values))).height:
+            errors.append(f"ohm: unknown {column}")
+    if ohm.filter(pl.col("length_km") <= 0).height:
+        errors.append("ohm: non-positive length")
+    if ohm.filter(pl.col("n_parts") < 1).height:
+        errors.append("ohm: empty geometry")
+    if ohm.filter(~pl.col("in_wales")).height:
+        errors.append("ohm: feature outside Wales")
+    if ohm.filter(pl.col("railway").is_in(["platform", "turntable", "subway"])).height:
+        errors.append("ohm: non-line railway feature")
+    if ohm.filter(
+        (pl.col("start_year").is_not_null() & (pl.col("start_year") < 1500))
+        | (pl.col("end_year").is_not_null() & (pl.col("end_year") > 2100))
+    ).height:
+        errors.append("ohm: implausible year")
+    if ohm.filter(
+        pl.col("start_year").is_not_null()
+        & pl.col("end_year").is_not_null()
+        & (pl.col("start_year") > pl.col("end_year"))
+    ).height:
+        errors.append("ohm: start year after end year")
+    invalid_service = [
+        row
+        for row in ohm.select(["service", "railway_class", "status"]).to_dicts()
+        if _railway_service_invalid(
+            row["service"] or "", row["railway_class"] or "", row["status"] or ""
+        )
+    ]
+    if invalid_service:
+        errors.append("ohm: excluded service in clean table")
+    for row in ohm.head(200).to_dicts():
+        geometry = wkt.loads(row["geom_wkt"])
+        min_lon, min_lat, max_lon, max_lat = geometry.bounds
+        if not _inside_wales(min_lon, min_lat) or not _inside_wales(max_lon, max_lat):
+            errors.append("ohm: geometry outside Wales")
+            break
+    named = ohm.filter(pl.col("name").str.len_chars() > 0).height
+    dated = ohm.filter(
+        pl.col("start_year").is_not_null() | pl.col("end_year").is_not_null()
+    ).height
+    if ohm.height < 400 or named < 200 or dated < 200:
+        errors.append(
+            f"ohm: coverage floors not met (rows {ohm.height}, named {named}, "
+            f"dated {dated})"
+        )
+    site_sources = NORMALIZED_DIR / "site_sources.parquet"
+    if site_sources.exists():
+        sources = pl.read_parquet(site_sources)
+        if "source_id" in sources.columns and sources.filter(
+            pl.col("source_id") == "ohm"
+        ).height:
+            errors.append("ohm: OHM leaked into site_sources")
+    return errors[:50]
+
+
+def check_ohm_paths() -> list[str]:
+    """The CC0 OHM layer is published under ohm/ with its own notice."""
+    errors: list[str] = []
+    try:
+        layers = yaml.safe_load(
+            (CONFIG_DIR / "layers.yaml").read_text(encoding="utf-8")
+        )["layers"]
+    except (OSError, KeyError, TypeError, yaml.YAMLError) as exc:
+        return [f"layers.yaml unreadable for OHM check: {exc}"]
+    ohm_layers = [
+        layer
+        for layer in layers
+        if layer.get("licence") == "CC0-1.0"
+        and str(layer.get("id", "")).startswith("railways")
+    ]
+    if not ohm_layers:
+        return ["ohm: no CC0 railway layer"]
+    for layer in ohm_layers:
+        relative = str(layer.get("pmtiles") or "")
+        if not relative.startswith("ohm/"):
+            errors.append(
+                f"{layer.get('id')}: CC0 layer must publish under ohm/, "
+                f"found {relative!r}"
+            )
+        if not layer.get("attribution"):
+            errors.append(f"{layer.get('id')}: CC0 layer missing attribution")
+    for root in (WEB_DATA_DIR, NORMALIZED_DIR.parent):
+        notice = root / "ohm" / "NOTICE.txt"
+        if not notice.exists():
+            errors.append(f"ohm: {notice} missing")
+            continue
+        text = notice.read_text(encoding="utf-8")
+        if "OpenHistoricalMap" not in text or "CC0" not in text:
+            errors.append(f"ohm: {notice} lacks OpenHistoricalMap/CC0 attribution")
+    return errors
 
 
 def check_sharealike_paths() -> list[str]:
@@ -1530,7 +1715,9 @@ def run_all() -> list[str]:
     errors.extend(check_terrain_products())
     errors.extend(check_rivers())
     errors.extend(check_railways())
+    errors.extend(check_ohm())
     errors.extend(check_sharealike_paths())
+    errors.extend(check_ohm_paths())
     errors.extend(check_districts())
     errors.extend(check_structure())
     errors.extend(check_history_ids())

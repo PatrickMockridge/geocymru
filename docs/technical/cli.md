@@ -22,6 +22,7 @@ groups below describe what the commands do and what they need.
 | `geocymru catchments` | Normalise WFD river catchments | cached input |
 | `geocymru rivers` | Normalise the WFD named river network | cached input |
 | `geocymru railways` | Fetch and normalise OSM railway lines | Overpass network |
+| `geocymru ohm` | Fetch and normalise OpenHistoricalMap railway lines | OHM Overpass network |
 | `geocymru soil-atlas` | Download and pilot the soil geochemical atlas | network |
 | `geocymru corpus-fetch [--work ID]` | Fetch rights-cleared corpus works | network |
 | `geocymru tenure-refresh` | Refresh public tenure-register metadata | network |

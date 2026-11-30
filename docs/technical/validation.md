@@ -17,9 +17,10 @@ has its own gates.
 - every published site has at least one `site_sources` row;
 - expected counts in `config/expected_counts.yaml` are within tolerance;
 - each layer has a licence and attribution; share-alike layers publish under
-  `osm/` and have a notice;
+  `osm/` and have a notice; CC0 OHM layers publish under `ohm/` with their own
+  notice;
 - the dataset registry's licence verdicts match their lanes;
-- OSM records never enter the site register;
+- OSM and OHM records never enter the site register;
 - geometries and required columns are present.
 
 When a source refresh changes a count, update

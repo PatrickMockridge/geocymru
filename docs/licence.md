@@ -27,6 +27,11 @@ OpenStreetMap data is **ODbL 1.0**. The railway PMTiles are a separate
 collection under `osm/` with their own `NOTICE.txt`. They are not merged into
 the site register.
 
+OpenHistoricalMap data is **CC0 1.0**. The historical railway PMTiles are a
+separate collection under `ohm/` with their own `NOTICE.txt`. Elements with
+explicit non-CC0 licences are excluded. They are not merged with OSM or the
+site register.
+
 ## Curated material
 
 Curated history and precious-metal synthesis are **CC BY 4.0**, as recorded in

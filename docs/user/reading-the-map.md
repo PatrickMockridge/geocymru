@@ -43,9 +43,13 @@ still be useful, not because the name is reliable.
   authoritative Coal Authority vector mine-entry data is paid; the free service
   is raster-only.
 - Disused coal-tip locations are deliberately absent.
-- OpenStreetMap railway coverage reflects OSM mapping. Closed lines are present
-  where the trackbed survives in OSM; dates are recorded only where tagged.
-  It is not a complete historical reconstruction.
+- OpenStreetMap railway coverage reflects OSM mapping. Current, preserved and
+  former lines are shown, including industrial spurs and inclines where OSM
+  records them; dates are recorded only where tagged. It is not a complete
+  historical reconstruction.
+- OpenHistoricalMap is a separate CC0 historical layer. It is strongest on
+  dated main and branch lines and does not contain every quarry tramway. Its
+  era colours are derived from source dates, not a live time filter.
 - Some sources are excluded for licence reasons; see
   [Sources and licences](../sources.md).
 

@@ -32,6 +32,7 @@ export const LAYER_UNIVERSE: string[] = [
   'railways',
   'railways_heritage',
   'railways_historic',
+  'railways_historical',
   'gold_targets',
   'silver_targets',
   'quarry_exposure',

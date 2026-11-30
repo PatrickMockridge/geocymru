@@ -78,6 +78,7 @@ const model: UrlStateModel = {
       'railways',
       'railways_heritage',
       'railways_historic',
+      'railways_historical',
       'gold_targets',
       'silver_targets',
       'quarry_exposure',

@@ -15,7 +15,14 @@ from shapely import wkt
 from shapely.geometry import mapping
 
 from geocymru.normalize.vocabulary import commodity_key
-from geocymru.settings import DATA_DIR, NORMALIZED_DIR, OSM_DIR, TILES_DIR, ensure_dirs
+from geocymru.settings import (
+    DATA_DIR,
+    NORMALIZED_DIR,
+    OHM_DIR,
+    OSM_DIR,
+    TILES_DIR,
+    ensure_dirs,
+)
 
 # klokantech/tippecanoe is the public image that is actually pullable here.
 # It is tippecanoe v1.24.1 (linux/amd64) and writes mbtiles; pmtiles is then
@@ -391,10 +398,13 @@ def build_tiles() -> dict[str, Path]:
     rail_source = NORMALIZED_DIR / "railways.parquet"
     if rail_source.exists():
         rail_columns = [
+            "source_record_id",
             "railway_id",
             "name",
             "label",
             "railway",
+            "railway_class",
+            "render_class",
             "status",
             "status_label",
             "heritage",
@@ -404,10 +414,16 @@ def build_tiles() -> dict[str, Path]:
             "gauge_raw",
             "usage",
             "service",
+            "service_recovered",
             "operator",
             "owner",
             "start_date",
             "end_date",
+            "start_year",
+            "end_year",
+            "era",
+            "era_label",
+            "date_basis",
             "electrified",
             "length_km",
             "osm_type",
@@ -447,5 +463,48 @@ def build_tiles() -> dict[str, Path]:
                 max_zoom=13,
                 root=DATA_DIR,
             )
+
+    ohm_source = NORMALIZED_DIR / "ohm_railways.parquet"
+    if ohm_source.exists():
+        ohm_columns = [
+            "source_record_id",
+            "ohm_type",
+            "ohm_id",
+            "name",
+            "label",
+            "railway",
+            "railway_class",
+            "usage",
+            "service",
+            "operator",
+            "gauge_class",
+            "gauge_label",
+            "gauge_mm",
+            "gauge_raw",
+            "status",
+            "status_label",
+            "start_date",
+            "end_date",
+            "start_year",
+            "end_year",
+            "era",
+            "era_label",
+            "date_basis",
+            "length_km",
+            "ohm_url",
+            "source_note",
+            "licence",
+            "attribution",
+        ]
+        local = OHM_DIR / "railways.geojson"
+        _frame_geojson(pl.read_parquet(ohm_source), local, ohm_columns)
+        outputs["railways_historical"] = _to_pmtiles(
+            local,
+            "railways_historical",
+            OHM_DIR / "railways.pmtiles",
+            min_zoom=5,
+            max_zoom=13,
+            root=DATA_DIR,
+        )
 
     return outputs

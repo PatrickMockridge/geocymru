@@ -150,4 +150,5 @@ export const SOURCE_LABELS: Record<string, string> = {
   wikidata: 'Wikidata',
   bgs_625k: 'BGS 1:625k',
   osm: 'OpenStreetMap',
+  ohm: 'OpenHistoricalMap',
 };

@@ -60,6 +60,8 @@ export const MAP_LAYER_IDS = [
   'geo-railways_heritage-hit',
   'geo-railways_historic-line',
   'geo-railways_historic-hit',
+  'geo-railways_historical-line',
+  'geo-railways_historical-hit',
 ] as const;
 
 export type MapLayerId = (typeof MAP_LAYER_IDS)[number];
@@ -162,6 +164,8 @@ export const LAYER_KIND: Record<MapLayerId, FeatureKind | 'decorative'> = {
   'geo-railways_heritage-hit': 'railway-line',
   'geo-railways_historic-line': 'railway-line',
   'geo-railways_historic-hit': 'railway-line',
+  'geo-railways_historical-line': 'railway-line',
+  'geo-railways_historical-hit': 'railway-line',
 };
 
 export const CLICK_PRIORITY: readonly FeatureKind[] = [
@@ -258,6 +262,8 @@ export function recordKey(
     return `trend:${cluster}`;
   }
   if (kind === 'railway-line') {
+    const sourceRecord = text(properties.source_record_id);
+    if (sourceRecord) return `railway:${sourceRecord}`;
     const osm = text(properties.osm_id);
     return osm ? `railway:${osm}` : '';
   }
@@ -287,6 +293,8 @@ function datasetLink(kind: FeatureKind, properties: Record<string, unknown>): Re
         'https://github.com/PatrickMockridge/geocymru',
       );
     case 'railway-line': {
+      const ohmUrl = text(properties.ohm_url);
+      if (ohmUrl) return recordLink('View on OpenHistoricalMap', ohmUrl);
       const osmId = text(properties.osm_id);
       return recordLink(
         'View on OpenStreetMap',
@@ -545,6 +553,8 @@ export const FEATURE_SPECS: { readonly [K in FeatureKind]: FeatureSpec & { kind:
       'geo-railways_heritage-hit',
       'geo-railways_historic-line',
       'geo-railways_historic-hit',
+      'geo-railways_historical-line',
+      'geo-railways_historical-hit',
     ],
     cursor: 'help',
     toPopover: (hit) =>
@@ -557,9 +567,12 @@ export const FEATURE_SPECS: { readonly [K in FeatureKind]: FeatureSpec & { kind:
           .join(' · ') || null,
         [
           { label: 'Status', value: text(hit.properties.status_label) },
+          { label: 'Class', value: text(hit.properties.railway_class) },
+          { label: 'Era', value: text(hit.properties.era_label) },
           { label: 'Gauge', value: text(hit.properties.gauge_label) },
           { label: 'Opened', value: text(hit.properties.start_date) },
           { label: 'Closed', value: text(hit.properties.end_date) },
+          { label: 'Usage', value: text(hit.properties.usage) },
           { label: 'Operator', value: text(hit.properties.operator) },
           { label: 'Owner', value: text(hit.properties.owner) },
           {
@@ -568,10 +581,12 @@ export const FEATURE_SPECS: { readonly [K in FeatureKind]: FeatureSpec & { kind:
               ? `${text(hit.properties.length_km)} km`
               : '',
           },
+          { label: 'Licence', value: text(hit.properties.licence) },
           {
             label: 'Caveat',
-            value:
-              'OpenStreetMap alignment; closed lines are mapped where the trackbed survives. Not a complete historical reconstruction.',
+            value: text(hit.properties.ohm_url)
+              ? 'OpenHistoricalMap dated reconstruction; coverage is incomplete and dates are source-tagged.'
+              : 'OpenStreetMap alignment; closed and industrial lines are mapped where OSM records them. Not a complete historical reconstruction.',
           },
         ],
       ),

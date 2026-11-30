@@ -25,6 +25,10 @@ ingest -> normalize -> resolve -> infer -> precious -> history -> tenure -> corp
   sidecar recording URL, fetch time, byte count and SHA-256.
 - **normalize** maps each source into a common record: name, aliases, type,
   status, commodities, dates, coordinates, region, geology and provenance.
+- **railways** and **ohm** build separate railway line tables: OSM current,
+  preserved and former lines under the ODbL `osm/` collection, and dated
+  OpenHistoricalMap lines under the CC0 `ohm/` collection. Neither enters
+  resolution or `sites.parquet`.
 - **resolve** merges records that describe the same site.
 - **infer** builds commodity, access, depth, district and surface inference.
 - **precious** builds geology-only screening tracts, non-overlapping reporting units and Bayesian production estimates.
@@ -90,11 +94,13 @@ established fact.
 
 Each source is assigned a lane in `config/sources.yaml`:
 
-- `open` — may be published, with attribution.
+- `open` — may be published, with attribution. OpenHistoricalMap railway lines
+  use this lane and are published only under `data/ohm/` and
+  `web/public/data/ohm/`.
 - `open_sharealike` — may be published only in a separate collection. OSM is
-  never merged into the register. The railway line overlay is clipped to Wales,
-  written to `railways.parquet`, and published only as `data/osm/` PMTiles; it
-  never enters resolution or `sites.parquet`.
+  never merged into the register. The OSM railway layers are clipped to Wales,
+  written to `railways.parquet`, and published only as `data/osm/` PMTiles;
+  they never enter resolution or `sites.parquet`.
 - `derived_display` — only our derived display may be published; never raw.
 - `citation` — individual facts with attribution; no bulk extract.
 - `per_item` — rights vary by item; publish only when the item rights register
@@ -360,6 +366,11 @@ area share or base-metal control, publishes no geological tract. See
   enrichment.
 - Records outside Wales are retained in the warehouse with `is_published=false`
   and listed in `reports/out_of_bounds.csv`; they are not published.
+- The railway overlays are not a complete historical reconstruction. OSM
+  carries mapped current, preserved and former lines, including industrial
+  spurs and inclines; OpenHistoricalMap carries dated historical routes,
+  strongest on main and branch lines. Only a minority of lines carry dates, and
+  non-CC0 OHM features are excluded.
 
 ## Adding a source
 

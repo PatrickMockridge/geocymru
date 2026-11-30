@@ -370,7 +370,8 @@ function addGeologyLayers(map: MlMap, config: LayerConfig, base: string): void {
     const lineWidth =
       config.id === 'railways' ||
       config.id === 'railways_heritage' ||
-      config.id === 'railways_historic'
+      config.id === 'railways_historic' ||
+      config.id === 'railways_historical'
         ? ([
             'match',
             ['get', 'gauge_class'],
@@ -443,7 +444,8 @@ function addGeologyLayers(map: MlMap, config: LayerConfig, base: string): void {
     config.id === 'mine_structure' ||
     config.id === 'railways' ||
     config.id === 'railways_heritage' ||
-    config.id === 'railways_historic'
+    config.id === 'railways_historic' ||
+    config.id === 'railways_historical'
   ) {
     map.addLayer({
       id: `geo-${config.id}-hit`,
@@ -459,7 +461,8 @@ function addGeologyLayers(map: MlMap, config: LayerConfig, base: string): void {
             : config.id === 'mine_structure' ||
                 config.id === 'railways' ||
                 config.id === 'railways_heritage' ||
-                config.id === 'railways_historic'
+                config.id === 'railways_historic' ||
+                config.id === 'railways_historical'
               ? 10
               : 8,
       },

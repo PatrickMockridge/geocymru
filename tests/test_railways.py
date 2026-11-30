@@ -3,10 +3,15 @@
 
 from geocymru.normalize.railways import (
     classify_gauge,
+    classify_railway_class,
     classify_status,
+    era_for,
     gauge_label,
     is_excluded_service,
     parse_gauge,
+    parse_year,
+    render_class,
+    service_recovered,
 )
 
 
@@ -52,6 +57,45 @@ def test_is_excluded_service() -> None:
     assert is_excluded_service({"service": "siding"})
     assert is_excluded_service({"service": "yard;spur"})
     assert not is_excluded_service({"service": "freight"})
+    assert not is_excluded_service({"service": "siding", "railway": "abandoned"})
+    assert not is_excluded_service({"service": "yard", "usage": "industrial"})
+    assert is_excluded_service({"service": "crossover", "railway": "abandoned"})
+    assert is_excluded_service({"service": "siding", "railway": "rail", "usage": "main"})
+
+
+def test_service_recovery_and_classes() -> None:
+    assert service_recovered({"service": "spur", "railway": "abandoned"})
+    assert not service_recovered({"service": "spur", "railway": "rail"})
+    assert (
+        classify_railway_class(
+            {"railway": "narrow_gauge", "usage": "tourism"}, "heritage", "current"
+        )
+        == "preserved"
+    )
+    assert (
+        classify_railway_class({"railway": "abandoned", "name": "Rhos Colliery"},
+                               "abandoned", "historic")
+        == "industrial"
+    )
+    assert (
+        classify_railway_class(
+            {"railway": "disused", "abandoned:railway": "narrow_gauge"},
+            "disused",
+            "historic",
+        )
+        == "mainline"
+    )
+    assert render_class("industrial", "narrow") == "narrow"
+    assert render_class("industrial", "standard") == "industrial"
+
+
+def test_dates_and_eras() -> None:
+    assert parse_year("1836-04-20") == 1836
+    assert parse_year("c. 1850") == 1850
+    assert parse_year("unknown") is None
+    assert era_for(1836, 1948) == ("pre-1850", "Before 1850", "start+end")
+    assert era_for(None, 1960) == ("post-1950", "1950 onwards", "end")
+    assert era_for(None, None) == ("unknown", "Unknown date", "none")
 
 
 def test_status_heritage_and_current() -> None:

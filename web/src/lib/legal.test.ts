@@ -24,5 +24,6 @@ describe('legal chrome', () => {
     expect(html).toContain('Natural Resources Wales');
     expect(html).toContain('BGS © UKRI');
     expect(html).toContain('OSM contributors');
+    expect(html).toContain('OHM contributors');
   });
 });

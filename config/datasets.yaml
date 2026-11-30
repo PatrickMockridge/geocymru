@@ -425,11 +425,12 @@ datasets:
     disposition: integrate
     notes: >
       Current, heritage and closed railway lines from OpenStreetMap, including
-      narrow gauge. Yards, sidings, spurs and crossovers are excluded. Published
-      only as a separate ODbL collection under data/osm/ and
-      web/public/data/osm/; never merged into the sites register. Only a small
-      minority of closed ways carry start or end dates. OpenHistoricalMap
-      enrichment is out of scope.
+      narrow gauge. Closed and industrial sidings, spurs and yards are retained;
+      passenger and preserved station sidings remain excluded. Published only as
+      a separate ODbL collection under data/osm/ and web/public/data/osm/; never
+      merged into the sites register. Only a small minority of closed ways carry
+      start or end dates. OpenHistoricalMap is a separate CC0 source, not merged
+      into this collection.
     evidence:
       - source: copyright_page
         url: "https://www.openstreetmap.org/copyright"
@@ -439,4 +440,35 @@ datasets:
         url: "https://opendatacommons.org/licenses/odbl/1-0/"
         accessed: "2026-11-30"
         quote: "The Open Database License (ODbL) is a license agreement intended to allow users to freely share, modify, and use this Database while maintaining this same freedom for others."
+    verified_at: "2026-11-30"
+
+  - id: OHM-RAILWAYS
+    name: "OpenHistoricalMap railway lines"
+    publisher: "OpenHistoricalMap contributors"
+    source_id: ohm
+    control: false
+    lane: open
+    licence_verdict: open
+    ingest_allowed: true
+    publication_allowed: true
+    display_allowed: true
+    derive_allowed: true
+    cache_allowed: true
+    attribution: "OpenHistoricalMap contributors, CC0 1.0"
+    disposition: integrate
+    notes: >
+      Dated historical railway lines from OpenHistoricalMap, clipped to Wales.
+      CC0 by default. Elements with explicit non-CC0 licences, including
+      NLS-derived tracing, are excluded and listed in the ingest report.
+      Published only as a separate collection under data/ohm/ and
+      web/public/data/ohm/; never merged with OSM or the sites register.
+    evidence:
+      - source: copyright_page
+        url: "https://www.openhistoricalmap.org/copyright"
+        accessed: "2026-11-30"
+        quote: "OpenHistoricalMap is dedicated to the public domain except where otherwise noted."
+      - source: reuse
+        url: "https://wiki.openstreetmap.org/wiki/OpenHistoricalMap/Reuse"
+        accessed: "2026-11-30"
+        quote: "OpenHistoricalMap data is available under the Creative Commons CC0 1.0 Universal public domain dedication."
     verified_at: "2026-11-30"

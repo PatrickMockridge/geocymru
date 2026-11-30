@@ -28,14 +28,14 @@ states:
     view: {z: 7.4, lat: 52.4, lon: -3.6}
     filters:
       commodities: [FE, CU, SLATE]
-    layers: [sites, bedrock, faults, hillshade, districts, railways, railways_heritage, railways_historic]
+    layers: [sites, bedrock, faults, hillshade, districts, railways, railways_heritage, railways_historic, railways_historical]
   merthyr:
     label: Merthyr Tydfil and the ironworks
     view: {z: 12.5, lat: 51.749, lon: -3.381}
     filters:
       commodities: [FE]
       districts: [south_wales_coalfield, south_wales_limestone]
-    layers: [sites, bedrock, heritage, hillshade, railways, railways_heritage, railways_historic]
+    layers: [sites, bedrock, heritage, hillshade, railways, railways_heritage, railways_historic, railways_historical]
     terrain3d: true
     focus: {kind: stop, id: iron-and-steel, stop: 0}
   parys:
@@ -68,7 +68,7 @@ states:
     view: {z: 12.0, lat: 51.63, lon: -3.94}
     filters:
       commodities: [CU]
-    layers: [heritage, hillshade, wfd_rivers, railways_historic]
+    layers: [heritage, hillshade, wfd_rivers, railways_historic, railways_historical]
     terrain3d: true
     focus: {kind: stop, id: swansea-smelting, stop: 0}
   penrhyn:
@@ -77,7 +77,7 @@ states:
     filters:
       commodities: [SLATE]
       districts: [slate_belt]
-    layers: [sites, bedrock, heritage, hillshade, railways, railways_heritage, railways_historic]
+    layers: [sites, bedrock, heritage, hillshade, railways, railways_heritage, railways_historic, railways_historical]
     focus: {kind: site, id: wls:penrhyn-quarry-63d24f}
   transport:
     label: Canals and tramroads
@@ -85,7 +85,7 @@ states:
     filters:
       commodities: [FE, CU, COAL]
       districts: [south_wales_coalfield]
-    layers: [sites, heritage, wfd_rivers, hillshade, railways, railways_heritage, railways_historic]
+    layers: [sites, heritage, wfd_rivers, hillshade, railways, railways_heritage, railways_historic, railways_historical]
     focus: {kind: stop, id: transport-and-ports, stop: 1}
   early-industrial-record:
     label: Reading the early industrial record
@@ -229,11 +229,12 @@ sections:
       investment therefore selected which districts grew.
 
       The [transport state](state:transport) opens the Swansea Canal history
-      stop and switches on the railway overlays. The map does not reconstruct
-      every canal or tramroad; the three railway layers show OSM-mapped
-      current, heritage and closed alignments, exclude yards, sidings, spurs and
-      crossovers, and most early tramroads are not separately dated. Use them as
-      context, not as a tramroad survey.
+      stop and switches on the railway layers. The map does not reconstruct
+      every canal or tramroad; the four railway layers show OSM current,
+      preserved and former alignments, including closed industrial spurs and
+      inclines, plus a separate dated OpenHistoricalMap network. Most early
+      tramroads are still not separately mapped or dated. Use them as context,
+      not as a tramroad survey.
   - id: merthyr-rising
     title: The Merthyr Rising
     state: merthyr

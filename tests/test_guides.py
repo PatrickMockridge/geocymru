@@ -296,8 +296,9 @@ def test_authored_guides_are_structurally_valid() -> None:
         "welsh-valleys",
         "mid-wales",
         "south-wales",
+        "welsh-railways",
     }
-    assert [spec.order for spec in specs] == list(range(1, 19))
+    assert [spec.order for spec in specs] == list(range(1, 20))
     assert {spec.slug for spec in specs if spec.group == "historical"} == {
         "neolithic",
         "pre-roman",
@@ -307,6 +308,7 @@ def test_authored_guides_are_structurally_valid() -> None:
         "early-industrial",
         "victorian",
         "twentieth-century",
+        "welsh-railways",
     }
     assert {spec.slug for spec in specs if spec.group == "mineral"} == {
         "welsh-gold",
@@ -323,6 +325,20 @@ def test_authored_guides_are_structurally_valid() -> None:
         "south-wales",
     }
     assert validate_structure(specs, default_layers()) == []
+
+
+def test_welsh_railways_guide_uses_every_railway_layer() -> None:
+    spec = next(item for item in load_guide_specs() if item.slug == "welsh-railways")
+    railway_layers = {
+        "railways",
+        "railways_heritage",
+        "railways_historic",
+        "railways_historical",
+    }
+    assert any(
+        state.layers is not None and railway_layers <= set(state.layers)
+        for state in spec.states.values()
+    )
 
 
 def test_guide_groups_match_web_menu() -> None:
