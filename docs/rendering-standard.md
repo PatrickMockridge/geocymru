@@ -207,7 +207,9 @@ Every layer in `config/layers.yaml` MUST declare `licence` and `attribution`.
 The map attribution and the sidebar MUST surface them. The data licences are
 not code licences and MUST link to `data/licences.json`. An ODbL layer MUST
 publish under `osm/` as a separate collection with an `osm/NOTICE.txt`; it MUST
-never be merged into the site register.
+never be merged into the site register. A CC0 OpenHistoricalMap layer MUST
+publish under `ohm/` with an `ohm/NOTICE.txt` and MUST not be merged with the
+ODbL collection or the site register.
 
 ### R14 — Source offer
 

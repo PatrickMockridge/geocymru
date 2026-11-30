@@ -11,7 +11,8 @@ The layer list follows `config/layers.yaml`:
 
 - **Mine, quarry and working sites** — the site register itself.
 - **Bedrock geology (BGS 1:625k)**, **Superficial deposits (BGS 1:625k)** and
-  **Faults** — the regional geological base.
+  **Faults** — the regional geological base. Faults are thin solid charcoal
+  lines, distinct from the coloured and dashed railway layers.
 - **Geological Conservation Review sites** and **Regionally Important
   Geodiversity Sites** — statutory and regionally important geosites.
 - **Mining districts (approximate)** — the interpreted district boundaries.
@@ -45,9 +46,9 @@ OHM is strongest on dated main and branch lines. See
 
 The legend below the selector follows that choice. It also includes the
 geological unit key when a geology layer is visible, and a gauge, class or era
-key when the relevant railway layer is visible. Clicking a legend entry highlights the
-corresponding map features where the layer supports it; **Clear highlight**
-removes the highlight.
+key when the relevant railway layer is visible. Clicking a legend entry
+highlights the corresponding map features where the layer supports it;
+**Clear highlight** removes the highlight.
 
 A layer's colour and symbol are a cartographic aid, not an additional evidence
 class. Read the record panel for the stated and inferred values. The rendering

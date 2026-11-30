@@ -496,8 +496,8 @@ entities:
     dates: {start_year: 1787, end_year: 1787, precision: year, display: "1787"}
     citation_ids: [cite-conder-token-wikipedia, cite-harris-copper-king-1964]
     image:
-      file: "File:Parys Mine Company penny token 1787.jpg"
-      caption: "Parys Mine Company Druid penny token, 1787."
+      file: "Parys Penny.jpg"
+      caption: "Parys Mine Company Druid penny token."
     review_status: draft
   - id: "hist:artefact:conder-token"
     kind: artefact

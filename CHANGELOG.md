@@ -47,7 +47,7 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
   Copperopolis, the Cardiff and Barry coal ports, Llanharry iron ore and the
   misleading `south_wales_limestone` district, reuses `swansea-smelting` and
   cross-links the valleys, coal, copper and Victorian guides. The geographical
-  group now has five tours; the catalogue order now runs to 18.
+  group now has five tours.
 - Eight chronological guided tours: *Neolithic Wales*, *Pre-Roman Celtic Wales*,
   *Roman Wales*, *Post-Roman Wales*, *Medieval Wales*, *Early Industrial Wales*,
   *Victorian Wales* and *Twentieth-Century Wales*. Four new cited history themes
@@ -151,6 +151,10 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 
 ### Fixed
 
+- History images were audited against their Commons records. Two images that
+  showed people rather than the named railway or quarry were replaced, the
+  missing Parys penny token was restored, the Llechwedd image now shows the
+  caverns, and several captions now label engravings and illustrations honestly.
 - Inferred and observed commodities no longer render as stated; precious unit
   panels show only the selected unit plus parent/unallocated rows; intervals are
   labelled 80% P10–P90 with a not-reserves caveat.

@@ -14,9 +14,10 @@
   `make site` builds docs and the web client together.
 - Docs gate: `tests/test_docs.py` checks SUMMARY, orphan chapters, the
   `docs-internal/` separation and relative chapter links.
-- Data chain: `ingest -> normalize -> geology -> designations -> nmrw -> resolve
-  -> lidar -> terrain -> infer -> precious -> history -> tenure -> corpus-index
-  -> build -> tiles -> publish -> validate`.
+- Data chain: `ingest -> normalize -> geology -> designations -> catchments ->
+  rivers -> railways -> ohm -> nmrw -> resolve -> lidar -> terrain -> infer ->
+  precious -> history -> tenure -> corpus-index -> build -> tiles -> publish ->
+  validate`.
 - `geocymru lidar` downloads 3.6 GB into `data/raw/lidar/`; never commit it.
 
 ## Required reading

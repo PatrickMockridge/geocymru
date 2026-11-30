@@ -27,8 +27,8 @@ Closing the guide leaves the current filters, focus and camera untouched.
 ## What the tours are for
 
 The chronological series runs from the Neolithic to the twentieth century,
-followed by mineral, regional and commodity tours. They are arguments with
-evidence, not neutral summaries. The authoring schema, named-state rules,
+followed by mineral, regional, commodity and railway tours. They are arguments
+with evidence, not neutral summaries. The authoring schema, named-state rules,
 citation requirements and editorial standards are in the
 [guided tour system](../guides.md). The underlying history data is described
 in the [history graph](../history.md).

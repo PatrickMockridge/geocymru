@@ -65,7 +65,7 @@ symbols. Pins obey one rule, whatever their layer.
 | Selectable area | district, precious unit | one area panel, only from area geometry |
 | Selectable line | alluvial gold estimate | one reach panel, only from reach geometry |
 | Informational line | interpreted mine trend | one anchored popover with cluster facts |
-| Informational line | railway line | one anchored popover with gauge, status, dates and OSM link |
+| Informational line | railway line | one anchored popover with gauge, class, era, status, dates and the source-record link |
 | Informational area | tract, bedrock, superficial, fault | one anchored popover |
 | Decorative | hillshade, selection halos | no pointer cursor, no click |
 
@@ -90,7 +90,7 @@ Escape. The record list is transient: it writes no focus into the URL.
 | Precious unit | dashed outline | precious-unit panel |
 | Screening tract | capture-scaled fill | info popover |
 | Interpreted mine trend | dashed commodity-coloured line | info popover |
-| Railway line | gauge-coloured line, narrow gauge bold | info popover |
+| Railway line | gauge/class/era-coloured line, narrow gauge bold | info popover |
 | Bedrock/superficial/fault | fill/line | info popover |
 | Selected feature | amber halo | none |
 | Co-located records | record list panel | one choice, then that record |

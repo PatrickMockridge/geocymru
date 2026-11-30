@@ -51,9 +51,14 @@ layers:
     min_zoom: 4
     max_zoom: 12
     default: true
+    colour: "#111827"
+    dash: [1, 0]
+    opacity: 0.5
     licence: OGL-3.0
     attribution: Contains British Geological Survey materials © UKRI
-    description: Mapped fault lines at 1:625,000.
+    description: >
+      Mapped fault lines at 1:625,000, drawn as thin solid charcoal lines to
+      keep them distinct from the coloured and dashed railway layers.
 
   - id: gcr
     title: Geological Conservation Review sites

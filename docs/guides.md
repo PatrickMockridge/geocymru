@@ -9,10 +9,11 @@ followed by *Welsh Gold*, *Silver in the Rheidol Valley and Ceredigion*,
 *Welsh Copper*, *Welsh Coal*, *Welsh Slate*, *Anglesey*, *North East Wales*,
 *The Welsh Valleys*, *Mid Wales*, *South Wales* and *Welsh Railways*. The menu
 groups the catalogue as **Mineral**, **Geographical** and **Historical**;
-`order` still controls the flat catalogue and the sidebar list. The four earliest period
-guides anchor to the `neolithic-wales`, `iron-age-wales`, `post-roman-wales`
-and `medieval-wales` themes; the later period guides reuse `roman-mining`,
-`iron-and-steel`, `transport-and-ports` and `labour-and-community`. The copper
+`order` still controls the flat catalogue and the sidebar list. The four
+earliest period guides anchor to the `neolithic-wales`, `iron-age-wales`,
+`post-roman-wales` and `medieval-wales` themes; the later period guides reuse
+`roman-mining`, `iron-and-steel`, `transport-and-ports` and
+`labour-and-community`. The copper
 guide anchors to the `great-orme` history theme. The regional guides anchor to
 `conder-tokens`, `halkyn-minera`, `iron-and-steel`, `rheidol-silver` and
 `swansea-smelting`; *Mid Wales* defers the mine-level Rheidol and mint story to

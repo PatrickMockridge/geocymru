@@ -464,8 +464,8 @@ themes:
     focus_commodities: [SLATE]
     citation_ids: [cite-unesco-slate, cite-penrhyn-wikipedia, cite-dinorwic-wikipedia]
     image:
-      file: "Penrhyn Slate Quarry (1534199).jpg"
-      caption: "Penrhyn Slate Quarry."
+      file: "Penrhyn Quarry - geograph.org.uk - 1495778.jpg"
+      caption: "Penrhyn Quarry, Bethesda."
     review_status: draft
     stops:
       - id: penrhyn
@@ -850,7 +850,7 @@ themes:
     citation_ids: [cite-swansea-copperopolis, cite-cadw-hafod, cite-evans-miskell-swansea-copper-2020]
     image:
       file: "Morfa Copper Works - geograph-2733099-by-vectorkraft.jpg"
-      caption: "Remains of Morfa Copperworks, Swansea."
+      caption: "The works office at Morfa Copperworks, Swansea."
     review_status: draft
     stops:
       - id: copperopolis
@@ -953,7 +953,7 @@ themes:
     citation_ids: [cite-source-minescan, cite-source-metal-mines, cite-geocymru-districts]
     image:
       file: "A lime kiln, near Neath, south Wales.jpeg"
-      caption: "A lime kiln near Neath."
+      caption: "A lime kiln near Neath, in a historical illustration."
     review_status: draft
     stops:
       - id: limestone
@@ -1128,7 +1128,7 @@ themes:
     citation_ids: [cite-mines-royal-graces, cite-mines-royal-national-trust, cite-morrieson-aberystwith-1913, cite-case-of-mines-1568]
     image:
       file: "Aberystwyth Castle (4806621).jpg"
-      caption: "Aberystwyth Castle."
+      caption: "Aberystwyth Castle in a historical illustration."
     review_status: draft
     stops:
       - id: elizabeth
@@ -1311,8 +1311,8 @@ themes:
     focus_commodities: [COAL, SLATE, CU]
     citation_ids: [cite-trevithick-wikipedia, cite-ffestiniog-railway-wikipedia, cite-taff-vale-wikipedia, cite-cardiff-docks-wikipedia, cite-davies-cardiff-bute-1981]
     image:
-      file: "Ffestiniog Railway (1519936).jpg"
-      caption: "The Ffestiniog Railway."
+      file: "Ffestiniog Railway train on the Cob - geograph.org.uk - 3448777.jpg"
+      caption: "A Ffestiniog Railway train on the Cob."
     review_status: draft
     stops:
       - id: penydarren
@@ -1392,7 +1392,7 @@ themes:
     focus_commodities: []
     citation_ids: [cite-big-pit-wikipedia, cite-gov-wales-coal-tips, cite-unesco-slate, cite-cadw-hafod]
     image:
-      file: "Llechwedd Slate Caverns - geograph.org.uk - 43962.jpg"
+      file: "Llechwedd Slate Caverns 413.jpg"
       caption: "Llechwedd Slate Caverns."
     review_status: draft
     stops:

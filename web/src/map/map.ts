@@ -385,11 +385,13 @@ function addGeologyLayers(map: MlMap, config: LayerConfig, base: string): void {
             1.5,
             1.2,
           ] as unknown as ExpressionSpecification)
-        : config.id === 'alluvial_gold'
-          ? (['match', ['get', 'class'], 'high', 2.8, 'moderate', 2.0, 'low', 1.4, 1.8] as unknown as ExpressionSpecification)
-          : config.id === 'mine_structure'
-            ? 3.0
-            : (['interpolate', ['linear'], ['zoom'], 5, 0.6, 10, 1.6] as unknown as ExpressionSpecification);
+        : config.id === 'faults'
+          ? (['interpolate', ['linear'], ['zoom'], 5, 0.5, 10, 1.0] as unknown as ExpressionSpecification)
+          : config.id === 'alluvial_gold'
+            ? (['match', ['get', 'class'], 'high', 2.8, 'moderate', 2.0, 'low', 1.4, 1.8] as unknown as ExpressionSpecification)
+            : config.id === 'mine_structure'
+              ? 3.0
+              : (['interpolate', ['linear'], ['zoom'], 5, 0.6, 10, 1.6] as unknown as ExpressionSpecification);
     map.addLayer({
       id: `geo-${config.id}-line`,
       type: 'line',

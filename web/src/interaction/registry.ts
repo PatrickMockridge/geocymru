@@ -639,7 +639,7 @@ export const FEATURE_SPECS: { readonly [K in FeatureKind]: FeatureSpec & { kind:
       popover('fault', hit, 'Mapped fault', null, [
         { label: 'Type', value: text(hit.properties.Fault_type) },
       ]),
-    legend: { group: 'marks', label: 'Fault', shape: 'line', colour: '#3f3528' },
+    legend: { group: 'marks', label: 'Fault', shape: 'line', colour: '#111827' },
   },
 };
 
