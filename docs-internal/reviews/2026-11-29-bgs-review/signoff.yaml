@@ -120,7 +120,7 @@ dispositions:
     disposition: pilot
     next: "Open licence; pilot completed; do not integrate until a held-out test adds signal beyond Pb; never combine with stream sediment."
     pilot_status: completed
-    pilot_report: "docs/reviews/2026-11-29-bgs-review/pilots/soil-atlas.md"
+    pilot_report: "docs-internal/reviews/2026-11-29-bgs-review/pilots/soil-atlas.md"
     status: pending_owner
   - id: BGS-G50K
     disposition: licence_required

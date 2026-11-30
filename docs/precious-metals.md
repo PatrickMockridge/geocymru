@@ -9,7 +9,8 @@ Gold and silver are modelled in three separate layers. They are never conflated:
 | **Accounting record** | A cited production total or mine output | Yes, once |
 
 The v1 release failed because it used unclipped district circles as both the
-screening geometry and the accounting unit. See `docs/audit-precious-v1.md` for
+screening geometry and the accounting unit. See
+`docs-internal/audits/audit-precious-v1.md` for
 the measured audit, including the 5,015 km² Central Wales circle, the 1.27
 sum/union overlap ratio and the 522,441 oz reconciliation gap.
 

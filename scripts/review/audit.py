@@ -133,7 +133,11 @@ def manifest(args: argparse.Namespace) -> None:
         "web/package.json",
     ]
     dirty_entries = status.splitlines() if status else []
-    harness_prefixes = ("?? scripts/review/", "?? web/scripts/review-", "?? docs/reviews/")
+    harness_prefixes = (
+        "?? scripts/review/",
+        "?? web/scripts/review-",
+        "?? docs-internal/",
+    )
     dirty_is_harness_only = bool(dirty_entries) and all(
         entry.startswith(harness_prefixes) for entry in dirty_entries
     )
@@ -162,8 +166,8 @@ def manifest(args: argparse.Namespace) -> None:
         "excluded_from_reviewer_snapshots": [
             "CHANGELOG.md",
             "docs/ui-audit.md",
-            "docs/audit-precious-v1.md",
-            "docs/reviews/**",
+            "docs-internal/audits/audit-precious-v1.md",
+            "docs-internal/reviews/**",
             ".claude/plans/**",
         ],
     }

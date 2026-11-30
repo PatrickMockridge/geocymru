@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 
 ### Added
 
+- Published GeoCymru documentation: a task-oriented user guide, the data and
+  methodology notes, and a technical reference, built with mdBook and served at
+  `/geocymru/docs/`. The map topbar now links to it in a new tab, and the
+  documentation source is link-checked in `tests/test_docs.py`.
+- Internal review and audit working papers moved to `docs-internal/` so they
+  stay tracked but are not rendered or copied into the published book.
 - Guided tours: cited, Wikipedia-style guide articles in a split reading pane,
   with typed inline links that apply complete canonical map states and select
   records. First guides: *Welsh Gold* and *Silver in the Rheidol Valley and
@@ -66,7 +72,8 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 - Gold/silver screening gains a record-derived `structure` brownfield criterion
   and extends silver support to `max(quarry_exposure, structure_support)`; the
   geology-only headline and tract table are unchanged.
-- Independent review artefacts under `docs/reviews/2026-11-29-independent-review/`
+- Independent review artefacts under
+  `docs-internal/reviews/2026-11-29-independent-review/`
   with a verified findings set, owner sign-off queue and improvement plan.
 - Evidence-class contract for commodities (`commodities_stated`,
   `commodities_observed`, `commodities_inferred`, `commodities_all` and

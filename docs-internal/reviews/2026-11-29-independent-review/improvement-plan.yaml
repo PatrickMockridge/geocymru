@@ -273,7 +273,7 @@ work_packages:
   - config/sources.yaml
   - docs/rendering-standard.md
   - docs/history.md
-  - docs/reviews/2026-11-29-independent-review/claims-register.md
+  - docs-internal/reviews/2026-11-29-independent-review/claims-register.md
   changes:
   - Rewrite claims with verified denominators.
   - Generate counts in publish where practical.

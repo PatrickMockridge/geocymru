@@ -58,8 +58,8 @@ work_packages:
     depends_on: [BGS-WP-01]
     owner_decision_required: true
     files:
-      - docs/reviews/2026-11-29-bgs-review/licence/confirmation-request.md
-      - docs/reviews/2026-11-29-bgs-review/licence/responses.yaml
+      - docs-internal/reviews/2026-11-29-bgs-review/licence/confirmation-request.md
+      - docs-internal/reviews/2026-11-29-bgs-review/licence/responses.yaml
     method: >
       Send one request to BGS digital data/IPR asking which statement controls
       for each product; explicitly separate WMS display, point query, bulk
@@ -76,7 +76,7 @@ work_packages:
     title: "Soil geochemical atlas pilot"
     phase: 1
     status: pilot_completed
-    pilot_report: "docs/reviews/2026-11-29-bgs-review/pilots/soil-atlas.md"
+    pilot_report: "docs-internal/reviews/2026-11-29-bgs-review/pilots/soil-atlas.md"
     datasets: [BGS-SOILATLAS]
     depends_on: [BGS-WP-01]
     owner_decision_required: false
@@ -139,8 +139,8 @@ work_packages:
     depends_on: [BGS-WP-01, BGS-WP-02]
     owner_decision_required: true
     files:
-      - docs/reviews/2026-11-29-bgs-review/licence/50k-decision.md
-      - docs/reviews/2026-11-29-bgs-review/licence/responses.yaml
+      - docs-internal/reviews/2026-11-29-bgs-review/licence/50k-decision.md
+      - docs-internal/reviews/2026-11-29-bgs-review/licence/responses.yaml
     method: >
       Cost the vector licence for the Wales land area (approx. 20,783 km2 at
       GBP 0.23/km2, about GBP 4,780 before user/preparation fees, to be
@@ -272,7 +272,7 @@ work_packages:
     depends_on: [BGS-WP-01, BGS-WP-03, BGS-WP-04, BGS-WP-05, BGS-WP-06, BGS-WP-07, BGS-WP-08, BGS-WP-09]
     owner_decision_required: true
     files:
-      - docs/reviews/2026-11-29-bgs-review/signoff.yaml
+      - docs-internal/reviews/2026-11-29-bgs-review/signoff.yaml
       - CHANGELOG.md
     method: >
       Run the full gate set, re-check every S1 and licence verdict, update the

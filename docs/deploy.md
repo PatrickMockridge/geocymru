@@ -3,7 +3,12 @@
 The site is a static build. The source lives on `main`; the built artifact is
 published to the `gh-pages` branch and served by GitHub Pages at:
 
-`https://patrickmockridge.github.io/geocymru/`
+- map: `https://patrickmockridge.github.io/geocymru/`
+- handbook: `https://patrickmockridge.github.io/geocymru/docs/`
+
+The handbook is an mdBook built from `docs/` into `web/public/docs/`. Vite
+copies it into `web/dist/docs/`, so one artifact contains both the map and the
+book.
 
 ## One-time repository creation
 
@@ -20,12 +25,14 @@ scripts/deploy_pages.sh
 The script:
 
 1. Refuses to run if `PatrickMockridge/geocymru` does not exist.
-2. Adds `origin` if needed and pushes `main`.
-3. Builds with `VITE_BASE=/geocymru/` so assets and data resolve under the
-   project path.
-4. Copies `web/dist` into a temporary orphan `gh-pages` branch, adds `.nojekyll`,
-   commits and force-pushes it.
-5. Sets the Pages source to the `gh-pages` branch root.
+2. Refuses to run without mdBook.
+3. Adds `origin` if needed and pushes `main`.
+4. Runs `make site` with `VITE_BASE=/geocymru/`. `make site` cleans and builds
+   the book into `web/public/docs/`, then builds the web client, which copies
+   the book to `web/dist/docs/`.
+5. Copies `web/dist` into a temporary orphan `gh-pages` branch, adds
+   `.nojekyll`, commits and force-pushes it.
+6. Sets the Pages source to the `gh-pages` branch root.
 
 Override `OWNER`, `REPO` or `REMOTE` if the repository lives elsewhere:
 
@@ -33,12 +40,23 @@ Override `OWNER`, `REPO` or `REMOTE` if the repository lives elsewhere:
 OWNER=someone REPO=geocymru scripts/deploy_pages.sh
 ```
 
+## Local development
+
+```bash
+make docs
+cd web
+npm run dev
+```
+
+The map is at `http://localhost:5173/` and the book at
+`http://localhost:5173/docs/`. Vite serves `web/public/docs/` directly, so
+rebuild the book after a docs change (`make docs`) or use `mdbook serve docs`
+in a second terminal for live reload.
+
 ## Manual fallback
 
 ```bash
-cd web
-VITE_BASE=/geocymru/ npm run build
-cd ..
+VITE_BASE=/geocymru/ make site
 git push -u origin main
 
 PAGES=$(mktemp -d)
@@ -55,6 +73,16 @@ git push -f origin gh-pages
 Then in the repository settings, set **Pages → Build and deployment → Source**
 to **Deploy from a branch**, branch `gh-pages`, folder `/ (root)`.
 
+## Generated paths
+
+- `web/public/data/` — the published data contract.
+- `web/public/docs/` — the built handbook.
+- `web/dist/` — the complete Pages artifact.
+- `book/` — legacy mdBook output; ignored and no longer used.
+
+`docs-internal/` is tracked but is outside the mdBook source and is never
+copied into the published artifact.
+
 ## AGPL section 13
 
 The deployed map is built from this public source, and the application shows a
@@ -68,7 +96,7 @@ source link must point to it.
 ## Notes
 
 - `web/public/data/` and `web/dist/` are generated and gitignored. The Pages
-  artifact is self-contained because `web/dist` contains `data/`.
+  artifact is self-contained because `web/dist` contains `data/` and `docs/`.
 - The workflow file that would rebuild data in Actions was removed: the full
   pipeline needs a 3.6 GB LiDAR download and Docker, so deployment is a local
   build of a verified artifact.

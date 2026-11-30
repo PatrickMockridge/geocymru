@@ -1,30 +1,45 @@
 # Summary
 
+[GeoCymru documentation](index.md)
+
+# Using GeoCymru
+
+- [Navigate the map](user/navigate.md)
+- [Layers and the legend](user/layers.md)
+- [Filtering sites](user/filters.md)
+- [Search and records](user/search-and-records.md)
+- [Gold and silver overlays](user/gold-and-silver.md)
+- [Guided tours](user/guided-tours.md)
+- [Sharing and URLs](user/sharing.md)
+- [Downloads and data access](user/downloads.md)
+- [MCP for agents](user/mcp.md)
+- [Accessibility](user/accessibility.md)
+- [Reading the map honestly](user/reading-the-map.md)
+
+# Data and method
+
 - [Methodology](methodology.md)
+- [Sources and licences](sources.md)
+- [Source corpus](corpus.md)
 - [History graph](history.md)
 - [History sources and tiers](history-sources.md)
 - [History vocabulary](history-vocabulary.md)
-- [Guided tours](guides.md)
 - [Mineral tenure and site stewardship](tenure.md)
-- [Source corpus](corpus.md)
 - [Gold and silver prospectivity](precious-metals.md)
 - [Gold and silver analogues](precious-analogues.md)
+
+# Technical reference
+
+- [Architecture and pipeline](technical/architecture.md)
+- [Command-line reference](technical/cli.md)
 - [Map state model](state-model.md)
 - [Map rendering standard](rendering-standard.md)
 - [UI interaction standard](ui-interaction.md)
 - [UI interaction audit](ui-audit.md)
-- [Sources and licences](sources.md)
+- [Guided tour system](guides.md)
+- [Validation, tests and gates](technical/validation.md)
 - [Deployment](deploy.md)
-- [Guide editorial review](reviews/2026-11-29-guide-editorial-review/README.md)
-  - [Scorecard](reviews/2026-11-29-guide-editorial-review/scorecard.csv)
-  - [Evidence gaps](reviews/2026-11-29-guide-editorial-review/evidence-gaps.md)
-  - [Rewrite decisions](reviews/2026-11-29-guide-editorial-review/rewrite-decisions.md)
-  - [Source candidates](reviews/2026-11-29-guide-editorial-review/source-candidates.md)
-- [Independent review](reviews/2026-11-29-independent-review/README.md)
-  - [Track A brief](reviews/2026-11-29-independent-review/briefs/track-a.md)
-  - [Track B brief](reviews/2026-11-29-independent-review/briefs/track-b.md)
-  - [Track C brief](reviews/2026-11-29-independent-review/briefs/track-c.md)
-  - [Claims register](reviews/2026-11-29-independent-review/claims-register.md)
-  - [Scripted tasks](reviews/2026-11-29-independent-review/tasks.md)
-  - [Synthesis](reviews/2026-11-29-independent-review/synthesis.md)
-  - [Improvement plan](reviews/2026-11-29-independent-review/improvement-plan.md)
+
+# Licence
+
+- [Licensing](licence.md)

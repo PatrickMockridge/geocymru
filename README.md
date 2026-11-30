@@ -4,11 +4,14 @@
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/licence-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](pyproject.toml)
 [![Live map](https://img.shields.io/badge/live-map-brightgreen.svg)](https://patrickmockridge.github.io/geocymru/)
+[![Documentation](https://img.shields.io/badge/docs-GeoCymru%20handbook-blue.svg)](https://patrickmockridge.github.io/geocymru/docs/)
 [![Data licences](https://img.shields.io/badge/data-licences-orange.svg)](DATA_LICENSE.md)
 
 One interactive map and open dataset for the geology and mining history of Wales.
 
-Source: https://github.com/PatrickMockridge/geocymru
+- Map: https://patrickmockridge.github.io/geocymru/
+- Handbook: https://patrickmockridge.github.io/geocymru/docs/
+- Source: https://github.com/PatrickMockridge/geocymru
 
 GeoCymru consolidates sources that are otherwise split across the British
 Geological Survey, DataMapWales, Natural Resources Wales, Wikidata, Wikipedia
@@ -125,9 +128,11 @@ uv run geocymru validate
 make check
 ```
 
-Then `cd web && npm install && npm run dev`.
+Then `make docs && cd web && npm install && npm run dev`. The map is at
+`http://localhost:5173/` and the handbook at `http://localhost:5173/docs/`.
 
-`make data` runs the whole chain, including tiles and validation.
+`make data` runs the whole chain, including tiles and validation. `make site`
+builds the handbook and the web client together.
 
 ## MCP server
 
@@ -234,11 +239,13 @@ Scene × Map               ->  IO
 - `src/geocymru/publish` — static contract, datapackage, SQLite, llms.txt
 - `src/geocymru/mcp` — MCP server
 - `web/` — Vite + React + MapLibre map
-- `docs/` — methodology, sources and the rendering standard (`mdbook build`)
+- `docs/` — the published mdBook: user guide, data notes and technical reference
+- `docs-internal/` — internal review and audit working papers, not published
 
 ## Deployment
 
-The public site is `https://patrickmockridge.github.io/geocymru/`. Create the
+The public site is `https://patrickmockridge.github.io/geocymru/` and the
+handbook is at `https://patrickmockridge.github.io/geocymru/docs/`. Create the
 empty public repository once, then run `scripts/deploy_pages.sh`. See
 `docs/deploy.md`.
 

@@ -67,7 +67,7 @@ complete railway history.
 |---|---|
 | Disused Coal Tips in Wales | Publisher restricts to personal viewing; no research or commercial use. Link out to GOV.WALES. |
 | Mindat | Terms forbid bulk extraction or copying into another product. Link out per site. |
-| BGS Geology 1:50k | Vector product is premium. The WMS view is free but is not approved for display or inference; see `docs/reviews/2026-11-29-bgs-review/`. |
+| BGS Geology 1:50k | Vector product is premium. The WMS view is free but is not approved for display or inference; see `docs-internal/reviews/2026-11-29-bgs-review/`. |
 | BGS BritPits | Premium; the open index is WMS-only and does not expose attributes. |
 | BGS Mineral Resources 1:50k | Premium, about £0.14/km². |
 | Coal Authority vector mine entries | Vector data is priced; only raster WMS is free. |

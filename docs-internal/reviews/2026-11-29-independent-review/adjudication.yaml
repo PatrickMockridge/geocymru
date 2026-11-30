@@ -7,9 +7,9 @@
 run:
   review_sha: "74f07d5bbab3ec1ac2f1c993249f6f45ddaac2e6"
   run_id: "2026-11-29"
-  verification_command: "uv run python scripts/review/verify.py docs/reviews/2026-11-29-independent-review/findings/track-*.jsonl"
+  verification_command: "uv run python scripts/review/verify.py docs-internal/reviews/2026-11-29-independent-review/findings/track-*.jsonl"
   verification_result: "51 findings, 12 schema/evidence-path failures (0 unsupported claims after re-check)"
-  merged_verification_command: "uv run python scripts/review/verify.py docs/reviews/2026-11-29-independent-review/findings/merged.jsonl"
+  merged_verification_command: "uv run python scripts/review/verify.py docs-internal/reviews/2026-11-29-independent-review/findings/merged.jsonl"
   merged_verification_result: "35 findings, 0 failures"
   evidence_root: "reports/review/2026-11-29/reviewer-evidence/"
 
@@ -219,19 +219,19 @@ reverified:
 # Prior-audit cross-check. Closed items are not reopened unless current code contradicts.
 prior_audit_crosscheck:
   - finding: REV-M-007
-    prior: "docs/audit-precious-v1.md P1 'documented method is not implemented'"
+    prior: "docs-internal/audits/audit-precious-v1.md P1 'documented method is not implemented'"
     status: "regression: true. Current accounting.py still does not read the published size/sparsity/Crown/prior assumptions."
   - finding: REV-M-008
-    prior: "docs/audit-precious-v1.md P1 'Halkyn-Minera 8.18 Moz Ag P50 has zero recorded support but confidence 0.6 above prior-only'"
+    prior: "docs-internal/audits/audit-precious-v1.md P1 'Halkyn-Minera 8.18 Moz Ag P50 has zero recorded support but confidence 0.6 above prior-only'"
     status: "regression: true. NE Wales still shows a zero-anchor grade-based P50 without a prior-only badge."
   - finding: REV-M-012 and REV-M-021
-    prior: "docs/audit-precious-v1.md 'What must change: retire precious_provinces and precious_fairways'"
+    prior: "docs-internal/audits/audit-precious-v1.md 'What must change: retire precious_provinces and precious_fairways'"
     status: "regression: true. The province/fairway/cluster/indicator artefacts are still advertised and still have no reachable builder."
   - finding: REV-M-011
     prior: "docs/ui-audit.md 'No legend for ... colours | Fixed: registry-generated legend'"
     status: "previously_audited: true, regression: false. The base legend exists; the narrower class/commodity-swatch gap was not the closed item."
   - finding: REV-M-009 and REV-M-010
-    prior: "docs/audit-precious-v1.md criticised fabricated precision but did not address interval labels or confidence semantics"
+    prior: "docs-internal/audits/audit-precious-v1.md criticised fabricated precision but did not address interval labels or confidence semantics"
     status: "new display findings; previously_audited: false."
   - finding: REV-M-034
     prior: "docs/ui-audit.md fixed search blur/roles/Escape"

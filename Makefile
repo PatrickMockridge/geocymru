@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2025-2026 Patrick Mockridge
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-.PHONY: sync lint typecheck test check data web web-check web-e2e check-all clean corpus-fetch tenure-refresh docs package ci
+.PHONY: sync lint typecheck test check data web web-check web-e2e check-all clean corpus-fetch tenure-refresh docs site package ci
 
 sync:
 	uv sync --all-groups
@@ -60,7 +60,9 @@ tenure-refresh:
 check-all: check web-check web-e2e web
 
 docs:
-	mdbook build
+	mdbook clean && mdbook build
+
+site: docs web
 
 package:
 	uv build
@@ -71,4 +73,4 @@ package:
 ci: lint typecheck test web-check docs package
 
 clean:
-	rm -rf data reports .cache web/dist dist book
+	rm -rf data reports .cache web/dist web/public/docs dist book

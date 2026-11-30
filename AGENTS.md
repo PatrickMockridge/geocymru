@@ -10,6 +10,10 @@
 - Web gate: `make web-check` runs TypeScript, Vitest and `web/scripts/ui-gate.mjs`.
 - E2E: `make web-e2e` builds and drives headless Chromium; it needs data and
   Chromium.
+- Docs: `make docs` cleans and builds the handbook into `web/public/docs/`;
+  `make site` builds docs and the web client together.
+- Docs gate: `tests/test_docs.py` checks SUMMARY, orphan chapters, the
+  `docs-internal/` separation and relative chapter links.
 - Data chain: `ingest -> normalize -> geology -> designations -> nmrw -> resolve
   -> lidar -> terrain -> infer -> precious -> history -> tenure -> corpus-index
   -> build -> tiles -> publish -> validate`.
@@ -24,10 +28,17 @@
 - Read `docs/state-model.md` for filter state and `docs/ui-interaction.md` for
   actions and effects. The rendering standard binds them; it does not replace
   them.
+- Read `docs/index.md` and `docs/SUMMARY.md` before adding or moving
+  documentation.
 
 ## Rules
 
-- Never hand-edit `web/public/data/` or `data/`. Regenerate through the CLI.
+- Never hand-edit `web/public/data/`, `web/public/docs/` or `data/`. Regenerate
+  through the CLI or `make docs`.
+- `docs/` is the published mdBook source; internal review and audit papers live
+  in `docs-internal/` and must never be added to `docs/SUMMARY.md`.
+- Do not hard-code data counts or full tool/download tables in user docs; link
+  to the live data, `datapackage.json`, `licences.json` or `llms.txt`.
 - Never add a source that is not in `config/sources.yaml` with a licence lane.
 - Never merge OSM records into the open `sites` table. ODbL contamination is a
   release blocker.

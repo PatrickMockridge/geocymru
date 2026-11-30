@@ -4,7 +4,7 @@
 # a source. Every entry needs two dated evidence items and a disposition.
 #
 # Flags describe what the licence permits, not what the project has approved.
-# Project approval lives in docs/reviews/2026-11-29-bgs-review/signoff.yaml.
+# Project approval lives in docs-internal/reviews/2026-11-29-bgs-review/signoff.yaml.
 #
 # Precedence rule (recorded 2026-11-29): a specific BGS product/WMS page
 # controls over the generic data.gov.uk "Licence Not set" record only when the

@@ -179,6 +179,24 @@ try {
   await waitForSelector('.theme-group');
   await waitForSelector('body[data-map-ready="true"]');
 
+  const docsLink = await evaluate(`(() => {
+    const link = document.querySelector('a.docs-link');
+    if (!link) return null;
+    return {
+      href: link.getAttribute('href'),
+      target: link.getAttribute('target'),
+      rel: link.getAttribute('rel'),
+    };
+  })()`);
+  if (
+    !docsLink ||
+    !docsLink.href.endsWith('/docs/') ||
+    docsLink.target !== '_blank' ||
+    !String(docsLink.rel).includes('noreferrer')
+  ) {
+    throw new Error(`docs topbar link contract broken: ${JSON.stringify(docsLink)}`);
+  }
+
   const layout = await evaluate(`(() => {
     const summaries = [...document.querySelectorAll('.sidebar-section > summary')];
     const heading = summaries.find((item) => item.textContent?.includes('Layers'));
@@ -1000,6 +1018,12 @@ try {
   });
   await send('Page.navigate', { url: `${URL}?guide=welsh-gold&e2e=1` });
   await waitForSelector('.guide-panel h1');
+  const actionsOverflow = await evaluate(
+    `document.querySelector('.topbar-actions').getBoundingClientRect().right > innerWidth + 1`,
+  );
+  if (actionsOverflow) {
+    throw new Error('topbar actions overflow at 390px');
+  }
   const bottomSheet = await evaluate(
     `getComputedStyle(document.querySelector('.guide-panel')).position`,
   );

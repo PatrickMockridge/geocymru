@@ -18,6 +18,12 @@ OWNER=${OWNER:-PatrickMockridge}
 REPO=${REPO:-geocymru}
 REMOTE=${REMOTE:-git@github.com:$OWNER/$REPO.git}
 
+if ! command -v mdbook >/dev/null 2>&1; then
+  echo "mdbook is required to build the documentation book." >&2
+  echo "Install mdBook 0.5.4, then rerun." >&2
+  exit 1
+fi
+
 if ! gh repo view "$OWNER/$REPO" >/dev/null 2>&1; then
   echo "Repository $OWNER/$REPO does not exist." >&2
   echo "Create it as an empty public repo at https://github.com/new, then rerun." >&2
@@ -35,12 +41,11 @@ fi
 git -C "$ROOT" config --local credential.helper '!gh auth git-credential'
 git -C "$ROOT" push -u origin main
 
-cd "$ROOT/web"
-VITE_BASE="/$REPO/" npm run build
+VITE_BASE="/$REPO/" make -C "$ROOT" site
 
 PAGES=$(mktemp -d)
 trap 'rm -rf "$PAGES"' EXIT
-cp -a dist/. "$PAGES"/
+cp -a "$ROOT/web/dist/." "$PAGES"/
 touch "$PAGES/.nojekyll"
 cd "$PAGES"
 git init -q -b gh-pages
@@ -59,5 +64,7 @@ if ! gh api -X POST "repos/$OWNER/$REPO/pages" \
     -f 'source[branch]=gh-pages' -f 'source[path]=/' >/dev/null
 fi
 
-echo "Deployed: https://$(printf '%s' "$OWNER" | tr '[:upper:]' '[:lower:]').github.io/$REPO/"
+BASE_URL="https://$(printf '%s' "$OWNER" | tr '[:upper:]' '[:lower:]').github.io/$REPO"
+echo "Deployed: $BASE_URL/"
+echo "Docs:     $BASE_URL/docs/"
 echo "Pages source: gh-pages branch, root."

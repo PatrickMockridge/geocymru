@@ -17,6 +17,8 @@ Read these before changing the relevant area:
   [docs/ui-interaction.md](docs/ui-interaction.md).
 - Data, sources and licences: [docs/methodology.md](docs/methodology.md),
   [DATA_LICENSE.md](DATA_LICENSE.md), [config/sources.yaml](config/sources.yaml).
+- Documentation: [docs/index.md](docs/index.md) and
+  [docs/SUMMARY.md](docs/SUMMARY.md).
 - Agent contributors: [AGENTS.md](AGENTS.md).
 
 ## Development setup
@@ -38,7 +40,8 @@ cd web && npm ci && cd ..
 | `make web-check` | `tsc -b`, Vitest, `web/scripts/ui-gate.mjs` | no |
 | `make web-e2e` | production build + headless Chromium | yes |
 | `make web` | production Vite build | no |
-| `make docs` | `mdbook build` | no |
+| `make docs` | `mdbook clean && mdbook build` into `web/public/docs/` | no |
+| `make site` | docs plus the production Vite build | no |
 | `make package` | `uv build` (sdist + wheel) | no |
 | `make ci` | lint, typecheck, test, web-check, docs, package | no |
 
@@ -50,8 +53,8 @@ see [docs/deploy.md](docs/deploy.md).
 
 ## Generated data
 
-Never hand-edit `data/`, `web/public/data/` or `book/`. Regenerate through the
-CLI:
+Never hand-edit `data/`, `web/public/data/`, `web/public/docs/` or `book/`.
+Regenerate the data through the CLI and the handbook through `make docs`:
 
 ```bash
 uv run geocymru publish
@@ -61,6 +64,23 @@ uv run geocymru validate
 A full `make data` run needs network access, Docker and the LiDAR download. If a
 source refresh changes a count, update `config/expected_counts.yaml`
 deliberately and explain why in the commit message.
+
+## Documentation
+
+The published handbook is an mdBook built from `docs/` and served at
+`/geocymru/docs/`. `docs/` is the book source: anything placed there can be
+rendered or copied into the published site.
+
+- Task-oriented user chapters live in `docs/user/`; add them to
+  `docs/SUMMARY.md` in the same change.
+- Deep technical and methodology pages stay at the top level of `docs/` and
+  `docs/technical/`. User chapters link to them instead of duplicating them.
+- Internal review and audit working papers live in `docs-internal/`. Never move
+  them under `docs/` and never add them to `SUMMARY.md`.
+- Do not hard-code site counts, date-sensitive totals, full tool lists or
+  download tables in user pages. Link to the live map, `datapackage.json`,
+  `licences.json`, `llms.txt` or the server instead.
+- Run `make docs` and `uv run pytest tests/test_docs.py` when docs change.
 
 ## Data and licence rules
 

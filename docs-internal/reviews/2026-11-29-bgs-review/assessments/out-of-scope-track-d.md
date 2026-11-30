@@ -65,7 +65,7 @@
 
 ## Independence
 
-The review did not read `CHANGELOG.md`, `docs/reviews/2026-11-29-independent-review/`,
+The review did not read `CHANGELOG.md`, `docs-internal/reviews/2026-11-29-independent-review/`,
 any other track's output, or the author's plans. It read only the frozen brief,
 tasks, schema, claims register, answer key, `pack/reference/`, `audits/`, the
 source code, and the published data.

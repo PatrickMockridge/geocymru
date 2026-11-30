@@ -447,31 +447,31 @@
  "findings_files": [
   {
    "bytes": 75437,
-   "path": "docs/reviews/2026-11-29-independent-review/findings/merged.jsonl",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/findings/merged.jsonl",
    "sha256": "21acc7850dc0c58b3f69f7990a62a15007e065c613393cb7a1c304ec4e9b6c40"
   },
   {
    "bytes": 593,
-   "path": "docs/reviews/2026-11-29-independent-review/findings/rejected.jsonl",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/findings/rejected.jsonl",
    "sha256": "391bfa17e4fa1cbcaafc17d391fbea194ffd13ba6a22080b2c2d792044faee17"
   },
   {
    "bytes": 35368,
-   "path": "docs/reviews/2026-11-29-independent-review/findings/track-a.jsonl",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/findings/track-a.jsonl",
    "sha256": "5f9698ca490d9b1b4fb516d651070ada0b068eb46a158b985b1726aa89436e01"
   },
   {
    "bytes": 32953,
-   "path": "docs/reviews/2026-11-29-independent-review/findings/track-b.jsonl",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/findings/track-b.jsonl",
    "sha256": "26f90211082069465288ed38de590843a4cf04ccc9da8bc40e4f6a4f6c85146f"
   },
   {
    "bytes": 31415,
-   "path": "docs/reviews/2026-11-29-independent-review/findings/track-c.jsonl",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/findings/track-c.jsonl",
    "sha256": "68c60b174fae50556b6e84994a219e6505d6bcdd1f9cf284b8af1ce50b2c89af"
   }
  ],
- "note": "Evidence under reports/review/2026-11-29/ is generated and gitignored. Finding files and this index are authored artefacts under docs/reviews/. verification.json is the merged-findings run; verification_tracks.json is the original 51-finding run (12 evidence-path/type failures, 0 unsupported claims).",
+ "note": "Evidence under reports/review/2026-11-29/ is generated and gitignored. Finding files and this index are authored artefacts under docs-internal/reviews/. verification.json is the merged-findings run; verification_tracks.json is the original 51-finding run (12 evidence-path/type failures, 0 unsupported claims).",
  "review_sha": "74f07d5bbab3ec1ac2f1c993249f6f45ddaac2e6",
  "reviewer_evidence": [
   {
@@ -1399,127 +1399,127 @@
  "tracked_artefacts": [
   {
    "bytes": 3707,
-   "path": "docs/reviews/2026-11-29-independent-review/README.md",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/README.md",
    "sha256": "6f7110e03eed36d76a3d79dff8053fd9fe2aa502b16b277c08ba9b7dc63366b1"
   },
   {
    "bytes": 17817,
-   "path": "docs/reviews/2026-11-29-independent-review/adjudication.yaml",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/adjudication.yaml",
    "sha256": "3760ade8d30c30e7ce58427b69c722837782700c17dfb29e8b0154bc9b6873d6"
   },
   {
    "bytes": 4541,
-   "path": "docs/reviews/2026-11-29-independent-review/briefs/track-a.md",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/briefs/track-a.md",
    "sha256": "6f3891c0ec33dd4378b91de18c3e93752b1d3b3ce29554b099bcb5a0ebc6d270"
   },
   {
    "bytes": 4045,
-   "path": "docs/reviews/2026-11-29-independent-review/briefs/track-b.md",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/briefs/track-b.md",
    "sha256": "8a041dc7a7162e24be27a7d9908cc1eb0f24075fffdd1b8f541cf3f09e0fe04a"
   },
   {
    "bytes": 3448,
-   "path": "docs/reviews/2026-11-29-independent-review/briefs/track-c.md",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/briefs/track-c.md",
    "sha256": "3ad039c4622398fe7eeb235be96abfe2a8e2231b8474c26965a22d28a17675cf"
   },
   {
    "bytes": 5035,
-   "path": "docs/reviews/2026-11-29-independent-review/claims-register.md",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/claims-register.md",
    "sha256": "5ccd5437ae99822c3885ce6c76f67531495971a82fdaa26450eedb398fb4758d"
   },
   {
    "bytes": 75437,
-   "path": "docs/reviews/2026-11-29-independent-review/findings/merged.jsonl",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/findings/merged.jsonl",
    "sha256": "21acc7850dc0c58b3f69f7990a62a15007e065c613393cb7a1c304ec4e9b6c40"
   },
   {
    "bytes": 593,
-   "path": "docs/reviews/2026-11-29-independent-review/findings/rejected.jsonl",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/findings/rejected.jsonl",
    "sha256": "391bfa17e4fa1cbcaafc17d391fbea194ffd13ba6a22080b2c2d792044faee17"
   },
   {
    "bytes": 35368,
-   "path": "docs/reviews/2026-11-29-independent-review/findings/track-a.jsonl",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/findings/track-a.jsonl",
    "sha256": "5f9698ca490d9b1b4fb516d651070ada0b068eb46a158b985b1726aa89436e01"
   },
   {
    "bytes": 32953,
-   "path": "docs/reviews/2026-11-29-independent-review/findings/track-b.jsonl",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/findings/track-b.jsonl",
    "sha256": "26f90211082069465288ed38de590843a4cf04ccc9da8bc40e4f6a4f6c85146f"
   },
   {
    "bytes": 31415,
-   "path": "docs/reviews/2026-11-29-independent-review/findings/track-c.jsonl",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/findings/track-c.jsonl",
    "sha256": "68c60b174fae50556b6e84994a219e6505d6bcdd1f9cf284b8af1ce50b2c89af"
   },
   {
    "bytes": 2363,
-   "path": "docs/reviews/2026-11-29-independent-review/findings.schema.json",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/findings.schema.json",
    "sha256": "2cf6322623fa4add8d9ea51583cde5fab229830b534222acc8f770956d6bdba8"
   },
   {
    "bytes": 36977,
-   "path": "docs/reviews/2026-11-29-independent-review/improvement-plan.md",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/improvement-plan.md",
    "sha256": "69dadb920a54c329efd7a4208476051552ec86c564e6d82b6c742f3c29c83644"
   },
   {
    "bytes": 35029,
-   "path": "docs/reviews/2026-11-29-independent-review/improvement-plan.yaml",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/improvement-plan.yaml",
    "sha256": "12fe07748c7f3b3948ad035134f919984c578fad5192e3acaab3f57bffb93807"
   },
   {
    "bytes": 16726,
-   "path": "docs/reviews/2026-11-29-independent-review/opportunities/track-a.yaml",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/opportunities/track-a.yaml",
    "sha256": "9152c80a63b986f22b4a8971629ab79983b870dc27d12d3918792f6cc3739bb1"
   },
   {
    "bytes": 8422,
-   "path": "docs/reviews/2026-11-29-independent-review/opportunities/track-b.yaml",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/opportunities/track-b.yaml",
    "sha256": "0b06d385e9bcd45f15dc4c6d4e1e56ba7376bd721f3ae8540dc3477b28f678e4"
   },
   {
    "bytes": 3445,
-   "path": "docs/reviews/2026-11-29-independent-review/signoff.yaml",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/signoff.yaml",
    "sha256": "1c64a27e5f40a7b1cd39221f47c55c50e38f19b08a88b3153d12fb2fca8a1c99"
   },
   {
    "bytes": 6493,
-   "path": "docs/reviews/2026-11-29-independent-review/synthesis.md",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/synthesis.md",
    "sha256": "9c64680751c06f5ae55b1ae3e29e059377b7961717f1a74d778a56e2d5755e47"
   },
   {
    "bytes": 14404,
-   "path": "docs/reviews/2026-11-29-independent-review/tasks/answer-key.yaml",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/tasks/answer-key.yaml",
    "sha256": "ae3150f97309718514102490befcafbbf37a3f14c3f5d2f4c5f7f90e257538eb"
   },
   {
    "bytes": 9363,
-   "path": "docs/reviews/2026-11-29-independent-review/tasks/results-track-a.yaml",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/tasks/results-track-a.yaml",
    "sha256": "25acbe9a7fe91dd46d6eea4c0a470495cb586da1d241daa4afaef5a928ec7f91"
   },
   {
    "bytes": 11158,
-   "path": "docs/reviews/2026-11-29-independent-review/tasks/results-track-b.yaml",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/tasks/results-track-b.yaml",
    "sha256": "a8b3810053a831ccccd4cef7b302faffe55463acfe5c3bdfe2248467fe436d2b"
   },
   {
    "bytes": 17621,
-   "path": "docs/reviews/2026-11-29-independent-review/tasks/results-track-c.yaml",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/tasks/results-track-c.yaml",
    "sha256": "5ed6b107f361441546c2d86f35330c785061bcefe974118b0363e3f3ae008c1d"
   },
   {
    "bytes": 5076,
-   "path": "docs/reviews/2026-11-29-independent-review/tasks/summary.md",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/tasks/summary.md",
    "sha256": "9e73222f9f827177d8344cfe7857a8b966b3d27a03b72cea1f83332b08c57a64"
   },
   {
    "bytes": 4664,
-   "path": "docs/reviews/2026-11-29-independent-review/tasks.md",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/tasks.md",
    "sha256": "205e9693aeff2125412c4a063d10624661eec5c6475e34e157351d47de0a732a"
   },
   {
    "bytes": 8370,
-   "path": "docs/reviews/2026-11-29-independent-review/uniqueness/track-c.yaml",
+   "path": "docs-internal/reviews/2026-11-29-independent-review/uniqueness/track-c.yaml",
    "sha256": "2e46721821524f29942de6004fcf3e7a76dff7b5ecbe4bed42344ff533341865"
   }
  ]

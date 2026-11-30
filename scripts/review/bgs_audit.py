@@ -842,7 +842,7 @@ def manifest(args: argparse.Namespace) -> None:
                 (
                     "scripts/review/",
                     "tests/test_review_bgs.py",
-                    "docs/reviews/2026-11-29-bgs-review/",
+                    "docs-internal/reviews/2026-11-29-bgs-review/",
                 )
             )
             for line in status.splitlines()

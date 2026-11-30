@@ -14,7 +14,7 @@ severity_after_merge:
 verification:
   merged_findings: 23
   failures: 0
-  command: "uv run python scripts/review/verify_datasets.py docs/reviews/2026-11-29-bgs-review/findings/merged.jsonl"
+  command: "uv run python scripts/review/verify_datasets.py docs-internal/reviews/2026-11-29-bgs-review/findings/merged.jsonl"
 
 merge_map:
   REV-M-001: [REV-D-002, REV-E-001, REV-F-002, REV-E-019, REV-F-016]

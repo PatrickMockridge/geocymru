@@ -108,10 +108,18 @@ a:hover {
   font-size: 12px;
   cursor: pointer;
   border-bottom: 1px solid var(--line);
+  white-space: nowrap;
 }
 
 .ghost-button:hover {
   border-color: var(--accent);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .sidebar-shell {
@@ -1570,6 +1578,12 @@ section h2 {
     width: auto;
     max-height: calc(100vh - 76px);
     max-height: calc(100dvh - 76px);
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar-actions .agent-notes {
+    display: none;
   }
 }
 

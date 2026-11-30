@@ -360,10 +360,19 @@ export default function App() {
             selectedGuide={state.guide?.slug ?? null}
             disabled={!ready}
           />
+          <a
+            className="ghost-button docs-link"
+            href={`${BASE}docs/`}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GeoCymru documentation (opens in a new tab)"
+          >
+            Docs
+          </a>
           <button className="ghost-button mobile-only" onClick={() => setSidebarOpen(true)}>
             Filters
           </button>
-          <a className="ghost-button" href={`${BASE}data/llms.txt`}>
+          <a className="ghost-button agent-notes" href={`${BASE}data/llms.txt`}>
             Agent data notes
           </a>
         </div>

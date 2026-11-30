@@ -10,8 +10,19 @@
 - [ ] `make web-check` passes for web changes.
 - [ ] `make web-e2e` passes when click, camera or URL behaviour changed.
 - [ ] `make docs` passes when docs changed.
-- [ ] No generated files are included: `data/`, `web/public/data/`, `book/`,
-      `dist/`.
+- [ ] No generated files are included: `data/`, `web/public/data/`,
+      `web/public/docs/`, `book/`, `dist/`.
+
+## Documentation checklist
+
+Required when `docs/` changed.
+
+- [ ] User chapters are in `docs/user/` and listed in `docs/SUMMARY.md`.
+- [ ] No internal review or audit paper was added under `docs/`; those belong
+      in `docs-internal/`.
+- [ ] User pages do not hard-code data counts or copy full tool/download
+      tables.
+- [ ] `uv run pytest tests/test_docs.py` passes.
 
 ## Data and licence impact
 

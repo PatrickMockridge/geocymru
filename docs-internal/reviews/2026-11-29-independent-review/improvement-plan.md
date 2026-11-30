@@ -219,7 +219,7 @@ tests/gates, acceptance criteria, dependencies, effort, sequence and risk.
 - **Evidence:** `README.md:30,43`, `docs/rendering-standard.md:246`,
   `config/sources.yaml:65`, warehouse queries in the findings.
 - **Files:** `README.md`, `config/sources.yaml`, `docs/rendering-standard.md`,
-  `docs/history.md`, `docs/reviews/2026-11-29-independent-review/claims-register.md`.
+  `docs/history.md`, `docs-internal/reviews/2026-11-29-independent-review/claims-register.md`.
 - **Changes:** rewrite the claims with the verified denominators; generate
   counts in publish where practical; update the claims register statuses.
 - **Tests/gates:** a docs check that generated counts match the warehouse (or a

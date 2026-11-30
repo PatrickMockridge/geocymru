@@ -35,7 +35,7 @@ Three reviewer tracks run against one pinned commit and one evidence pack:
 Reviewers are AI agents with independent contexts. They may read the code,
 generated data and documentation in their snapshot, but not another track's
 findings, the author's plan, `CHANGELOG.md` or the two prior adversarial audits
-(`docs/ui-audit.md`, `docs/audit-precious-v1.md`). Synthesis cross-checks those
+(`docs/ui-audit.md`, `docs-internal/audits/audit-precious-v1.md`). Synthesis cross-checks those
 audits afterwards.
 
 Every finding must cite evidence. The synthesis pass re-verifies S1/S2 findings

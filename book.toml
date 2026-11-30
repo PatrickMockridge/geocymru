@@ -1,8 +1,18 @@
 [book]
-title = "GeoCymru — data notes"
+title = "GeoCymru documentation"
 authors = ["Patrick Mockridge"]
+description = "User guide, data notes and technical reference for GeoCymru"
 language = "en"
 src = "docs"
 
 [build]
-build-dir = "book"
+build-dir = "web/public/docs"
+
+[output.html]
+site-url = "/geocymru/docs/"
+default-theme = "light"
+git-repository-url = "https://github.com/PatrickMockridge/geocymru"
+edit-url-template = "https://github.com/PatrickMockridge/geocymru/edit/main/{path}"
+
+[output.html.search]
+enable = true
