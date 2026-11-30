@@ -24,6 +24,12 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
   *Victorian Wales* and *Twentieth-Century Wales*. Four new cited history themes
   (`neolithic-wales`, `iron-age-wales`, `post-roman-wales`, `medieval-wales`)
   anchor the earliest periods; the catalogue now lists the chronology first.
+- Welsh railway overlay: current/heritage and historic closed lines from
+  OpenStreetMap, with narrow gauge emphasised, click popovers for gauge, status
+  and dates, and a gauge legend. Published as a separate ODbL collection under
+  `data/osm/` and `web/public/data/osm/` with `osm/NOTICE.txt`; never merged
+  into the site register. The Victorian, Welsh Slate, Early Industrial, Welsh
+  Coal and Welsh Valleys guides use the new layers.
 - Full editorial rewrite of all sixteen guided tours as argued, causal stories,
   with a new `!>` "GeoCymru inference" block that separates cited fact, model
   output and interpretation. The rewrite adds the

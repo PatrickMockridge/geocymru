@@ -2012,6 +2012,22 @@ def publish() -> dict[str, int]:
             layer["available"] = False
     _write_json(WEB_DATA_DIR / "layers.json", {"layers": layers})
 
+    if any(layer.get("licence") == "ODbL-1.0" for layer in layers):
+        notice = (
+            "OpenStreetMap data\n"
+            "© OpenStreetMap contributors, ODbL 1.0\n"
+            "https://www.openstreetmap.org/copyright\n"
+            "https://opendatacommons.org/licenses/odbl/1-0/\n\n"
+            "These derived PMTiles are a separate ODbL collection. They are "
+            "not part of the GeoCymru site register. They record OpenStreetMap "
+            "coverage, not a complete network or a complete historical "
+            "reconstruction.\n"
+        )
+        for root in (WEB_DATA_DIR, DATA_DIR):
+            destination = root / "osm" / "NOTICE.txt"
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_text(notice, encoding="utf-8")
+
     files = [
         "sites.geojson",
         "sites.csv",
@@ -2022,6 +2038,8 @@ def publish() -> dict[str, int]:
         "layers.json",
         "sqlite/geocymru.sqlite",
     ]
+    if (WEB_DATA_DIR / "osm" / "NOTICE.txt").exists():
+        files.append("osm/NOTICE.txt")
     for name in (
         "geology_bedrock.geojson",
         "geology_superficial.geojson",

@@ -31,7 +31,7 @@ states:
     filters:
       commodities: [COAL, FE]
       districts: [south_wales_coalfield, south_wales_limestone]
-    layers: [sites, bedrock, faults, hillshade, districts]
+    layers: [sites, bedrock, faults, hillshade, districts, railways_historic]
   valleys-recorded:
     label: Recorded coal and iron sites in the valleys
     view: {z: 9.0, lat: 51.72, lon: -3.45}
@@ -52,7 +52,7 @@ states:
     filters:
       commodities: [COAL]
       districts: [south_wales_coalfield, south_wales_limestone]
-    layers: [sites, bedrock, superficial, faults, hillshade, contours, districts]
+    layers: [sites, bedrock, superficial, faults, hillshade, contours, districts, railways_historic]
     terrain3d: true
   merthyr:
     label: Merthyr Tydfil and the ironworks
@@ -199,7 +199,10 @@ sections:
       different trades. Strahan's memoir describes the succession; the
       coal-industry synthesis supplies the trade context.
 
-      Open the [coalfield geology state](state:coalfield-geology) or the
+      The historic railway layer follows those valley corridors to the ports,
+      which is why the coalfield reads as a set of parallel routes rather than a
+      single mining district. Open the [coalfield geology
+      state](state:coalfield-geology) or the
       [Welsh Coal coalfield section](guide:welsh-coal?section=coalfield). The
       1:625,000 bedrock layer is regional context, not a seam-level survey.
   - id: merthyr

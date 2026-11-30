@@ -92,7 +92,9 @@ Each source is assigned a lane in `config/sources.yaml`:
 
 - `open` — may be published, with attribution.
 - `open_sharealike` — may be published only in a separate collection. OSM is
-  never merged into the register.
+  never merged into the register. The railway line overlay is clipped to Wales,
+  written to `railways.parquet`, and published only as `data/osm/` PMTiles; it
+  never enters resolution or `sites.parquet`.
 - `derived_display` — only our derived display may be published; never raw.
 - `citation` — individual facts with attribution; no bulk extract.
 - `per_item` — rights vary by item; publish only when the item rights register

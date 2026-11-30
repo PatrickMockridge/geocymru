@@ -116,6 +116,46 @@ def test_dataset_registry_rejects_open_verdict_on_citation(monkeypatch, tmp_path
     assert any("open verdict needs an open lane" in error for error in errors)
 
 
+def test_dataset_registry_accepts_open_verdict_on_sharealike(monkeypatch, tmp_path):
+    entry = _dataset(
+        lane="open_sharealike",
+        licence_verdict="open",
+        ingest_allowed=True,
+        publication_allowed=True,
+        derive_allowed=True,
+        cache_allowed=True,
+    )
+    _write_registry(tmp_path, entry)
+    monkeypatch.setattr(checks, "CONFIG_DIR", tmp_path)
+
+    assert checks.check_dataset_registry() == []
+
+
+def test_sharealike_path_rejects_tile_outside_osm(monkeypatch, tmp_path):
+    (tmp_path / "layers.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "layers": [
+                    {
+                        "id": "rail",
+                        "kind": "line",
+                        "pmtiles": "tiles/rail.pmtiles",
+                        "licence": "ODbL-1.0",
+                        "attribution": "© OpenStreetMap contributors",
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(checks, "CONFIG_DIR", tmp_path)
+    monkeypatch.setattr(checks, "WEB_DATA_DIR", tmp_path)
+
+    errors = checks.check_sharealike_paths()
+
+    assert any("must publish under osm/" in error for error in errors)
+
+
 def test_attribution_totality_accepts_current_config():
     assert checks.check_attribution_totality() == []
 

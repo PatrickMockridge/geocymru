@@ -10,6 +10,7 @@ import {
   PIN_LAYER_IDS,
   arbitrate,
   isPinLayer,
+  recordKey,
   type RenderedFeature,
 } from './registry';
 
@@ -96,5 +97,48 @@ describe('feature registry', () => {
 
   it('ignores decorative layers', () => {
     expect(arbitrate([feature('hillshade-raster')], [-3.8, 52.4])).toBeNull();
+  });
+
+  it('maps both railway layers to the railway kind', () => {
+    expect(LAYER_KIND['geo-railways-line']).toBe('railway-line');
+    expect(LAYER_KIND['geo-railways-hit']).toBe('railway-line');
+    expect(LAYER_KIND['geo-railways_historic-line']).toBe('railway-line');
+    expect(LAYER_KIND['geo-railways_historic-hit']).toBe('railway-line');
+  });
+
+  it('prefers a railway line over a district but not a pin', () => {
+    expect(
+      arbitrate([feature('districts-fill'), feature('geo-railways-line')], [-3.8, 52.4])?.kind,
+    ).toBe('railway-line');
+    expect(
+      arbitrate([feature('sites-circles'), feature('geo-railways-line')], [-3.8, 52.4])?.kind,
+    ).toBe('site');
+  });
+
+  it('keys railway records by OSM way id', () => {
+    expect(recordKey('railway-line', { osm_id: 123 })).toBe('railway:123');
+    expect(recordKey('railway-line', {})).toBe('');
+  });
+
+  it('builds a railway info popover with gauge and coverage caveat', () => {
+    const spec = FEATURE_SPECS['railway-line'];
+    if (spec.click !== 'info') throw new Error('railway-line must be informational');
+    const popover = spec.toPopover({
+      kind: 'railway-line',
+      layerId: 'geo-railways-line',
+      lngLat: [-3.94, 52.99],
+      properties: {
+        osm_id: 123,
+        label: 'Ffestiniog Railway',
+        status_label: 'Heritage',
+        gauge_label: '597 mm (narrow gauge)',
+        length_km: 1.2,
+        osm_url: 'https://www.openstreetmap.org/way/123',
+      },
+    });
+    expect(popover.title).toBe('Ffestiniog Railway');
+    expect(popover.rows.map((row) => row.value)).toContain('597 mm (narrow gauge)');
+    expect(popover.rows.map((row) => row.value).join(' ')).toContain('Not a complete');
+    expect(popover.record?.href).toBe('https://www.openstreetmap.org/way/123');
   });
 });

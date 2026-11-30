@@ -19,8 +19,8 @@ set is:
 ```
 LayerId     = {sites, bedrock, superficial, faults, gcr, rigs, districts,
                heritage, hillshade, hypsometric, contours, wfd_rivers,
-               alluvial_gold, mine_structure, gold_targets, silver_targets,
-               quarry_exposure}
+               alluvial_gold, mine_structure, railways, railways_historic,
+               gold_targets, silver_targets, quarry_exposure}
 TypeId      = {mine_underground, workings, quarry, opencast, mineralisation, unknown}
 CommodityId = {AG, AS, AU, BA, CALCITE, CO, COAL, CU, FE, MN, NI, PB, SB, SLATE,
                STONE, ZN}                 # every code present in the published data

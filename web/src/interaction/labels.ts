@@ -42,6 +42,7 @@ export const FEATURE_KIND_LABELS: Record<FeatureKind, string> = {
   bedrock: 'Bedrock unit',
   superficial: 'Superficial deposit',
   fault: 'Mapped fault',
+  'railway-line': 'Railway line',
   'history-stop': 'History stop',
   'alluvial-reach': 'Alluvial gold estimate',
   'mine-trend': 'Interpreted mine trend',

@@ -40,6 +40,10 @@ It ships three things from one pipeline:
   function of interaction state, with effects as values. See
   `docs/rendering-standard.md`, `docs/state-model.md` and
   `docs/ui-interaction.md`.
+- **Railway overlay:** 7,162 current, heritage and closed railway ways clipped
+  to Wales, published as two narrow-gauge-emphasised ODbL layers under
+  `data/osm/`. Derived from OpenStreetMap and never merged into the site
+  register; coverage and dating reflect OSM, not a complete railway history.
 - **10,607 NMRW heritage records screened**, of which **1,717 are joined to
   1,024 sites** (1,767 feature rows) at the 150 m join with an ambiguity guard:
   adits, shafts, levels, spoil, leats, inclines, engine houses and water wheels.
@@ -105,6 +109,7 @@ uv run geocymru ingest --source all
 uv run geocymru normalize
 uv run geocymru geology          # BGS 625k + Wales boundary
 uv run geocymru designations     # GCR + RIGS
+uv run geocymru railways         # OSM current/heritage/closed lines (ODbL)
 uv run geocymru nmrw             # 10k mining heritage features
 uv run geocymru resolve
 uv run geocymru lidar            # 3.6 GB Welsh 1 m DTM

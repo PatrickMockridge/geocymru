@@ -23,6 +23,7 @@ recorded in `config/expected_counts.yaml`.
 | Natural Resources Wales | RIGS | 840 | OGL 3.0 | open |
 | Natural Resources Wales | WFD river waterbody catchments, cycle 3 | 717 | OGL 3.0 | open |
 | Office for National Statistics | Wales country boundary | 1 | OGL 3.0 | open |
+| OpenStreetMap | Railway lines (current, heritage, closed) | 7,162 mapped ways in Wales (2026-11-30) | ODbL 1.0 | open_sharealike |
 | OpenStreetMap | Quarries, shafts, adits | not yet ingested | ODbL 1.0 | open_sharealike |
 | GeoCymru contributors | Curated history narratives, guides and precious-metal synthesis | `config/history/`, `config/guides/`, `config/precious/` | CC BY 4.0 | open |
 | Wikimedia Commons | Allowlisted history images | per-file | per-file (PD/CC0/CC BY/CC BY-SA) | open |
@@ -42,6 +43,23 @@ recorded in `config/expected_counts.yaml`.
   `https://dmwproductionblob.blob.core.windows.net/cogs/lidar/wales_dtm_16bit_cog.tif` (3,601,904,014 bytes)
 - ONS boundary:
   `https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Countries_December_2024_Boundaries_UK_BGC/FeatureServer/0`
+- Overpass API (OSM railway lines): `https://overpass-api.de/api/interpreter`
+
+## OpenStreetMap railway lines
+
+The railway overlay is fetched from Overpass with `out tags geom` in the Wales
+bounding box, then clipped to the ONS Wales boundary. It keeps `railway=*`
+current, heritage and closed ways, excludes `service=yard|siding|spur|crossover|loop`,
+and publishes two derived PMTiles:
+
+- `osm/railways_current.pmtiles` — current and heritage lines;
+- `osm/railways_historic.pmtiles` — disused, abandoned and razed lines.
+
+The two layers are published as a separate ODbL collection under `data/osm/`
+and `web/public/data/osm/`, with `osm/NOTICE.txt`. They are never merged into
+the `sites` register or `site_sources`. Gauge is often absent or multi-valued
+and only a minority of closed ways carry start/end dates; the overlay is not a
+complete railway history.
 
 ## Excluded sources
 

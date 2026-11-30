@@ -75,6 +75,8 @@ const model: UrlStateModel = {
       'wfd_rivers',
       'alluvial_gold',
       'mine_structure',
+      'railways',
+      'railways_historic',
       'gold_targets',
       'silver_targets',
       'quarry_exposure',

@@ -23,6 +23,8 @@ from geocymru.settings import (
 
 FORBIDDEN = ("coal_tips", "mindat", "bgs_premium")
 LAYER_KINDS = {"fill", "line", "vector", "image", "raster", "circle"}
+RAILWAY_STATUSES = {"current", "heritage", "disused", "abandoned", "razed"}
+RAILWAY_GAUGES = {"narrow", "standard", "mixed", "broad", "unknown"}
 DATASET_LANES = {
     "open",
     "open_sharealike",
@@ -1263,6 +1265,103 @@ def check_rivers() -> list[str]:
     return errors[:50]
 
 
+def check_railways() -> list[str]:
+    """The separate ODbL railway layer is present, clean and bounded."""
+    errors: list[str] = []
+    raw_path = NORMALIZED_DIR / "src_osm_railways.parquet"
+    path = NORMALIZED_DIR / "railways.parquet"
+    if not raw_path.exists() or not path.exists():
+        errors.append("railways: normalised tables missing")
+        return errors
+    raw = pl.read_parquet(raw_path)
+    railways = pl.read_parquet(path)
+    if raw.height == 0 or railways.height == 0:
+        errors.append("railways: empty table")
+        return errors
+    if railways["railway_id"].n_unique() != railways.height:
+        errors.append("railways: duplicate railway ids")
+    if railways.filter(~pl.col("layer").is_in(["current", "historic"])).height:
+        errors.append("railways: unknown layer group")
+    if railways.filter(~pl.col("status").is_in(list(RAILWAY_STATUSES))).height:
+        errors.append("railways: unknown status")
+    invalid_layer = railways.filter(
+        (
+            pl.col("status").is_in(["current", "heritage"])
+            & (pl.col("layer") != "current")
+        )
+        | (
+            pl.col("status").is_in(["disused", "abandoned", "razed"])
+            & (pl.col("layer") != "historic")
+        )
+    )
+    if invalid_layer.height:
+        errors.append("railways: status and layer group disagree")
+    if railways.filter(~pl.col("gauge_class").is_in(list(RAILWAY_GAUGES))).height:
+        errors.append("railways: unknown gauge class")
+    if railways.filter(pl.col("length_km") <= 0).height:
+        errors.append("railways: non-positive length")
+    if railways.filter(pl.col("n_parts") < 1).height:
+        errors.append("railways: empty geometry")
+    if railways.filter(pl.col("licence") != "ODbL-1.0").height:
+        errors.append("railways: wrong licence")
+    if railways.filter(pl.col("licence_lane") != "open_sharealike").height:
+        errors.append("railways: wrong licence lane")
+    if railways.filter(pl.col("attribution").str.len_chars() == 0).height:
+        errors.append("railways: missing attribution")
+    if railways.filter(pl.col("service").str.contains("siding|yard|spur|crossover|loop")).height:
+        errors.append("railways: excluded service in clean table")
+    for row in railways.head(200).to_dicts():
+        geometry = wkt.loads(row["geom_wkt"])
+        min_lon, min_lat, max_lon, max_lat = geometry.bounds
+        if not _inside_wales(min_lon, min_lat) or not _inside_wales(max_lon, max_lat):
+            errors.append("railways: geometry outside Wales")
+            break
+    current = railways.filter(pl.col("layer") == "current").height
+    historic = railways.filter(pl.col("layer") == "historic").height
+    narrow = railways.filter(pl.col("gauge_class") == "narrow").height
+    if current < 1200 or historic < 600 or narrow < 200:
+        errors.append(
+            f"railways: coverage floors not met (current {current}, "
+            f"historic {historic}, narrow {narrow})"
+        )
+    site_sources = NORMALIZED_DIR / "site_sources.parquet"
+    if site_sources.exists():
+        sources = pl.read_parquet(site_sources)
+        if "source_id" in sources.columns and sources.filter(
+            pl.col("source_id") == "osm"
+        ).height:
+            errors.append("railways: OSM leaked into site_sources")
+    return errors[:50]
+
+
+def check_sharealike_paths() -> list[str]:
+    """ODbL layers must live in the separate osm/ collection."""
+    errors: list[str] = []
+    try:
+        layers = yaml.safe_load(
+            (CONFIG_DIR / "layers.yaml").read_text(encoding="utf-8")
+        )["layers"]
+    except (OSError, KeyError, TypeError, yaml.YAMLError) as exc:
+        return [f"layers.yaml unreadable for share-alike check: {exc}"]
+    odbl = [layer for layer in layers if layer.get("licence") == "ODbL-1.0"]
+    for layer in odbl:
+        relative = str(layer.get("pmtiles") or "")
+        if not relative.startswith("osm/"):
+            errors.append(
+                f"{layer.get('id')}: ODbL layer must publish under osm/, found {relative!r}"
+            )
+        if not layer.get("attribution"):
+            errors.append(f"{layer.get('id')}: ODbL layer missing attribution")
+    notice = WEB_DATA_DIR / "osm" / "NOTICE.txt"
+    if odbl and not notice.exists():
+        errors.append("railways: osm/NOTICE.txt missing")
+    elif odbl:
+        text = notice.read_text(encoding="utf-8")
+        if "OpenStreetMap" not in text or "ODbL" not in text:
+            errors.append("railways: osm/NOTICE.txt lacks OSM/ODbL attribution")
+    return errors
+
+
 def check_terrain_products() -> list[str]:
     errors: list[str] = []
     for name in ("hillshade_tiles", "hypsometric_tiles", "terrain_rgb_tiles"):
@@ -1378,7 +1477,11 @@ def check_dataset_registry() -> list[str]:
             for flag in ("publication_allowed", "derive_allowed", "cache_allowed"):
                 if flags[flag]:
                     errors.append(f"{dataset_id}: {lane} cannot set {flag}")
-        if verdict == "open" and lane not in {"open", "derived_display"}:
+        if verdict == "open" and lane not in {
+            "open",
+            "open_sharealike",
+            "derived_display",
+        }:
             errors.append(f"{dataset_id}: open verdict needs an open lane")
         if verdict == "commercial" and lane != "no_publication":
             errors.append(f"{dataset_id}: commercial verdict needs no_publication")
@@ -1426,6 +1529,8 @@ def run_all() -> list[str]:
     errors.extend(check_terrain_sanity())
     errors.extend(check_terrain_products())
     errors.extend(check_rivers())
+    errors.extend(check_railways())
+    errors.extend(check_sharealike_paths())
     errors.extend(check_districts())
     errors.extend(check_structure())
     errors.extend(check_history_ids())

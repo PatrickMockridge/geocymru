@@ -140,6 +140,14 @@ def rivers(force: bool = False):
 
 
 @app.command()
+def railways(force: bool = False):
+    """Fetch and normalise OSM current, heritage and historic railway lines."""
+    from geocymru.normalize.railways import normalize_railways
+
+    console.print(f"[green]railways[/green]: {normalize_railways(force=force)}")
+
+
+@app.command()
 def resolve():
     """Deduplicate source records into sites."""
     from geocymru.normalize.entity_resolution import resolve as run

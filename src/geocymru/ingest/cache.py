@@ -76,6 +76,7 @@ def fetch(
     data: dict[str, str] | None = None,
     headers: dict[str, str] | None = None,
     min_interval: float = 1.0,
+    timeout: float | None = None,
 ) -> Path:
     """Download ``url`` to ``dest`` unless a fresh copy exists.
 
@@ -89,7 +90,12 @@ def fetch(
     if headers:
         request_headers.update(headers)
     _throttle(url, min_interval)
-    with httpx.Client(headers=request_headers, timeout=TIMEOUT, follow_redirects=True) as client:
+    request_timeout = httpx.Timeout(timeout, connect=20.0) if timeout else TIMEOUT
+    with httpx.Client(
+        headers=request_headers,
+        timeout=request_timeout,
+        follow_redirects=True,
+    ) as client:
         response = client.request(method, url, data=data)
         if response.status_code in RETRY_STATUS:
             raise httpx.HTTPStatusError(

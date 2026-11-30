@@ -409,6 +409,71 @@ try {
     throw new Error(`mine trend popover did not open: ${trendText.slice(0, 120)}`);
   }
 
+  await send('Page.navigate', {
+    url: `${URL}?e2e=1&layers=railways&z=13&lat=52.9307&lon=-4.1283`,
+  });
+  await waitForSelector('body[data-map-ready="true"]');
+  for (let index = 0; index < 80; index += 1) {
+    if (await evaluate(`!!window.__geocymruMap?.getLayer('geo-railways-line')`)) break;
+    await sleep(250);
+  }
+  let railwayPoint = null;
+  for (let index = 0; index < 80; index += 1) {
+    railwayPoint = await evaluate(`(() => {
+      const map = window.__geocymruMap;
+      const features = map.queryRenderedFeatures({ layers: ['geo-railways-line'] });
+      for (const feature of features) {
+        const geometry = feature.geometry;
+        const coordinates = geometry.type === 'LineString'
+          ? geometry.coordinates
+          : geometry.type === 'MultiLineString'
+            ? geometry.coordinates[0]
+            : [];
+        if (coordinates.length) {
+          const point = coordinates[Math.floor(coordinates.length / 2)];
+          return { lon: point[0], lat: point[1] };
+        }
+      }
+      return null;
+    })()`);
+    if (railwayPoint) break;
+    await sleep(250);
+  }
+  if (!railwayPoint) {
+    const diagnostic = await evaluate(`(() => {
+      const map = window.__geocymruMap;
+      if (!map) return { map: false };
+      const layer = map.getLayer('geo-railways-line');
+      const source = map.getSource('geo-railways');
+      return {
+        map: true,
+        layer: !!layer,
+        visibility: layer ? map.getLayoutProperty('geo-railways-line', 'visibility') : null,
+        source: !!source,
+        railLayers: map.getStyle().layers
+          .map((item) => item.id)
+          .filter((id) => id.includes('rail')),
+        zoom: map.getZoom(),
+        center: map.getCenter(),
+        rendered: layer
+          ? map.queryRenderedFeatures({ layers: ['geo-railways-line'] }).length
+          : null,
+      };
+    })()`);
+    throw new Error(
+      `no rendered railway line to click: ${JSON.stringify(diagnostic)}; errors: ${errors.join(' | ')}`,
+    );
+  }
+  const railwayScreen = await projectPoint(railwayPoint.lon, railwayPoint.lat);
+  await clickAt(railwayScreen.x, railwayScreen.y);
+  await waitForSelector('.map-popover');
+  const railwayText = await evaluate(
+    `document.querySelector('.map-popover')?.textContent ?? ''`,
+  );
+  if (!railwayText.includes('Gauge') || !railwayText.includes('OpenStreetMap')) {
+    throw new Error(`railway popover did not open: ${railwayText.slice(0, 160)}`);
+  }
+
   const targetFeatures = await (await fetch(`${URL}data/precious/targets.geojson`)).json();
   const goldTarget = targetFeatures.features.find(
     (item) => item.properties?.synthesis === 'gold',

@@ -144,3 +144,13 @@ counts:
     tolerance: 0.05
     table: history_edges.parquet
     required: true
+  src_osm_railways:
+    records: 14463
+    exact: false
+    tolerance: 0.15
+    table: src_osm_railways.parquet
+  osm_railways:
+    records: 7162
+    exact: false
+    tolerance: 0.10
+    table: railways.parquet

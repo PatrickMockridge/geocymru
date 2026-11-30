@@ -27,6 +27,7 @@ data: sync
 	uv run geocymru designations
 	uv run geocymru catchments
 	uv run geocymru rivers
+	uv run geocymru railways
 	uv run geocymru nmrw
 	uv run geocymru resolve
 	uv run geocymru lidar

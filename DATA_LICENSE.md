@@ -19,7 +19,7 @@ in `web/public/data/licences.json`.
 | Wikimedia Commons history images | Per-file: PD, CC0, CC BY, CC BY-SA | open | Hotlinked with per-file licence and attribution; no NC/ND |
 | RCAHMW / Coflein NMRW | Open Government Licence 3.0 | open | Yes, with RCAHMW attribution |
 | Welsh Government LiDAR | Open Government Licence 3.0 | open | Yes, with Welsh Government attribution |
-| OpenStreetMap | ODbL 1.0 | open_sharealike | Separate `data/osm/` collection only |
+| OpenStreetMap | ODbL 1.0 | open_sharealike | Separate `data/osm/` collection only; railway PMTiles and `web/public/data/osm/NOTICE.txt`; never merged into the site register |
 | Wikipedia | CC BY-SA 4.0 | derived_display | Short excerpt plus link only |
 | Disused Coal Tips in Wales | Restricted: personal viewing only | citation | **No** — link out to GOV.WALES |
 | Mindat | All rights reserved | citation | **No** — link out per site |

@@ -68,6 +68,7 @@ export const FEATURE_KINDS = [
   'bedrock',
   'superficial',
   'fault',
+  'railway-line',
   'history-stop',
   'alluvial-reach',
   'mine-trend',

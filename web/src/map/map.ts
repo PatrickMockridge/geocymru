@@ -368,11 +368,25 @@ function addGeologyLayers(map: MlMap, config: LayerConfig, base: string): void {
           ] as unknown as ExpressionSpecification)
         : config.colour ?? '#3f3528';
     const lineWidth =
-      config.id === 'alluvial_gold'
-        ? (['match', ['get', 'class'], 'high', 2.8, 'moderate', 2.0, 'low', 1.4, 1.8] as unknown as ExpressionSpecification)
-        : config.id === 'mine_structure'
-          ? 3.0
-          : (['interpolate', ['linear'], ['zoom'], 5, 0.6, 10, 1.6] as unknown as ExpressionSpecification);
+      config.id === 'railways' || config.id === 'railways_historic'
+        ? ([
+            'match',
+            ['get', 'gauge_class'],
+            'narrow',
+            3.0,
+            'mixed',
+            2.2,
+            'broad',
+            2.2,
+            'standard',
+            1.5,
+            1.2,
+          ] as unknown as ExpressionSpecification)
+        : config.id === 'alluvial_gold'
+          ? (['match', ['get', 'class'], 'high', 2.8, 'moderate', 2.0, 'low', 1.4, 1.8] as unknown as ExpressionSpecification)
+          : config.id === 'mine_structure'
+            ? 3.0
+            : (['interpolate', ['linear'], ['zoom'], 5, 0.6, 10, 1.6] as unknown as ExpressionSpecification);
     map.addLayer({
       id: `geo-${config.id}-line`,
       type: 'line',
@@ -424,7 +438,9 @@ function addGeologyLayers(map: MlMap, config: LayerConfig, base: string): void {
   if (
     config.id === 'faults' ||
     config.id === 'alluvial_gold' ||
-    config.id === 'mine_structure'
+    config.id === 'mine_structure' ||
+    config.id === 'railways' ||
+    config.id === 'railways_historic'
   ) {
     map.addLayer({
       id: `geo-${config.id}-hit`,
@@ -434,7 +450,14 @@ function addGeologyLayers(map: MlMap, config: LayerConfig, base: string): void {
       layout: { visibility: visible },
       paint: {
         'line-color': 'rgba(0, 0, 0, 0)',
-        'line-width': config.id === 'alluvial_gold' ? 12 : config.id === 'mine_structure' ? 10 : 8,
+        'line-width':
+          config.id === 'alluvial_gold'
+            ? 12
+            : config.id === 'mine_structure' ||
+                config.id === 'railways' ||
+                config.id === 'railways_historic'
+              ? 10
+              : 8,
       },
     });
   }

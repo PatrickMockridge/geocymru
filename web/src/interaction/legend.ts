@@ -40,6 +40,7 @@ const MARK_KINDS: readonly FeatureKind[] = [
   'tract',
   'precious-target',
   'fault',
+  'railway-line',
   'alluvial-reach',
   'mine-trend',
   'bedrock',
@@ -115,6 +116,48 @@ export function legendSections(state: {
         { id: 'alluvial:high', label: 'High', shape: 'line', colour: '#7a5c00' },
         { id: 'alluvial:moderate', label: 'Moderate', shape: 'line', colour: '#9a6b0f' },
         { id: 'alluvial:low', label: 'Low', shape: 'line', colour: '#6f6248' },
+      ],
+    });
+  }
+  if (
+    state.visibleLayers?.includes('railways') ||
+    state.visibleLayers?.includes('railways_historic')
+  ) {
+    sections.push({
+      id: 'railway-gauge',
+      title: 'Railway gauge',
+      items: [
+        {
+          id: 'railway:current-narrow',
+          label: 'Current / heritage — narrow',
+          shape: 'line',
+          colour: '#c2410c',
+        },
+        {
+          id: 'railway:current-standard',
+          label: 'Current / heritage — standard',
+          shape: 'line',
+          colour: '#334155',
+        },
+        {
+          id: 'railway:historic-narrow',
+          label: 'Closed — narrow',
+          shape: 'line',
+          colour: '#b45309',
+        },
+        {
+          id: 'railway:historic-standard',
+          label: 'Closed — standard',
+          shape: 'line',
+          colour: '#64748b',
+        },
+        { id: 'railway:mixed', label: 'Mixed / dual gauge', shape: 'line', colour: '#a16207' },
+        {
+          id: 'railway:unknown',
+          label: 'Gauge not recorded',
+          shape: 'line',
+          colour: '#94a3b8',
+        },
       ],
     });
   }

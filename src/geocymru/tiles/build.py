@@ -15,7 +15,7 @@ from shapely import wkt
 from shapely.geometry import mapping
 
 from geocymru.normalize.vocabulary import commodity_key
-from geocymru.settings import NORMALIZED_DIR, TILES_DIR, ensure_dirs
+from geocymru.settings import DATA_DIR, NORMALIZED_DIR, OSM_DIR, TILES_DIR, ensure_dirs
 
 # klokantech/tippecanoe is the public image that is actually pullable here.
 # It is tippecanoe v1.24.1 (linux/amd64) and writes mbtiles; pmtiles is then
@@ -98,8 +98,7 @@ def _sites_geojson(source: Path, dest: Path) -> int:
     return len(features)
 
 
-def _wkt_geojson(source: Path, dest: Path, columns: list[str]) -> int:
-    frame = pl.read_parquet(source)
+def _frame_geojson(frame: pl.DataFrame, dest: Path, columns: list[str]) -> int:
     features = []
     for row in frame.to_dicts():
         geometry = row.get("geom_wkt")
@@ -120,6 +119,10 @@ def _wkt_geojson(source: Path, dest: Path, columns: list[str]) -> int:
         )
     dest.write_bytes(orjson.dumps({"type": "FeatureCollection", "features": features}))
     return len(features)
+
+
+def _wkt_geojson(source: Path, dest: Path, columns: list[str]) -> int:
+    return _frame_geojson(pl.read_parquet(source), dest, columns)
 
 
 def _alluvial_geojson(source: Path, dest: Path) -> int:
@@ -204,17 +207,20 @@ def _to_pmtiles(
     min_zoom: int,
     max_zoom: int,
     polygon: bool = False,
+    root: Path = TILES_DIR,
 ) -> Path:
     mbtiles = output.with_suffix(".mbtiles")
     mbtiles.unlink(missing_ok=True)
     output.unlink(missing_ok=True)
+    mbtiles_relative = mbtiles.relative_to(root)
+    geojson_relative = geojson.relative_to(root)
     command = [
         "docker", "run", "--rm",
-        "-v", f"{TILES_DIR}:/data",
+        "-v", f"{root}:/data",
         TIPPECANOE_IMAGE,
         "tippecanoe",
         "-f",
-        "-o", f"/data/{mbtiles.name}",
+        "-o", f"/data/{mbtiles_relative}",
         f"-Z{min_zoom}", f"-z{max_zoom}",
         "-l", layer,
         # Tippecanoe thins points below the base zoom by default; keep them all.
@@ -224,7 +230,7 @@ def _to_pmtiles(
     ]
     if polygon:
         command.append("--simplification=4")
-    command.append(f"/data/{geojson.name}")
+    command.append(f"/data/{geojson_relative}")
     result = subprocess.run(command, capture_output=True, text=True)
     if result.returncode != 0:
         raise RuntimeError(f"tippecanoe failed for {layer}: {result.stderr[-2000:]}")
@@ -381,5 +387,53 @@ def build_tiles() -> dict[str, Path]:
             min_zoom=8,
             max_zoom=13,
         )
+
+    rail_source = NORMALIZED_DIR / "railways.parquet"
+    if rail_source.exists():
+        rail_columns = [
+            "railway_id",
+            "name",
+            "label",
+            "railway",
+            "status",
+            "status_label",
+            "heritage",
+            "gauge_class",
+            "gauge_label",
+            "gauge_mm",
+            "gauge_raw",
+            "usage",
+            "service",
+            "operator",
+            "owner",
+            "start_date",
+            "end_date",
+            "electrified",
+            "length_km",
+            "osm_type",
+            "osm_id",
+            "osm_url",
+            "licence",
+            "attribution",
+        ]
+        rail_frame = pl.read_parquet(rail_source)
+        for layer_group, source_layer, name, min_zoom in (
+            ("current", "railways_current", "railways_current", 6),
+            ("historic", "railways_historic", "railways_historic", 7),
+        ):
+            local = OSM_DIR / f"{name}.geojson"
+            _frame_geojson(
+                rail_frame.filter(pl.col("layer") == layer_group),
+                local,
+                rail_columns,
+            )
+            outputs[name] = _to_pmtiles(
+                local,
+                source_layer,
+                OSM_DIR / f"{name}.pmtiles",
+                min_zoom=min_zoom,
+                max_zoom=13,
+                root=DATA_DIR,
+            )
 
     return outputs

@@ -77,8 +77,8 @@ LayerPatch  = <layerId, z, visible, filter?, paint?>
 Two id spaces MUST remain distinct:
 
 - **`ConfigLayerId`** — exactly the `id` set in `config/layers.yaml`
-  (currently 14 ids). It is the user-facing toggle plane.
-- **`MapLayerId`** — the closed 42-id union in
+  (currently 16 ids). It is the user-facing toggle plane.
+- **`MapLayerId`** — the closed 46-id union in
   `web/src/interaction/registry.ts`, one entry per MapLibre layer (symbols,
   halos, hit layers and labels are separate ids). `layerPlan.ts` maps one
   `ConfigLayerId` to one or more `MapLayerId`s.
@@ -205,7 +205,9 @@ stable record key so co-located records can be listed separately.
 
 Every layer in `config/layers.yaml` MUST declare `licence` and `attribution`.
 The map attribution and the sidebar MUST surface them. The data licences are
-not code licences and MUST link to `data/licences.json`.
+not code licences and MUST link to `data/licences.json`. An ODbL layer MUST
+publish under `osm/` as a separate collection with an `osm/NOTICE.txt`; it MUST
+never be merged into the site register.
 
 ### R14 — Source offer
 
@@ -243,7 +245,7 @@ config/layers.yaml
 - `publish.py` MUST NOT add render-time data to `layers.json`; it adds only
   `available`.
 - `web/src/map/layerPlan.ts` is the static bridge between the config ids and
-  the 42 MapLibre ids. It is constants only; it performs no I/O. `familyOf(id)`
+  the 46 MapLibre ids. It is constants only; it performs no I/O. `familyOf(id)`
   is the single visibility mapping; `selection-site-halo` is derived, not part
   of the `sites` toggle family.
 - `web/src/map/scene.ts` builds the render value from `UiState` and the parsed

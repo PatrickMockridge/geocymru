@@ -16,6 +16,7 @@ RAW_DIR = DATA_DIR / "raw"
 NORMALIZED_DIR = DATA_DIR / "normalized"
 WAREHOUSE_DIR = DATA_DIR / "warehouse"
 TILES_DIR = DATA_DIR / "tiles"
+OSM_DIR = DATA_DIR / "osm"
 REPORTS_DIR = ROOT / "reports"
 CACHE_DIR = ROOT / ".cache"
 WEB_DATA_DIR = ROOT / "web" / "public" / "data"
@@ -41,6 +42,7 @@ def ensure_dirs() -> None:
         NORMALIZED_DIR,
         WAREHOUSE_DIR,
         TILES_DIR,
+        OSM_DIR,
         REPORTS_DIR,
         CACHE_DIR,
         WEB_DATA_DIR,

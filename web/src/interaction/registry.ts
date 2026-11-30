@@ -54,6 +54,10 @@ export const MAP_LAYER_IDS = [
   'geo-alluvial_gold-hit',
   'geo-mine_structure-line',
   'geo-mine_structure-hit',
+  'geo-railways-line',
+  'geo-railways-hit',
+  'geo-railways_historic-line',
+  'geo-railways_historic-hit',
 ] as const;
 
 export type MapLayerId = (typeof MAP_LAYER_IDS)[number];
@@ -150,6 +154,10 @@ export const LAYER_KIND: Record<MapLayerId, FeatureKind | 'decorative'> = {
   'geo-alluvial_gold-hit': 'alluvial-reach',
   'geo-mine_structure-line': 'mine-trend',
   'geo-mine_structure-hit': 'mine-trend',
+  'geo-railways-line': 'railway-line',
+  'geo-railways-hit': 'railway-line',
+  'geo-railways_historic-line': 'railway-line',
+  'geo-railways_historic-hit': 'railway-line',
 };
 
 export const CLICK_PRIORITY: readonly FeatureKind[] = [
@@ -160,6 +168,7 @@ export const CLICK_PRIORITY: readonly FeatureKind[] = [
   'geosite-gcr',
   'geosite-rigs',
   'fault',
+  'railway-line',
   'alluvial-reach',
   'mine-trend',
   'district',
@@ -244,6 +253,10 @@ export function recordKey(
     if (!cluster) return '';
     return `trend:${cluster}`;
   }
+  if (kind === 'railway-line') {
+    const osm = text(properties.osm_id);
+    return osm ? `railway:${osm}` : '';
+  }
   return `${kind}:${fallback}`;
 }
 
@@ -269,6 +282,16 @@ function datasetLink(kind: FeatureKind, properties: Record<string, unknown>): Re
         'View screening dataset',
         'https://github.com/PatrickMockridge/geocymru',
       );
+    case 'railway-line': {
+      const osmId = text(properties.osm_id);
+      return recordLink(
+        'View on OpenStreetMap',
+        text(properties.osm_url) ||
+          (osmId
+            ? `https://www.openstreetmap.org/way/${osmId}`
+            : 'https://www.openstreetmap.org/copyright'),
+      );
+    }
     default:
       return recordLink('View dataset', 'https://datamap.gov.wales/');
   }
@@ -506,6 +529,51 @@ export const FEATURE_SPECS: { readonly [K in FeatureKind]: FeatureSpec & { kind:
       label: 'Interpreted mine trend',
       shape: 'line',
       colour: '#8b5e34',
+    },
+  },
+  'railway-line': {
+    kind: 'railway-line',
+    click: 'info',
+    layers: [
+      'geo-railways-line',
+      'geo-railways-hit',
+      'geo-railways_historic-line',
+      'geo-railways_historic-hit',
+    ],
+    cursor: 'help',
+    toPopover: (hit) =>
+      popover(
+        'railway-line',
+        hit,
+        text(hit.properties.label ?? hit.properties.name) || 'Railway line',
+        [text(hit.properties.status_label), text(hit.properties.gauge_label)]
+          .filter(Boolean)
+          .join(' · ') || null,
+        [
+          { label: 'Status', value: text(hit.properties.status_label) },
+          { label: 'Gauge', value: text(hit.properties.gauge_label) },
+          { label: 'Opened', value: text(hit.properties.start_date) },
+          { label: 'Closed', value: text(hit.properties.end_date) },
+          { label: 'Operator', value: text(hit.properties.operator) },
+          { label: 'Owner', value: text(hit.properties.owner) },
+          {
+            label: 'Mapped length',
+            value: text(hit.properties.length_km)
+              ? `${text(hit.properties.length_km)} km`
+              : '',
+          },
+          {
+            label: 'Caveat',
+            value:
+              'OpenStreetMap alignment; closed lines are mapped where the trackbed survives. Not a complete historical reconstruction.',
+          },
+        ],
+      ),
+    legend: {
+      group: 'marks',
+      label: 'Railway line',
+      shape: 'line',
+      colour: '#334155',
     },
   },
   bedrock: {

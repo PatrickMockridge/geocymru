@@ -408,3 +408,35 @@ datasets:
         accessed: "2026-11-29"
         quote: "Generic BGS catalogue records carry Licence Not set; the WMS service metadata says OGL."
     verified_at: "2026-11-29"
+
+  - id: OSM-RAILWAYS
+    name: "OpenStreetMap railway lines: current, heritage and closed"
+    publisher: "OpenStreetMap contributors"
+    source_id: osm
+    control: false
+    lane: open_sharealike
+    licence_verdict: open
+    ingest_allowed: true
+    publication_allowed: true
+    display_allowed: true
+    derive_allowed: true
+    cache_allowed: true
+    attribution: "© OpenStreetMap contributors, ODbL 1.0"
+    disposition: integrate
+    notes: >
+      Current, heritage and closed railway lines from OpenStreetMap, including
+      narrow gauge. Yards, sidings, spurs and crossovers are excluded. Published
+      only as a separate ODbL collection under data/osm/ and
+      web/public/data/osm/; never merged into the sites register. Only a small
+      minority of closed ways carry start or end dates. OpenHistoricalMap
+      enrichment is out of scope.
+    evidence:
+      - source: copyright_page
+        url: "https://www.openstreetmap.org/copyright"
+        accessed: "2026-11-30"
+        quote: "OpenStreetMap data is open data, licensed under the Open Data Commons Open Database License (ODbL)."
+      - source: odbl
+        url: "https://opendatacommons.org/licenses/odbl/1-0/"
+        accessed: "2026-11-30"
+        quote: "The Open Database License (ODbL) is a license agreement intended to allow users to freely share, modify, and use this Database while maintaining this same freedom for others."
+    verified_at: "2026-11-30"

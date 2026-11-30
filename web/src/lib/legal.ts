@@ -19,7 +19,7 @@ export function attributionHtml(base: string): string {
   return [
     'Mines: Natural Resources Wales',
     'Geology: BGS © UKRI',
-    'OSM contributors',
+    'OSM contributors (ODbL 1.0)',
     `<a href="${SOURCE_CODE_URL}">${SOURCE_CODE_LABEL}</a>`,
     `<a href="${base}data/licences.json">data licences</a>`,
     `<a href="${base}data/llms.txt">data notes</a>`,

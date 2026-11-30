@@ -216,15 +216,18 @@ sources:
     ingest_allowed: true
     publication_allowed: true
     required: false
-    capabilities: [quarries, adits, shafts, all_features]
+    capabilities: [quarries, adits, shafts, all_features, railways, railway_history]
     url: https://overpass-api.de/api/interpreter
     attribution: © OpenStreetMap contributors
     licence: ODbL-1.0
     licence_url: https://opendatacommons.org/licenses/odbl/1-0/
     notes: >
-      Quarries, shafts, adits and workings. Published only under data/osm/ with
-      an ODbL notice and never merged into the open site register.
-    last_verified: 2026-11-28
+      Quarries, shafts, adits and workings, plus named current, heritage and
+      closed railway lines. Railway yards, sidings, spurs and crossovers are
+      excluded. Published only under data/osm/ and web/public/data/osm/ with an
+      ODbL notice; never merged into the open site register. Only a minority of
+      closed railway ways carry start or end dates.
+    last_verified: 2026-11-30
 
   geocymru_curated:
     name: GeoCymru curated history and guides

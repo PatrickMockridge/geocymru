@@ -100,8 +100,8 @@ sections:
 - `filters` may name `types`, `commodities`, `districts`, `sources`,
   `minSources`, `yearMin`, `yearMax`, `minConfidence`. Omitted dimensions are
   expanded once, at publish time, to the full universe.
-- `layers` is the visible list. It may only name the 14 real config layers;
-  omitted layers are `false`. The publisher emits all 17 URL layer ids and keeps
+- `layers` is the visible list. It may only name the 16 real config layers;
+  omitted layers are `false`. The publisher emits all 19 URL layer ids and keeps
   `gold_targets`, `silver_targets` and `quarry_exposure` false.
 - `precious` is `off`, `all` or `unit:<slug>`.
 - `synthesis` is `off`, `gold` or `silver`.
@@ -173,7 +173,7 @@ are published. It builds reference sets from the warehouse:
 - precious reporting units and alluvial reaches;
 - history themes, stops, entities and citations;
 - tenure organisations and assets when present;
-- the 14 config layers.
+- the 16 config layers.
 
 It then validates every state focus, layer, commodity, district, source, unit,
 reach, theme, stop, entity, org, asset, citation and cross-guide link. Every

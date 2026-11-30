@@ -28,14 +28,14 @@ states:
     view: {z: 7.2, lat: 52.4, lon: -3.45}
     filters:
       commodities: [COAL, SLATE, AU, PB]
-    layers: [sites, bedrock, faults, hillshade, districts]
+    layers: [sites, bedrock, faults, hillshade, districts, railways, railways_historic]
   coal:
     label: The South Wales coalfield
     view: {z: 8.5, lat: 51.72, lon: -3.45}
     filters:
       commodities: [COAL]
       districts: [south_wales_coalfield, pembrokeshire_anthracite, south_wales_limestone, unassigned]
-    layers: [sites, bedrock, heritage, hillshade, districts]
+    layers: [sites, bedrock, heritage, hillshade, districts, railways_historic]
     terrain3d: true
   slate:
     label: Penrhyn Quarry
@@ -43,7 +43,7 @@ states:
     filters:
       commodities: [SLATE]
       districts: [slate_belt]
-    layers: [sites, bedrock, heritage, hillshade]
+    layers: [sites, bedrock, heritage, hillshade, railways, railways_historic]
     focus: {kind: site, id: wls:penrhyn-quarry-63d24f}
   gold:
     label: Clogau St David's
@@ -86,7 +86,7 @@ states:
     filters:
       commodities: [COAL]
       districts: [south_wales_coalfield]
-    layers: [sites, heritage, wfd_rivers, hillshade]
+    layers: [sites, heritage, wfd_rivers, hillshade, railways, railways_historic]
     focus: {kind: stop, id: transport-and-ports, stop: 3}
   survey:
     label: The Geological Survey
@@ -161,7 +161,10 @@ sections:
       Slate is heavy and relatively low-value, so the narrow-gauge railways were
       not a charming accessory; they were the industry's lifeline. The
       Ffestiniog Railway carried slate from Blaenau to the sea, and the
-      quarries built their own networks to the main lines and ports.
+      quarries built their own networks to the main lines and ports. The
+      railway layers show the Ffestiniog and Welsh Highland as narrow-gauge
+      lines, and add closed quarry and branch alignments where OSM records
+      them.
 
       The [Penrhyn state](state:slate) opens the quarry site record. The [Welsh
       Slate guide](guide:welsh-slate?section=penrhyn-dinorwic) follows the
@@ -210,8 +213,12 @@ sections:
       could sell its coal at a profit.
 
       The [ports state](state:ports) opens the Cardiff, Barry and coal ports
-      history stop. The map does not reconstruct every railway line; it shows
-      the recorded sites and the watercourses of the ports.
+      history stop and switches on both railway overlays. *Railways — current
+      and heritage* and *Historic railway lines (closed)* are OpenStreetMap
+      data, not a complete historical reconstruction. They show named lines
+      where OSM records them, exclude yards, sidings, spurs and crossovers, and
+      only a minority of closed lines carry start or end dates. Narrow-gauge
+      lines are drawn in the strongest colour.
   - id: science-survey
     title: Science and survey
     state: survey

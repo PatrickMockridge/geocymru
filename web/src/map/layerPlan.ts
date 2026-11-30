@@ -46,6 +46,8 @@ export const CONFIG_LAYER_IDS = [
   'contours',
   'alluvial_gold',
   'mine_structure',
+  'railways',
+  'railways_historic',
 ] as const;
 
 export type ConfigLayerId = (typeof CONFIG_LAYER_IDS)[number];
@@ -65,6 +67,8 @@ export const CONFIG_LAYER_FAMILY: Record<ConfigLayerId, readonly MapLayerId[]> =
   contours: ['geo-contours-line'],
   alluvial_gold: ['geo-alluvial_gold-line', 'geo-alluvial_gold-hit'],
   mine_structure: ['geo-mine_structure-line', 'geo-mine_structure-hit'],
+  railways: ['geo-railways-line', 'geo-railways-hit'],
+  railways_historic: ['geo-railways_historic-line', 'geo-railways_historic-hit'],
 };
 
 export const PRECIOUS_UNIT_LAYER_IDS = [
