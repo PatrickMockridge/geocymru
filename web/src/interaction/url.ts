@@ -54,11 +54,26 @@ function decodeSynthesis(value: string | null): SynthesisMode {
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+const GUIDE_SLUG_ALIASES: Record<string, string> = {
+  'rheidol-silver': 'welsh-silver',
+};
+
+const GUIDE_SECTION_ALIASES: Record<string, Record<string, string>> = {
+  'rheidol-silver': {
+    cwmystwyth: 'central-wales',
+    rheidol: 'central-wales',
+    goginan: 'central-wales',
+  },
+};
+
 function decodeGuide(params: URLSearchParams): GuideRef | null {
-  const slug = params.get('guide');
-  if (!slug || !SLUG.test(slug)) return null;
-  const section = params.get('section');
-  return { slug, section: section && SLUG.test(section) ? section : null };
+  const rawSlug = params.get('guide');
+  if (!rawSlug || !SLUG.test(rawSlug)) return null;
+  const slug = GUIDE_SLUG_ALIASES[rawSlug] ?? rawSlug;
+  const rawSection = params.get('section');
+  let section = rawSection && SLUG.test(rawSection) ? rawSection : null;
+  if (section) section = GUIDE_SECTION_ALIASES[rawSlug]?.[section] ?? section;
+  return { slug, section };
 }
 
 function number(value: string | null, fallback: number): number {

@@ -28,6 +28,13 @@ describe('url codec', () => {
     expect(model.filters.commodities).toContain('AU');
   });
 
+  it('redirects the old Rheidol silver guide URL to Welsh Silver', () => {
+    expect(parseUrl('?guide=rheidol-silver&section=cwmystwyth').guide).toEqual({
+      slug: 'welsh-silver',
+      section: 'central-wales',
+    });
+  });
+
   it('emits a theme slug and stop, never a raw theme id', () => {
     const search = toSearchParams({
       ...DEFAULT_URL_MODEL,

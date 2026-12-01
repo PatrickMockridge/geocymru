@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 - A fourth railway toggle, *Historical network (OpenHistoricalMap)*, and a
   dedicated *Welsh Railways* guide explaining the mineral network, preserved
   survivors and the two collections.
+- The Rheidol silver guide is now *Welsh Silver*, covering the Central Wales
+  orefield, Halkyn–Minera and Parys Mountain, with the original Rheidol and
+  Ystwyth material retained as the Central Wales section. It anchors to the
+  `precious-metals-and-the-crown` theme.
 - The alluvial-gold control is now a subheading inside the Gold & silver
   sidebar section rather than a separate top-level section.
 - Current, heritage and closed railway lines are separate map layers and
@@ -32,8 +36,8 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
   stay tracked but are not rendered or copied into the published book.
 - Guided tours: cited, Wikipedia-style guide articles in a split reading pane,
   with typed inline links that apply complete canonical map states and select
-  records. First guides: *Welsh Gold* and *Silver in the Rheidol Valley and
-  Ceredigion*.
+  records. First guides: *Welsh Gold* and the silver guide that later became
+  *Welsh Silver*.
 - Three further guided tours: *Welsh Copper*, *Welsh Coal* and *Welsh Slate*,
   with named states for the Great Orme, Parys Mountain, Swansea, the South Wales
   coalfield, Aberfan, Penrhyn, Dinorwic and the UNESCO slate landscape.

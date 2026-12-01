@@ -81,12 +81,11 @@ It ships three things from one pipeline:
   named, complete map state or open a record panel; the chronological guides are
   *Neolithic Wales*, *Pre-Roman Celtic Wales*, *Roman Wales*, *Post-Roman Wales*,
   *Medieval Wales*, *Early Industrial Wales*, *Victorian Wales* and
-  *Twentieth-Century Wales*, followed by *Welsh Gold*, *Silver in the Rheidol
-  Valley and Ceredigion*, *Welsh Copper*, *Welsh Coal*, *Welsh Slate*,
-  *Anglesey*, *North East Wales*, *The Welsh Valleys*, *Mid Wales*, *South
-  Wales* and *Welsh Railways*. The topbar menu groups them as Mineral,
-  Geographical and Historical. Each guide separates cited fact from model
-  output and labelled GeoCymru inference.
+  *Twentieth-Century Wales*, followed by *Welsh Gold*, *Welsh Silver*, *Welsh
+  Copper*, *Welsh Coal*, *Welsh Slate*, *Anglesey*, *North East Wales*, *The
+  Welsh Valleys*, *Mid Wales*, *South Wales* and *Welsh Railways*. The topbar
+  menu groups them as Mineral, Geographical and Historical. Each guide separates
+  cited fact from model output and labelled GeoCymru inference.
 - **Gold and silver prospectivity**: 13 non-overlapping reporting units,
   synthesis targets and a Bayesian historical production model with 80%
   intervals. Recorded output is a floor; the reachable model applies a flat

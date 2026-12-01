@@ -1,28 +1,51 @@
-slug: rheidol-silver
-title: Silver in the Rheidol Valley and Ceredigion
-subtitle: Cwmystwyth, the Rheidol mines and the Aberystwyth mint
+slug: welsh-silver
+title: Welsh Silver
+subtitle: Central Wales, Halkyn, Parys and the Crown
 order: 10
 group: mineral
 summary: >
-  The Rheidol and Ystwyth valleys were part of the Central Wales orefield.
-  This guide follows lead, zinc and silver from the mines to the Aberystwyth
-  mint, and explains why the silver record is a floor rather than a total.
-theme: rheidol-silver
-subject: Lead, zinc and silver
-region: Ceredigion
-period: {start_year: 1637, end_year: 1933, display: "1637–1933"}
+  Welsh silver is usually a by-product: of lead and zinc in Central Wales and
+  Halkyn–Minera, and of copper at Parys Mountain. This guide follows those three
+  settings, the Crown's mineral law and the Aberystwyth mint, and keeps the
+  Rheidol and Ystwyth material as the Central Wales core.
+theme: precious-metals-and-the-crown
+subject: Silver
+region: Wales
+period: {start_year: 1568, end_year: 2026, display: "1568–present"}
 review_status: draft
 citation_ids:
-  - cite-jones-1922
-  - cite-nerc-cwmystwyth
   - cite-ridgway-silver-1983
+  - cite-jones-1922
+  - cite-gcr-v36-wales
+  - cite-smith-north-wales-lead-zinc-1921
+  - cite-harris-copper-king-1964
+  - cite-case-of-mines-1568
+  - cite-royal-mines-act-1688
+  - cite-morrieson-aberystwith-1913
   - cite-boon-cardiganshire-1993
+  - cite-burt-mineral-statistics-1983
+  - cite-bgs-or1014
+  - cite-hansard-1891-gold-silver-wales
 licence: CC-BY-4.0
 attribution: GeoCymru contributors
-start_state: central-wales-silver
+start_state: welsh-silver
 default_layers: [sites, bedrock, faults, hillshade]
 
 states:
+  welsh-silver:
+    label: Silver sites across Wales
+    view: {z: 7.2, lat: 52.4, lon: -3.7}
+    filters:
+      commodities: [AG]
+    layers: [sites, bedrock, faults, hillshade, districts]
+
+  welsh-silver-record:
+    label: Reading the Welsh silver record
+    view: {z: 7.2, lat: 52.4, lon: -3.7}
+    filters:
+      commodities: [AG]
+    layers: [sites, districts, hillshade]
+
   central-wales-silver:
     label: Lead, zinc and silver sites in Central Wales
     view: {z: 8.2, lat: 52.42, lon: -3.9}
@@ -31,6 +54,7 @@ states:
       districts: [central_wales]
     layers: [sites, bedrock, faults, hillshade, districts]
     synthesis: silver
+
   silver-recorded:
     label: Recorded lead, zinc and silver sites in Central Wales
     view: {z: 8.2, lat: 52.42, lon: -3.9}
@@ -38,6 +62,7 @@ states:
       commodities: [AG, PB, ZN]
       districts: [central_wales]
     layers: [sites, bedrock, faults, hillshade, districts]
+
   cwmystwyth:
     label: Cwmystwyth in the Ystwyth valley
     view: {z: 12.8, lat: 52.356, lon: -3.761}
@@ -47,6 +72,7 @@ states:
     layers: [sites, bedrock, faults, hillshade]
     precious: unit:ystwyth-valley
     focus: {kind: site, id: wls:cwmystwyth-263cbe}
+
   cwmystwyth-structure:
     label: The structural setting at Cwmystwyth
     view: {z: 12.5, lat: 52.356, lon: -3.761}
@@ -55,6 +81,7 @@ states:
       districts: [central_wales]
     layers: [sites, bedrock, heritage, mine_structure, hillshade]
     focus: {kind: site, id: wls:cwmystwyth-263cbe}
+
   ystwyth-valley:
     label: Ystwyth Valley reporting unit
     view: {z: 10.5, lat: 52.36, lon: -3.82}
@@ -64,6 +91,7 @@ states:
     layers: [sites, bedrock, faults, hillshade]
     precious: unit:ystwyth-valley
     focus: {kind: unit, id: unit:ystwyth-valley}
+
   cwm-rheidol:
     label: Cwm Rheidol mine record
     view: {z: 13, lat: 52.387, lon: -3.869}
@@ -72,6 +100,7 @@ states:
       districts: [central_wales]
     layers: [sites, bedrock, faults, hillshade]
     focus: {kind: site, id: wls:cwm-rheidol-b8f1eb}
+
   rheidol-valley:
     label: Rheidol Valley reporting unit
     view: {z: 10.8, lat: 52.42, lon: -3.9}
@@ -81,6 +110,7 @@ states:
     layers: [sites, bedrock, faults, hillshade]
     precious: unit:rheidol-valley
     focus: {kind: unit, id: unit:rheidol-valley}
+
   goginan:
     label: Goginan and Melindwr reporting unit
     view: {z: 11.5, lat: 52.41, lon: -3.93}
@@ -90,6 +120,7 @@ states:
     layers: [sites, bedrock, faults, hillshade]
     precious: unit:goginan-melindwr
     focus: {kind: unit, id: unit:goginan-melindwr}
+
   goginan-mine:
     label: Goginan mine record
     view: {z: 13, lat: 52.418, lon: -3.928}
@@ -98,6 +129,7 @@ states:
       districts: [central_wales]
     layers: [sites, bedrock, faults, hillshade]
     focus: {kind: site, id: wls:goginan-e8bd91}
+
   goginan-structure:
     label: The structural setting at Goginan
     view: {z: 12.5, lat: 52.418, lon: -3.928}
@@ -106,6 +138,28 @@ states:
       districts: [central_wales]
     layers: [sites, bedrock, mine_structure, hillshade]
     focus: {kind: site, id: wls:goginan-e8bd91}
+
+  halkyn-silver:
+    label: The north-east Wales silver unit
+    view: {z: 10.0, lat: 53.2, lon: -3.2}
+    filters:
+      commodities: [PB, ZN, AG]
+      districts: [halkyn_minera]
+    layers: [sites, bedrock, districts, hillshade]
+    synthesis: silver
+    precious: unit:ne-wales
+    focus: {kind: unit, id: unit:ne-wales}
+
+  parys-silver:
+    label: The Parys silver reporting unit
+    view: {z: 11.5, lat: 53.3855, lon: -4.3471}
+    filters:
+      commodities: [CU, AG]
+      districts: [anglesey]
+    layers: [sites, bedrock, districts, hillshade]
+    precious: unit:parys
+    focus: {kind: unit, id: unit:parys}
+
   aberystwyth-mint:
     label: The Aberystwyth mint
     view: {z: 13, lat: 52.415, lon: -4.083}
@@ -114,8 +168,9 @@ states:
       districts: [central_wales]
     layers: [sites, bedrock, hillshade]
     focus: {kind: stop, id: rheidol-silver, stop: 2}
+
   silver-targets:
-    label: Silver target synthesis
+    label: Silver target synthesis in Central Wales
     view: {z: 8.2, lat: 52.42, lon: -3.9}
     filters:
       commodities: [AG]
@@ -125,39 +180,51 @@ states:
 
 sections:
   - id: overview
-    title: A mint, a mine and a missing number
+    title: Silver is a by-product
+    state: welsh-silver
+    citation_ids:
+      - cite-ridgway-silver-1983
+      - cite-gcr-v36-wales
+      - cite-jones-1922
+    body: |
+      Welsh silver is rarely a primary product. It occurs with lead and zinc in
+      the Central Wales orefield and in the Halkyn–Minera orefield, and with
+      copper at Parys Mountain. The metal was recovered because it paid for
+      itself, not because a mine was dug for silver alone.
+
+      The three settings have different records. Central Wales has the
+      best-documented lead–zinc–silver vein system and the Aberystwyth mint. The
+      northern orefield has lead and zinc with silver as a grade-dependent
+      by-product. Parys Mountain has a copper industry with a separate silver
+      ledger. A general Welsh silver guide has to keep those settings apart
+      before it can compare them.
+
+      The [Welsh silver state](state:welsh-silver) filters the register to
+      silver evidence across Wales. The [recorded state](state:silver-recorded)
+      and the regional states that follow narrow the view. Start with recorded
+      evidence before adding the modelled silver synthesis.
+
+      !> **Basis:** Register — the site filter reads stated and observed silver; the reporting units model output above a recorded floor.
+      !> **Confidence:** High — the distinction between recorded and modelled silver is explicit.
+      !> **Caveat:** A lead or copper site is not automatically a silver mine, and a modelled ounce is not a weighed ounce.
+  - id: central-wales
+    title: The Central Wales orefield
     state: central-wales-silver
     citation_ids:
+      - cite-nerc-cwmystwyth
       - cite-jones-1922
-      - cite-gcr-v36-wales
+      - cite-cwmystwyth-wikipedia
+      - cite-walesher-rheidol
       - cite-ridgway-silver-1983
     body: |
       The Rheidol and Ystwyth valleys lie within the Central Wales orefield, a
       district of lead–zinc–silver veins worked from prehistory into the
       twentieth century. Silver was usually a by-product of lead mining, and its
-      importance varied from mine to mine.
+      importance varied from mine to mine. This is the core of the Welsh silver
+      story, and the part with the deepest mine-level record.
 
-      The paradox is easy to state. Aberystwyth had a mint that coined silver
-      for Charles I, yet the district's silver is the hardest part of its
-      production record to recover. The mint proves that silver existed and was
-      valuable. The mining returns do not give a clean total for it.
+      ### Cwmystwyth and the Ystwyth
 
-      The district layer gives the regional context. The site pins are
-      individual records, and a lead mine is not automatically a silver mine.
-      Start with [recorded sites](state:silver-recorded) before adding the
-      modelled [silver target synthesis](state:silver-targets).
-
-      !> **Basis:** Register — the site layer records lead, zinc and silver evidence separately; the reporting units model output above a recorded floor.
-      !> **Confidence:** High — the distinction between recorded and modelled silver is explicit.
-      !> **Caveat:** A lead site is not automatically a silver mine, and a modelled ounce is not a weighed ounce.
-  - id: cwmystwyth
-    title: Cwmystwyth and the Ystwyth valley
-    state: cwmystwyth
-    citation_ids:
-      - cite-nerc-cwmystwyth
-      - cite-jones-1922
-      - cite-cwmystwyth-wikipedia
-    body: |
       Cwmystwyth lies in the Ystwyth valley, not the Rheidol proper. Its main
       ores were galena and sphalerite: lead dominated until about 1884, after
       which zinc became more important. Recorded silver production was 33,509
@@ -170,15 +237,9 @@ sections:
       [Cwmystwyth history stop](theme:rheidol-silver?stop=0). The
       [structure state](state:cwmystwyth-structure) adds the modern structural
       interpretation.
-  - id: rheidol
-    title: The Rheidol mines
-    state: rheidol-valley
-    citation_ids:
-      - cite-nerc-cwmystwyth
-      - cite-walesher-rheidol
-      - cite-ridgway-silver-1983
-      - cite-jones-1922
-    body: |
+
+      ### The Rheidol mines
+
       Mines on the south side of the Rheidol valley were consolidated as Rheidol
       United Mines in 1855, and working continued until 1933. Cwm Rheidol worked
       zinc from 1900 to 1912. The valley's mines are part of the Central Wales
@@ -189,14 +250,9 @@ sections:
       modelled historical output, **not** a reserve or resource. Open the
       [Cwm Rheidol mine record](state:cwm-rheidol) or the
       [Rheidol mines history stop](theme:rheidol-silver?stop=1).
-  - id: goginan
-    title: Goginan and Melindwr
-    state: goginan
-    citation_ids:
-      - cite-jones-1922
-      - cite-ridgway-silver-1983
-      - cite-walesher-rheidol
-    body: |
+
+      ### Goginan and Melindwr
+
       Goginan and Melindwr form another reporting unit in the Central Wales
       orefield. The unit records 244,904 ounces of silver and models a median of
       about 264,700 ounces. As with the Rheidol unit, the interval describes
@@ -206,6 +262,59 @@ sections:
       estimates; the [Goginan mine record](state:goginan-mine) shows one site
       inside it, and the [structure state](state:goginan-structure) adds the
       modern structural reading.
+
+      The district layer gives the regional context. The site pins are
+      individual records, and a lead mine is not automatically a silver mine.
+  - id: halkyn
+    title: "Halkyn and Minera: silver in the northern orefield"
+    state: halkyn-silver
+    citation_ids:
+      - cite-smith-north-wales-lead-zinc-1921
+      - cite-ridgway-silver-1983
+      - cite-burt-mineral-statistics-1983
+      - cite-coflein-halkyn-33941
+      - cite-gcr-halkyn
+    body: |
+      The Halkyn–Minera orefield is a Mississippi Valley-type lead–zinc district
+      in north-east Wales, with fluorite and associated minerals. Silver occurs
+      as a by-product of the lead–zinc ores, not as a separate mining industry.
+      Smith's memoir on the Carboniferous lead and zinc ores is the regional
+      anchor; the GCR volume describes the mineralisation.
+
+      The [north-east Wales silver unit](state:halkyn-silver) records no primary
+      silver output and models silver from grade assumptions. That is the same
+      accounting problem as Central Wales: lead and zinc were weighed and sold,
+      while silver was a grade-dependent extra. The model is a screening
+      estimate, not a reserve or a recovered total.
+
+      The [North East Wales guide](guide:north-east-wales?section=silver) follows
+      the lead–zinc orefield and the separate coalfield. This section adds the
+      silver ledger and the reason it is modelled rather than measured.
+  - id: parys
+    title: "Parys Mountain: silver from copper"
+    state: parys-silver
+    citation_ids:
+      - cite-harris-copper-king-1964
+      - cite-coflein-parys
+      - cite-gcr-parys
+      - cite-ridgway-silver-1983
+    body: |
+      Parys Mountain was a copper mine, not a silver mine. Silver occurred in
+      the copper ore and was recovered as a by-product of smelting and refining.
+      The mine's fame rests on copper: the Great Lode, the Mona mine and the
+      copper trade that made Anglesey a world producer in the late eighteenth
+      century.
+
+      The [Parys silver unit](state:parys-silver) is the model's separate silver
+      ledger. It records no primary silver output and models a silver estimate
+      from grade assumptions. That is an inference, not a recovery figure. The
+      copper production and the silver estimate are not the same number and must
+      not be added together.
+
+      The [Anglesey guide](guide:anglesey?section=parys) follows the copper
+      industry, and the [Welsh Copper guide](guide:welsh-copper?section=parys)
+      follows the smelting trade. This section adds the silver by-product without
+      turning Parys into a silver mine.
   - id: mint
     title: Aberystwyth and the mint
     state: aberystwyth-mint
@@ -259,6 +368,8 @@ sections:
       - cite-jones-1922
       - cite-ridgway-silver-1983
       - cite-nerc-cwmystwyth
+      - cite-smith-north-wales-lead-zinc-1921
+      - cite-harris-copper-king-1964
     body: |
       The register separates recorded production from modelled output. Recorded
       ounces are a floor taken from cited historical accounts. Reporting-unit
@@ -266,15 +377,46 @@ sections:
       assumptions. They are **modelled historical output**, never reserves or
       resources.
 
-      Gold and silver remain separate ledgers, and overlapping provinces are not
-      double counted. The [silver target synthesis](state:silver-targets) is a
-      favourability surface built from geology, structure and nearby records; it
-      is a screening aid, not a measurement.
+      The three settings are not one ledger. Central Wales has several
+      reporting units, Halkyn–Minera has the north-east Wales unit, and Parys
+      has its own unit. Gold and silver remain separate ledgers, and overlapping
+      provinces are not double counted. The [silver target
+      synthesis](state:silver-targets) is a favourability surface built from
+      geology, structure and nearby records; it is a screening aid, not a
+      measurement.
 
       > Read the interval, the assumptions and the evidence class before reading
       > the median. A prior-only row is not a measurement.
 
       The [Welsh Gold guide](guide:welsh-gold?section=law) explains the legal
       side of the same story; the [North East Wales
-      guide](guide:north-east-wales?section=silver) follows the Halkyn–Minera
-      silver unit.
+      guide](guide:north-east-wales?section=silver) follows the northern unit,
+      and the [Anglesey guide](guide:anglesey?section=parys) follows Parys.
+  - id: reading
+    title: Reading the Welsh silver map
+    state: welsh-silver-record
+    citation_ids:
+      - cite-ridgway-silver-1983
+      - cite-jones-1922
+      - cite-gcr-v36-wales
+      - cite-harris-copper-king-1964
+    body: |
+      A silver code in the register means that a source records silver, not that
+      silver paid for the mine. The [Welsh silver state](state:welsh-silver)
+      shows every published site with silver evidence; the
+      [recorded state](state:silver-recorded) shows the Central Wales sites
+      behind the original Rheidol and Ystwyth material.
+
+      The three regional settings have different coverage. Central Wales has the
+      deepest mine-level record; Halkyn–Minera has a strong lead–zinc record but
+      no primary silver output; Parys has a copper record with a separate silver
+      ledger. A modelled unit is an accounting geometry, not a mine outline, and
+      the units are not a single Welsh silver total.
+
+      The [Mid Wales guide](guide:mid-wales?section=van-llanidloes) and the
+      [South Wales guide](guide:south-wales?section=cardiff) show the surrounding
+      mining economies. The [North East Wales
+      guide](guide:north-east-wales?section=silver) and the
+      [Anglesey guide](guide:anglesey?section=parys) carry the regional detail.
+      Do not add the unit medians together and call the result Welsh silver
+      production.

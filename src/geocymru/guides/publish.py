@@ -302,6 +302,10 @@ def publish_guides(
     for slug, detail in sorted(details.items()):
         _write_json(root / f"{slug}.json", detail)
         files.append(f"guides/{slug}.json")
+    expected = {"index.json", *(f"{slug}.json" for slug in details)}
+    for path in root.glob("*.json"):
+        if path.name not in expected:
+            path.unlink()
     return {
         "guides": int(index["counts"]["guides"]),
         "guide_sections": int(index["counts"]["sections"]),

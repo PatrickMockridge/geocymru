@@ -5,23 +5,23 @@ inline links apply a **named canonical map state** or open a record panel. The
 catalogue opens with the chronological series: *Neolithic Wales*, *Pre-Roman
 Celtic Wales*, *Roman Wales*, *Post-Roman Wales*, *Medieval Wales*, *Early
 Industrial Wales*, *Victorian Wales* and *Twentieth-Century Wales*. These are
-followed by *Welsh Gold*, *Silver in the Rheidol Valley and Ceredigion*,
-*Welsh Copper*, *Welsh Coal*, *Welsh Slate*, *Anglesey*, *North East Wales*,
-*The Welsh Valleys*, *Mid Wales*, *South Wales* and *Welsh Railways*. The menu
-groups the catalogue as **Mineral**, **Geographical** and **Historical**;
-`order` still controls the flat catalogue and the sidebar list. The four
-earliest period guides anchor to the `neolithic-wales`, `iron-age-wales`,
-`post-roman-wales` and `medieval-wales` themes; the later period guides reuse
-`roman-mining`, `iron-and-steel`, `transport-and-ports` and
-`labour-and-community`. The copper
-guide anchors to the `great-orme` history theme. The regional guides anchor to
-`conder-tokens`, `halkyn-minera`, `iron-and-steel`, `rheidol-silver` and
-`swansea-smelting`; *Mid Wales* defers the mine-level Rheidol and mint story to
-the silver guide, and *South Wales* defers the valleys labour and disaster
-narrative to the valleys, coal and twentieth-century guides. *Welsh Railways*
-anchors to `transport-and-ports` and cross-links the regional and commodity
-guides. All of them cross-link the commodity guides. The reader's **Start the tour** button applies
-the guide's `start_state`; on mobile the reader is a bottom sheet with a
+followed by *Welsh Gold*, *Welsh Silver*, *Welsh Copper*, *Welsh Coal*,
+*Welsh Slate*, *Anglesey*, *North East Wales*, *The Welsh Valleys*, *Mid Wales*,
+*South Wales* and *Welsh Railways*. The menu groups the catalogue as
+**Mineral**, **Geographical** and **Historical**; `order` still controls the
+flat catalogue and the sidebar list. The four earliest period guides anchor to
+the `neolithic-wales`, `iron-age-wales`, `post-roman-wales` and `medieval-wales`
+themes; the later period guides reuse `roman-mining`, `iron-and-steel`,
+`transport-and-ports` and `labour-and-community`. The copper guide anchors to
+the `great-orme` history theme. The regional guides anchor to `conder-tokens`,
+`halkyn-minera`, `iron-and-steel`, `rheidol-silver` and `swansea-smelting`;
+*Mid Wales* defers the mine-level Rheidol and mint story to the silver guide,
+and *South Wales* defers the valleys labour and disaster narrative to the
+valleys, coal and twentieth-century guides. *Welsh Silver* anchors to
+`precious-metals-and-the-crown`; *Welsh Railways* anchors to
+`transport-and-ports` and cross-links the regional and commodity guides. All of
+them cross-link the commodity guides. The reader's **Start the tour** button
+applies the guide's `start_state`; on mobile the reader is a bottom sheet with a
 Map/Guide toggle.
 
 Guides are authored in `config/guides/*.yaml`, validated during

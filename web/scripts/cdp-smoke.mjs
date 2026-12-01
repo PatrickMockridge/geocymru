@@ -952,7 +952,7 @@ try {
     'victorian',
     'twentieth-century',
     'welsh-gold',
-    'rheidol-silver',
+    'welsh-silver',
     'welsh-copper',
     'welsh-coal',
     'welsh-slate',
@@ -982,6 +982,7 @@ try {
     throw new Error(`Guides menu groups are wrong: ${JSON.stringify(guideGroups)}`);
   }
   for (const [slug, zoom] of [
+    ['welsh-silver', 7.2],
     ['mid-wales', 8.4],
     ['south-wales', 8.6],
     ['welsh-railways', 7.5],

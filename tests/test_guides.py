@@ -162,7 +162,7 @@ def test_parse_inference_block_rejects_bad_shape(body: str) -> None:
 def test_parse_targets() -> None:
     assert parse_target("state:gold")["kind"] == "state"
     assert parse_target("theme:welsh-gold?stop=4")["stop"] == 4
-    assert parse_target("guide:rheidol-silver?section=mint")["section"] == "mint"
+    assert parse_target("guide:welsh-silver?section=mint")["section"] == "mint"
     assert parse_target("cite:cite-a")["kind"] == "citation"
     assert parse_target("https://example.org/a")["kind"] == "external"
 
@@ -176,7 +176,7 @@ def test_parse_targets() -> None:
         "data:text/html,x",
         "state:",
         "theme:welsh-gold?stop=99",
-        "guide:rheidol-silver?section=Bad Slug",
+        "guide:welsh-silver?section=Bad Slug",
         "unknown:value",
     ],
 )
@@ -287,7 +287,7 @@ def test_authored_guides_are_structurally_valid() -> None:
         "victorian",
         "twentieth-century",
         "welsh-gold",
-        "rheidol-silver",
+        "welsh-silver",
         "welsh-copper",
         "welsh-coal",
         "welsh-slate",
@@ -312,7 +312,7 @@ def test_authored_guides_are_structurally_valid() -> None:
     }
     assert {spec.slug for spec in specs if spec.group == "mineral"} == {
         "welsh-gold",
-        "rheidol-silver",
+        "welsh-silver",
         "welsh-copper",
         "welsh-coal",
         "welsh-slate",
