@@ -1,0 +1,12 @@
+asset_id,site_id,district_id
+tenure:asset:parys-mountain,wls:parys-mountain-393517,district:anglesey
+tenure:asset:clogau,wls:clogau-0a01f8,district:dolgellau_gold_belt
+tenure:asset:dolaucothi,wls:dolaucothi-74a4a6,district:dolaucothi
+tenure:asset:aberpergwm,wls:aberpergwm-mine-de9a3d,district:south_wales_coalfield
+tenure:asset:penrhyn,wls:penrhyn-quarry-63d24f,district:slate_belt
+tenure:asset:dinorwic,wls:dinorwic-quarry-9d3b31,district:slate_belt
+tenure:asset:great-orme,wls:great-orme-copper-mines-6912e8,district:great_orme
+tenure:asset:dylife,wls:dylife-adf203,district:central_wales
+tenure:asset:nantymwyn,wls:nantymwyn-f9abc4,district:central_wales
+tenure:asset:cwmystwyth,wls:cwmystwyth-263cbe,district:central_wales
+tenure:asset:van,wls:van-c197dd,district:central_wales

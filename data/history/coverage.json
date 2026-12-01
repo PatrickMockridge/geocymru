@@ -1,0 +1,435 @@
+{
+  "citations_by_scope": {
+    "national": 113,
+    "regional": 48,
+    "site": 79
+  },
+  "citations_by_tier": {
+    "1": 97,
+    "2": 85,
+    "3": 58
+  },
+  "documented_site_links": 82,
+  "generated_at": "2026-11-30T15:56:14+00:00",
+  "n_citations": 240,
+  "n_edges": 7575,
+  "n_nodes": 2965,
+  "n_sites": 2778,
+  "n_stops": 97,
+  "n_themes": 22,
+  "thematic_site_links": 1442,
+  "themes": [
+    {
+      "has_broad_tier1": true,
+      "has_tier1": true,
+      "lenses": [
+        "money",
+        "place"
+      ],
+      "n_citations": 3,
+      "n_sites_context": 80,
+      "n_sites_documented": 6,
+      "n_sites_thematic": 45,
+      "n_stops": 5,
+      "n_tier1": 1,
+      "n_tier2": 0,
+      "n_tier3": 2,
+      "subject": "Copper",
+      "theme_id": "hist:theme:conder-tokens",
+      "title": "The Conder token revolution"
+    },
+    {
+      "has_broad_tier1": true,
+      "has_tier1": true,
+      "lenses": [
+        "resource"
+      ],
+      "n_citations": 5,
+      "n_sites_context": 253,
+      "n_sites_documented": 5,
+      "n_sites_thematic": 78,
+      "n_stops": 5,
+      "n_tier1": 1,
+      "n_tier2": 0,
+      "n_tier3": 4,
+      "subject": "Gold",
+      "theme_id": "hist:theme:welsh-gold",
+      "title": "Welsh gold"
+    },
+    {
+      "has_broad_tier1": true,
+      "has_tier1": true,
+      "lenses": [
+        "place"
+      ],
+      "n_citations": 4,
+      "n_sites_context": 769,
+      "n_sites_documented": 7,
+      "n_sites_thematic": 220,
+      "n_stops": 5,
+      "n_tier1": 1,
+      "n_tier2": 2,
+      "n_tier3": 1,
+      "subject": "Lead, zinc and silver",
+      "theme_id": "hist:theme:rheidol-silver",
+      "title": "Rheidol and Ystwyth valleys: lead, zinc and silver"
+    },
+    {
+      "has_broad_tier1": true,
+      "has_tier1": true,
+      "lenses": [
+        "resource",
+        "labour"
+      ],
+      "n_citations": 4,
+      "n_sites_context": 390,
+      "n_sites_documented": 6,
+      "n_sites_thematic": 592,
+      "n_stops": 5,
+      "n_tier1": 1,
+      "n_tier2": 0,
+      "n_tier3": 3,
+      "subject": "Coal",
+      "theme_id": "hist:theme:coal",
+      "title": "Coal"
+    },
+    {
+      "has_broad_tier1": true,
+      "has_tier1": true,
+      "lenses": [
+        "resource",
+        "labour"
+      ],
+      "n_citations": 3,
+      "n_sites_context": 299,
+      "n_sites_documented": 4,
+      "n_sites_thematic": 119,
+      "n_stops": 5,
+      "n_tier1": 1,
+      "n_tier2": 0,
+      "n_tier3": 2,
+      "subject": "Slate",
+      "theme_id": "hist:theme:slate",
+      "title": "Slate"
+    },
+    {
+      "has_broad_tier1": true,
+      "has_tier1": true,
+      "lenses": [
+        "resource",
+        "labour"
+      ],
+      "n_citations": 4,
+      "n_sites_context": 403,
+      "n_sites_documented": 5,
+      "n_sites_thematic": 63,
+      "n_stops": 5,
+      "n_tier1": 1,
+      "n_tier2": 0,
+      "n_tier3": 3,
+      "subject": "Iron and steel",
+      "theme_id": "hist:theme:iron-and-steel",
+      "title": "Iron and steel"
+    },
+    {
+      "has_broad_tier1": true,
+      "has_tier1": true,
+      "lenses": [
+        "place",
+        "period"
+      ],
+      "n_citations": 4,
+      "n_sites_context": 9,
+      "n_sites_documented": 3,
+      "n_sites_thematic": 6,
+      "n_stops": 4,
+      "n_tier1": 1,
+      "n_tier2": 2,
+      "n_tier3": 1,
+      "subject": "Copper",
+      "theme_id": "hist:theme:great-orme",
+      "title": "Great Orme and prehistoric copper"
+    },
+    {
+      "has_broad_tier1": true,
+      "has_tier1": true,
+      "lenses": [
+        "place"
+      ],
+      "n_citations": 3,
+      "n_sites_context": 400,
+      "n_sites_documented": 4,
+      "n_sites_thematic": 202,
+      "n_stops": 4,
+      "n_tier1": 1,
+      "n_tier2": 0,
+      "n_tier3": 2,
+      "subject": "Lead, zinc and silver",
+      "theme_id": "hist:theme:halkyn-minera",
+      "title": "Halkyn–Minera lead and zinc"
+    },
+    {
+      "has_broad_tier1": true,
+      "has_tier1": true,
+      "lenses": [
+        "place"
+      ],
+      "n_citations": 3,
+      "n_sites_context": 347,
+      "n_sites_documented": 2,
+      "n_sites_thematic": 0,
+      "n_stops": 5,
+      "n_tier1": 2,
+      "n_tier2": 0,
+      "n_tier3": 1,
+      "subject": "Copper",
+      "theme_id": "hist:theme:swansea-smelting",
+      "title": "Swansea Copperopolis"
+    },
+    {
+      "has_broad_tier1": true,
+      "has_tier1": true,
+      "lenses": [
+        "resource"
+      ],
+      "n_citations": 3,
+      "n_sites_context": 40,
+      "n_sites_documented": 2,
+      "n_sites_thematic": 117,
+      "n_stops": 4,
+      "n_tier1": 2,
+      "n_tier2": 0,
+      "n_tier3": 1,
+      "subject": "Industrial minerals",
+      "theme_id": "hist:theme:stone-and-industrial-minerals",
+      "title": "Stone, lime and industrial minerals"
+    },
+    {
+      "has_broad_tier1": true,
+      "has_tier1": true,
+      "lenses": [
+        "period"
+      ],
+      "n_citations": 3,
+      "n_sites_context": 17,
+      "n_sites_documented": 2,
+      "n_sites_thematic": 0,
+      "n_stops": 4,
+      "n_tier1": 1,
+      "n_tier2": 0,
+      "n_tier3": 2,
+      "subject": "Gold",
+      "theme_id": "hist:theme:roman-mining",
+      "title": "Roman gold at Dolaucothi"
+    },
+    {
+      "has_broad_tier1": true,
+      "has_tier1": true,
+      "lenses": [
+        "law"
+      ],
+      "n_citations": 4,
+      "n_sites_context": 1169,
+      "n_sites_documented": 1,
+      "n_sites_thematic": 0,
+      "n_stops": 4,
+      "n_tier1": 1,
+      "n_tier2": 1,
+      "n_tier3": 2,
+      "subject": "Cross-cutting",
+      "theme_id": "hist:theme:mines-royal",
+      "title": "Mines Royal and the Aberystwyth mint"
+    },
+    {
+      "has_broad_tier1": true,
+      "has_tier1": true,
+      "lenses": [
+        "labour"
+      ],
+      "n_citations": 5,
+      "n_sites_context": 1313,
+      "n_sites_documented": 3,
+      "n_sites_thematic": 0,
+      "n_stops": 5,
+      "n_tier1": 1,
+      "n_tier2": 0,
+      "n_tier3": 4,
+      "subject": "Cross-cutting",
+      "theme_id": "hist:theme:labour-and-community",
+      "title": "Labour, disaster and community"
+    },
+    {
+      "has_broad_tier1": true,
+      "has_tier1": true,
+      "lenses": [
+        "transport"
+      ],
+      "n_citations": 5,
+      "n_sites_context": 544,
+      "n_sites_documented": 3,
+      "n_sites_thematic": 0,
+      "n_stops": 4,
+      "n_tier1": 1,
+      "n_tier2": 0,
+      "n_tier3": 4,
+      "subject": "Cross-cutting",
+      "theme_id": "hist:theme:transport-and-ports",
+      "title": "Transport, ports and export"
+    },
+    {
+      "has_broad_tier1": true,
+      "has_tier1": true,
+      "lenses": [
+        "environment"
+      ],
+      "n_citations": 4,
+      "n_sites_context": 0,
+      "n_sites_documented": 3,
+      "n_sites_thematic": 0,
+      "n_stops": 5,
+      "n_tier1": 2,
+      "n_tier2": 0,
+      "n_tier3": 2,
+      "subject": "Cross-cutting",
+      "theme_id": "hist:theme:environment-and-legacy",
+      "title": "Environment, heritage and the future"
+    },
+    {
+      "has_broad_tier1": true,
+      "has_tier1": true,
+      "lenses": [
+        "science"
+      ],
+      "n_citations": 4,
+      "n_sites_context": 0,
+      "n_sites_documented": 2,
+      "n_sites_thematic": 0,
+      "n_stops": 4,
+      "n_tier1": 3,
+      "n_tier2": 0,
+      "n_tier3": 1,
+      "subject": "Cross-cutting",
+      "theme_id": "hist:theme:science-and-survey",
+      "title": "Science, survey and geology"
+    },
+    {
+      "has_broad_tier1": true,
+      "has_tier1": true,
+      "lenses": [
+        "law"
+      ],
+      "n_citations": 6,
+      "n_sites_context": 1444,
+      "n_sites_documented": 5,
+      "n_sites_thematic": 0,
+      "n_stops": 6,
+      "n_tier1": 5,
+      "n_tier2": 1,
+      "n_tier3": 0,
+      "subject": "Cross-cutting",
+      "theme_id": "hist:theme:precious-metals-and-the-crown",
+      "title": "Gold, silver and the Crown"
+    },
+    {
+      "has_broad_tier1": true,
+      "has_tier1": true,
+      "lenses": [
+        "period",
+        "resource",
+        "place"
+      ],
+      "n_citations": 3,
+      "n_sites_context": 0,
+      "n_sites_documented": 0,
+      "n_sites_thematic": 0,
+      "n_stops": 3,
+      "n_tier1": 3,
+      "n_tier2": 0,
+      "n_tier3": 0,
+      "subject": "Cross-cutting",
+      "theme_id": "hist:theme:neolithic-wales",
+      "title": "Neolithic Wales"
+    },
+    {
+      "has_broad_tier1": true,
+      "has_tier1": true,
+      "lenses": [
+        "period",
+        "place",
+        "resource"
+      ],
+      "n_citations": 3,
+      "n_sites_context": 0,
+      "n_sites_documented": 0,
+      "n_sites_thematic": 0,
+      "n_stops": 3,
+      "n_tier1": 3,
+      "n_tier2": 0,
+      "n_tier3": 0,
+      "subject": "Cross-cutting",
+      "theme_id": "hist:theme:iron-age-wales",
+      "title": "Iron Age Wales"
+    },
+    {
+      "has_broad_tier1": true,
+      "has_tier1": true,
+      "lenses": [
+        "period",
+        "place",
+        "law"
+      ],
+      "n_citations": 3,
+      "n_sites_context": 0,
+      "n_sites_documented": 0,
+      "n_sites_thematic": 0,
+      "n_stops": 3,
+      "n_tier1": 3,
+      "n_tier2": 0,
+      "n_tier3": 0,
+      "subject": "Cross-cutting",
+      "theme_id": "hist:theme:post-roman-wales",
+      "title": "Post-Roman Wales"
+    },
+    {
+      "has_broad_tier1": true,
+      "has_tier1": true,
+      "lenses": [
+        "period",
+        "resource",
+        "place"
+      ],
+      "n_citations": 3,
+      "n_sites_context": 769,
+      "n_sites_documented": 0,
+      "n_sites_thematic": 0,
+      "n_stops": 3,
+      "n_tier1": 3,
+      "n_tier2": 0,
+      "n_tier3": 0,
+      "subject": "Cross-cutting",
+      "theme_id": "hist:theme:medieval-wales",
+      "title": "Medieval Wales"
+    },
+    {
+      "has_broad_tier1": true,
+      "has_tier1": true,
+      "lenses": [
+        "labour",
+        "place",
+        "period"
+      ],
+      "n_citations": 7,
+      "n_sites_context": 474,
+      "n_sites_documented": 2,
+      "n_sites_thematic": 0,
+      "n_stops": 6,
+      "n_tier1": 6,
+      "n_tier2": 1,
+      "n_tier3": 0,
+      "subject": "Cross-cutting",
+      "theme_id": "hist:theme:deindustrialisation-and-after",
+      "title": "Deindustrialisation and after"
+    }
+  ],
+  "themes_with_tier1": 22
+}

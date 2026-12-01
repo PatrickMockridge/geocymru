@@ -1,0 +1,181 @@
+# GeoCymru — consolidated open geology and mining data for Wales
+
+2778 deduplicated mine, quarry and working sites, assembled from open sources.
+Canonical coordinates are WGS84. British National Grid eastings/northings are
+retained on every record.
+
+## Data files
+- /data/sites.geojson — all published sites
+- /data/sites.csv — flat register
+- /data/sites.parquet — typed register
+- /data/site_sources.csv — one row per source record behind each site
+- /data/search-index.json — compact client search index
+- /data/sqlite/geocymru.sqlite — queryable SQLite export
+- /data/datapackage.json — Frictionless metadata and checksums
+- /data/layers.json — map layers with licences
+- /data/site_commodities.csv — commodity evidence with basis and confidence
+- /data/site_geology.csv — host rock, cover and fault distance
+- /data/site_workings.csv — access type, depth class and mineralisation style
+- /data/site_terrain.csv — elevation, slope, relief, TPI and landform
+- /data/site_surface.csv — surface-expression class and feature flags
+- /data/site_inference.json — full inferred profile per site
+- /data/mine_clusters.csv — interpreted structural clusters and their trend
+- /data/mine_clusters.json — cluster summaries with trend midpoints
+- /data/site_structure.csv — per-site cluster role, axis position and convergence
+- /data/site_associations.csv — quarry/stoneworking probes linked to metal mines
+- /data/districts.geojson — approximate mining districts
+- /data/district_profiles.json — measured profile and inferred model per district
+- /data/history/index.json — curated history themes and counts
+- /data/history/graph.json — full history node/edge graph
+- /data/history/themes/<id>.json — theme stops, documented sites and citations
+- /data/history/citations.json — bibliography
+- /data/guides/index.json — guided tours catalogue and their start states
+- /data/guides/<slug>.json — article blocks, named canonical map states and citations
+- /data/history_edges.csv — flat edge list
+- /data/history_nodes.csv — flat node list
+- /data/site_history.csv — site-to-history links
+- /data/precious/index.json — gold/silver reporting-unit catalogue and Wales totals
+- /data/precious/targets.geojson — current gold/silver synthesis targets
+- /data/precious/sites.geojson — per-site modelled output and interval
+- /data/precious/assumptions.json — draws, seed and the reachable method
+- /data/precious_estimates.csv — unit and parent-record estimates
+- /data/precious_production.csv — cited production ledger
+
+## History graph
+The curated history graph links every published site to its district and stated
+commodities, and links documented sites, people, organisations, events, artefacts
+and places to curated history themes. Rows use:
+- `evidence_class`: `stated`, `observed`, `inferred` or `curated`.
+- `link_basis`: `documented` (cited), `thematic` (rule-based, inferred, confidence
+  <= 0.85) or `structural` (district context, not a site-level historical claim).
+Curated prose is project-authored synthesis with citations. No Wikipedia article
+text and no coal-tip geometry are published. Images are hotlinked from Wikimedia
+Commons with per-file licence and attribution.
+
+## Guides
+`guides/index.json` lists the guided tours, each tagged with a `group`
+(`mineral`, `geographical` or `historical`). Each `guides/<slug>.json` contains
+typed article blocks, resolved citations and named map states. A state is a
+complete canonical map state (`view`, `filters`, `layers`, `query`, `colourBy`,
+`precious`, `terrain3d`, `synthesis`, `focus`); apply it atomically rather than
+merging its filters. Guide prose is original GeoCymru synthesis, CC BY 4.0, with
+per-section citations; images keep their per-file Commons licence. See
+`docs/guides.md`.
+
+## Gold and silver prospectivity
+The precious-metals layer groups Welsh gold and silver occurrences into 13
+non-overlapping reporting units, then models historical output with a Bayesian
+Monte Carlo. Recorded output is a floor; the reachable model applies a flat
+lognormal under-reporting uplift and hardcoded P10/P50/P90 quantiles. Size-class,
+cluster-sparsity and Crown-bias priors are not applied. Intervals are 80%
+percentile intervals (P10-P90), not reserves or resources. Upstream sources are
+BGS 1:625k, LiDAR, NMRW, GCR/RIG and cited production anchors. See
+`docs/precious-metals.md`.
+
+MCP precious tools: `precious_overview`, `precious_units`, `precious_unit`,
+`precious_tracts`, `precious_tract`, `precious_for_site`,
+`precious_estimates`, `precious_validation`. Resources:
+`geocymru://precious/schema`, `geocymru://precious/assumptions`.
+
+MCP history tools: `history_search`, `history_get`, `history_relations`,
+`history_neighbourhood`, `site_history`, `history_themes`, `history_theme`,
+`history_timeline`, `history_citations`. Resources:
+`geocymru://history/schema`, `geocymru://history/themes`,
+`geocymru://history/citations`.
+
+## Rules
+- Coal-tip locations are NOT included. The publisher restricts them to personal
+  viewing, so the map links out to the official GOV.WALES viewer instead.
+- OpenStreetMap features are never merged into this register; they are published
+  separately under ODbL 1.0 with attribution.
+- OpenHistoricalMap railway lines are a separate CC0 collection under `ohm/`;
+  they are not OpenStreetMap and are never merged into the register.
+- BGS 1:50k geology, BritPits and BGS Mineral Resources are premium products and
+  are excluded. The geology layer is BGS 1:625k under the Open Government Licence.
+- Every site carries `n_sources` and `confidence`. Treat `confidence < 0.7` as a
+  single-source record, not an established fact.
+- Map filters are positive selections: a checked set is the set of allowed
+  values. `commodities_key` is a delimited token such as `|AU|PB|`; `|NONE|`
+  means no commodity evidence after inference. The full model is in the
+  repository's `docs/state-model.md`.
+
+## Measured vs inferred
+
+Source fields are measured or stated. The underground model is inferred:
+- `evidence_class` is `stated`, `observed` or `inferred`.
+- `basis` records why: `source:<id>:<field>`, `spatial:<id>:<feature>`,
+  `rule:<rule_id>`, `model:<system_id>`, `dem:lidar_dtm_1m`.
+- Inferred confidence never exceeds 0.85.
+- `depth_class` is a band, not a measurement. There is no open 3D void geometry.
+- Host rock comes from BGS 1:625k point-in-polygon; it is regional, not site-scale.
+- A heritage feature that is not recorded is "not recorded", not necessarily absent.
+
+## Site structure
+`mine_clusters` groups stated/observed metal sites within 1 km, capped at a 4 km
+span and at least three anchors. A principal-axis trend is published only with
+at least four anchors and linearity >= 0.60; `site_associations` links quarries
+and stoneworkings to nearby metal mines as outcrop proxies. `site_structure`
+combines cluster, trend, probe and commodity coherence into a convergence score.
+Stated/observed commodities are the only anchors: inferred commodities never
+seed a cluster or a probe. A trend is an alignment of recorded workings, not a
+mapped vein, and none of these layers is a resource estimate. MCP tools:
+`mine_clusters`, `mine_cluster`.
+
+## Stewardship and mineral tenure
+
+`tenure/` records cited, dated assertions, not an ownership register. Rights are
+Crown Mines Royal, MRA coal vesting, freehold minerals, lease, option or licence.
+Status dimensions are operational, regulatory and use. Same-rank conflicts resolve
+to unknown; stale records say "last recorded". Individual proprietors, officers
+and PSCs are never published. MCP: `tenure_for_site`, `tenure_asset`,
+`tenure_organisation`, `tenure_status`, `tenure_rights`, `tenure_search`.
+
+## Source corpus
+
+`corpus/` contains page-level OCR passages for public-domain and openly licensed
+works only. In-copyright works are citation-only and never expose text. A passage
+carries a work id, page locator, licence and attribution; OCR is not a factual
+authority. MCP: `corpus_search`, `corpus_passage`, `corpus_work`.
+
+## Sources
+- bgs_625k: BGS Geology 1:625,000 — OGL-3.0 (lane: open)
+- bgs_earthwise: BGS Earthwise — OGL-3.0 (lane: open)
+- bgs_premium: BGS premium products (1:50k geology, BritPits, Mineral Resources) — commercial (lane: no_publication)
+- bgs_soil_atlas: BGS Advanced Soil Geochemical Atlas (England and Wales) — OGL-3.0 (lane: open)
+- bhl: Biodiversity Heritage Library — per-item (lane: per_item)
+- britpits_index: BGS BritPits index — OGL-3.0 (lane: derived_display)
+- cadw: Cadw — OGL-3.0 (lane: open)
+- coal_tips: Disused Coal Tips in Wales — restricted (lane: citation)
+- companies_house: Companies House — Companies House public data (lane: derived_display)
+- crown_estate: The Crown Estate — Mines Royal — not-open (lane: citation)
+- edgar: SEC EDGAR — public-record (lane: citation)
+- gcr: Geological Conservation Review Sites — OGL-3.0 (lane: open)
+- geocymru_curated: GeoCymru curated history and guides — CC-BY-4.0 (lane: open)
+- google_books: Google Books — mixed (lane: citation)
+- hathitrust: HathiTrust — per-item (lane: per_item)
+- hmlr_inspire: HM Land Registry INSPIRE Index Polygons — OGL-3.0 (lane: open)
+- hmlr_title: HM Land Registry title register — not-open (lane: citation)
+- internet_archive: Internet Archive — per-item (lane: per_item)
+- lidar_wales: Welsh Government LiDAR — OGL-3.0 (lane: open)
+- metal_mines: Metal Mines — OGL-3.0 (lane: open)
+- mindat: Mindat — all-rights-reserved (lane: citation)
+- minescan: MINESCAN — OGL-3.0 (lane: open)
+- mra: Mining Remediation Authority — OGL-3.0 (lane: open)
+- nmrw: National Monuments Record of Wales — heritage assets — OGL-3.0 (lane: open)
+- nrw_public_register: Natural Resources Wales public register — mixed (lane: citation)
+- ohm: OpenHistoricalMap — CC0-1.0 (lane: open)
+- osm: OpenStreetMap — ODbL-1.0 (lane: open_sharealike)
+- rigs: Regionally Important Geodiversity Sites — OGL-3.0 (lane: open)
+- rns: London Stock Exchange RNS — restricted (lane: citation)
+- sedar_plus: SEDAR+ — public-record (lane: citation)
+- wfd_catchments: WFD River Waterbody Catchments Cycle 3 — OGL-3.0 (lane: open)
+- wfd_rivers: WFD River Waterbodies Cycle 3 (2024 interim) — OGL-3.0 (lane: open)
+- wikidata: Wikidata — CC0-1.0 (lane: open)
+- wikimedia_commons: Wikimedia Commons — per-file (lane: open)
+- wikipedia: Wikipedia — CC-BY-SA-4.0 (lane: derived_display)
+- wikisource: Wikisource — per-item (lane: per_item)
+
+## Example queries
+- "Which sites produced gold?" → filter commodities contains AU
+- "What was mined near Dolgellau between 1850 and 1900?" → bbox + first_year/last_year
+- "Which GCR sites are within 5 km of a metal mine?" → designations + site proximity

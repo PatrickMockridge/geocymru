@@ -1,0 +1,348 @@
+{
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "Bevins, R.E., Young, B., Mason, J.S., Manning, D.A.C. and Symes, R.F.",
+      "citation_id": "cite-gcr-v36-wales",
+      "doi": "",
+      "isbn": "9781861075666",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "National synthesis; anchors the mineralisation themes.",
+      "passage_id": "",
+      "publisher": "Geological Conservation Review Series No. 36, JNCC",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Mineralization of England and Wales",
+      "url": "https://data.jncc.gov.uk/data/b007d9e3-a803-4464-bc61-85f4a1d5dd3f/gcr-v36-mineralization-england-wales-c5.pdf",
+      "work_id": "",
+      "year": 2010
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-great-orme-33779",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 33779; Great Orme.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Great Orme copper mine",
+      "url": "https://coflein.gov.uk/en/site/33779/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Mighall, T.M., Timberlake, S., Grattan, J.P. and Forsyth, S.",
+      "citation_id": "cite-copa-hill",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "The paper concludes the Bronze Age target was principally copper, with minor lead.",
+      "passage_id": "",
+      "publisher": "Historical Metallurgy 34(1)",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "Bronze Age lead mining at Copa Hill, Cwmystwyth - fact or fantasy?",
+      "url": "https://hmsjournal.org/index.php/home/article/download/291/280",
+      "work_id": "",
+      "year": 2000
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Williams, R.A. and Le Carlier de Veslud, C.",
+      "citation_id": "cite-great-orme-antiquity",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Corrected metadata; Great Orme production and trade.",
+      "passage_id": "",
+      "publisher": "Antiquity 93(371)",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "Boom and bust in Bronze Age Britain: major copper production from the Great Orme mine and European trade, c. 1600-1400 BC",
+      "url": "https://doi.org/10.15184/aqy.2019.130",
+      "work_id": "",
+      "year": 2019
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-great-orme-bbc",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "BBC News",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 3,
+      "title": "Great Orme copper mine traded widely in Bronze Age",
+      "url": "https://www.bbc.com/news/uk-wales-50213846",
+      "work_id": "",
+      "year": null
+    }
+  ],
+  "context_sites": [],
+  "documented_sites": [
+    {
+      "basis": "curated:site_link:great-orme",
+      "citation_ids": [
+        "cite-gcr-v36-wales",
+        "cite-great-orme-antiquity",
+        "cite-great-orme-bbc"
+      ],
+      "confidence": 0.9,
+      "lat": 53.33721532235602,
+      "lon": -3.877263611798065,
+      "name": "ADITS  GREAT ORME",
+      "site_id": "wls:adits-great-orme-be57a0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:great-orme",
+      "citation_ids": [
+        "cite-copa-hill"
+      ],
+      "confidence": 0.9,
+      "lat": 52.360353,
+      "lon": -3.7541818,
+      "name": "Copa Hill",
+      "site_id": "wls:copa-hill-1e74c3",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:great-orme",
+      "citation_ids": [
+        "cite-coflein-great-orme-33779",
+        "cite-great-orme-antiquity",
+        "cite-great-orme-bbc"
+      ],
+      "confidence": 0.9,
+      "lat": 53.330984,
+      "lon": -3.8479607,
+      "name": "Great Orme Copper Mines",
+      "site_id": "wls:great-orme-copper-mines-6912e8",
+      "site_type": "mine_underground"
+    }
+  ],
+  "stops": [
+    {
+      "citation_ids": [
+        "cite-great-orme-antiquity",
+        "cite-great-orme-bbc"
+      ],
+      "entity_ids": [
+        "hist:event:great-orme-bronze-age",
+        "hist:place:great-orme"
+      ],
+      "lat": 53.336,
+      "lon": -3.854,
+      "node_id": "hist:event:great-orme-bronze-age",
+      "site_ids": [
+        "wls:great-orme-copper-mines-6912e8",
+        "wls:adits-great-orme-be57a0"
+      ],
+      "stop_index": 0,
+      "text": "Great Orme's copper workings are the largest known Bronze Age copper mine. The strongest production evidence is around 1600–1400 BC; the earlier dating is less secure.\n\n\nThe mine is prehistoric, not Roman. Its copper reached communities across Britain and Europe.\n",
+      "theme_id": "hist:theme:great-orme",
+      "title": "The Bronze Age mine",
+      "zoom": 13.0
+    },
+    {
+      "citation_ids": [
+        "cite-coflein-great-orme-33779",
+        "cite-great-orme-bbc"
+      ],
+      "entity_ids": [
+        "hist:place:great-orme"
+      ],
+      "lat": 53.336,
+      "lon": -3.854,
+      "node_id": "hist:place:great-orme",
+      "site_ids": [
+        "wls:great-orme-copper-mines-6912e8"
+      ],
+      "stop_index": 1,
+      "text": "The Great Orme is a limestone headland near Llandudno. Its copper minerals occur in dolomite-hosted veins and cavities.\n\n\nThe headland also has nineteenth-century workings and a visitor mine; the prehistoric story is distinct from those later operations.\n",
+      "theme_id": "hist:theme:great-orme",
+      "title": "The Great Orme",
+      "zoom": 12.0
+    },
+    {
+      "citation_ids": [
+        "cite-copa-hill"
+      ],
+      "entity_ids": [
+        "hist:event:copa-hill-bronze-age",
+        "hist:place:cwmystwyth"
+      ],
+      "lat": 52.36,
+      "lon": -3.78,
+      "node_id": "hist:event:copa-hill-bronze-age",
+      "site_ids": [
+        "wls:copa-hill-1e74c3"
+      ],
+      "stop_index": 2,
+      "text": "Copa Hill at Cwmystwyth has evidence of Bronze Age copper working, with only minor and possibly incidental lead. The dates and scale are debated, so the graph presents it as prehistoric activity with uncertainty.\n\n\nCopa Hill links the deep-time story to the Central Wales orefield and the later lead–zinc mines.\n",
+      "theme_id": "hist:theme:great-orme",
+      "title": "Copa Hill",
+      "zoom": 12.0
+    },
+    {
+      "citation_ids": [
+        "cite-great-orme-antiquity",
+        "cite-great-orme-bbc"
+      ],
+      "entity_ids": [
+        "hist:event:great-orme-bronze-age",
+        "hist:place:great-orme"
+      ],
+      "lat": 53.336,
+      "lon": -3.854,
+      "node_id": "hist:event:great-orme-bronze-age",
+      "site_ids": [],
+      "stop_index": 3,
+      "text": "Great Orme copper was traded widely in the Bronze Age. Its output connected north Wales to networks that moved metal, ideas and people across Europe.\n\n\nThe graph records the trade as an association of the mining event with copper, not as a reconstructed shipment list.\n",
+      "theme_id": "hist:theme:great-orme",
+      "title": "Copper and trade",
+      "zoom": 8.0
+    }
+  ],
+  "thematic_sites": [
+    {
+      "basis": "rule:great-orme:copper-great-orme",
+      "citation_ids": [
+        "cite-great-orme-antiquity",
+        "cite-great-orme-bbc"
+      ],
+      "confidence": 0.8,
+      "lat": 53.338395835203656,
+      "lon": -3.8592910481012828,
+      "name": "HAFNANT",
+      "site_id": "wls:hafnant-88b06c",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:great-orme:copper-great-orme",
+      "citation_ids": [
+        "cite-great-orme-antiquity",
+        "cite-great-orme-bbc"
+      ],
+      "confidence": 0.8,
+      "lat": 53.33047358103938,
+      "lon": -3.848434127391539,
+      "name": "LLANDUDNO",
+      "site_id": "wls:llandudno-77a806",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:great-orme:copper-great-orme",
+      "citation_ids": [
+        "cite-great-orme-antiquity",
+        "cite-great-orme-bbc"
+      ],
+      "confidence": 0.8,
+      "lat": 53.33047358103938,
+      "lon": -3.848434127391539,
+      "name": "Llandudno Old Mine",
+      "site_id": "wls:llandudno-old-mine-3e541f",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:great-orme:copper-great-orme",
+      "citation_ids": [
+        "cite-great-orme-antiquity",
+        "cite-great-orme-bbc"
+      ],
+      "confidence": 0.8,
+      "lat": 53.29847750587528,
+      "lon": -3.824542330601003,
+      "name": "Marl",
+      "site_id": "wls:marl-4c7308",
+      "site_type": "unknown"
+    },
+    {
+      "basis": "rule:great-orme:copper-great-orme",
+      "citation_ids": [
+        "cite-great-orme-antiquity",
+        "cite-great-orme-bbc"
+      ],
+      "confidence": 0.8,
+      "lat": 53.29847750587528,
+      "lon": -3.824542330601003,
+      "name": "MARL THE",
+      "site_id": "wls:marl-the-c3162b",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:great-orme:copper-great-orme",
+      "citation_ids": [
+        "cite-great-orme-antiquity",
+        "cite-great-orme-bbc"
+      ],
+      "confidence": 0.8,
+      "lat": 53.32798693055278,
+      "lon": -3.8348116251981113,
+      "name": "Ty-Gwyn",
+      "site_id": "wls:ty-gwyn-a521c2",
+      "site_type": "workings"
+    }
+  ],
+  "theme": {
+    "citation_ids": [
+      "cite-gcr-v36-wales",
+      "cite-copa-hill",
+      "cite-great-orme-antiquity",
+      "cite-great-orme-bbc"
+    ],
+    "commodities": [
+      "CU"
+    ],
+    "confidence": 0.9,
+    "date_display": "c. 1600–1400 BC",
+    "date_end": -1400,
+    "date_start": -1600,
+    "description": "Great Orme is the largest known Bronze Age copper mine. Its workings are Bronze Age, with the strongest production evidence around 1600–1400 BC, and its copper was traded across Bronze Age Europe.",
+    "evidence_class": "curated",
+    "id": "hist:theme:great-orme",
+    "image_attribution": "Llywelyn2000",
+    "image_licence": "CC BY-SA 4.0",
+    "image_licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image_page_url": "https://commons.wikimedia.org/wiki/File:Mwyngloddiau_Copr_y_Gogarth_-_Great_Orme_Copper_Mines;_Mehefin_-_June_2023_01.jpg",
+    "image_title": "Mwyngloddiau Copr y Gogarth - Great Orme Copper Mines; Mehefin - June 2023 01.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Mwyngloddiau_Copr_y_Gogarth_-_Great_Orme_Copper_Mines%3B_Mehefin_-_June_2023_01.jpg/960px-Mwyngloddiau_Copr_y_Gogarth_-_Great_Orme_Copper_Mines%3B_Mehefin_-_June_2023_01.jpg",
+    "kind": "theme",
+    "label": "Great Orme and prehistoric copper",
+    "lenses": [
+      "place",
+      "period"
+    ],
+    "region": "North Wales",
+    "subject": "Copper",
+    "subtitle": "The Bronze Age mine under Llandudno"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "passages": [],
+  "work": {
+    "access_mode": "citation_only",
+    "attribution": "",
+    "authors": "Burnham, B. C.; Burnham, H.",
+    "citation_id": "cite-burnham-dolaucothi-2004",
+    "curation_status": "citation_only",
+    "index_status": "citation_only",
+    "licence": "citation-only",
+    "licence_url": "",
+    "n_pages": 0,
+    "n_passages": 0,
+    "note": "",
+    "provider": "google_books",
+    "publisher": "Oxbow Books",
+    "relevance": [
+      "dolaucothi",
+      "roman_gold"
+    ],
+    "rights_jurisdiction": "UK",
+    "rights_status": "in_copyright",
+    "scope": "regional",
+    "source_url": "",
+    "tier": 2,
+    "title": "Dolaucothi-Pumsaint: Survey and Excavations at a Roman Gold-Mining Complex",
+    "topics": [
+      "history",
+      "gold"
+    ],
+    "work_id": "work:burnham-dolaucothi-2004",
+    "year": 2004
+  }
+}

@@ -1,0 +1,2360 @@
+{
+  "counts": {
+    "guides": 19,
+    "links": 386,
+    "sections": 162
+  },
+  "generated_at": "2026-12-01T10:11:32+00:00",
+  "guides": [
+    {
+      "attribution": "GeoCymru contributors",
+      "citation_ids": [
+        "cite-coflein-bryn-celli-ddu-93827",
+        "cite-coflein-graig-lwyd-407068",
+        "cite-coflein-mynydd-rhiw-302263",
+        "cite-davies-history-wales-2007",
+        "cite-gcr-v36-wales",
+        "cite-lynch-prehistoric-wales-2000"
+      ],
+      "group": "historical",
+      "licence": "CC-BY-4.0",
+      "link_count": 12,
+      "period": {
+        "display": "c. 4000–2500 BC",
+        "end_year": -2500,
+        "start_year": -4000
+      },
+      "region": "Wales",
+      "section_count": 7,
+      "slug": "neolithic",
+      "start_state": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": true,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": true,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.9,
+          "lon": -3.8,
+          "z": 7.6
+        }
+      },
+      "state_count": 5,
+      "subject": "Stone",
+      "subtitle": "Stone axes, quarries and the first monument builders",
+      "summary": "Before metal, Neolithic communities quarried stone for axes and built chambered tombs. This guide follows the axe factories at Graig Lwyd and Mynydd Rhiw and the passage grave at Bryn Celli Ddu, and explains why the mining register has no Neolithic pins.",
+      "theme_slug": "neolithic-wales",
+      "title": "Neolithic Wales"
+    },
+    {
+      "attribution": "GeoCymru contributors",
+      "citation_ids": [
+        "cite-coflein-castell-henllys-94989",
+        "cite-coflein-llyn-cerrig-bach-401097",
+        "cite-coflein-tre-r-ceiri-95292",
+        "cite-crew-early-mining-1990",
+        "cite-davies-history-wales-2007",
+        "cite-gcr-v36-wales",
+        "cite-lynch-prehistoric-wales-2000"
+      ],
+      "group": "historical",
+      "licence": "CC-BY-4.0",
+      "link_count": 10,
+      "period": {
+        "display": "c. 800 BC–AD 43",
+        "end_year": 43,
+        "start_year": -800
+      },
+      "region": "Wales",
+      "section_count": 7,
+      "slug": "pre-roman",
+      "start_state": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": true,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": true,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.7,
+          "lon": -4.0,
+          "z": 7.6
+        }
+      },
+      "state_count": 5,
+      "subject": "Iron",
+      "subtitle": "Hillforts, metalwork and the world before Rome",
+      "summary": "The centuries before the Roman conquest were a world of hillforts, iron working and votive metalwork. This guide follows Tre'r Ceiri, Castell Henllys and Llyn Cerrig Bach, and explains why \"Celtic\" is a label for culture and language rather than a single people.",
+      "theme_slug": "iron-age-wales",
+      "title": "Pre-Roman Celtic Wales"
+    },
+    {
+      "attribution": "GeoCymru contributors",
+      "citation_ids": [
+        "cite-annels-burnham-dolaucothi-1995",
+        "cite-burnham-burnham-dolaucothi-2004",
+        "cite-coflein-dolaucothi-mine",
+        "cite-coflein-luentinum-fort",
+        "cite-coflein-pumsaint-complex",
+        "cite-davies-history-wales-2007",
+        "cite-dolaucothi-national-trust",
+        "cite-dolaucothi-wikipedia",
+        "cite-gcr-dolaucothi",
+        "cite-rib-luentinum-4854"
+      ],
+      "group": "historical",
+      "licence": "CC-BY-4.0",
+      "link_count": 10,
+      "period": {
+        "display": "AD 43–410",
+        "end_year": 410,
+        "start_year": 43
+      },
+      "region": "Wales",
+      "section_count": 7,
+      "slug": "roman",
+      "start_state": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": true,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": true,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.4,
+          "lon": -3.6,
+          "z": 7.4
+        }
+      },
+      "state_count": 7,
+      "subject": "Gold",
+      "subtitle": "Dolaucothi, water power and the Roman mining economy",
+      "summary": "The Roman conquest brought Dolaucothi into a wider imperial economy. This guide follows the gold mine, its water systems and the fort at Pumsaint, and separates the Roman evidence from the later mines recorded in the register.",
+      "theme_slug": "roman-mining",
+      "title": "Roman Wales"
+    },
+    {
+      "attribution": "GeoCymru contributors",
+      "citation_ids": [
+        "cite-coflein-dinas-powys-301314",
+        "cite-coflein-dolaucothi-mine",
+        "cite-coflein-offas-dyke-306866",
+        "cite-davies-age-of-conquest-2000",
+        "cite-davies-history-wales-2007",
+        "cite-davies-wales-early-middle-ages-1982",
+        "cite-gcr-v36-wales"
+      ],
+      "group": "historical",
+      "licence": "CC-BY-4.0",
+      "link_count": 9,
+      "period": {
+        "display": "AD 410–1066",
+        "end_year": 1066,
+        "start_year": 410
+      },
+      "region": "Wales",
+      "section_count": 7,
+      "slug": "post-roman",
+      "start_state": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": true,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": true,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.3,
+          "lon": -3.5,
+          "z": 7.4
+        }
+      },
+      "state_count": 5,
+      "subject": "Kingdoms",
+      "subtitle": "Kingdoms, frontiers and the documentary silence",
+      "summary": "After Rome withdrew, Wales fragmented into kingdoms and frontier zones. This guide reads the surviving places and earthworks, and is explicit about the mining evidence the period does not have.",
+      "theme_slug": "post-roman-wales",
+      "title": "Post-Roman Wales"
+    },
+    {
+      "attribution": "GeoCymru contributors",
+      "citation_ids": [
+        "cite-bick-mid-wales",
+        "cite-coflein-cwmystwyth-115",
+        "cite-davies-age-of-conquest-2000",
+        "cite-davies-history-wales-2007",
+        "cite-hughes-cwmystwyth-1981",
+        "cite-lewis-lead-mining-1967"
+      ],
+      "group": "historical",
+      "licence": "CC-BY-4.0",
+      "link_count": 9,
+      "period": {
+        "display": "1066–1485",
+        "end_year": 1485,
+        "start_year": 1066
+      },
+      "region": "Wales",
+      "section_count": 7,
+      "slug": "medieval",
+      "start_state": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "AG"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.4,
+          "lon": -3.7,
+          "z": 7.4
+        }
+      },
+      "state_count": 6,
+      "subject": "Lead and silver",
+      "subtitle": "Lead, silver, monasteries and lordship",
+      "summary": "Medieval Wales was a world of native princes, marcher lords and monastic estates. This guide follows the lead and silver workings at Cwmystwyth and in Cardiganshire, and sets them in the law and lordship of the period.",
+      "theme_slug": "medieval-wales",
+      "title": "Medieval Wales"
+    },
+    {
+      "attribution": "GeoCymru contributors",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cadw-hafod",
+        "cite-coflein-cyfarthfa",
+        "cite-coflein-dowlais",
+        "cite-coflein-parys",
+        "cite-coflein-penrhyn",
+        "cite-cyfarthfa-wikipedia",
+        "cite-davies-history-wales-2007",
+        "cite-dowlais-wikipedia",
+        "cite-evans-miskell-swansea-copper-2020",
+        "cite-gcr-parys",
+        "cite-gwyn-welsh-slate-2015",
+        "cite-hadfield-canals-south-wales-1960",
+        "cite-harris-copper-king-1964",
+        "cite-hbci-vol3-church-1986",
+        "cite-richards-slate-quarrying-2007",
+        "cite-trevithick-wikipedia",
+        "cite-wilkins-iron-steel-wales-1903",
+        "cite-williams-merthyr-rising-1978"
+      ],
+      "group": "historical",
+      "licence": "CC-BY-4.0",
+      "link_count": 15,
+      "period": {
+        "display": "c. 1700–1837",
+        "end_year": 1837,
+        "start_year": 1700
+      },
+      "region": "Wales",
+      "section_count": 8,
+      "slug": "early-industrial",
+      "start_state": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "FE",
+            "CU",
+            "SLATE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.4,
+          "lon": -3.6,
+          "z": 7.4
+        }
+      },
+      "state_count": 9,
+      "subject": "Iron and copper",
+      "subtitle": "Iron, copper, slate and the first industrial landscape",
+      "summary": "Before the railway age, Welsh ironworks, copper mines and slate quarries were already reshaping valleys and ports. This guide follows Merthyr, Parys, Swansea and Penrhyn, and the canals and tramroads that connected them.",
+      "theme_slug": "iron-and-steel",
+      "title": "Early Industrial Wales"
+    },
+    {
+      "attribution": "GeoCymru contributors",
+      "citation_ids": [
+        "cite-barrie-taff-vale-1950",
+        "cite-cardiff-docks-wikipedia",
+        "cite-chappell-port-cardiff-1939",
+        "cite-coflein-penrhyn",
+        "cite-davies-cardiff-bute-1981",
+        "cite-ffestiniog-railway-wikipedia",
+        "cite-gcr-dolgellau",
+        "cite-geikie-textbook-geology-1882",
+        "cite-gwyn-welsh-slate-2015",
+        "cite-hall-gold-merioneth-1988",
+        "cite-hbci-vol3-church-1986",
+        "cite-hodge-barry-2018",
+        "cite-jones-quarrymen-1981",
+        "cite-lewis-lead-mining-1967",
+        "cite-murchison-silurian-1839",
+        "cite-richards-slate-quarrying-2007",
+        "cite-strahan-coals-south-wales-1908",
+        "cite-strahan-south-wales-coalfield-1899",
+        "cite-taff-vale-wikipedia",
+        "cite-trevithick-wikipedia",
+        "cite-wilson-down-to-earth-1985"
+      ],
+      "group": "historical",
+      "licence": "CC-BY-4.0",
+      "link_count": 15,
+      "period": {
+        "display": "1837–1901",
+        "end_year": 1901,
+        "start_year": 1837
+      },
+      "region": "Wales",
+      "section_count": 8,
+      "slug": "victorian",
+      "start_state": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL",
+            "SLATE",
+            "AU",
+            "PB"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.4,
+          "lon": -3.45,
+          "z": 7.2
+        }
+      },
+      "state_count": 10,
+      "subject": "Coal and slate",
+      "subtitle": "Coal, slate, gold and the railway age",
+      "summary": "The Victorian period was the high tide of Welsh mineral production. This guide follows coal, slate, gold and lead, the railways and docks that carried them, and the survey science that mapped the ground beneath.",
+      "theme_slug": "transport-and-ports",
+      "title": "Victorian Wales"
+    },
+    {
+      "attribution": "GeoCymru contributors",
+      "citation_ids": [
+        "cite-aberfan-british-academy",
+        "cite-aberfan-tribunal-1967",
+        "cite-aberfan-wikipedia",
+        "cite-beatty-fothergill-gore-state-coalfields-2019",
+        "cite-coflein-gresford",
+        "cite-coflein-penrhyn",
+        "cite-coflein-senghenydd",
+        "cite-curtis-south-wales-miners-2013",
+        "cite-francis-history-on-our-side-2009",
+        "cite-gilbert-class-community-1992",
+        "cite-gov-wales-coal-tips",
+        "cite-gov-wales-mine-water-heat-2024",
+        "cite-gresford-report-1937",
+        "cite-hansard-1985-coal-dispute",
+        "cite-hbci-vol4-supple-1987",
+        "cite-hbci-vol5-ashworth-1986",
+        "cite-jones-last-rising-1985",
+        "cite-jones-quarrymen-1981",
+        "cite-law-commission-coal-tips-2022",
+        "cite-lindsay-penrhyn-strike-1987",
+        "cite-merthyr-rising-wikipedia",
+        "cite-newport-rising-wikipedia",
+        "cite-num-wikipedia",
+        "cite-ons-census-2021-wales-population",
+        "cite-senghenydd-report-1914",
+        "cite-tower-wikipedia",
+        "cite-welsh-government-regional-gva-2024",
+        "cite-wikipedia-aberpergwm"
+      ],
+      "group": "historical",
+      "licence": "CC-BY-4.0",
+      "link_count": 19,
+      "period": {
+        "display": "1901–2000",
+        "end_year": 2000,
+        "start_year": 1901
+      },
+      "region": "Wales",
+      "section_count": 10,
+      "slug": "twentieth-century",
+      "start_state": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL",
+            "SLATE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.0,
+          "lon": -3.45,
+          "z": 7.4
+        }
+      },
+      "state_count": 11,
+      "subject": "Coal and community",
+      "subtitle": "Nationalisation, disaster and the last deep mines",
+      "summary": "The twentieth century took Welsh mining from private ownership to nationalisation and then to closure. This guide follows the disasters at Senghenydd, Gresford and Aberfan, the slate lockout, the 1984–85 strike and the Tower buyout.",
+      "theme_slug": "labour-and-community",
+      "title": "Twentieth-Century Wales"
+    },
+    {
+      "attribution": "GeoCymru contributors",
+      "citation_ids": [
+        "cite-ag-v-morgan-1891",
+        "cite-bgs-gold-in-britain",
+        "cite-burnham-burnham-dolaucothi-2004",
+        "cite-case-of-mines-1568",
+        "cite-clogau-wikipedia",
+        "cite-dolaucothi-national-trust",
+        "cite-dolaucothi-wikipedia",
+        "cite-gcr-dolgellau",
+        "cite-gcr-v36-wales",
+        "cite-gwynfynydd-wikipedia",
+        "cite-hall-gold-merioneth-1988",
+        "cite-hansard-1891-gold-silver-wales",
+        "cite-hansard-1901-welsh-gold-royalties",
+        "cite-royal-mines-act-1688",
+        "cite-source-wfd",
+        "cite-visitwales-welsh-gold",
+        "cite-welsh-gold-wikipedia",
+        "cite-welsh-lidar"
+      ],
+      "group": "mineral",
+      "licence": "CC-BY-4.0",
+      "link_count": 19,
+      "period": {
+        "display": "Roman period–1998",
+        "end_year": 1998,
+        "start_year": 75
+      },
+      "region": "Wales",
+      "section_count": 9,
+      "slug": "welsh-gold",
+      "start_state": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "gold",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.45,
+          "lon": -3.6,
+          "z": 7.1
+        }
+      },
+      "state_count": 15,
+      "subject": "Gold",
+      "subtitle": "Roman mines, the Dolgellau rush and the royal ring",
+      "summary": "Welsh gold comes from a small number of quartz-vein and stratabound deposits. This guide follows the two best-known districts, the alluvial screening, the Crown's legal claim and the evidence the map actually holds.",
+      "theme_slug": "welsh-gold",
+      "title": "Welsh Gold"
+    },
+    {
+      "attribution": "GeoCymru contributors",
+      "citation_ids": [
+        "cite-ag-v-morgan-1891",
+        "cite-bgs-or1014",
+        "cite-boon-cardiganshire-1993",
+        "cite-burt-mineral-statistics-1983",
+        "cite-case-of-mines-1568",
+        "cite-coflein-halkyn-33941",
+        "cite-coflein-parys",
+        "cite-crown-estate-mines-royal",
+        "cite-cwmystwyth-wikipedia",
+        "cite-gcr-halkyn",
+        "cite-gcr-parys",
+        "cite-gcr-v36-wales",
+        "cite-hansard-1891-gold-silver-wales",
+        "cite-harris-copper-king-1964",
+        "cite-jones-1922",
+        "cite-morrieson-aberystwith-1913",
+        "cite-nerc-cwmystwyth",
+        "cite-ridgway-silver-1983",
+        "cite-royal-mines-act-1688",
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-walesher-rheidol"
+      ],
+      "group": "mineral",
+      "licence": "CC-BY-4.0",
+      "link_count": 28,
+      "period": {
+        "display": "1568–present",
+        "end_year": 2026,
+        "start_year": 1568
+      },
+      "region": "Wales",
+      "section_count": 8,
+      "slug": "welsh-silver",
+      "start_state": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AG"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.4,
+          "lon": -3.7,
+          "z": 7.2
+        }
+      },
+      "state_count": 16,
+      "subject": "Silver",
+      "subtitle": "Central Wales, Halkyn, Parys and the Crown",
+      "summary": "Welsh silver is usually a by-product: of lead and zinc in Central Wales and Halkyn–Minera, and of copper at Parys Mountain. This guide follows those three settings, the Crown's mineral law and the Aberystwyth mint, and keeps the Rheidol and Ystwyth material as the Central Wales core.",
+      "theme_slug": "precious-metals-and-the-crown",
+      "title": "Welsh Silver"
+    },
+    {
+      "attribution": "GeoCymru contributors",
+      "citation_ids": [
+        "cite-cadw-hafod",
+        "cite-coed-y-brenin-porphyry",
+        "cite-coflein-great-orme-33779",
+        "cite-coflein-parys",
+        "cite-conder-token-wikipedia",
+        "cite-copa-hill",
+        "cite-crew-early-mining-1990",
+        "cite-dwb-thomas-williams",
+        "cite-dykes-provincial-coinage-2004",
+        "cite-evans-miskell-swansea-copper-2020",
+        "cite-gcr-parys",
+        "cite-gcr-v36-wales",
+        "cite-great-orme-antiquity",
+        "cite-great-orme-bbc",
+        "cite-harris-copper-king-1964",
+        "cite-hilton-lower-swansea-1967",
+        "cite-morris-williams-coal-1958",
+        "cite-sillitoe-porphyry-2010",
+        "cite-williams-2023-great-orme"
+      ],
+      "group": "mineral",
+      "licence": "CC-BY-4.0",
+      "link_count": 26,
+      "period": {
+        "display": "Bronze Age–1980",
+        "end_year": 1980,
+        "start_year": -1600
+      },
+      "region": "Wales",
+      "section_count": 9,
+      "slug": "welsh-copper",
+      "start_state": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.55,
+          "lon": -3.5,
+          "z": 7.1
+        }
+      },
+      "state_count": 13,
+      "subject": "Copper",
+      "subtitle": "Bronze Age mines, Parys Mountain and Swansea Copperopolis",
+      "summary": "Welsh copper runs from the Bronze Age workings of the Great Orme to the Georgian boom at Parys Mountain and the smelting district that made Swansea the centre of the world copper trade. This guide follows the mines, the people and the metal's industrial afterlife.",
+      "theme_slug": "great-orme",
+      "title": "Welsh Copper"
+    },
+    {
+      "attribution": "GeoCymru contributors",
+      "citation_ids": [
+        "cite-aberfan-british-academy",
+        "cite-aberfan-tribunal-1967",
+        "cite-aberfan-wikipedia",
+        "cite-beatty-fothergill-gore-state-coalfields-2019",
+        "cite-blaenavon-nomination-1999",
+        "cite-blaenavon-unesco",
+        "cite-cadw-hafod",
+        "cite-census-1921-glamorgan",
+        "cite-coflein-big-pit",
+        "cite-coflein-gresford",
+        "cite-coflein-senghenydd",
+        "cite-curtis-south-wales-miners-2013",
+        "cite-evans-miskell-swansea-copper-2020",
+        "cite-francis-history-on-our-side-2009",
+        "cite-gov-wales-coal-tips",
+        "cite-gov-wales-mine-water-heat-2024",
+        "cite-gresford-report-1937",
+        "cite-hansard-1985-coal-dispute",
+        "cite-hbci-vol3-church-1986",
+        "cite-hbci-vol5-ashworth-1986",
+        "cite-law-commission-coal-tips-2022",
+        "cite-morgan-rebirth-nation-1981",
+        "cite-morris-williams-coal-1958",
+        "cite-num-wikipedia",
+        "cite-ons-census-2021-wales-population",
+        "cite-senghenydd-report-1914",
+        "cite-strahan-coals-south-wales-1908",
+        "cite-strahan-south-wales-coalfield-1899",
+        "cite-tower-bbc",
+        "cite-tower-guardian",
+        "cite-tower-wikipedia",
+        "cite-welsh-government-regional-gva-2024",
+        "cite-wikipedia-aberpergwm",
+        "cite-wikipedia-coal-industry-wales",
+        "cite-wikipedia-south-wales-coalfield",
+        "cite-wikipedia-south-wales-valleys"
+      ],
+      "group": "mineral",
+      "licence": "CC-BY-4.0",
+      "link_count": 17,
+      "period": {
+        "display": "19th century–2008",
+        "end_year": 2008,
+        "start_year": 1800
+      },
+      "region": "Wales",
+      "section_count": 11,
+      "slug": "welsh-coal",
+      "start_state": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.4,
+          "lon": -3.45,
+          "z": 7.2
+        }
+      },
+      "state_count": 12,
+      "subject": "Coal",
+      "subtitle": "The South Wales Coalfield, its communities and its aftermath",
+      "summary": "Coal dominated the South Wales economy for two centuries and left a landscape of collieries, valleys and tips. This guide follows the coalfield from steam coal and anthracite to Aberfan, the 1984–85 strike, the Tower buyout and the post-coal condition.",
+      "theme_slug": "coal",
+      "title": "Welsh Coal"
+    },
+    {
+      "attribution": "GeoCymru contributors",
+      "citation_ids": [
+        "cite-boyd-festiniog-1975",
+        "cite-cadw-blaenau-ffestiniog-2016",
+        "cite-coflein-dinorwic",
+        "cite-coflein-llechwedd",
+        "cite-coflein-penrhyn",
+        "cite-dinorwic-wikipedia",
+        "cite-gwyn-welsh-slate-2015",
+        "cite-jones-quarrymen-1981",
+        "cite-lindsay-penrhyn-strike-1987",
+        "cite-m-williams-slate-industry",
+        "cite-penrhyn-wikipedia",
+        "cite-richards-slate-quarrying-2007",
+        "cite-unesco-slate",
+        "cite-unesco-slate-icomos"
+      ],
+      "group": "mineral",
+      "licence": "CC-BY-4.0",
+      "link_count": 17,
+      "period": {
+        "display": "18th century–2021",
+        "end_year": 2021,
+        "start_year": 1780
+      },
+      "region": "Wales",
+      "section_count": 8,
+      "slug": "welsh-slate",
+      "start_state": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "SLATE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.9,
+          "lon": -3.9,
+          "z": 7.3
+        }
+      },
+      "state_count": 10,
+      "subject": "Slate",
+      "subtitle": "Penrhyn, Dinorwic and the North Wales slate landscape",
+      "summary": "The North Wales slate belt roofed the world. This guide follows the quarries at Penrhyn, Dinorwic, Blaenau Ffestiniog and Nantlle, the communities that worked them, and the UNESCO landscape that now frames their future.",
+      "theme_slug": "slate",
+      "title": "Welsh Slate"
+    },
+    {
+      "attribution": "GeoCymru contributors",
+      "citation_ids": [
+        "cite-coflein-parys",
+        "cite-conder-token-wikipedia",
+        "cite-dwb-thomas-williams",
+        "cite-dykes-provincial-coinage-2004",
+        "cite-gcr-parys",
+        "cite-gcr-v36-wales",
+        "cite-gwyn-welsh-slate-2015",
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia",
+        "cite-richards-slate-quarrying-2007"
+      ],
+      "group": "geographical",
+      "licence": "CC-BY-4.0",
+      "link_count": 32,
+      "period": {
+        "display": "1768–1900",
+        "end_year": 1900,
+        "start_year": 1768
+      },
+      "region": "Anglesey",
+      "section_count": 9,
+      "slug": "anglesey",
+      "start_state": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "anglesey"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.3,
+          "lon": -4.35,
+          "z": 9.8
+        }
+      },
+      "state_count": 11,
+      "subject": "Copper",
+      "subtitle": "Parys Mountain, Mona and the island's copper economy",
+      "summary": "Anglesey's copper made Parys Mountain one of the industrial revolution's great mines and put the island at the centre of the British copper trade. This guide follows the Great Lode, the Copper King, the Mona mine, the silver by-product and the island's wider mineral landscape.",
+      "theme_slug": "conder-tokens",
+      "title": "Anglesey"
+    },
+    {
+      "attribution": "GeoCymru contributors",
+      "citation_ids": [
+        "cite-burt-mineral-statistics-1983",
+        "cite-coflein-gresford",
+        "cite-coflein-halkyn-33941",
+        "cite-coflein-minera-33932",
+        "cite-gcr-halkyn",
+        "cite-gcr-v36-wales",
+        "cite-gresford-report-1937",
+        "cite-gresford-wikipedia",
+        "cite-halkyn-wikipedia",
+        "cite-hbci-vol3-church-1986",
+        "cite-minera-wikipedia",
+        "cite-ridgway-silver-1983",
+        "cite-smith-north-wales-lead-zinc-1921"
+      ],
+      "group": "geographical",
+      "licence": "CC-BY-4.0",
+      "link_count": 28,
+      "period": {
+        "display": "18th–20th centuries",
+        "end_year": 1950,
+        "start_year": 1700
+      },
+      "region": "North-east Wales",
+      "section_count": 8,
+      "slug": "north-east-wales",
+      "start_state": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "halkyn_minera",
+            "north_east_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.15,
+          "lon": -3.15,
+          "z": 9.6
+        }
+      },
+      "state_count": 9,
+      "subject": "Lead, zinc and coal",
+      "subtitle": "Halkyn, Minera and the north-east Wales coalfield",
+      "summary": "North-east Wales combines a major lead–zinc orefield with a separate coalfield. This guide follows Halkyn Mountain, Minera and the Milwr drainage system, then the coal workings at Bersham and Gresford and the disaster that made Gresford a national name.",
+      "theme_slug": "halkyn-minera",
+      "title": "North East Wales"
+    },
+    {
+      "attribution": "GeoCymru contributors",
+      "citation_ids": [
+        "cite-aberfan-tribunal-1967",
+        "cite-beatty-fothergill-gore-state-coalfields-2019",
+        "cite-blaenavon-nomination-1999",
+        "cite-blaenavon-unesco",
+        "cite-coflein-cyfarthfa",
+        "cite-coflein-dowlais",
+        "cite-coflein-senghenydd",
+        "cite-curtis-south-wales-miners-2013",
+        "cite-cyfarthfa-wikipedia",
+        "cite-dowlais-wikipedia",
+        "cite-francis-history-on-our-side-2009",
+        "cite-gilbert-class-community-1992",
+        "cite-gov-wales-coal-tips",
+        "cite-hbci-vol3-church-1986",
+        "cite-hbci-vol5-ashworth-1986",
+        "cite-law-commission-coal-tips-2022",
+        "cite-morris-williams-coal-1958",
+        "cite-ons-census-2021-wales-population",
+        "cite-senghenydd-report-1914",
+        "cite-strahan-coals-south-wales-1908",
+        "cite-strahan-south-wales-coalfield-1899",
+        "cite-tower-wikipedia",
+        "cite-trevithick-wikipedia",
+        "cite-welsh-government-regional-gva-2024",
+        "cite-wikipedia-aberpergwm",
+        "cite-wikipedia-south-wales-coalfield",
+        "cite-wikipedia-south-wales-valleys",
+        "cite-wilkins-iron-steel-wales-1903",
+        "cite-williams-merthyr-rising-1978"
+      ],
+      "group": "geographical",
+      "licence": "CC-BY-4.0",
+      "link_count": 44,
+      "period": {
+        "display": "1750–2008",
+        "end_year": 2008,
+        "start_year": 1750
+      },
+      "region": "South Wales valleys",
+      "section_count": 13,
+      "slug": "welsh-valleys",
+      "start_state": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL",
+            "FE"
+          ],
+          "districts": [
+            "south_wales_coalfield",
+            "south_wales_limestone"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.72,
+          "lon": -3.45,
+          "z": 9.0
+        }
+      },
+      "state_count": 16,
+      "subject": "Iron, coal and community",
+      "subtitle": "Merthyr, the Rhondda and the South Wales coalfield",
+      "summary": "The south Wales valleys were first an iron landscape and then a coal one. This guide follows Merthyr's ironworks, Blaenavon, the Rhondda collieries, Aberfan, Senghenydd, the 1984–85 strike and Tower, and explains what the post-coal condition did to the valleys.",
+      "theme_slug": "iron-and-steel",
+      "title": "The Welsh Valleys"
+    },
+    {
+      "attribution": "GeoCymru contributors",
+      "citation_ids": [
+        "cite-ball-nutt-1976",
+        "cite-bick-mid-wales",
+        "cite-boon-cardiganshire-1993",
+        "cite-case-of-mines-1568",
+        "cite-collins-barium-minerals-1972",
+        "cite-cwmystwyth-wikipedia",
+        "cite-gcr-v36-wales",
+        "cite-hughes-cwmystwyth-1981",
+        "cite-jones-1922",
+        "cite-lewis-lead-mining-1967",
+        "cite-lord-rich-mountains-2018",
+        "cite-morrieson-aberystwith-1913",
+        "cite-murchison-silurian-1839",
+        "cite-nerc-cwmystwyth",
+        "cite-walesher-rheidol"
+      ],
+      "group": "geographical",
+      "licence": "CC-BY-4.0",
+      "link_count": 32,
+      "period": {
+        "display": "1568–1937",
+        "end_year": 1937,
+        "start_year": 1568
+      },
+      "region": "Mid Wales",
+      "section_count": 9,
+      "slug": "mid-wales",
+      "start_state": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "AG",
+            "ZN",
+            "BA"
+          ],
+          "districts": [
+            "central_wales",
+            "mid_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.45,
+          "lon": -3.75,
+          "z": 8.4
+        }
+      },
+      "state_count": 14,
+      "subject": "Lead, zinc, silver and barytes",
+      "subtitle": "The Central Wales orefield, from Dylife to the Rheidol",
+      "summary": "Mid Wales is not a single mining district. It is a dispersed field of lead, zinc, silver and barytes workings across the Central Wales orefield, from Dylife and Van to Nantymwyn and Llangynog. This guide reads the field through its host rock, its Crown mineral law and its uneven register, and defers the Rheidol and Aberystwyth mine story to the silver guide.",
+      "theme_slug": "rheidol-silver",
+      "title": "Mid Wales"
+    },
+    {
+      "attribution": "GeoCymru contributors",
+      "citation_ids": [
+        "cite-beatty-fothergill-gore-state-coalfields-2019",
+        "cite-bgs-limestone-dossier-1982",
+        "cite-bgs-limestone-factsheet-2006",
+        "cite-cadw-hafod",
+        "cite-chappell-port-cardiff-1939",
+        "cite-curtis-south-wales-miners-2013",
+        "cite-davies-cardiff-bute-1981",
+        "cite-evans-miskell-swansea-copper-2020",
+        "cite-francis-swansea-copper-1881",
+        "cite-geocymru-districts",
+        "cite-ggat-llanharry-ironmine",
+        "cite-hilton-lower-swansea-1967",
+        "cite-hodge-barry-2018",
+        "cite-ons-census-2021-wales-population",
+        "cite-sibly-haematites-1927",
+        "cite-source-metal-mines",
+        "cite-strahan-south-wales-coalfield-1899",
+        "cite-swansea-copperopolis",
+        "cite-welsh-government-regional-gva-2024",
+        "cite-wilkins-iron-steel-wales-1903"
+      ],
+      "group": "geographical",
+      "licence": "CC-BY-4.0",
+      "link_count": 30,
+      "period": {
+        "display": "1700–2021",
+        "end_year": 2021,
+        "start_year": 1700
+      },
+      "region": "South Wales",
+      "section_count": 9,
+      "slug": "south-wales",
+      "start_state": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU",
+            "FE"
+          ],
+          "districts": [
+            "south_wales_coalfield",
+            "south_wales_limestone",
+            "llanharry"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.65,
+          "lon": -3.6,
+          "z": 8.6
+        }
+      },
+      "state_count": 11,
+      "subject": "Copper, coal ports and industrial minerals",
+      "subtitle": "Copperopolis, the coal ports and the limestone question",
+      "summary": "South Wales is usually told through its valleys. This guide follows the coast: Swansea's copper smelters, the Cardiff and Barry coal ports, Llanharry's iron ore and the misleading \"South Wales Limestone\" district. It explains how the industrial coast was built, what the register does not record, and what deindustrialisation left behind.",
+      "theme_slug": "swansea-smelting",
+      "title": "South Wales"
+    },
+    {
+      "attribution": "GeoCymru contributors",
+      "citation_ids": [
+        "cite-bick-mid-wales",
+        "cite-boyd-festiniog-1975",
+        "cite-cardiff-docks-wikipedia",
+        "cite-chappell-port-cardiff-1939",
+        "cite-coflein-merthyr-tramroad",
+        "cite-davies-cardiff-bute-1981",
+        "cite-ffestiniog-railway-wikipedia",
+        "cite-gwyn-welsh-slate-2015",
+        "cite-hbci-vol3-church-1986",
+        "cite-hodge-barry-2018",
+        "cite-rchs-penydarren-tramroad-2003",
+        "cite-sibly-haematites-1927",
+        "cite-strahan-south-wales-coalfield-1899",
+        "cite-taff-vale-wikipedia",
+        "cite-trevithick-wikipedia",
+        "cite-unesco-slate",
+        "cite-wilkins-iron-steel-wales-1903"
+      ],
+      "group": "historical",
+      "licence": "CC-BY-4.0",
+      "link_count": 14,
+      "period": {
+        "display": "1790s–present",
+        "end_year": 2026,
+        "start_year": 1790
+      },
+      "region": "Wales",
+      "section_count": 8,
+      "slug": "welsh-railways",
+      "start_state": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.4,
+          "lon": -3.8,
+          "z": 7.5
+        }
+      },
+      "state_count": 8,
+      "subject": "Railways",
+      "subtitle": "Tramroads, quarry lines and the industrial network",
+      "summary": "Wales's railways were built to move minerals before they were built to move people. This guide follows the tramroads, narrow-gauge quarry lines, colliery branches, mainlines and export docks that made the industrial network, and separates the preserved survivors from the older lines that have gone.",
+      "theme_slug": "transport-and-ports",
+      "title": "Welsh Railways"
+    }
+  ]
+}

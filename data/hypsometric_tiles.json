@@ -1,0 +1,48 @@
+{
+  "path": "hypsometric_tiles",
+  "min_zoom": 6,
+  "max_zoom": 11,
+  "tile_size": 256,
+  "tiles": 313,
+  "ramp": [
+    [
+      0,
+      "#2f6b45"
+    ],
+    [
+      50,
+      "#5f8f52"
+    ],
+    [
+      100,
+      "#8faa63"
+    ],
+    [
+      200,
+      "#c2bd7d"
+    ],
+    [
+      300,
+      "#b79a68"
+    ],
+    [
+      500,
+      "#9a7357"
+    ],
+    [
+      700,
+      "#8a7770"
+    ],
+    [
+      900,
+      "#c9c9c9"
+    ],
+    [
+      1100,
+      "#ffffff"
+    ]
+  ],
+  "opacity": 0.55,
+  "attribution": "Welsh Government LiDAR",
+  "licence": "OGL-3.0"
+}

@@ -1,0 +1,1329 @@
+{
+  "attribution": "GeoCymru contributors",
+  "citation_ids": [
+    "cite-coflein-dinas-powys-301314",
+    "cite-coflein-dolaucothi-mine",
+    "cite-coflein-offas-dyke-306866",
+    "cite-davies-age-of-conquest-2000",
+    "cite-davies-history-wales-2007",
+    "cite-davies-wales-early-middle-ages-1982",
+    "cite-gcr-v36-wales"
+  ],
+  "citations": [
+    {
+      "accessed": "2026-11-29",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-dinas-powys-301314",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 301314; early medieval defended site, Vale of Glamorgan.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Dinas Powys fort",
+      "url": "https://coflein.gov.uk/en/site/301314/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-dolaucothi-mine",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 95141; Dolaucothi mine workings.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Dolaucothi Gold Mine",
+      "url": "https://coflein.gov.uk/en/site/95141/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-29",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-offas-dyke-306866",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 306866; main entry for the linear frontier earthwork.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Offa's Dyke",
+      "url": "https://coflein.gov.uk/en/site/306866/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-29",
+      "authors": "Davies, R. R.",
+      "citation_id": "cite-davies-age-of-conquest-2000",
+      "doi": "",
+      "isbn": "0-19-820878-2",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Paperback edition; first published 1987.",
+      "passage_id": "",
+      "publisher": "Oxford University Press",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "The Age of Conquest: Wales 1063–1415",
+      "url": "",
+      "work_id": "",
+      "year": 2000
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Davies, John",
+      "citation_id": "cite-davies-history-wales-2007",
+      "doi": "",
+      "isbn": "9780140284751",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "National context; used only for broad framing.",
+      "passage_id": "",
+      "publisher": "Penguin",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "A History of Wales",
+      "url": "",
+      "work_id": "",
+      "year": 2007
+    },
+    {
+      "accessed": "2026-11-29",
+      "authors": "Davies, Wendy",
+      "citation_id": "cite-davies-wales-early-middle-ages-1982",
+      "doi": "",
+      "isbn": "0-7185-1163-8",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "National synthesis for post-Roman and early medieval Wales.",
+      "passage_id": "",
+      "publisher": "Leicester University Press",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Wales in the Early Middle Ages",
+      "url": "",
+      "work_id": "",
+      "year": 1982
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Bevins, R.E., Young, B., Mason, J.S., Manning, D.A.C. and Symes, R.F.",
+      "citation_id": "cite-gcr-v36-wales",
+      "doi": "",
+      "isbn": "9781861075666",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "National synthesis; anchors the mineralisation themes.",
+      "passage_id": "",
+      "publisher": "Geological Conservation Review Series No. 36, JNCC",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Mineralization of England and Wales",
+      "url": "https://data.jncc.gov.uk/data/b007d9e3-a803-4464-bc61-85f4a1d5dd3f/gcr-v36-mineralization-england-wales-c5.pdf",
+      "work_id": "",
+      "year": 2010
+    }
+  ],
+  "licence": "CC-BY-4.0",
+  "period": {
+    "display": "AD 410–1066",
+    "end_year": 1066,
+    "start_year": 410
+  },
+  "region": "Wales",
+  "sections": [
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The end of Roman rule in Britain did not produce a single clean break. Towns, villas and military sites declined at different rates, and new kingdoms emerged in the west. In Wales the evidence is dominated by archaeology, a few inscriptions and much later written sources."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "This is the period in which a mining history is hardest to write. The Roman record at Dolaucothi is strong; the post-Roman record is not. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "post-roman",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "post-Roman state"
+                }
+              ],
+              "text": "post-Roman state"
+            },
+            {
+              "kind": "text",
+              "text": " therefore shows the geological and landscape frame, with no site pins."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Register — the site table has no dedicated post-Roman mining inventory; the period is reconstructed from archaeology and later texts."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "Silence in the documents is not proof that mining stopped."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "High — the gap in the record is well established."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "roman",
+                "kind": "guide",
+                "section": "legacy",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Roman guide"
+                }
+              ],
+              "text": "Roman guide"
+            },
+            {
+              "kind": "text",
+              "text": " explains what is lost when the written record ends."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-davies-wales-early-middle-ages-1982",
+        "cite-davies-history-wales-2007",
+        "cite-gcr-v36-wales"
+      ],
+      "id": "overview",
+      "state_id": "post-roman",
+      "title": "When the record thins"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Early medieval Wales was a patchwork of kingdoms and lordships. Their names and boundaries are known in part from later genealogies, laws and chronicles, and in part from archaeology."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The map cannot draw those boundaries with confidence. The guide uses the broad landscape and the surviving places rather than pretending to a precise political map. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "dinas-powys",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Dinas Powys state"
+                }
+              ],
+              "text": "Dinas Powys state"
+            },
+            {
+              "kind": "text",
+              "text": " opens one of the best-known excavated sites."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The kingdoms are not a backdrop to mining. They are the political framework within which land, labour and mineral rights were held, and that framework is exactly what the thin record makes difficult to recover."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-davies-wales-early-middle-ages-1982",
+        "cite-davies-history-wales-2007"
+      ],
+      "id": "kingdoms",
+      "state_id": "post-roman",
+      "title": "Kingdoms and peoples"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Dinas Powys is a small defended site in the Vale of Glamorgan, excavated by Leslie Alcock in the 1950s. The finds include imported Mediterranean pottery, which points to long-distance exchange in the early medieval period."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The site was later overlain by a castle, and the interpretation of its sequence has been debated. It is evidence for a princely household, not for a mining settlement. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "dinas-powys",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Dinas Powys state"
+                }
+              ],
+              "text": "Dinas Powys state"
+            },
+            {
+              "kind": "text",
+              "text": " tilts the terrain and opens the history stop."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The imported pottery matters because it shows that Wales was not cut off from wider networks. Goods moved even when the documentary record is almost silent."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-coflein-dinas-powys-301314",
+        "cite-davies-wales-early-middle-ages-1982"
+      ],
+      "id": "dinas-powys",
+      "state_id": "dinas-powys",
+      "title": "Dinas Powys"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Offa's Dyke is a linear earthwork along the Welsh–English frontier, conventionally associated with Offa of Mercia in the late eighth century. It is a frontier work, not a mining landscape."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The dyke shows that the early medieval world was organised around kingdoms and boundaries. Its course is known in part from surviving earthworks and excavation, not from a single contemporary map. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "offas-dyke",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Offa's Dyke state"
+                }
+              ],
+              "text": "Offa's Dyke state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the stop at a representative point on the frontier."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The point is representative, not exact: a linear monument running for many miles cannot be reduced to one pin without losing its scale."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-coflein-offas-dyke-306866",
+        "cite-davies-wales-early-middle-ages-1982",
+        "cite-davies-history-wales-2007"
+      ],
+      "id": "offas-dyke",
+      "state_id": "offas-dyke",
+      "title": "Offa's Dyke"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Roman gold working at Dolaucothi is well documented. For the centuries after the Roman withdrawal, the record is far thinner: there is no continuous documentary sequence of mining at the site."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "That silence is not proof that no one worked the ground. It means that a post-Roman mining history cannot be written from the present sources without speculation, and this guide does not attempt it. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "dolaucothi-gap",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Dolaucothi gap state"
+                }
+              ],
+              "text": "Dolaucothi gap state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the stop and the heritage layer."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Cited record — the Roman workings are documented; the post-Roman sequence is not."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "Landscape continuity is not mining continuity; the site may have been worked intermittently without leaving a dated sequence."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "High — the absence of a continuous record is clear."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-davies-wales-early-middle-ages-1982",
+        "cite-davies-history-wales-2007",
+        "cite-coflein-dolaucothi-mine"
+      ],
+      "id": "dolaucothi-gap",
+      "state_id": "dolaucothi-gap",
+      "title": "The Dolaucothi record gap"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The Norman advance into Wales began before 1066 in the borderlands and continued long after it. Castles, boroughs and marcher lordships reshaped the country's politics and its records."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "medieval",
+                "kind": "guide",
+                "section": "overview",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "medieval guide"
+                }
+              ],
+              "text": "medieval guide"
+            },
+            {
+              "kind": "text",
+              "text": " begins with that world. The post-Roman guide ends at the point where the documentary record becomes thicker and the mining evidence more substantial."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "That change is not a sudden return of light. It is a change in the kind of evidence: charters, surveys, accounts and litigation begin to survive in greater numbers, and with them the possibility of a mining history."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-davies-history-wales-2007",
+        "cite-davies-age-of-conquest-2000"
+      ],
+      "id": "norman-edge",
+      "state_id": "post-roman-record",
+      "title": "The Norman edge"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The register is a mining and quarrying register, not an archaeological inventory. Early medieval defended sites and frontier earthworks are not published as site records here. This guide therefore uses curated stops and broad landscape context rather than a pin for every place."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The BGS 1:625,000 map is regional. It is not a site-scale survey. No production estimate is offered for this period, because the sources used here do not support one."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "A gap in the record is a fact about the record. It is not evidence that mining stopped, and it is not evidence that it continued."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "medieval",
+                "kind": "guide",
+                "section": "overview",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "medieval guide"
+                }
+              ],
+              "text": "medieval guide"
+            },
+            {
+              "kind": "text",
+              "text": " continues when the documentary record thickens; the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-gold",
+                "kind": "guide",
+                "section": "dolaucothi",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Gold guide"
+                }
+              ],
+              "text": "Welsh Gold guide"
+            },
+            {
+              "kind": "text",
+              "text": " picks up the later history of Dolaucothi."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-davies-wales-early-middle-ages-1982",
+        "cite-davies-history-wales-2007",
+        "cite-gcr-v36-wales"
+      ],
+      "id": "reading",
+      "state_id": "post-roman-record",
+      "title": "Reading the post-Roman map"
+    }
+  ],
+  "slug": "post-roman",
+  "start_state": {
+    "colourBy": "site_type",
+    "filters": {
+      "commodities": [
+        "AU",
+        "AG",
+        "CU",
+        "PB",
+        "ZN",
+        "FE",
+        "MN",
+        "CO",
+        "NI",
+        "SB",
+        "AS",
+        "BA",
+        "CALCITE",
+        "COAL",
+        "SLATE",
+        "STONE",
+        "NONE"
+      ],
+      "districts": [
+        "great_orme",
+        "dolaucothi",
+        "coed_y_brenin",
+        "dolgellau_gold_belt",
+        "anglesey",
+        "south_wales_coalfield",
+        "pembrokeshire_anthracite",
+        "harlech_dome",
+        "halkyn_minera",
+        "snowdonia",
+        "slate_belt",
+        "llanharry",
+        "welsh_borderland",
+        "central_wales",
+        "south_wales_limestone",
+        "west_wales",
+        "north_east_wales",
+        "mid_wales",
+        "unassigned"
+      ],
+      "minConfidence": 0.0,
+      "minSources": 1,
+      "sources": [
+        "minescan",
+        "metal_mines",
+        "wikidata"
+      ],
+      "types": [
+        "mine_underground",
+        "workings",
+        "quarry",
+        "opencast",
+        "mineralisation",
+        "unknown"
+      ],
+      "yearMax": 9999,
+      "yearMin": 0
+    },
+    "focus": {
+      "kind": "none"
+    },
+    "layers": {
+      "alluvial_gold": false,
+      "bedrock": true,
+      "contours": false,
+      "districts": false,
+      "faults": true,
+      "gcr": true,
+      "gold_targets": false,
+      "heritage": false,
+      "hillshade": true,
+      "hypsometric": false,
+      "mine_structure": false,
+      "quarry_exposure": false,
+      "railways": false,
+      "railways_heritage": false,
+      "railways_historic": false,
+      "railways_historical": false,
+      "rigs": false,
+      "silver_targets": false,
+      "sites": false,
+      "superficial": true,
+      "wfd_rivers": false
+    },
+    "precious": {
+      "kind": "off"
+    },
+    "query": "",
+    "synthesis": "off",
+    "terrain3d": false,
+    "view": {
+      "lat": 52.3,
+      "lon": -3.5,
+      "z": 7.4
+    }
+  },
+  "states": {
+    "dinas-powys": {
+      "label": "Dinas Powys",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "post-roman-wales",
+          "kind": "stop",
+          "stop": 0
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": true,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 51.439,
+          "lon": -3.202,
+          "z": 13.0
+        }
+      }
+    },
+    "dolaucothi-gap": {
+      "label": "The Dolaucothi record gap",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "post-roman-wales",
+          "kind": "stop",
+          "stop": 2
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.043,
+          "lon": -3.949,
+          "z": 12.0
+        }
+      }
+    },
+    "offas-dyke": {
+      "label": "Offa's Dyke",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "post-roman-wales",
+          "kind": "stop",
+          "stop": 1
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": true,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 52.35,
+          "lon": -3.05,
+          "z": 9.5
+        }
+      }
+    },
+    "post-roman": {
+      "label": "Post-Roman Wales",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": true,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": true,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.3,
+          "lon": -3.5,
+          "z": 7.4
+        }
+      }
+    },
+    "post-roman-record": {
+      "label": "Reading the post-Roman record",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": true,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.3,
+          "lon": -3.5,
+          "z": 7.4
+        }
+      }
+    }
+  },
+  "subject": "Kingdoms",
+  "subtitle": "Kingdoms, frontiers and the documentary silence",
+  "summary": "After Rome withdrew, Wales fragmented into kingdoms and frontier zones. This guide reads the surviving places and earthworks, and is explicit about the mining evidence the period does not have.",
+  "theme": {
+    "id": "hist:theme:post-roman-wales",
+    "image": {
+      "attribution": "",
+      "licence": "",
+      "licence_url": "",
+      "page_url": "",
+      "title": "",
+      "url": ""
+    },
+    "label": "Post-Roman Wales",
+    "slug": "post-roman-wales"
+  },
+  "title": "Post-Roman Wales"
+}

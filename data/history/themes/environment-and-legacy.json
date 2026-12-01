@@ -1,0 +1,365 @@
+{
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "Law Commission",
+      "citation_id": "cite-law-commission-coal-tips-2022",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Official law-reform report; anchors the coal-tip safety claim.",
+      "passage_id": "",
+      "publisher": "Law Commission (Law Com No. 406)",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Regulating Coal Tip Safety in Wales",
+      "url": "https://www.lawcom.gov.uk/project/regulating-coal-tip-safety-in-wales/",
+      "work_id": "",
+      "year": 2022
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "UNESCO World Heritage Centre",
+      "citation_id": "cite-blaenavon-unesco",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Official designation record.",
+      "passage_id": "",
+      "publisher": "UNESCO World Heritage Centre",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Blaenavon Industrial Landscape",
+      "url": "https://whc.unesco.org/en/list/984/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "UNESCO World Heritage Centre",
+      "citation_id": "cite-unesco-slate",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Official designation record.",
+      "passage_id": "",
+      "publisher": "UNESCO World Heritage Centre",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "The Slate Landscape of Northwest Wales",
+      "url": "https://whc.unesco.org/en/list/1633/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Cadw",
+      "citation_id": "cite-cadw-hafod",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "National heritage assessment; Hafod, Morfa and the Lower Swansea Valley.",
+      "passage_id": "",
+      "publisher": "Cadw",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Hafod and the Lower Swansea Valley",
+      "url": "https://cadw.gov.wales/sites/default/files/2019-05/Hafod%20and%20the%20Lower%20Swansea%20Valley-%20Understanding%20Urban%20Character_0.pdf",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Geological Conservation Review",
+      "citation_id": "cite-gcr-dolaucothi",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "GCR site chapter.",
+      "passage_id": "",
+      "publisher": "Geological Conservation Review, Volume 36",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "Dolaucothi Mine",
+      "url": "https://geoguide.scottishgeologytrust.org/p/gcr/gcr36/gcr36_dolaucothimine",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-gov-wales-coal-tips",
+      "doi": "",
+      "isbn": "",
+      "licence": "restricted-view-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Link-out only; restricted viewer. Never a basis for a curated claim.",
+      "passage_id": "",
+      "publisher": "Welsh Government",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 3,
+      "title": "Find disused coal tips",
+      "url": "https://www.gov.wales/find-disused-coal-tips",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-aberfan-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Aberfan disaster",
+      "url": "https://en.wikipedia.org/wiki/Aberfan_disaster",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-big-pit-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Big Pit National Coal Museum",
+      "url": "https://en.wikipedia.org/wiki/Big_Pit_National_Coal_Museum",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-dolaucothi-national-trust",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Visitor/closure context only.",
+      "passage_id": "",
+      "publisher": "National Trust",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 3,
+      "title": "Dolaucothi",
+      "url": "https://www.nationaltrust.org.uk/visit/wales/dolaucothi",
+      "work_id": "",
+      "year": null
+    }
+  ],
+  "context_sites": [],
+  "documented_sites": [
+    {
+      "basis": "curated:site_link:environment-and-legacy",
+      "citation_ids": [
+        "cite-law-commission-coal-tips-2022",
+        "cite-blaenavon-unesco",
+        "cite-big-pit-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 51.772277,
+      "lon": -3.104919,
+      "name": "Big Pit coal mine",
+      "site_id": "wls:big-pit-coal-mine-4cc13b",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:theme_stop:environment-and-legacy:slate-heritage",
+      "citation_ids": [
+        "cite-unesco-slate"
+      ],
+      "confidence": 0.9,
+      "lat": 53.0021,
+      "lon": -3.9347,
+      "name": "Llechwedd Quarry",
+      "site_id": "wls:llechwedd-quarry-549f50",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "curated:site_link:environment-and-legacy",
+      "citation_ids": [
+        "cite-unesco-slate"
+      ],
+      "confidence": 0.9,
+      "lat": 53.167,
+      "lon": -4.067,
+      "name": "Penrhyn Quarry",
+      "site_id": "wls:penrhyn-quarry-63d24f",
+      "site_type": "quarry"
+    }
+  ],
+  "stops": [
+    {
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-big-pit-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:organisation:amgueddfa-cymru",
+        "hist:place:blaenavon"
+      ],
+      "lat": 51.773,
+      "lon": -3.085,
+      "node_id": "wls:big-pit-coal-mine-4cc13b",
+      "site_ids": [
+        "wls:big-pit-coal-mine-4cc13b"
+      ],
+      "stop_index": 0,
+      "text": "Big Pit at Blaenavon is now the National Coal Museum. Visitors go underground with former miners, and the surface buildings interpret the coalfield's working life.\n\n\nThe museum is part of the Blaenavon Industrial Landscape World Heritage Site.\n",
+      "theme_id": "hist:theme:environment-and-legacy",
+      "title": "Big Pit",
+      "zoom": 14.0
+    },
+    {
+      "citation_ids": [
+        "cite-gcr-dolaucothi",
+        "cite-dolaucothi-national-trust"
+      ],
+      "entity_ids": [
+        "hist:place:dolaucothi",
+        "hist:organisation:national-trust"
+      ],
+      "lat": 52.045,
+      "lon": -3.95,
+      "node_id": "hist:place:dolaucothi",
+      "site_ids": [],
+      "stop_index": 1,
+      "text": "The National Trust interprets Dolaucothi's Roman and later gold mining. The estate combines archaeological remains, a mine yard and a visitor experience.\n\n\nThe site is a reminder that mining heritage can be a public resource as well as a landscape of waste.\n",
+      "theme_id": "hist:theme:environment-and-legacy",
+      "title": "Dolaucothi",
+      "zoom": 13.0
+    },
+    {
+      "citation_ids": [
+        "cite-unesco-slate"
+      ],
+      "entity_ids": [
+        "hist:event:unesco-slate-2021",
+        "hist:place:blaenau-ffestiniog"
+      ],
+      "lat": 52.99,
+      "lon": -3.94,
+      "node_id": "hist:event:unesco-slate-2021",
+      "site_ids": [
+        "wls:llechwedd-quarry-549f50",
+        "wls:penrhyn-quarry-63d24f"
+      ],
+      "stop_index": 2,
+      "text": "The UNESCO Slate Landscape recognises quarries, railways, ports and communities as a single historic landscape. Llechwedd and other sites now combine heritage with tourism.\n\n\nHeritage designation does not mean the industry is frozen in time; the landscape continues to change.\n",
+      "theme_id": "hist:theme:environment-and-legacy",
+      "title": "Slate heritage",
+      "zoom": 10.0
+    },
+    {
+      "citation_ids": [
+        "cite-law-commission-coal-tips-2022",
+        "cite-gov-wales-coal-tips",
+        "cite-aberfan-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:place:south-wales-coalfield",
+        "hist:event:aberfan-disaster"
+      ],
+      "lat": 51.7,
+      "lon": -3.5,
+      "node_id": "hist:place:south-wales-coalfield",
+      "site_ids": [],
+      "stop_index": 3,
+      "text": "Abandoned mines can discharge iron-rich water and leave unstable spoil. Coal-tip safety became a national issue after Aberfan and again after recent tip movements.\n\n\nGeoCymru does not publish coal-tip geometry or attributes. The official GOV.WALES viewer is the authoritative public source.\n",
+      "theme_id": "hist:theme:environment-and-legacy",
+      "title": "Mine water and coal tips",
+      "zoom": 8.0
+    },
+    {
+      "citation_ids": [
+        "cite-cadw-hafod",
+        "cite-gov-wales-coal-tips"
+      ],
+      "entity_ids": [
+        "hist:place:lower-swansea-valley"
+      ],
+      "lat": 51.64,
+      "lon": -3.93,
+      "node_id": "hist:place:lower-swansea-valley",
+      "site_ids": [],
+      "stop_index": 4,
+      "text": "Former mines are being investigated for mine-water heat. The transition story is still being written.\n\n\nThe graph records this as contemporary context, not as production or reserves. Earlier hopes of critical-mineral recovery are not treated here as a proven resource.\n",
+      "theme_id": "hist:theme:environment-and-legacy",
+      "title": "Mine water heat",
+      "zoom": 10.0
+    }
+  ],
+  "thematic_sites": [],
+  "theme": {
+    "citation_ids": [
+      "cite-unesco-slate",
+      "cite-cadw-hafod",
+      "cite-gov-wales-coal-tips",
+      "cite-big-pit-wikipedia"
+    ],
+    "confidence": 0.9,
+    "date_display": "1966–present",
+    "date_end": 2026,
+    "date_start": 1966,
+    "description": "Welsh mining left a landscape of spoil, mine water, subsidence and contaminated land. It also left museums, World Heritage sites and a growing interest in mine water heat.",
+    "evidence_class": "curated",
+    "id": "hist:theme:environment-and-legacy",
+    "image_attribution": "Matěj Baťha",
+    "image_licence": "CC BY-SA 3.0",
+    "image_licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "image_page_url": "https://commons.wikimedia.org/wiki/File:Llechwedd_Slate_Caverns_413.jpg",
+    "image_title": "Llechwedd Slate Caverns 413.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Llechwedd_Slate_Caverns_413.jpg/960px-Llechwedd_Slate_Caverns_413.jpg",
+    "kind": "theme",
+    "label": "Environment, heritage and the future",
+    "lenses": [
+      "environment"
+    ],
+    "region": "Wales",
+    "subject": "Cross-cutting",
+    "subtitle": "Mine water, spoil, museums and the post-mining landscape"
+  }
+}

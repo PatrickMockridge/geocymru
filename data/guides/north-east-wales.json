@@ -1,0 +1,2029 @@
+{
+  "attribution": "GeoCymru contributors",
+  "citation_ids": [
+    "cite-burt-mineral-statistics-1983",
+    "cite-coflein-gresford",
+    "cite-coflein-halkyn-33941",
+    "cite-coflein-minera-33932",
+    "cite-gcr-halkyn",
+    "cite-gcr-v36-wales",
+    "cite-gresford-report-1937",
+    "cite-gresford-wikipedia",
+    "cite-halkyn-wikipedia",
+    "cite-hbci-vol3-church-1986",
+    "cite-minera-wikipedia",
+    "cite-ridgway-silver-1983",
+    "cite-smith-north-wales-lead-zinc-1921"
+  ],
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "Burt, R. and Waite, P.",
+      "citation_id": "cite-burt-mineral-statistics-1983",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Corrected authors; silver-return under-recording.",
+      "passage_id": "",
+      "publisher": "British Mining No. 23, Northern Mine Research Society",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 2,
+      "title": "An introduction to the Mineral Statistics of the United Kingdom 1845-1913",
+      "url": "https://www.nmrs.org.uk/assets/pdf/BM23/BM23-40-58-statistics.pdf",
+      "work_id": "",
+      "year": 1983
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-gresford",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 301580; Gresford.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Gresford Colliery",
+      "url": "https://coflein.gov.uk/en/site/301580/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-halkyn-33941",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 33941; Halkyn.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Pen-y-bryn mine and Halkyn District United Mines",
+      "url": "https://coflein.gov.uk/en/site/33941/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-minera-33932",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 33932; Minera.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Minera Lead Mines",
+      "url": "https://coflein.gov.uk/en/site/33932/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Geological Conservation Review",
+      "citation_id": "cite-gcr-halkyn",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "GCR site chapter; Halkyn MVT.",
+      "passage_id": "",
+      "publisher": "Geological Conservation Review, Volume 36",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "Mississippi valley-type lead-zinc-fluorite and copper-dolomite associations in North-East Wales",
+      "url": "https://geoguide.scottishgeologytrust.org/p/gcr/gcr36/gcr36_mississippivalley",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Bevins, R.E., Young, B., Mason, J.S., Manning, D.A.C. and Symes, R.F.",
+      "citation_id": "cite-gcr-v36-wales",
+      "doi": "",
+      "isbn": "9781861075666",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "National synthesis; anchors the mineralisation themes.",
+      "passage_id": "",
+      "publisher": "Geological Conservation Review Series No. 36, JNCC",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Mineralization of England and Wales",
+      "url": "https://data.jncc.gov.uk/data/b007d9e3-a803-4464-bc61-85f4a1d5dd3f/gcr-v36-mineralization-england-wales-c5.pdf",
+      "work_id": "",
+      "year": 2010
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Walker, Henry, Brass, John and Jones, Joseph",
+      "citation_id": "cite-gresford-report-1937",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Official inquiry; Cmd. 5358. Primary authority for Gresford.",
+      "passage_id": "",
+      "publisher": "HMSO, London",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Explosion at Gresford Colliery, Denbighshire: reports on the causes of and circumstances attending the explosion",
+      "url": "https://icon.iom3.org/cgi-bin/koha/opac-detail.pl?biblionumber=187721",
+      "work_id": "",
+      "year": 1937
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-gresford-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Gresford disaster",
+      "url": "https://en.wikipedia.org/wiki/Gresford_disaster",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-halkyn-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Halkyn Mountain",
+      "url": "https://en.wikipedia.org/wiki/Halkyn_Mountain",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Church, Roy, with Hall, Alan and Kanefsky, John",
+      "citation_id": "cite-hbci-vol3-church-1986",
+      "doi": "",
+      "isbn": "0198282842",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "National coal-industry synthesis; steam coal, trade and labour.",
+      "passage_id": "",
+      "publisher": "Clarendon Press / Oxford University Press",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "The History of the British Coal Industry, vol. 3: 1830-1913, Victorian Pre-eminence",
+      "url": "",
+      "work_id": "",
+      "year": 1986
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-minera-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Minera Lead Mines",
+      "url": "https://en.wikipedia.org/wiki/Minera_Lead_Mines",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Ridgway, J.M.",
+      "citation_id": "cite-ridgway-silver-1983",
+      "doi": "",
+      "isbn": "0115136975",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "National mineral dossier; silver by-product statistics.",
+      "passage_id": "",
+      "publisher": "Mineral Dossier No. 25, HMSO",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Silver",
+      "url": "https://nora.nerc.ac.uk/id/eprint/540032/1/B02707.pdf",
+      "work_id": "",
+      "year": 1983
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Smith, B.",
+      "citation_id": "cite-smith-north-wales-lead-zinc-1921",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Regional survey; Halkyn-Minera and Milwr.",
+      "passage_id": "",
+      "publisher": "Memoirs of the Geological Survey, Special Report Vol. XIX, HMSO",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 1,
+      "title": "Lead and Zinc Ores in the Carboniferous Rocks of North Wales",
+      "url": "https://openlibrary.org/search?q=Lead+and+Zinc+Ores+Carboniferous+North+Wales+Smith",
+      "work_id": "",
+      "year": 1921
+    }
+  ],
+  "licence": "CC-BY-4.0",
+  "period": {
+    "display": "18th–20th centuries",
+    "end_year": 1950,
+    "start_year": 1700
+  },
+  "region": "North-east Wales",
+  "sections": [
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "North-east Wales has two distinct mineral economies. Halkyn Mountain and Minera form a lead–zinc orefield in Carboniferous limestone, while a separate coalfield around Wrexham and Gresford supplied coal. The map's districts are interpretive and overlap: the specific Halkyn–Minera orefield is nested inside a broader North-East Wales metal-mine area, and neither is a statutory boundary."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The two economies are stacked on the same borderland but they are not the same story. The lead–zinc field was a long-lived metal district with silver as a by-product. The coalfield was a smaller coal field whose Gresford disaster made it nationally known."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Smith's study is the regional lead–zinc authority, the GCR chapter sets out the mineralisation, and the coal-industry synthesis supplies the coal context. Open the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "north-east-wales",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "north-east Wales state"
+                }
+              ],
+              "text": "north-east Wales state"
+            },
+            {
+              "kind": "text",
+              "text": " or the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "north-east-recorded",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "recorded sites state"
+                }
+              ],
+              "text": "recorded sites state"
+            },
+            {
+              "kind": "text",
+              "text": ". The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "anglesey",
+                "kind": "guide",
+                "section": "overview",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Anglesey guide"
+                }
+              ],
+              "text": "Anglesey guide"
+            },
+            {
+              "kind": "text",
+              "text": " offers a copper comparison, and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-valleys",
+                "kind": "guide",
+                "section": "coalfield",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Valleys guide"
+                }
+              ],
+              "text": "Valleys guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the South Wales coalfield."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Register — the Halkyn–Minera and North-East Wales district layers overlap; neither is a statutory boundary."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "A pin inside both districts is not thereby a lead, zinc, silver or coal mine."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "High — the district geometry is documented."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-gcr-halkyn",
+        "cite-hbci-vol3-church-1986",
+        "cite-gcr-v36-wales"
+      ],
+      "id": "overview",
+      "state_id": "north-east-wales",
+      "title": "Two geologies, two economies"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Halkyn Mountain is a lead–zinc district in Flintshire with extensive underground workings and surface remains. Lead was the main product; zinc became increasingly important. Silver was a by-product, not the defining product of every mine, and the graph does not label every district site as a silver mine."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Open the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "halkyn",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Halkyn state"
+                }
+              ],
+              "text": "Halkyn state"
+            },
+            {
+              "kind": "text",
+              "text": " or the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "halkyn-minera",
+                "kind": "theme",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Halkyn theme stop"
+                }
+              ],
+              "text": "Halkyn theme stop"
+            },
+            {
+              "kind": "text",
+              "text": ". The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "cite-coflein-halkyn-33941",
+                "kind": "citation",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Coflein record"
+                }
+              ],
+              "text": "Coflein record"
+            },
+            {
+              "kind": "text",
+              "text": " anchors the district, and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "milwr",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Milwr state"
+                }
+              ],
+              "text": "Milwr state"
+            },
+            {
+              "kind": "text",
+              "text": " follows its drainage. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "halkyn-structure",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "structure state"
+                }
+              ],
+              "text": "structure state"
+            },
+            {
+              "kind": "text",
+              "text": " adds the modern structural interpretation of the orefield."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-halkyn-wikipedia",
+        "cite-coflein-halkyn-33941",
+        "cite-smith-north-wales-lead-zinc-1921"
+      ],
+      "id": "halkyn",
+      "state_id": "halkyn",
+      "title": "Halkyn Mountain"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Minera, near Wrexham, has some of the best-preserved lead-mine remains in the district. The Minera Lead Mines are now a country park and heritage site. The mines worked lead and zinc veins, and the site is a mining and processing landscape rather than a single shaft."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Open the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "minera",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Minera state"
+                }
+              ],
+              "text": "Minera state"
+            },
+            {
+              "kind": "text",
+              "text": " or the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "halkyn-minera",
+                "kind": "theme",
+                "section": "",
+                "stop": 1
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Minera theme stop"
+                }
+              ],
+              "text": "Minera theme stop"
+            },
+            {
+              "kind": "text",
+              "text": ". The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "cite-coflein-minera-33932",
+                "kind": "citation",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Coflein record"
+                }
+              ],
+              "text": "Coflein record"
+            },
+            {
+              "kind": "text",
+              "text": " gives the site detail."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-minera-wikipedia",
+        "cite-coflein-minera-33932",
+        "cite-smith-north-wales-lead-zinc-1921"
+      ],
+      "id": "minera",
+      "state_id": "minera",
+      "title": "Minera Lead Mines"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The Milwr drainage system served the Halkyn mines, carrying water from the orefield to the Dee estuary. It is one of the district's defining engineering features, and mine drainage is both a historical infrastructure story and a modern environmental legacy."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The drainage system is the lead-zinc equivalent of the Dolaucothi leats: a water solution to a mining problem. It also shows why the orefield could be worked deeply, and why the environmental consequences outlasted the mines."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Open the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "milwr",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Milwr state"
+                }
+              ],
+              "text": "Milwr state"
+            },
+            {
+              "kind": "text",
+              "text": " or the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "halkyn-minera",
+                "kind": "theme",
+                "section": "",
+                "stop": 2
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Milwr theme stop"
+                }
+              ],
+              "text": "Milwr theme stop"
+            },
+            {
+              "kind": "text",
+              "text": ". The map has no water-quality layer; this is a history and infrastructure story, not a contamination map."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-halkyn-wikipedia",
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-gcr-halkyn"
+      ],
+      "id": "milwr",
+      "state_id": "milwr",
+      "title": "The Milwr drainage system"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The north-east Wales coalfield is a separate field from the South Wales coalfield. The open register records collieries at Bersham and Plas Power, and Gresford is the district's best-known coal site. The coal-industry synthesis places the field in the national industry; the register records the individual collieries rather than the sources establishing every detail of each one."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Open the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "bersham",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Bersham state"
+                }
+              ],
+              "text": "Bersham state"
+            },
+            {
+              "kind": "text",
+              "text": " or the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "gresford",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Gresford state"
+                }
+              ],
+              "text": "Gresford state"
+            },
+            {
+              "kind": "text",
+              "text": ". The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-coal",
+                "kind": "guide",
+                "section": "coalfield",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Coal guide"
+                }
+              ],
+              "text": "Welsh Coal guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the much larger South Wales field, and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-valleys",
+                "kind": "guide",
+                "section": "coalfield",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Valleys guide"
+                }
+              ],
+              "text": "Valleys guide"
+            },
+            {
+              "kind": "text",
+              "text": " explains its geology."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-hbci-vol3-church-1986",
+        "cite-gresford-report-1937",
+        "cite-coflein-gresford"
+      ],
+      "id": "coalfield",
+      "state_id": "bersham",
+      "title": "The north-east Wales coalfield"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The 1934 explosion at Gresford Colliery killed 266 people. The official inquiry is the primary authority, and the Coflein record anchors the colliery; the encyclopaedic account is supporting only. Gresford is a coal disaster in the north-east Wales field, not a South Wales colliery."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The inquiry exposed failures of ventilation, management and inspection, and it became a landmark in Welsh mining safety. It is also a reminder that the coal story was not confined to the South Wales valleys."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Open the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "gresford",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Gresford state"
+                }
+              ],
+              "text": "Gresford state"
+            },
+            {
+              "kind": "text",
+              "text": " or the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "coal",
+                "kind": "theme",
+                "section": "",
+                "stop": 2
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Senghenydd and Gresford theme stop"
+                }
+              ],
+              "text": "Senghenydd and Gresford theme stop"
+            },
+            {
+              "kind": "text",
+              "text": ". The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-coal",
+                "kind": "guide",
+                "section": "disasters",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Coal guide"
+                }
+              ],
+              "text": "Welsh Coal guide"
+            },
+            {
+              "kind": "text",
+              "text": " compares the two disasters."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Cited record — the 1937 inquiry documents the explosion and its causes; the Coflein record anchors the site."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "Gresford is not a South Wales coalfield site, and its geology and management context differ from Senghenydd."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "High — the disaster and its regulatory significance are well documented."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-gresford-report-1937",
+        "cite-coflein-gresford",
+        "cite-gresford-wikipedia"
+      ],
+      "id": "gresford",
+      "state_id": "gresford",
+      "title": "Gresford"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The Halkyn–Minera ore was lead–zinc, with silver as a by-product. The district's silver is therefore exactly the kind of production that a lead-zinc reporting system can miss: the lead and zinc were weighed and sold, while the silver was a grade-dependent extra."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "halkyn-silver",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "north-east Wales silver unit"
+                }
+              ],
+              "text": "north-east Wales silver unit"
+            },
+            {
+              "kind": "text",
+              "text": " records no primary silver output and models a median of about 8.25 million ounces from grade assumptions. That is a screening estimate, not a reserve and not a recovered total."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Model — the north-east Wales silver unit has no recorded primary silver and a grade-based p50 near 8,253,717 oz."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "The p50 is not a recovery total, a reserve or a resource; it is a screening output."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "Low-medium — the geological case is plausible; the number is modelled."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-ridgway-silver-1983",
+        "cite-burt-mineral-statistics-1983"
+      ],
+      "id": "silver",
+      "state_id": "halkyn-silver",
+      "title": "The silver that was not counted"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The North East Wales layer is a register, not a census. The Halkyn–Minera district alone holds several hundred records, many of them single-source, and the coal entries are usually single-source Wikidata records at confidence 0.6. Inferred lead and zinc rows stay flagged as inferred; they are not stated production."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The two districts overlap, so read the district and commodity filters before treating a pin as a mine. GeoCymru publishes no lead, zinc or coal production estimate for the region. Open the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "north-east-recorded",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "recorded sites state"
+                }
+              ],
+              "text": "recorded sites state"
+            },
+            {
+              "kind": "text",
+              "text": " or return to the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "north-east-wales",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "regional state"
+                }
+              ],
+              "text": "regional state"
+            },
+            {
+              "kind": "text",
+              "text": ". The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "anglesey",
+                "kind": "guide",
+                "section": "reading",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Anglesey reading section"
+                }
+              ],
+              "text": "Anglesey reading section"
+            },
+            {
+              "kind": "text",
+              "text": " and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-coal",
+                "kind": "guide",
+                "section": "reading",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "coal guide's reading section"
+                }
+              ],
+              "text": "coal guide's reading section"
+            },
+            {
+              "kind": "text",
+              "text": " apply the same caution to other registers."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "A district is a lens, not a title deed. Commodity, site type, source count and confidence are separate fields."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-silver",
+                "kind": "guide",
+                "section": "law",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Silver guide"
+                }
+              ],
+              "text": "Welsh Silver guide"
+            },
+            {
+              "kind": "text",
+              "text": " explains the reporting problem in Central Wales; the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-coal",
+                "kind": "guide",
+                "section": "deindustrialisation",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Coal guide"
+                }
+              ],
+              "text": "Welsh Coal guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the coal aftermath."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-gcr-halkyn",
+        "cite-coflein-halkyn-33941",
+        "cite-hbci-vol3-church-1986"
+      ],
+      "id": "reading",
+      "state_id": "north-east-recorded",
+      "title": "Reading the North East Wales map"
+    }
+  ],
+  "slug": "north-east-wales",
+  "start_state": {
+    "colourBy": "site_type",
+    "filters": {
+      "commodities": [
+        "AU",
+        "AG",
+        "CU",
+        "PB",
+        "ZN",
+        "FE",
+        "MN",
+        "CO",
+        "NI",
+        "SB",
+        "AS",
+        "BA",
+        "CALCITE",
+        "COAL",
+        "SLATE",
+        "STONE",
+        "NONE"
+      ],
+      "districts": [
+        "halkyn_minera",
+        "north_east_wales"
+      ],
+      "minConfidence": 0.0,
+      "minSources": 1,
+      "sources": [
+        "minescan",
+        "metal_mines",
+        "wikidata"
+      ],
+      "types": [
+        "mine_underground",
+        "workings",
+        "quarry",
+        "opencast",
+        "mineralisation",
+        "unknown"
+      ],
+      "yearMax": 9999,
+      "yearMin": 0
+    },
+    "focus": {
+      "kind": "none"
+    },
+    "layers": {
+      "alluvial_gold": false,
+      "bedrock": true,
+      "contours": false,
+      "districts": true,
+      "faults": true,
+      "gcr": false,
+      "gold_targets": false,
+      "heritage": false,
+      "hillshade": true,
+      "hypsometric": false,
+      "mine_structure": false,
+      "quarry_exposure": false,
+      "railways": false,
+      "railways_heritage": false,
+      "railways_historic": false,
+      "railways_historical": false,
+      "rigs": false,
+      "silver_targets": false,
+      "sites": true,
+      "superficial": false,
+      "wfd_rivers": false
+    },
+    "precious": {
+      "kind": "off"
+    },
+    "query": "",
+    "synthesis": "off",
+    "terrain3d": false,
+    "view": {
+      "lat": 53.15,
+      "lon": -3.15,
+      "z": 9.6
+    }
+  },
+  "states": {
+    "bersham": {
+      "label": "Bersham Colliery",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL"
+          ],
+          "districts": [
+            "halkyn_minera"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:bersham-colliery-4cff24",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.0267,
+          "lon": -3.0243,
+          "z": 13.0
+        }
+      }
+    },
+    "gresford": {
+      "label": "Gresford Colliery",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL"
+          ],
+          "districts": [
+            "halkyn_minera"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:gresford-colliery-4f13bf",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.0728,
+          "lon": -2.9911,
+          "z": 13.0
+        }
+      }
+    },
+    "halkyn": {
+      "label": "Halkyn Mountain",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "ZN"
+          ],
+          "districts": [
+            "halkyn_minera"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "halkyn-minera",
+          "kind": "stop",
+          "stop": 0
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 53.22,
+          "lon": -3.19,
+          "z": 11.5
+        }
+      }
+    },
+    "halkyn-silver": {
+      "label": "The north-east Wales silver unit",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "ZN",
+            "AG"
+          ],
+          "districts": [
+            "halkyn_minera"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "unit:ne-wales",
+          "kind": "unit"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "unit",
+          "unitId": "unit:ne-wales"
+        },
+        "query": "",
+        "synthesis": "silver",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.2,
+          "lon": -3.2,
+          "z": 10.0
+        }
+      }
+    },
+    "halkyn-structure": {
+      "label": "The structural setting at Halkyn",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "ZN"
+          ],
+          "districts": [
+            "halkyn_minera"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "halkyn-minera",
+          "kind": "stop",
+          "stop": 0
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": true,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.22,
+          "lon": -3.19,
+          "z": 11.0
+        }
+      }
+    },
+    "milwr": {
+      "label": "The Milwr drainage system",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "ZN"
+          ],
+          "districts": [
+            "halkyn_minera"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "halkyn-minera",
+          "kind": "stop",
+          "stop": 2
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": true
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.23,
+          "lon": -3.19,
+          "z": 12.0
+        }
+      }
+    },
+    "minera": {
+      "label": "Minera Lead Mines",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "ZN"
+          ],
+          "districts": [
+            "halkyn_minera"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:minera-lead-mines-ee4472",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.05,
+          "lon": -3.08,
+          "z": 12.5
+        }
+      }
+    },
+    "north-east-recorded": {
+      "label": "Recorded sites in north-east Wales",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "halkyn_minera",
+            "north_east_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.15,
+          "lon": -3.15,
+          "z": 9.6
+        }
+      }
+    },
+    "north-east-wales": {
+      "label": "Mining sites in north-east Wales",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "halkyn_minera",
+            "north_east_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.15,
+          "lon": -3.15,
+          "z": 9.6
+        }
+      }
+    }
+  },
+  "subject": "Lead, zinc and coal",
+  "subtitle": "Halkyn, Minera and the north-east Wales coalfield",
+  "summary": "North-east Wales combines a major lead–zinc orefield with a separate coalfield. This guide follows Halkyn Mountain, Minera and the Milwr drainage system, then the coal workings at Bersham and Gresford and the disaster that made Gresford a national name.",
+  "theme": {
+    "id": "hist:theme:halkyn-minera",
+    "image": {
+      "attribution": "Chris Allen",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Minera_Lead_Mines_-_geograph.org.uk_-_310965.jpg",
+      "title": "Minera Lead Mines - geograph.org.uk - 310965.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Minera_Lead_Mines_-_geograph.org.uk_-_310965.jpg"
+    },
+    "label": "Halkyn–Minera lead and zinc",
+    "slug": "halkyn-minera"
+  },
+  "title": "North East Wales"
+}

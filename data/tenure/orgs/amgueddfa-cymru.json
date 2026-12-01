@@ -1,0 +1,70 @@
+{
+  "assets": [
+    {
+      "as_of": "2026-11-28",
+      "asset_type": "quarry",
+      "citation_ids": [
+        "cite-unesco-slate-landscape-2019"
+      ],
+      "commodity_focus": [
+        "SLATE"
+      ],
+      "district_id": "district:slate_belt",
+      "id": "tenure:asset:dinorwic",
+      "label": "Dinorwic quarry",
+      "operator_id": "tenure:org:amgueddfa-cymru",
+      "operator_label": "Amgueddfa Cymru",
+      "site_ids": [
+        "wls:dinorwic-quarry-9d3b31"
+      ],
+      "status": {
+        "operational": {
+          "as_of": "2026-11-28",
+          "citation_ids": [
+            "cite-unesco-slate-landscape-2019"
+          ],
+          "conflict": false,
+          "detail": "Quarry closed; no slate production.",
+          "evidence_rank": "independent_site_list",
+          "is_current": true,
+          "is_stale": true,
+          "status": "closed"
+        },
+        "use": {
+          "as_of": "2026-11-28",
+          "citation_ids": [
+            "cite-unesco-slate-landscape-2019",
+            "cite-national-slate-museum-dinorwic"
+          ],
+          "conflict": false,
+          "detail": "National Slate Museum on part of the former quarry.",
+          "evidence_rank": "independent_site_list",
+          "is_current": true,
+          "is_stale": false,
+          "status": "museum"
+        }
+      }
+    }
+  ],
+  "citation_ids": [
+    "cite-national-slate-museum-dinorwic"
+  ],
+  "filings": [],
+  "organisation": {
+    "aliases": [
+      "National Museum Wales",
+      "National Slate Museum"
+    ],
+    "as_of": "2026-11-28",
+    "citation_ids": [
+      "cite-national-slate-museum-dinorwic"
+    ],
+    "company_number": "",
+    "company_status": "unknown",
+    "history_entity_id": "",
+    "id": "tenure:org:amgueddfa-cymru",
+    "jurisdiction": "Wales",
+    "kind": "public_body",
+    "label": "Amgueddfa Cymru"
+  }
+}

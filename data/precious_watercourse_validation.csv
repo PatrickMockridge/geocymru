@@ -1,0 +1,2 @@
+locality_id,name,river_id,wb_name,snap_distance_km,geology_score,evidence_score,class,in_top_decile,citation_ids
+alluv:mawddach-estuary,Mawddach Estuary alluvial gold,river:GB110064048700,Dwynant,2.97,0.3706,0.9945,low,false,cite-bgs-gold-in-britain

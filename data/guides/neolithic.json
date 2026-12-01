@@ -1,0 +1,1390 @@
+{
+  "attribution": "GeoCymru contributors",
+  "citation_ids": [
+    "cite-coflein-bryn-celli-ddu-93827",
+    "cite-coflein-graig-lwyd-407068",
+    "cite-coflein-mynydd-rhiw-302263",
+    "cite-davies-history-wales-2007",
+    "cite-gcr-v36-wales",
+    "cite-lynch-prehistoric-wales-2000"
+  ],
+  "citations": [
+    {
+      "accessed": "2026-11-29",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-bryn-celli-ddu-93827",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 93827; late Neolithic passage grave, Anglesey.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Bryn Celli Ddu chambered tomb",
+      "url": "https://coflein.gov.uk/en/site/93827/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-29",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-graig-lwyd-407068",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 407068; Neolithic stone axe factory, Penmaenmawr.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Graig Lwyd axe factory",
+      "url": "https://coflein.gov.uk/en/site/407068/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-29",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-mynydd-rhiw-302263",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 302263; quarry pits and axe-working evidence on Mynydd Rhiw.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Neolithic axe factory, Mynydd Rhiw",
+      "url": "https://coflein.gov.uk/en/site/302263/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Davies, John",
+      "citation_id": "cite-davies-history-wales-2007",
+      "doi": "",
+      "isbn": "9780140284751",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "National context; used only for broad framing.",
+      "passage_id": "",
+      "publisher": "Penguin",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "A History of Wales",
+      "url": "",
+      "work_id": "",
+      "year": 2007
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Bevins, R.E., Young, B., Mason, J.S., Manning, D.A.C. and Symes, R.F.",
+      "citation_id": "cite-gcr-v36-wales",
+      "doi": "",
+      "isbn": "9781861075666",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "National synthesis; anchors the mineralisation themes.",
+      "passage_id": "",
+      "publisher": "Geological Conservation Review Series No. 36, JNCC",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Mineralization of England and Wales",
+      "url": "https://data.jncc.gov.uk/data/b007d9e3-a803-4464-bc61-85f4a1d5dd3f/gcr-v36-mineralization-england-wales-c5.pdf",
+      "work_id": "",
+      "year": 2010
+    },
+    {
+      "accessed": "2026-11-29",
+      "authors": "Lynch, Frances; Aldhouse-Green, Stephen; Davies, Jeffrey L.",
+      "citation_id": "cite-lynch-prehistoric-wales-2000",
+      "doi": "",
+      "isbn": "0-7509-2165-X",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "National synthesis for Neolithic, Bronze Age and Iron Age Wales.",
+      "passage_id": "",
+      "publisher": "Sutton Publishing",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Prehistoric Wales",
+      "url": "",
+      "work_id": "",
+      "year": 2000
+    }
+  ],
+  "licence": "CC-BY-4.0",
+  "period": {
+    "display": "c. 4000–2500 BC",
+    "end_year": -2500,
+    "start_year": -4000
+  },
+  "region": "Wales",
+  "sections": [
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Hold a polished stone axe and you are holding the end of a supply chain. The rock was quarried, roughed out, carried, ground, polished, hafted and used. In Neolithic Wales that chain ran through a small number of outcrops whose stone was hard enough, and famous enough, to travel."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The Neolithic is also the period in which Welsh communities began to farm, settle and build in stone. The axe and the tomb belong to the same world: both required people to choose a particular rock, work it deliberately and move it to a place that mattered."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "GeoCymru's register records mines, quarries and workings from the documentary and modern industrial record. It has no Neolithic site records. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "neolithic",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Neolithic Wales state"
+                }
+              ],
+              "text": "Neolithic Wales state"
+            },
+            {
+              "kind": "text",
+              "text": " therefore shows the geological background and the curated history stops, not a set of pins."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Register — the published site table begins with MINESCAN, NRW Metal Mines and Wikidata records; no Neolithic archaeological inventory is ingested."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "An empty site layer is not an empty landscape. It means the map is the wrong instrument for this period."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "High — the absence is a known property of the register, not a gap in the rocks."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The sequence continues with the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "pre-roman",
+                "kind": "guide",
+                "section": "overview",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "pre-Roman guide"
+                }
+              ],
+              "text": "pre-Roman guide"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-lynch-prehistoric-wales-2000",
+        "cite-davies-history-wales-2007",
+        "cite-gcr-v36-wales"
+      ],
+      "id": "overview",
+      "state_id": "neolithic",
+      "title": "A polished axe and a supply chain"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Graig Lwyd, on the hillside above Penmaenmawr, is one of the largest Neolithic stone axe factories known in Wales. Outcrops and natural scree of a hard igneous rock were worked into roughouts. The roughouts were then carried away to be ground and polished into finished axes."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The quarry is not a mine in the industrial sense, but the logic is recognisable: a narrow geological resource, a specialised workforce, a product that travelled. Coflein records that axes of Graig Lwyd rock reached the Midlands, Yorkshire and the Peak District. That distribution is the strongest evidence that the quarry produced for exchange, not only for local use."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "graig-lwyd",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Graig Lwyd state"
+                }
+              ],
+              "text": "Graig Lwyd state"
+            },
+            {
+              "kind": "text",
+              "text": " tilts the terrain and opens the history stop. The slope matters: it explains where the scree accumulated and why the working faces sit where they do."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-coflein-graig-lwyd-407068",
+        "cite-lynch-prehistoric-wales-2000",
+        "cite-gcr-v36-wales"
+      ],
+      "id": "quarrying",
+      "state_id": "graig-lwyd",
+      "title": "Graig Lwyd and the axe workshops"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Mynydd Rhiw, on the Llŷn peninsula, preserves a different kind of quarry landscape. Shallow pits on the ridge were cut to reach hard volcanic and finer-grained rock suitable for stone tools. Excavation in the late 1950s showed that the hollows were quarry pits rather than roundhouses."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Radiocarbon dates place the working in the fourth millennium BC. Only a small number of axes of the Mynydd Rhiw rock have been found across Wales, which suggests that the ridge mainly supplied its own area rather than a long-distance market. That contrast with Graig Lwyd is the point: not every quarry became a national supplier."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "mynydd-rhiw",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Mynydd Rhiw state"
+                }
+              ],
+              "text": "Mynydd Rhiw state"
+            },
+            {
+              "kind": "text",
+              "text": " adds contours and terrain to the map so the ridge and the pit group can be read together."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-coflein-mynydd-rhiw-302263",
+        "cite-lynch-prehistoric-wales-2000"
+      ],
+      "id": "mynydd-rhiw",
+      "state_id": "mynydd-rhiw",
+      "title": "Mynydd Rhiw and the quarry pits"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Bryn Celli Ddu is a late Neolithic passage grave on Anglesey. A kerbed mound encloses a stone passage and a central chamber, with a carved stone and a standing pillar inside. The tomb is aligned so that the midsummer sunrise reaches into the passage."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The monument shows that Neolithic communities were shaping large stones for ceremonial architecture as well as for tools. It is not a mine or a quarry, but it belongs to the same world of deliberate stone use. The labour is the story: moving and setting those stones required a collective effort that the modern map cannot show."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "bryn-celli-ddu",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Bryn Celli Ddu state"
+                }
+              ],
+              "text": "Bryn Celli Ddu state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the stop with the terrain tilted, because the tomb's setting in the Anglesey landscape is part of the evidence."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-coflein-bryn-celli-ddu-93827",
+        "cite-lynch-prehistoric-wales-2000"
+      ],
+      "id": "monuments",
+      "state_id": "bryn-celli-ddu",
+      "title": "Bryn Celli Ddu and stone for the dead"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "A stone axe is heavy, breakable and slow to make. Its movement across Britain therefore carries information about exchange, travel and social obligation. Graig Lwyd's wide distribution is unusually clear evidence for a quarry tied into more than a local network."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The map cannot draw those routes. It can show the geology that made the quarry possible, and the history stop can hold the distribution evidence. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "neolithic-record",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "reading state"
+                }
+              ],
+              "text": "reading state"
+            },
+            {
+              "kind": "text",
+              "text": " returns to the wider geological frame."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Cited record — Coflein and Lynch record Graig Lwyd axes far from the source; the distribution is the evidence, not a reconstructed route."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "Distribution cannot prove volume, frequency or the direction of each journey."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "Medium — the direction of travel is inferred from findspots, not from a dated transport chain."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-copper",
+                "kind": "guide",
+                "section": "great-orme",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Copper guide"
+                }
+              ],
+              "text": "Welsh Copper guide"
+            },
+            {
+              "kind": "text",
+              "text": " picks up the story when metal begins to travel in the same way."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-coflein-graig-lwyd-407068",
+        "cite-lynch-prehistoric-wales-2000",
+        "cite-davies-history-wales-2007"
+      ],
+      "id": "exchange",
+      "state_id": "neolithic-record",
+      "title": "Axes and exchange"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Metalworking arrived in the Bronze Age, and with it the first documented copper mining in Wales. The Great Orme and Copa Hill are the best-known prehistoric mines, and they belong to a different period and a different history theme."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The transition was not a single replacement of stone by metal. Axes, tombs and exchange networks persisted, and metal added a new material to an old set of social practices. Follow the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-copper",
+                "kind": "guide",
+                "section": "great-orme",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Copper guide"
+                }
+              ],
+              "text": "Welsh Copper guide"
+            },
+            {
+              "kind": "text",
+              "text": " for that story, or open the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "great-orme",
+                "kind": "theme",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Great Orme history theme"
+                }
+              ],
+              "text": "Great Orme history theme"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "roman",
+                "kind": "guide",
+                "section": "overview",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Roman guide"
+                }
+              ],
+              "text": "Roman guide"
+            },
+            {
+              "kind": "text",
+              "text": " takes the next step, when a written empire arrives and the evidence changes character again."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-lynch-prehistoric-wales-2000",
+        "cite-davies-history-wales-2007"
+      ],
+      "id": "after-the-neolithic",
+      "state_id": "neolithic-record",
+      "title": "After the Neolithic"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The register is a mining and quarrying register, not an archaeological inventory. Neolithic axe factories, tombs and hillforts are not published as site records here. The early-period guides use curated history stops and geological layers instead."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The geology is the BGS 1:625,000 regional map. It is not a site-scale survey of the quarry faces. The guide makes no production estimate for Neolithic axes, because no such estimate is supported by the sources used here."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Read the history stop and the cited record before concluding that a place has no Neolithic evidence. The empty layer is a statement about the register, not about the past."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "pre-roman",
+                "kind": "guide",
+                "section": "overview",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "pre-Roman guide"
+                }
+              ],
+              "text": "pre-Roman guide"
+            },
+            {
+              "kind": "text",
+              "text": " continues the chronological story; the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-copper",
+                "kind": "guide",
+                "section": "great-orme",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Copper guide"
+                }
+              ],
+              "text": "Welsh Copper guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the first metal."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-davies-history-wales-2007",
+        "cite-lynch-prehistoric-wales-2000",
+        "cite-gcr-v36-wales"
+      ],
+      "id": "reading",
+      "state_id": "neolithic-record",
+      "title": "Reading the Neolithic map"
+    }
+  ],
+  "slug": "neolithic",
+  "start_state": {
+    "colourBy": "site_type",
+    "filters": {
+      "commodities": [
+        "AU",
+        "AG",
+        "CU",
+        "PB",
+        "ZN",
+        "FE",
+        "MN",
+        "CO",
+        "NI",
+        "SB",
+        "AS",
+        "BA",
+        "CALCITE",
+        "COAL",
+        "SLATE",
+        "STONE",
+        "NONE"
+      ],
+      "districts": [
+        "great_orme",
+        "dolaucothi",
+        "coed_y_brenin",
+        "dolgellau_gold_belt",
+        "anglesey",
+        "south_wales_coalfield",
+        "pembrokeshire_anthracite",
+        "harlech_dome",
+        "halkyn_minera",
+        "snowdonia",
+        "slate_belt",
+        "llanharry",
+        "welsh_borderland",
+        "central_wales",
+        "south_wales_limestone",
+        "west_wales",
+        "north_east_wales",
+        "mid_wales",
+        "unassigned"
+      ],
+      "minConfidence": 0.0,
+      "minSources": 1,
+      "sources": [
+        "minescan",
+        "metal_mines",
+        "wikidata"
+      ],
+      "types": [
+        "mine_underground",
+        "workings",
+        "quarry",
+        "opencast",
+        "mineralisation",
+        "unknown"
+      ],
+      "yearMax": 9999,
+      "yearMin": 0
+    },
+    "focus": {
+      "kind": "none"
+    },
+    "layers": {
+      "alluvial_gold": false,
+      "bedrock": true,
+      "contours": false,
+      "districts": false,
+      "faults": true,
+      "gcr": true,
+      "gold_targets": false,
+      "heritage": false,
+      "hillshade": true,
+      "hypsometric": false,
+      "mine_structure": false,
+      "quarry_exposure": false,
+      "railways": false,
+      "railways_heritage": false,
+      "railways_historic": false,
+      "railways_historical": false,
+      "rigs": false,
+      "silver_targets": false,
+      "sites": false,
+      "superficial": true,
+      "wfd_rivers": false
+    },
+    "precious": {
+      "kind": "off"
+    },
+    "query": "",
+    "synthesis": "off",
+    "terrain3d": false,
+    "view": {
+      "lat": 52.9,
+      "lon": -3.8,
+      "z": 7.6
+    }
+  },
+  "states": {
+    "bryn-celli-ddu": {
+      "label": "Bryn Celli Ddu",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "neolithic-wales",
+          "kind": "stop",
+          "stop": 2
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": true,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 53.207,
+          "lon": -4.236,
+          "z": 13.0
+        }
+      }
+    },
+    "graig-lwyd": {
+      "label": "Graig Lwyd axe factory",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "neolithic-wales",
+          "kind": "stop",
+          "stop": 0
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": true,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 53.232,
+          "lon": -3.92,
+          "z": 13.0
+        }
+      }
+    },
+    "mynydd-rhiw": {
+      "label": "Mynydd Rhiw axe factory",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "neolithic-wales",
+          "kind": "stop",
+          "stop": 1
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": true,
+          "districts": false,
+          "faults": false,
+          "gcr": true,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 52.833,
+          "lon": -4.63,
+          "z": 13.0
+        }
+      }
+    },
+    "neolithic": {
+      "label": "Neolithic Wales",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": true,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": true,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.9,
+          "lon": -3.8,
+          "z": 7.6
+        }
+      }
+    },
+    "neolithic-record": {
+      "label": "Reading the Neolithic record",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": true,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.9,
+          "lon": -3.8,
+          "z": 7.6
+        }
+      }
+    }
+  },
+  "subject": "Stone",
+  "subtitle": "Stone axes, quarries and the first monument builders",
+  "summary": "Before metal, Neolithic communities quarried stone for axes and built chambered tombs. This guide follows the axe factories at Graig Lwyd and Mynydd Rhiw and the passage grave at Bryn Celli Ddu, and explains why the mining register has no Neolithic pins.",
+  "theme": {
+    "id": "hist:theme:neolithic-wales",
+    "image": {
+      "attribution": "",
+      "licence": "",
+      "licence_url": "",
+      "page_url": "",
+      "title": "",
+      "url": ""
+    },
+    "label": "Neolithic Wales",
+    "slug": "neolithic-wales"
+  },
+  "title": "Neolithic Wales"
+}

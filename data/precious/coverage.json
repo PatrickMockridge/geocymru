@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-11-28T23:50:31+00:00",
+  "method": "reporting units + reconciled Bayesian production records",
+  "regions": 8,
+  "units": 13,
+  "sites_assigned": 719,
+  "sites_unassigned": 426,
+  "estimates": 19,
+  "anchors": 23,
+  "screening_cells": 20789,
+  "tracts": 80,
+  "watercourses": 707,
+  "watercourse_validation": 1,
+  "gold_targets": 93,
+  "silver_targets": 92,
+  "analogues": 9,
+  "unallocated_estimates": 1,
+  "by_commodity": {
+    "AU": 4,
+    "AG": 15
+  },
+  "notes": [
+    "Reporting units are spatial only; they do not carry independent totals.",
+    "Parent records are never summed with their children.",
+    "Recorded output is a floor; unallocated residual is explicit.",
+    "Screening tracts are built separately and carry no production estimate.",
+    "Alluvial reaches are a separate rank; they are never added to a cell or unit score.",
+    "Gold and silver synthesis targets are rankings, not geology-only tracts or resources."
+  ]
+}

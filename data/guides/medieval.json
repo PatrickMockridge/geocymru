@@ -1,0 +1,1291 @@
+{
+  "attribution": "GeoCymru contributors",
+  "citation_ids": [
+    "cite-bick-mid-wales",
+    "cite-coflein-cwmystwyth-115",
+    "cite-davies-age-of-conquest-2000",
+    "cite-davies-history-wales-2007",
+    "cite-hughes-cwmystwyth-1981",
+    "cite-lewis-lead-mining-1967"
+  ],
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "Bick, D.",
+      "citation_id": "cite-bick-mid-wales",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Specialist regional mine history.",
+      "passage_id": "",
+      "publisher": "Pound House",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Old Metal Mines of Mid-Wales (5 parts)",
+      "url": "https://www.pbfa.org/books/the-old-metal-mines-of-mid-wales-volumes-i-v",
+      "work_id": "",
+      "year": 1974
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-cwmystwyth-115",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 115; Cwmystwyth and Copa Hill.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Cwmystwyth Mines",
+      "url": "https://coflein.gov.uk/en/site/115/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-29",
+      "authors": "Davies, R. R.",
+      "citation_id": "cite-davies-age-of-conquest-2000",
+      "doi": "",
+      "isbn": "0-19-820878-2",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Paperback edition; first published 1987.",
+      "passage_id": "",
+      "publisher": "Oxford University Press",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "The Age of Conquest: Wales 1063–1415",
+      "url": "",
+      "work_id": "",
+      "year": 2000
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Davies, John",
+      "citation_id": "cite-davies-history-wales-2007",
+      "doi": "",
+      "isbn": "9780140284751",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "National context; used only for broad framing.",
+      "passage_id": "",
+      "publisher": "Penguin",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "A History of Wales",
+      "url": "",
+      "work_id": "",
+      "year": 2007
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Hughes, S.J.S.",
+      "citation_id": "cite-hughes-cwmystwyth-1981",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Site history; lead then zinc.",
+      "passage_id": "",
+      "publisher": "Northern Mine Research Society, British Mining No. 17",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Cwmystwyth Mines",
+      "url": "https://openlibrary.org/search?q=The+Cwmystwyth+Mines+Hughes",
+      "work_id": "",
+      "year": 1981
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Lewis, W.J.",
+      "citation_id": "cite-lewis-lead-mining-1967",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Standard national monograph on Welsh lead mining.",
+      "passage_id": "",
+      "publisher": "University of Wales Press, Cardiff",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Lead Mining in Wales",
+      "url": "https://openlibrary.org/search?q=Lead+Mining+in+Wales+Lewis",
+      "work_id": "",
+      "year": 1967
+    }
+  ],
+  "licence": "CC-BY-4.0",
+  "period": {
+    "display": "1066–1485",
+    "end_year": 1485,
+    "start_year": 1066
+  },
+  "region": "Wales",
+  "sections": [
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Medieval Wales was not a single kingdom or a single legal system. Native princes, marcher lords and monastic houses held different rights over land and minerals, and the records of those rights are uneven."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "That is the first thing to understand about the medieval map. The pins are modern site records, mostly of later workings. The medieval evidence is often in charters, accounts, place-names and buried workings rather than in a clean surface site."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Lead and silver were worked in several districts. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "medieval",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "medieval state"
+                }
+              ],
+              "text": "medieval state"
+            },
+            {
+              "kind": "text",
+              "text": " filters the register to lead and silver sites; it is a view of the later mining record, not a map of medieval workings. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "post-roman",
+                "kind": "guide",
+                "section": "overview",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "post-Roman guide"
+                }
+              ],
+              "text": "post-Roman guide"
+            },
+            {
+              "kind": "text",
+              "text": " explains the documentary gap that precedes this period."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Register — the Cwmystwyth pin is a modern site record; Coflein and Hughes document medieval interest at the place."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "Do not read the modern pin's dates back into the medieval period."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "High — the distinction between the pin and the medieval evidence is clear."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-davies-age-of-conquest-2000",
+        "cite-davies-history-wales-2007",
+        "cite-lewis-lead-mining-1967"
+      ],
+      "id": "overview",
+      "state_id": "medieval",
+      "title": "A pin that is not a medieval mine"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Lead was the main product of the Welsh orefields, and silver was often recovered from argentiferous lead ore. The two metals were linked in smelting and in the records, but the scale of medieval production is difficult to reconstruct."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "This is an early version of a pattern that runs through the whole precious-metal story: the record is shaped by the metal that was easiest to count. Lead could be weighed and sold as lead. Silver in the ore was harder to assay, harder to tax and easier to leave out of a return."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The Cardiganshire orefield is a regional frame, not a single mine. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "cardiganshire-lead",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Cardiganshire state"
+                }
+              ],
+              "text": "Cardiganshire state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the history stop and filters the register to lead and silver sites in the central Wales district."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Cited record — Lewis and Bick describe lead as the principal product with silver as a by-product; the same reporting bias recurs in later statistics."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "This is an inference from the record's shape, not a measured medieval silver total."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "Medium — the direction is clear; the medieval quantities are not."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-lewis-lead-mining-1967",
+        "cite-bick-mid-wales",
+        "cite-davies-age-of-conquest-2000"
+      ],
+      "id": "lead-silver",
+      "state_id": "medieval",
+      "title": "Lead, silver and the reporting lens"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Cwmystwyth has one of the longest mining histories in Wales. Coflein records that the site may have prehistoric and medieval origins, and that it was worked in the Roman period and later by Cistercian monks from Strata Florida Abbey."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The register pin is the later mine, worked from the nineteenth century. The medieval evidence is documented at the place, not in the modern site record. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "cwmystwyth-medieval",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Cwmystwyth state"
+                }
+              ],
+              "text": "Cwmystwyth state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the pin with that distinction in the prose and tilts the terrain around the valley."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "cwmystwyth-structure",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "structure state"
+                }
+              ],
+              "text": "structure state"
+            },
+            {
+              "kind": "text",
+              "text": " adds the modern structural interpretation. It shows the trend of the workings, not a medieval plan."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-coflein-cwmystwyth-115",
+        "cite-hughes-cwmystwyth-1981",
+        "cite-davies-age-of-conquest-2000"
+      ],
+      "id": "cwmystwyth",
+      "state_id": "cwmystwyth-medieval",
+      "title": "Cwmystwyth"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Strata Florida Abbey was one of the great Cistercian houses of Wales. The Cistercians held estates and grazing rights across upland Cardiganshire, and their interest in the Cwmystwyth area is recorded in the mining literature."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "That interest should not be turned into a corporate mining empire. The evidence supports monastic involvement in a mining landscape, not a complete account of every working. The guide keeps the claim at that level."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Cited record — Coflein and Hughes record Cistercian interest; no abbey account book of Cwmystwyth production survives."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "Monastic interest is not a company, a lease or a production figure."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "Medium — the connection is documented; its scale is not."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-coflein-cwmystwyth-115",
+        "cite-hughes-cwmystwyth-1981",
+        "cite-davies-age-of-conquest-2000"
+      ],
+      "id": "cistercians",
+      "state_id": "cwmystwyth-medieval",
+      "title": "The Cistercians"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Medieval Wales was not a single legal system. Native princes, marcher lords and monastic houses held different rights over land and minerals, and the records of those rights are uneven."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The Crown's later claim to gold and silver mines grew out of this layered world, but the medieval period should not be read backwards from the Tudor Mines Royal. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "lordship",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "lordship state"
+                }
+              ],
+              "text": "lordship state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the stop without pretending to a precise legal map."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The key point is that a mineral right could be held separately from the land. That separation is the ancestor of the later Crown/landowner split, and it is why a mining history needs legal history as well as geology."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-davies-age-of-conquest-2000",
+        "cite-davies-history-wales-2007"
+      ],
+      "id": "lordship",
+      "state_id": "lordship",
+      "title": "Lordship and mineral rights"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Castles and boroughs were part of the same world as the mines. They provided markets, administration and a demand for metal, and they changed the routes by which ore and lead moved."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The map's district layer is interpretive. It groups sites into mining districts, not medieval lordships. The guide uses it as a regional frame and does not claim that a district boundary is a medieval boundary."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "early-industrial",
+                "kind": "guide",
+                "section": "overview",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "early industrial guide"
+                }
+              ],
+              "text": "early industrial guide"
+            },
+            {
+              "kind": "text",
+              "text": " shows what happens when these small, legally fragmented workings are connected to canals, rails and national markets."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-davies-age-of-conquest-2000",
+        "cite-lewis-lead-mining-1967",
+        "cite-davies-history-wales-2007"
+      ],
+      "id": "towns-castles",
+      "state_id": "medieval",
+      "title": "Towns, castles and the mining landscape"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The register is a mining and quarrying register, not a medieval account roll. Most pins are later workings, and the medieval evidence is often buried beneath them or preserved in documents rather than in surface remains."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The geology is the BGS 1:625,000 regional map. It is not a site-scale survey. No production estimate for medieval lead or silver is offered here, because the sources used do not support one."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The Cwmystwyth pin is a later mine. The medieval claim belongs to the place and its documented history, not to the modern site record."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "early-industrial",
+                "kind": "guide",
+                "section": "overview",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "early industrial guide"
+                }
+              ],
+              "text": "early industrial guide"
+            },
+            {
+              "kind": "text",
+              "text": " takes the story into the age of canals and iron; the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-silver",
+                "kind": "guide",
+                "section": "central-wales",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Rheidol silver guide"
+                }
+              ],
+              "text": "Rheidol silver guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the later lead, zinc and silver record in detail."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-davies-age-of-conquest-2000",
+        "cite-coflein-cwmystwyth-115",
+        "cite-lewis-lead-mining-1967"
+      ],
+      "id": "reading",
+      "state_id": "medieval-record",
+      "title": "Reading the medieval map"
+    }
+  ],
+  "slug": "medieval",
+  "start_state": {
+    "colourBy": "site_type",
+    "filters": {
+      "commodities": [
+        "PB",
+        "AG"
+      ],
+      "districts": [
+        "great_orme",
+        "dolaucothi",
+        "coed_y_brenin",
+        "dolgellau_gold_belt",
+        "anglesey",
+        "south_wales_coalfield",
+        "pembrokeshire_anthracite",
+        "harlech_dome",
+        "halkyn_minera",
+        "snowdonia",
+        "slate_belt",
+        "llanharry",
+        "welsh_borderland",
+        "central_wales",
+        "south_wales_limestone",
+        "west_wales",
+        "north_east_wales",
+        "mid_wales",
+        "unassigned"
+      ],
+      "minConfidence": 0.0,
+      "minSources": 1,
+      "sources": [
+        "minescan",
+        "metal_mines",
+        "wikidata"
+      ],
+      "types": [
+        "mine_underground",
+        "workings",
+        "quarry",
+        "opencast",
+        "mineralisation",
+        "unknown"
+      ],
+      "yearMax": 9999,
+      "yearMin": 0
+    },
+    "focus": {
+      "kind": "none"
+    },
+    "layers": {
+      "alluvial_gold": false,
+      "bedrock": true,
+      "contours": false,
+      "districts": true,
+      "faults": true,
+      "gcr": false,
+      "gold_targets": false,
+      "heritage": false,
+      "hillshade": true,
+      "hypsometric": false,
+      "mine_structure": false,
+      "quarry_exposure": false,
+      "railways": false,
+      "railways_heritage": false,
+      "railways_historic": false,
+      "railways_historical": false,
+      "rigs": false,
+      "silver_targets": false,
+      "sites": true,
+      "superficial": false,
+      "wfd_rivers": false
+    },
+    "precious": {
+      "kind": "off"
+    },
+    "query": "",
+    "synthesis": "off",
+    "terrain3d": false,
+    "view": {
+      "lat": 52.4,
+      "lon": -3.7,
+      "z": 7.4
+    }
+  },
+  "states": {
+    "cardiganshire-lead": {
+      "label": "The Cardiganshire lead field",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "AG"
+          ],
+          "districts": [
+            "central_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "medieval-wales",
+          "kind": "stop",
+          "stop": 1
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.4,
+          "lon": -3.9,
+          "z": 10.0
+        }
+      }
+    },
+    "cwmystwyth-medieval": {
+      "label": "Cwmystwyth and the medieval landscape",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "AG",
+            "ZN"
+          ],
+          "districts": [
+            "central_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:cwmystwyth-263cbe",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 52.417,
+          "lon": -3.75,
+          "z": 13.0
+        }
+      }
+    },
+    "cwmystwyth-structure": {
+      "label": "The structural setting at Cwmystwyth",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "AG",
+            "ZN"
+          ],
+          "districts": [
+            "central_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:cwmystwyth-263cbe",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": true,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.417,
+          "lon": -3.75,
+          "z": 13.0
+        }
+      }
+    },
+    "lordship": {
+      "label": "Lordship and mineral rights",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "medieval-wales",
+          "kind": "stop",
+          "stop": 2
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.4,
+          "lon": -3.6,
+          "z": 8.0
+        }
+      }
+    },
+    "medieval": {
+      "label": "Medieval Wales",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "AG"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.4,
+          "lon": -3.7,
+          "z": 7.4
+        }
+      }
+    },
+    "medieval-record": {
+      "label": "Reading the medieval record",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "AG"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.4,
+          "lon": -3.7,
+          "z": 7.4
+        }
+      }
+    }
+  },
+  "subject": "Lead and silver",
+  "subtitle": "Lead, silver, monasteries and lordship",
+  "summary": "Medieval Wales was a world of native princes, marcher lords and monastic estates. This guide follows the lead and silver workings at Cwmystwyth and in Cardiganshire, and sets them in the law and lordship of the period.",
+  "theme": {
+    "id": "hist:theme:medieval-wales",
+    "image": {
+      "attribution": "",
+      "licence": "",
+      "licence_url": "",
+      "page_url": "",
+      "title": "",
+      "url": ""
+    },
+    "label": "Medieval Wales",
+    "slug": "medieval-wales"
+  },
+  "title": "Medieval Wales"
+}

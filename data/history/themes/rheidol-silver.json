@@ -1,0 +1,3275 @@
+{
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "Jones, O.T.",
+      "citation_id": "cite-jones-1922",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Regional survey; Cwmystwyth, Copa Hill and Central Wales.",
+      "passage_id": "",
+      "publisher": "Memoirs of the Geological Survey, Special Reports on Mineral Resources 20",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 1,
+      "title": "Lead and Zinc: The Mining District of North Cardiganshire and West Montgomeryshire",
+      "url": "https://libcat.nms.ac.uk/cgi-bin/koha/opac-ISBDdetail.pl?biblionumber=163400",
+      "work_id": "",
+      "year": 1922
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Boon, G.C.",
+      "citation_id": "cite-boon-cardiganshire-1993",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Corrected metadata for the former cite-bnj-1993-cardiganshire record.",
+      "passage_id": "",
+      "publisher": "British Numismatic Journal 63",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 2,
+      "title": "A case-history of British bullion: Cardiganshire silver and the Feathers coinage, 1671-1731",
+      "url": "https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/1993_BNJ_63_7.pdf",
+      "work_id": "",
+      "year": 1993
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "NERC",
+      "citation_id": "cite-nerc-cwmystwyth",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Regional technical report.",
+      "passage_id": "",
+      "publisher": "NERC / Welsh Metal Mines",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "Cwmystwyth and Rheidol valley mining",
+      "url": "https://nora.nerc.ac.uk/id/eprint/10020/1/WFMR76005.pdf",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Morrieson, H.W.",
+      "citation_id": "cite-morrieson-aberystwith-1913",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Corrected metadata for the former cite-bnj-1913-aberystwyth record.",
+      "passage_id": "",
+      "publisher": "British Numismatic Journal 10",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "The coinage of Aberystwith, 1637-42",
+      "url": "https://britnumsoc.org/publications/Digital%20BNJ/pdfs/1913_BNJ_10_12.pdf",
+      "work_id": "",
+      "year": 1913
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Wales Historic Environment Record",
+      "citation_id": "cite-walesher-rheidol",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Regional HER record.",
+      "passage_id": "",
+      "publisher": "Wales Historic Environment Record",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "Rheidol valley mining record",
+      "url": "http://www.walesher1974.org/her/app/php/herumd.php?group=DAT&level=3&docid=301378394",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-aberystwyth-castle-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Aberystwyth Castle",
+      "url": "https://en.wikipedia.org/wiki/Aberystwyth_Castle",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-cwmystwyth-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Cwmystwyth Mines",
+      "url": "https://en.wikipedia.org/wiki/Cwmystwyth_Mines",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-thomas-bushell-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Thomas Bushell",
+      "url": "https://en.wikipedia.org/wiki/Thomas_Bushell",
+      "work_id": "",
+      "year": null
+    }
+  ],
+  "context_sites": [],
+  "documented_sites": [
+    {
+      "basis": "curated:site_link:rheidol-silver",
+      "citation_ids": [
+        "cite-nerc-cwmystwyth",
+        "cite-walesher-rheidol"
+      ],
+      "confidence": 0.9,
+      "lat": 52.39303614049098,
+      "lon": -3.855402787023355,
+      "name": "BWLCHGWYN",
+      "site_id": "wls:bwlchgwyn-5b7239",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:rheidol-silver",
+      "citation_ids": [
+        "cite-nerc-cwmystwyth",
+        "cite-walesher-rheidol"
+      ],
+      "confidence": 0.9,
+      "lat": 52.388571728335144,
+      "lon": -3.8852387244111464,
+      "name": "CAEGYNON",
+      "site_id": "wls:caegynon-8f104e",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:rheidol-silver",
+      "citation_ids": [
+        "cite-nerc-cwmystwyth",
+        "cite-walesher-rheidol"
+      ],
+      "confidence": 0.9,
+      "lat": 52.386622401586195,
+      "lon": -3.8687119184974064,
+      "name": "CWM RHEIDOL",
+      "site_id": "wls:cwm-rheidol-b8f1eb",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:rheidol-silver",
+      "citation_ids": [
+        "cite-boon-cardiganshire-1993",
+        "cite-nerc-cwmystwyth",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 52.35632935286004,
+      "lon": -3.760513061330719,
+      "name": "CWMYSTWYTH",
+      "site_id": "wls:cwmystwyth-263cbe",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:rheidol-silver",
+      "citation_ids": [
+        "cite-jones-1922",
+        "cite-nerc-cwmystwyth",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 52.35271311312507,
+      "lon": -3.7618376650720355,
+      "name": "CWMYSTWYTH SOUTH",
+      "site_id": "wls:cwmystwyth-south-d4f8b2",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:rheidol-silver",
+      "citation_ids": [
+        "cite-jones-1922",
+        "cite-nerc-cwmystwyth",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 52.35510063030615,
+      "lon": -3.7824907165729127,
+      "name": "CWMYSTWYTH WEST",
+      "site_id": "wls:cwmystwyth-west-8041bd",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:rheidol-silver",
+      "citation_ids": [
+        "cite-nerc-cwmystwyth",
+        "cite-walesher-rheidol"
+      ],
+      "confidence": 0.9,
+      "lat": 52.39262894574118,
+      "lon": -3.8624255549032656,
+      "name": "YSTUMTUEN",
+      "site_id": "wls:ystumtuen-898397",
+      "site_type": "mine_underground"
+    }
+  ],
+  "stops": [
+    {
+      "citation_ids": [
+        "cite-nerc-cwmystwyth",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:place:cwmystwyth"
+      ],
+      "lat": 52.36,
+      "lon": -3.78,
+      "node_id": "hist:place:cwmystwyth",
+      "site_ids": [
+        "wls:cwmystwyth-263cbe",
+        "wls:cwmystwyth-west-8041bd",
+        "wls:cwmystwyth-south-d4f8b2"
+      ],
+      "stop_index": 0,
+      "text": "Cwmystwyth lies in the Ystwyth valley, not the Rheidol proper. Its main ores were galena and sphalerite; lead dominated until about 1884, after which zinc became more important.\n\n\nRecorded silver production was 33,509 ounces between 1848 and 1916, relatively low compared with mines north of the Rheidol. The valley's mining landscape includes hushing channels, adits and processing floors.\n",
+      "theme_id": "hist:theme:rheidol-silver",
+      "title": "Cwmystwyth and the Ystwyth valley",
+      "zoom": 12.0
+    },
+    {
+      "citation_ids": [
+        "cite-nerc-cwmystwyth",
+        "cite-walesher-rheidol"
+      ],
+      "entity_ids": [
+        "hist:place:rheidol-valley",
+        "hist:organisation:rheidol-united-mines"
+      ],
+      "lat": 52.4,
+      "lon": -3.9,
+      "node_id": "hist:place:rheidol-valley",
+      "site_ids": [
+        "wls:cwm-rheidol-b8f1eb",
+        "wls:caegynon-8f104e",
+        "wls:ystumtuen-898397",
+        "wls:bwlchgwyn-5b7239"
+      ],
+      "stop_index": 1,
+      "text": "Mines on the south side of the Rheidol valley were consolidated as Rheidol United Mines in 1855, and working continued until 1933. Cwm Rheidol worked zinc from 1900 to 1912.\n\n\nThe valley's mines are part of the Central Wales quartz–sulphide vein system. The graph links them to the district and host-rock model rather than presenting a single underground survey.\n",
+      "theme_id": "hist:theme:rheidol-silver",
+      "title": "The Rheidol mines",
+      "zoom": 11.0
+    },
+    {
+      "citation_ids": [
+        "cite-morrieson-aberystwith-1913",
+        "cite-aberystwyth-castle-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:event:aberystwyth-mint",
+        "hist:place:aberystwyth-castle",
+        "hist:person:charles-i"
+      ],
+      "lat": 52.413,
+      "lon": -4.089,
+      "node_id": "hist:event:aberystwyth-mint",
+      "site_ids": [],
+      "stop_index": 2,
+      "text": "Charles I's indenture of 30 July 1637 licensed Thomas Bushell to coin Welsh silver at Aberystwyth Castle. The mint operated until 1642 and produced halfcrowns, shillings and smaller silver.\n\n\nIts privy mark was the open book, and its coins carry the Prince of Wales's plumes. The mint is a documented Aberystwyth institution; the sources consulted do not support an Edward I mint there.\n",
+      "theme_id": "hist:theme:rheidol-silver",
+      "title": "The Aberystwyth mint",
+      "zoom": 14.0
+    },
+    {
+      "citation_ids": [
+        "cite-boon-cardiganshire-1993",
+        "cite-morrieson-aberystwith-1913",
+        "cite-thomas-bushell-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:person:thomas-bushell",
+        "hist:person:charles-i",
+        "hist:organisation:company-of-mines-royal"
+      ],
+      "lat": 52.413,
+      "lon": -4.089,
+      "node_id": "hist:person:thomas-bushell",
+      "site_ids": [],
+      "stop_index": 3,
+      "text": "Thomas Bushell held rights to Welsh royal mines and argued that coining at the source was safer and cheaper than carrying silver to London. The Aberystwyth mint was the result.\n\n\nThe open-book privy mark has been read as a statement of honest accounting as well as a personal emblem. The mint's silver came from Cardiganshire lead–silver mines generally.\n",
+      "theme_id": "hist:theme:rheidol-silver",
+      "title": "Bushell and the open book",
+      "zoom": 12.0
+    },
+    {
+      "citation_ids": [
+        "cite-boon-cardiganshire-1993",
+        "cite-nerc-cwmystwyth"
+      ],
+      "entity_ids": [
+        "hist:place:cardiganshire-orefield",
+        "hist:event:aberystwyth-mint"
+      ],
+      "lat": 52.35,
+      "lon": -3.85,
+      "node_id": "hist:place:cardiganshire-orefield",
+      "site_ids": [
+        "wls:cwmystwyth-263cbe"
+      ],
+      "stop_index": 4,
+      "text": "The mint's silver is documented as coming from Cardiganshire lead–silver mines generally. The graph does not claim that Cwmystwyth or any single mine supplied a particular coinage.\n\n\nSilver was a by-product of lead mining, and its importance varied from mine to mine. The district-scale story is more honest than a invented per-mine supply chain.\n",
+      "theme_id": "hist:theme:rheidol-silver",
+      "title": "Silver from Cardiganshire",
+      "zoom": 9.0
+    }
+  ],
+  "thematic_sites": [
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.27863006430375,
+      "lon": -3.843919781522284,
+      "name": "Abbey Consols",
+      "site_id": "wls:abbey-consols-57047f",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.280450062397364,
+      "lon": -3.8425293789990724,
+      "name": "ABBEY CONSOLS",
+      "site_id": "wls:abbey-consols-a0f710",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.39145456580309,
+      "lon": -3.9294516784438858,
+      "name": "Aberffrwdd",
+      "site_id": "wls:aberffrwdd-5dd75a",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.39169347344632,
+      "lon": -3.914765300344391,
+      "name": "ABERFFRWYD",
+      "site_id": "wls:aberffrwyd-2245e3",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.38856664746932,
+      "lon": -3.941082328767533,
+      "name": "ABERFFRWYD",
+      "site_id": "wls:aberffrwyd-e6f3ee",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.39348322453615,
+      "lon": -3.8589929777683,
+      "name": "ABERYSTWYTH",
+      "site_id": "wls:aberystwyth-c4f9e7",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.47289028246995,
+      "lon": -4.006632876677506,
+      "name": "ALLT GOCH",
+      "site_id": "wls:allt-goch-15bad4",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.485717370635705,
+      "lon": -3.9924885119101208,
+      "name": "ALLTYCRIB",
+      "site_id": "wls:alltycrib-f0dd81",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.48654134852699,
+      "lon": -3.9969443383589955,
+      "name": "ALLTYCRIB NORTH",
+      "site_id": "wls:alltycrib-north-ed484a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.48651648768317,
+      "lon": -3.998416070138511,
+      "name": "ALLTYCRIB WEST",
+      "site_id": "wls:alltycrib-west-5da65a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.493004034465244,
+      "lon": -3.9869257046570277,
+      "name": "ALLTYCRIB WEST",
+      "site_id": "wls:alltycrib-west-db2ecd",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.277455584837426,
+      "lon": -3.861461582712041,
+      "name": "BENIDGAID",
+      "site_id": "wls:benidgaid-20aaf7",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.436744,
+      "lon": -3.9061995,
+      "name": "Blaen Cwmsymlog Lead and Silver Mine",
+      "site_id": "wls:blaen-cwmsymlog-lead-and-silver-mine-b7476f",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.37549653214398,
+      "lon": -3.9155335175220087,
+      "name": "BLAENCENNANT",
+      "site_id": "wls:blaencennant-4a204d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.49674230132223,
+      "lon": -3.8933259349032596,
+      "name": "BLAENCEULAN",
+      "site_id": "wls:blaenceulan-6689d2",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.376038789996706,
+      "lon": -3.824469768747381,
+      "name": "BODCOLL",
+      "site_id": "wls:bodcoll-878f09",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.416015853176724,
+      "lon": -3.8555293743355774,
+      "name": "BOG",
+      "site_id": "wls:bog-1b2234",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.28648727785949,
+      "lon": -3.85890789458967,
+      "name": "BRONBERLLAN",
+      "site_id": "wls:bronberllan-b74505",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.43297963333283,
+      "lon": -3.9739263015385555,
+      "name": "BRONFLOYD",
+      "site_id": "wls:bronfloyd-15bb23",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.40804243601116,
+      "lon": -3.959580298039365,
+      "name": "BRONLLANGWRDA",
+      "site_id": "wls:bronllangwrda-174f16",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.262683577174954,
+      "lon": -3.8857544224668916,
+      "name": "BRONMWYN",
+      "site_id": "wls:bronmwyn-3076f5",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.25317349241356,
+      "lon": -4.07727995126728,
+      "name": "BRYN MELYN",
+      "site_id": "wls:bryn-melyn-9a4449",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.42224261045157,
+      "lon": -3.9160891349695945,
+      "name": "BRYN PICA",
+      "site_id": "wls:bryn-pica-2bbeed",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.474559,
+      "lon": -3.849157,
+      "name": "Bryn-Yr-Afr Lead Mine",
+      "site_id": "wls:bryn-yr-afr-lead-mine-58d828",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.41824800407302,
+      "lon": -3.8276827361435655,
+      "name": "BRYNGLAS",
+      "site_id": "wls:brynglas-fcb0b4",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.27641809711128,
+      "lon": -3.870213191042953,
+      "name": "BRYNHOPE",
+      "site_id": "wls:brynhope-0fec71",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.27655703297246,
+      "lon": -3.8614239200082685,
+      "name": "Brynhope",
+      "site_id": "wls:brynhope-e7acb9",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.47455859428608,
+      "lon": -3.849157410915896,
+      "name": "BRYNYRAFR",
+      "site_id": "wls:brynyrafr-37ab56",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.33189425977464,
+      "lon": -3.8872300571041474,
+      "name": "BRYNYSTWYTH",
+      "site_id": "wls:brynystwyth-bfbf0a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.392048415315486,
+      "lon": -3.8927353493358767,
+      "name": "BWADARIN SOUTH",
+      "site_id": "wls:bwadarin-south-2fc5e8",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.40012726378547,
+      "lon": -3.8930076905954385,
+      "name": "BWADRAIN",
+      "site_id": "wls:bwadrain-82c469",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.392048415315486,
+      "lon": -3.8927353493358767,
+      "name": "Bwadrain South",
+      "site_id": "wls:bwadrain-south-6a4d24",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.423236271437126,
+      "lon": -3.910249324103698,
+      "name": "Bwlch",
+      "site_id": "wls:bwlch-786927",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.423236271437126,
+      "lon": -3.910249324103698,
+      "name": "BWLCH CONSOLS",
+      "site_id": "wls:bwlch-consols-94a1f7",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.424322,
+      "lon": -3.909855,
+      "name": "Bwlch Cwmeruin",
+      "site_id": "wls:bwlch-cwmeruin-050666",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.47284354627041,
+      "lon": -3.900618575276211,
+      "name": "BWLCH GLAS",
+      "site_id": "wls:bwlch-glas-aca3b8",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.42415852066346,
+      "lon": -3.908818448272125,
+      "name": "BWLCH UNITED",
+      "site_id": "wls:bwlch-united-448e83",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.25620605199367,
+      "lon": -3.897201064172611,
+      "name": "BWLCH Y DDWYALLT",
+      "site_id": "wls:bwlch-y-ddwyallt-19648c",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.34988569818674,
+      "lon": -3.7705347570841514,
+      "name": "BWLCH Y GWYNT",
+      "site_id": "wls:bwlch-y-gwynt-382778",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.4233311390193,
+      "lon": -3.9043705082168265,
+      "name": "BWLCHREHENNAID",
+      "site_id": "wls:bwlchrehennaid-8ce7e8",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.45988161049009,
+      "lon": -3.8676773550008052,
+      "name": "BWLCHYSTELLEN",
+      "site_id": "wls:bwlchystellen-04ce3c",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.42607398907171,
+      "lon": -3.9015471216534428,
+      "name": "CAENANT",
+      "site_id": "wls:caenant-ac3597",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.48170074435721,
+      "lon": -3.8524023237231844,
+      "name": "CAMBRIAN NEW",
+      "site_id": "wls:cambrian-new-676eb2",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.472807,
+      "lon": -3.840397,
+      "name": "Camddwr Metal Mine",
+      "site_id": "wls:camddwr-metal-mine-108642",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.48565769355429,
+      "lon": -3.8489013562032883,
+      "name": "CAMDWR BACH",
+      "site_id": "wls:camdwr-bach-e02359",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.4818845772029,
+      "lon": -3.84062869037195,
+      "name": "CAMDWR MAWR",
+      "site_id": "wls:camdwr-mawr-229f43",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.4729523686808,
+      "lon": -3.8391515503906666,
+      "name": "Camdwr Mawr",
+      "site_id": "wls:camdwr-mawr-5dcf1e",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.48623944357339,
+      "lon": -3.8496474397308234,
+      "name": "Camdwrbach",
+      "site_id": "wls:camdwrbach-f6e3c6",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.27653392240553,
+      "lon": -3.86288880347353,
+      "name": "CARDIGAN BOG",
+      "site_id": "wls:cardigan-bog-070d36",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.416914386700135,
+      "lon": -3.8555671069590267,
+      "name": "CARDIGAN OLD BOG",
+      "site_id": "wls:cardigan-old-bog-0aef37",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.263605509307,
+      "lon": -3.884328120697799,
+      "name": "CARON",
+      "site_id": "wls:caron-a4ddd7",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.41780030482562,
+      "lon": -3.7982537113390284,
+      "name": "Castell",
+      "site_id": "wls:castell-5f0eb9",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.415408837365405,
+      "lon": -3.8041410937640583,
+      "name": "CASTELL",
+      "site_id": "wls:castell-6d24e3",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.46403910358244,
+      "lon": -3.945520683504987,
+      "name": "CEFNGWYN",
+      "site_id": "wls:cefngwyn-e6952c",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.434486113671696,
+      "lon": -3.9372158480468498,
+      "name": "CERIGYRWYN",
+      "site_id": "wls:cerigyrwyn-634152",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.434673,
+      "lon": -3.936783,
+      "name": "Cerrig-Yr-Wyn Mine",
+      "site_id": "wls:cerrig-yr-wyn-mine-c5312a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.42697249736115,
+      "lon": -3.901585803612621,
+      "name": "CEUNANT",
+      "site_id": "wls:ceunant-4b9e8d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.408781412527794,
+      "lon": -3.858166115727153,
+      "name": "CLARA",
+      "site_id": "wls:clara-c29c00",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.360353,
+      "lon": -3.7541818,
+      "name": "Copa Hill",
+      "site_id": "wls:copa-hill-1e74c3",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.41256,
+      "lon": -3.846562,
+      "name": "Craignant-Bach Lead Mine",
+      "site_id": "wls:craignant-bach-lead-mine-74b44f",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.4029726771311,
+      "lon": -3.8270511523119226,
+      "name": "CRWN",
+      "site_id": "wls:crwn-ec6c9d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.431718296354624,
+      "lon": -3.941507477527538,
+      "name": "Cwm Daren",
+      "site_id": "wls:cwm-daren-b19918",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.407370242506694,
+      "lon": -3.890450995413115,
+      "name": "CWMBRWYNO",
+      "site_id": "wls:cwmbrwyno-36d1ab",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.407323201203155,
+      "lon": -3.8933893701449573,
+      "name": "CWMBRWYNO",
+      "site_id": "wls:cwmbrwyno-675504",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.43264091899376,
+      "lon": -3.9400769940868097,
+      "name": "CWMDAREN",
+      "site_id": "wls:cwmdaren-d00dd2",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.428484417366356,
+      "lon": -3.9193017212458026,
+      "name": "CWMERFIN",
+      "site_id": "wls:cwmerfin-d84d52",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.41719737121633,
+      "lon": -3.94969254869135,
+      "name": "CWMERFIN WEST",
+      "site_id": "wls:cwmerfin-west-738a8b",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.289252077168314,
+      "lon": -3.8546248588473113,
+      "name": "CWMMAWR",
+      "site_id": "wls:cwmmawr-c02a68",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.36919961845898,
+      "lon": -3.8594418266112593,
+      "name": "CWMMAWR",
+      "site_id": "wls:cwmmawr-db92fe",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.429994,
+      "lon": -3.937019,
+      "name": "Cwmsebon Mine",
+      "site_id": "wls:cwmsebon-mine-bfb780",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.43572011287482,
+      "lon": -3.9166739344460684,
+      "name": "CWMSYMLOG",
+      "site_id": "wls:cwmsymlog-0a7563",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.42708068907508,
+      "lon": -3.9501287933390845,
+      "name": "DAREN",
+      "site_id": "wls:daren-b0d372",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.429585829680015,
+      "lon": -3.9344708719634043,
+      "name": "DAREN SOUTH",
+      "site_id": "wls:daren-south-d6c92d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.42708068907508,
+      "lon": -3.9501287933390845,
+      "name": "Darren",
+      "site_id": "wls:darren-af6a9a",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.427299,
+      "lon": -3.9505356,
+      "name": "Darren Lead Mine Ore Hopper",
+      "site_id": "wls:darren-lead-mine-ore-hopper-18caf3",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.31147779388521,
+      "lon": -3.8130110152749173,
+      "name": "DDU",
+      "site_id": "wls:ddu-26db1d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.31309527782436,
+      "lon": -3.882028835637136,
+      "name": "DEVIL'S BRIDGE",
+      "site_id": "wls:devil-s-bridge-fa51fa",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.44835244387199,
+      "lon": -3.7319990016046405,
+      "name": "DOLMINERS",
+      "site_id": "wls:dolminers-07d913",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.389090877962175,
+      "lon": -3.794147142546442,
+      "name": "DOLWEN",
+      "site_id": "wls:dolwen-b2b89c",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.38998944630867,
+      "lon": -3.7941835921425526,
+      "name": "DOLWEN EAST",
+      "site_id": "wls:dolwen-east-ceb650",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.47766542911033,
+      "lon": -3.8227822356760757,
+      "name": "DROSGOL",
+      "site_id": "wls:drosgol-e92ad9",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.48603152761562,
+      "lon": -3.8628940086858714,
+      "name": "EAGLE BROOK",
+      "site_id": "wls:eagle-brook-854ff2",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.48603152761562,
+      "lon": -3.8628940086858714,
+      "name": "Eaglebrook",
+      "site_id": "wls:eaglebrook-dea747",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.45697237455206,
+      "lon": -3.936731151304392,
+      "name": "ELERCH",
+      "site_id": "wls:elerch-c06739",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.45551492640614,
+      "lon": -3.9705188701515057,
+      "name": "ELGAR",
+      "site_id": "wls:elgar-08de10",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.494025908202886,
+      "lon": -3.9796062559049683,
+      "name": "ERGLODD",
+      "site_id": "wls:erglodd-5044df",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.38611027830076,
+      "lon": -3.8940976917540597,
+      "name": "ERWTOMAU",
+      "site_id": "wls:erwtomau-bcbbb3",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.311522780325035,
+      "lon": -3.8100788580015528,
+      "name": "ESGAIR DDU",
+      "site_id": "wls:esgair-ddu-549248",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.307592,
+      "lon": -3.831775,
+      "name": "Esgair Mwyn Reservoir",
+      "site_id": "wls:esgair-mwyn-reservoir-c78f4b",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.42887228461302,
+      "lon": -3.7795829098205838,
+      "name": "ESGAIRLLE",
+      "site_id": "wls:esgairlle-672651",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.43077985720149,
+      "lon": -3.77230502360322,
+      "name": "ESGAIRLLE OLD",
+      "site_id": "wls:esgairlle-old-47654a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.42889440651135,
+      "lon": -3.778112913442343,
+      "name": "Esgairlle West",
+      "site_id": "wls:esgairlle-west-5ebb19",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.303995111691506,
+      "lon": -3.8317729963196085,
+      "name": "Esgairmwyn",
+      "site_id": "wls:esgairmwyn-320108",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.30586,
+      "lon": -3.82745,
+      "name": "Esgairmwyn Mine",
+      "site_id": "wls:esgairmwyn-mine-740660",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.306758949969165,
+      "lon": -3.827486582906274,
+      "name": "ESGAIRMWYN OLD",
+      "site_id": "wls:esgairmwyn-old-98cd63",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.307121,
+      "lon": -3.838943,
+      "name": "Fairchance Lead Mine (North)",
+      "site_id": "wls:fairchance-lead-mine-north-4199b4",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.300264,
+      "lon": -3.840419,
+      "name": "Fairchance Lead Mine (South)",
+      "site_id": "wls:fairchance-lead-mine-south-ec54d0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.299649,
+      "lon": -3.845233,
+      "name": "Fairchance Mine (South),  Bell Pits",
+      "site_id": "wls:fairchance-mine-south-bell-pits-269437",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.39010397501613,
+      "lon": -3.9001619031414227,
+      "name": "FOXPATH",
+      "site_id": "wls:foxpath-7b599a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.35272416049726,
+      "lon": -3.8778389014856134,
+      "name": "FRONGOCH",
+      "site_id": "wls:frongoch-e97451",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.35470728306623,
+      "lon": -3.8661754621903714,
+      "name": "FRONGOCH EAST",
+      "site_id": "wls:frongoch-east-627036",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.35113260473404,
+      "lon": -3.8975350891418206,
+      "name": "FRONGOCH WEST",
+      "site_id": "wls:frongoch-west-a67fa5",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.398101813285464,
+      "lon": -3.9076933517863353,
+      "name": "GELLI EIRIN",
+      "site_id": "wls:gelli-eirin-6c9597",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.398101813285464,
+      "lon": -3.9076933517863353,
+      "name": "Gelli Reirin",
+      "site_id": "wls:gelli-reirin-c47661",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.321875,
+      "lon": -3.838381,
+      "name": "Glog Fach Lead Mine",
+      "site_id": "wls:glog-fach-lead-mine-9b8362",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.32067641063702,
+      "lon": -3.8420288869759873,
+      "name": "GLOGFACH",
+      "site_id": "wls:glogfach-b53171",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.31816595952513,
+      "lon": -3.839841144819118,
+      "name": "GLOGFAWR",
+      "site_id": "wls:glogfawr-355c33",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.41755894290169,
+      "lon": -3.927650339786326,
+      "name": "GOGINAN",
+      "site_id": "wls:goginan-e8bd91",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.408039567077374,
+      "lon": -3.958668627017284,
+      "name": "GOGINAN WEST",
+      "site_id": "wls:goginan-west-5ab684",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.39706069758437,
+      "lon": -3.916467571693571,
+      "name": "Gothic",
+      "site_id": "wls:gothic-53433e",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.39488904587404,
+      "lon": -3.9128753650759767,
+      "name": "GOTHIC",
+      "site_id": "wls:gothic-c842dc",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.34868355566081,
+      "lon": -3.905564264642077,
+      "name": "Graig Goch",
+      "site_id": "wls:graig-goch-cbfe31",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.349629382277364,
+      "lon": -3.902668396401473,
+      "name": "GRAIGGOCH",
+      "site_id": "wls:graiggoch-ef5371",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.426991,
+      "lon": -3.950125,
+      "name": "Great Daren Mine",
+      "site_id": "wls:great-daren-mine-714f85",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.33790132696304,
+      "lon": -3.905100555497418,
+      "name": "GROGWINION NORTH",
+      "site_id": "wls:grogwinion-north-cfb9d9",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.33279278990806,
+      "lon": -3.887268317871413,
+      "name": "GROGWYNION",
+      "site_id": "wls:grogwynion-1496e1",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.434197,
+      "lon": -3.971038,
+      "name": "Gwaith Bron-Floyd Lead Mine",
+      "site_id": "wls:gwaith-bron-floyd-lead-mine-562b9f",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.438224308425156,
+      "lon": -3.928552477896273,
+      "name": "GWAITH YR AFON",
+      "site_id": "wls:gwaith-yr-afon-f63f82",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.44037904552546,
+      "lon": -3.906577107136731,
+      "name": "GWAITHCOCH",
+      "site_id": "wls:gwaithcoch-7d593d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.334472416543775,
+      "lon": -3.89467871644094,
+      "name": "Gwaithgoch",
+      "site_id": "wls:gwaithgoch-74f373",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.437325816011445,
+      "lon": -3.9285132317436284,
+      "name": "GWAITHYRAFON",
+      "site_id": "wls:gwaithyrafon-b44b66",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.475109906391815,
+      "lon": -3.871267227449837,
+      "name": "HAFAN",
+      "site_id": "wls:hafan-3a4e7d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.33753628669439,
+      "lon": -3.8140769641888808,
+      "name": "HAFOD EAST",
+      "site_id": "wls:hafod-east-161b50",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.475109906391815,
+      "lon": -3.871267227449837,
+      "name": "HAVAN",
+      "site_id": "wls:havan-df7883",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.31129820595625,
+      "lon": -3.8819525825700616,
+      "name": "HENDREFELIN",
+      "site_id": "wls:hendrefelin-213c6a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.47854153908652,
+      "lon": -3.8600594246156037,
+      "name": "HENFWLCH",
+      "site_id": "wls:henfwlch-565d12",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.472505,
+      "lon": -3.72937,
+      "name": "Hore Mine",
+      "site_id": "wls:hore-mine-6e4c59",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.47649699049395,
+      "lon": -3.9523138170470307,
+      "name": "LERI VALLEY",
+      "site_id": "wls:leri-valley-c902b7",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.33335009901463,
+      "lon": -3.852066464819612,
+      "name": "LEVEL FAWR",
+      "site_id": "wls:level-fawr-b2745b",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.33335,
+      "lon": -3.852066,
+      "name": "Level Fawr Yard",
+      "site_id": "wls:level-fawr-yard-7c011a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.41886226790666,
+      "lon": -3.902707301308458,
+      "name": "LEVEL NEWYDD",
+      "site_id": "wls:level-newydd-90df47",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.30120831812322,
+      "lon": -3.8375245946776846,
+      "name": "LISBURNE NEW",
+      "site_id": "wls:lisburne-new-b4e806",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.45403509478356,
+      "lon": -3.9513198384773616,
+      "name": "LLANERCH",
+      "site_id": "wls:llanerch-559a75",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.45451691426855,
+      "lon": -3.921905633610168,
+      "name": "Llanerch",
+      "site_id": "wls:llanerch-96b29e",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.451208,
+      "lon": -3.904102,
+      "name": "Llawr-Y-Cwm Bach",
+      "site_id": "wls:llawr-y-cwm-bach-20a1a6",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.45120848496572,
+      "lon": -3.9041016251030833,
+      "name": "LLAWRCWMBACH",
+      "site_id": "wls:llawrcwmbach-deb348",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.445197,
+      "lon": -3.936509,
+      "name": "Llechwedd-Helyg Lead Mine",
+      "site_id": "wls:llechwedd-helyg-lead-mine-fbb477",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.445195575407766,
+      "lon": -3.9421002333245108,
+      "name": "LLECHWEDDHELYG",
+      "site_id": "wls:llechweddhelyg-acd3f4",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.43351009735917,
+      "lon": -3.9685364291237133,
+      "name": "LLECHWEDDHEN",
+      "site_id": "wls:llechweddhen-46ccd3",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.446406557321374,
+      "lon": -3.923023963350025,
+      "name": "LLETTYHEN",
+      "site_id": "wls:llettyhen-25e854",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.3002412406078,
+      "lon": -3.841884439093257,
+      "name": "LLWYNLLWYD",
+      "site_id": "wls:llwynllwyd-375a00",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.293564993246505,
+      "lon": -3.9222604074069958,
+      "name": "LLWYNMALUS",
+      "site_id": "wls:llwynmalus-27156f",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.394297311903614,
+      "lon": -3.8512375131503567,
+      "name": "LLWYNTEIFI",
+      "site_id": "wls:llwynteifi-cd9da6",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.39359853275511,
+      "lon": -3.8516491797000696,
+      "name": "Llwynteify",
+      "site_id": "wls:llwynteify-9f1ef4",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.47025060745016,
+      "lon": -3.7783076066974646,
+      "name": "LLYN LLYGAD",
+      "site_id": "wls:llyn-llygad-cbac2a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.41228298014972,
+      "lon": -3.8641947479865046,
+      "name": "LLYWERNOG",
+      "site_id": "wls:llywernog-b10d9a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.33021836358955,
+      "lon": -3.844773597989798,
+      "name": "LOGAULAS",
+      "site_id": "wls:logaulas-db4542",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.32798179739074,
+      "lon": -3.8503746145280124,
+      "name": "Logylas",
+      "site_id": "wls:logylas-f2c174",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.49492436458321,
+      "lon": -3.9796466237527315,
+      "name": "LOVEDEN NO.1",
+      "site_id": "wls:loveden-no-1-65b2d6",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.416323118596964,
+      "lon": -3.9481834664403457,
+      "name": "MELINDWR VALLEY",
+      "site_id": "wls:melindwr-valley-ba2d3b",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.41670834454566,
+      "lon": -3.924672204433031,
+      "name": "Mine 31",
+      "site_id": "wls:mine-31-ffd609",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.474712132159596,
+      "lon": -4.0052433241531435,
+      "name": "Mine 8",
+      "site_id": "wls:mine-8-c17dcb",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.467167480378535,
+      "lon": -3.918040267211951,
+      "name": "MOELGOLOMEN",
+      "site_id": "wls:moelgolomen-608156",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.38172338573262,
+      "lon": -3.8056029423691076,
+      "name": "MYNACH VALE",
+      "site_id": "wls:mynach-vale-2c90be",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.45656014694674,
+      "lon": -3.9617344487987025,
+      "name": "Mynnydgorddu",
+      "site_id": "wls:mynnydgorddu-b04251",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.4574342047244,
+      "lon": -3.9632451915803992,
+      "name": "MYNYDD GORDDU",
+      "site_id": "wls:mynydd-gorddu-71a2eb",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.45559,
+      "lon": -3.971405,
+      "name": "Mynydd Gorddu Lead Mine",
+      "site_id": "wls:mynydd-gorddu-lead-mine-8cc341",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.45656014694674,
+      "lon": -3.9617344487987025,
+      "name": "MYNYDDGORDDU",
+      "site_id": "wls:mynyddgorddu-44a638",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.42144,
+      "lon": -3.813108,
+      "name": "Nant Gelli",
+      "site_id": "wls:nant-gelli-49128e",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.461987,
+      "lon": -3.729252,
+      "name": "Nant Iago Lead Mine",
+      "site_id": "wls:nant-iago-lead-mine-3bd041",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.43996473456043,
+      "lon": -3.780353664675588,
+      "name": "NANT NOD",
+      "site_id": "wls:nant-nod-0244a0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.43965510711465,
+      "lon": -3.7800175047489764,
+      "name": "NANT NOD",
+      "site_id": "wls:nant-nod-6c5e46",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.383587756762786,
+      "lon": -3.8012708772243946,
+      "name": "NANT RHUDDNANT",
+      "site_id": "wls:nant-rhuddnant-fb428d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.46421,
+      "lon": -3.820754,
+      "name": "Nant-Y-Moch Metal Mine",
+      "site_id": "wls:nant-y-moch-metal-mine-a0e079",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.415221,
+      "lon": -3.905491,
+      "name": "Nant-Yr-Arian",
+      "site_id": "wls:nant-yr-arian-a4bead",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.471435,
+      "lon": -3.728739,
+      "name": "Nant-Yr-Eira Mine",
+      "site_id": "wls:nant-yr-eira-mine-c9fefb",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.471956,
+      "lon": -3.7287593,
+      "name": "Nant yr Eira Prehistoric Copper Mines & 19th Century Lead Mine",
+      "site_id": "wls:nant-yr-eira-prehistoric-copper-mines-19th-centu-8dc7b0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.46198496987064,
+      "lon": -3.7293988557322706,
+      "name": "NANTIAGO",
+      "site_id": "wls:nantiago-5d38fd",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.407284449573545,
+      "lon": -3.7801838227468387,
+      "name": "NANTYCREIAU",
+      "site_id": "wls:nantycreiau-142410",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.406385877014785,
+      "lon": -3.780147634874324,
+      "name": "NANTYCREIAU",
+      "site_id": "wls:nantycreiau-b5ef56",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.401715404898944,
+      "lon": -3.791719449540203,
+      "name": "NANTYCREIAU WEST",
+      "site_id": "wls:nantycreiau-west-77c12d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.450176258729776,
+      "lon": -3.728406322272051,
+      "name": "NANTYGWRDY",
+      "site_id": "wls:nantygwrdy-75e898",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.416119392057226,
+      "lon": -3.9055301657893366,
+      "name": "NANTYRARIAN",
+      "site_id": "wls:nantyrarian-9dfb1a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.471912446530006,
+      "lon": -3.7268435203819905,
+      "name": "NANTYREIRA",
+      "site_id": "wls:nantyreira-800ad5",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.38106360487665,
+      "lon": -3.9598544519801067,
+      "name": "NANTYRONEN",
+      "site_id": "wls:nantyronen-0c5fa8",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.469329907868115,
+      "lon": -3.779742718515276,
+      "name": "NORTH PLYNLYMON",
+      "site_id": "wls:north-plynlymon-e66e86",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.494924,
+      "lon": -3.979647,
+      "name": "Pant-Y-Bontbren And Erglodd Lead Mine",
+      "site_id": "wls:pant-y-bontbren-and-erglodd-lead-mine-0a5df0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.33622920003425,
+      "lon": -3.840444203600253,
+      "name": "PANT Y GWAITH",
+      "site_id": "wls:pant-y-gwaith-ed4848",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.338824,
+      "lon": -3.903672,
+      "name": "Pant-Yr-Hirian Lead Mine Workings",
+      "site_id": "wls:pant-yr-hirian-lead-mine-workings-4d3f3c",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.387812742123174,
+      "lon": -3.905647750344805,
+      "name": "PANTMAWR",
+      "site_id": "wls:pantmawr-d3fe26",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.424156,
+      "lon": -3.897788,
+      "name": "Pencraig Ddu Lead And Silver Mines",
+      "site_id": "wls:pencraig-ddu-lead-and-silver-mines-a64440",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.358369,
+      "lon": -3.750314,
+      "name": "Pengeulan Medieval Lead Smelting Boles",
+      "site_id": "wls:pengeulan-medieval-lead-smelting-boles-c0780a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.42432422474681,
+      "lon": -3.8985302758001388,
+      "name": "PENGRAIGDDU",
+      "site_id": "wls:pengraigddu-2067fc",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.31353599550645,
+      "lon": -3.854173086125002,
+      "name": "PENLLANFACH",
+      "site_id": "wls:penllanfach-53c97e",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.492253622702734,
+      "lon": -3.978053587271606,
+      "name": "PENPONTBREN",
+      "site_id": "wls:penpontbren-06cea4",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.47557421487112,
+      "lon": -3.9537454390130486,
+      "name": "PENPONTBREN",
+      "site_id": "wls:penpontbren-ed3bf4",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.39203662896892,
+      "lon": -3.857785821796419,
+      "name": "PENRHIW",
+      "site_id": "wls:penrhiw-c8bb27",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.391709,
+      "lon": -3.857449,
+      "name": "Penrhiw Lead and Zinc Mine",
+      "site_id": "wls:penrhiw-lead-and-zinc-mine-057656",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.49590172433783,
+      "lon": -3.9765821555853496,
+      "name": "PENYBANC",
+      "site_id": "wls:penybanc-8e709d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.4517490398934,
+      "lon": -3.9806525475014913,
+      "name": "PENYCEFN",
+      "site_id": "wls:penycefn-a6988b",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.32790960555057,
+      "lon": -3.8429164588825713,
+      "name": "PENYGIST",
+      "site_id": "wls:penygist-d59085",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.456838401027795,
+      "lon": -3.773351542618411,
+      "name": "PLYNLIMON",
+      "site_id": "wls:plynlimon-b1bd9c",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.441518582870096,
+      "lon": -3.7756787143912383,
+      "name": "PLYNLIMON SOUTH",
+      "site_id": "wls:plynlimon-south-17bfd3",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.409818231735315,
+      "lon": -3.8493880969623784,
+      "name": "PONTERWYD",
+      "site_id": "wls:ponterwyd-9d6e87",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.41136126428455,
+      "lon": -3.8656261902341855,
+      "name": "POOLE'S LLYWERNOG",
+      "site_id": "wls:poole-s-llywernog-e176a1",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.472899,
+      "lon": -3.840254,
+      "name": "Possible Lead Mining Levels",
+      "site_id": "wls:possible-lead-mining-levels-a17eca",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.41039306968081,
+      "lon": -3.869996190965602,
+      "name": "POWELL'S",
+      "site_id": "wls:powell-s-69cf3f",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.41036981139115,
+      "lon": -3.871465497029191,
+      "name": "Powell's Llywernog",
+      "site_id": "wls:powell-s-llywernog-bd60bf",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.4233311390193,
+      "lon": -3.9043705082168265,
+      "name": "PWLLRHENAID",
+      "site_id": "wls:pwllrhenaid-2ed64a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.47189094967558,
+      "lon": -3.728314989995422,
+      "name": "SNOW BROOK",
+      "site_id": "wls:snow-brook-89e728",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.480528,
+      "lon": -3.858391,
+      "name": "South Cambrian Lead Mine",
+      "site_id": "wls:south-cambrian-lead-mine-0c18c7",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.42911925928578,
+      "lon": -3.9355095042145147,
+      "name": "South Darren",
+      "site_id": "wls:south-darren-526a92",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.27923635050959,
+      "lon": -3.918708171720061,
+      "name": "SWYDD FFYNON",
+      "site_id": "wls:swydd-ffynon-a5a714",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.49208084420031,
+      "lon": -3.9883571177864745,
+      "name": "Tan-yr-Allt",
+      "site_id": "wls:tan-yr-allt-71352f",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.492955,
+      "lon": -3.98987,
+      "name": "Tanyrallt Lead Mine",
+      "site_id": "wls:tanyrallt-lead-mine-290795",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.39720588570423,
+      "lon": -3.8411732430251253,
+      "name": "TEMPLE",
+      "site_id": "wls:temple-6d5b4c",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.48651648768317,
+      "lon": -3.998416070138511,
+      "name": "Ty-Hen",
+      "site_id": "wls:ty-hen-08e216",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.398882,
+      "lon": -3.915077,
+      "name": "Ty-Llwyd Lead Mine",
+      "site_id": "wls:ty-llwyd-lead-mine-65a0c6",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.308295,
+      "lon": -3.91219,
+      "name": "Ty'n-Y-Coed Lead Mine",
+      "site_id": "wls:ty-n-y-coed-lead-mine-bbe107",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.39000283744988,
+      "lon": -3.8766730848452973,
+      "name": "TY'N Y FRON",
+      "site_id": "wls:ty-n-y-fron-10f75a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.467167,
+      "lon": -3.91804,
+      "name": "Ty-Newydd Lead Mine",
+      "site_id": "wls:ty-newydd-lead-mine-c931e2",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.43676131080579,
+      "lon": -3.907892063487201,
+      "name": "TY'R RHOD",
+      "site_id": "wls:ty-r-rhod-7f8bf4",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.399803824834095,
+      "lon": -3.9136465790374193,
+      "name": "Tyllwyd",
+      "site_id": "wls:tyllwyd-64dd3a",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.416347,
+      "lon": -3.946714,
+      "name": "Tyn-Y-Pwll Disused Lead Mine",
+      "site_id": "wls:tyn-y-pwll-disused-lead-mine-cb2506",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.44550806324052,
+      "lon": -3.9229848180964355,
+      "name": "VAUGHAN",
+      "site_id": "wls:vaughan-f32bab",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.350786805159196,
+      "lon": -3.8865666413682836,
+      "name": "WEMYSS",
+      "site_id": "wls:wemyss-fbc2a0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.35074,
+      "lon": -3.889501,
+      "name": "Wemyss, Frongoch Lead Mine",
+      "site_id": "wls:wemyss-frongoch-lead-mine-f4d875",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.45032480428451,
+      "lon": -3.727470321005647,
+      "name": "Wye Valley",
+      "site_id": "wls:wye-valley-bf6224",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.451213,
+      "lon": -3.728241,
+      "name": "Wye Valley Lead Mine East",
+      "site_id": "wls:wye-valley-lead-mine-east-f579d8",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:rheidol-silver:rheidol-valley",
+      "citation_ids": [
+        "cite-walesher-rheidol",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "confidence": 0.6,
+      "lat": 52.449383,
+      "lon": -3.730377,
+      "name": "Y Drum Lead Mine And Quarry",
+      "site_id": "wls:y-drum-lead-mine-and-quarry-014cfe",
+      "site_type": "mine_underground"
+    }
+  ],
+  "theme": {
+    "citation_ids": [
+      "cite-jones-1922",
+      "cite-nerc-cwmystwyth",
+      "cite-morrieson-aberystwith-1913",
+      "cite-cwmystwyth-wikipedia"
+    ],
+    "commodities": [
+      "PB",
+      "ZN",
+      "AG"
+    ],
+    "confidence": 0.9,
+    "date_display": "1637–1933",
+    "date_end": 1933,
+    "date_start": 1637,
+    "description": "The Rheidol and Ystwyth valleys were part of the Central Wales orefield. Lead, zinc and silver were worked from prehistory into the twentieth century, and Charles I's Aberystwyth mint coined Welsh silver in the 1640s.",
+    "evidence_class": "curated",
+    "id": "hist:theme:rheidol-silver",
+    "image_attribution": "Jopparn",
+    "image_licence": "CC BY-SA 4.0",
+    "image_licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image_page_url": "https://commons.wikimedia.org/wiki/File:Aberystwyth_Castle_in_backlight.jpg",
+    "image_title": "Aberystwyth Castle in backlight.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Aberystwyth_Castle_in_backlight.jpg/960px-Aberystwyth_Castle_in_backlight.jpg",
+    "kind": "theme",
+    "label": "Rheidol and Ystwyth valleys: lead, zinc and silver",
+    "lenses": [
+      "place"
+    ],
+    "region": "Ceredigion",
+    "subject": "Lead, zinc and silver",
+    "subtitle": "Cwmystwyth, the Rheidol mines and the Aberystwyth mint"
+  }
+}

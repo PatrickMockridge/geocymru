@@ -1,0 +1,224 @@
+{
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "Evans, Chris and Miskell, Louise",
+      "citation_id": "cite-evans-miskell-swansea-copper-2020",
+      "doi": "",
+      "isbn": "9781421439112",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "University-press synthesis; anchors Swansea smelting.",
+      "passage_id": "",
+      "publisher": "Johns Hopkins University Press",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 1,
+      "title": "Swansea Copper: A Global History",
+      "url": "",
+      "work_id": "",
+      "year": 2020
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Cadw",
+      "citation_id": "cite-cadw-hafod",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "National heritage assessment; Hafod, Morfa and the Lower Swansea Valley.",
+      "passage_id": "",
+      "publisher": "Cadw",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Hafod and the Lower Swansea Valley",
+      "url": "https://cadw.gov.wales/sites/default/files/2019-05/Hafod%20and%20the%20Lower%20Swansea%20Valley-%20Understanding%20Urban%20Character_0.pdf",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-swansea-copperopolis",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Swansea Museum",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 3,
+      "title": "Copperopolis",
+      "url": "https://www.swanseamuseum.co.uk/whats-on/past-exhibitions/copperopolis/",
+      "work_id": "",
+      "year": null
+    }
+  ],
+  "context_sites": [],
+  "documented_sites": [
+    {
+      "basis": "curated:site_link:swansea-smelting",
+      "citation_ids": [
+        "cite-cadw-hafod"
+      ],
+      "confidence": 0.9,
+      "lat": 53.3874217442891,
+      "lon": -4.342651394183429,
+      "name": "MONA",
+      "site_id": "wls:mona-f6dd18",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:swansea-smelting",
+      "citation_ids": [
+        "cite-cadw-hafod"
+      ],
+      "confidence": 0.9,
+      "lat": 53.38553696868069,
+      "lon": -4.347059346345106,
+      "name": "Parys Mountain",
+      "site_id": "wls:parys-mountain-393517",
+      "site_type": "workings"
+    }
+  ],
+  "stops": [
+    {
+      "citation_ids": [
+        "cite-evans-miskell-swansea-copper-2020",
+        "cite-cadw-hafod",
+        "cite-swansea-copperopolis"
+      ],
+      "entity_ids": [
+        "hist:event:swansea-copperopolis",
+        "hist:place:lower-swansea-valley"
+      ],
+      "lat": 51.64,
+      "lon": -3.93,
+      "node_id": "hist:event:swansea-copperopolis",
+      "site_ids": [],
+      "stop_index": 0,
+      "text": "By the end of the eighteenth century the lower Swansea Valley was the world centre of copper smelting. In the nineteenth century it held a dominant share of the world's copper smelting.\n\n\nSwansea's advantage was fuel, water transport and ore-blending skill. The industry gave the town the name Copperopolis.\n",
+      "theme_id": "hist:theme:swansea-smelting",
+      "title": "Copperopolis",
+      "zoom": 13.0
+    },
+    {
+      "citation_ids": [
+        "cite-cadw-hafod"
+      ],
+      "entity_ids": [
+        "hist:place:hafod-copperworks",
+        "hist:organisation:vivian-and-sons",
+        "hist:person:john-vivian"
+      ],
+      "lat": 51.64,
+      "lon": -3.93,
+      "node_id": "hist:place:hafod-copperworks",
+      "site_ids": [],
+      "stop_index": 1,
+      "text": "Vivian & Sons established Hafod Copperworks in 1808–09. By the mid-nineteenth century it was among the largest copperworks in the world.\n\n\nThe works had ore yards, smelting halls and rolling mills, and was linked to the Swansea Canal and the river.\n",
+      "theme_id": "hist:theme:swansea-smelting",
+      "title": "Hafod Copperworks",
+      "zoom": 14.0
+    },
+    {
+      "citation_ids": [
+        "cite-cadw-hafod"
+      ],
+      "entity_ids": [
+        "hist:place:morfa-copperworks",
+        "hist:organisation:williams-foster",
+        "hist:event:hafod-morfa-closure"
+      ],
+      "lat": 51.64,
+      "lon": -3.93,
+      "node_id": "hist:place:morfa-copperworks",
+      "site_ids": [],
+      "stop_index": 2,
+      "text": "Morfa began as a rolling mill in 1828 and added smelting in the 1830s. Williams, Foster & Co. ran it for much of the nineteenth century.\n\n\nHafod and Morfa amalgamated in 1924 and closed in 1980, ending Swansea's copper smelting era.\n",
+      "theme_id": "hist:theme:swansea-smelting",
+      "title": "Morfa Copperworks",
+      "zoom": 14.0
+    },
+    {
+      "citation_ids": [
+        "cite-cadw-hafod",
+        "cite-swansea-copperopolis"
+      ],
+      "entity_ids": [
+        "hist:place:lower-swansea-valley",
+        "hist:place:south-wales-coalfield"
+      ],
+      "lat": 51.64,
+      "lon": -3.93,
+      "node_id": "hist:place:lower-swansea-valley",
+      "site_ids": [],
+      "stop_index": 3,
+      "text": "Swansea smelted ore from Cornwall, Anglesey, North America, Cuba, Australia and South America. Coal came from inland Welsh collieries.\n\n\nThe graph does not claim that a single Welsh mine supplied Swansea. Supply links are recorded only where a source documents them.\n",
+      "theme_id": "hist:theme:swansea-smelting",
+      "title": "Ore from across the world",
+      "zoom": 8.0
+    },
+    {
+      "citation_ids": [
+        "cite-cadw-hafod",
+        "cite-swansea-copperopolis"
+      ],
+      "entity_ids": [
+        "hist:place:hafod-copperworks",
+        "hist:event:hafod-morfa-closure"
+      ],
+      "lat": 51.64,
+      "lon": -3.93,
+      "node_id": "hist:place:hafod-copperworks",
+      "site_ids": [],
+      "stop_index": 4,
+      "text": "Copper smelting produced sulphur fumes, slag and contaminated land. Sulphuric acid recovery reduced some pollution, and the Hafod-Morfa site is now the focus of heritage-led regeneration.\n\n\nThe environmental story connects the historic works to modern remediation and to the wider mine-water legacy of Welsh mining.\n",
+      "theme_id": "hist:theme:swansea-smelting",
+      "title": "Pollution and regeneration",
+      "zoom": 13.0
+    }
+  ],
+  "thematic_sites": [],
+  "theme": {
+    "citation_ids": [
+      "cite-evans-miskell-swansea-copper-2020",
+      "cite-cadw-hafod",
+      "cite-swansea-copperopolis"
+    ],
+    "commodities": [
+      "CU"
+    ],
+    "confidence": 0.9,
+    "date_display": "18th century–1980",
+    "date_end": 1980,
+    "date_start": 1700,
+    "description": "The lower Swansea Valley became the world centre of copper smelting. Ore arrived from Wales, Cornwall and across the world; Hafod, Morfa and Landore were the anchor works, and the industry left a heavy environmental legacy.",
+    "evidence_class": "curated",
+    "id": "hist:theme:swansea-smelting",
+    "image_attribution": "vectorkraft",
+    "image_licence": "CC BY-SA 2.0",
+    "image_licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "image_page_url": "https://commons.wikimedia.org/wiki/File:Morfa_Copper_Works_-_geograph-2733099-by-vectorkraft.jpg",
+    "image_title": "Morfa Copper Works - geograph-2733099-by-vectorkraft.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Morfa_Copper_Works_-_geograph-2733099-by-vectorkraft.jpg/960px-Morfa_Copper_Works_-_geograph-2733099-by-vectorkraft.jpg",
+    "kind": "theme",
+    "label": "Swansea Copperopolis",
+    "lenses": [
+      "place"
+    ],
+    "region": "South Wales",
+    "subject": "Copper",
+    "subtitle": "The world centre of copper smelting"
+  }
+}

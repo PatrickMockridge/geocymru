@@ -1,0 +1,1855 @@
+{
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "UNESCO World Heritage Centre",
+      "citation_id": "cite-unesco-slate",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Official designation record.",
+      "passage_id": "",
+      "publisher": "UNESCO World Heritage Centre",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "The Slate Landscape of Northwest Wales",
+      "url": "https://whc.unesco.org/en/list/1633/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Jones, R. Merfyn",
+      "citation_id": "cite-jones-quarrymen-1981",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "University-press labour history; Penrhyn lockout.",
+      "passage_id": "",
+      "publisher": "University of Wales Press",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 1,
+      "title": "The North Wales Quarrymen, 1874-1922",
+      "url": "https://openlibrary.org/search?q=The+North+Wales+Quarrymen+Jones",
+      "work_id": "",
+      "year": 1981
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-ffestiniog-railway-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Ffestiniog Railway",
+      "url": "https://en.wikipedia.org/wiki/Ffestiniog_Railway",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-dinorwic-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Dinorwic Quarry",
+      "url": "https://en.wikipedia.org/wiki/Dinorwic_Quarry",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-penrhyn-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Penrhyn Quarry",
+      "url": "https://en.wikipedia.org/wiki/Penrhyn_Quarry",
+      "work_id": "",
+      "year": null
+    }
+  ],
+  "context_sites": [],
+  "documented_sites": [
+    {
+      "basis": "curated:site_link:slate",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-dinorwic-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 53.123068,
+      "lon": -4.0959826,
+      "name": "Dinorwic Quarry",
+      "site_id": "wls:dinorwic-quarry-9d3b31",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "curated:site_link:slate",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-ffestiniog-railway-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 53.0021,
+      "lon": -3.9347,
+      "name": "Llechwedd Quarry",
+      "site_id": "wls:llechwedd-quarry-549f50",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "curated:site_link:slate",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-ffestiniog-railway-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 53.0046,
+      "lon": -3.9403,
+      "name": "Llechwedd Slate Caverns",
+      "site_id": "wls:llechwedd-slate-caverns-700353",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:slate",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-jones-quarrymen-1981",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 53.167,
+      "lon": -4.067,
+      "name": "Penrhyn Quarry",
+      "site_id": "wls:penrhyn-quarry-63d24f",
+      "site_type": "quarry"
+    }
+  ],
+  "stops": [
+    {
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:place:penrhyn"
+      ],
+      "lat": 53.17,
+      "lon": -4.06,
+      "node_id": "wls:penrhyn-quarry-63d24f",
+      "site_ids": [
+        "wls:penrhyn-quarry-63d24f"
+      ],
+      "stop_index": 0,
+      "text": "Penrhyn Quarry, near Bethesda, was one of the world's largest slate quarries. Its workings and waste tips dominate the landscape around the Ogwen valley.\n\n\nSlate was cut and dressed at the quarry and carried by narrow-gauge railway and sea to markets in Britain and overseas.\n",
+      "theme_id": "hist:theme:slate",
+      "title": "Penrhyn Quarry",
+      "zoom": 12.0
+    },
+    {
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-dinorwic-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:place:dinorwic"
+      ],
+      "lat": 53.12,
+      "lon": -4.12,
+      "node_id": "wls:dinorwic-quarry-9d3b31",
+      "site_ids": [
+        "wls:dinorwic-quarry-9d3b31"
+      ],
+      "stop_index": 1,
+      "text": "Dinorwic Quarry, near Llanberis, was another giant of the slate industry. Its terraces, inclines and workshops are part of the UNESCO Slate Landscape.\n\n\nThe quarry's narrow-gauge railway and the neighbouring Dinorwic quarries employed generations of local families.\n",
+      "theme_id": "hist:theme:slate",
+      "title": "Dinorwic Quarry",
+      "zoom": 12.0
+    },
+    {
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-ffestiniog-railway-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:place:blaenau-ffestiniog",
+        "hist:place:ffestiniog-railway"
+      ],
+      "lat": 52.995,
+      "lon": -3.935,
+      "node_id": "hist:place:blaenau-ffestiniog",
+      "site_ids": [
+        "wls:llechwedd-quarry-549f50",
+        "wls:llechwedd-slate-caverns-700353"
+      ],
+      "stop_index": 2,
+      "text": "Blaenau Ffestiniog was a slate town built around quarrying and the Ffestiniog Railway. Llechwedd Quarry is now a visitor attraction.\n\n\nThe town's landscape of slate tips, inclines and terraced housing is part of the UNESCO Slate Landscape of Northwest Wales.\n",
+      "theme_id": "hist:theme:slate",
+      "title": "Blaenau Ffestiniog and Llechwedd",
+      "zoom": 12.0
+    },
+    {
+      "citation_ids": [
+        "cite-jones-quarrymen-1981",
+        "cite-penrhyn-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:event:penrhyn-lockout",
+        "hist:person:lord-penrhyn"
+      ],
+      "lat": 53.17,
+      "lon": -4.06,
+      "node_id": "hist:event:penrhyn-lockout",
+      "site_ids": [
+        "wls:penrhyn-quarry-63d24f"
+      ],
+      "stop_index": 3,
+      "text": "The 1900–03 lockout at Penrhyn was one of the longest disputes in Welsh industrial history. Lord Penrhyn's refusal to recognise the quarrymen's union shaped the politics of the slate belt.\n\n\nThe dispute is a quarrymen's story, not an underground metal-mining one. The graph keeps the quarry site type and avoids the metal-mine depth model.\n",
+      "theme_id": "hist:theme:slate",
+      "title": "The Penrhyn lockout",
+      "zoom": 12.0
+    },
+    {
+      "citation_ids": [
+        "cite-unesco-slate"
+      ],
+      "entity_ids": [
+        "hist:event:unesco-slate-2021",
+        "hist:place:penrhyn",
+        "hist:place:dinorwic",
+        "hist:place:blaenau-ffestiniog"
+      ],
+      "lat": 53.1,
+      "lon": -4.0,
+      "node_id": "hist:event:unesco-slate-2021",
+      "site_ids": [
+        "wls:penrhyn-quarry-63d24f",
+        "wls:dinorwic-quarry-9d3b31",
+        "wls:llechwedd-quarry-549f50"
+      ],
+      "stop_index": 4,
+      "text": "In 2021 the Slate Landscape of Northwest Wales was inscribed as a UNESCO World Heritage Site. The designation recognises the quarries, transport systems and communities that made the region a global slate producer.\n\n\nThe inscription is a heritage story, not a claim that slate working continues at every quarry. Some sites are museums and some are still active in other uses.\n",
+      "theme_id": "hist:theme:slate",
+      "title": "The UNESCO Slate Landscape",
+      "zoom": 9.0
+    }
+  ],
+  "thematic_sites": [
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.6632,
+      "lon": -3.8453,
+      "name": "Abercorris Quarry",
+      "site_id": "wls:abercorris-quarry-51ad8e",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.6632,
+      "lon": -3.8453,
+      "name": "Abercwmeiddaw Quarry",
+      "site_id": "wls:abercwmeiddaw-quarry-a36964",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.675824,
+      "lon": -3.822961,
+      "name": "Aberllefenni Quarry",
+      "site_id": "wls:aberllefenni-quarry-c9c8eb",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.083055555,
+      "lon": -4.216111111,
+      "name": "Alexandra Quarry",
+      "site_id": "wls:alexandra-quarry-4d2885",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.113944444,
+      "lon": -4.207027777,
+      "name": "Allt Goch Quarry",
+      "site_id": "wls:allt-goch-quarry-847e2b",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.936527777,
+      "lon": -3.7425,
+      "name": "Arenig Quarry",
+      "site_id": "wls:arenig-quarry-6c1a6a",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.937055555,
+      "lon": -4.796222222,
+      "name": "Bellstone Quarry",
+      "site_id": "wls:bellstone-quarry-fe63a1",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.007678,
+      "lon": -3.215847,
+      "name": "Berwyn Quarry",
+      "site_id": "wls:berwyn-quarry-b055e0",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.059107,
+      "lon": -4.2429037,
+      "name": "Blaen y Cae Quarry",
+      "site_id": "wls:blaen-y-cae-quarry-2fea2c",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.9988,
+      "lon": -3.8884,
+      "name": "Blaen y Cwm Quarry",
+      "site_id": "wls:blaen-y-cwm-quarry-12e304",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.663101,
+      "lon": -4.058504,
+      "name": "Bodwylan, Stone Quarry II",
+      "site_id": "wls:bodwylan-stone-quarry-ii-175549",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.927972222,
+      "lon": -3.906527777,
+      "name": "Braich-Ddu quarry",
+      "site_id": "wls:braich-ddu-quarry-9a638e",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.6546,
+      "lon": -3.8505,
+      "name": "Braichgoch Slate Mine",
+      "site_id": "wls:braichgoch-slate-mine-ab1ef7",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.873861111,
+      "lon": -5.118527777,
+      "name": "Brawdy Quarry",
+      "site_id": "wls:brawdy-quarry-3ff51e",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.155472222,
+      "lon": -3.869361111,
+      "name": "Bronbyrfel Quarry",
+      "site_id": "wls:bronbyrfel-quarry-2d5fa2",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.6333,
+      "lon": -3.93139,
+      "name": "Bryn Eglwys",
+      "site_id": "wls:bryn-eglwys-053885",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.202361111,
+      "lon": -4.051638888,
+      "name": "Bryn Hafod-y-Wern Quarry",
+      "site_id": "wls:bryn-hafod-y-wern-quarry-2bd37a",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.203555,
+      "lon": -4.050346,
+      "name": "Bryn Hall Quarry",
+      "site_id": "wls:bryn-hall-quarry-4c9616",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.048293,
+      "lon": -4.086233,
+      "name": "Bwlch Cwmllan Quarry",
+      "site_id": "wls:bwlch-cwmllan-quarry-09fb99",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.00061878776221,
+      "lon": -4.112995497660889,
+      "name": "BWLCH GOLEU",
+      "site_id": "wls:bwlch-goleu-365cf2",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.243916666,
+      "lon": -3.799638888,
+      "name": "Bwlch Rhyd y Meirch Quarry",
+      "site_id": "wls:bwlch-rhyd-y-meirch-quarry-76c258",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.998805555,
+      "lon": -3.888361111,
+      "name": "Bwlch y Cwm Quarry",
+      "site_id": "wls:bwlch-y-cwm-quarry-82093a",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.118142,
+      "lon": -4.15238,
+      "name": "Bwlch-y-groes Quarry",
+      "site_id": "wls:bwlch-y-groes-quarry-9b63e4",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.992,
+      "lon": -3.8911,
+      "name": "Bwlch y Slaters Quarry",
+      "site_id": "wls:bwlch-y-slaters-quarry-6c48e8",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.793861111,
+      "lon": -3.805222222,
+      "name": "Cae'r Defaid Quarry",
+      "site_id": "wls:cae-r-defaid-quarry-86c806",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.282027777,
+      "lon": -3.826638888,
+      "name": "Caemadog Quarry",
+      "site_id": "wls:caemadog-quarry-fda282",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.679884,
+      "lon": -3.8285,
+      "name": "Cambergi Quarry",
+      "site_id": "wls:cambergi-quarry-7a7ffe",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.931666666,
+      "lon": -3.208333333,
+      "name": "Cambrian Quarry",
+      "site_id": "wls:cambrian-quarry-685ae0",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.811916666,
+      "lon": -3.960166666,
+      "name": "Cefn Cam Quarry",
+      "site_id": "wls:cefn-cam-quarry-b8f111",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.121599,
+      "lon": -4.160025,
+      "name": "Cefn-Du Quarry",
+      "site_id": "wls:cefn-du-quarry-a8dad7",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.559361111,
+      "lon": -3.193055555,
+      "name": "Cefn Onn Quarry",
+      "site_id": "wls:cefn-onn-quarry-746455",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.052596,
+      "lon": -4.6166396,
+      "name": "Cefn Quarry",
+      "site_id": "wls:cefn-quarry-6ae5e1",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.051163,
+      "lon": -3.909534,
+      "name": "Chwarel Ddu",
+      "site_id": "wls:chwarel-ddu-2d3449",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.822775,
+      "lon": -3.4145755,
+      "name": "Chwarel Lechi Gorllewin Llangynog",
+      "site_id": "wls:chwarel-lechi-gorllewin-llangynog-bfb3fc",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.717861111,
+      "lon": -3.997888888,
+      "name": "Chwarel Ty'n-y-Coed",
+      "site_id": "wls:chwarel-ty-n-y-coed-b671d7",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.0615,
+      "lon": -4.238722222,
+      "name": "Cilgwyn Quarry",
+      "site_id": "wls:cilgwyn-quarry-ca8aef",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.0077858,
+      "lon": -3.2160742,
+      "name": "Clogau Quarry",
+      "site_id": "wls:clogau-quarry-2352f5",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.182862,
+      "lon": -3.3984025,
+      "name": "Coed-Mawr Quarry",
+      "site_id": "wls:coed-mawr-quarry-12a327",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.044555555,
+      "lon": -3.939638888,
+      "name": "Coed Mawr Quarry",
+      "site_id": "wls:coed-mawr-quarry-916664",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.9999,
+      "lon": -3.9836,
+      "name": "Conglog Slate Quarry",
+      "site_id": "wls:conglog-slate-quarry-69a12d",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.113908,
+      "lon": -4.156307,
+      "name": "Cook & Meadow Quarry",
+      "site_id": "wls:cook-meadow-quarry-0fc6c6",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.8415,
+      "lon": -3.954111111,
+      "name": "Craig-yr-Odyn Quarry",
+      "site_id": "wls:craig-yr-odyn-quarry-5cd817",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.991,
+      "lon": -4.0016,
+      "name": "Croesor Quarry",
+      "site_id": "wls:croesor-quarry-81e023",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.589277777,
+      "lon": -4.047388888,
+      "name": "Cwm Cynfal Quarry",
+      "site_id": "wls:cwm-cynfal-quarry-4d2ea7",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.597972222,
+      "lon": -3.938833333,
+      "name": "Cwm Ebol Quarry",
+      "site_id": "wls:cwm-ebol-quarry-961e7b",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.151916666,
+      "lon": -3.944722222,
+      "name": "Cwm Eigiau Quarry",
+      "site_id": "wls:cwm-eigiau-quarry-6b76e0",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.667071,
+      "lon": -4.0295408,
+      "name": "Cwm-Llwyd, Stone Extraction Site",
+      "site_id": "wls:cwm-llwyd-stone-extraction-site-1d5159",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.0033,
+      "lon": -3.889,
+      "name": "Cwt y Bugail Quarry",
+      "site_id": "wls:cwt-y-bugail-quarry-96ca3d",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.69182815377714,
+      "lon": -4.032938421957281,
+      "name": "CYFANNEDD FAWR",
+      "site_id": "wls:cyfannedd-fawr-4e3e3e",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.685,
+      "lon": -3.814,
+      "name": "Cymerau Quarry",
+      "site_id": "wls:cymerau-quarry-a7f2f2",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.952222222,
+      "lon": -3.291666666,
+      "name": "Deeside and Moelfferna Quarries",
+      "site_id": "wls:deeside-and-moelfferna-quarries-04f2ff",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.313416666,
+      "lon": -4.057027777,
+      "name": "Dinmor Parc Quarry",
+      "site_id": "wls:dinmor-parc-quarry-09dd97",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.996236,
+      "lon": -3.9248122,
+      "name": "Diphwys Casson Quarry",
+      "site_id": "wls:diphwys-casson-quarry-33694d",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.620138888,
+      "lon": -3.99425,
+      "name": "Dolgoch Quarry",
+      "site_id": "wls:dolgoch-quarry-6b6b5a",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.03953620739687,
+      "lon": -4.098490327254922,
+      "name": "DORLAN DU",
+      "site_id": "wls:dorlan-du-d425e2",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.054358,
+      "lon": -4.2396724,
+      "name": "Dorothea Quarry",
+      "site_id": "wls:dorothea-quarry-b01646",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.936388888,
+      "lon": -3.742555555,
+      "name": "Ffrith y Coed Quarry",
+      "site_id": "wls:ffrith-y-coed-quarry-4921f4",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.968527777,
+      "lon": -3.8705,
+      "name": "Foel-Gron Mine",
+      "site_id": "wls:foel-gron-mine-daaac5",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.983361111,
+      "lon": -4.018583333,
+      "name": "Fron-Boeth and Pant Mawr Quarries",
+      "site_id": "wls:fron-boeth-and-pant-mawr-quarries-ab637d",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.070426,
+      "lon": -4.218979,
+      "name": "Fron Slate Quarry",
+      "site_id": "wls:fron-slate-quarry-2d9cca",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.557277777,
+      "lon": -3.971944444,
+      "name": "Frongoch Quarry",
+      "site_id": "wls:frongoch-quarry-55b455",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.102666666,
+      "lon": -4.0935,
+      "name": "Gallt-y-Llan Quarry",
+      "site_id": "wls:gallt-y-llan-quarry-6a4997",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.687325032,
+      "lon": -3.744051095,
+      "name": "Gartheiniog Quarry",
+      "site_id": "wls:gartheiniog-quarry-f2ea71",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.0644,
+      "lon": -4.119,
+      "name": "Glanrafon Slate Quarries",
+      "site_id": "wls:glanrafon-slate-quarries-6425a0",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.965138888,
+      "lon": -4.593722222,
+      "name": "Glogue Quarry",
+      "site_id": "wls:glogue-quarry-c4f7b4",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.123611111,
+      "lon": -4.148055555,
+      "name": "Glynrhonwy Quarries",
+      "site_id": "wls:glynrhonwy-quarries-278cb2",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.985738,
+      "lon": -4.1281803,
+      "name": "Gorseddau Slate Quarry",
+      "site_id": "wls:gorseddau-slate-quarry-aa3f08",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.9911,
+      "lon": -3.91517,
+      "name": "Graig Ddu Quarry",
+      "site_id": "wls:graig-ddu-quarry-544dcc",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.993388888,
+      "lon": -4.394805555,
+      "name": "Gyrn Ddu Quarry",
+      "site_id": "wls:gyrn-ddu-quarry-bb5104",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.051275,
+      "lon": -4.069964,
+      "name": "Hafod y Llan Slate Quarry",
+      "site_id": "wls:hafod-y-llan-slate-quarry-f1a8d5",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.695777777,
+      "lon": -3.774694444,
+      "name": "Hendre-Ddu Quarry",
+      "site_id": "wls:hendre-ddu-quarry-82735a",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.309861111,
+      "lon": -3.877444444,
+      "name": "Hendre Quarry",
+      "site_id": "wls:hendre-quarry-72e719",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.696923011,
+      "lon": -3.777653717,
+      "name": "Hendreddu quarry",
+      "site_id": "wls:hendreddu-quarry-5ac0d7",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.04143789647991,
+      "lon": -4.092615750684134,
+      "name": "LEVEL  SNOWDON",
+      "site_id": "wls:level-snowdon-0e0e46",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.10347344326905,
+      "lon": -4.092639172570638,
+      "name": "LLANBERIS",
+      "site_id": "wls:llanberis-7197fd",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.910861111,
+      "lon": -4.757444444,
+      "name": "Llandilo Quarry",
+      "site_id": "wls:llandilo-quarry-1cde02",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.623502,
+      "lon": -3.840429,
+      "name": "Llwyngwern Quarry",
+      "site_id": "wls:llwyngwern-quarry-2458b4",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.931988,
+      "lon": -4.6980071,
+      "name": "Lower Tyrch Quarry",
+      "site_id": "wls:lower-tyrch-quarry-3c4c3a",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.0012,
+      "lon": -3.9186,
+      "name": "Maenofferen Quarry",
+      "site_id": "wls:maenofferen-quarry-4ad69a",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.991846,
+      "lon": -3.89086,
+      "name": "Manod Quarry",
+      "site_id": "wls:manod-quarry-43e7bd",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.7188,
+      "lon": -3.69823,
+      "name": "Minllyn Quarry",
+      "site_id": "wls:minllyn-quarry-45b5f7",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.07825,
+      "lon": -4.221083333,
+      "name": "Moel Tryfan Quarry",
+      "site_id": "wls:moel-tryfan-quarry-1b22a1",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.0219162,
+      "lon": -3.215174,
+      "name": "Moel y Faen Quarry",
+      "site_id": "wls:moel-y-faen-quarry-a64f67",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.190277777,
+      "lon": -4.054138888,
+      "name": "Moelfaban Quarry",
+      "site_id": "wls:moelfaban-quarry-6d083a",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.9788,
+      "lon": -3.995,
+      "name": "Moelwyn Quarry",
+      "site_id": "wls:moelwyn-quarry-6ef503",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.996630555,
+      "lon": -3.953480555,
+      "name": "Nyth-y-Gigfran Quarry",
+      "site_id": "wls:nyth-y-gigfran-quarry-2ac9fe",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.0032,
+      "lon": -3.9483,
+      "name": "Oakeley Quarry",
+      "site_id": "wls:oakeley-quarry-af7c20",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.963027777,
+      "lon": -4.987972222,
+      "name": "Pant-y-Phillip Quarry",
+      "site_id": "wls:pant-y-phillip-quarry-24483a",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.183530555,
+      "lon": -4.061144444,
+      "name": "Pantdreiniog Quarry",
+      "site_id": "wls:pantdreiniog-quarry-c14e7d",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.9727,
+      "lon": -4.0462,
+      "name": "Parc Quarry",
+      "site_id": "wls:parc-quarry-39770e",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.059939,
+      "lon": -4.2321567,
+      "name": "Pen Y Bryn Quarry and tips",
+      "site_id": "wls:pen-y-bryn-quarry-and-tips-4a3a11",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.06395,
+      "lon": -4.2273193,
+      "name": "Pen-yr-Orsedd Quarry",
+      "site_id": "wls:pen-yr-orsedd-quarry-de3ca9",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.9715,
+      "lon": -3.329888888,
+      "name": "Penarth Quarry",
+      "site_id": "wls:penarth-quarry-dd8e04",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.004825,
+      "lon": -3.8625368,
+      "name": "Penmachno Quarry",
+      "site_id": "wls:penmachno-quarry-bec22a",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.3041763,
+      "lon": -4.0598192,
+      "name": "Penmon Parc Quarry",
+      "site_id": "wls:penmon-parc-quarry-ac7fc3",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.0683632,
+      "lon": -3.9083755,
+      "name": "Penrhiw Quarry",
+      "site_id": "wls:penrhiw-quarry-226791",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.71614027446163,
+      "lon": -3.923025389925394,
+      "name": "Penrhyn Gwyn",
+      "site_id": "wls:penrhyn-gwyn-b2ebb4",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.8305,
+      "lon": -4.028194444,
+      "name": "Pentregwenlais Quarry",
+      "site_id": "wls:pentregwenlais-quarry-77a157",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.948302,
+      "lon": -5.1830151,
+      "name": "Porthgain Quarry and Harbour",
+      "site_id": "wls:porthgain-quarry-and-harbour-a75c8f",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.976416666,
+      "lon": -4.208638888,
+      "name": "Prince Llewellyn Quarry",
+      "site_id": "wls:prince-llewellyn-quarry-618d8a",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.027027777,
+      "lon": -4.164244444,
+      "name": "Prince of Wales Slate Quarry",
+      "site_id": "wls:prince-of-wales-slate-quarry-e80f4e",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.6897,
+      "lon": -3.8004,
+      "name": "Ratgoed Quarry",
+      "site_id": "wls:ratgoed-quarry-d4f9cc",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.066,
+      "lon": -3.868,
+      "name": "Rhiw-goch Quarry",
+      "site_id": "wls:rhiw-goch-quarry-e009ce",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.9977,
+      "lon": -3.8799,
+      "name": "Rhiwbach Quarry",
+      "site_id": "wls:rhiwbach-quarry-02f265",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.089138888,
+      "lon": -3.900083333,
+      "name": "Rhos Quarry",
+      "site_id": "wls:rhos-quarry-c22a44",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.934861111,
+      "lon": -4.797583333,
+      "name": "Rosebush Quarry",
+      "site_id": "wls:rosebush-quarry-69b905",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.956416666,
+      "lon": -3.823361111,
+      "name": "Serw Quarry",
+      "site_id": "wls:serw-quarry-85529b",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.13475735193809,
+      "lon": -3.8310499264316555,
+      "name": "TAN YR EGLWS",
+      "site_id": "wls:tan-yr-eglws-ac13a7",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.634788,
+      "lon": -3.891896,
+      "name": "Tarren y Gesail Slate Quarry",
+      "site_id": "wls:tarren-y-gesail-slate-quarry-44e4fe",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.072111111,
+      "lon": -4.641027777,
+      "name": "Tommy Quarry",
+      "site_id": "wls:tommy-quarry-a0ca07",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.880138888,
+      "lon": -4.939861111,
+      "name": "Triffleton Quarry",
+      "site_id": "wls:triffleton-quarry-a35a7a",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.051138888,
+      "lon": -3.877555555,
+      "name": "Ty'n-y-Bryn Quarry",
+      "site_id": "wls:ty-n-y-bryn-quarry-57a1e5",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.949555555,
+      "lon": -5.19225,
+      "name": "Tyrch Quarry",
+      "site_id": "wls:tyrch-quarry-7de1dc",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.124376,
+      "lon": -4.1140415,
+      "name": "Vivian Quarry",
+      "site_id": "wls:vivian-quarry-e7e18e",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.00014,
+      "lon": -3.9296654,
+      "name": "Votty and Bowydd Quarry",
+      "site_id": "wls:votty-and-bowydd-quarry-779a0c",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.023333333,
+      "lon": -3.3925,
+      "name": "Wern Ddu Quarry",
+      "site_id": "wls:wern-ddu-quarry-2851bf",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.020722,
+      "lon": -3.238577,
+      "name": "Westminster Slate Quarry",
+      "site_id": "wls:westminster-slate-quarry-3a0fa5",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.9911,
+      "lon": -3.9712,
+      "name": "Wrysgan Quarry",
+      "site_id": "wls:wrysgan-quarry-04f62c",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:slate:slate-commodity",
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-penrhyn-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.04579803179552,
+      "lon": -4.100286496560658,
+      "name": "Y PENNANT",
+      "site_id": "wls:y-pennant-738625",
+      "site_type": "mine_underground"
+    }
+  ],
+  "theme": {
+    "citation_ids": [
+      "cite-unesco-slate",
+      "cite-dinorwic-wikipedia",
+      "cite-penrhyn-wikipedia"
+    ],
+    "commodities": [
+      "SLATE"
+    ],
+    "confidence": 0.9,
+    "date_display": "18th century–2021",
+    "date_end": 2021,
+    "date_start": 1780,
+    "description": "The North Wales Slate Belt supplied roofing slate to the world. Penrhyn and Dinorwic were among the largest quarries, and the 1900–03 lockout made Penrhyn a byword for quarrymen's resistance.",
+    "evidence_class": "curated",
+    "id": "hist:theme:slate",
+    "image_attribution": "Ian Greig",
+    "image_licence": "CC BY-SA 2.0",
+    "image_licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "image_page_url": "https://commons.wikimedia.org/wiki/File:Penrhyn_Quarry_-_geograph.org.uk_-_1495778.jpg",
+    "image_title": "Penrhyn Quarry - geograph.org.uk - 1495778.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Penrhyn_Quarry_-_geograph.org.uk_-_1495778.jpg",
+    "kind": "theme",
+    "label": "Slate",
+    "lenses": [
+      "resource",
+      "labour"
+    ],
+    "region": "North Wales",
+    "subject": "Slate",
+    "subtitle": "Penrhyn, Dinorwic and the quarry communities of North Wales"
+  }
+}

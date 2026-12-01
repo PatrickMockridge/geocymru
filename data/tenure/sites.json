@@ -1,0 +1,206 @@
+{
+  "wls:aberpergwm-mine-de9a3d": {
+    "asset_id": "tenure:asset:aberpergwm",
+    "asset_label": "Aberpergwm colliery",
+    "citation_ids": [
+      "cite-coal-action-network-v-welsh-ministers-2024",
+      "cite-nrw-aberpergwm-permit"
+    ],
+    "operator_id": "tenure:org:energybuild-mining-ltd",
+    "operator_label": "Energybuild Mining Ltd",
+    "regulatory_status": "",
+    "rights": [
+      "coal_licence:Energybuild Mining Ltd:COAL"
+    ],
+    "status": "producing",
+    "status_as_of": "2026-11-28",
+    "status_detail": "Active underground anthracite mine with a current environmental permit.",
+    "status_event_display": "2026",
+    "status_is_current": true,
+    "status_is_stale": false,
+    "use_status": ""
+  },
+  "wls:clogau-0a01f8": {
+    "asset_id": "tenure:asset:clogau",
+    "asset_label": "Clogau gold mine",
+    "citation_ids": [
+      "cite-arkadian-rns-2026-05-20",
+      "cite-arkadian-rns-2026-06-16"
+    ],
+    "operator_id": "tenure:org:arkadian-strategic-metals-plc",
+    "operator_label": "Arkadian Strategic Metals plc",
+    "regulatory_status": "",
+    "rights": [],
+    "status": "development",
+    "status_as_of": "2026-11-28",
+    "status_detail": "Underground development and pilot plant; no commercial gold production.",
+    "status_event_display": "16 June 2026",
+    "status_is_current": true,
+    "status_is_stale": false,
+    "use_status": ""
+  },
+  "wls:cwmystwyth-263cbe": {
+    "asset_id": "tenure:asset:cwmystwyth",
+    "asset_label": "Cwmystwyth lead-zinc mine",
+    "citation_ids": [
+      "cite-nrw-metal-mine-programme-paper"
+    ],
+    "operator_id": "",
+    "operator_label": "",
+    "regulatory_status": "remediation",
+    "rights": [],
+    "status": "closed",
+    "status_as_of": "2026-11-28",
+    "status_detail": "Lead-zinc mine abandoned; no mineral production.",
+    "status_event_display": "Abandoned",
+    "status_is_current": false,
+    "status_is_stale": true,
+    "use_status": ""
+  },
+  "wls:dinorwic-quarry-9d3b31": {
+    "asset_id": "tenure:asset:dinorwic",
+    "asset_label": "Dinorwic quarry",
+    "citation_ids": [
+      "cite-unesco-slate-landscape-2019",
+      "cite-national-slate-museum-dinorwic"
+    ],
+    "operator_id": "tenure:org:amgueddfa-cymru",
+    "operator_label": "Amgueddfa Cymru",
+    "regulatory_status": "",
+    "rights": [],
+    "status": "closed",
+    "status_as_of": "2026-11-28",
+    "status_detail": "Quarry closed; no slate production.",
+    "status_event_display": "1969",
+    "status_is_current": true,
+    "status_is_stale": true,
+    "use_status": "museum"
+  },
+  "wls:dolaucothi-74a4a6": {
+    "asset_id": "tenure:asset:dolaucothi",
+    "asset_label": "Dolaucothi gold mines",
+    "citation_ids": [
+      "cite-national-trust-dolaucothi"
+    ],
+    "operator_id": "tenure:org:national-trust",
+    "operator_label": "National Trust",
+    "regulatory_status": "",
+    "rights": [],
+    "status": "",
+    "status_as_of": "",
+    "status_detail": "",
+    "status_event_display": "",
+    "status_is_current": false,
+    "status_is_stale": true,
+    "use_status": ""
+  },
+  "wls:dylife-adf203": {
+    "asset_id": "tenure:asset:dylife",
+    "asset_label": "Dylife lead-zinc mine",
+    "citation_ids": [
+      "cite-nrw-dylife-boards-2024"
+    ],
+    "operator_id": "",
+    "operator_label": "",
+    "regulatory_status": "remediation",
+    "rights": [],
+    "status": "closed",
+    "status_as_of": "2026-11-28",
+    "status_detail": "Mine abandoned in the late 1920s.",
+    "status_event_display": "c. 1920s",
+    "status_is_current": true,
+    "status_is_stale": true,
+    "use_status": ""
+  },
+  "wls:great-orme-copper-mines-6912e8": {
+    "asset_id": "tenure:asset:great-orme",
+    "asset_label": "Great Orme copper mines",
+    "citation_ids": [
+      "cite-visit-wales-great-orme"
+    ],
+    "operator_id": "",
+    "operator_label": "",
+    "regulatory_status": "",
+    "rights": [],
+    "status": "",
+    "status_as_of": "",
+    "status_detail": "",
+    "status_event_display": "",
+    "status_is_current": false,
+    "status_is_stale": true,
+    "use_status": ""
+  },
+  "wls:nantymwyn-f9abc4": {
+    "asset_id": "tenure:asset:nantymwyn",
+    "asset_label": "Nant y Mwyn lead mine",
+    "citation_ids": [
+      "cite-nrw-nantymwyn-newsletter-2023"
+    ],
+    "operator_id": "",
+    "operator_label": "",
+    "regulatory_status": "remediation",
+    "rights": [],
+    "status": "closed",
+    "status_as_of": "2026-11-28",
+    "status_detail": "Lead mine abandoned; no mineral production.",
+    "status_event_display": "Abandoned",
+    "status_is_current": false,
+    "status_is_stale": true,
+    "use_status": ""
+  },
+  "wls:parys-mountain-393517": {
+    "asset_id": "tenure:asset:parys-mountain",
+    "asset_label": "Parys Mountain mine complex",
+    "citation_ids": [
+      "cite-anglesey-mining-2026-annual-report",
+      "cite-anglesey-mining-2026-progress"
+    ],
+    "operator_id": "tenure:org:anglesey-mining-plc",
+    "operator_label": "Anglesey Mining plc",
+    "regulatory_status": "",
+    "rights": [],
+    "status": "development",
+    "status_as_of": "2026-11-28",
+    "status_detail": "Pre-production development; no restart and no commercial production.",
+    "status_event_display": "1 October 2026",
+    "status_is_current": true,
+    "status_is_stale": false,
+    "use_status": ""
+  },
+  "wls:penrhyn-quarry-63d24f": {
+    "asset_id": "tenure:asset:penrhyn",
+    "asset_label": "Penrhyn quarry",
+    "citation_ids": [
+      "cite-welsh-slate-2026-penrhyn"
+    ],
+    "operator_id": "tenure:org:breedon-group-plc",
+    "operator_label": "Breedon Group plc",
+    "regulatory_status": "",
+    "rights": [],
+    "status": "",
+    "status_as_of": "",
+    "status_detail": "",
+    "status_event_display": "",
+    "status_is_current": false,
+    "status_is_stale": true,
+    "use_status": ""
+  },
+  "wls:van-c197dd": {
+    "asset_id": "tenure:asset:van",
+    "asset_label": "Van lead-zinc mine",
+    "citation_ids": [
+      "cite-nrw-metal-mine-programme-paper"
+    ],
+    "operator_id": "",
+    "operator_label": "",
+    "regulatory_status": "remediation",
+    "rights": [],
+    "status": "closed",
+    "status_as_of": "2026-11-28",
+    "status_detail": "Mine closed in 1921; no mineral production.",
+    "status_event_display": "1921",
+    "status_is_current": true,
+    "status_is_stale": true,
+    "use_status": ""
+  }
+}

@@ -1,0 +1,1466 @@
+{
+  "corpus": {
+    "corpus_passages": 13790,
+    "corpus_works": 16
+  },
+  "files": {
+    "corpus/coverage.json": {
+      "bytes": 257,
+      "sha256": "17f640f5ea8b612316057fbb35570997734017803d008db06b8c27fb7e03e4ce"
+    },
+    "corpus/index.json": {
+      "bytes": 329,
+      "sha256": "bcf9bb27aefa13ccbf69de0654b5a071ef7d17269c1a262b5c17aaf19bd030aa"
+    },
+    "corpus/rights.json": {
+      "bytes": 4286,
+      "sha256": "36918445dc71a2bf6ba462ad001d3d75358e95dad6f1ec026d5e0132b53c5772"
+    },
+    "corpus/takedowns.json": {
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "corpus/works.json": {
+      "bytes": 14121,
+      "sha256": "2a6c6ec1cb03e43046a8440bb7e5c305bef03ce4f5476159af342a0c849db7bb"
+    },
+    "corpus/works/bassett-bibliography-1963.json": {
+      "bytes": 852,
+      "sha256": "657596c7fce7225502b26a32f0a45cf8b5bde557b1be77cdbbc6fff2681f9c8b"
+    },
+    "corpus/works/burnham-dolaucothi-2004.json": {
+      "bytes": 849,
+      "sha256": "a3860399debf57f0d4079a496aef61a23168b9413e2b82f1aae0143dce6baec2"
+    },
+    "corpus/works/cadw-blaenau-ffestiniog-2016.json": {
+      "bytes": 299146,
+      "sha256": "9f5ddb605b1df78afc059cf3d069fb1d71c42756034dd32a64ba26c886ec9aca"
+    },
+    "corpus/works/de-la-beche-memoirs-1846.json": {
+      "bytes": 2105280,
+      "sha256": "cbc0c60d5777d317161749a7b199b31577960176dbfe5dad560357b2687b6837"
+    },
+    "corpus/works/francis-swansea-copper-1881.json": {
+      "bytes": 901584,
+      "sha256": "77fe7f112a81983da1ece0eb2571951c22551efcb7eb3218e2d1ceef91073b31"
+    },
+    "corpus/works/geikie-textbook-geology-1882.json": {
+      "bytes": 6650322,
+      "sha256": "6192c031ba5c23380c8e14ff18eb64a6a8313e9810e04385393d38bcc87e9408"
+    },
+    "corpus/works/gwyn-welsh-slate-2015.json": {
+      "bytes": 774,
+      "sha256": "97a2fb87d1ab2d6da78a3f4d861b21d0f6c0db0b22eb720142e58b5f14cea9cb"
+    },
+    "corpus/works/howells-brg-wales-2007.json": {
+      "bytes": 19300,
+      "sha256": "7a805746618483c709140ffd2b07d835e2b5648a2c89b151aaeff933a08bb5f0"
+    },
+    "corpus/works/murchison-siluria-1872.json": {
+      "bytes": 4505986,
+      "sha256": "33abe9161e118e0b294bd9a0302824c66bf39a1cf24070b8f558c8cbd53c177e"
+    },
+    "corpus/works/murchison-silurian-1839.json": {
+      "bytes": 6587882,
+      "sha256": "05021f639af06ef273cc9927aed42049f753ea112d357b7c11b64d745c96b388"
+    },
+    "corpus/works/otjones-lead-zinc-1922.json": {
+      "bytes": 861,
+      "sha256": "9a9c65276728aafdc5aead21d736d35224c94f2e868d67afb538a3492d2fc9fe"
+    },
+    "corpus/works/ramsay-geology-north-wales-1866.json": {
+      "bytes": 3148360,
+      "sha256": "88e9157984f75d2da3b65eb714ce572c21c197926bc5548d3f3843e5618f7516"
+    },
+    "corpus/works/strahan-coals-south-wales-1908.json": {
+      "bytes": 421487,
+      "sha256": "64dad26367f0097afb91b7e0bb37d61d1cc8403576af6d193f2a95710eddfcda"
+    },
+    "corpus/works/strahan-south-wales-coalfield-1899.json": {
+      "bytes": 1142025,
+      "sha256": "f7d00565dbb1963afe3849ba50043eccaf6ac4ac9b5d81ba9bb01d6dcd2e1d4b"
+    },
+    "corpus/works/wilkins-iron-steel-wales-1903.json": {
+      "bytes": 2329785,
+      "sha256": "16f906545011e67ca3b21112b8627887602516ae2ecefc782cfecf70ea6a9e0b"
+    },
+    "corpus/works/woodward-geology-england-wales-1887.json": {
+      "bytes": 4724736,
+      "sha256": "70c8bf4b42c1ed6bc4601e481153a660c05abb8a72cc9750874d19c13a829a20"
+    },
+    "corpus_gazetteer.csv": {
+      "bytes": 340455,
+      "sha256": "fb92db9e00305458e2964ba2b84ad64be9d9098170944cf264d38da6524b03b1"
+    },
+    "corpus_gazetteer.parquet": {
+      "bytes": 124324,
+      "sha256": "09300035d257e120c1161e4bbd1164e66ed88de94bfb81c43810b9a899afc69a"
+    },
+    "corpus_pages.csv": {
+      "bytes": 789714,
+      "sha256": "af7af68033c966f13c6126dfb156e041345eeff0412e105b4e77a61b520afb84"
+    },
+    "corpus_pages.parquet": {
+      "bytes": 202012,
+      "sha256": "a3833731a7e1b4fc6575f552f2ea480d46987a9a7de429adddcae24427e7ceb4"
+    },
+    "corpus_passages.csv": {
+      "bytes": 29054393,
+      "sha256": "676b7497d62c05ff59b809e54d4a225bf317b63cfc375e01056bb1895a72b083"
+    },
+    "corpus_passages.parquet": {
+      "bytes": 9727455,
+      "sha256": "428a9945db505e0bf32bcf68d53fd19fee63da4718a93fcabf66aa70d28ae406"
+    },
+    "corpus_works.csv": {
+      "bytes": 9062,
+      "sha256": "658b21c3d1c24898b72a60b680f428e0b3ed91feccbe081567ca0daa5724c726"
+    },
+    "corpus_works.parquet": {
+      "bytes": 17012,
+      "sha256": "1c81126fd7a579b417485f6dbca38d13c20d68e7779a672d52fa577b25dc1f69"
+    },
+    "designations.geojson": {
+      "bytes": 21740671,
+      "sha256": "34114417020f3c06998e9b6a590ce7affad9ab67579f383f2b091be1793e09d1"
+    },
+    "district_profiles.json": {
+      "bytes": 24530,
+      "sha256": "f88e54f353237c1672682439b704b8d87dc8cf3b4446d0fe97674c48335a61c3"
+    },
+    "districts.geojson": {
+      "bytes": 42848,
+      "sha256": "b0463664570f2f8939d1d23dc2c8a6f69cf4a4939618074bb0d5f6560b55a5dd"
+    },
+    "geology_bedrock.geojson": {
+      "bytes": 2043136,
+      "sha256": "696af1baff84ba2b45fcb480c354c9d8ec79971839707be707ec87e8af9bddc4"
+    },
+    "geology_faults.geojson": {
+      "bytes": 267161,
+      "sha256": "4666a5ccd223388b7445f43e38f5d166a272af48c995d822063757b6f274524e"
+    },
+    "geology_igneous.csv": {
+      "bytes": 334175,
+      "sha256": "b5d7d58047a00074cdd9522586883830f8909229c28b875518a0b1981e02f2e9"
+    },
+    "geology_igneous.parquet": {
+      "bytes": 136943,
+      "sha256": "12e85c7cb47ef9176fbb5aad09770bc323fbc43b1bbb17a07608b086332d1cfa"
+    },
+    "geology_legend.json": {
+      "bytes": 975,
+      "sha256": "0f445d60962f984028462f07907e4b8543ac776b7244ca09b7e1ae34e4abdfd8"
+    },
+    "geology_superficial.geojson": {
+      "bytes": 1584005,
+      "sha256": "a2a609a7373e3cacab6434149b4cb70ea58213ad4875f276e730084ca49db28e"
+    },
+    "guides/anglesey.json": {
+      "bytes": 59553,
+      "sha256": "ef0c59c0f94bcfb5fe465f5917b414bc95258f346d8c5bec02d9f2b762ea0b88"
+    },
+    "guides/early-industrial.json": {
+      "bytes": 54146,
+      "sha256": "11d5eb4afd3b03045f4217b8845047448910ba44f011a00f3b25e5d3a73cfe75"
+    },
+    "guides/index.json": {
+      "bytes": 68884,
+      "sha256": "06007fb59b4e1b106fa821699d4fc279f2681c0f436d025f8741baf6a1a74995"
+    },
+    "guides/medieval.json": {
+      "bytes": 36125,
+      "sha256": "0a5cf050a265abaff85cc65dcb3f6732669e3d74d38b6556dd2aea3555704d8e"
+    },
+    "guides/mid-wales.json": {
+      "bytes": 73239,
+      "sha256": "fb3f08504be598e944d49e01d6b69428a044c3d12b2370affcf07ab4937b65a2"
+    },
+    "guides/neolithic.json": {
+      "bytes": 38935,
+      "sha256": "ece3a5781abb8b05898e0558f3eea3eb4d8107053e1c7ff4c5f558fc72d54781"
+    },
+    "guides/north-east-wales.json": {
+      "bytes": 56003,
+      "sha256": "37cfa2e207c7dd1938c79ac15cb0199834db6613cbb70be62dee275ea69f87a3"
+    },
+    "guides/post-roman.json": {
+      "bytes": 36399,
+      "sha256": "387818e910c2f790168a387d859ee6a361b09b774cd5bbfb332eda0eb63c1b03"
+    },
+    "guides/pre-roman.json": {
+      "bytes": 37764,
+      "sha256": "efe0cf3a2056fbc4fb1202bd2b36b82da78dd71a2c60c8991076b89ce8943a03"
+    },
+    "guides/roman.json": {
+      "bytes": 39185,
+      "sha256": "59a8fd98edb1a7f42df1af60bda69434bb301b4a63a1bec16fc6ecb43ffe7d56"
+    },
+    "guides/south-wales.json": {
+      "bytes": 72104,
+      "sha256": "54fc48acfd8d16fa37512d4db81c516d329730dde885fd5010089d59a55aa2f0"
+    },
+    "guides/twentieth-century.json": {
+      "bytes": 69404,
+      "sha256": "bd12b4835da4bfaeb21bf8ddb14123cddbb5acc7cab5ea1590079f37c63661f3"
+    },
+    "guides/victorian.json": {
+      "bytes": 58862,
+      "sha256": "5f34e29dd4345b03c6e33d4b9f9c20f441ff7cc8be2a0bf5c2c44acd7d5b6d35"
+    },
+    "guides/welsh-coal.json": {
+      "bytes": 80035,
+      "sha256": "6d2cf850aaae0a089bfb0c230e8556dd80a3ac4c1a3be77f57a14e96b7c8df23"
+    },
+    "guides/welsh-copper.json": {
+      "bytes": 70709,
+      "sha256": "595edb72b36b0b1355e2696d1d59bcb30f8393081ae05a8c668e578ed89a508f"
+    },
+    "guides/welsh-gold.json": {
+      "bytes": 70157,
+      "sha256": "cf00e7d05d91f05b065e0b44697b588f859199014821d6314ca327201314cbdf"
+    },
+    "guides/welsh-railways.json": {
+      "bytes": 56829,
+      "sha256": "5529525182322f0e2c4698a5d3035332d6610d2be15ff9eb944ffc962677cae8"
+    },
+    "guides/welsh-silver.json": {
+      "bytes": 80437,
+      "sha256": "b283c6153ebe2f1c60681c578c382dd8ada03b0238bd9494f186520a7529928e"
+    },
+    "guides/welsh-slate.json": {
+      "bytes": 52091,
+      "sha256": "41b1e8999c05c254555900cd35c2ab14043aca8b67536e9bf75aca527edf8282"
+    },
+    "guides/welsh-valleys.json": {
+      "bytes": 92791,
+      "sha256": "0c05d02525dc0875383244080f59a02a4fcf75627da9cbe82ce1d93b3b497f4d"
+    },
+    "hillshade_tiles.json": {
+      "bytes": 170,
+      "sha256": "48bce13281e96eccf7dfb11dd309f498e7b61226bb7944826b58879e6a4d4ec2"
+    },
+    "history/citations.json": {
+      "bytes": 141266,
+      "sha256": "4e49f3887a9fc56354a79592b081261b5455d59d1486b0f15ee4930b741b7ed2"
+    },
+    "history/coverage.json": {
+      "bytes": 10160,
+      "sha256": "73e7f4c4f1fa4c32aa880c409d449ec85028bfa1250442dc8e85c190b71ff658"
+    },
+    "history/graph.json": {
+      "bytes": 4121837,
+      "sha256": "3e6c28fbc9da7171da6d44725df624b7ac1c5a7b99777d425caa3d0b469cb68a"
+    },
+    "history/index.json": {
+      "bytes": 34688,
+      "sha256": "380c1fd332c8ed0b544f06bc7dfae94192d4b169549a9b11c9b1709e1c89fa01"
+    },
+    "history/themes/coal.json": {
+      "bytes": 249590,
+      "sha256": "f61e0f659306780014835999c0039396e0cfda27330ca53a00bb254d9d2b1d95"
+    },
+    "history/themes/conder-tokens.json": {
+      "bytes": 29876,
+      "sha256": "9265e462113c6d0ec160f1ebf598343653a4c5c4cab33feacf2c92a2b773885b"
+    },
+    "history/themes/deindustrialisation-and-after.json": {
+      "bytes": 23895,
+      "sha256": "89abed2cba72a8cabbb73293caa21d683a983131f879c35e0eed7b83f3521aad"
+    },
+    "history/themes/environment-and-legacy.json": {
+      "bytes": 11730,
+      "sha256": "c3620513ec28e084889d23e2cebbb68454a979aab37f016fb6ba6464be5b7e96"
+    },
+    "history/themes/great-orme.json": {
+      "bytes": 11307,
+      "sha256": "37813a66e7db8f6365a3452eafa92fbdb3483f1b48fb3e3dad047c7e5b80779e"
+    },
+    "history/themes/halkyn-minera.json": {
+      "bytes": 92590,
+      "sha256": "e172c21711beecb6620203f952307882a9441baa1778ad1e17cc13cfe23bf433"
+    },
+    "history/themes/iron-age-wales.json": {
+      "bytes": 6455,
+      "sha256": "b906af93c54129c32f02df2c4b0cf7762dcd0a3da3e1807b1f326e61409ff1a1"
+    },
+    "history/themes/iron-and-steel.json": {
+      "bytes": 36765,
+      "sha256": "4f6ba0bcc944ba816c9f26a3479d5a543229155ead836da75d786565a0e191a8"
+    },
+    "history/themes/labour-and-community.json": {
+      "bytes": 13202,
+      "sha256": "bac323c87730dad423aa29b9279996b564de855bd225a8ca15dc1c9d0839b88d"
+    },
+    "history/themes/medieval-wales.json": {
+      "bytes": 7233,
+      "sha256": "585249b920d56983cc70b91eaed628bad5e41a051cf6d2496f30520d00af26b8"
+    },
+    "history/themes/mines-royal.json": {
+      "bytes": 10216,
+      "sha256": "12c016a9eaff54f7af4c733b546aefd62e77e3ca81b495a599e875d34ad2289b"
+    },
+    "history/themes/neolithic-wales.json": {
+      "bytes": 6558,
+      "sha256": "0128c6cb2e9ec68e0aba3c1b991c6264d5e7b1d3f17fe5471e39f6f9132e8b70"
+    },
+    "history/themes/post-roman-wales.json": {
+      "bytes": 5873,
+      "sha256": "39b32bbf15ed569da5238550304bdc2f5c4323009d8ab3ac5550542d9f2d601f"
+    },
+    "history/themes/precious-metals-and-the-crown.json": {
+      "bytes": 27315,
+      "sha256": "bc65418f6eeeb38ec05cfb089ae2b289b0d48696c5294cfa57b2441441d5d3ff"
+    },
+    "history/themes/rheidol-silver.json": {
+      "bytes": 94745,
+      "sha256": "2f04f7ef50a44d9a8ece9069d4d15f320ab5b152d828d03c828e91b5cac87dfa"
+    },
+    "history/themes/roman-mining.json": {
+      "bytes": 7847,
+      "sha256": "421e9ef5dceea1e781ba7cff2f0e9cf621346c4a9a9af5c0263393c10c4ebc70"
+    },
+    "history/themes/science-and-survey.json": {
+      "bytes": 8718,
+      "sha256": "466bc51f7c83355eaeef0fa0293f26c44cfbd133e72405c3b084ac04f07bafef"
+    },
+    "history/themes/slate.json": {
+      "bytes": 50676,
+      "sha256": "787462ed188b3e88746078f15ba43e3eb5700c4b28b09b398fc75998df7cca55"
+    },
+    "history/themes/stone-and-industrial-minerals.json": {
+      "bytes": 51435,
+      "sha256": "156a3a42a3bacd5c8e4491a9d18eae01dab683d794e497e5db27e8abde53f005"
+    },
+    "history/themes/swansea-smelting.json": {
+      "bytes": 7867,
+      "sha256": "7bd3706db64c381a2b34736b3ee3d034eef35e0a65d0dc8c01e28e8cd83fe96d"
+    },
+    "history/themes/transport-and-ports.json": {
+      "bytes": 11998,
+      "sha256": "863e3b2c203b8ceee07fe490103d6c16260e99e75eae44cae3afb87e1edc75f5"
+    },
+    "history/themes/welsh-gold.json": {
+      "bytes": 43425,
+      "sha256": "82ea9b83dca77d70bbeb7797f6c4d3fa2a93e1d8ff5a4843d8a75327f573e3a5"
+    },
+    "history_citations.csv": {
+      "bytes": 64707,
+      "sha256": "e72cdc0df5273ce07ff199c771d3a4fc5a04f7e4028bfcd2ed7152cbd8a549fc"
+    },
+    "history_citations.parquet": {
+      "bytes": 30737,
+      "sha256": "c13a2cb9c7c53869b3c90850e0ad6adac4eb2f98cd9a8935ff008977b0327577"
+    },
+    "history_edges.csv": {
+      "bytes": 1644887,
+      "sha256": "7905717a75faaf5fe0512664141c441d7f5ccce30ac2fac05bea2be9e3b3f25d"
+    },
+    "history_edges.parquet": {
+      "bytes": 173691,
+      "sha256": "7602a37b9d8ab32501e87a8b20ceaefcf723546a581a230a2cdc1a10f4ae17ce"
+    },
+    "history_nodes.csv": {
+      "bytes": 828491,
+      "sha256": "cbacfa6802c7ac0fecf2633744b37d1c0c3e20e28d7f6fde948e10bd9174ebfe"
+    },
+    "history_nodes.parquet": {
+      "bytes": 159008,
+      "sha256": "6a1dab9ff880ac2644e35a159987edd9a02d769cb378535dd43eaa405310d201"
+    },
+    "history_stops.csv": {
+      "bytes": 58353,
+      "sha256": "6ead0dfb1a7991f5f02e52740b35e7882659076e738ff0560e4de90102103935"
+    },
+    "history_stops.parquet": {
+      "bytes": 27597,
+      "sha256": "b8e78986a1b03d500650babbb35eac0bf1efb798a71fb0cc2654058f122d43af"
+    },
+    "hypsometric_tiles.json": {
+      "bytes": 565,
+      "sha256": "03220d9ee012896949dbb9466399a0599d0d29bd555cfa4454c45c5b97354bb2"
+    },
+    "layers.json": {
+      "bytes": 12021,
+      "sha256": "3280823e00c7d56aa370b0dd283631ba329b8f5c6187e34d3c9663af3915f766"
+    },
+    "licences.json": {
+      "bytes": 12105,
+      "sha256": "8aed44b9380f5e2d664cc9d31ade72942311c3e591847f4e7a7cf587acee0b27"
+    },
+    "mine_clusters.csv": {
+      "bytes": 1324662,
+      "sha256": "fc3c6484513e2d8be8cc4403ea84d07d08f154259eea4770c11408ad6ac5e692"
+    },
+    "mine_clusters.json": {
+      "bytes": 87982,
+      "sha256": "1c58b56044688646302c017c05d5d4ba73cab84d4fd3775431ad20d43440aba6"
+    },
+    "mine_clusters.parquet": {
+      "bytes": 570991,
+      "sha256": "d58031f3682981c7692e4292560a974e1b322988dac3077a84783abaab9b55d9"
+    },
+    "ohm/NOTICE.txt": {
+      "bytes": 433,
+      "sha256": "175aa040e0657e0fe1c49cbeb1b84f6f535ae6d0d3fb0f66a83732203de02aa4"
+    },
+    "ohm/railways.pmtiles": {
+      "bytes": 1430035,
+      "sha256": "6f0e1cf65ea7b83909524a763916b1b4c6156c706c3a12385798d051d28aea77"
+    },
+    "osm/NOTICE.txt": {
+      "bytes": 350,
+      "sha256": "495daa401dd7a2c12c2054218c9cf57fbfc3ed369b4fa209367841b5d369345e"
+    },
+    "osm/railways_current.pmtiles": {
+      "bytes": 2423669,
+      "sha256": "2a69f2655fe032f1c1f72291894d4311eb02304fc30e30da22d954e68c26ce3e"
+    },
+    "osm/railways_heritage.pmtiles": {
+      "bytes": 292897,
+      "sha256": "f8fe08a8ccf99f3c9d570b10c7b00bda38d7e577574f9838732914a31820bd02"
+    },
+    "osm/railways_historic.pmtiles": {
+      "bytes": 2268050,
+      "sha256": "59b0efdb09bc13f226911c8f10fd3ffeca6962166e0168af61a759a8204ba2db"
+    },
+    "precious/alluvial.json": {
+      "bytes": 779337,
+      "sha256": "4b2b1408d211f2ad3be95bb5a2f356dda38eb55119f2bedf7baa9e195cfea1ac"
+    },
+    "precious/assumptions.json": {
+      "bytes": 1867,
+      "sha256": "c8de2b8582b72e57d4b7423cf31e3c5aae60a0b503267cf7f803616e8956c945"
+    },
+    "precious/citations.json": {
+      "bytes": 9735,
+      "sha256": "fb09d355f70bb9d000c0f1d2cdc6d579efa604bc25cebc505c5c5098b0270684"
+    },
+    "precious/coverage.json": {
+      "bytes": 971,
+      "sha256": "a8df0da57ccab5d56dca553f2242e8375adc97160d675769227f17c79bbc0219"
+    },
+    "precious/index.json": {
+      "bytes": 7802,
+      "sha256": "e13c1617f2fefdc8db9c4d8883bddcf18bab40c685748232de8c12efda7213b6"
+    },
+    "precious/sites.geojson": {
+      "bytes": 1629990,
+      "sha256": "c19282b15679d923a985bdec584dade2b45ede62b2dc3896dbb4d2ca41c3d108"
+    },
+    "precious/targets.geojson": {
+      "bytes": 5648104,
+      "sha256": "5b9b8d388421f913aaf002f37fe78b324de698d602b1d9bc88da49f0b151f1cc"
+    },
+    "precious/tracts.geojson": {
+      "bytes": 912357,
+      "sha256": "4f1e47af51135e98ffd94e0d35ac4070d07c9dc554fd30886e855b73a223e3b2"
+    },
+    "precious/units.geojson": {
+      "bytes": 1897547,
+      "sha256": "0e262452c0a53985105c533874acbd307b979ba4de563e4a4f3a4d1afd64e1ac"
+    },
+    "precious/units/dolaucothi.json": {
+      "bytes": 6813,
+      "sha256": "453ef49c7d6944580a1140afbee0d91fd84cc3ca1fc463a9c251e5cf1eef49fe"
+    },
+    "precious/units/dylife.json": {
+      "bytes": 9160,
+      "sha256": "0f0a17c107bad2116a45fd82dcfee6cb131c5401d4eee65ec8b3ecffc529da8d"
+    },
+    "precious/units/goginan-melindwr.json": {
+      "bytes": 75404,
+      "sha256": "5a7b753e10c9b170abce3578279b06df630e1c6370d03b803b451529935a1fbc"
+    },
+    "precious/units/great-orme.json": {
+      "bytes": 8012,
+      "sha256": "cd09c94c011dba373ed247cb0060136a0fe5cf21cad225f52d807896c324ebc5"
+    },
+    "precious/units/harlech-gold.json": {
+      "bytes": 47040,
+      "sha256": "45a997eb44340c1dce5ddb95cb2c64c6b2d893efc3835a9fa23730c5f18fb1d4"
+    },
+    "precious/units/llangynog.json": {
+      "bytes": 16526,
+      "sha256": "b9aa9aefff1e2b11d17465cad9fdf60ccce3a5c415baf8407d28499857eb3d98"
+    },
+    "precious/units/llanrwst.json": {
+      "bytes": 22024,
+      "sha256": "9b7e347b627a2be51d85dd5d5ab6ee698c2c61676efda2c61268471d1eb7c5e8"
+    },
+    "precious/units/nantymwyn.json": {
+      "bytes": 8236,
+      "sha256": "c9a9a1effa9b23f41b64d3bcf2196b0bce1957686015b584b5881d0434494f08"
+    },
+    "precious/units/ne-wales.json": {
+      "bytes": 80592,
+      "sha256": "d7351758e093e1a7309bdb0df77a4aef12c7fa563f7024c01e7828c125b7c45e"
+    },
+    "precious/units/parys.json": {
+      "bytes": 33054,
+      "sha256": "885cdcd60995a12119c5cdc9c7eef9faec850256d4e0464b5fc5368e8f18ec9f"
+    },
+    "precious/units/rheidol-valley.json": {
+      "bytes": 360106,
+      "sha256": "aef1f64591ef308149b121c0e542676f57df49f4e7ed145eab62d487d2bf36b7"
+    },
+    "precious/units/van-llanidloes.json": {
+      "bytes": 8685,
+      "sha256": "7c3120448e3e1a9d8175875839be5c37bfb5569e9d1f5d784b1d5d8c65f2c14c"
+    },
+    "precious/units/ystwyth-valley.json": {
+      "bytes": 268175,
+      "sha256": "38006cb5dc3813d26b358c84787e8018b0f0ed1f4fe2bbc75b1c640166d7bdd1"
+    },
+    "precious/validation.json": {
+      "bytes": 1046,
+      "sha256": "15fb823aa8d10856c21183223017f0ba7e8a1680eaecf2cadebadfdf404cdec1"
+    },
+    "precious_analogues.csv": {
+      "bytes": 3540,
+      "sha256": "9b231acd1aefac05591ef7632d35b1e559d92c9af33912525a3bfc32d8e2ad63"
+    },
+    "precious_analogues.parquet": {
+      "bytes": 7512,
+      "sha256": "e922056b16a4693696855b60a21d0672e5eeae110145d364efd4883e20464d1c"
+    },
+    "precious_estimates.csv": {
+      "bytes": 8808,
+      "sha256": "365efaa651d5276cca16dfb48101c7f431667987103e782d5f2ce15a0573f916"
+    },
+    "precious_estimates.parquet": {
+      "bytes": 11022,
+      "sha256": "fb8bebf0a458fd7c2bec906621422b996aba1a569069f65f558752b17e81d84d"
+    },
+    "precious_gold_targets.csv": {
+      "bytes": 1192775,
+      "sha256": "1d3e46e26e1a0959003976e11cac71386e9a4e4789c1576c19b029c4e91499bb"
+    },
+    "precious_gold_targets.parquet": {
+      "bytes": 393149,
+      "sha256": "046a49dd5ac6c1084eb9532c11fd07e291f2cd6c138398a5701f209c36429fd0"
+    },
+    "precious_grid.csv": {
+      "bytes": 9068598,
+      "sha256": "d808ace8c5b3b03970f25be6d7881a1af4c7426292960de901fc695ae88d2c7f"
+    },
+    "precious_grid.parquet": {
+      "bytes": 2492620,
+      "sha256": "3efe1542118bc4e59377cb06dec449a0780957b1bcedf6a8d5dadb09efedd3fb"
+    },
+    "precious_production.csv": {
+      "bytes": 6128,
+      "sha256": "62acf978ccbada3d727bde07b2247c2a2c3b542f0f458797dcfbbe71a0c467a6"
+    },
+    "precious_production.parquet": {
+      "bytes": 10312,
+      "sha256": "d69195fda890e1dfe90f043cc97bebafe3fb0547c2ef1e27525467ae01c77a28"
+    },
+    "precious_regions.csv": {
+      "bytes": 438,
+      "sha256": "87d4910df46d8b01c2c119440b0a7849e09c554dbd0d6b6f0174eb47aba76dd5"
+    },
+    "precious_regions.parquet": {
+      "bytes": 1871,
+      "sha256": "766b135255b23588b669ed18a1bcf67459423e5d7dd72ca4f9e82663bcf93c64"
+    },
+    "precious_reporting_units.csv": {
+      "bytes": 760980,
+      "sha256": "c15d7aedc86efcac9581f3a69c4a7f43e372348141b853b0d1ea86ab5615a9f7"
+    },
+    "precious_reporting_units.parquet": {
+      "bytes": 280316,
+      "sha256": "58781d12a78f306b8d75badc6ab13fb371fc6ceb18c1ff18f36855891f5b8efa"
+    },
+    "precious_silver_targets.csv": {
+      "bytes": 1174100,
+      "sha256": "3a2f6abd14c1d048cff9bd9acd3dec6f76b30f1f55a12956cd15d1b5e4b1d394"
+    },
+    "precious_silver_targets.parquet": {
+      "bytes": 390382,
+      "sha256": "c6ba58d3d7c13cdfbcd615687ed93782d134d19dd2d33f22d68aa5d8f4d277e5"
+    },
+    "precious_site_anchors.csv": {
+      "bytes": 2593,
+      "sha256": "318f229a76a67db14397df61d34442dd1d539daddfdeee01099bfc82d5744a51"
+    },
+    "precious_site_anchors.parquet": {
+      "bytes": 4668,
+      "sha256": "d966d899436c52517dc6f94a0960c210abbea5468f944bb7a20f55f3fc710b4b"
+    },
+    "precious_site_units.csv": {
+      "bytes": 82530,
+      "sha256": "415613d94f0a6fc535576b77803e826d99d9b81eab47d3421c9cad03db8d727e"
+    },
+    "precious_site_units.parquet": {
+      "bytes": 18330,
+      "sha256": "abbf9c9e63cc228c440b25d605e999c36e3980c55504f442c75885fe0cdcb1ac"
+    },
+    "precious_tracts.csv": {
+      "bytes": 373312,
+      "sha256": "2f6d0afa916892d02ef1a25c55b9eb736d941860f4eab518ba6a625ff2c4729e"
+    },
+    "precious_tracts.parquet": {
+      "bytes": 100541,
+      "sha256": "60527e5c07bc5576ad1e7980a0ff3c76e6597f16adbe51c15425257c4af615cf"
+    },
+    "precious_validation.csv": {
+      "bytes": 394,
+      "sha256": "9d4e75fd28cba83a881d09ecdf626097fb668c8e67f8fa985bd46abe8c0011e2"
+    },
+    "precious_validation.parquet": {
+      "bytes": 2964,
+      "sha256": "26c539cefbede49aa4f094c477238089cbbf321c9787e7c658eba10e7fb358c0"
+    },
+    "precious_watercourse_validation.csv": {
+      "bytes": 250,
+      "sha256": "0c5dae36befe22f4806328cbfea65cb7b7c90c2d9e8d91fd03cd2c3d22f61ac1"
+    },
+    "precious_watercourse_validation.parquet": {
+      "bytes": 4236,
+      "sha256": "88c43ae811340065c47074466226353e7772bf09a04a469f7c5d416192b1e11e"
+    },
+    "precious_watercourses.parquet": {
+      "bytes": 25638950,
+      "sha256": "8bcef3e38a459c4db8a0afacb43645e44cd110787974924f58135efbbf8fa9c6"
+    },
+    "quarry_exposure.csv": {
+      "bytes": 946752,
+      "sha256": "c85daf59cecb4b3825f716e1706a597bee6fd26992fad5dae918cceda1d9c6a5"
+    },
+    "quarry_exposure.parquet": {
+      "bytes": 135723,
+      "sha256": "c8af074215b46a99e9bb0eb9b3a9005fbb8cfa7c9373728004151191c6c69dc2"
+    },
+    "search-index.json": {
+      "bytes": 1491954,
+      "sha256": "1bfdfb90a24178687721a2717b823661f8e50354b1208eaa69088d275bb52b43"
+    },
+    "site_associations.csv": {
+      "bytes": 738759,
+      "sha256": "2ec3d40384eec6e4438de23d8f323fc71d0eab9486c8d60275ba8371b55c97bc"
+    },
+    "site_associations.parquet": {
+      "bytes": 85501,
+      "sha256": "d5ef0f3fd9fee577d94ed168fe8ae672fc4100934053f153075562be093aff40"
+    },
+    "site_commodities.csv": {
+      "bytes": 509083,
+      "sha256": "0d20c14271d9ebfd4d179da7aa013c6b1a1ad18f90d875a7db47a7e6886ecf28"
+    },
+    "site_commodities.parquet": {
+      "bytes": 85573,
+      "sha256": "34fd53c5dab40bc1e9a84ecfd588f4cf53dd447f81dbbb5fd6147e90e4039c44"
+    },
+    "site_features.csv": {
+      "bytes": 321464,
+      "sha256": "d9b2e5ab474562c9bde806efd7ef515e472d8578095ca128e00f7311c5b8206f"
+    },
+    "site_features.parquet": {
+      "bytes": 61666,
+      "sha256": "78aa97f96756373d70c2f7e852e657616b40c4bfda7ad23b21c74dc1a3ae5aea"
+    },
+    "site_geology.csv": {
+      "bytes": 1282708,
+      "sha256": "84369d45f94b2fc7dcca0909ab8765970b110def8a448b439ddea4d1fc046c01"
+    },
+    "site_geology.parquet": {
+      "bytes": 88794,
+      "sha256": "ab9d6cb787d9e91fe688e66deb054eb6f5ea5ba4f8172ade7842d03b0513ad52"
+    },
+    "site_history.csv": {
+      "bytes": 455723,
+      "sha256": "d7e5f41fa0bfb204ca16b83ad329159c0e1937f0950fbcea3cd18e0f3e452e63"
+    },
+    "site_history.parquet": {
+      "bytes": 44571,
+      "sha256": "0c89c77adff5e18c86bb7935b1833400f210880e961011978d79d747f17cc0dd"
+    },
+    "site_inference.csv": {
+      "bytes": 847430,
+      "sha256": "9a8a50d9942bcc8ba2443222847ac02ede6b748f6ff57b5f77a151fc568fd31d"
+    },
+    "site_inference.parquet": {
+      "bytes": 66253,
+      "sha256": "419b6bdeb0d482f6358896363b349d73da220c48efc10e3102a04e636232a943"
+    },
+    "site_sources.csv": {
+      "bytes": 305732,
+      "sha256": "b396799966cdc83d68f889c03e21af41bd79a2c77696bb2600675edae46e73c6"
+    },
+    "site_structure.csv": {
+      "bytes": 554861,
+      "sha256": "b7fc277548d8360fdd9bdd68e9dc376cf7c536ab501c34e5a3e5f12dde757d94"
+    },
+    "site_structure.parquet": {
+      "bytes": 84012,
+      "sha256": "e30ef2d93880707b55e60e6228e8d7482ef9372045da92299d0208b9ecaf6bdf"
+    },
+    "site_surface.csv": {
+      "bytes": 385592,
+      "sha256": "dca8c47c40edf133b767cfdcba9b91c6fb316354b62345f8e6bb1fb84ed27f45"
+    },
+    "site_surface.parquet": {
+      "bytes": 43698,
+      "sha256": "d265aa8b873e23568fe30795ae20a7799a917166f3508f22d3d10a4276212afe"
+    },
+    "site_terrain.csv": {
+      "bytes": 297910,
+      "sha256": "0cac99f6bb1067d12ea713626cbab71dfff56c7ee5774a0263eccb28e73d47fd"
+    },
+    "site_terrain.parquet": {
+      "bytes": 86654,
+      "sha256": "62cc8c42dea80ad9a7b313301661d4f4c9b8ea0c5313d0c73df3f174c011d62d"
+    },
+    "site_workings.csv": {
+      "bytes": 506014,
+      "sha256": "7e9be62fbffeb906997d3c3028a86e6281ddf0e623d20d1f019e399e3943e70e"
+    },
+    "site_workings.parquet": {
+      "bytes": 52529,
+      "sha256": "24caab7e9e171aaad84c6f2bd72ea5d8737565a4132bac69723f24fffb4caf2e"
+    },
+    "sites.csv": {
+      "bytes": 671158,
+      "sha256": "1f996427a937da39ce51e173322db88302447b683cba56d7d3d061b20f314bf1"
+    },
+    "sites.geojson": {
+      "bytes": 3512068,
+      "sha256": "2d985b6cb3434d055c570a550ec7c2935fd79a0a289f22afafad8c768d60c039"
+    },
+    "sites.parquet": {
+      "bytes": 201865,
+      "sha256": "a1cff7ce5952fe936183efc9e50385f1b56f47921fdd408f1c3f39ff439ff1df"
+    },
+    "sqlite/geocymru.sqlite": {
+      "bytes": 48680960,
+      "sha256": "6f6405eac0b3bc6c4b5d1ea2cccada5cab17c21957f267526ce2257c4dd2c936"
+    },
+    "tenure/assets.json": {
+      "bytes": 10999,
+      "sha256": "29bc854a0c4d3c99f23a465a96df2093dfbba7749aea7eb52fbf1ca71d84e036"
+    },
+    "tenure/assets/aberpergwm.json": {
+      "bytes": 5518,
+      "sha256": "8c341f63d870aa47be79e4b69852d91b4353859faed75f4bddfeafc6ebc8ece5"
+    },
+    "tenure/assets/clogau.json": {
+      "bytes": 4007,
+      "sha256": "c3a3c514e7a4bd1e4613b4dba1283762172d22f0b0dee959fffecb10ba9b7eee"
+    },
+    "tenure/assets/cwmystwyth.json": {
+      "bytes": 3843,
+      "sha256": "27fb1bf368204d9b6b80cc4f13406f0a603c28cc870faec9ba81842aa38218f9"
+    },
+    "tenure/assets/dinorwic.json": {
+      "bytes": 4048,
+      "sha256": "2238cf4786dc031350e4b0cd06a1690b185a7189cd77592d52d51730099bf280"
+    },
+    "tenure/assets/dolaucothi.json": {
+      "bytes": 613,
+      "sha256": "6c5588e6c6c057dcbaf29ed2efc2bc8c4ad3325e8cf9bec101711a75606f57cc"
+    },
+    "tenure/assets/dylife.json": {
+      "bytes": 3663,
+      "sha256": "bbf364883a11073a96062afbbf2c3c68a21ec9359719c8730b4a44bbfb54af04"
+    },
+    "tenure/assets/great-orme.json": {
+      "bytes": 583,
+      "sha256": "ccc1b55b174268dd13bea4e27088352cd4eaf036d3219cef2e50c4dda7a46d3a"
+    },
+    "tenure/assets/nantymwyn.json": {
+      "bytes": 3821,
+      "sha256": "de82e4ff4b53afebf1b00a73e666fbe24c51124f853f84dcf40edd3acd973b51"
+    },
+    "tenure/assets/parys-mountain.json": {
+      "bytes": 4211,
+      "sha256": "ee379ced10a8b7d482cdaa764f1b4517a7ce9ab1681a93f87e0494a35ecbe359"
+    },
+    "tenure/assets/penrhyn.json": {
+      "bytes": 616,
+      "sha256": "76633daa6a314646a9b3d4cbbc2de8d41779fb1e1e5a749ba9a8928803ec2573"
+    },
+    "tenure/assets/van.json": {
+      "bytes": 3739,
+      "sha256": "769d88e106e4d77e8e441de8cd2e389594aa458534f979374a8f40d50fd43027"
+    },
+    "tenure/assets/wales-coal-estate.json": {
+      "bytes": 1928,
+      "sha256": "8906ff934f6e9e70bf54d3680b5bffa3fe87c52a3f21333df4b3f059ebe249a7"
+    },
+    "tenure/assets/wales-mines-royal.json": {
+      "bytes": 1817,
+      "sha256": "2b530a2141a16bfe5fcf0c9179f0dcae9a6d4cb8e50f5ea858aeb011b0d23abc"
+    },
+    "tenure/citations.json": {
+      "bytes": 13320,
+      "sha256": "8b5347b9823d578f1fdd71406a075708d85e3112f796163b29234522d158d698"
+    },
+    "tenure/coverage.json": {
+      "bytes": 1826,
+      "sha256": "c7ae7b9e0890b0b272d2c4696573bcd032645119feb4927fc403327f08884807"
+    },
+    "tenure/index.json": {
+      "bytes": 615,
+      "sha256": "64317b6976a757b08156b62cfe6c48114e9dc6505a5b37b05c628c3d84e61227"
+    },
+    "tenure/organisations.json": {
+      "bytes": 3744,
+      "sha256": "4cba4b0e848e8359abed9d3f79e290b7333d5af7d3d5cc64ac0c9a9574ba6178"
+    },
+    "tenure/orgs/amgueddfa-cymru.json": {
+      "bytes": 1857,
+      "sha256": "ce49a94dcc1dbaba444973be649ca2bfe71b58c7c882baee2ea21f3b12678a0a"
+    },
+    "tenure/orgs/anglesey-mining-plc.json": {
+      "bytes": 3231,
+      "sha256": "b0bb8838d02c8954f90a2f12da1b2b27568fa083f1cd4e92023e3c7d27517009"
+    },
+    "tenure/orgs/arkadian-strategic-metals-plc.json": {
+      "bytes": 3102,
+      "sha256": "ea7256f9784e9b1717d290a799371457a05f15a47298bbc42b6095787b620cee"
+    },
+    "tenure/orgs/breedon-group-plc.json": {
+      "bytes": 996,
+      "sha256": "3e427cda6f71bc392365549f6353c01877fde9666ed10601a0d3a4cd055f0e17"
+    },
+    "tenure/orgs/crown-estate.json": {
+      "bytes": 939,
+      "sha256": "f1b2872e4bccb916a53f4ccc8b6723022f146057122d5e94dbfc2d77d054764e"
+    },
+    "tenure/orgs/energybuild-mining-ltd.json": {
+      "bytes": 2392,
+      "sha256": "d1bbd11c771f86ac6eac48e4db23672409b79e8cd44602101fce2579dbb6eda8"
+    },
+    "tenure/orgs/mining-remediation-authority.json": {
+      "bytes": 1050,
+      "sha256": "42bd157daf28017f32375c644e0e0f21e81781fb1bf1447bc3a2abae94182acb"
+    },
+    "tenure/orgs/national-trust.json": {
+      "bytes": 947,
+      "sha256": "6d9eb647e95807a3c4130d86693415ba2f053b7bb69b0a659f1ad973dbe80672"
+    },
+    "tenure/orgs/natural-resources-wales.json": {
+      "bytes": 547,
+      "sha256": "53a5ffab7cc74cca19c40b8db087c61d1cffc3b0abb5db6e21cc7e797aa11072"
+    },
+    "tenure/sites.json": {
+      "bytes": 6327,
+      "sha256": "aa5ca1a4fd363e76a8f19fd11c8022d3599e45b79e94df2729ed9cf977eee1b5"
+    },
+    "tenure/snapshots.json": {
+      "bytes": 420,
+      "sha256": "a0aedf80730fa7e39b8e8be1923e250e7ec3f2b35fb09840cec83a9fde609883"
+    },
+    "tenure/status.json": {
+      "bytes": 725,
+      "sha256": "5549944ff3bf83ad57514c0408ae6a260683f192c2abebd9cb3c4e1141904eb7"
+    },
+    "tenure_assets.csv": {
+      "bytes": 3132,
+      "sha256": "589a6c8d1d0fc30db88cc1ee66dcd41db0a155feea928cb685dc2499d8e0da54"
+    },
+    "tenure_assets.parquet": {
+      "bytes": 7960,
+      "sha256": "5515f2e4517d982279647e8c5e5032ffa661466c8ffa2afbea67b134ea6e54c9"
+    },
+    "tenure_filings.csv": {
+      "bytes": 2141,
+      "sha256": "31e42a607834064939e49a0b01a1d7ecadd9b9151ce25d26052a206c908bf337"
+    },
+    "tenure_filings.parquet": {
+      "bytes": 8943,
+      "sha256": "b9ebe69458cbb58ead120f521d2510afcad0c33d4e4ee0e1dbe74d8bbcc8d848"
+    },
+    "tenure_organisations.csv": {
+      "bytes": 2429,
+      "sha256": "c71bee75ba5cdaaca483a523ab0bce590e51eeca0bddaa87c213331047c62b07"
+    },
+    "tenure_organisations.parquet": {
+      "bytes": 8953,
+      "sha256": "271cea2ec01ca2d40078dee985c9a2ce17031f53c898861e23d357144fd7de04"
+    },
+    "tenure_permits.csv": {
+      "bytes": 562,
+      "sha256": "b7f033b35eda50b00d7cb66b4784616441bba733bf3d27f63ef5af733705dcce"
+    },
+    "tenure_permits.parquet": {
+      "bytes": 8617,
+      "sha256": "3f3d7e32eb288bd30016da7ead47f3837ffc532fa9c66c0be73cadebcd56d36b"
+    },
+    "tenure_rights.csv": {
+      "bytes": 2112,
+      "sha256": "b102c80e575c8b850ebbe791a3dbb14868658047051bd4dfee326e1b7c17d3f5"
+    },
+    "tenure_rights.parquet": {
+      "bytes": 13233,
+      "sha256": "afc23a36301e4ea6f017c53b4cf7e215ab3402afa0f320631910bac0c567fc8b"
+    },
+    "tenure_site_links.csv": {
+      "bytes": 783,
+      "sha256": "9f28f8e4731170a2f2c906fb5996703afbf5726b72194a5399b74356f1a610c3"
+    },
+    "tenure_site_links.parquet": {
+      "bytes": 2063,
+      "sha256": "b6839e3beaf1e66224ad09e434fab395a1ed587e3675400ca7e1f2399bfa6ad2"
+    },
+    "tenure_site_summary.csv": {
+      "bytes": 2757,
+      "sha256": "4f48913eb23a1ecd004487c43463c8dbcaca391b2b3691a7d64d4cac9ee928d1"
+    },
+    "tenure_site_summary.parquet": {
+      "bytes": 8100,
+      "sha256": "ef0f447bfbbd01d4640fb14e4c1b418418bce3349ff69e125ea797832550bc64"
+    },
+    "tenure_status_current.csv": {
+      "bytes": 3203,
+      "sha256": "4532e23d47d648768bb00bb647ed6185c860be1e6ac333af0a8501824801b08e"
+    },
+    "tenure_status_current.parquet": {
+      "bytes": 7294,
+      "sha256": "9b3250cc27facbf145aaf7bc985f83ba9c9be3e454695040dfc0b9cf0f5f0e42"
+    },
+    "tenure_status_events.csv": {
+      "bytes": 4189,
+      "sha256": "b9db4da3980b902c54cc0e39749ff026807e2025de6cf3a27f5983e2d41dcbdb"
+    },
+    "tenure_status_events.parquet": {
+      "bytes": 9486,
+      "sha256": "cb07a7ae9906808e367dc755463ec74f42720fa865ff6ceaab5141ee52307c88"
+    },
+    "terrain_contours.csv": {
+      "bytes": 9246423,
+      "sha256": "04210e5a1c6d08cd7aff73f7f531132a75bed3be0e94debbc408154ccf1cffac"
+    },
+    "terrain_contours.parquet": {
+      "bytes": 3904094,
+      "sha256": "d0e50089635e9a541310bcb073ca6034655463934d6953ee8dd1b6f05a2c9764"
+    },
+    "terrain_rgb_tiles.json": {
+      "bytes": 282,
+      "sha256": "c5a6fe1dee8ede4431aa3355f69bc743d4c061dff6fa069e49a5ba2170d35c62"
+    },
+    "tiles/alluvial_gold.pmtiles": {
+      "bytes": 3839850,
+      "sha256": "b59b2c2533dc8d9383e41f018e1afd91dbfb09834e561019517bdd25369b98ec"
+    },
+    "tiles/contours.pmtiles": {
+      "bytes": 4944951,
+      "sha256": "d5fe2cd960e40cefaa9bfe32315af55ecaaf2bd120e0f5ee96d7029aa92eb58a"
+    },
+    "tiles/designations_gcr.pmtiles": {
+      "bytes": 428548,
+      "sha256": "75ca821f2bfbc64737f395ff479e1bf0325e39cf5756af7f04878eb9cd14a61e"
+    },
+    "tiles/designations_rigs.pmtiles": {
+      "bytes": 436334,
+      "sha256": "96ba0cf92aebf266b0fdc9042def4949ed5dde6cc0beb650c1ae0815ba1487b7"
+    },
+    "tiles/districts.pmtiles": {
+      "bytes": 106610,
+      "sha256": "316c635b758e8d197e612e3d86a85311f2cb7acd014e1eade53ac228aafd1ab9"
+    },
+    "tiles/geology_bedrock.pmtiles": {
+      "bytes": 1113604,
+      "sha256": "d079cc32f1f2ba9939cac0965913e0116ff1df3e36d860077bbae0552d8733c2"
+    },
+    "tiles/geology_faults.pmtiles": {
+      "bytes": 231623,
+      "sha256": "3a5304a521ed3308b63c6d19335c727da9fa2df1611a502beab7bd28a9fdb19e"
+    },
+    "tiles/geology_superficial.pmtiles": {
+      "bytes": 949697,
+      "sha256": "96fca998b0e12cc562b966df8eba7bedca1d4450036d9a4fd236e570ae86e927"
+    },
+    "tiles/heritage.pmtiles": {
+      "bytes": 3660809,
+      "sha256": "4180aa23cb90c83d153440257e30f8d7cecb2aebc93e2c921c2b682a441bd958"
+    },
+    "tiles/mine_structure.pmtiles": {
+      "bytes": 164451,
+      "sha256": "9952fa8fa697b4b4e12d94f40400055f15dccdbf5019a692fe137971bddc4269"
+    },
+    "tiles/sites.pmtiles": {
+      "bytes": 3824597,
+      "sha256": "79ebe92ced9e1fe5d57a847619f7631c2d6fa4d195a0c73adb9cee89cfc4ecee"
+    },
+    "tiles/wfd_rivers.pmtiles": {
+      "bytes": 3403860,
+      "sha256": "cb3f652f4cefb927f7a058507340c1316e469e6f97efa47e58fed650b9306969"
+    },
+    "wfd_river_catchments.csv": {
+      "bytes": 63692,
+      "sha256": "fa798360e417d2cad8406d4b266619c3bf43fd05faf3e16fd195074aa92cae4c"
+    },
+    "wfd_river_catchments.parquet": {
+      "bytes": 10611,
+      "sha256": "0efe9a4c0c36f0879f8ffee342a71f5822b258fd29961f34e6d81ae025bad540"
+    },
+    "wfd_rivers.parquet": {
+      "bytes": 40240115,
+      "sha256": "52d7f26a7d481136ec281eea2c28e863d0fe296173ece1bdfdabd7e19ff624c8"
+    }
+  },
+  "generated_at": "2026-12-01T10:11:32+00:00",
+  "guides": {
+    "guide_links": 386,
+    "guide_sections": 162,
+    "guides": 19
+  },
+  "site_count": 2778,
+  "source_records": 3901,
+  "source_snapshots": [
+    {
+      "bytes": 5509817,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T10:59:18+00:00",
+      "file": "bgs/bedrock.geojson.meta",
+      "sha256": "ff23d48ae47e749b9ebd9b819162db23f6e6e40f567c320cd686dd6011feb13d",
+      "source_id": "bgs",
+      "url": "https://services3.arcgis.com/7bJVHfju2RXdGZa4/arcgis/rest/services/BGS_625k_geology/FeatureServer/1/query?where=1%3D1&geometry=-5.5%2C51.3%2C-2.6%2C53.5&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson&resultRecordCount=2000"
+    },
+    {
+      "bytes": 350689,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T10:59:15+00:00",
+      "file": "bgs/faults.geojson.meta",
+      "sha256": "ac32881f6bbfebf6e0644ed1e4c743fb759f1b9401875e0c1289c7ce82c1912e",
+      "source_id": "bgs",
+      "url": "https://services3.arcgis.com/7bJVHfju2RXdGZa4/arcgis/rest/services/BGS_625k_geology/FeatureServer/0/query?where=1%3D1&geometry=-5.5%2C51.3%2C-2.6%2C53.5&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson&resultRecordCount=2000"
+    },
+    {
+      "bytes": 21025831,
+      "content_type": "application/zip",
+      "fetched_at": "2026-11-29T13:19:52+00:00",
+      "file": "bgs/soil_atlas_nsi_grids.zip.meta",
+      "sha256": "0f42674faf617a0afd759ecb4d61686c6a8b75b9a5838867bb5c560658aa91e0",
+      "source_id": "bgs",
+      "url": "https://www.bgs.ac.uk/download/data-for-each-of-the-elements-in-the-advanced-geochemical-atlas-of-england-and-wales/?wpdmdl=48544"
+    },
+    {
+      "bytes": 18686286,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T10:59:22+00:00",
+      "file": "bgs/superficial.geojson.meta",
+      "sha256": "c232e3930c504e9ff86db057256f2a7b2ca193e0b1ffb70534765fd418de430c",
+      "source_id": "bgs",
+      "url": "https://services3.arcgis.com/7bJVHfju2RXdGZa4/arcgis/rest/services/BGS_625k_geology/FeatureServer/2/query?where=1%3D1&geometry=-5.5%2C51.3%2C-2.6%2C53.5&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson&resultRecordCount=2000"
+    },
+    {
+      "bytes": 9323740,
+      "content_type": "application/json;charset=UTF-8",
+      "fetched_at": "2026-11-28T11:06:52+00:00",
+      "file": "datamapwales/gcr.geojson.meta",
+      "sha256": "8a1d1e213c5fa70a6e1f109c9500f0d3cab7d4699cca5ea774f760ea18ca0ea8",
+      "source_id": "datamapwales",
+      "url": "https://datamap.gov.wales/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typename=inspire-nrw:NRW_GCR_SITES&outputFormat=json"
+    },
+    {
+      "bytes": 669081,
+      "content_type": "application/json;charset=UTF-8",
+      "fetched_at": "2026-11-28T10:41:39+00:00",
+      "file": "datamapwales/metal_mines.geojson.meta",
+      "sha256": "a4734e91ca95d79f9443bc81fc955ad3db547f754b5b7d3d20c83d841db2a641",
+      "source_id": "datamapwales",
+      "url": "https://datamap.gov.wales/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typename=geonode:nrw_metal_mines&outputFormat=json"
+    },
+    {
+      "bytes": 525186,
+      "content_type": "application/json;charset=UTF-8",
+      "fetched_at": "2026-11-28T10:41:38+00:00",
+      "file": "datamapwales/minescan.geojson.meta",
+      "sha256": "943aefaebdd04e262dd8baa702263bf3b9d350cdab0910b91daabc609bc16593",
+      "source_id": "datamapwales",
+      "url": "https://datamap.gov.wales/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typename=geonode:nrw_minescan&outputFormat=json"
+    },
+    {
+      "bytes": 4319140,
+      "content_type": "application/json;charset=UTF-8",
+      "fetched_at": "2026-11-28T11:06:54+00:00",
+      "file": "datamapwales/rigs.geojson.meta",
+      "sha256": "7a379dea0c8567f86ff4e6328d03de645ffe5fd261133b6fdfa0c8326fcbcee9",
+      "source_id": "datamapwales",
+      "url": "https://datamap.gov.wales/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typename=inspire-nrw:NRW_RIG_SITES&outputFormat=json"
+    },
+    {
+      "bytes": 30626455,
+      "content_type": "application/json;charset=UTF-8",
+      "fetched_at": "2026-11-28T15:36:11+00:00",
+      "file": "datamapwales/wfd_catchments.geojson.meta",
+      "sha256": "8ba4a2f7006693f33f738aa848d64a02bf7cf046a2d039c70c7f72dc04ecae44",
+      "source_id": "datamapwales",
+      "url": "https://datamap.gov.wales/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typename=geonode:nrw_wfd_river_waterbody_catchments_c3_baseline_classification&outputFormat=json"
+    },
+    {
+      "bytes": 66992893,
+      "content_type": "application/json;charset=UTF-8",
+      "fetched_at": "2026-11-28T18:10:23+00:00",
+      "file": "datamapwales/wfd_rivers.geojson.meta",
+      "sha256": "8726964311b06cbd18641277c3a0d4112b4746f7cddefea8bade5c04efbf2524",
+      "source_id": "datamapwales",
+      "url": "https://datamap.gov.wales/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=geonode:nrw_wfd_c3_2024_interim_rivers&outputFormat=application/json&propertyName=geom,wbid,wb_name,wb_type,hm_desig,rbd,man_catch,op_catch,nrw_area"
+    },
+    {
+      "bytes": 799,
+      "content_type": "application/json",
+      "fetched_at": "2026-11-28T19:06:21+00:00",
+      "file": "mra/objects/319d27b2e2a34f9870699a82e2d80ab9fbe54a4673aab624dd319597a94f5c73",
+      "sha256": "319d27b2e2a34f9870699a82e2d80ab9fbe54a4673aab624dd319597a94f5c73",
+      "source_id": "mra",
+      "url": "https://ckan.publishing.service.gov.uk/api/3/action/package_show?id=coal-mining-licence-area"
+    },
+    {
+      "bytes": 3843449,
+      "content_type": "application/json;charset=UTF-8",
+      "fetched_at": "2026-11-28T11:34:43+00:00",
+      "file": "nmrw/page_000000.geojson.meta",
+      "sha256": "c820d882befab91623882c5642df402b8978321ff6cd9171f83273ef8f82c537",
+      "source_id": "nmrw",
+      "url": "https://datamap.gov.wales/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Arcahmw_nmrw_terrestrialsites_rcahmw_bng&outputFormat=json&count=5000&startIndex=0&sortBy=nprn&CQL_FILTER=site_type+LIKE+%27%25MINE%25%27+OR+site_type+LIKE+%27%25QUARRY%25%27+OR+site_type+LIKE+%27%25COAL%25%27+OR+site_type+LIKE+%27%25SLATE%25%27+OR+site_type+LIKE+%27%25LEVEL%25%27+OR+site_type+LIKE+%27%25ADIT%25%27+OR+site_type+LIKE+%27%25SHAFT%25%27+OR+site_type+LIKE+%27%25SPOIL%25%27+OR+site_type+LIKE+%27%25HEAP%25%27+OR+site_type+LIKE+%27%25INCLINE%25%27+OR+site_type+LIKE+%27%25LEAT%25%27+OR+site_type+LIKE+%27%25HUSH%25%27+OR+site_type+LIKE+%27%25TRAM%25%27+OR+site_type+LIKE+%27%25PIT%25%27+OR+site_type+LIKE+%27%25IRON%25%27+OR+site_type+LIKE+%27%25GOLD%25%27+OR+site_type+LIKE+%27%25LIMESTONE%25%27+OR+site_type+LIKE+%27%25CLAY%25%27+OR+site_type+LIKE+%27%25COLLIERY%25%27"
+    },
+    {
+      "bytes": 471118,
+      "content_type": "application/json;charset=UTF-8",
+      "fetched_at": "2026-11-28T11:34:45+00:00",
+      "file": "nmrw/page_010000.geojson.meta",
+      "sha256": "9cd61aed71efb7e49d8a21848947a55c050f25f9db04ad7b384ded8a5db2786c",
+      "source_id": "nmrw",
+      "url": "https://datamap.gov.wales/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Arcahmw_nmrw_terrestrialsites_rcahmw_bng&outputFormat=json&count=5000&startIndex=10000&sortBy=nprn&CQL_FILTER=site_type+LIKE+%27%25MINE%25%27+OR+site_type+LIKE+%27%25QUARRY%25%27+OR+site_type+LIKE+%27%25COAL%25%27+OR+site_type+LIKE+%27%25SLATE%25%27+OR+site_type+LIKE+%27%25LEVEL%25%27+OR+site_type+LIKE+%27%25ADIT%25%27+OR+site_type+LIKE+%27%25SHAFT%25%27+OR+site_type+LIKE+%27%25SPOIL%25%27+OR+site_type+LIKE+%27%25HEAP%25%27+OR+site_type+LIKE+%27%25INCLINE%25%27+OR+site_type+LIKE+%27%25LEAT%25%27+OR+site_type+LIKE+%27%25HUSH%25%27+OR+site_type+LIKE+%27%25TRAM%25%27+OR+site_type+LIKE+%27%25PIT%25%27+OR+site_type+LIKE+%27%25IRON%25%27+OR+site_type+LIKE+%27%25GOLD%25%27+OR+site_type+LIKE+%27%25LIMESTONE%25%27+OR+site_type+LIKE+%27%25CLAY%25%27+OR+site_type+LIKE+%27%25COLLIERY%25%27"
+    },
+    {
+      "bytes": 3776261,
+      "content_type": "application/json;charset=UTF-8",
+      "fetched_at": "2026-11-28T11:34:44+00:00",
+      "file": "nmrw/page_005000.geojson.meta",
+      "sha256": "c825f0fa2ba836612e9f31ba0ec0a978fa8e9cb306f4b4d29026a34f4b6c996b",
+      "source_id": "nmrw",
+      "url": "https://datamap.gov.wales/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3Arcahmw_nmrw_terrestrialsites_rcahmw_bng&outputFormat=json&count=5000&startIndex=5000&sortBy=nprn&CQL_FILTER=site_type+LIKE+%27%25MINE%25%27+OR+site_type+LIKE+%27%25QUARRY%25%27+OR+site_type+LIKE+%27%25COAL%25%27+OR+site_type+LIKE+%27%25SLATE%25%27+OR+site_type+LIKE+%27%25LEVEL%25%27+OR+site_type+LIKE+%27%25ADIT%25%27+OR+site_type+LIKE+%27%25SHAFT%25%27+OR+site_type+LIKE+%27%25SPOIL%25%27+OR+site_type+LIKE+%27%25HEAP%25%27+OR+site_type+LIKE+%27%25INCLINE%25%27+OR+site_type+LIKE+%27%25LEAT%25%27+OR+site_type+LIKE+%27%25HUSH%25%27+OR+site_type+LIKE+%27%25TRAM%25%27+OR+site_type+LIKE+%27%25PIT%25%27+OR+site_type+LIKE+%27%25IRON%25%27+OR+site_type+LIKE+%27%25GOLD%25%27+OR+site_type+LIKE+%27%25LIMESTONE%25%27+OR+site_type+LIKE+%27%25CLAY%25%27+OR+site_type+LIKE+%27%25COLLIERY%25%27"
+    },
+    {
+      "bytes": 1861054,
+      "content_type": "application/json",
+      "fetched_at": "2026-11-30T11:58:09+00:00",
+      "file": "ohm/railways.json.meta",
+      "sha256": "966632a68dc3fa95feb33ec0582e3e786feeea0b0ce2cb94ed7a33367ba108fe",
+      "source_id": "ohm",
+      "url": "https://overpass-api.openhistoricalmap.org/api/interpreter"
+    },
+    {
+      "bytes": 1095517,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:01:45+00:00",
+      "file": "ons/wales.geojson.meta",
+      "sha256": "4f084e056f9e3f55d093a95d553b0ba96184ce4d9a20e149cb5f2138af8d5276",
+      "source_id": "ons",
+      "url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Countries_December_2024_Boundaries_UK_BGC/FeatureServer/0/query?where=CTRY24NM%3D%27Wales%27&outFields=CTRY24CD%2CCTRY24NM&returnGeometry=true&outSR=4326&f=geojson"
+    },
+    {
+      "bytes": 9068229,
+      "content_type": "application/json",
+      "fetched_at": "2026-11-30T11:54:08+00:00",
+      "file": "osm/railways_current.json.meta",
+      "sha256": "00af34c85d92595cd4e8244787ae20eaaa69a4eb188f13094b625a9cd39c4b4a",
+      "source_id": "osm",
+      "url": "https://overpass-api.de/api/interpreter"
+    },
+    {
+      "bytes": 3818198,
+      "content_type": "application/json",
+      "fetched_at": "2026-11-30T00:19:28+00:00",
+      "file": "osm/railways_historic.json.meta",
+      "sha256": "70043d405bc614112c728fbd3ac5b45efe71960a8f15654d66338eca0781657d",
+      "source_id": "osm",
+      "url": "https://overpass-api.de/api/interpreter"
+    },
+    {
+      "bytes": 549282,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:14+00:00",
+      "file": "wikidata/entities/claims_012.json.meta",
+      "sha256": "717241290902338b691400225bbdfb925b48a3707a9556bde494d4cdfca28dbc",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q104429547%7CQ104429549%7CQ104429551%7CQ104429555%7CQ104429557%7CQ104429559%7CQ104429560%7CQ104429562%7CQ104429567%7CQ104429569%7CQ104429571%7CQ104429572%7CQ104429573%7CQ104429575%7CQ104429577%7CQ104429579%7CQ104429583%7CQ104429584%7CQ104429585%7CQ104429586%7CQ104429587%7CQ104429588%7CQ104429589%7CQ104429591%7CQ104429592%7CQ104429593%7CQ104429594%7CQ104429595%7CQ104429596%7CQ104429699%7CQ104429703%7CQ104429706%7CQ104429709%7CQ104429712%7CQ104429716%7CQ104429719%7CQ104429722%7CQ104429725%7CQ104429730%7CQ104429732%7CQ104429734%7CQ104429742%7CQ104429744%7CQ104429748%7CQ104429751%7CQ104429754%7CQ104429756%7CQ104429758%7CQ104429760%7CQ104429762&props=claims&format=json"
+    },
+    {
+      "bytes": 555590,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:08+00:00",
+      "file": "wikidata/entities/claims_007.json.meta",
+      "sha256": "dd6379aa1ce68e62875fafecfffc865802372668cc9df691929d29e6ec20a966",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q104427862%7CQ104427863%7CQ104427864%7CQ104427947%7CQ104427948%7CQ104427951%7CQ104427952%7CQ104427953%7CQ104427954%7CQ104427956%7CQ104427958%7CQ104427960%7CQ104427961%7CQ104427962%7CQ104427964%7CQ104427965%7CQ104427967%7CQ104427968%7CQ104427969%7CQ104427970%7CQ104427972%7CQ104427975%7CQ104427976%7CQ104427977%7CQ104427979%7CQ104427980%7CQ104427982%7CQ104427983%7CQ104427984%7CQ104427986%7CQ104427987%7CQ104427988%7CQ104427990%7CQ104427991%7CQ104427992%7CQ104427993%7CQ104427994%7CQ104427995%7CQ104427997%7CQ104427998%7CQ104428000%7CQ104428001%7CQ104428002%7CQ104428003%7CQ104428005%7CQ104428006%7CQ104428007%7CQ104428008%7CQ104428010%7CQ104428012&props=claims&format=json"
+    },
+    {
+      "bytes": 197872,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:04+00:00",
+      "file": "wikidata/entities/claims_003.json.meta",
+      "sha256": "7043c4a67d3f973a5438d7cd9c88e67f677dfe74224a0fd8773a6c69516f7969",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q102082176%7CQ102082178%7CQ102082218%7CQ102082222%7CQ102082225%7CQ102082227%7CQ102082230%7CQ102082234%7CQ102082237%7CQ102082241%7CQ102082243%7CQ102082247%7CQ102082253%7CQ102082256%7CQ102082259%7CQ102082262%7CQ102082265%7CQ102082268%7CQ102082274%7CQ102082279%7CQ102082282%7CQ102082284%7CQ102082287%7CQ102082290%7CQ102082293%7CQ102082296%7CQ102082300%7CQ102082306%7CQ102082308%7CQ102082313%7CQ102082316%7CQ102082319%7CQ102082322%7CQ102082328%7CQ102082331%7CQ102082332%7CQ102082335%7CQ102082338%7CQ102082341%7CQ102082343%7CQ102082347%7CQ102082351%7CQ102082355%7CQ102082357%7CQ102082364%7CQ102082367%7CQ102082369%7CQ102082372%7CQ102082374%7CQ102082377&props=claims&format=json"
+    },
+    {
+      "bytes": 362450,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:05+00:00",
+      "file": "wikidata/entities/claims_004.json.meta",
+      "sha256": "2b7955b61267dd672388248c4a3b8ec87c38525c1c25ed8a0043bd0730088a44",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q102082380%7CQ102082386%7CQ102082389%7CQ102082392%7CQ102082395%7CQ102082400%7CQ102082402%7CQ102082406%7CQ102082410%7CQ102082413%7CQ102082418%7CQ102082421%7CQ102082424%7CQ102082429%7CQ102082432%7CQ102082435%7CQ102082443%7CQ102082446%7CQ102082448%7CQ102082452%7CQ102082455%7CQ102082458%7CQ102082461%7CQ102082463%7CQ102082469%7CQ102082472%7CQ102082478%7CQ104427365%7CQ104427366%7CQ104427367%7CQ104427368%7CQ104427371%7CQ104427372%7CQ104427373%7CQ104427374%7CQ104427375%7CQ104427377%7CQ104427378%7CQ104427379%7CQ104427380%7CQ104427381%7CQ104427382%7CQ104427385%7CQ104427386%7CQ104427387%7CQ104427389%7CQ104427390%7CQ104427391%7CQ104427392%7CQ104427395&props=claims&format=json"
+    },
+    {
+      "bytes": 563923,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:06+00:00",
+      "file": "wikidata/entities/claims_005.json.meta",
+      "sha256": "9d95badd0437dbcc4a27e86c126364a36ae0badbd4f7590d667813d3d5f6f9fa",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q104427396%7CQ104427397%7CQ104427400%7CQ104427401%7CQ104427402%7CQ104427404%7CQ104427406%7CQ104427407%7CQ104427409%7CQ104427413%7CQ104427414%7CQ104427415%7CQ104427416%7CQ104427417%7CQ104427418%7CQ104427420%7CQ104427421%7CQ104427422%7CQ104427571%7CQ104427573%7CQ104427574%7CQ104427577%7CQ104427580%7CQ104427581%7CQ104427583%7CQ104427584%7CQ104427586%7CQ104427588%7CQ104427590%7CQ104427591%7CQ104427592%7CQ104427595%7CQ104427597%7CQ104427598%7CQ104427600%7CQ104427602%7CQ104427604%7CQ104427605%7CQ104427608%7CQ104427611%7CQ104427612%7CQ104427614%7CQ104427616%7CQ104427618%7CQ104427622%7CQ104427623%7CQ104427625%7CQ104427626%7CQ104427630%7CQ104427631&props=claims&format=json"
+    },
+    {
+      "bytes": 561744,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:07+00:00",
+      "file": "wikidata/entities/claims_006.json.meta",
+      "sha256": "7319357cc299dfb9f25b9702d6de80e3251987ae62842a3d3c1cf50a6a0ee960",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q104427633%7CQ104427635%7CQ104427637%7CQ104427639%7CQ104427640%7CQ104427642%7CQ104427646%7CQ104427648%7CQ104427651%7CQ104427653%7CQ104427655%7CQ104427658%7CQ104427660%7CQ104427662%7CQ104427663%7CQ104427819%7CQ104427820%7CQ104427821%7CQ104427822%7CQ104427823%7CQ104427824%7CQ104427825%7CQ104427826%7CQ104427828%7CQ104427829%7CQ104427830%7CQ104427831%7CQ104427833%7CQ104427834%7CQ104427835%7CQ104427836%7CQ104427837%7CQ104427839%7CQ104427841%7CQ104427842%7CQ104427844%7CQ104427845%7CQ104427849%7CQ104427850%7CQ104427851%7CQ104427852%7CQ104427853%7CQ104427854%7CQ104427855%7CQ104427856%7CQ104427857%7CQ104427858%7CQ104427859%7CQ104427860%7CQ104427861&props=claims&format=json"
+    },
+    {
+      "bytes": 196757,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:02+00:00",
+      "file": "wikidata/entities/claims_001.json.meta",
+      "sha256": "52bb314f866d2ebed7a7e006ffd5109aa4427d1ea4bb810cdc1c0d9b751ee9bd",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q102081776%7CQ102081778%7CQ102081780%7CQ102081784%7CQ102081787%7CQ102081789%7CQ102081793%7CQ102081796%7CQ102081799%7CQ102081802%7CQ102081805%7CQ102081808%7CQ102081815%7CQ102081818%7CQ102081822%7CQ102081824%7CQ102081827%7CQ102081829%7CQ102081832%7CQ102081835%7CQ102081839%7CQ102081842%7CQ102081846%7CQ102081850%7CQ102081852%7CQ102081856%7CQ102081858%7CQ102081861%7CQ102081865%7CQ102081867%7CQ102081870%7CQ102081880%7CQ102081883%7CQ102081886%7CQ102081889%7CQ102081894%7CQ102081897%7CQ102081902%7CQ102081905%7CQ102081907%7CQ102081910%7CQ102081913%7CQ102081916%7CQ102081919%7CQ102081922%7CQ102081925%7CQ102081928%7CQ102081932%7CQ102081936%7CQ102081939&props=claims&format=json"
+    },
+    {
+      "bytes": 559794,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:09+00:00",
+      "file": "wikidata/entities/claims_008.json.meta",
+      "sha256": "a9d99e943604381bc5fb264460a46da59b2e3fe8a703dda2888274d93e78e28f",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q104428082%7CQ104428083%7CQ104428084%7CQ104428085%7CQ104428086%7CQ104428088%7CQ104428090%7CQ104428094%7CQ104428095%7CQ104428096%7CQ104428097%7CQ104428098%7CQ104428100%7CQ104428101%7CQ104428103%7CQ104428105%7CQ104428107%7CQ104428108%7CQ104428110%7CQ104428119%7CQ104428121%7CQ104428123%7CQ104428124%7CQ104428127%7CQ104428129%7CQ104428131%7CQ104428132%7CQ104428134%7CQ104428136%7CQ104428138%7CQ104428140%7CQ104428142%7CQ104428145%7CQ104428147%7CQ104428149%7CQ104428150%7CQ104428152%7CQ104428154%7CQ104428155%7CQ104428157%7CQ104428158%7CQ104428160%7CQ104428162%7CQ104428338%7CQ104428342%7CQ104428343%7CQ104428345%7CQ104428347%7CQ104428349%7CQ104428351&props=claims&format=json"
+    },
+    {
+      "bytes": 546866,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:10+00:00",
+      "file": "wikidata/entities/claims_009.json.meta",
+      "sha256": "6850e5f5da5277186e23839d1fdcbbd5673321479b66b5d81b9c3a1fa8a8a045",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q104428352%7CQ104428356%7CQ104428358%7CQ104428360%7CQ104428361%7CQ104428362%7CQ104428364%7CQ104428365%7CQ104428367%7CQ104428369%7CQ104428373%7CQ104428376%7CQ104428378%7CQ104428379%7CQ104428381%7CQ104428384%7CQ104428385%7CQ104428395%7CQ104428397%7CQ104428398%7CQ104428400%7CQ104428402%7CQ104428403%7CQ104428404%7CQ104428407%7CQ104428409%7CQ104428412%7CQ104428414%7CQ104428416%7CQ104428417%7CQ104428420%7CQ104428421%7CQ104428423%7CQ104428425%7CQ104428426%7CQ104428428%7CQ104428430%7CQ104428432%7CQ104428667%7CQ104428668%7CQ104428670%7CQ104428672%7CQ104428673%7CQ104428675%7CQ104428677%7CQ104428678%7CQ104428681%7CQ104428685%7CQ104428688%7CQ104428689&props=claims&format=json"
+    },
+    {
+      "bytes": 552027,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:12+00:00",
+      "file": "wikidata/entities/claims_010.json.meta",
+      "sha256": "62bbfeb55f7a46491b83e357a57682e1d333496c97c74f5f4ae7af6f3e9da87e",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q104428691%7CQ104428693%7CQ104428706%7CQ104428708%7CQ104428711%7CQ104428971%7CQ104428972%7CQ104428975%7CQ104428976%7CQ104428978%7CQ104428979%7CQ104429134%7CQ104429137%7CQ104429139%7CQ104429141%7CQ104429143%7CQ104429146%7CQ104429148%7CQ104429151%7CQ104429152%7CQ104429155%7CQ104429157%7CQ104429159%7CQ104429162%7CQ104429164%7CQ104429165%7CQ104429167%7CQ104429168%7CQ104429171%7CQ104429172%7CQ104429174%7CQ104429177%7CQ104429179%7CQ104429180%7CQ104429199%7CQ104429203%7CQ104429205%7CQ104429208%7CQ104429210%7CQ104429212%7CQ104429214%7CQ104429216%7CQ104429217%7CQ104429348%7CQ104429350%7CQ104429353%7CQ104429354%7CQ104429355%7CQ104429366%7CQ104429367&props=claims&format=json"
+    },
+    {
+      "bytes": 555683,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:13+00:00",
+      "file": "wikidata/entities/claims_011.json.meta",
+      "sha256": "94d30bea52d6a644653e7c73b1e20b1ec6c6c8f92a1b6e76ae712735118aa2e1",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q104429368%7CQ104429370%7CQ104429371%7CQ104429372%7CQ104429374%7CQ104429375%7CQ104429376%7CQ104429377%7CQ104429378%7CQ104429380%7CQ104429381%7CQ104429382%7CQ104429383%7CQ104429385%7CQ104429389%7CQ104429390%7CQ104429391%7CQ104429392%7CQ104429393%7CQ104429394%7CQ104429396%7CQ104429401%7CQ104429403%7CQ104429404%7CQ104429405%7CQ104429406%7CQ104429407%7CQ104429410%7CQ104429411%7CQ104429412%7CQ104429413%7CQ104429506%7CQ104429507%7CQ104429509%7CQ104429511%7CQ104429513%7CQ104429515%7CQ104429516%7CQ104429519%7CQ104429522%7CQ104429526%7CQ104429528%7CQ104429529%7CQ104429531%7CQ104429532%7CQ104429534%7CQ104429538%7CQ104429540%7CQ104429542%7CQ104429545&props=claims&format=json"
+    },
+    {
+      "bytes": 218490,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:01+00:00",
+      "file": "wikidata/entities/claims_000.json.meta",
+      "sha256": "cb8ed45cbb408a5cfee1a6be86253ba74554c1972ba8b732b696f5bd9335fb21",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q102081598%7CQ102081600%7CQ102081605%7CQ102081607%7CQ102081611%7CQ102081614%7CQ102081617%7CQ102081619%7CQ102081622%7CQ102081625%7CQ102081627%7CQ102081630%7CQ102081633%7CQ102081636%7CQ102081638%7CQ102081645%7CQ102081649%7CQ102081652%7CQ102081656%7CQ102081659%7CQ102081661%7CQ102081667%7CQ102081670%7CQ102081673%7CQ102081676%7CQ102081683%7CQ102081687%7CQ102081689%7CQ102081696%7CQ102081699%7CQ102081703%7CQ102081710%7CQ102081714%7CQ102081717%7CQ102081720%7CQ102081723%7CQ102081730%7CQ102081733%7CQ102081735%7CQ102081738%7CQ102081741%7CQ102081744%7CQ102081745%7CQ102081751%7CQ102081754%7CQ102081761%7CQ102081765%7CQ102081767%7CQ102081770%7CQ102081773&props=claims&format=json"
+    },
+    {
+      "bytes": 340095,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:15+00:00",
+      "file": "wikidata/entities/claims_013.json.meta",
+      "sha256": "b0fe363af74410ca9272e1416385b0f86f9a4e9ef604f53cd826ad0069d87084",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q104429764%7CQ104429767%7CQ104429769%7CQ104429773%7CQ104429774%7CQ104429777%7CQ104429778%7CQ104429779%7CQ104429780%7CQ104429783%7CQ104429784%7CQ104429789%7CQ104429793%7CQ104429794%7CQ104431237%7CQ104431367%7CQ109347886%7CQ109352505%7CQ112860984%7CQ118902374%7CQ118903334%7CQ120670626%7CQ120732856%7CQ121026573%7CQ121027673%7CQ122217182%7CQ122217183%7CQ122217184%7CQ122217563%7CQ122219216%7CQ122219678%7CQ122219877%7CQ122219949%7CQ122219960%7CQ122219966%7CQ122220203%7CQ122220422%7CQ122220423%7CQ122220428%7CQ122220596%7CQ122220986%7CQ122220991%7CQ122221025%7CQ122221030%7CQ122221044%7CQ122221092%7CQ122221096%7CQ122221101%7CQ122221104%7CQ122221107&props=claims&format=json"
+    },
+    {
+      "bytes": 220435,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:16+00:00",
+      "file": "wikidata/entities/claims_014.json.meta",
+      "sha256": "16ffa4f8304f8927b1344c2c41eff10abf2a899f0d01505abfd6149559fb5295",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q122221108%7CQ122221123%7CQ122221127%7CQ122221133%7CQ122221142%7CQ122221375%7CQ122221405%7CQ122221556%7CQ122221753%7CQ122221761%7CQ122221794%7CQ1226688%7CQ123519116%7CQ123519395%7CQ123519683%7CQ1235312%7CQ124664357%7CQ124664358%7CQ124664372%7CQ125487688%7CQ125487716%7CQ125489140%7CQ125489141%7CQ125489142%7CQ125489143%7CQ125489144%7CQ125489147%7CQ125489148%7CQ125489149%7CQ125489150%7CQ125489151%7CQ125489152%7CQ125489153%7CQ125489154%7CQ125489155%7CQ125489156%7CQ125489157%7CQ125489158%7CQ125489159%7CQ125489160%7CQ125489161%7CQ125489162%7CQ125489163%7CQ125489164%7CQ125489165%7CQ125489166%7CQ125489167%7CQ125489168%7CQ125489169%7CQ125489170&props=claims&format=json"
+    },
+    {
+      "bytes": 191635,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:17+00:00",
+      "file": "wikidata/entities/claims_015.json.meta",
+      "sha256": "d404c614239b9f5428f674ae6b772ce420ce8ca5bebe4cd908a2a48451fd151d",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q125489173%7CQ125489174%7CQ125489175%7CQ125489177%7CQ125489179%7CQ125489181%7CQ125489183%7CQ125489188%7CQ125489189%7CQ125489191%7CQ125489192%7CQ125489194%7CQ125489195%7CQ125489196%7CQ125489197%7CQ125489198%7CQ125489199%7CQ125489200%7CQ125489201%7CQ125489203%7CQ125489204%7CQ125489206%7CQ125489207%7CQ125489209%7CQ125489210%7CQ125489211%7CQ125489213%7CQ125489214%7CQ125489215%7CQ125489216%7CQ125489217%7CQ125489218%7CQ125489219%7CQ125489220%7CQ125489221%7CQ125489225%7CQ125489227%7CQ125489228%7CQ125489229%7CQ125489230%7CQ125489232%7CQ125489233%7CQ125489234%7CQ125489235%7CQ125489236%7CQ125489237%7CQ125489238%7CQ125489239%7CQ125489240%7CQ125489241&props=claims&format=json"
+    },
+    {
+      "bytes": 208051,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:17+00:00",
+      "file": "wikidata/entities/claims_016.json.meta",
+      "sha256": "59bf175247eaeee71457e1ba7d660d467c6bd2528b6d4d40118ab56dcae359da",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q125489243%7CQ125489244%7CQ125489245%7CQ125489246%7CQ125489247%7CQ125489248%7CQ125489249%7CQ125489250%7CQ125489251%7CQ125489252%7CQ13127087%7CQ13127088%7CQ13127089%7CQ13127090%7CQ13127091%7CQ13127094%7CQ13127095%7CQ13127096%7CQ13127098%7CQ131782606%7CQ131831159%7CQ131831337%7CQ131831350%7CQ131831386%7CQ131831407%7CQ131840386%7CQ131840839%7CQ131841102%7CQ131841218%7CQ131844632%7CQ131844821%7CQ131845016%7CQ131845080%7CQ131845148%7CQ131850496%7CQ131920274%7CQ131920277%7CQ132133110%7CQ132145386%7CQ132165691%7CQ132188220%7CQ132188234%7CQ132188247%7CQ132188256%7CQ132188284%7CQ132188300%7CQ132188312%7CQ132188323%7CQ132188333%7CQ132188348&props=claims&format=json"
+    },
+    {
+      "bytes": 239674,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:19+00:00",
+      "file": "wikidata/entities/claims_017.json.meta",
+      "sha256": "75de771bd1853db8c646f9efec187af6d7d799f8f4ff79e72976b0f8daa53540",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q132188499%7CQ132195814%7CQ132529289%7CQ132573906%7CQ132574678%7CQ132580901%7CQ132638471%7CQ133815556%7CQ133821458%7CQ133838887%7CQ133843943%7CQ133844722%7CQ136418699%7CQ13645848%7CQ138721831%7CQ138721869%7CQ138721897%7CQ138721935%7CQ138721969%7CQ138722032%7CQ138722072%7CQ138722442%7CQ138722461%7CQ138722487%7CQ138722587%7CQ138723456%7CQ138723856%7CQ138724630%7CQ138725140%7CQ140046831%7CQ140047263%7CQ140068591%7CQ140068592%7CQ140068593%7CQ1406923%7CQ141534656%7CQ141534672%7CQ141534740%7CQ141534745%7CQ15056739%7CQ15211482%7CQ15241233%7CQ15272445%7CQ16258368%7CQ16934179%7CQ16934288%7CQ17019890%7CQ17020598%7CQ1712484%7CQ17299883&props=claims&format=json"
+    },
+    {
+      "bytes": 341461,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:20+00:00",
+      "file": "wikidata/entities/claims_018.json.meta",
+      "sha256": "25613eab4060197fbd5e91fcc1b28e8d52decf239512ad59d09afbd2f2476647",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q20576743%7CQ20582681%7CQ20585582%7CQ20586963%7CQ20588825%7CQ20588846%7CQ20589067%7CQ20590452%7CQ20592425%7CQ20593181%7CQ20593790%7CQ20593946%7CQ20594465%7CQ20597411%7CQ20600297%7CQ28447995%7CQ28454141%7CQ28455442%7CQ28730345%7CQ28975214%7CQ29379067%7CQ4666817%7CQ4666840%7CQ4667127%7CQ4667136%7CQ4712505%7CQ4894926%7CQ4916139%7CQ4923794%7CQ4955634%7CQ4980854%7CQ4981038%7CQ5003697%7CQ5025285%7CQ5046061%7CQ5057254%7CQ5134889%7CQ5187458%7CQ5197263%7CQ5197271%7CQ5199945%7CQ5250242%7CQ5524329%7CQ5593466%7CQ5600201%7CQ5607560%7CQ56174270%7CQ56174561%7CQ56175591%7CQ56175673&props=claims&format=json"
+    },
+    {
+      "bytes": 343816,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:21+00:00",
+      "file": "wikidata/entities/claims_019.json.meta",
+      "sha256": "9ffe6f7392983e0984e91a5995b27f8bacf84dd470a7e86d09cde7133a258960",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q56176743%7CQ56176792%7CQ56177357%7CQ56177539%7CQ56180333%7CQ56180890%7CQ56181306%7CQ56182397%7CQ56182587%7CQ56184562%7CQ56184982%7CQ56185211%7CQ56187254%7CQ6421293%7CQ6661120%7CQ6661968%7CQ6661976%7CQ6864246%7CQ6890089%7CQ7073798%7CQ7073825%7CQ7162074%7CQ7162164%7CQ7162268%7CQ7165299%7CQ7234572%7CQ7295572%7CQ7532642%7CQ7674938%7CQ79333130%7CQ79334141%7CQ79488855%7CQ8024586%7CQ847467%7CQ85739420%7CQ85750215%7CQ85752366%7CQ85754873%7CQ85756195%7CQ85757314%7CQ85781862%7CQ85792074%7CQ85792738%7CQ85794523%7CQ85797041%7CQ85811308%7CQ85845754%7CQ85941086%7CQ86756243%7CQ88305062&props=claims&format=json"
+    },
+    {
+      "bytes": 376936,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:22+00:00",
+      "file": "wikidata/entities/claims_020.json.meta",
+      "sha256": "742cb95a63499f50074bc5814c96bf584ee66b1ff76e96cfa20b2c0ebc356e0f",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q88369222%7CQ88372125%7CQ88374564%7CQ88380182%7CQ88380240%7CQ88382255%7CQ88383302%7CQ88384066%7CQ88388520%7CQ88454949%7CQ88458138%7CQ88458745%7CQ88460233%7CQ88463652%7CQ88485686%7CQ88488283%7CQ88537434%7CQ88539310%7CQ88543020%7CQ88554280%7CQ88556902%7CQ88558462%7CQ88562498%7CQ88563853%7CQ88581567%7CQ88585526%7CQ88771673%7CQ88772914%7CQ88777903%7CQ88778232%7CQ88795481%7CQ88869405%7CQ89022323%7CQ89181194%7CQ89290889%7CQ89291525%7CQ89337153%7CQ89403253%7CQ89406170%7CQ89469754%7CQ89504001%7CQ89510304%7CQ89565563%7CQ89912103%7CQ91194557%7CQ91228370%7CQ91314799%7CQ91414036%7CQ92309171%7CQ92548851&props=claims&format=json"
+    },
+    {
+      "bytes": 36124,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:22+00:00",
+      "file": "wikidata/entities/claims_021.json.meta",
+      "sha256": "b2b01b084ba5fbf56900a1af895722eebffb53909241422f6295977b94b9f2a7",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q96390637%7CQ96461644%7CQ96463634%7CQ96463783%7CQ96743876&props=claims&format=json"
+    },
+    {
+      "bytes": 1545,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:23+00:00",
+      "file": "wikidata/entities/labels_000.json.meta",
+      "sha256": "237691f37e58aa9ab80d2503955db006f9e63aba4fb45ddb00b84d48c9d2ccd1",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q12168819%7CQ1235463%7CQ12528662%7CQ13085%7CQ191552%7CQ207079%7CQ22731%7CQ23757%7CQ24489%7CQ2509719%7CQ3115353%7CQ41177%7CQ4410773%7CQ4417415%7CQ63219186%7CQ7228385&props=labels&languages=en&format=json"
+    },
+    {
+      "bytes": 88765,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T13:46:38+00:00",
+      "file": "wikidata/history/commons_1bea5177d4de.json.meta",
+      "sha256": "0af2f05665042cefa8631f97a0b811bcb5d26ec3da76f20a36892167311a1e15",
+      "source_id": "wikidata",
+      "url": "https://commons.wikimedia.org/w/api.php?action=query&titles=File%3AA%20lime%20kiln%2C%20near%20Neath%2C%20south%20Wales.jpeg%7CFile%3AAberfan%20spoil%20heaps%20post%20disaster.tif%7CFile%3AAberystwyth%20Castle%20%284806621%29.jpg%7CFile%3AAberystwyth%20Castle%20in%20backlight.jpg%7CFile%3AArfordir%20Aberystwyth%2C%20Ceredigion%20-%20Aberystwyth%20SAC%20Special%20Areas%20of%20Conservation%2C%20West%20Wales%20Marine%2043.jpg%7CFile%3ABlaenafon%20Ironworks-24May2008.jpg%7CFile%3ADolaucothi%20Gold%20Mine%20-%20geograph.org.uk%20-%2041481.jpg%7CFile%3ADolaucothi%20gold%20mine%20-%20geograph.org.uk%20-%20390668.jpg%7CFile%3AFfestiniog%20Railway%20%281519936%29.jpg%7CFile%3AGeologic%20map%20of%20Wales%20EN.svg%7CFile%3ALlechwedd%20Slate%20Caverns%20-%20geograph.org.uk%20-%2043962.jpg%7CFile%3AMatthew%20Boulton%20-%20Carl%20Frederik%20von%20Breda.jpg%7CFile%3AMinera%20Lead%20Mines%20-%20geograph.org.uk%20-%20310965.jpg%7CFile%3AMorfa%20Copper%20Works%20-%20geograph-2733099-by-vectorkraft.jpg%7CFile%3AMwyngloddiau%20Copr%20y%20Gogarth%20-%20Great%20Orme%20Copper%20Mines%3B%20Mehefin%20-%20June%202023%2001.jpg%7CFile%3AParys%20Mine%20Company%20penny%20token%201787.jpg%7CFile%3AParys%20mountain.jpg%7CFile%3APenrhyn%20Slate%20Quarry%20%281534199%29.jpg%7CFile%3APrint%20%28BM%201943%2C0410.220%29.jpg%7CFile%3ASoho%20Manufactory%20ca%201800.jpg%7CFile%3AThomas%20Bushell%201628.png%7CFile%3AThomas%20Williams%20of%20Llanidan.jpeg%7CFile%3ATower%20Colliery%20-%20geograph.org.uk%20-%201707943.jpg%7CFile%3ATower%20Colliery%20-%20geograph.org.uk%20-%20363032.jpg&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=800&format=json"
+    },
+    {
+      "bytes": 29083,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T13:33:42+00:00",
+      "file": "wikidata/history/commons_f5938ab7e66b.json.meta",
+      "sha256": "13bc5bb6d8705d025244563dcef36ec0ecdad8d406b7d8d84614a0e95264385c",
+      "source_id": "wikidata",
+      "url": "https://commons.wikimedia.org/w/api.php?action=query&titles=File%3AAberfan%20spoil%20heaps%20post%20disaster.tif%7CFile%3AArfordir%20Aberystwyth%2C%20Ceredigion%20-%20Aberystwyth%20SAC%20Special%20Areas%20of%20Conservation%2C%20West%20Wales%20Marine%2043.jpg%7CFile%3AMatthew%20Boulton%20-%20Carl%20Frederik%20von%20Breda.jpg%7CFile%3AParys%20Mine%20Company%20penny%20token%201787.jpg%7CFile%3AParys%20mountain.jpg%7CFile%3APrint%20%28BM%201943%2C0410.220%29.jpg%7CFile%3ASoho%20Manufactory%20ca%201800.jpg%7CFile%3AThomas%20Bushell%201628.png%7CFile%3AThomas%20Williams%20of%20Llanidan.jpeg&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=800&format=json"
+    },
+    {
+      "bytes": 234331,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T13:33:41+00:00",
+      "file": "wikidata/history/entities_daa577507663.json.meta",
+      "sha256": "1a22463db9d5f3671bb0c18466ebb200a150a905d12cefb211673f7fb0dc7bb6",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q319745%7CQ384291%7CQ469269%7CQ5159193%7CQ6131619%7CQ7141415%7CQ7554764%7CQ7788086%7CQ7795206&props=labels|aliases|descriptions|claims|sitelinks&languages=en&format=json"
+    },
+    {
+      "bytes": 94891,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-30T15:56:14+00:00",
+      "file": "wikidata/history_commons_1bba1459afb6.json.meta",
+      "sha256": "c4ee65d7d032522640a581a8bdebe3ebc6c5e5c5e7b6de6578882cd44b0244cc",
+      "source_id": "wikidata",
+      "url": "https://commons.wikimedia.org/w/api.php?action=query&titles=File%3AA%20lime%20kiln%2C%20near%20Neath%2C%20south%20Wales.jpeg%7CFile%3AAberfan%20spoil%20heaps%20post%20disaster.tif%7CFile%3AAberystwyth%20Castle%20%284806621%29.jpg%7CFile%3AAberystwyth%20Castle%20in%20backlight.jpg%7CFile%3AArfordir%20Aberystwyth%2C%20Ceredigion%20-%20Aberystwyth%20SAC%20Special%20Areas%20of%20Conservation%2C%20West%20Wales%20Marine%2043.jpg%7CFile%3ABlaenafon%20Ironworks-24May2008.jpg%7CFile%3ADolaucothi%20Gold%20Mine%20-%20geograph.org.uk%20-%2041481.jpg%7CFile%3ADolaucothi%20gold%20mine%20-%20geograph.org.uk%20-%20390668.jpg%7CFile%3AFfestiniog%20Railway%20train%20on%20the%20Cob%20-%20geograph.org.uk%20-%203448777.jpg%7CFile%3AGeologic%20map%20of%20Wales%20EN.svg%7CFile%3ALlechwedd%20Slate%20Caverns%20413.jpg%7CFile%3AMatthew%20Boulton%20-%20Carl%20Frederik%20von%20Breda.jpg%7CFile%3AMinera%20Lead%20Mines%20-%20geograph.org.uk%20-%20310965.jpg%7CFile%3AMorfa%20Copper%20Works%20-%20geograph-2733099-by-vectorkraft.jpg%7CFile%3AMwyngloddiau%20Copr%20y%20Gogarth%20-%20Great%20Orme%20Copper%20Mines%3B%20Mehefin%20-%20June%202023%2001.jpg%7CFile%3AParys%20Penny.jpg%7CFile%3AParys%20mountain.jpg%7CFile%3APenrhyn%20Quarry%20-%20geograph.org.uk%20-%201495778.jpg%7CFile%3APrint%20%28BM%201943%2C0410.220%29.jpg%7CFile%3ASoho%20Manufactory%20ca%201800.jpg%7CFile%3AThomas%20Bushell%201628.png%7CFile%3AThomas%20Williams%20of%20Llanidan.jpeg%7CFile%3ATower%20Colliery%20-%20geograph.org.uk%20-%201707943.jpg%7CFile%3ATower%20Colliery%20-%20geograph.org.uk%20-%20363032.jpg&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=800&format=json"
+    },
+    {
+      "bytes": 88765,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T13:53:55+00:00",
+      "file": "wikidata/history_commons_1bea5177d4de.json.meta",
+      "sha256": "0af2f05665042cefa8631f97a0b811bcb5d26ec3da76f20a36892167311a1e15",
+      "source_id": "wikidata",
+      "url": "https://commons.wikimedia.org/w/api.php?action=query&titles=File%3AA%20lime%20kiln%2C%20near%20Neath%2C%20south%20Wales.jpeg%7CFile%3AAberfan%20spoil%20heaps%20post%20disaster.tif%7CFile%3AAberystwyth%20Castle%20%284806621%29.jpg%7CFile%3AAberystwyth%20Castle%20in%20backlight.jpg%7CFile%3AArfordir%20Aberystwyth%2C%20Ceredigion%20-%20Aberystwyth%20SAC%20Special%20Areas%20of%20Conservation%2C%20West%20Wales%20Marine%2043.jpg%7CFile%3ABlaenafon%20Ironworks-24May2008.jpg%7CFile%3ADolaucothi%20Gold%20Mine%20-%20geograph.org.uk%20-%2041481.jpg%7CFile%3ADolaucothi%20gold%20mine%20-%20geograph.org.uk%20-%20390668.jpg%7CFile%3AFfestiniog%20Railway%20%281519936%29.jpg%7CFile%3AGeologic%20map%20of%20Wales%20EN.svg%7CFile%3ALlechwedd%20Slate%20Caverns%20-%20geograph.org.uk%20-%2043962.jpg%7CFile%3AMatthew%20Boulton%20-%20Carl%20Frederik%20von%20Breda.jpg%7CFile%3AMinera%20Lead%20Mines%20-%20geograph.org.uk%20-%20310965.jpg%7CFile%3AMorfa%20Copper%20Works%20-%20geograph-2733099-by-vectorkraft.jpg%7CFile%3AMwyngloddiau%20Copr%20y%20Gogarth%20-%20Great%20Orme%20Copper%20Mines%3B%20Mehefin%20-%20June%202023%2001.jpg%7CFile%3AParys%20Mine%20Company%20penny%20token%201787.jpg%7CFile%3AParys%20mountain.jpg%7CFile%3APenrhyn%20Slate%20Quarry%20%281534199%29.jpg%7CFile%3APrint%20%28BM%201943%2C0410.220%29.jpg%7CFile%3ASoho%20Manufactory%20ca%201800.jpg%7CFile%3AThomas%20Bushell%201628.png%7CFile%3AThomas%20Williams%20of%20Llanidan.jpeg%7CFile%3ATower%20Colliery%20-%20geograph.org.uk%20-%201707943.jpg%7CFile%3ATower%20Colliery%20-%20geograph.org.uk%20-%20363032.jpg&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=800&format=json"
+    },
+    {
+      "bytes": 234331,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T13:53:55+00:00",
+      "file": "wikidata/history_entities_daa577507663.json.meta",
+      "sha256": "1a22463db9d5f3671bb0c18466ebb200a150a905d12cefb211673f7fb0dc7bb6",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q319745%7CQ384291%7CQ469269%7CQ5159193%7CQ6131619%7CQ7141415%7CQ7554764%7CQ7788086%7CQ7795206&props=labels|aliases|descriptions|claims|sitelinks&languages=en&format=json"
+    },
+    {
+      "bytes": 590454,
+      "content_type": "application/sparql-results+json;charset=utf-8",
+      "fetched_at": "2026-11-28T10:42:01+00:00",
+      "file": "wikidata/welsh_mines_quarries.json.meta",
+      "sha256": "199c65108e55ba6a763e4451a37beec710b5aeefc0658c3ff7d4c6a7706bd110",
+      "source_id": "wikidata",
+      "url": "https://query.wikidata.org/sparql"
+    },
+    {
+      "bytes": 208346,
+      "content_type": "application/json; charset=utf-8",
+      "fetched_at": "2026-11-28T11:33:03+00:00",
+      "file": "wikidata/entities/claims_002.json.meta",
+      "sha256": "7121c562b0e634e7c0657ccbc0ca991580214f40e3227420586626e0bd5ac484",
+      "source_id": "wikidata",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q102081942%7CQ102081945%7CQ102081949%7CQ102081950%7CQ102081953%7CQ102081956%7CQ102081960%7CQ102081963%7CQ102081968%7CQ102081972%7CQ102081976%7CQ102081978%7CQ102081981%7CQ102081984%7CQ102081999%7CQ102082004%7CQ102082013%7CQ102082017%7CQ102082022%7CQ102082026%7CQ102082030%7CQ102082034%7CQ102082038%7CQ102082042%7CQ102082043%7CQ102082046%7CQ102082049%7CQ102082052%7CQ102082056%7CQ102082058%7CQ102082061%7CQ102082069%7CQ102082073%7CQ102082078%7CQ102082081%7CQ102082087%7CQ102082090%7CQ102082097%7CQ102082101%7CQ102082105%7CQ102082111%7CQ102082116%7CQ102082123%7CQ102082126%7CQ102082130%7CQ102082133%7CQ102082136%7CQ102082155%7CQ102082166%7CQ102082173&props=claims&format=json"
+    }
+  ],
+  "tenure": {
+    "tenure_assets": 13,
+    "tenure_organisations": 9,
+    "tenure_rights": 3,
+    "tenure_sites": 11
+  },
+  "terrain_tiles": {
+    "hillshade_tiles": {
+      "bytes": 13933229,
+      "count": 313
+    },
+    "hypsometric_tiles": {
+      "bytes": 13396343,
+      "count": 313
+    },
+    "terrain_rgb_tiles": {
+      "bytes": 12373784,
+      "count": 313
+    }
+  }
+}

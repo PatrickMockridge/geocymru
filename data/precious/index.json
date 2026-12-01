@@ -1,0 +1,272 @@
+{
+  "caveats": [
+    "Screening tracts are favourability judgements, not resources.",
+    "Capture is descriptive; area-capped tracts are marked uncalibrated.",
+    "Production is modelled historical output, not remaining resources.",
+    "Parent records are not summed with child units.",
+    "Au and Ag are separate ledgers."
+  ],
+  "counts": {
+    "anchors": 23,
+    "estimates": 19,
+    "grid_cells": 20789,
+    "regions": 8,
+    "site_links": 1145,
+    "tracts": 80,
+    "units": 13
+  },
+  "generated_at": "2026-12-01T10:11:24+00:00",
+  "method": "geology-only screening tracts; reconciled unit production records",
+  "regions": [
+    {
+      "citation_ids": "cite-gcr-v36-wales;cite-bgs-or1014",
+      "name": "Central Wales Orefield",
+      "region_id": "central-wales"
+    },
+    {
+      "citation_ids": "cite-gcr-dolgellau;cite-bgs-harlech-mrp29",
+      "name": "Harlech Dome",
+      "region_id": "harlech-dome"
+    },
+    {
+      "citation_ids": "cite-gcr-halkyn",
+      "name": "North-East Wales Orefield",
+      "region_id": "north-east-wales"
+    },
+    {
+      "citation_ids": "cite-gcr-parys",
+      "name": "Anglesey",
+      "region_id": "anglesey"
+    },
+    {
+      "citation_ids": "cite-gcr-v36-wales",
+      "name": "Snowdonia",
+      "region_id": "snowdonia"
+    },
+    {
+      "citation_ids": "cite-gcr-v36-wales",
+      "name": "Berwyn and Tanat",
+      "region_id": "berwyn"
+    },
+    {
+      "citation_ids": "cite-gcr-v36-wales",
+      "name": "North Wales coast",
+      "region_id": "north-wales-coast"
+    },
+    {
+      "citation_ids": "cite-gcr-v36-wales",
+      "name": "West Wales",
+      "region_id": "west-wales"
+    }
+  ],
+  "units": [
+    {
+      "area_km2": 213.812,
+      "boundary_basis": "wfd_op_catch",
+      "boundary_source": "wfd_op_catch",
+      "commodity": "AG",
+      "deposit_model": "polymetallic_vein_ag_au",
+      "id": "unit:rheidol-valley",
+      "name": "Rheidol Valley",
+      "p10_oz": 371642.37,
+      "p50_oz": 390564.54,
+      "p90_oz": 442839.79,
+      "parent_region": "central-wales",
+      "prior_only": false,
+      "recorded_oz": 361347.0,
+      "region_name": "Central Wales Orefield"
+    },
+    {
+      "area_km2": 14.618,
+      "boundary_basis": "wfd_wb_name",
+      "boundary_source": "wfd_wb_name",
+      "commodity": "AG",
+      "deposit_model": "polymetallic_vein_ag_au",
+      "id": "unit:goginan-melindwr",
+      "name": "Goginan and Melindwr",
+      "p10_oz": 251881.72,
+      "p50_oz": 264706.27,
+      "p90_oz": 300135.98,
+      "parent_region": "central-wales",
+      "prior_only": false,
+      "recorded_oz": 244904.0,
+      "region_name": "Central Wales Orefield"
+    },
+    {
+      "area_km2": 180.851,
+      "boundary_basis": "wfd_op_catch",
+      "boundary_source": "wfd_op_catch",
+      "commodity": "AG",
+      "deposit_model": "polymetallic_vein_ag_au",
+      "id": "unit:ystwyth-valley",
+      "name": "Ystwyth Valley",
+      "p10_oz": 465710.28,
+      "p50_oz": 489421.91,
+      "p90_oz": 554928.76,
+      "parent_region": "central-wales",
+      "prior_only": false,
+      "recorded_oz": 452809.0,
+      "region_name": "Central Wales Orefield"
+    },
+    {
+      "area_km2": 31.155,
+      "boundary_basis": "site_envelope",
+      "boundary_source": "site_envelope",
+      "commodity": "AG",
+      "deposit_model": "polymetallic_vein_ag_au",
+      "id": "unit:dylife",
+      "name": "Dylife and Dyfngwm",
+      "p10_oz": 166982.82,
+      "p50_oz": 175484.75,
+      "p90_oz": 198972.57,
+      "parent_region": "central-wales",
+      "prior_only": false,
+      "recorded_oz": 162357.0,
+      "region_name": "Central Wales Orefield"
+    },
+    {
+      "area_km2": 268.449,
+      "boundary_basis": "site_envelope",
+      "boundary_source": "site_envelope",
+      "commodity": "AG",
+      "deposit_model": "polymetallic_vein_ag_au",
+      "id": "unit:van-llanidloes",
+      "name": "Van and Llanidloes",
+      "p10_oz": 777685.74,
+      "p50_oz": 817281.59,
+      "p90_oz": 926670.94,
+      "parent_region": "central-wales",
+      "prior_only": false,
+      "recorded_oz": 756142.0,
+      "region_name": "Central Wales Orefield"
+    },
+    {
+      "area_km2": 219.502,
+      "boundary_basis": "site_envelope",
+      "boundary_source": "site_envelope",
+      "commodity": "AG",
+      "deposit_model": "polymetallic_vein_ag_au",
+      "id": "unit:nantymwyn",
+      "name": "Nantymwyn",
+      "p10_oz": 0.0,
+      "p50_oz": 0.0,
+      "p90_oz": 0.0,
+      "parent_region": "central-wales",
+      "prior_only": true,
+      "recorded_oz": 0.0,
+      "region_name": "Central Wales Orefield"
+    },
+    {
+      "area_km2": 400.254,
+      "boundary_basis": "site_envelope",
+      "boundary_source": "site_envelope",
+      "commodity": "AU",
+      "deposit_model": "orogenic_gold",
+      "id": "unit:harlech-gold",
+      "name": "Harlech Dome Gold",
+      "p10_oz": 134815.93,
+      "p50_oz": 141412.73,
+      "p90_oz": 159902.49,
+      "parent_region": "harlech-dome",
+      "prior_only": false,
+      "recorded_oz": 131000.0,
+      "region_name": "Harlech Dome"
+    },
+    {
+      "area_km2": 1169.432,
+      "boundary_basis": "site_envelope",
+      "boundary_source": "site_envelope",
+      "commodity": "AG",
+      "deposit_model": "mvt_pb_zn_ag",
+      "id": "unit:ne-wales",
+      "name": "North-East Wales Orefield",
+      "p10_oz": 5113014.25,
+      "p50_oz": 8253716.56,
+      "p90_oz": 12964083.24,
+      "parent_region": "north-east-wales",
+      "prior_only": false,
+      "recorded_oz": 0.0,
+      "region_name": "North-East Wales Orefield"
+    },
+    {
+      "area_km2": 54.724,
+      "boundary_basis": "site_envelope",
+      "boundary_source": "site_envelope",
+      "commodity": "AG",
+      "deposit_model": "vms_cu_pb_zn_ag",
+      "id": "unit:parys",
+      "name": "Parys Mountain",
+      "p10_oz": 966287.92,
+      "p50_oz": 2001591.7,
+      "p90_oz": 3672450.94,
+      "parent_region": "anglesey",
+      "prior_only": true,
+      "recorded_oz": 0.0,
+      "region_name": "Anglesey"
+    },
+    {
+      "area_km2": 5.597,
+      "boundary_basis": "site_envelope",
+      "boundary_source": "site_envelope",
+      "commodity": "AG",
+      "deposit_model": "carbonate_hosted_cu_ag",
+      "id": "unit:great-orme",
+      "name": "Great Orme",
+      "p10_oz": 70.09,
+      "p50_oz": 799.04,
+      "p90_oz": 9204.12,
+      "parent_region": "north-wales-coast",
+      "prior_only": true,
+      "recorded_oz": 0.0,
+      "region_name": "North Wales coast"
+    },
+    {
+      "area_km2": 13.548,
+      "boundary_basis": "site_envelope",
+      "boundary_source": "site_envelope",
+      "commodity": "AU",
+      "deposit_model": "stratabound_au_as",
+      "id": "unit:dolaucothi",
+      "name": "Dolaucothi",
+      "p10_oz": null,
+      "p50_oz": null,
+      "p90_oz": null,
+      "parent_region": "west-wales",
+      "prior_only": null,
+      "recorded_oz": null,
+      "region_name": "West Wales"
+    },
+    {
+      "area_km2": 61.901,
+      "boundary_basis": "site_envelope",
+      "boundary_source": "site_envelope",
+      "commodity": "AG",
+      "deposit_model": "polymetallic_vein_ag_au",
+      "id": "unit:llangynog",
+      "name": "Llangynog",
+      "p10_oz": 496.18,
+      "p50_oz": 5054.96,
+      "p90_oz": 50130.38,
+      "parent_region": "berwyn",
+      "prior_only": true,
+      "recorded_oz": 0.0,
+      "region_name": "Berwyn and Tanat"
+    },
+    {
+      "area_km2": 99.691,
+      "boundary_basis": "site_envelope",
+      "boundary_source": "site_envelope",
+      "commodity": "AG",
+      "deposit_model": "polymetallic_vein_ag_au",
+      "id": "unit:llanrwst",
+      "name": "Llanrwst and Gwydir",
+      "p10_oz": 488.81,
+      "p50_oz": 4989.92,
+      "p90_oz": 48405.2,
+      "parent_region": "snowdonia",
+      "prior_only": true,
+      "recorded_oz": 0.0,
+      "region_name": "Snowdonia"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "asset": {
+    "as_of": "2026-11-28",
+    "asset_type": "mine_complex",
+    "citation_ids": [
+      "cite-nrw-metal-mine-programme-paper"
+    ],
+    "commodity_focus": [
+      "PB",
+      "ZN",
+      "AG"
+    ],
+    "district_id": "district:central_wales",
+    "id": "tenure:asset:cwmystwyth",
+    "label": "Cwmystwyth lead-zinc mine",
+    "operator_id": "",
+    "operator_label": "",
+    "site_ids": [
+      "wls:cwmystwyth-263cbe"
+    ],
+    "status": {
+      "operational": {
+        "as_of": "2026-11-28",
+        "citation_ids": [
+          "cite-nrw-metal-mine-programme-paper"
+        ],
+        "conflict": false,
+        "detail": "Lead-zinc mine abandoned; no mineral production.",
+        "evidence_rank": "independent_site_list",
+        "is_current": false,
+        "is_stale": true,
+        "status": "closed"
+      },
+      "regulatory": {
+        "as_of": "2026-11-28",
+        "citation_ids": [
+          "cite-nrw-metal-mine-programme-paper"
+        ],
+        "conflict": false,
+        "detail": "Metal-mine pollution-reduction works and monitoring.",
+        "evidence_rank": "regulator",
+        "is_current": true,
+        "is_stale": true,
+        "status": "remediation"
+      }
+    }
+  },
+  "citation_ids": [
+    "cite-nrw-metal-mine-programme-paper"
+  ],
+  "filings": [],
+  "permits": [],
+  "rights": [],
+  "status": [
+    {
+      "as_of": "2026-11-28",
+      "asset_id": "tenure:asset:cwmystwyth",
+      "citation_ids": [
+        "cite-nrw-metal-mine-programme-paper"
+      ],
+      "confidence": 0.9,
+      "conflict": false,
+      "conflict_ids": [],
+      "dimension": "operational",
+      "event_display": "Abandoned",
+      "event_id": "tenure:event:cwmystwyth:1920-01-01:1",
+      "evidence_rank": "independent_site_list",
+      "is_current": false,
+      "is_stale": true,
+      "status": "closed",
+      "status_detail": "Lead-zinc mine abandoned; no mineral production."
+    },
+    {
+      "as_of": "2026-11-28",
+      "asset_id": "tenure:asset:cwmystwyth",
+      "citation_ids": [
+        "cite-nrw-metal-mine-programme-paper"
+      ],
+      "confidence": 0.9,
+      "conflict": false,
+      "conflict_ids": [],
+      "dimension": "regulatory",
+      "event_display": "2023",
+      "event_id": "tenure:event:cwmystwyth:2023-01-01:2",
+      "evidence_rank": "regulator",
+      "is_current": true,
+      "is_stale": true,
+      "status": "remediation",
+      "status_detail": "Metal-mine pollution-reduction works and monitoring."
+    }
+  ],
+  "status_history": [
+    {
+      "announced": "1920-01-01",
+      "as_of": "2026-11-28",
+      "asset_id": "tenure:asset:cwmystwyth",
+      "basis": "source:nrw:metal_mine_programme",
+      "citation_ids": [
+        "cite-nrw-metal-mine-programme-paper"
+      ],
+      "confidence": 0.9,
+      "dimension": "operational",
+      "display": true,
+      "event_from_display": "Abandoned",
+      "event_from_year": null,
+      "event_to_year": null,
+      "evidence_rank": "independent_site_list",
+      "id": "tenure:event:cwmystwyth:1920-01-01:1",
+      "note": "",
+      "site_ids": [],
+      "status": "closed",
+      "status_detail": "Lead-zinc mine abandoned; no mineral production."
+    },
+    {
+      "announced": "2023-01-01",
+      "as_of": "2026-11-28",
+      "asset_id": "tenure:asset:cwmystwyth",
+      "basis": "source:nrw:metal_mine_programme",
+      "citation_ids": [
+        "cite-nrw-metal-mine-programme-paper"
+      ],
+      "confidence": 0.9,
+      "dimension": "regulatory",
+      "display": true,
+      "event_from_display": "2023",
+      "event_from_year": 2023,
+      "event_to_year": null,
+      "evidence_rank": "regulator",
+      "id": "tenure:event:cwmystwyth:2023-01-01:2",
+      "note": "",
+      "site_ids": [],
+      "status": "remediation",
+      "status_detail": "Metal-mine pollution-reduction works and monitoring."
+    }
+  ]
+}

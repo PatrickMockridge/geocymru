@@ -1,0 +1,501 @@
+[
+  {
+    "access_mode": "citation_only",
+    "attribution": "",
+    "authors": "Bassett, D. A.",
+    "citation_id": "cite-bassett-bibliography-1963",
+    "curation_status": "citation_only",
+    "index_status": "citation_only",
+    "licence": "citation-only",
+    "licence_url": "",
+    "n_pages": 0,
+    "n_passages": 0,
+    "note": "",
+    "provider": "internet_archive",
+    "publisher": "National Museum of Wales",
+    "relevance": [
+      "bibliography"
+    ],
+    "rights_jurisdiction": "UK",
+    "rights_status": "in_copyright",
+    "scope": "national",
+    "source_url": "",
+    "tier": 2,
+    "title": "Bibliography and index of geology and allied sciences for Wales and the Welsh borders, 1536-1896",
+    "topics": [
+      "bibliography"
+    ],
+    "work_id": "work:bassett-bibliography-1963",
+    "year": 1963
+  },
+  {
+    "access_mode": "citation_only",
+    "attribution": "",
+    "authors": "Burnham, B. C.; Burnham, H.",
+    "citation_id": "cite-burnham-dolaucothi-2004",
+    "curation_status": "citation_only",
+    "index_status": "citation_only",
+    "licence": "citation-only",
+    "licence_url": "",
+    "n_pages": 0,
+    "n_passages": 0,
+    "note": "",
+    "provider": "google_books",
+    "publisher": "Oxbow Books",
+    "relevance": [
+      "dolaucothi",
+      "roman_gold"
+    ],
+    "rights_jurisdiction": "UK",
+    "rights_status": "in_copyright",
+    "scope": "regional",
+    "source_url": "",
+    "tier": 2,
+    "title": "Dolaucothi-Pumsaint: Survey and Excavations at a Roman Gold-Mining Complex",
+    "topics": [
+      "history",
+      "gold"
+    ],
+    "work_id": "work:burnham-dolaucothi-2004",
+    "year": 2004
+  },
+  {
+    "access_mode": "full_text",
+    "attribution": "See the work's rights record",
+    "authors": "Cadw",
+    "citation_id": "cite-cadw-blaenau-ffestiniog-2016",
+    "curation_status": "indexed",
+    "index_status": "indexed",
+    "licence": "OGL-3.0",
+    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "n_pages": 77,
+    "n_passages": 242,
+    "note": "",
+    "provider": "pdf",
+    "publisher": "Welsh Government",
+    "relevance": [
+      "blaenau_ffestiniog",
+      "slate",
+      "urban_character"
+    ],
+    "rights_jurisdiction": "UK",
+    "rights_status": "ogl",
+    "scope": "regional",
+    "source_url": "https://cadw.gov.wales/sites/default/files/2019-05/Blaenau%20Ffestiniog-%20Understanding%20Urban%20Character_0.pdf",
+    "tier": 2,
+    "title": "Blaenau Ffestiniog: Understanding Urban Character",
+    "topics": [
+      "history",
+      "slate"
+    ],
+    "work_id": "work:cadw-blaenau-ffestiniog-2016",
+    "year": 2016
+  },
+  {
+    "access_mode": "full_text",
+    "attribution": "Internet Archive and the contributing library",
+    "authors": "De la Beche, H. T.; Ramsay, A. C.",
+    "citation_id": "cite-de-la-beche-memoirs-1846",
+    "curation_status": "indexed",
+    "index_status": "indexed",
+    "licence": "Public domain",
+    "licence_url": "",
+    "n_pages": 422,
+    "n_passages": 907,
+    "note": "",
+    "provider": "internet_archive",
+    "publisher": "HMSO",
+    "relevance": [
+      "south_wales",
+      "denudation",
+      "stratigraphy"
+    ],
+    "rights_jurisdiction": "UK and US",
+    "rights_status": "public_domain",
+    "scope": "regional",
+    "source_url": "https://archive.org/details/memoirsofgeologi2218geol",
+    "tier": 1,
+    "title": "Memoirs of the Geological Survey of Great Britain, Volume I",
+    "topics": [
+      "geology"
+    ],
+    "work_id": "work:de-la-beche-memoirs-1846",
+    "year": 1846
+  },
+  {
+    "access_mode": "full_text",
+    "attribution": "Internet Archive and the contributing library",
+    "authors": "Francis, G. G.",
+    "citation_id": "cite-francis-swansea-copper-1881",
+    "curation_status": "indexed",
+    "index_status": "indexed",
+    "licence": "Public domain",
+    "licence_url": "",
+    "n_pages": 248,
+    "n_passages": 304,
+    "note": "",
+    "provider": "internet_archive",
+    "publisher": "H. Sotheran",
+    "relevance": [
+      "swansea",
+      "copper",
+      "smelting"
+    ],
+    "rights_jurisdiction": "UK and US",
+    "rights_status": "public_domain",
+    "scope": "regional",
+    "source_url": "https://archive.org/details/smeltingofcopper00franuoft",
+    "tier": 2,
+    "title": "The Smelting of Copper in the Swansea District of South Wales",
+    "topics": [
+      "history",
+      "copper"
+    ],
+    "work_id": "work:francis-swansea-copper-1881",
+    "year": 1881
+  },
+  {
+    "access_mode": "full_text",
+    "attribution": "Internet Archive and the contributing library",
+    "authors": "Geikie, A.",
+    "citation_id": "cite-geikie-textbook-geology-1882",
+    "curation_status": "indexed",
+    "index_status": "indexed",
+    "licence": "Public domain",
+    "licence_url": "",
+    "n_pages": 997,
+    "n_passages": 2738,
+    "note": "",
+    "provider": "internet_archive",
+    "publisher": "Macmillan",
+    "relevance": [
+      "general_geology"
+    ],
+    "rights_jurisdiction": "UK and US",
+    "rights_status": "public_domain",
+    "scope": "national",
+    "source_url": "https://archive.org/details/textbookgeology04geikgoog",
+    "tier": 3,
+    "title": "Text-book of Geology",
+    "topics": [
+      "geology"
+    ],
+    "work_id": "work:geikie-textbook-geology-1882",
+    "year": 1882
+  },
+  {
+    "access_mode": "citation_only",
+    "attribution": "",
+    "authors": "Gwyn, D.",
+    "citation_id": "cite-gwyn-welsh-slate-2015",
+    "curation_status": "citation_only",
+    "index_status": "citation_only",
+    "licence": "citation-only",
+    "licence_url": "",
+    "n_pages": 0,
+    "n_passages": 0,
+    "note": "",
+    "provider": "google_books",
+    "publisher": "RCAHMW",
+    "relevance": [
+      "slate"
+    ],
+    "rights_jurisdiction": "UK",
+    "rights_status": "in_copyright",
+    "scope": "regional",
+    "source_url": "",
+    "tier": 2,
+    "title": "Welsh Slate: Archaeology and History of an Industry",
+    "topics": [
+      "history",
+      "slate"
+    ],
+    "work_id": "work:gwyn-welsh-slate-2015",
+    "year": 2015
+  },
+  {
+    "access_mode": "full_text",
+    "attribution": "Contains British Geological Survey materials © UKRI",
+    "authors": "Howells, M. F.",
+    "citation_id": "cite-howells-brg-wales-2007",
+    "curation_status": "indexed",
+    "index_status": "indexed",
+    "licence": "OGL-3.0",
+    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "n_pages": 1,
+    "n_passages": 16,
+    "note": "",
+    "provider": "bgs_earthwise",
+    "publisher": "British Geological Survey",
+    "relevance": [
+      "wales",
+      "regional_geology"
+    ],
+    "rights_jurisdiction": "UK",
+    "rights_status": "ogl",
+    "scope": "national",
+    "source_url": "https://earthwise.bgs.ac.uk/index.php?title=British_regional_geology:_Wales",
+    "tier": 1,
+    "title": "British Regional Geology: Wales",
+    "topics": [
+      "geology"
+    ],
+    "work_id": "work:howells-brg-wales-2007",
+    "year": 2007
+  },
+  {
+    "access_mode": "full_text",
+    "attribution": "Internet Archive and the contributing library",
+    "authors": "Murchison, R. I.",
+    "citation_id": "cite-murchison-siluria-1872",
+    "curation_status": "indexed",
+    "index_status": "indexed",
+    "licence": "Public domain",
+    "licence_url": "",
+    "n_pages": 598,
+    "n_passages": 1900,
+    "note": "",
+    "provider": "internet_archive",
+    "publisher": "John Murray",
+    "relevance": [
+      "silurian",
+      "wales"
+    ],
+    "rights_jurisdiction": "UK and US",
+    "rights_status": "public_domain",
+    "scope": "national",
+    "source_url": "https://archive.org/details/in.ernet.dli.2015.222653",
+    "tier": 2,
+    "title": "Siluria",
+    "topics": [
+      "geology"
+    ],
+    "work_id": "work:murchison-siluria-1872",
+    "year": 1872
+  },
+  {
+    "access_mode": "full_text",
+    "attribution": "Internet Archive and the contributing library",
+    "authors": "Murchison, R. I.",
+    "citation_id": "cite-murchison-silurian-1839",
+    "curation_status": "indexed",
+    "index_status": "indexed",
+    "licence": "Public domain",
+    "licence_url": "",
+    "n_pages": 926,
+    "n_passages": 2774,
+    "note": "",
+    "provider": "internet_archive",
+    "publisher": "John Murray",
+    "relevance": [
+      "silurian",
+      "cambrian",
+      "central_wales",
+      "stratigraphy"
+    ],
+    "rights_jurisdiction": "UK and US",
+    "rights_status": "public_domain",
+    "scope": "national",
+    "source_url": "https://archive.org/details/b33521839",
+    "tier": 1,
+    "title": "The Silurian System",
+    "topics": [
+      "geology",
+      "stratigraphy"
+    ],
+    "work_id": "work:murchison-silurian-1839",
+    "year": 1839
+  },
+  {
+    "access_mode": "citation_only",
+    "attribution": "",
+    "authors": "Jones, O. T.",
+    "citation_id": "cite-otjones-lead-zinc-1922",
+    "curation_status": "citation_only",
+    "index_status": "citation_only",
+    "licence": "citation-only",
+    "licence_url": "",
+    "n_pages": 0,
+    "n_passages": 0,
+    "note": "",
+    "provider": "hathitrust",
+    "publisher": "HMSO",
+    "relevance": [
+      "central_wales",
+      "lead",
+      "zinc",
+      "silver"
+    ],
+    "rights_jurisdiction": "UK",
+    "rights_status": "in_copyright",
+    "scope": "regional",
+    "source_url": "",
+    "tier": 2,
+    "title": "Lead and Zinc: the Mining District of North Cardiganshire and West Montgomeryshire",
+    "topics": [
+      "history",
+      "geology"
+    ],
+    "work_id": "work:otjones-lead-zinc-1922",
+    "year": 1922
+  },
+  {
+    "access_mode": "full_text",
+    "attribution": "Internet Archive and the contributing library",
+    "authors": "Ramsay, A. C.; Salter, J. W.",
+    "citation_id": "cite-ramsay-geology-north-wales-1866",
+    "curation_status": "indexed",
+    "index_status": "indexed",
+    "licence": "Public domain",
+    "licence_url": "",
+    "n_pages": 467,
+    "n_passages": 1335,
+    "note": "",
+    "provider": "internet_archive",
+    "publisher": "HMSO",
+    "relevance": [
+      "north_wales",
+      "glaciation",
+      "stratigraphy"
+    ],
+    "rights_jurisdiction": "UK and US",
+    "rights_status": "public_domain",
+    "scope": "regional",
+    "source_url": "https://archive.org/details/geologynorthwal00saltgoog",
+    "tier": 1,
+    "title": "The Geology of North Wales",
+    "topics": [
+      "geology"
+    ],
+    "work_id": "work:ramsay-geology-north-wales-1866",
+    "year": 1866
+  },
+  {
+    "access_mode": "full_text",
+    "attribution": "Internet Archive and the contributing library",
+    "authors": "Strahan, A.; Pollard, W.; Radley, E. G.",
+    "citation_id": "cite-strahan-coals-south-wales-1908",
+    "curation_status": "indexed",
+    "index_status": "indexed",
+    "licence": "Public domain",
+    "licence_url": "",
+    "n_pages": 106,
+    "n_passages": 182,
+    "note": "",
+    "provider": "internet_archive",
+    "publisher": "HMSO",
+    "relevance": [
+      "anthracite",
+      "south_wales_coalfield",
+      "coal"
+    ],
+    "rights_jurisdiction": "UK and US",
+    "rights_status": "public_domain",
+    "scope": "regional",
+    "source_url": "https://archive.org/details/coalssouthwales00radlgoog",
+    "tier": 2,
+    "title": "The Coals of South Wales",
+    "topics": [
+      "geology",
+      "coal"
+    ],
+    "work_id": "work:strahan-coals-south-wales-1908",
+    "year": 1908
+  },
+  {
+    "access_mode": "full_text",
+    "attribution": "Internet Archive and the contributing library",
+    "authors": "Strahan, A.; Gibson, W.; Cantrill, T. C.",
+    "citation_id": "cite-strahan-south-wales-coalfield-1899",
+    "curation_status": "indexed",
+    "index_status": "indexed",
+    "licence": "Public domain",
+    "licence_url": "",
+    "n_pages": 194,
+    "n_passages": 474,
+    "note": "",
+    "provider": "internet_archive",
+    "publisher": "HMSO",
+    "relevance": [
+      "south_wales_coalfield",
+      "coal",
+      "carmarthen"
+    ],
+    "rights_jurisdiction": "UK and US",
+    "rights_status": "public_domain",
+    "scope": "regional",
+    "source_url": "https://archive.org/details/geologyofsouthwa10geolrich",
+    "tier": 1,
+    "title": "The Geology of the South Wales Coalfield, part 10",
+    "topics": [
+      "geology",
+      "coal"
+    ],
+    "work_id": "work:strahan-south-wales-coalfield-1899",
+    "year": 1909
+  },
+  {
+    "access_mode": "full_text",
+    "attribution": "Internet Archive and the contributing library",
+    "authors": "Wilkins, C.",
+    "citation_id": "cite-wilkins-iron-steel-wales-1903",
+    "curation_status": "indexed",
+    "index_status": "indexed",
+    "licence": "Public domain",
+    "licence_url": "",
+    "n_pages": 492,
+    "n_passages": 962,
+    "note": "",
+    "provider": "internet_archive",
+    "publisher": "Joseph Williams",
+    "relevance": [
+      "merthyr",
+      "blaenavon",
+      "iron",
+      "steel",
+      "tinplate"
+    ],
+    "rights_jurisdiction": "UK and US",
+    "rights_status": "public_domain",
+    "scope": "regional",
+    "source_url": "https://archive.org/details/historyofironste00wilkrich",
+    "tier": 2,
+    "title": "The History of the Iron, Steel, Tinplate and other Trades of Wales",
+    "topics": [
+      "history",
+      "iron_and_steel"
+    ],
+    "work_id": "work:wilkins-iron-steel-wales-1903",
+    "year": 1903
+  },
+  {
+    "access_mode": "full_text",
+    "attribution": "Internet Archive and the contributing library",
+    "authors": "Woodward, H. B.",
+    "citation_id": "cite-woodward-geology-england-wales-1887",
+    "curation_status": "indexed",
+    "index_status": "indexed",
+    "licence": "Public domain",
+    "licence_url": "",
+    "n_pages": 704,
+    "n_passages": 1956,
+    "note": "",
+    "provider": "internet_archive",
+    "publisher": "George Philip & Son",
+    "relevance": [
+      "regional_geology",
+      "wales"
+    ],
+    "rights_jurisdiction": "UK and US",
+    "rights_status": "public_domain",
+    "scope": "national",
+    "source_url": "https://archive.org/details/thegeologyengla00woodgoog",
+    "tier": 1,
+    "title": "The Geology of England and Wales",
+    "topics": [
+      "geology"
+    ],
+    "work_id": "work:woodward-geology-england-wales-1887",
+    "year": 1887
+  }
+]

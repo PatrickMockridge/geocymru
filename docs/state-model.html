@@ -1,0 +1,582 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Map state model - GeoCymru documentation</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="User guide, data notes and technical reference for GeoCymru">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-935ab523.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-5ce8b73e.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">GeoCymru documentation</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/PatrickMockridge/geocymru" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/PatrickMockridge/geocymru/edit/main/docs/state-model.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                            <span class=fa-svg id="git-edit-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M421.7 220.3l-11.3 11.3-22.6 22.6-205 205c-6.6 6.6-14.8 11.5-23.8 14.1L30.8 511c-8.4 2.5-17.5 .2-23.7-6.1S-1.5 489.7 1 481.2L38.7 353.1c2.6-9 7.5-17.2 14.1-23.8l205-205 22.6-22.6 11.3-11.3 33.9 33.9 62.1 62.1 33.9 33.9zM96 353.9l-9.3 9.3c-.9 .9-1.6 2.1-2 3.4l-25.3 86 86-25.3c1.3-.4 2.5-1.1 3.4-2l9.3-9.3H112c-8.8 0-16-7.2-16-16V353.9zM453.3 19.3l39.4 39.4c25 25 25 65.5 0 90.5l-14.5 14.5-22.6 22.6-11.3 11.3-33.9-33.9-62.1-62.1L314.3 67.7l11.3-11.3 22.6-22.6 14.5-14.5c25-25 65.5-25 90.5 0z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="map-state-model"><a class="header" href="#map-state-model">Map state model</a></h1>
+<p>This is the formal statement of the map’s layer and filter state. It exists
+because the previous implementation overloaded the empty set to mean “no
+constraint”: with no site types checked, every site appeared; with all types
+checked, every site appeared again. The reset action set the empty sets, so it
+turned every checkbox off and every site on.</p>
+<p>The model below makes the empty set the <strong>bottom</strong> element, not the top. The
+end-to-end render law and the imperative boundary are in
+<a href="rendering-standard.html">rendering-standard.md</a>; this document owns the filter
+and layer algebra that the renderer consumes.</p>
+<h2 id="1-universes"><a class="header" href="#1-universes">1. Universes</a></h2>
+<p><code>LayerId</code> is exactly <code>LAYER_UNIVERSE</code> in <code>web/src/lib/filters.ts</code>; the current
+set is:</p>
+<pre><code>LayerId     = {sites, bedrock, superficial, faults, gcr, rigs, districts,
+               heritage, hillshade, hypsometric, contours, wfd_rivers,
+               alluvial_gold, mine_structure, railways, railways_heritage,
+               railways_historic, railways_historical, gold_targets,
+               silver_targets, quarry_exposure}
+TypeId      = {mine_underground, workings, quarry, opencast, mineralisation, unknown}
+CommodityId = {AG, AS, AU, BA, CALCITE, CO, COAL, CU, FE, MN, NI, PB, SB, SLATE,
+               STONE, ZN}                 # every code present in the published data
+NONE        ∉ CommodityId
+U_C         = CommodityId ∪ {NONE}
+</code></pre>
+<p><code>TypeId</code> is exactly the set rendered by the sidebar. <code>CommodityId</code> is exactly the
+set present in the published register; the completeness test fails if the data
+gains a code that the UI cannot select. <code>NONE</code> represents a site for which no
+commodity is recorded <strong>after</strong> inference.</p>
+<h2 id="2-state"><a class="header" href="#2-state">2. State</a></h2>
+<pre><code>S = ⟨L, T, C, m⟩
+
+L ∈ LayerId → 𝟚
+T ∈ 𝟚^TypeId
+C ∈ 𝟚^U_C
+m ∈ {1, 2, 3}
+</code></pre>
+<p><code>L</code> is total: every layer id has a boolean. <code>T</code> and <code>C</code> are positive selections:
+the checked set is the set of allowed values. There is no separate “no filter”
+value.</p>
+<p>For a site <code>s</code>, define</p>
+<pre><code>κ(s) = s.commodities        if s.commodities ≠ ∅
+     = {NONE}               otherwise
+</code></pre>
+<h2 id="3-gates-and-visibility"><a class="header" href="#3-gates-and-visibility">3. Gates and visibility</a></h2>
+<pre><code>typeGate_S(t)        = [t ∈ S.T]
+commodityGate_S(k)   = [κ(k) ∩ S.C ≠ ∅]
+corroborationGate_S(n) = [n ≥ S.m]
+districtGate_S(d)    = [d ∈ S.D]
+sourceGate_S(s)      = [s ∩ S.SRC ≠ ∅]
+yearGate_S(a,b)      = [a ≥ S.y0] · [b ≤ S.y1]
+confidenceGate_S(c)  = [c ≥ S.cmin]
+
+visible_S(s)         = typeGate_S(s.type)
+                       · commodityGate_S(s.commodities)
+                       · corroborationGate_S(s.n_sources)
+                       · districtGate_S(s.district_id)
+                       · sourceGate_S(s.source_ids)
+                       · yearGate_S(s.first_year, s.last_year)
+                       · confidenceGate_S(s.confidence)
+layerVisible_S(l)  = S.L(l)
+</code></pre>
+<p><code>visible_S</code> is the JavaScript predicate <code>siteMatches</code> and, under the encoding in
+§7, the MapLibre filter <code>buildSiteFilter</code>. They are tested against each other.</p>
+<h2 id="4-transitions"><a class="header" href="#4-transitions">4. Transitions</a></h2>
+<pre><code>toggleType(t)      = λS. S[T := S.T △ {t}]
+allTypes           = λS. S[T := TypeId]
+noTypes            = λS. S[T := ∅]
+
+toggleCommodity(c) = λS. S[C := S.C △ {c}]
+allCommodities     = λS. S[C := U_C]
+noCommodities      = λS. S[C := ∅]
+
+setMinSources(n)   = λS. S[m := clamp(n, 1, 3)]
+
+toggleDistrict(d)  = λS. S[D := S.D △ {d}]
+allDistricts       = λS. S[D := DistrictId]
+noDistricts        = λS. S[D := ∅]
+
+toggleSource(x)    = λS. S[SRC := S.SRC △ {x}]
+allSources         = λS. S[SRC := SourceId]
+noSources          = λS. S[SRC := ∅]
+
+setYearRange(a,b)  = λS. S[y0 := min(a,b), y1 := max(a,b)]
+setMinConfidence(c)= λS. S[cmin := clamp(c, 0, 1)]
+
+toggleLayer(l)     = λS. S[L := S.L[l ↦ ¬S.L(l)]]
+allLayers          = λS. S[L := λ_. 1]
+noLayers           = λS. S[L := λ_. 0]
+
+resetFilters       = λS. S[T := TypeId, C := U_C, m := 1, D := DistrictId,
+                            SRC := SourceId, y0 := 0, y1 := 9999, cmin := 0]
+</code></pre>
+<p><code>resetFilters</code> deliberately leaves <code>L</code> unchanged. Resetting filters and resetting
+layers are separate planes and separate controls.</p>
+<p>Initial state:</p>
+<pre><code>S₀ = ⟨L_cfg, TypeId, U_C, 1⟩
+L_cfg(l) = default(l) from config/layers.yaml
+</code></pre>
+<h2 id="5-invariants"><a class="header" href="#5-invariants">5. Invariants</a></h2>
+<pre><code>I1  allTypes(S)          ⇒ ∀s. typeGate_S(s.type) = 1
+I2  noTypes(S)           ⇒ ∀s. visible_S(s) = 0
+I3  toggleType(t) ∘ toggleType(t) = id
+I4  allCommodities(S)    ⇒ ∀s. commodityGate_S(s.commodities) = 1
+I5  noCommodities(S)     ⇒ ∀s. commodityGate_S(s.commodities) = 0
+I6  toggleCommodity(c) ∘ toggleCommodity(c) = id
+I7  visible_S(s) = mapFilter(S)(s)
+I8  S.L(l) = layerVisibleOnMap(l)
+I9  decode(encode(S)) = S for canonical S
+I10 setLayerDefaults(D) is idempotent and preserves explicit overrides
+</code></pre>
+<h3 id="why---u"><a class="header" href="#why---u">Why <code>∅ ≠ U</code></a></h3>
+<p>The old implementation was, in effect,</p>
+<pre><code>typeGate_old(s) = (T = ∅) ∨ type(s) ∈ T
+</code></pre>
+<p>which makes <code>∅</code> the top element. Both <code>∅</code> and <code>TypeId</code> map to “all sites”. The
+new gate is direct membership, so:</p>
+<pre><code>T = ∅     ⇒ typeGate = λs. false
+T = TypeId ⇒ typeGate = λs. true
+</code></pre>
+<p>The same argument applies to <code>C</code>.</p>
+<h3 id="why-none-makes-c--u_c-equal-every-site"><a class="header" href="#why-none-makes-c--u_c-equal-every-site">Why <code>NONE</code> makes <code>C = U_C</code> equal every site</a></h3>
+<p><code>κ</code> partitions the site set:</p>
+<ul>
+<li>if <code>s.commodities ≠ ∅</code>, then <code>κ(s)</code> is a non-empty subset of <code>CommodityId</code> and
+<code>NONE ∉ κ(s)</code>;</li>
+<li>if <code>s.commodities = ∅</code>, then <code>κ(s) = {NONE}</code>.</li>
+</ul>
+<p>Therefore</p>
+<pre><code>⋃_{c ∈ U_C} {s | c ∈ κ(s)} = U_site
+</code></pre>
+<p>so <code>C = U_C</code> passes every site, including unresolved ones. <code>C = CommodityId</code>
+(excluding <code>NONE</code>) excludes unresolved sites. This is why the commodity universe
+must include <code>NONE</code> and every code present in the data.</p>
+<h2 id="6-transition-table"><a class="header" href="#6-transition-table">6. Transition table</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Control</th><th>Transition</th><th>Observable</th></tr>
+</thead>
+<tbody>
+<tr><td>All site types</td><td><code>T := TypeId</code></td><td>every type passes</td></tr>
+<tr><td>None site types</td><td><code>T := ∅</code></td><td>no site passes</td></tr>
+<tr><td>Toggle a type</td><td><code>T △ {t}</code></td><td>exactly that type flips</td></tr>
+<tr><td>All commodities</td><td><code>C := U_C</code></td><td>every site, including unresolved</td></tr>
+<tr><td>None commodities</td><td><code>C := ∅</code></td><td>no site passes</td></tr>
+<tr><td>Coal only</td><td><code>C := {COAL}</code></td><td>only sites with coal evidence</td></tr>
+<tr><td>No commodity only</td><td><code>C := {NONE}</code></td><td>only the residual</td></tr>
+<tr><td>All layers</td><td><code>L := λ_. 1</code></td><td>every layer visible</td></tr>
+<tr><td>No layers</td><td><code>L := λ_. 0</code></td><td>only the basemap</td></tr>
+<tr><td>Reset filters</td><td>filters to <code>S₀</code></td><td>all types, all commodities, m=1; layers unchanged</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="7-maplibre-encoding"><a class="header" href="#7-maplibre-encoding">7. MapLibre encoding</a></h2>
+<p>The tile property <code>commodities_key</code> is a delimited token written by
+<code>tiles/build.py</code> and <code>publish.py</code>:</p>
+<pre><code>commodities_key(s) = "|" + join(sorted(κ(s) \ {NONE}), "|") + "|"   if non-empty
+                   = "|NONE|"                                      otherwise
+</code></pre>
+<p>The filter is:</p>
+<pre><code>typeExpr      = T = ∅ ? ['boolean', false]
+                       : ['in', ['get','site_type'], ['literal', T]]
+
+commodityExpr = C = ∅ ? ['boolean', false]
+                       : ['any', ...C.map(c =&gt;
+                           ['in', `|${c}|`,
+                             ['coalesce', ['get','commodities_key'], '|NONE|']])]
+
+filter = ['all',
+          ['&gt;=', ['get','n_sources'], m],
+          ['&gt;=', ['coalesce', ['get','confidence'], 0], cmin],
+          ['&gt;=', ['coalesce', ['get','p_start'], 0], y0],
+          ['&lt;=', ['coalesce', ['get','p_end'], 9999], y1],
+          typeExpr, commodityExpr,
+          districtExpr, sourceExpr]
+</code></pre>
+<p><code>districtExpr</code> is an <code>in</code> test over <code>district_id</code>; <code>sourceExpr</code> is an <code>any</code> of
+<code>['in', '|source|', ['coalesce', ['get','source_ids'], '||']]</code>. Empty district,
+source or commodity sets emit <code>['boolean', false]</code>.</p>
+<p>The delimiters make <code>|CO|</code> distinct from <code>|COAL|</code>; the previous substring test
+matched cobalt when the user asked for coal. An empty set emits
+<code>['boolean', false]</code>, so it matches nothing rather than omitting the clause.</p>
+<p>The JavaScript <code>siteMatches</code> reads <code>cs</code>/<code>co</code>/<code>ci</code> and <code>source_ids</code> from the
+search index, so the count in the sidebar and the map filter agree. <code>cs</code> is
+stated-only; observed and inferred commodities remain separate.</p>
+<h2 id="8-layers"><a class="header" href="#8-layers">8. Layers</a></h2>
+<p><code>L</code> is initialised from <code>config/layers.yaml</code>. <code>setLayerDefaults</code> keeps the
+defaults and merges explicit overrides:</p>
+<pre><code>defaults   = { l ↦ default(l) }
+overrides  = { (l, v) ∈ layerVisibility | l ∈ defaults }
+defaults'  = defaults
+visibility = defaults ∪ overrides
+</code></pre>
+<p>Applying the defaults twice is therefore idempotent, and a user toggle is not
+wiped when the map reloads its config. The checkbox reads <code>L(l)</code>; the map effect
+applies <code>L</code> to the corresponding MapLibre layer ids. The total visibility chain
+is</p>
+<pre><code>visible(l) = visibility[l] ?? defaults[l] ?? config.default(l) ?? false
+</code></pre>
+<p>and is implemented once as <code>layerVisible</code> in
+<code>web/src/interaction/selectors.ts</code>, used by both the renderer and the sidebar.
+<code>config.default</code> is the terminal fallback for the first paint before
+<code>setLayerDefaults</code> has landed; <code>!undefined</code> is never used.</p>
+<h2 id="9-url-grammar"><a class="header" href="#9-url-grammar">9. URL grammar</a></h2>
+<pre><code>?z=&amp;lat=&amp;lon=
+&amp;types=all|none|mine_underground,workings
+&amp;commodities=all|none|AU,PB,NONE
+&amp;districts=all|none|central_wales,anglesey
+&amp;sources=all|none|minescan,wikidata
+&amp;year_min=0..9999&amp;year_max=0..9999
+&amp;conf=0..1
+&amp;layers=all|none|sites,bedrock
+&amp;min=1|2|3
+&amp;q=&lt;search text&gt;
+&amp;site=&lt;id&gt;
+&amp;district=&lt;district_id&gt;
+&amp;theme=&lt;theme_slug&gt;&amp;stop=&lt;0..20&gt;&amp;view=stop
+&amp;entity=hist:&lt;kind&gt;:&lt;slug&gt;
+&amp;unit=&lt;unit_slug&gt;
+&amp;reach=&lt;wbid&gt;
+&amp;org=&lt;organisation_slug&gt;
+&amp;asset=&lt;asset_slug&gt;
+&amp;colour=site_type|access_type|depth_class
+&amp;precious=all|unit:&lt;slug&gt;
+&amp;guide=&lt;slug&gt;&amp;section=&lt;section-id&gt;
+</code></pre>
+<p><code>province=&lt;slug&gt;</code> is accepted as a legacy alias for <code>unit</code> and is never
+emitted. Tenure deep links accept a full <code>tenure:org:</code>/<code>tenure:asset:</code> id and
+emit only the slug. Focus priority is site &gt; theme/stop &gt; entity &gt; district &gt;
+unit &gt; reach &gt; org &gt; asset, so a malformed multi-focus URL still resolves to one
+focus.
+The canonical URL grammar and one-focus codec live in
+<code>web/src/interaction/url.ts</code>.</p>
+<p>Decoding:</p>
+<pre><code>missing types         → TypeId
+types=all             → TypeId
+types=none or types=  → ∅
+types=a,b             → {a,b} ∩ TypeId
+missing commodities   → U_C
+commodities=all       → U_C
+commodities=none / =  → ∅
+missing layers        → config defaults (null)
+layers=all            → every layer true
+layers=none           → every layer false
+layers=a,b            → exactly those true
+</code></pre>
+<p>A list whose ids are all unknown falls back to the universe (a stale link, not a
+request for none). <code>types=</code> is explicit none. The encoder writes <code>none</code> and
+<code>true</code> lists explicitly, and omits a filter when it equals the universe.</p>
+<p>Focus is one tagged union (<code>Focus</code> in <code>web/src/interaction/model.ts</code>), not five
+independent nullable fields:</p>
+<pre><code>site=&lt;id&gt;                          → site detail panel
+district=&lt;district_id&gt;             → district panel
+theme=&lt;theme_slug&gt;&amp;stop=n          → history theme panel at stop n
+theme=&lt;theme_slug&gt;&amp;stop=n&amp;view=stop → history stop panel
+entity=hist:&lt;kind&gt;:&lt;slug&gt;          → history entity panel
+unit=&lt;slug&gt;                        → precious-metal reporting-unit panel
+reach=&lt;wbid&gt;                       → alluvial gold estimate panel
+</code></pre>
+<p>A transient <code>pin-choice</code> focus lists records at one point. It is state-only,
+encodes as no focus, and is cleared when a record is chosen or the list is
+closed.</p>
+<h3 id="guide-reading-surface"><a class="header" href="#guide-reading-surface">Guide reading surface</a></h3>
+<p><code>guide=&lt;slug&gt;</code> opens the guide reader and is not a focus key. It can coexist
+with exactly one focus, so a guide stays open while a site, theme, district,
+unit or reach panel is selected. <code>section=&lt;section-id&gt;</code> is the reading anchor
+and is ignored without <code>guide</code>.</p>
+<p>A guide link carries a complete <code>UrlStateModel</code> (the <code>UrlModel</code> shape without
+<code>guide</code>) and dispatches one <code>applyGuideState</code> action. The reducer applies it
+through the same <code>applyUrlModel</code> helper as <code>hydrate</code>; there is no partial merge
+and no second filter path. <code>openGuide</code> applies the published start state in the
+same transition; <code>applyGuideState</code> retains <code>guide</code> and <code>section</code>. Both use an
+exact <code>flyTo</code>, so a Wales-wide state can zoom out. <code>hydrate</code> keeps its
+no-camera rule.</p>
+<p><code>urlModelOf</code> always copies <code>guide</code>, so opening a site, theme or filter change
+keeps the article open and leaves <code>guide=</code> in the URL.</p>
+<p><code>theme</code> uses the slug form (<code>conder-tokens</code>), not the full graph id
+(<code>hist:theme:conder-tokens</code>). <code>unit</code> uses the slug form (<code>harlech-gold</code>), not
+<code>unit:...</code>; <code>province</code> is accepted only as a legacy alias. <code>reach</code> uses the WFD
+waterbody id unchanged (<code>GB109054044840</code>). The encoder writes
+exactly one focus key, because the state has exactly one focus. A missing <code>stop</code>
+is 0; values are clamped to 0..20. A theme without a <code>theme</code> parameter ignores
+<code>stop</code>. <code>view=stop</code> selects the stop panel; without it, a theme-at-stop link
+opens the theme panel at that stop. Selecting a history theme never changes the
+site filters or layer visibility.</p>
+<p>Focus changes use <code>pushState</code>; map view, filters, query, layers, colour and
+overlay changes use <code>replaceState</code>; <code>popstate</code> hydrates focus and filters but
+never moves the camera. See <a href="ui-interaction.html">ui-interaction.md</a>.</p>
+<h2 id="10-commodity-inference-semantics"><a class="header" href="#10-commodity-inference-semantics">10. Commodity inference semantics</a></h2>
+<p>The filter’s <code>NONE</code> group is the residual after inference, not the whole set of
+sites with no source commodity. The inference has two layers:</p>
+<ol>
+<li>
+<p><strong>Host and district.</strong> Coal Measures host → <code>COAL</code>; quarry lithology → <code>SLATE</code>
+or <code>STONE</code>; otherwise the district mineral system’s metals, at confidence
+0.35–0.5 depending on the site type.</p>
+</li>
+<li>
+<p><strong>Neighbours.</strong> For a still-unresolved site, use sites with stated or observed
+commodities within 2 km (3 km only if the 2 km pass has fewer than three
+candidates). Rewards:</p>
+<pre><code>weight = 1.0 if the host period or lithology matches
+       = 0.5 otherwise
+       × 0.8 if the candidate is outside the same district
+support(c) = Σ weight of candidates with c
+share(c)   = support(c) / Σ weight
+</code></pre>
+<p>Require at least three candidates and total support ≥ 2.0. Primary commodity:
+share ≥ 0.5, or the argmax when share ≥ 0.4. Associated commodities: share
+≥ 0.35 and at least two candidates; at most two commodities total. Confidence
+is <code>min(0.55, 0.30 + 0.05 × support_count)</code>, multiplied by 0.8 when no
+candidate host matches. Quarry targets are restricted to
+<code>{SLATE, STONE, SAND_GRAVEL, CALCITE}</code>. Coalfield targets prefer <code>COAL</code>.
+Every row is <code>is_inferred = true</code> with
+<code>basis = rule:commodity.neighbour_&lt;2|3&gt;km:&lt;district&gt;;support=&lt;n&gt;</code>.</p>
+</li>
+</ol>
+<p>Inference is never fed back into the candidate index: only stated and observed
+rows are used, so repeated builds do not amplify. The coverage report is
+<code>reports/commodity_coverage.csv</code>; the current build reduces unresolved sites
+from 836 before inference to 34, leaving 23 published sites in the <code>NONE</code>
+group.</p>
+<h2 id="11-test-map"><a class="header" href="#11-test-map">11. Test map</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Property</th><th>File</th><th>Command</th></tr>
+</thead>
+<tbody>
+<tr><td>Truth tables, universes, delimiter</td><td><code>web/src/lib/filters.test.ts</code></td><td><code>npm run gate:ui</code></td></tr>
+<tr><td>JS predicate = MapLibre expression (I7)</td><td><code>web/src/lib/filterEquivalence.test.ts</code></td><td><code>npm run gate:ui</code></td></tr>
+<tr><td>Toggle involution, top/bottom, URL (I3/I9)</td><td><code>web/src/lib/property.test.ts</code></td><td><code>npm run gate:ui</code></td></tr>
+<tr><td>Focus/action transitions, layer defaults</td><td><code>web/src/interaction/reduce.test.ts</code></td><td><code>npm run gate:ui</code></td></tr>
+<tr><td>Guide state, hydrate parity, exact flyTo, URL codec</td><td><code>web/src/interaction/guide.test.ts</code></td><td><code>npm run gate:ui</code></td></tr>
+<tr><td>URL all/none/subset/layers/focus</td><td><code>web/src/interaction/url.test.ts</code></td><td><code>npm run gate:ui</code></td></tr>
+<tr><td>Feature registry, arbitration, legend coverage</td><td><code>web/src/interaction/registry.test.ts</code></td><td><code>npm run gate:ui</code></td></tr>
+<tr><td>Boundary rules and banned escape hatches</td><td><code>web/scripts/ui-gate.mjs</code></td><td><code>npm run gate:ui</code></td></tr>
+<tr><td>End-to-end click/URL/camera contract</td><td><code>web/scripts/cdp-smoke.mjs</code></td><td><code>npm run gate:e2e</code></td></tr>
+<tr><td>Neighbour support, domain rules</td><td><code>tests/test_infer.py</code></td><td><code>uv run pytest</code></td></tr>
+</tbody>
+</table>
+</div>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="technical/cli.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="rendering-standard.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="technical/cli.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="rendering-standard.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

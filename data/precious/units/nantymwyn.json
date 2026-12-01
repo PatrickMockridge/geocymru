@@ -1,0 +1,180 @@
+{
+  "anchors": [],
+  "estimates": [
+    {
+      "allocation_share": 0.0,
+      "anchors": 0,
+      "assumptions": "{\"allocation_method\": \"recorded_anchor_share\", \"draws\": 20000, \"recorded_oz\": 2500000.0, \"seed\": 20261128, \"underreporting_uplift_median\": 0.08, \"underreporting_uplift_sigma\": 0.8}",
+      "basis": "parent_record_share:recorded_anchor",
+      "citation_ids": "cite-bgs-or1014;cite-nerc-cwmystwyth;cite-ridgway-silver-1983",
+      "commodity": "AG",
+      "confidence": 0.25,
+      "estimate_id": "pest:unit:unit:nantymwyn:ag-central-wales",
+      "mean_oz": 0.0,
+      "method": "bayesian_monte_carlo",
+      "n_draws": 20000,
+      "p10_oz": 0.0,
+      "p50_oz": 0.0,
+      "p90_oz": 0.0,
+      "parent_record_id": "rec:central-wales-silver",
+      "prior_only": true,
+      "recorded_oz": 0.0,
+      "region_id": "unit:central-wales",
+      "scope": "unit",
+      "tier": "anchored",
+      "unallocated": false,
+      "unit_id": "unit:nantymwyn"
+    },
+    {
+      "allocation_share": 0.209,
+      "anchors": 0,
+      "assumptions": "{\"allocation_method\": \"unallocated_residual\", \"draws\": 20000, \"recorded_oz\": 2500000.0, \"seed\": 20261128, \"underreporting_uplift_median\": 0.08, \"underreporting_uplift_sigma\": 0.8}",
+      "basis": "parent_residual:unallocated",
+      "citation_ids": "cite-bgs-or1014;cite-nerc-cwmystwyth;cite-ridgway-silver-1983",
+      "commodity": "AG",
+      "confidence": 0.25,
+      "estimate_id": "pest:unallocated:ag-central-wales",
+      "mean_oz": 580212.13,
+      "method": "bayesian_monte_carlo",
+      "n_draws": 20000,
+      "p10_oz": 537326.21,
+      "p50_oz": 564684.16,
+      "p90_oz": 640264.52,
+      "parent_record_id": "rec:central-wales-silver",
+      "prior_only": true,
+      "recorded_oz": 522441.0,
+      "region_id": "unit:central-wales",
+      "scope": "unallocated",
+      "tier": "anchored",
+      "unallocated": true,
+      "unit_id": "unit:central-wales"
+    },
+    {
+      "allocation_share": 1.0,
+      "anchors": 16,
+      "assumptions": "{\"draws\": 20000, \"recorded_oz\": 2500000.0, \"seed\": 20261128, \"underreporting_uplift_median\": 0.08, \"underreporting_uplift_sigma\": 0.8}",
+      "basis": "parent_record",
+      "citation_ids": "cite-bgs-or1014;cite-nerc-cwmystwyth;cite-ridgway-silver-1983",
+      "commodity": "AG",
+      "confidence": 0.7,
+      "estimate_id": "pest:parent:rec:central-wales-silver",
+      "mean_oz": 2776448.12,
+      "method": "bayesian_monte_carlo",
+      "n_draws": 20000,
+      "p10_oz": 2571229.14,
+      "p50_oz": 2702143.21,
+      "p90_oz": 3063812.56,
+      "parent_record_id": "rec:central-wales-silver",
+      "prior_only": false,
+      "recorded_oz": 2500000.0,
+      "region_id": "unit:central-wales",
+      "scope": "parent_record",
+      "tier": "anchored",
+      "unallocated": false,
+      "unit_id": "unit:central-wales"
+    }
+  ],
+  "model_evidence": [
+    {
+      "cells": 218,
+      "mean_brownfield": 0.0598,
+      "mean_confidence": 0.7647,
+      "mean_geology": 0.7656,
+      "mean_support": 0.0,
+      "model": "placer_gold"
+    },
+    {
+      "cells": 218,
+      "mean_brownfield": 0.1809,
+      "mean_confidence": 0.7214,
+      "mean_geology": 0.7242,
+      "mean_support": 0.0,
+      "model": "stratabound_au_as"
+    },
+    {
+      "cells": 218,
+      "mean_brownfield": 0.169,
+      "mean_confidence": 0.6015,
+      "mean_geology": 0.6015,
+      "mean_support": 0.0,
+      "model": "orogenic_gold"
+    },
+    {
+      "cells": 218,
+      "mean_brownfield": 0.1995,
+      "mean_confidence": 0.5909,
+      "mean_geology": 0.5909,
+      "mean_support": 0.0,
+      "model": "polymetallic_vein_ag_au"
+    },
+    {
+      "cells": 218,
+      "mean_brownfield": 0.1995,
+      "mean_confidence": 0.5901,
+      "mean_geology": 0.5901,
+      "mean_support": 0.0,
+      "model": "vms_cu_pb_zn_ag"
+    },
+    {
+      "cells": 218,
+      "mean_brownfield": 0.2526,
+      "mean_confidence": 0.4642,
+      "mean_geology": 0.4642,
+      "mean_support": 0.1741,
+      "model": "volcanic_hosted_ag_au"
+    },
+    {
+      "cells": 218,
+      "mean_brownfield": 0.2103,
+      "mean_confidence": 0.4429,
+      "mean_geology": 0.4429,
+      "mean_support": 0.1741,
+      "model": "epithermal_au_ag"
+    },
+    {
+      "cells": 218,
+      "mean_brownfield": 0.2103,
+      "mean_confidence": 0.2661,
+      "mean_geology": 0.2661,
+      "mean_support": 0.1741,
+      "model": "porphyry_cu_au_mo"
+    },
+    {
+      "cells": 218,
+      "mean_brownfield": 0.2357,
+      "mean_confidence": 0.0,
+      "mean_geology": 0.0,
+      "mean_support": 0.1741,
+      "model": "carbonate_hosted_cu_ag"
+    },
+    {
+      "cells": 218,
+      "mean_brownfield": 0.169,
+      "mean_confidence": 0.0,
+      "mean_geology": 0.0,
+      "mean_support": 0.1741,
+      "model": "mvt_pb_zn_ag"
+    }
+  ],
+  "region": {
+    "citation_ids": "cite-gcr-v36-wales;cite-bgs-or1014",
+    "name": "Central Wales Orefield",
+    "region_id": "central-wales"
+  },
+  "tracts": [],
+  "unit": {
+    "area_km2": 219.502,
+    "boundary_basis": "site_envelope",
+    "boundary_source": "site_envelope",
+    "citation_ids": "cite-gcr-v36-wales;cite-bick-mid-wales",
+    "commodity": "AG",
+    "deposit_model": "polymetallic_vein_ag_au",
+    "geom_wkt": "POLYGON ((-3.6532343678863843 52.036514030072325, -3.6542392462139457 52.03483539753447, -3.6555096230344795 52.03322667419488, -3.6570328922544766 52.03170378813429, -3.6587939483320397 52.030281815949984, -3.6607753365388183 52.02897483377232, -3.6629574262421114 52.02779577822335, -3.665318605476057 52.026756318679595, -3.6678354948703284 52.02586674208745, -3.670483178823647 52.02513585145661, -3.6732354516489867 52.02457087902078, -3.6760650762786136 52.024177414912046, -3.6789440530014357 52.0239593520426, -3.681843895612896 52.023918847730144, -3.6847359122898458 52.024056302438936, -3.687591488459734 52.024370355843544, -3.8429964850183116 52.04631868525074, -3.8457013372482645 52.046784211262356, -3.84832107694628 52.047407965105904, -3.850831425038498 52.04818416660832, -3.853209112862989 52.04910562266458, -3.855432097320339 52.05016379368945, -3.857479764842823 52.051348872523285, -3.8593331223091503 52.05264987507102, -3.860974973145328 52.054054741846365, -3.862390076981508 52.05555044949185, -3.863565291379114 52.05712313125356, -3.864489694300773 52.05875820530522, -3.8651546861666843 52.060440509742904, -3.8786278850933806 52.10338681097783, -3.879052535661252 52.10526656724637, -3.87915302596216 52.10716341502031, -3.878928194938608 52.10905621549853, -3.8783805073853905 52.11092387232706, -3.8652119253385586 52.145301350034885, -3.8643718051381355 52.14707796782108, -3.863239224286754 52.14879204191616, -3.861826152348438 52.15042540720533, -3.8601475361001554 52.151960751921884, -3.8582211421292274 52.15338180143239, -3.8560673692690415 52.154673491086974, -3.8537090328326675 52.15582212628346, -3.8511711229163508 52.156815528030364, -3.8484805393335093 52.157643162444934, -3.8456658060016484 52.15829625279454, -3.7760360220222693 52.1719537303025, -3.7730657271325927 52.1724312352124, -3.770030325494182 52.17271453530536, -3.7669633217120677 52.172800503100184, -3.763898570602565 52.17268818928638, -3.6891188194891833 52.16748901481064, -3.686257601234946 52.167200135528475, -3.683457039279828 52.1667383359351, -3.6807447088941334 52.166108163110586, -3.678147313636809 52.16531582191374, -3.675690421684482 52.16436911368936, -3.6733982135215086 52.163277359215826, -3.671293243505399 52.16205130666354, -3.6693962176763795 52.16070302548375, -3.6677257900103526 52.15924578728714, -3.666298379122619 52.1576939349002, -3.6651280072180485 52.156062740902975, -3.641822723650232 52.11862571052109, -3.640962194519827 52.117019567856445, -3.6403506923063302 52.11537074862741, -3.639993602355092 52.113693848220116, -3.63989405660652 52.112003708967464, -3.6400529068744585 52.11031528871224, -3.652058305281983 52.0400140047231, -3.652504968968182 52.038245949708674, -3.6532343678863843 52.036514030072325))",
+    "name": "Nantymwyn",
+    "notes": "Southern Central Wales outlier near Rhandirmwyn/Llandovery.",
+    "parent_region": "central-wales",
+    "priority": 34,
+    "source_feature_id": "",
+    "unit_id": "unit:nantymwyn"
+  }
+}

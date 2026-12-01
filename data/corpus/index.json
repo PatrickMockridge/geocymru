@@ -1,0 +1,16 @@
+{
+  "attribution": "OCR text is labelled as OCR and is not a factual authority.",
+  "counts": {
+    "citation_only": 4,
+    "indexed": 12,
+    "pages": 5232,
+    "passages": 13790,
+    "works": 16
+  },
+  "generated_at": "2026-11-28T19:18:11+00:00",
+  "rights": {
+    "in_copyright": 4,
+    "ogl": 2,
+    "public_domain": 10
+  }
+}

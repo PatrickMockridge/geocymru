@@ -1,0 +1,63 @@
+{
+  "asset": {
+    "as_of": "2026-11-28",
+    "asset_type": "licence_area",
+    "citation_ids": [
+      "cite-coal-industry-act-1994",
+      "cite-mra-coal-licence-areas"
+    ],
+    "commodity_focus": [
+      "COAL"
+    ],
+    "district_id": "",
+    "id": "tenure:asset:wales-coal-estate",
+    "label": "Unworked coal in Wales (statutory vesting)",
+    "operator_id": "",
+    "operator_label": "",
+    "site_ids": [],
+    "status": {}
+  },
+  "citation_ids": [
+    "cite-coal-industry-act-1994",
+    "cite-mra-coal-licence-areas"
+  ],
+  "filings": [],
+  "permits": [],
+  "rights": [
+    {
+      "area_ha": null,
+      "as_of": "2026-11-28",
+      "asset_id": "tenure:asset:wales-coal-estate",
+      "basis": "source:legislation:coal_industry_act_1994",
+      "citation_ids": [
+        "cite-coal-industry-act-1994",
+        "cite-mra-coal-licence-areas"
+      ],
+      "confidence": 0.95,
+      "display": true,
+      "evidence_class": "stated",
+      "grantor_kind": "public_body",
+      "grantor_label": "Mining Remediation Authority",
+      "grantor_org_id": "tenure:org:mining-remediation-authority",
+      "holder_kind": "public_body",
+      "holder_label": "Mining Remediation Authority",
+      "holder_org_id": "tenure:org:mining-remediation-authority",
+      "id": "tenure:right:wales-coal-vesting",
+      "instrument_kind": "vesting",
+      "instrument_reference": "Coal Industry Act 1994 section 7",
+      "mineral_scope": "Unworked coal and coal mines",
+      "minerals": [
+        "COAL"
+      ],
+      "note": "Statutory vesting of unworked coal and coal mines. It does not extend to other minerals, and it is not a statement about any particular site.\n",
+      "registration_status": "unknown",
+      "right_kind": "mra_coal_vesting",
+      "tenure_basis": "statutory_vesting",
+      "title_number": "",
+      "valid_from_year": 1994,
+      "valid_to_year": null
+    }
+  ],
+  "status": [],
+  "status_history": []
+}

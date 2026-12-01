@@ -1,0 +1,192 @@
+{
+  "anchors": [
+    {
+      "citation_ids": "cite-bgs-or1014",
+      "commodity": "AG",
+      "parent_record_id": "rec:central-wales-silver",
+      "period_end": 1920,
+      "period_start": 1845,
+      "quality": "recorded",
+      "recorded_oz": 756142.0,
+      "site_id": "wls:van-c197dd",
+      "unit_id": "unit:van-llanidloes"
+    }
+  ],
+  "estimates": [
+    {
+      "allocation_share": 0.3025,
+      "anchors": 1,
+      "assumptions": "{\"allocation_method\": \"recorded_anchor_share\", \"draws\": 20000, \"recorded_oz\": 2500000.0, \"seed\": 20261128, \"underreporting_uplift_median\": 0.08, \"underreporting_uplift_sigma\": 0.8}",
+      "basis": "parent_record_share:recorded_anchor",
+      "citation_ids": "cite-bgs-or1014;cite-nerc-cwmystwyth;cite-ridgway-silver-1983",
+      "commodity": "AG",
+      "confidence": 0.7,
+      "estimate_id": "pest:unit:unit:van-llanidloes:ag-central-wales",
+      "mean_oz": 839755.61,
+      "method": "bayesian_monte_carlo",
+      "n_draws": 20000,
+      "p10_oz": 777685.74,
+      "p50_oz": 817281.59,
+      "p90_oz": 926670.94,
+      "parent_record_id": "rec:central-wales-silver",
+      "prior_only": false,
+      "recorded_oz": 756142.0,
+      "region_id": "unit:central-wales",
+      "scope": "unit",
+      "tier": "anchored",
+      "unallocated": false,
+      "unit_id": "unit:van-llanidloes"
+    },
+    {
+      "allocation_share": 0.209,
+      "anchors": 0,
+      "assumptions": "{\"allocation_method\": \"unallocated_residual\", \"draws\": 20000, \"recorded_oz\": 2500000.0, \"seed\": 20261128, \"underreporting_uplift_median\": 0.08, \"underreporting_uplift_sigma\": 0.8}",
+      "basis": "parent_residual:unallocated",
+      "citation_ids": "cite-bgs-or1014;cite-nerc-cwmystwyth;cite-ridgway-silver-1983",
+      "commodity": "AG",
+      "confidence": 0.25,
+      "estimate_id": "pest:unallocated:ag-central-wales",
+      "mean_oz": 580212.13,
+      "method": "bayesian_monte_carlo",
+      "n_draws": 20000,
+      "p10_oz": 537326.21,
+      "p50_oz": 564684.16,
+      "p90_oz": 640264.52,
+      "parent_record_id": "rec:central-wales-silver",
+      "prior_only": true,
+      "recorded_oz": 522441.0,
+      "region_id": "unit:central-wales",
+      "scope": "unallocated",
+      "tier": "anchored",
+      "unallocated": true,
+      "unit_id": "unit:central-wales"
+    },
+    {
+      "allocation_share": 1.0,
+      "anchors": 16,
+      "assumptions": "{\"draws\": 20000, \"recorded_oz\": 2500000.0, \"seed\": 20261128, \"underreporting_uplift_median\": 0.08, \"underreporting_uplift_sigma\": 0.8}",
+      "basis": "parent_record",
+      "citation_ids": "cite-bgs-or1014;cite-nerc-cwmystwyth;cite-ridgway-silver-1983",
+      "commodity": "AG",
+      "confidence": 0.7,
+      "estimate_id": "pest:parent:rec:central-wales-silver",
+      "mean_oz": 2776448.12,
+      "method": "bayesian_monte_carlo",
+      "n_draws": 20000,
+      "p10_oz": 2571229.14,
+      "p50_oz": 2702143.21,
+      "p90_oz": 3063812.56,
+      "parent_record_id": "rec:central-wales-silver",
+      "prior_only": false,
+      "recorded_oz": 2500000.0,
+      "region_id": "unit:central-wales",
+      "scope": "parent_record",
+      "tier": "anchored",
+      "unallocated": false,
+      "unit_id": "unit:central-wales"
+    }
+  ],
+  "model_evidence": [
+    {
+      "cells": 274,
+      "mean_brownfield": 0.2568,
+      "mean_confidence": 0.8093,
+      "mean_geology": 0.8161,
+      "mean_support": 0.0,
+      "model": "stratabound_au_as"
+    },
+    {
+      "cells": 274,
+      "mean_brownfield": 0.1363,
+      "mean_confidence": 0.7462,
+      "mean_geology": 0.7463,
+      "mean_support": 0.0,
+      "model": "placer_gold"
+    },
+    {
+      "cells": 274,
+      "mean_brownfield": 0.6089,
+      "mean_confidence": 0.6703,
+      "mean_geology": 0.6703,
+      "mean_support": 0.0,
+      "model": "polymetallic_vein_ag_au"
+    },
+    {
+      "cells": 274,
+      "mean_brownfield": 0.2547,
+      "mean_confidence": 0.67,
+      "mean_geology": 0.67,
+      "mean_support": 0.0,
+      "model": "orogenic_gold"
+    },
+    {
+      "cells": 274,
+      "mean_brownfield": 0.6167,
+      "mean_confidence": 0.5857,
+      "mean_geology": 0.5857,
+      "mean_support": 0.0,
+      "model": "vms_cu_pb_zn_ag"
+    },
+    {
+      "cells": 274,
+      "mean_brownfield": 0.6431,
+      "mean_confidence": 0.4797,
+      "mean_geology": 0.4797,
+      "mean_support": 0.2094,
+      "model": "volcanic_hosted_ag_au"
+    },
+    {
+      "cells": 274,
+      "mean_brownfield": 0.2984,
+      "mean_confidence": 0.4314,
+      "mean_geology": 0.4314,
+      "mean_support": 0.2094,
+      "model": "epithermal_au_ag"
+    },
+    {
+      "cells": 274,
+      "mean_brownfield": 0.2984,
+      "mean_confidence": 0.0515,
+      "mean_geology": 0.0515,
+      "mean_support": 0.2094,
+      "model": "porphyry_cu_au_mo"
+    },
+    {
+      "cells": 274,
+      "mean_brownfield": 0.6148,
+      "mean_confidence": 0.0,
+      "mean_geology": 0.0,
+      "mean_support": 0.2094,
+      "model": "carbonate_hosted_cu_ag"
+    },
+    {
+      "cells": 274,
+      "mean_brownfield": 0.6073,
+      "mean_confidence": 0.0,
+      "mean_geology": 0.0,
+      "mean_support": 0.2094,
+      "model": "mvt_pb_zn_ag"
+    }
+  ],
+  "region": {
+    "citation_ids": "cite-gcr-v36-wales;cite-bgs-or1014",
+    "name": "Central Wales Orefield",
+    "region_id": "central-wales"
+  },
+  "tracts": [],
+  "unit": {
+    "area_km2": 268.449,
+    "boundary_basis": "site_envelope",
+    "boundary_source": "site_envelope",
+    "citation_ids": "cite-gcr-v36-wales;cite-bick-mid-wales",
+    "commodity": "AG",
+    "deposit_model": "polymetallic_vein_ag_au",
+    "geom_wkt": "POLYGON ((-3.713688548318718 52.3821973262882, -3.716506119531177 52.38227649362772, -3.719298322724707 52.38252056968557, -3.722039451106098 52.38292730710479, -3.7247042665046757 52.383492960918126, -3.7272682309682166 52.38421232291525, -3.729707732021831 52.385078769439595, -3.7320002995471904 52.38608432218231, -3.7341248123113084 52.38721972142202, -3.7360616922628695 52.38847451104654, -3.7377930848195353 52.389837134584894, -3.739303023490922 52.39129504137728, -3.740577577318198 52.39283480191713, -3.7416049797615325 52.39444223131481, -3.7423757378299927 52.39610251975692, -3.742882720423372 52.39780036876912, -3.743121225040966 52.399520132035825, -3.7474327147174495 52.471385228819955, -3.747400792694261 52.47311002072913, -3.7470983048608755 52.47482500379127, -3.7465280050818706 52.47651438694327, -3.745695114645846 52.47816261304302, -3.744607275271482 52.47975450222857, -3.7432744797254403 52.48127539186435, -3.7417089806550243 52.482711271778534, -3.7399251784441683 52.48404891353823, -3.7379394891007416 52.48527599256097, -3.735770193374203 52.486381201927145, -3.733437268483166 52.4873543568322, -3.7309622040008583 52.488186488704606, -3.7283678036004204 52.488869928109565, -3.569121401381015 52.525254778440306, -3.566305226237394 52.52579937394304, -3.5634137575970732 52.526169214028236, -3.560476078272474 52.52636057834399, -3.5575217376666233 52.52637154171126, -3.554580453480673 52.52620199356961, -3.5516818116940865 52.52585363910468, -3.548854967890233 52.525329982045065, -3.5461283529857037 52.52463628930453, -3.5435293863741832 52.52377953783102, -3.5410841994158253 52.52276834420582, -3.491672554360944 52.50002580502471, -3.4892641761930614 52.49878744355237, -3.487086318641772 52.4973992057878, -3.485163871700246 52.4958769715924, -3.483518796926183 52.49423815195436, -3.4821698769256173 52.492501489403764, -3.455833991580626 52.45326941716949, -3.454965245940772 52.45179347159529, -3.454310425527773 52.450276876692655, -3.453874494063855 52.44873118000875, -3.4536607473933785 52.44716814947219, -3.4506840550967226 52.40135173385033, -3.450713342952165 52.399565543445334, -3.4510322570584675 52.397789946822705, -3.451637614766106 52.39604247105524, -3.452523407684385 52.394340363581684, -3.453680862262776 52.39270042209669, -3.455098527537511 52.39113882895403, -3.4567623891327126 52.389670991708165, -3.4586560083532496 52.38831139135691, -3.4607606849672328 52.38707343976951, -3.463055642051796 52.38596934769237, -3.4655182310683426 52.38501000461926, -3.4681241551444213 52.38420487169579, -3.4708477083702243 52.38356188869906, -3.4736620287697444 52.38308739599611, -3.476539362480817 52.38278607223792, -3.4794513365756226 52.38266088839317, -3.508824603928279 52.38228946467614, -3.5094585474307993 52.38228555458301, -3.713688548318718 52.3821973262882))",
+    "name": "Van and Llanidloes",
+    "notes": "Van inlier and Llanidloes mines; Van was the largest producer.",
+    "parent_region": "central-wales",
+    "priority": 32,
+    "source_feature_id": "",
+    "unit_id": "unit:van-llanidloes"
+  }
+}

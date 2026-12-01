@@ -1,0 +1,1726 @@
+{
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-source-metal-mines",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Foundational site dataset; provenance for metal mine records.",
+      "passage_id": "",
+      "publisher": "Natural Resources Wales",
+      "quote": "",
+      "scope": "national",
+      "source_id": "metal_mines",
+      "tier": 1,
+      "title": "NRW Metal Mines",
+      "url": "https://datamap.gov.wales/layers/geonode:nrw_metal_mines",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-source-minescan",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Foundational site dataset; provenance for site existence and commodity.",
+      "passage_id": "",
+      "publisher": "Natural Resources Wales",
+      "quote": "",
+      "scope": "national",
+      "source_id": "minescan",
+      "tier": 1,
+      "title": "MINESCAN mine sites",
+      "url": "https://datamap.gov.wales/layers/geonode:nrw_minescan",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-geocymru-districts",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Project synthesis; structural context only, never a tier-1/2 anchor.",
+      "passage_id": "",
+      "publisher": "GeoCymru contributors",
+      "quote": "",
+      "scope": "national",
+      "source_id": "geocymru_curated",
+      "tier": 3,
+      "title": "GeoCymru approximate mining districts",
+      "url": "https://github.com/PatrickMockridge/geocymru",
+      "work_id": "",
+      "year": null
+    }
+  ],
+  "context_sites": [],
+  "documented_sites": [
+    {
+      "basis": "curated:site_link:stone-and-industrial-minerals",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.9,
+      "lat": 52.822858556731205,
+      "lon": -4.638711468740298,
+      "name": "BENALLT",
+      "site_id": "wls:benallt-b55c40",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:stone-and-industrial-minerals",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.9,
+      "lat": 52.532509877162354,
+      "lon": -3.682027175936109,
+      "name": "DYLIFE",
+      "site_id": "wls:dylife-adf203",
+      "site_type": "mine_underground"
+    }
+  ],
+  "stops": [
+    {
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "entity_ids": [],
+      "lat": 51.62,
+      "lon": -3.6,
+      "node_id": "district:south_wales_limestone",
+      "site_ids": [],
+      "stop_index": 0,
+      "text": "South Wales limestone quarries supplied lime for agriculture, building and industry. Lime kilns and cement works turned the stone into a range of products.\n\n\nThe register records many quarry and working sites; the history graph adds representative documented quarries, not a claim that every quarry is historic.\n",
+      "theme_id": "hist:theme:stone-and-industrial-minerals",
+      "title": "South Wales limestone",
+      "zoom": 10.0
+    },
+    {
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "entity_ids": [],
+      "lat": 51.62,
+      "lon": -3.6,
+      "node_id": "district:south_wales_limestone",
+      "site_ids": [],
+      "stop_index": 1,
+      "text": "Limestone was burned in lime kilns and used in mortar, agriculture and construction. Sandstone and other building stones were quarried across Wales.\n\n\nThe history of stone quarrying is closely tied to transport: tramroads, canals and railways moved heavy stone to market.\n",
+      "theme_id": "hist:theme:stone-and-industrial-minerals",
+      "title": "Lime and building stone",
+      "zoom": 9.0
+    },
+    {
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "entity_ids": [
+        "hist:place:benallt"
+      ],
+      "lat": 52.82,
+      "lon": -4.55,
+      "node_id": "hist:place:benallt",
+      "site_ids": [
+        "wls:benallt-b55c40"
+      ],
+      "stop_index": 2,
+      "text": "Manganese was worked at Benallt on the Llŷn peninsula and at other small Welsh mines. It was used in steelmaking and other industrial processes.\n\n\nThe scale was modest compared with coal or slate, but the workings are part of the wider industrial mineral story.\n",
+      "theme_id": "hist:theme:stone-and-industrial-minerals",
+      "title": "Manganese at Benallt",
+      "zoom": 12.0
+    },
+    {
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "entity_ids": [
+        "hist:place:dylife"
+      ],
+      "lat": 52.53,
+      "lon": -3.68,
+      "node_id": "hist:place:dylife",
+      "site_ids": [
+        "wls:dylife-adf203"
+      ],
+      "stop_index": 3,
+      "text": "Dylife was a lead mining area in mid Wales, and barytes was worked there and elsewhere as an industrial mineral.\n\n\nBarytes is used in drilling muds, paints and other products. The graph records it as a separate mineral story, not as lead.\n",
+      "theme_id": "hist:theme:stone-and-industrial-minerals",
+      "title": "Barytes at Dylife",
+      "zoom": 12.0
+    }
+  ],
+  "thematic_sites": [
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 53.145653,
+      "lon": -3.192470284,
+      "name": "Aberduna Quarry",
+      "site_id": "wls:aberduna-quarry-317fad",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:barytes-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.59863146356371,
+      "lon": -3.3892697179352536,
+      "name": "ADFA",
+      "site_id": "wls:adfa-abc865",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.833181516366686,
+      "lon": -4.073680451316669,
+      "name": "Artro",
+      "site_id": "wls:artro-1fe456",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.833181516366686,
+      "lon": -4.073680451316669,
+      "name": "ASTRO",
+      "site_id": "wls:astro-6a72f5",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.73010161976406,
+      "lon": -4.055454114958956,
+      "name": "BARMOUTH",
+      "site_id": "wls:barmouth-6351f6",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 51.88865,
+      "lon": -4.03285,
+      "name": "Birdshill Quarry",
+      "site_id": "wls:birdshill-quarry-c12cfd",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 51.787472222,
+      "lon": -3.090194444,
+      "name": "Blaen Pig Quarries",
+      "site_id": "wls:blaen-pig-quarries-53ee79",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:barytes-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 53.07869737249924,
+      "lon": -3.3106291971237045,
+      "name": "Bron Eyarth",
+      "site_id": "wls:bron-eyarth-055098",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:barytes-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.47105644323929,
+      "lon": -3.5957779152252525,
+      "name": "Bryntail",
+      "site_id": "wls:bryntail-d9e0b0",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:barytes-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.71292894478097,
+      "lon": -3.0242974872562036,
+      "name": "BULTHY",
+      "site_id": "wls:bulthy-337be6",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 53.131156812,
+      "lon": -3.193070187,
+      "name": "Burley Hill Quarry",
+      "site_id": "wls:burley-hill-quarry-02867f",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 53.005067257540446,
+      "lon": -4.354677939335137,
+      "name": "Bwlch Mawr",
+      "site_id": "wls:bwlch-mawr-97c78e",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.7599018237752,
+      "lon": -4.047965033339838,
+      "name": "BWLCH Y RHARGYR",
+      "site_id": "wls:bwlch-y-rhargyr-492572",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.77512352515311,
+      "lon": -3.944898500088808,
+      "name": "CAE MAB SEIFION",
+      "site_id": "wls:cae-mab-seifion-cdedcd",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.86421515793091,
+      "lon": -4.046933317866713,
+      "name": "Cae Newydd",
+      "site_id": "wls:cae-newydd-8e802d",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:barytes-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.56806366735214,
+      "lon": -3.038622988903633,
+      "name": "CALCOT",
+      "site_id": "wls:calcot-2deab2",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.8579702400117,
+      "lon": -4.095658572064011,
+      "name": "CAPEL ENGEDI",
+      "site_id": "wls:capel-engedi-9981b3",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 52.965972222,
+      "lon": -4.478638888,
+      "name": "Carreg-y-Llam Quarry",
+      "site_id": "wls:carreg-y-llam-quarry-492ee2",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.89222584883615,
+      "lon": -3.9858165629759923,
+      "name": "CEFN CLAWDD",
+      "site_id": "wls:cefn-clawdd-003bfa",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.82504446772872,
+      "lon": -4.076261441287951,
+      "name": "Cefn Cymerau",
+      "site_id": "wls:cefn-cymerau-08c298",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 53.163416666,
+      "lon": -3.198277777,
+      "name": "Cefn Mawr Quarry",
+      "site_id": "wls:cefn-mawr-quarry-05cdb1",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.90833715913487,
+      "lon": -4.043065014771425,
+      "name": "CEFN TREVOR BACH",
+      "site_id": "wls:cefn-trevor-bach-5ba6e2",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.73282240938036,
+      "lon": -4.054100980246325,
+      "name": "CEL FAWR",
+      "site_id": "wls:cel-fawr-966d96",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.727432133501146,
+      "lon": -4.053847533573184,
+      "name": "Cell Fechan",
+      "site_id": "wls:cell-fechan-2d8827",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 51.628949,
+      "lon": -2.7873748,
+      "name": "Cewere Quarry and Limekiln",
+      "site_id": "wls:cewere-quarry-and-limekiln-2d2996",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.819475273076335,
+      "lon": -4.034440680996396,
+      "name": "CILYCHWYN",
+      "site_id": "wls:cilychwyn-2b12dc",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 51.832007,
+      "lon": -4.0082418,
+      "name": "Cilyrychen Quarry",
+      "site_id": "wls:cilyrychen-quarry-f5b09a",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 51.839992,
+      "lon": -3.9694608,
+      "name": "Cincoed Limestone Quarries and Kilns",
+      "site_id": "wls:cincoed-limestone-quarries-and-kilns-9e6b1d",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:barytes-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.57263517695093,
+      "lon": -3.0298775965880353,
+      "name": "CLIFFDALE",
+      "site_id": "wls:cliffdale-886057",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:barytes-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 51.582669624346636,
+      "lon": -3.134345834430965,
+      "name": "CLIVE",
+      "site_id": "wls:clive-8f6a26",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.831410724178575,
+      "lon": -4.072111554198033,
+      "name": "COED",
+      "site_id": "wls:coed-436ffc",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.910565850092475,
+      "lon": -4.0178871602736645,
+      "name": "Coed Caerwych",
+      "site_id": "wls:coed-caerwych-1ebc71",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.86888111644544,
+      "lon": -4.088755569504623,
+      "name": "COED HARLECH",
+      "site_id": "wls:coed-harlech-300098",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:barytes-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 53.09026446626717,
+      "lon": -3.321433577360524,
+      "name": "COED MARCHON",
+      "site_id": "wls:coed-marchon-9065f7",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 51.768812,
+      "lon": -3.1119359,
+      "name": "Coity Quarry and Incline",
+      "site_id": "wls:coity-quarry-and-incline-333ed9",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 51.78262119760527,
+      "lon": -4.860289583006713,
+      "name": "CONAGA DINGLE TRIALS",
+      "site_id": "wls:conaga-dingle-trials-863200",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.84170484076121,
+      "lon": -4.048843825163753,
+      "name": "CRAFNANT",
+      "site_id": "wls:crafnant-1e6c86",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-limestone",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.7,
+      "lat": 51.600969,
+      "lon": -3.3586042,
+      "name": "Craig-yr-Hesg Quarry",
+      "site_id": "wls:craig-yr-hesg-quarry-2851a1",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 51.814708,
+      "lon": -3.6996546,
+      "name": "Cribarth Limestone Quarries and Tramroads",
+      "site_id": "wls:cribarth-limestone-quarries-and-tramroads-ef6eb5",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.8698858664745,
+      "lon": -4.030856235913997,
+      "name": "Cwm Bychan",
+      "site_id": "wls:cwm-bychan-a1bfe0",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.8698858664745,
+      "lon": -4.030856235913997,
+      "name": "CWM MAWR NO.1",
+      "site_id": "wls:cwm-mawr-no-1-12d0ab",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.86354643804876,
+      "lon": -4.033531297988272,
+      "name": "CWM MAWR NO.2",
+      "site_id": "wls:cwm-mawr-no-2-8ff114",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.774030136048374,
+      "lon": -3.956710071661099,
+      "name": "Cwm Mynach",
+      "site_id": "wls:cwm-mynach-c63c07",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:barytes-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.834847555956294,
+      "lon": -3.408673499489316,
+      "name": "Cwm Orog",
+      "site_id": "wls:cwm-orog-7ead8b",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.843086590645186,
+      "lon": -4.020695524874673,
+      "name": "CWM YR AFON",
+      "site_id": "wls:cwm-yr-afon-f2fa4d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:barytes-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 51.85672350677732,
+      "lon": -4.266632018658083,
+      "name": "Cystanog",
+      "site_id": "wls:cystanog-4d69fe",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.94358972270685,
+      "lon": -3.6875303403244915,
+      "name": "Ddol Fawr",
+      "site_id": "wls:ddol-fawr-cdf73b",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.78356866918522,
+      "lon": -3.9778982887057706,
+      "name": "DIFFWYS NEW",
+      "site_id": "wls:diffwys-new-c96d17",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.795297433512815,
+      "lon": -3.9754640022087764,
+      "name": "DIFFWYS OLD",
+      "site_id": "wls:diffwys-old-766df6",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.47766542911033,
+      "lon": -3.8227822356760757,
+      "name": "DROSGOL",
+      "site_id": "wls:drosgol-e92ad9",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.7599018237752,
+      "lon": -4.047965033339838,
+      "name": "Egryn",
+      "site_id": "wls:egryn-944d0a",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 52.985972222,
+      "lon": -4.440583333,
+      "name": "Eifl Quarry",
+      "site_id": "wls:eifl-quarry-c91d83",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:barytes-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 53.0913115826441,
+      "lon": -3.3080259651434503,
+      "name": "EYARTH",
+      "site_id": "wls:eyarth-064b3c",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.93332703437189,
+      "lon": -4.001090223348911,
+      "name": "Felinrhyd Fach",
+      "site_id": "wls:felinrhyd-fach-363e0f",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.87535222396358,
+      "lon": -4.026653654039136,
+      "name": "FFRIDD LLWYN GURFAL",
+      "site_id": "wls:ffridd-llwyn-gurfal-088f11",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 51.967308868539476,
+      "lon": -4.9564905441116975,
+      "name": "Fishguard Manganese",
+      "site_id": "wls:fishguard-manganese-875845",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.84855259889826,
+      "lon": -4.016494155851877,
+      "name": "Foel-Ddu",
+      "site_id": "wls:foel-ddu-514686",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.76649614379341,
+      "lon": -4.0304869056738015,
+      "name": "Foel Wen",
+      "site_id": "wls:foel-wen-6cf446",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.94643284534784,
+      "lon": -3.7397343006194443,
+      "name": "Fridd Nant Yr Helfa",
+      "site_id": "wls:fridd-nant-yr-helfa-3ab36c",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.90500494145475,
+      "lon": -3.6176305676948344,
+      "name": "Fron Feuno",
+      "site_id": "wls:fron-feuno-338a3b",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 52.146286,
+      "lon": -3.5412427,
+      "name": "Garth Bank Quarry",
+      "site_id": "wls:garth-bank-quarry-905d9a",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.73115364068264,
+      "lon": -4.046616962929574,
+      "name": "Gell Fawr",
+      "site_id": "wls:gell-fawr-c83646",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 51.687861111,
+      "lon": -3.282111111,
+      "name": "Gelligaer Quarry",
+      "site_id": "wls:gelligaer-quarry-a90e5b",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 52.88175,
+      "lon": -4.399805555,
+      "name": "Gimlet Quarry",
+      "site_id": "wls:gimlet-quarry-6c466d",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 53.029305555,
+      "lon": -3.401555555,
+      "name": "Graig Lelo Quarry",
+      "site_id": "wls:graig-lelo-quarry-b7818c",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 53.101027777,
+      "lon": -3.188916666,
+      "name": "Graig Quarry",
+      "site_id": "wls:graig-quarry-502609",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.81985462732708,
+      "lon": -4.012196623632082,
+      "name": "GRAIG UCHAF",
+      "site_id": "wls:graig-uchaf-acc274",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 51.663277777,
+      "lon": -3.11925,
+      "name": "Hafod Quarry",
+      "site_id": "wls:hafod-quarry-f231b7",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.7508924550898,
+      "lon": -4.049024093893886,
+      "name": "HAFOTTY",
+      "site_id": "wls:hafotty-fd517d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.80828566401584,
+      "lon": -4.05765772022626,
+      "name": "Hendre",
+      "site_id": "wls:hendre-7dc07b",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 53.20126221796946,
+      "lon": -3.1960946661881464,
+      "name": "HENDRE",
+      "site_id": "wls:hendre-c7885a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.80828566401584,
+      "lon": -4.05765772022626,
+      "name": "HENDRE NO.1",
+      "site_id": "wls:hendre-no-1-199324",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.91954956173694,
+      "lon": -4.018304984198535,
+      "name": "HENDRECERRIG",
+      "site_id": "wls:hendrecerrig-8eb0f5",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.988485834520226,
+      "lon": -4.374635379965688,
+      "name": "LLANAELHAIARN",
+      "site_id": "wls:llanaelhaiarn-e9a10b",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 53.288361111,
+      "lon": -3.653555555,
+      "name": "Llanddulas Quarry",
+      "site_id": "wls:llanddulas-quarry-72244f",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.86610765100342,
+      "lon": -4.093079439011514,
+      "name": "Lliam y Lleidr",
+      "site_id": "wls:lliam-y-lleidr-521fab",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.88753456084334,
+      "lon": -3.9974934626140395,
+      "name": "LLYN DU BACH",
+      "site_id": "wls:llyn-du-bach-7ee574",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.89195142725321,
+      "lon": -4.002156341176797,
+      "name": "LLYN DYWARCHEN",
+      "site_id": "wls:llyn-dywarchen-9fff9c",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.886334969831154,
+      "lon": -4.015274928654709,
+      "name": "LLYN EIDDEW MAWR",
+      "site_id": "wls:llyn-eiddew-mawr-39d939",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-limestone",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.7,
+      "lat": 51.5808,
+      "lon": -3.33924,
+      "name": "Maendy Quarry",
+      "site_id": "wls:maendy-quarry-93eb8b",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:barytes-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 53.276836098723514,
+      "lon": -3.6436389338821202,
+      "name": "Mine W of Tan yr Ywen",
+      "site_id": "wls:mine-w-of-tan-yr-ywen-ee151f",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 53.06036812,
+      "lon": -3.1176815,
+      "name": "Minera Quarry Nature Reserve",
+      "site_id": "wls:minera-quarry-nature-reserve-7c0eeb",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 53.29895,
+      "lon": -3.4081048,
+      "name": "Moel Hiraddug Quarries",
+      "site_id": "wls:moel-hiraddug-quarries-9c44a4",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.94678093999607,
+      "lon": -3.77695829364472,
+      "name": "MOEL MOCHOWGRYN",
+      "site_id": "wls:moel-mochowgryn-09dfe4",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.93894871161137,
+      "lon": -3.6977665278155554,
+      "name": "MOEL NODOL",
+      "site_id": "wls:moel-nodol-2f15ce",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.809567690965174,
+      "lon": -4.035461673612787,
+      "name": "MOELFRE",
+      "site_id": "wls:moelfre-adecf3",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.93894871161137,
+      "lon": -3.6977665278155554,
+      "name": "Mynydd Nodol",
+      "site_id": "wls:mynydd-nodol-841882",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.807162675577544,
+      "lon": -4.657050589097042,
+      "name": "NANT",
+      "site_id": "wls:nant-622d1a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 53.2702393781768,
+      "lon": -3.5998977573388315,
+      "name": "Nant Uchaf",
+      "site_id": "wls:nant-uchaf-3eb9c0",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.94553433553861,
+      "lon": -3.739698238718773,
+      "name": "OLD MINE PANTLLWYNI",
+      "site_id": "wls:old-mine-pantllwyni-f730e0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 53.22275,
+      "lon": -3.201166666,
+      "name": "Pant Quarry",
+      "site_id": "wls:pant-quarry-c0ce60",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 53.238194444,
+      "lon": -3.217833333,
+      "name": "Pant-y-pwll-dwr Quarry",
+      "site_id": "wls:pant-y-pwll-dwr-quarry-eae3f3",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.818296064397856,
+      "lon": -4.050710361207804,
+      "name": "PEN ISA'R CWM",
+      "site_id": "wls:pen-isa-r-cwm-963e29",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:barytes-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.48045601736262,
+      "lon": -3.5651941631942563,
+      "name": "Pen-y-Clun",
+      "site_id": "wls:pen-y-clun-9c1c44",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:barytes-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.79699414988058,
+      "lon": -3.3392222866653265,
+      "name": "PEN Y GARNEDD",
+      "site_id": "wls:pen-y-garnedd-afc5c2",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.84113679261558,
+      "lon": -4.081483893428276,
+      "name": "PENARTH",
+      "site_id": "wls:penarth-776fef",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 53.3041763,
+      "lon": -4.0598192,
+      "name": "Penmon Parc Quarry",
+      "site_id": "wls:penmon-parc-quarry-ac7fc3",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:barytes-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 53.267670634179915,
+      "lon": -3.3733816668399044,
+      "name": "PENNANT",
+      "site_id": "wls:pennant-15f419",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:barytes-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.803922117962394,
+      "lon": -4.720654857765648,
+      "name": "POMPREN",
+      "site_id": "wls:pompren-0741f2",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 53.128083333,
+      "lon": -3.20975,
+      "name": "Pot Hole Quarry",
+      "site_id": "wls:pot-hole-quarry-83a2fb",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 51.79742,
+      "lon": -3.0871898,
+      "name": "Pwll Du Limestone Quarry & Water Balance Lift",
+      "site_id": "wls:pwll-du-limestone-quarry-water-balance-lift-aad500",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 53.109222222,
+      "lon": -3.210916666,
+      "name": "Pystyll Gwyn Quarry",
+      "site_id": "wls:pystyll-gwyn-quarry-3d9eb2",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 53.289361111,
+      "lon": -3.669138888,
+      "name": "Raynes Quarry",
+      "site_id": "wls:raynes-quarry-83a72b",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.82097863610349,
+      "lon": -3.9988911937574194,
+      "name": "RHINOG",
+      "site_id": "wls:rhinog-d2deb2",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.82099658943076,
+      "lon": -4.641567261026659,
+      "name": "RHIW",
+      "site_id": "wls:rhiw-eefd7a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:barytes-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.54555388226442,
+      "lon": -3.0425153894422903,
+      "name": "ROUNDTAIN",
+      "site_id": "wls:roundtain-0abfcb",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.9963796695583,
+      "lon": -4.339302433336071,
+      "name": "Seler Du",
+      "site_id": "wls:seler-du-ac5b20",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.72471134596755,
+      "lon": -4.055200526370632,
+      "name": "St Johns",
+      "site_id": "wls:st-johns-ea83fd",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:stone-commodity",
+      "citation_ids": [
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.6,
+      "lat": 52.610111111,
+      "lon": -4.109055555,
+      "name": "Tonfanau Quarry",
+      "site_id": "wls:tonfanau-quarry-0e46c0",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:barytes-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 51.85052801486079,
+      "lon": -4.263343884964354,
+      "name": "TOWY SOUTH",
+      "site_id": "wls:towy-south-084de0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:barytes-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.958193427892866,
+      "lon": -3.140247633502305,
+      "name": "TY'N Y CELYN",
+      "site_id": "wls:ty-n-y-celyn-bd0966",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 51.512007467331586,
+      "lon": -3.6989394502926314,
+      "name": "TY TANGLWYST",
+      "site_id": "wls:ty-tanglwyst-c32fe6",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 53.01201,
+      "lon": -4.34462,
+      "name": "Tyddyn-Du Mine",
+      "site_id": "wls:tyddyn-du-mine-77a8c9",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.81653964832156,
+      "lon": -4.639812643032643,
+      "name": "Tyddyn Meirion",
+      "site_id": "wls:tyddyn-meirion-a81521",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:barytes-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 51.855572402952,
+      "lon": -4.270829124891037,
+      "name": "VALE OF TOWY",
+      "site_id": "wls:vale-of-towy-e33803",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.77300926495898,
+      "lon": -3.964076816810643,
+      "name": "VOTTY",
+      "site_id": "wls:votty-f28d2c",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:stone-and-industrial-minerals:manganese-commodity",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.8,
+      "lat": 52.7888662619854,
+      "lon": -3.929198118719936,
+      "name": "Y GARN",
+      "site_id": "wls:y-garn-582749",
+      "site_type": "mine_underground"
+    }
+  ],
+  "theme": {
+    "citation_ids": [
+      "cite-source-metal-mines",
+      "cite-source-minescan",
+      "cite-geocymru-districts"
+    ],
+    "commodities": [
+      "STONE",
+      "MN",
+      "BA",
+      "CALCITE"
+    ],
+    "confidence": 0.9,
+    "date_display": "18th–20th centuries",
+    "date_end": 2000,
+    "date_start": 1700,
+    "description": "Welsh mining was not only metals and coal. Limestone supplied lime kilns, cement and building stone; manganese, barytes, silica and ochre supported smaller industries.",
+    "evidence_class": "curated",
+    "id": "hist:theme:stone-and-industrial-minerals",
+    "image_attribution": "Wikimedia Commons contributor",
+    "image_licence": "Public domain",
+    "image_page_url": "https://commons.wikimedia.org/wiki/File:A_lime_kiln,_near_Neath,_south_Wales.jpeg",
+    "image_title": "A lime kiln, near Neath, south Wales.jpeg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/A_lime_kiln%2C_near_Neath%2C_south_Wales.jpeg",
+    "kind": "theme",
+    "label": "Stone, lime and industrial minerals",
+    "lenses": [
+      "resource"
+    ],
+    "region": "Wales",
+    "subject": "Industrial minerals",
+    "subtitle": "Limestone, manganese, barytes and the quieter quarries"
+  }
+}

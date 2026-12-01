@@ -1,0 +1,157 @@
+province_id,lens_id,lens_name,deposit_model,vote,confidence,rationale,citation_ids,dissent
+prov:dolgellau-gold-belt,orogenic-gold-specialist,Orogenic gold specialist,orogenic_gold,0.471,0.471,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-platten-dominy-1999,yes
+prov:dolgellau-gold-belt,stratabound-au-as-specialist,Stratabound Au-As specialist,stratabound_au_as,0.558,0.558,Weighted screening criteria for this lens.,cite-gcr-dolaucothi,yes
+prov:dolgellau-gold-belt,vms-specialist,VMS specialist,vms_cu_pb_zn_ag,0.474,0.474,Weighted screening criteria for this lens.,cite-gcr-parys,yes
+prov:dolgellau-gold-belt,mvt-specialist,MVT specialist,mvt_pb_zn_ag,0.528,0.528,Weighted screening criteria for this lens.,cite-gcr-halkyn,yes
+prov:dolgellau-gold-belt,polymetallic-vein-specialist,Polymetallic vein specialist,polymetallic_vein_ag_au,0.415,0.415,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-bgs-or1014,yes
+prov:dolgellau-gold-belt,porphyry-specialist,Porphyry specialist,porphyry_cu_au_mo,0.455,0.455,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:dolgellau-gold-belt,epithermal-specialist,Epithermal specialist,epithermal_au_ag,0.417,0.417,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:dolgellau-gold-belt,carbonate-hosted-specialist,Carbonate-hosted specialist,carbonate_hosted_cu_ag,0.556,0.556,Weighted screening criteria for this lens.,cite-gcr-v36-wales,yes
+prov:dolgellau-gold-belt,placer-specialist,Placer specialist,placer_gold,0.706,0.706,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-bgs-harlech-mrp29,yes
+prov:dolgellau-gold-belt,structural-geologist,Structural geologist,"",0.348,0.348,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-platten-dominy-1999,yes
+prov:dolgellau-gold-belt,mining-historian,Mining historian,"",0.443,0.443,Weighted screening criteria for this lens.,cite-bgs-or1014;cite-burt-mineral-statistics-1983,yes
+prov:dolgellau-gold-belt,records-sceptic,Records sceptic,"",0.413,0.413,Record completeness and prior-only status.,cite-burt-mineral-statistics-1983;cite-hansard-1891-gold-silver-wales,yes
+prov:coed-y-brenin,orogenic-gold-specialist,Orogenic gold specialist,orogenic_gold,0.653,0.653,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-platten-dominy-1999,yes
+prov:coed-y-brenin,stratabound-au-as-specialist,Stratabound Au-As specialist,stratabound_au_as,0.737,0.737,Weighted screening criteria for this lens.,cite-gcr-dolaucothi,yes
+prov:coed-y-brenin,vms-specialist,VMS specialist,vms_cu_pb_zn_ag,0.701,0.701,Weighted screening criteria for this lens.,cite-gcr-parys,yes
+prov:coed-y-brenin,mvt-specialist,MVT specialist,mvt_pb_zn_ag,0.726,0.726,Weighted screening criteria for this lens.,cite-gcr-halkyn,yes
+prov:coed-y-brenin,polymetallic-vein-specialist,Polymetallic vein specialist,polymetallic_vein_ag_au,0.6,0.6,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-bgs-or1014,yes
+prov:coed-y-brenin,porphyry-specialist,Porphyry specialist,porphyry_cu_au_mo,0.722,0.722,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:coed-y-brenin,epithermal-specialist,Epithermal specialist,epithermal_au_ag,0.662,0.662,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:coed-y-brenin,carbonate-hosted-specialist,Carbonate-hosted specialist,carbonate_hosted_cu_ag,0.721,0.721,Weighted screening criteria for this lens.,cite-gcr-v36-wales,yes
+prov:coed-y-brenin,placer-specialist,Placer specialist,placer_gold,0.868,0.85,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-bgs-harlech-mrp29,yes
+prov:coed-y-brenin,structural-geologist,Structural geologist,"",0.435,0.435,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-platten-dominy-1999,yes
+prov:coed-y-brenin,mining-historian,Mining historian,"",0.705,0.705,Weighted screening criteria for this lens.,cite-bgs-or1014;cite-burt-mineral-statistics-1983,yes
+prov:coed-y-brenin,records-sceptic,Records sceptic,"",0.413,0.413,Record completeness and prior-only status.,cite-burt-mineral-statistics-1983;cite-hansard-1891-gold-silver-wales,yes
+prov:harlech-dome,orogenic-gold-specialist,Orogenic gold specialist,orogenic_gold,0.522,0.522,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-platten-dominy-1999,yes
+prov:harlech-dome,stratabound-au-as-specialist,Stratabound Au-As specialist,stratabound_au_as,0.561,0.561,Weighted screening criteria for this lens.,cite-gcr-dolaucothi,yes
+prov:harlech-dome,vms-specialist,VMS specialist,vms_cu_pb_zn_ag,0.388,0.388,Weighted screening criteria for this lens.,cite-gcr-parys,yes
+prov:harlech-dome,mvt-specialist,MVT specialist,mvt_pb_zn_ag,0.553,0.553,Weighted screening criteria for this lens.,cite-gcr-halkyn,yes
+prov:harlech-dome,polymetallic-vein-specialist,Polymetallic vein specialist,polymetallic_vein_ag_au,0.449,0.449,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-bgs-or1014,yes
+prov:harlech-dome,porphyry-specialist,Porphyry specialist,porphyry_cu_au_mo,0.366,0.366,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:harlech-dome,epithermal-specialist,Epithermal specialist,epithermal_au_ag,0.366,0.366,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:harlech-dome,carbonate-hosted-specialist,Carbonate-hosted specialist,carbonate_hosted_cu_ag,0.563,0.563,Weighted screening criteria for this lens.,cite-gcr-v36-wales,yes
+prov:harlech-dome,placer-specialist,Placer specialist,placer_gold,0.6,0.6,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-bgs-harlech-mrp29,yes
+prov:harlech-dome,structural-geologist,Structural geologist,"",0.474,0.474,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-platten-dominy-1999,yes
+prov:harlech-dome,mining-historian,Mining historian,"",0.35,0.35,Weighted screening criteria for this lens.,cite-bgs-or1014;cite-burt-mineral-statistics-1983,yes
+prov:harlech-dome,records-sceptic,Records sceptic,"",0.413,0.413,Record completeness and prior-only status.,cite-burt-mineral-statistics-1983;cite-hansard-1891-gold-silver-wales,yes
+prov:dolaucothi,orogenic-gold-specialist,Orogenic gold specialist,orogenic_gold,0.471,0.471,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-platten-dominy-1999,yes
+prov:dolaucothi,stratabound-au-as-specialist,Stratabound Au-As specialist,stratabound_au_as,0.556,0.556,Weighted screening criteria for this lens.,cite-gcr-dolaucothi,yes
+prov:dolaucothi,vms-specialist,VMS specialist,vms_cu_pb_zn_ag,0.405,0.405,Weighted screening criteria for this lens.,cite-gcr-parys,yes
+prov:dolaucothi,mvt-specialist,MVT specialist,mvt_pb_zn_ag,0.506,0.506,Weighted screening criteria for this lens.,cite-gcr-halkyn,yes
+prov:dolaucothi,polymetallic-vein-specialist,Polymetallic vein specialist,polymetallic_vein_ag_au,0.427,0.427,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-bgs-or1014,yes
+prov:dolaucothi,porphyry-specialist,Porphyry specialist,porphyry_cu_au_mo,0.358,0.358,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:dolaucothi,epithermal-specialist,Epithermal specialist,epithermal_au_ag,0.354,0.354,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:dolaucothi,carbonate-hosted-specialist,Carbonate-hosted specialist,carbonate_hosted_cu_ag,0.563,0.563,Weighted screening criteria for this lens.,cite-gcr-v36-wales,yes
+prov:dolaucothi,placer-specialist,Placer specialist,placer_gold,0.646,0.646,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-bgs-harlech-mrp29,yes
+prov:dolaucothi,structural-geologist,Structural geologist,"",0.39,0.39,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-platten-dominy-1999,yes
+prov:dolaucothi,mining-historian,Mining historian,"",0.403,0.403,Weighted screening criteria for this lens.,cite-bgs-or1014;cite-burt-mineral-statistics-1983,yes
+prov:dolaucothi,records-sceptic,Records sceptic,"",0.413,0.413,Record completeness and prior-only status.,cite-burt-mineral-statistics-1983;cite-hansard-1891-gold-silver-wales,yes
+prov:central-wales,orogenic-gold-specialist,Orogenic gold specialist,orogenic_gold,0.508,0.508,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-platten-dominy-1999,yes
+prov:central-wales,stratabound-au-as-specialist,Stratabound Au-As specialist,stratabound_au_as,0.599,0.599,Weighted screening criteria for this lens.,cite-gcr-dolaucothi,yes
+prov:central-wales,vms-specialist,VMS specialist,vms_cu_pb_zn_ag,0.44,0.44,Weighted screening criteria for this lens.,cite-gcr-parys,yes
+prov:central-wales,mvt-specialist,MVT specialist,mvt_pb_zn_ag,0.539,0.539,Weighted screening criteria for this lens.,cite-gcr-halkyn,yes
+prov:central-wales,polymetallic-vein-specialist,Polymetallic vein specialist,polymetallic_vein_ag_au,0.464,0.464,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-bgs-or1014,yes
+prov:central-wales,porphyry-specialist,Porphyry specialist,porphyry_cu_au_mo,0.397,0.397,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:central-wales,epithermal-specialist,Epithermal specialist,epithermal_au_ag,0.393,0.393,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:central-wales,carbonate-hosted-specialist,Carbonate-hosted specialist,carbonate_hosted_cu_ag,0.605,0.605,Weighted screening criteria for this lens.,cite-gcr-v36-wales,yes
+prov:central-wales,placer-specialist,Placer specialist,placer_gold,0.67,0.67,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-bgs-harlech-mrp29,yes
+prov:central-wales,structural-geologist,Structural geologist,"",0.393,0.393,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-platten-dominy-1999,yes
+prov:central-wales,mining-historian,Mining historian,"",0.428,0.428,Weighted screening criteria for this lens.,cite-bgs-or1014;cite-burt-mineral-statistics-1983,yes
+prov:central-wales,records-sceptic,Records sceptic,"",0.413,0.413,Record completeness and prior-only status.,cite-burt-mineral-statistics-1983;cite-hansard-1891-gold-silver-wales,yes
+prov:halkyn-minera,orogenic-gold-specialist,Orogenic gold specialist,orogenic_gold,0.663,0.663,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-platten-dominy-1999,yes
+prov:halkyn-minera,stratabound-au-as-specialist,Stratabound Au-As specialist,stratabound_au_as,0.744,0.744,Weighted screening criteria for this lens.,cite-gcr-dolaucothi,yes
+prov:halkyn-minera,vms-specialist,VMS specialist,vms_cu_pb_zn_ag,0.547,0.547,Weighted screening criteria for this lens.,cite-gcr-parys,yes
+prov:halkyn-minera,mvt-specialist,MVT specialist,mvt_pb_zn_ag,0.701,0.701,Weighted screening criteria for this lens.,cite-gcr-halkyn,yes
+prov:halkyn-minera,polymetallic-vein-specialist,Polymetallic vein specialist,polymetallic_vein_ag_au,0.624,0.624,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-bgs-or1014,yes
+prov:halkyn-minera,porphyry-specialist,Porphyry specialist,porphyry_cu_au_mo,0.526,0.526,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:halkyn-minera,epithermal-specialist,Epithermal specialist,epithermal_au_ag,0.533,0.533,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:halkyn-minera,carbonate-hosted-specialist,Carbonate-hosted specialist,carbonate_hosted_cu_ag,0.738,0.738,Weighted screening criteria for this lens.,cite-gcr-v36-wales,yes
+prov:halkyn-minera,placer-specialist,Placer specialist,placer_gold,0.736,0.736,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-bgs-harlech-mrp29,yes
+prov:halkyn-minera,structural-geologist,Structural geologist,"",0.475,0.475,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-platten-dominy-1999,yes
+prov:halkyn-minera,mining-historian,Mining historian,"",0.64,0.64,Weighted screening criteria for this lens.,cite-bgs-or1014;cite-burt-mineral-statistics-1983,yes
+prov:halkyn-minera,records-sceptic,Records sceptic,"",0.413,0.413,Record completeness and prior-only status.,cite-burt-mineral-statistics-1983;cite-hansard-1891-gold-silver-wales,yes
+prov:anglesey-parys,orogenic-gold-specialist,Orogenic gold specialist,orogenic_gold,0.268,0.268,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-platten-dominy-1999,""
+prov:anglesey-parys,stratabound-au-as-specialist,Stratabound Au-As specialist,stratabound_au_as,0.352,0.352,Weighted screening criteria for this lens.,cite-gcr-dolaucothi,""
+prov:anglesey-parys,vms-specialist,VMS specialist,vms_cu_pb_zn_ag,0.332,0.332,Weighted screening criteria for this lens.,cite-gcr-parys,""
+prov:anglesey-parys,mvt-specialist,MVT specialist,mvt_pb_zn_ag,0.276,0.276,Weighted screening criteria for this lens.,cite-gcr-halkyn,""
+prov:anglesey-parys,polymetallic-vein-specialist,Polymetallic vein specialist,polymetallic_vein_ag_au,0.259,0.259,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-bgs-or1014,""
+prov:anglesey-parys,porphyry-specialist,Porphyry specialist,porphyry_cu_au_mo,0.315,0.315,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,""
+prov:anglesey-parys,epithermal-specialist,Epithermal specialist,epithermal_au_ag,0.299,0.299,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,""
+prov:anglesey-parys,carbonate-hosted-specialist,Carbonate-hosted specialist,carbonate_hosted_cu_ag,0.366,0.366,Weighted screening criteria for this lens.,cite-gcr-v36-wales,""
+prov:anglesey-parys,placer-specialist,Placer specialist,placer_gold,0.387,0.387,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-bgs-harlech-mrp29,""
+prov:anglesey-parys,structural-geologist,Structural geologist,"",0.216,0.216,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-platten-dominy-1999,""
+prov:anglesey-parys,mining-historian,Mining historian,"",0.258,0.258,Weighted screening criteria for this lens.,cite-bgs-or1014;cite-burt-mineral-statistics-1983,""
+prov:anglesey-parys,records-sceptic,Records sceptic,"",0.413,0.413,Record completeness and prior-only status.,cite-burt-mineral-statistics-1983;cite-hansard-1891-gold-silver-wales,""
+prov:snowdonia,orogenic-gold-specialist,Orogenic gold specialist,orogenic_gold,0.504,0.504,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-platten-dominy-1999,yes
+prov:snowdonia,stratabound-au-as-specialist,Stratabound Au-As specialist,stratabound_au_as,0.571,0.571,Weighted screening criteria for this lens.,cite-gcr-dolaucothi,yes
+prov:snowdonia,vms-specialist,VMS specialist,vms_cu_pb_zn_ag,0.587,0.587,Weighted screening criteria for this lens.,cite-gcr-parys,yes
+prov:snowdonia,mvt-specialist,MVT specialist,mvt_pb_zn_ag,0.512,0.512,Weighted screening criteria for this lens.,cite-gcr-halkyn,yes
+prov:snowdonia,polymetallic-vein-specialist,Polymetallic vein specialist,polymetallic_vein_ag_au,0.452,0.452,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-bgs-or1014,yes
+prov:snowdonia,porphyry-specialist,Porphyry specialist,porphyry_cu_au_mo,0.57,0.57,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:snowdonia,epithermal-specialist,Epithermal specialist,epithermal_au_ag,0.516,0.516,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:snowdonia,carbonate-hosted-specialist,Carbonate-hosted specialist,carbonate_hosted_cu_ag,0.584,0.584,Weighted screening criteria for this lens.,cite-gcr-v36-wales,yes
+prov:snowdonia,placer-specialist,Placer specialist,placer_gold,0.596,0.596,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-bgs-harlech-mrp29,yes
+prov:snowdonia,structural-geologist,Structural geologist,"",0.447,0.447,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-platten-dominy-1999,yes
+prov:snowdonia,mining-historian,Mining historian,"",0.32,0.32,Weighted screening criteria for this lens.,cite-bgs-or1014;cite-burt-mineral-statistics-1983,yes
+prov:snowdonia,records-sceptic,Records sceptic,"",0.413,0.413,Record completeness and prior-only status.,cite-burt-mineral-statistics-1983;cite-hansard-1891-gold-silver-wales,yes
+prov:great-orme,orogenic-gold-specialist,Orogenic gold specialist,orogenic_gold,0.363,0.363,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-platten-dominy-1999,yes
+prov:great-orme,stratabound-au-as-specialist,Stratabound Au-As specialist,stratabound_au_as,0.472,0.472,Weighted screening criteria for this lens.,cite-gcr-dolaucothi,yes
+prov:great-orme,vms-specialist,VMS specialist,vms_cu_pb_zn_ag,0.464,0.464,Weighted screening criteria for this lens.,cite-gcr-parys,yes
+prov:great-orme,mvt-specialist,MVT specialist,mvt_pb_zn_ag,0.366,0.366,Weighted screening criteria for this lens.,cite-gcr-halkyn,yes
+prov:great-orme,polymetallic-vein-specialist,Polymetallic vein specialist,polymetallic_vein_ag_au,0.342,0.342,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-bgs-or1014,yes
+prov:great-orme,porphyry-specialist,Porphyry specialist,porphyry_cu_au_mo,0.43,0.43,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:great-orme,epithermal-specialist,Epithermal specialist,epithermal_au_ag,0.395,0.395,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:great-orme,carbonate-hosted-specialist,Carbonate-hosted specialist,carbonate_hosted_cu_ag,0.489,0.489,Weighted screening criteria for this lens.,cite-gcr-v36-wales,yes
+prov:great-orme,placer-specialist,Placer specialist,placer_gold,0.52,0.52,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-bgs-harlech-mrp29,yes
+prov:great-orme,structural-geologist,Structural geologist,"",0.271,0.271,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-platten-dominy-1999,yes
+prov:great-orme,mining-historian,Mining historian,"",0.275,0.275,Weighted screening criteria for this lens.,cite-bgs-or1014;cite-burt-mineral-statistics-1983,yes
+prov:great-orme,records-sceptic,Records sceptic,"",0.413,0.413,Record completeness and prior-only status.,cite-burt-mineral-statistics-1983;cite-hansard-1891-gold-silver-wales,yes
+prov:west-wales,orogenic-gold-specialist,Orogenic gold specialist,orogenic_gold,0.476,0.476,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-platten-dominy-1999,yes
+prov:west-wales,stratabound-au-as-specialist,Stratabound Au-As specialist,stratabound_au_as,0.545,0.545,Weighted screening criteria for this lens.,cite-gcr-dolaucothi,yes
+prov:west-wales,vms-specialist,VMS specialist,vms_cu_pb_zn_ag,0.415,0.415,Weighted screening criteria for this lens.,cite-gcr-parys,yes
+prov:west-wales,mvt-specialist,MVT specialist,mvt_pb_zn_ag,0.491,0.491,Weighted screening criteria for this lens.,cite-gcr-halkyn,yes
+prov:west-wales,polymetallic-vein-specialist,Polymetallic vein specialist,polymetallic_vein_ag_au,0.423,0.423,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-bgs-or1014,yes
+prov:west-wales,porphyry-specialist,Porphyry specialist,porphyry_cu_au_mo,0.375,0.375,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:west-wales,epithermal-specialist,Epithermal specialist,epithermal_au_ag,0.367,0.367,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:west-wales,carbonate-hosted-specialist,Carbonate-hosted specialist,carbonate_hosted_cu_ag,0.555,0.555,Weighted screening criteria for this lens.,cite-gcr-v36-wales,yes
+prov:west-wales,placer-specialist,Placer specialist,placer_gold,0.552,0.552,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-bgs-harlech-mrp29,yes
+prov:west-wales,structural-geologist,Structural geologist,"",0.412,0.412,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-platten-dominy-1999,yes
+prov:west-wales,mining-historian,Mining historian,"",0.311,0.311,Weighted screening criteria for this lens.,cite-bgs-or1014;cite-burt-mineral-statistics-1983,yes
+prov:west-wales,records-sceptic,Records sceptic,"",0.413,0.413,Record completeness and prior-only status.,cite-burt-mineral-statistics-1983;cite-hansard-1891-gold-silver-wales,yes
+prov:north-east-wales,orogenic-gold-specialist,Orogenic gold specialist,orogenic_gold,0.542,0.542,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-platten-dominy-1999,yes
+prov:north-east-wales,stratabound-au-as-specialist,Stratabound Au-As specialist,stratabound_au_as,0.596,0.596,Weighted screening criteria for this lens.,cite-gcr-dolaucothi,yes
+prov:north-east-wales,vms-specialist,VMS specialist,vms_cu_pb_zn_ag,0.426,0.426,Weighted screening criteria for this lens.,cite-gcr-parys,yes
+prov:north-east-wales,mvt-specialist,MVT specialist,mvt_pb_zn_ag,0.54,0.54,Weighted screening criteria for this lens.,cite-gcr-halkyn,yes
+prov:north-east-wales,polymetallic-vein-specialist,Polymetallic vein specialist,polymetallic_vein_ag_au,0.485,0.485,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-bgs-or1014,yes
+prov:north-east-wales,porphyry-specialist,Porphyry specialist,porphyry_cu_au_mo,0.384,0.384,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:north-east-wales,epithermal-specialist,Epithermal specialist,epithermal_au_ag,0.394,0.394,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:north-east-wales,carbonate-hosted-specialist,Carbonate-hosted specialist,carbonate_hosted_cu_ag,0.609,0.609,Weighted screening criteria for this lens.,cite-gcr-v36-wales,yes
+prov:north-east-wales,placer-specialist,Placer specialist,placer_gold,0.562,0.562,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-bgs-harlech-mrp29,yes
+prov:north-east-wales,structural-geologist,Structural geologist,"",0.492,0.492,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-platten-dominy-1999,yes
+prov:north-east-wales,mining-historian,Mining historian,"",0.312,0.312,Weighted screening criteria for this lens.,cite-bgs-or1014;cite-burt-mineral-statistics-1983,yes
+prov:north-east-wales,records-sceptic,Records sceptic,"",0.413,0.413,Record completeness and prior-only status.,cite-burt-mineral-statistics-1983;cite-hansard-1891-gold-silver-wales,yes
+prov:mid-wales,orogenic-gold-specialist,Orogenic gold specialist,orogenic_gold,0.421,0.421,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-platten-dominy-1999,yes
+prov:mid-wales,stratabound-au-as-specialist,Stratabound Au-As specialist,stratabound_au_as,0.51,0.51,Weighted screening criteria for this lens.,cite-gcr-dolaucothi,yes
+prov:mid-wales,vms-specialist,VMS specialist,vms_cu_pb_zn_ag,0.463,0.463,Weighted screening criteria for this lens.,cite-gcr-parys,yes
+prov:mid-wales,mvt-specialist,MVT specialist,mvt_pb_zn_ag,0.45,0.45,Weighted screening criteria for this lens.,cite-gcr-halkyn,yes
+prov:mid-wales,polymetallic-vein-specialist,Polymetallic vein specialist,polymetallic_vein_ag_au,0.371,0.371,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-bgs-or1014,yes
+prov:mid-wales,porphyry-specialist,Porphyry specialist,porphyry_cu_au_mo,0.432,0.432,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:mid-wales,epithermal-specialist,Epithermal specialist,epithermal_au_ag,0.388,0.388,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:mid-wales,carbonate-hosted-specialist,Carbonate-hosted specialist,carbonate_hosted_cu_ag,0.519,0.519,Weighted screening criteria for this lens.,cite-gcr-v36-wales,yes
+prov:mid-wales,placer-specialist,Placer specialist,placer_gold,0.626,0.626,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-bgs-harlech-mrp29,yes
+prov:mid-wales,structural-geologist,Structural geologist,"",0.334,0.334,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-platten-dominy-1999,yes
+prov:mid-wales,mining-historian,Mining historian,"",0.309,0.309,Weighted screening criteria for this lens.,cite-bgs-or1014;cite-burt-mineral-statistics-1983,yes
+prov:mid-wales,records-sceptic,Records sceptic,"",0.413,0.413,Record completeness and prior-only status.,cite-burt-mineral-statistics-1983;cite-hansard-1891-gold-silver-wales,yes
+prov:welsh-borderland,orogenic-gold-specialist,Orogenic gold specialist,orogenic_gold,0.351,0.351,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-platten-dominy-1999,yes
+prov:welsh-borderland,stratabound-au-as-specialist,Stratabound Au-As specialist,stratabound_au_as,0.485,0.485,Weighted screening criteria for this lens.,cite-gcr-dolaucothi,yes
+prov:welsh-borderland,vms-specialist,VMS specialist,vms_cu_pb_zn_ag,0.519,0.519,Weighted screening criteria for this lens.,cite-gcr-parys,yes
+prov:welsh-borderland,mvt-specialist,MVT specialist,mvt_pb_zn_ag,0.371,0.371,Weighted screening criteria for this lens.,cite-gcr-halkyn,yes
+prov:welsh-borderland,polymetallic-vein-specialist,Polymetallic vein specialist,polymetallic_vein_ag_au,0.322,0.322,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-bgs-or1014,yes
+prov:welsh-borderland,porphyry-specialist,Porphyry specialist,porphyry_cu_au_mo,0.485,0.485,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:welsh-borderland,epithermal-specialist,Epithermal specialist,epithermal_au_ag,0.422,0.422,Weighted screening criteria for this lens.,cite-coed-y-brenin-porphyry,yes
+prov:welsh-borderland,carbonate-hosted-specialist,Carbonate-hosted specialist,carbonate_hosted_cu_ag,0.501,0.501,Weighted screening criteria for this lens.,cite-gcr-v36-wales,yes
+prov:welsh-borderland,placer-specialist,Placer specialist,placer_gold,0.552,0.552,Weighted screening criteria for this lens.,cite-gcr-dolgellau;cite-bgs-harlech-mrp29,yes
+prov:welsh-borderland,structural-geologist,Structural geologist,"",0.219,0.219,Weighted screening criteria for this lens.,cite-gcr-v36-wales;cite-platten-dominy-1999,yes
+prov:welsh-borderland,mining-historian,Mining historian,"",0.289,0.289,Weighted screening criteria for this lens.,cite-bgs-or1014;cite-burt-mineral-statistics-1983,yes
+prov:welsh-borderland,records-sceptic,Records sceptic,"",0.413,0.413,Record completeness and prior-only status.,cite-burt-mineral-statistics-1983;cite-hansard-1891-gold-silver-wales,yes

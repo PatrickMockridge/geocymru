@@ -1,0 +1,2549 @@
+{
+  "attribution": "GeoCymru contributors",
+  "citation_ids": [
+    "cite-ag-v-morgan-1891",
+    "cite-bgs-gold-in-britain",
+    "cite-burnham-burnham-dolaucothi-2004",
+    "cite-case-of-mines-1568",
+    "cite-clogau-wikipedia",
+    "cite-dolaucothi-national-trust",
+    "cite-dolaucothi-wikipedia",
+    "cite-gcr-dolgellau",
+    "cite-gcr-v36-wales",
+    "cite-gwynfynydd-wikipedia",
+    "cite-hall-gold-merioneth-1988",
+    "cite-hansard-1891-gold-silver-wales",
+    "cite-hansard-1901-welsh-gold-royalties",
+    "cite-royal-mines-act-1688",
+    "cite-source-wfd",
+    "cite-visitwales-welsh-gold",
+    "cite-welsh-gold-wikipedia",
+    "cite-welsh-lidar"
+  ],
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "Court of Appeal, Chancery Division",
+      "citation_id": "cite-ag-v-morgan-1891",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Law report; [1891] 1 Ch 432. Primary authority for Gwynfynydd as a royal mine.",
+      "passage_id": "",
+      "publisher": "Court of Appeal",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Attorney-General v Morgan (1891)",
+      "url": "http://www.commonlii.org/uk/cases/UKLawRpCh/1891/8.pdf",
+      "work_id": "",
+      "year": 1891
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "British Geological Survey",
+      "citation_id": "cite-bgs-gold-in-britain",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "National gold synthesis; anchors Welsh gold.",
+      "passage_id": "",
+      "publisher": "British Geological Survey",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Minerals in Britain: gold",
+      "url": "https://nora.nerc.ac.uk/id/eprint/534494/1/mins_in_britain_gold.pdf",
+      "work_id": "",
+      "year": 1999
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Burnham, Barry C. and Burnham, Helen",
+      "citation_id": "cite-burnham-burnham-dolaucothi-2004",
+      "doi": "",
+      "isbn": "1842171127",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Standard archaeological monograph; anchors Roman mining.",
+      "passage_id": "",
+      "publisher": "Oxbow Books, Oxford",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Dolaucothi-Pumsaint: Survey and Excavations at a Roman Gold-Mining Complex, 1987-1999",
+      "url": "",
+      "work_id": "",
+      "year": 2004
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Court of Exchequer Chamber",
+      "citation_id": "cite-case-of-mines-1568",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Primary citation is 1 Plowden 310; the URL is a modern discussion of the case.",
+      "passage_id": "",
+      "publisher": "Court of Exchequer Chamber",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Case of Mines (1568) 1 Plowden 310; 75 ER 472",
+      "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/nsw/NSWSC/2008/528.html",
+      "work_id": "",
+      "year": 1568
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-clogau-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Clogau Gold Mine",
+      "url": "https://en.wikipedia.org/wiki/Clogau_Gold_Mine",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-dolaucothi-national-trust",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Visitor/closure context only.",
+      "passage_id": "",
+      "publisher": "National Trust",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 3,
+      "title": "Dolaucothi",
+      "url": "https://www.nationaltrust.org.uk/visit/wales/dolaucothi",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-dolaucothi-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Dolaucothi Gold Mines",
+      "url": "https://en.wikipedia.org/wiki/Dolaucothi_Gold_Mines",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Geological Conservation Review",
+      "citation_id": "cite-gcr-dolgellau",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "GCR site chapter.",
+      "passage_id": "",
+      "publisher": "Geological Conservation Review, Volume 36",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "Dolgellau Gold-Belt",
+      "url": "https://geoguide.scottishgeologytrust.org/p/gcr36/gcr36_dolgellaugold",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Bevins, R.E., Young, B., Mason, J.S., Manning, D.A.C. and Symes, R.F.",
+      "citation_id": "cite-gcr-v36-wales",
+      "doi": "",
+      "isbn": "9781861075666",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "National synthesis; anchors the mineralisation themes.",
+      "passage_id": "",
+      "publisher": "Geological Conservation Review Series No. 36, JNCC",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Mineralization of England and Wales",
+      "url": "https://data.jncc.gov.uk/data/b007d9e3-a803-4464-bc61-85f4a1d5dd3f/gcr-v36-mineralization-england-wales-c5.pdf",
+      "work_id": "",
+      "year": 2010
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-gwynfynydd-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Gwynfynydd Gold Mine",
+      "url": "https://en.wikipedia.org/wiki/Gwynfynydd_Gold_Mine",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Hall, G.W.",
+      "citation_id": "cite-hall-gold-merioneth-1988",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Regional gold-mine history; Clogau and Gwynfynydd.",
+      "passage_id": "",
+      "publisher": "Griffin Publications",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Gold Mines of Merioneth / Gweithfeydd Aur Meirionnydd",
+      "url": "https://openlibrary.org/search?q=The+Gold+Mines+of+Merioneth+Hall",
+      "work_id": "",
+      "year": 1988
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Hansard",
+      "citation_id": "cite-hansard-1891-gold-silver-wales",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Parliamentary record; 447 leases and royalties figures.",
+      "passage_id": "",
+      "publisher": "Hansard, 5 February 1891",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Gold and silver mines in Wales",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1891/feb/05/gold-and-silver-mines-in-wales",
+      "work_id": "",
+      "year": 1891
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Hansard",
+      "citation_id": "cite-hansard-1901-welsh-gold-royalties",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Parliamentary record; Welsh gold royalties.",
+      "passage_id": "",
+      "publisher": "Hansard, 23 May 1901",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Welsh gold-mining royalties",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1901/may/23/welsh-gold-mining-royalties",
+      "work_id": "",
+      "year": 1901
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Parliament of England",
+      "citation_id": "cite-royal-mines-act-1688",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Statutory record; s. III addresses base-metal mines and precious metals.",
+      "passage_id": "",
+      "publisher": "legislation.gov.uk",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Royal Mines Act 1688 (1 Will. & Mar. c. 30)",
+      "url": "https://www.legislation.gov.uk/aep/WillandMar/1/30",
+      "work_id": "",
+      "year": 1688
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-source-wfd",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Named waterbody network and catchment polygons; management units, not geological features.",
+      "passage_id": "",
+      "publisher": "Natural Resources Wales",
+      "quote": "",
+      "scope": "national",
+      "source_id": "wfd_rivers",
+      "tier": 1,
+      "title": "WFD river waterbodies and catchments Cycle 3",
+      "url": "https://datamap.gov.wales/layers/geonode:nrw_wfd_c3_2024_interim_rivers",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-visitwales-welsh-gold",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Visit Wales",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 3,
+      "title": "Welsh precious metal mines",
+      "url": "https://www.visitwales.com/en-us/things-do/attractions/underground-mining-attractions/welsh-precious-metal-mines-visit",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-welsh-gold-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "national",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Welsh gold",
+      "url": "https://en.wikipedia.org/wiki/Welsh_gold",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-welsh-lidar",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Modern survey layer; not a historical source.",
+      "passage_id": "",
+      "publisher": "Welsh Government",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Welsh Government LiDAR data download",
+      "url": "https://datamap.gov.wales/maps/lidar-data-download/",
+      "work_id": "",
+      "year": null
+    }
+  ],
+  "licence": "CC-BY-4.0",
+  "period": {
+    "display": "Roman period–1998",
+    "end_year": 1998,
+    "start_year": 75
+  },
+  "region": "Wales",
+  "sections": [
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Welsh gold comes from a small number of deposits. The best-known are the Roman mine at "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "dolaucothi-gold",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Dolaucothi"
+                }
+              ],
+              "text": "Dolaucothi"
+            },
+            {
+              "kind": "text",
+              "text": " in the south and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "dolgellau-gold",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Dolgellau Gold Belt"
+                }
+              ],
+              "text": "Dolgellau Gold Belt"
+            },
+            {
+              "kind": "text",
+              "text": " in the north. The map shows sites with recorded gold, plus a modelled target layer that is described later in this guide."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The modern romance is easy to state: a royal wedding ring, a Welsh mine, a metal that is rare and therefore precious. The history is harder. Welsh gold is a story of small high-grade deposits, speculative companies, a Crown legal claim and a record that often counts the gold less exactly than the lead and copper it was found with."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The distinction matters. A "
+            },
+            {
+              "kind": "strong",
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "recorded site"
+                }
+              ],
+              "text": "recorded site"
+            },
+            {
+              "kind": "text",
+              "text": " is a place with a stated or observed gold connection. A "
+            },
+            {
+              "kind": "strong",
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "target"
+                }
+              ],
+              "text": "target"
+            },
+            {
+              "kind": "text",
+              "text": " is a favourability judgement made from geology, structure and nearby records. Neither is a reserve."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "items": [
+            [
+              {
+                "kind": "link",
+                "link": {
+                  "href": "",
+                  "id": "gold-recorded",
+                  "kind": "state",
+                  "section": "",
+                  "stop": 0
+                },
+                "spans": [
+                  {
+                    "kind": "text",
+                    "text": "Recorded gold sites across Wales"
+                  }
+                ],
+                "text": "Recorded gold sites across Wales"
+              }
+            ],
+            [
+              {
+                "kind": "link",
+                "link": {
+                  "href": "",
+                  "id": "gold-targets",
+                  "kind": "state",
+                  "section": "",
+                  "stop": 0
+                },
+                "spans": [
+                  {
+                    "kind": "text",
+                    "text": "Gold target synthesis"
+                  }
+                ],
+                "text": "Gold target synthesis"
+              }
+            ]
+          ],
+          "kind": "list"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Register — the gold layer is a set of documented sites; the target surface is a model."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "A target is not a discovery and a recorded site is not a reserve."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "High — the distinction between record and model is structural."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-gcr-v36-wales"
+      ],
+      "id": "overview",
+      "state_id": "wales-gold",
+      "title": "A wedding ring and a Roman mine"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Dolaucothi, in the Cothi valley, is the best-known Roman gold mining complex in Britain. The well-attested Roman phase is about AD 75–150/200, with later reworking. The miners used water channels, tanks and hushing to expose and wash the ore."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Mining continued intermittently long after Rome. The site closed in 1938, and the estate was given to the National Trust in 1941. Open the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "dolaucothi-mine",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Dolaucothi mine record"
+                }
+              ],
+              "text": "Dolaucothi mine record"
+            },
+            {
+              "kind": "text",
+              "text": " and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-gold",
+                "kind": "theme",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Roman gold history stop"
+                }
+              ],
+              "text": "Roman gold history stop"
+            },
+            {
+              "kind": "text",
+              "text": " to compare the site record with the curated narrative."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "dolaucothi-unit",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "reporting unit"
+                }
+              ],
+              "text": "reporting unit"
+            },
+            {
+              "kind": "text",
+              "text": " shows the model's Dolaucothi area. It is a scenario unit, not a production measurement."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-burnham-burnham-dolaucothi-2004",
+        "cite-gcr-v36-wales",
+        "cite-dolaucothi-national-trust"
+      ],
+      "id": "dolaucothi",
+      "state_id": "dolaucothi-gold",
+      "title": "Dolaucothi, Rome's gold mine"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The Dolgellau Gold Belt is a north-east to south-west zone of mineralised veins in Cambrian and Ordovician rocks. "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "clogau",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Clogau"
+                }
+              ],
+              "text": "Clogau"
+            },
+            {
+              "kind": "text",
+              "text": " and "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "gwynfynydd",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Gwynfynydd"
+                }
+              ],
+              "text": "Gwynfynydd"
+            },
+            {
+              "kind": "text",
+              "text": " are the best-known workings."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The belt is a district-scale geological story, not a claim that every working in the area was a gold mine. The district layer gives that regional context; the site pins remain individual records. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "harlech-unit",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Harlech reporting unit"
+                }
+              ],
+              "text": "Harlech reporting unit"
+            },
+            {
+              "kind": "text",
+              "text": " adds the model's view of the gold province and its recorded-output floor."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-gcr-dolgellau",
+        "cite-hall-gold-merioneth-1988",
+        "cite-bgs-gold-in-britain"
+      ],
+      "id": "dolgellau",
+      "state_id": "dolgellau-gold",
+      "title": "The Dolgellau Gold Belt"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Clogau, at Bontddu, was first mined for lead in 1854 and turned to gold during the 1862 rush. It became one of the most productive Welsh gold mines. Large-scale work ended in 1911, with intermittent working until 1998."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The gold occurs in quartz veins associated with the surrounding sedimentary and igneous rocks. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-gold",
+                "kind": "theme",
+                "section": "",
+                "stop": 1
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Clogau history stop"
+                }
+              ],
+              "text": "Clogau history stop"
+            },
+            {
+              "kind": "text",
+              "text": " gives the documented narrative and its citations; the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "clogau-structure",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "structure state"
+                }
+              ],
+              "text": "structure state"
+            },
+            {
+              "kind": "text",
+              "text": " adds the modern structural interpretation."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-hall-gold-merioneth-1988",
+        "cite-hansard-1901-welsh-gold-royalties",
+        "cite-bgs-gold-in-britain"
+      ],
+      "id": "clogau",
+      "state_id": "clogau",
+      "title": "Clogau St David's"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Gwynfynydd, near Ganllwyd, has a lode discovered in 1860 and worked from the 1880s. It produced more than 45,000 troy ounces of gold before mining ceased in 1998."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "A 1 kg Welsh gold ingot produced at Gwynfynydd in 1986 is a documented artefact of the late twentieth-century revival. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-gold",
+                "kind": "theme",
+                "section": "",
+                "stop": 2
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Gwynfynydd history stop"
+                }
+              ],
+              "text": "Gwynfynydd history stop"
+            },
+            {
+              "kind": "text",
+              "text": " carries the citations for the production figure; the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "gwynfynydd-structure",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "structure state"
+                }
+              ],
+              "text": "structure state"
+            },
+            {
+              "kind": "text",
+              "text": " shows the modern structural setting."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-hall-gold-merioneth-1988",
+        "cite-bgs-gold-in-britain"
+      ],
+      "id": "gwynfynydd",
+      "state_id": "gwynfynydd",
+      "title": "Gwynfynydd"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Gold can also be transported and concentrated in river gravels. The alluvial layer screens named waterbody reaches using host-rock fraction, alluvium within 250 m, terrain gradient and concavity, fault density, catchment area and recorded gold occurrences in the catchment."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Open the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "mawddach-alluvial",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Mawddach reach"
+                }
+              ],
+              "text": "Mawddach reach"
+            },
+            {
+              "kind": "text",
+              "text": " to see one screened reach. The layer is "
+            },
+            {
+              "kind": "strong",
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "uncalibrated"
+                }
+              ],
+              "text": "uncalibrated"
+            },
+            {
+              "kind": "text",
+              "text": ": fewer than five documented alluvial localities are available, so the model makes no capture or lift claim."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Model — the alluvial screening combines terrain, host rock, faults and recorded occurrences; fewer than five documented localities are available for calibration."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "This is not a resource estimate and not a panning guide; access needs landowner permission and protected-site rules apply."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "High — the layer is explicitly uncalibrated."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-lidar",
+        "cite-source-wfd"
+      ],
+      "id": "alluvial",
+      "state_id": "alluvial-gold",
+      "title": "Alluvial gold"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Gold and silver have a different legal history from coal, slate and base metals. In 1568 the Case of Mines held that mines of gold and silver belonged to the Crown by prerogative. The 1688 and 1693 Acts protected base-metal mines while preserving the Crown's precious-metal rights."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The practical effect was not that every gold mine was seized. It was that gold and silver carried a separate legal claim, a separate royalty and a separate reporting problem. A mine could be worked for lead, sold as lead and returned as lead, while its silver content was never counted as a primary product."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "In 1891 the Crown answered that 447 leases and licences for gold and silver in Wales had been granted since 1885, but royalties were paid on only five, totalling £1,578. The Crown had not found it expedient to insist on pre-emption, so it could not state the exact royalty."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Cited record — Hansard 1891 records 447 leases and five royalties; the Mineral Statistics admitted silver returns were not exact and did not record silver at 3 oz/t or less."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "This is structural under-recording, not proven concealment, and GeoCymru has no independent lead-zinc output audit."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "Medium — the under-recording is documented; the size of the missing silver is not."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-case-of-mines-1568",
+        "cite-royal-mines-act-1688",
+        "cite-ag-v-morgan-1891",
+        "cite-hansard-1891-gold-silver-wales"
+      ],
+      "id": "law",
+      "state_id": "royal-gold",
+      "title": "Gold, silver and the Crown"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Welsh gold has been used for royal wedding rings since 1923, when Lady Elizabeth Bowes-Lyon married the future George VI. The 1923 ring is associated with Clogau gold."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Later royal rings and gifts drew on Welsh gold from more than one source, and the exact mine is not always published. The map therefore records an association, not a per-ring supply chain. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-gold",
+                "kind": "theme",
+                "section": "",
+                "stop": 4
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "royal ring history stop"
+                }
+              ],
+              "text": "royal ring history stop"
+            },
+            {
+              "kind": "text",
+              "text": " sets out the evidence."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Cited record — Hansard and Visit Wales record the royal association; no per-ring supply record is published."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "Do not turn the royal association into a claim that a named mine supplied a named ring."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "Medium — the association is documented; the mine-to-ring chain is not."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-hansard-1901-welsh-gold-royalties",
+        "cite-visitwales-welsh-gold",
+        "cite-bgs-gold-in-britain"
+      ],
+      "id": "royal",
+      "state_id": "royal-gold",
+      "title": "The royal ring"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The register separates "
+            },
+            {
+              "kind": "strong",
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "stated"
+                }
+              ],
+              "text": "stated"
+            },
+            {
+              "kind": "text",
+              "text": ", "
+            },
+            {
+              "kind": "strong",
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "observed"
+                }
+              ],
+              "text": "observed"
+            },
+            {
+              "kind": "text",
+              "text": " and "
+            },
+            {
+              "kind": "strong",
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "inferred"
+                }
+              ],
+              "text": "inferred"
+            },
+            {
+              "kind": "text",
+              "text": " evidence. Inferred commodities stay out of the site's stated commodity list and are capped at 0.85 confidence. The site panel shows which class each commodity came from."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "gold-targets",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "gold target synthesis"
+                }
+              ],
+              "text": "gold target synthesis"
+            },
+            {
+              "kind": "text",
+              "text": " is a separate overlay. It combines the mapped host rock, faults and nearby records into a favourability surface. It is a screening aid, not a measurement and not a reserve."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Use the target layer to ask where the model is optimistic, then open the underlying sites and their sources. Do not read a target as a discovery."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-silver",
+                "kind": "guide",
+                "section": "overview",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Silver guide"
+                }
+              ],
+              "text": "Welsh Silver guide"
+            },
+            {
+              "kind": "text",
+              "text": " shows the same reporting problem from the silver side; the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "roman",
+                "kind": "guide",
+                "section": "dolaucothi",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Roman guide"
+                }
+              ],
+              "text": "Roman guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the earliest gold."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-gcr-v36-wales"
+      ],
+      "id": "evidence",
+      "state_id": "gold-recorded",
+      "title": "Reading the gold map"
+    }
+  ],
+  "slug": "welsh-gold",
+  "start_state": {
+    "colourBy": "site_type",
+    "filters": {
+      "commodities": [
+        "AU"
+      ],
+      "districts": [
+        "great_orme",
+        "dolaucothi",
+        "coed_y_brenin",
+        "dolgellau_gold_belt",
+        "anglesey",
+        "south_wales_coalfield",
+        "pembrokeshire_anthracite",
+        "harlech_dome",
+        "halkyn_minera",
+        "snowdonia",
+        "slate_belt",
+        "llanharry",
+        "welsh_borderland",
+        "central_wales",
+        "south_wales_limestone",
+        "west_wales",
+        "north_east_wales",
+        "mid_wales",
+        "unassigned"
+      ],
+      "minConfidence": 0.0,
+      "minSources": 1,
+      "sources": [
+        "minescan",
+        "metal_mines",
+        "wikidata"
+      ],
+      "types": [
+        "mine_underground",
+        "workings",
+        "quarry",
+        "opencast",
+        "mineralisation",
+        "unknown"
+      ],
+      "yearMax": 9999,
+      "yearMin": 0
+    },
+    "focus": {
+      "kind": "none"
+    },
+    "layers": {
+      "alluvial_gold": false,
+      "bedrock": true,
+      "contours": false,
+      "districts": true,
+      "faults": true,
+      "gcr": false,
+      "gold_targets": false,
+      "heritage": false,
+      "hillshade": true,
+      "hypsometric": false,
+      "mine_structure": false,
+      "quarry_exposure": false,
+      "railways": false,
+      "railways_heritage": false,
+      "railways_historic": false,
+      "railways_historical": false,
+      "rigs": false,
+      "silver_targets": false,
+      "sites": true,
+      "superficial": false,
+      "wfd_rivers": false
+    },
+    "precious": {
+      "kind": "off"
+    },
+    "query": "",
+    "synthesis": "gold",
+    "terrain3d": false,
+    "view": {
+      "lat": 52.45,
+      "lon": -3.6,
+      "z": 7.1
+    }
+  },
+  "states": {
+    "alluvial-gold": {
+      "label": "Alluvial gold screening",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": true,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": true
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.55,
+          "lon": -3.8,
+          "z": 8.2
+        }
+      }
+    },
+    "clogau": {
+      "label": "Clogau in the Dolgellau Gold Belt",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "dolgellau_gold_belt"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:clogau-0a01f8",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.7622,
+          "lon": -3.9636,
+          "z": 13.0
+        }
+      }
+    },
+    "clogau-structure": {
+      "label": "The structural setting at Clogau",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "dolgellau_gold_belt"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:clogau-0a01f8",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": true,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.7622,
+          "lon": -3.9636,
+          "z": 12.5
+        }
+      }
+    },
+    "dolaucothi-gold": {
+      "label": "Gold sites in the Dolaucothi district",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "dolaucothi"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "dolaucothi",
+          "kind": "district"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.045,
+          "lon": -3.95,
+          "z": 11.8
+        }
+      }
+    },
+    "dolaucothi-mine": {
+      "label": "Dolaucothi mine record",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "dolaucothi"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:dolaucothi-74a4a6",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.045,
+          "lon": -3.95,
+          "z": 13.2
+        }
+      }
+    },
+    "dolaucothi-unit": {
+      "label": "The Dolaucothi reporting unit",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "dolaucothi"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "unit:dolaucothi",
+          "kind": "unit"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "unit",
+          "unitId": "unit:dolaucothi"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.045,
+          "lon": -3.95,
+          "z": 11.0
+        }
+      }
+    },
+    "dolgellau-gold": {
+      "label": "Gold sites in the Dolgellau Gold Belt",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "dolgellau_gold_belt",
+            "coed_y_brenin"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "gold",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.77,
+          "lon": -3.87,
+          "z": 9.2
+        }
+      }
+    },
+    "gold-recorded": {
+      "label": "Recorded gold sites across Wales",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.45,
+          "lon": -3.6,
+          "z": 7.1
+        }
+      }
+    },
+    "gold-targets": {
+      "label": "Gold target synthesis",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "gold",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.45,
+          "lon": -3.6,
+          "z": 7.1
+        }
+      }
+    },
+    "gwynfynydd": {
+      "label": "Gwynfynydd in the Dolgellau Gold Belt",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "coed_y_brenin"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:gwynfynydd-c42979",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.8,
+          "lon": -3.9,
+          "z": 13.0
+        }
+      }
+    },
+    "gwynfynydd-structure": {
+      "label": "The structural setting at Gwynfynydd",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "coed_y_brenin"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:gwynfynydd-c42979",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": true,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.8,
+          "lon": -3.9,
+          "z": 12.5
+        }
+      }
+    },
+    "harlech-unit": {
+      "label": "The Harlech gold reporting unit",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "dolgellau_gold_belt",
+            "coed_y_brenin"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "unit:harlech-gold",
+          "kind": "unit"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "unit",
+          "unitId": "unit:harlech-gold"
+        },
+        "query": "",
+        "synthesis": "gold",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.77,
+          "lon": -3.87,
+          "z": 9.5
+        }
+      }
+    },
+    "mawddach-alluvial": {
+      "label": "Mawddach alluvial reach",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "GB110064048710",
+          "kind": "reach"
+        },
+        "layers": {
+          "alluvial_gold": true,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": true
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.78,
+          "lon": -3.89,
+          "z": 12.0
+        }
+      }
+    },
+    "royal-gold": {
+      "label": "The royal gold story",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "dolgellau_gold_belt",
+            "coed_y_brenin"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "welsh-gold",
+          "kind": "theme",
+          "stop": 4
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.78,
+          "lon": -3.9,
+          "z": 8.8
+        }
+      }
+    },
+    "wales-gold": {
+      "label": "Gold sites across Wales",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "gold",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.45,
+          "lon": -3.6,
+          "z": 7.1
+        }
+      }
+    }
+  },
+  "subject": "Gold",
+  "subtitle": "Roman mines, the Dolgellau rush and the royal ring",
+  "summary": "Welsh gold comes from a small number of quartz-vein and stratabound deposits. This guide follows the two best-known districts, the alluvial screening, the Crown's legal claim and the evidence the map actually holds.",
+  "theme": {
+    "id": "hist:theme:welsh-gold",
+    "image": {
+      "attribution": "Stephen McKay",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Dolaucothi_Gold_Mine_-_geograph.org.uk_-_41481.jpg",
+      "title": "Dolaucothi Gold Mine - geograph.org.uk - 41481.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Dolaucothi_Gold_Mine_-_geograph.org.uk_-_41481.jpg"
+    },
+    "label": "Welsh gold",
+    "slug": "welsh-gold"
+  },
+  "title": "Welsh Gold"
+}

@@ -1,0 +1,362 @@
+{
+  "bgs_625k": {
+    "attribution": "Contains British Geological Survey materials © UKRI",
+    "lane": "open",
+    "licence": "OGL-3.0",
+    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "name": "BGS Geology 1:625,000",
+    "publication_mode": "source",
+    "published": true,
+    "publisher": "British Geological Survey"
+  },
+  "bgs_earthwise": {
+    "attribution": "Contains British Geological Survey materials © UKRI",
+    "lane": "open",
+    "licence": "OGL-3.0",
+    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "name": "BGS Earthwise",
+    "publication_mode": "source",
+    "published": true,
+    "publisher": "British Geological Survey"
+  },
+  "bgs_premium": {
+    "attribution": "British Geological Survey",
+    "lane": "no_publication",
+    "licence": "commercial",
+    "licence_url": "",
+    "name": "BGS premium products (1:50k geology, BritPits, Mineral Resources)",
+    "publication_mode": "source",
+    "published": false,
+    "publisher": "British Geological Survey"
+  },
+  "bgs_soil_atlas": {
+    "attribution": "Contains British Geological Survey materials © UKRI; soil atlas © BGS/Rothamsted Research",
+    "lane": "open",
+    "licence": "OGL-3.0",
+    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "name": "BGS Advanced Soil Geochemical Atlas (England and Wales)",
+    "publication_mode": "source",
+    "published": true,
+    "publisher": "British Geological Survey / Rothamsted Research"
+  },
+  "bhl": {
+    "attribution": "Biodiversity Heritage Library",
+    "lane": "per_item",
+    "licence": "per-item",
+    "licence_url": "",
+    "name": "Biodiversity Heritage Library",
+    "publication_mode": "per_item",
+    "published": false,
+    "publisher": "Biodiversity Heritage Library"
+  },
+  "britpits_index": {
+    "attribution": "Contains British Geological Survey materials © UKRI",
+    "lane": "derived_display",
+    "licence": "OGL-3.0",
+    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "name": "BGS BritPits index",
+    "publication_mode": "source",
+    "published": true,
+    "publisher": "British Geological Survey"
+  },
+  "cadw": {
+    "attribution": "© Crown copyright (Cadw)",
+    "lane": "open",
+    "licence": "OGL-3.0",
+    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "name": "Cadw",
+    "publication_mode": "source",
+    "published": true,
+    "publisher": "Welsh Government"
+  },
+  "coal_tips": {
+    "attribution": "Welsh Government",
+    "lane": "citation",
+    "licence": "restricted",
+    "licence_url": "",
+    "name": "Disused Coal Tips in Wales",
+    "publication_mode": "source",
+    "published": false,
+    "publisher": "Welsh Government"
+  },
+  "companies_house": {
+    "attribution": "Companies House",
+    "lane": "derived_display",
+    "licence": "Companies House public data",
+    "licence_url": "https://www.gov.uk/government/publications/companies-house-public-data-reuse",
+    "name": "Companies House",
+    "publication_mode": "source",
+    "published": true,
+    "publisher": "Companies House"
+  },
+  "crown_estate": {
+    "attribution": "The Crown Estate",
+    "lane": "citation",
+    "licence": "not-open",
+    "licence_url": "",
+    "name": "The Crown Estate — Mines Royal",
+    "publication_mode": "source",
+    "published": false,
+    "publisher": "The Crown Estate"
+  },
+  "edgar": {
+    "attribution": "US Securities and Exchange Commission",
+    "lane": "citation",
+    "licence": "public-record",
+    "licence_url": "",
+    "name": "SEC EDGAR",
+    "publication_mode": "source",
+    "published": false,
+    "publisher": "US Securities and Exchange Commission"
+  },
+  "gcr": {
+    "attribution": "Natural Resources Wales / JNCC",
+    "lane": "open",
+    "licence": "OGL-3.0",
+    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "name": "Geological Conservation Review Sites",
+    "publication_mode": "source",
+    "published": true,
+    "publisher": "Natural Resources Wales / JNCC"
+  },
+  "geocymru_curated": {
+    "attribution": "GeoCymru contributors",
+    "lane": "open",
+    "licence": "CC-BY-4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "name": "GeoCymru curated history and guides",
+    "publication_mode": "source",
+    "published": true,
+    "publisher": "GeoCymru contributors"
+  },
+  "google_books": {
+    "attribution": "Google Books",
+    "lane": "citation",
+    "licence": "mixed",
+    "licence_url": "",
+    "name": "Google Books",
+    "publication_mode": "source",
+    "published": false,
+    "publisher": "Google"
+  },
+  "hathitrust": {
+    "attribution": "HathiTrust and the contributing library",
+    "lane": "per_item",
+    "licence": "per-item",
+    "licence_url": "",
+    "name": "HathiTrust",
+    "publication_mode": "per_item",
+    "published": false,
+    "publisher": "HathiTrust"
+  },
+  "hmlr_inspire": {
+    "attribution": "Contains HM Land Registry data © Crown copyright and database right",
+    "lane": "open",
+    "licence": "OGL-3.0",
+    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "name": "HM Land Registry INSPIRE Index Polygons",
+    "publication_mode": "source",
+    "published": true,
+    "publisher": "HM Land Registry"
+  },
+  "hmlr_title": {
+    "attribution": "HM Land Registry",
+    "lane": "citation",
+    "licence": "not-open",
+    "licence_url": "",
+    "name": "HM Land Registry title register",
+    "publication_mode": "source",
+    "published": false,
+    "publisher": "HM Land Registry"
+  },
+  "internet_archive": {
+    "attribution": "Internet Archive and the contributing library",
+    "lane": "per_item",
+    "licence": "per-item",
+    "licence_url": "",
+    "name": "Internet Archive",
+    "publication_mode": "per_item",
+    "published": false,
+    "publisher": "Internet Archive"
+  },
+  "lidar_wales": {
+    "attribution": "Welsh Government LiDAR",
+    "lane": "open",
+    "licence": "OGL-3.0",
+    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "name": "Welsh Government LiDAR",
+    "publication_mode": "source",
+    "published": true,
+    "publisher": "Welsh Government"
+  },
+  "metal_mines": {
+    "attribution": "Natural Resources Wales",
+    "lane": "open",
+    "licence": "OGL-3.0",
+    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "name": "Metal Mines",
+    "publication_mode": "source",
+    "published": true,
+    "publisher": "Natural Resources Wales"
+  },
+  "mindat": {
+    "attribution": "Mindat.org",
+    "lane": "citation",
+    "licence": "all-rights-reserved",
+    "licence_url": "https://www.mindat.org/terms.php",
+    "name": "Mindat",
+    "publication_mode": "source",
+    "published": false,
+    "publisher": "Hudson Institute of Mineralogy"
+  },
+  "minescan": {
+    "attribution": "Natural Resources Wales / Welsh Government",
+    "lane": "open",
+    "licence": "OGL-3.0",
+    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "name": "MINESCAN",
+    "publication_mode": "source",
+    "published": true,
+    "publisher": "Natural Resources Wales"
+  },
+  "mra": {
+    "attribution": "Mining Remediation Authority",
+    "lane": "open",
+    "licence": "OGL-3.0",
+    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "name": "Mining Remediation Authority",
+    "publication_mode": "source",
+    "published": true,
+    "publisher": "Mining Remediation Authority"
+  },
+  "nmrw": {
+    "attribution": "RCAHMW / Coflein",
+    "lane": "open",
+    "licence": "OGL-3.0",
+    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "name": "National Monuments Record of Wales — heritage assets",
+    "publication_mode": "source",
+    "published": true,
+    "publisher": "Royal Commission on the Ancient and Historical Monuments of Wales"
+  },
+  "nrw_public_register": {
+    "attribution": "Natural Resources Wales",
+    "lane": "citation",
+    "licence": "mixed",
+    "licence_url": "",
+    "name": "Natural Resources Wales public register",
+    "publication_mode": "source",
+    "published": false,
+    "publisher": "Natural Resources Wales"
+  },
+  "ohm": {
+    "attribution": "OpenHistoricalMap contributors, CC0 1.0",
+    "lane": "open",
+    "licence": "CC0-1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "name": "OpenHistoricalMap",
+    "publication_mode": "source",
+    "published": true,
+    "publisher": "OpenHistoricalMap contributors"
+  },
+  "osm": {
+    "attribution": "© OpenStreetMap contributors",
+    "lane": "open_sharealike",
+    "licence": "ODbL-1.0",
+    "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "name": "OpenStreetMap",
+    "publication_mode": "source",
+    "published": true,
+    "publisher": "OpenStreetMap contributors"
+  },
+  "rigs": {
+    "attribution": "Natural Resources Wales",
+    "lane": "open",
+    "licence": "OGL-3.0",
+    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "name": "Regionally Important Geodiversity Sites",
+    "publication_mode": "source",
+    "published": true,
+    "publisher": "Natural Resources Wales"
+  },
+  "rns": {
+    "attribution": "London Stock Exchange Group",
+    "lane": "citation",
+    "licence": "restricted",
+    "licence_url": "",
+    "name": "London Stock Exchange RNS",
+    "publication_mode": "source",
+    "published": false,
+    "publisher": "London Stock Exchange Group"
+  },
+  "sedar_plus": {
+    "attribution": "Canadian Securities Administrators",
+    "lane": "citation",
+    "licence": "public-record",
+    "licence_url": "",
+    "name": "SEDAR+",
+    "publication_mode": "source",
+    "published": false,
+    "publisher": "Canadian Securities Administrators"
+  },
+  "wfd_catchments": {
+    "attribution": "Natural Resources Wales / Welsh Government",
+    "lane": "open",
+    "licence": "OGL-3.0",
+    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "name": "WFD River Waterbody Catchments Cycle 3",
+    "publication_mode": "source",
+    "published": true,
+    "publisher": "Natural Resources Wales"
+  },
+  "wfd_rivers": {
+    "attribution": "Natural Resources Wales / Welsh Government",
+    "lane": "open",
+    "licence": "OGL-3.0",
+    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "name": "WFD River Waterbodies Cycle 3 (2024 interim)",
+    "publication_mode": "source",
+    "published": true,
+    "publisher": "Natural Resources Wales"
+  },
+  "wikidata": {
+    "attribution": "Wikidata contributors, CC0",
+    "lane": "open",
+    "licence": "CC0-1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "name": "Wikidata",
+    "publication_mode": "source",
+    "published": true,
+    "publisher": "Wikimedia Foundation"
+  },
+  "wikimedia_commons": {
+    "attribution": "Wikimedia Commons contributors",
+    "lane": "open",
+    "licence": "per-file",
+    "licence_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+    "name": "Wikimedia Commons",
+    "publication_mode": "source",
+    "published": true,
+    "publisher": "Wikimedia Foundation"
+  },
+  "wikipedia": {
+    "attribution": "Wikipedia contributors, CC BY-SA 4.0",
+    "lane": "derived_display",
+    "licence": "CC-BY-SA-4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "name": "Wikipedia",
+    "publication_mode": "source",
+    "published": true,
+    "publisher": "Wikimedia Foundation"
+  },
+  "wikisource": {
+    "attribution": "Wikisource contributors",
+    "lane": "per_item",
+    "licence": "per-item",
+    "licence_url": "https://wikisource.org/wiki/Wikisource:Copyright_policy",
+    "name": "Wikisource",
+    "publication_mode": "per_item",
+    "published": false,
+    "publisher": "Wikimedia Foundation"
+  }
+}

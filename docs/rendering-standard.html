@@ -1,0 +1,544 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Map rendering standard - GeoCymru documentation</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="User guide, data notes and technical reference for GeoCymru">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-935ab523.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-5ce8b73e.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">GeoCymru documentation</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/PatrickMockridge/geocymru" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/PatrickMockridge/geocymru/edit/main/docs/rendering-standard.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                            <span class=fa-svg id="git-edit-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M421.7 220.3l-11.3 11.3-22.6 22.6-205 205c-6.6 6.6-14.8 11.5-23.8 14.1L30.8 511c-8.4 2.5-17.5 .2-23.7-6.1S-1.5 489.7 1 481.2L38.7 353.1c2.6-9 7.5-17.2 14.1-23.8l205-205 22.6-22.6 11.3-11.3 33.9 33.9 62.1 62.1 33.9 33.9zM96 353.9l-9.3 9.3c-.9 .9-1.6 2.1-2 3.4l-25.3 86 86-25.3c1.3-.4 2.5-1.1 3.4-2l9.3-9.3H112c-8.8 0-16-7.2-16-16V353.9zM453.3 19.3l39.4 39.4c25 25 25 65.5 0 90.5l-14.5 14.5-22.6 22.6-11.3 11.3-33.9-33.9-62.1-62.1L314.3 67.7l11.3-11.3 22.6-22.6 14.5-14.5c25-25 65.5-25 90.5 0z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="rendering-standard"><a class="header" href="#rendering-standard">Rendering standard</a></h1>
+<p><strong>The lambda-calculus discipline for the map.</strong></p>
+<p>Status: normative (version 1.0). This document uses the key words MUST,
+MUST NOT, SHOULD and MAY as defined in RFC 2119.</p>
+<h2 id="1-scope-and-relationship-to-the-other-standards"><a class="header" href="#1-scope-and-relationship-to-the-other-standards">1. Scope and relationship to the other standards</a></h2>
+<p>This standard defines how interaction state becomes a rendered map and a URL.
+It is the umbrella document for three existing specifications:</p>
+<ul>
+<li><a href="state-model.html">Map state model</a> owns <code>UiState</code>, the filter and layer
+universes, transitions and invariants I1–I10.</li>
+<li><a href="ui-interaction.html">UI interaction standard</a> owns the action algebra
+<code>State × Action -&gt; State × Effect*</code>.</li>
+<li>This standard binds them into one render law, fixes the imperative boundary
+and lists the conformance gates.</li>
+</ul>
+<p>It does not redefine either document. Where they disagree with this one about
+filter state or actions, <code>state-model.md</code> and <code>ui-interaction.md</code> win; this
+standard wins on the render boundary and on attributions.</p>
+<p>Out of scope: data semantics and source methodology
+(<a href="methodology.html">methodology.md</a>), upstream source accuracy, and the
+algorithms that generate tiles.</p>
+<h2 id="2-why-this-is-the-load-bearing-rule"><a class="header" href="#2-why-this-is-the-load-bearing-rule">2. Why this is the load-bearing rule</a></h2>
+<p>Every visible pixel and every URL parameter is the result of a pure, total,
+deterministic function of state. Effects are values, interpreted once at the
+edge. This is the same discipline as the interaction core, carried through the
+renderer:</p>
+<pre><code>reduce : UiState × Action  -&gt; UiState × Effect*
+render : RenderState       -&gt; Scene
+paint  : Scene             -&gt; IO
+encode / decode            : UiState &lt;-&gt; URL
+</code></pre>
+<p>The formal notation is deliberate. It gives the implementation three
+properties that are testable rather than aspirational: totality (every state
+renders), purity (the same state renders the same scene) and separation
+(effects never hide inside a renderer).</p>
+<h2 id="3-terms"><a class="header" href="#3-terms">3. Terms</a></h2>
+<pre><code>RenderState = &lt;UiState, RenderConfig&gt;
+Scene       = &lt;LayerPatch*, HistoryPatch, terrain, popover&gt;
+LayerPatch  = &lt;layerId, z, visible, filter?, paint?&gt;
+</code></pre>
+<ul>
+<li><strong><code>UiState</code></strong> — the closed record in
+<code>web/src/interaction/model.ts</code> (focus, filters, layers, colour, overlays,
+view, notice).</li>
+<li><strong><code>RenderConfig</code></strong> — the parsed <code>web/public/data/layers.json</code>, generated
+from <code>config/layers.yaml</code>. Published data availability affects one-time
+construction, not the <code>Scene</code> value.</li>
+<li><strong><code>LayerPatch</code></strong> — a declarative change to one MapLibre layer: visibility,
+filter, paint and position in the declared registry order (<code>z</code>). An absent
+filter keeps the construction-time filter; <code>null</code> clears it.</li>
+<li><strong><code>HistoryPatch</code></strong> — the theme-stop points, their union of site ids and the
+active stop. History layers are created and removed by the interpreter, so
+they are not patches.</li>
+<li><strong><code>terrain</code> / <code>popover</code></strong> — values; the interpreter applies the terrain and
+builds the popover DOM. Terrain pitch is an <code>Effect</code>, not a Scene field.</li>
+<li><strong><code>Effect</code></strong> — a one-shot camera, URL or notice value, never a paint change.</li>
+<li><strong>Pure core</strong> — <code>web/src/interaction/{model,reduce,url,registry,contracts, labels,legend,match,selectors}.ts</code>, <code>web/src/lib/filters.ts</code>,
+<code>web/src/map/layerPlan.ts</code>, <code>web/src/map/scene.ts</code>.</li>
+<li><strong>Interpreter</strong> — the only code allowed to perform side effects:
+<code>web/src/interaction/effects.ts</code>, <code>web/src/interaction/runtime.tsx</code> and
+<code>web/src/map/map.ts</code>.</li>
+</ul>
+<p>Two id spaces MUST remain distinct:</p>
+<ul>
+<li><strong><code>ConfigLayerId</code></strong> — exactly the <code>id</code> set in <code>config/layers.yaml</code>
+(currently 18 ids). It is the user-facing toggle plane.</li>
+<li><strong><code>MapLayerId</code></strong> — the closed 50-id union in
+<code>web/src/interaction/registry.ts</code>, one entry per MapLibre layer (symbols,
+halos, hit layers and labels are separate ids). <code>layerPlan.ts</code> maps one
+<code>ConfigLayerId</code> to one or more <code>MapLayerId</code>s.</li>
+</ul>
+<h2 id="4-the-render-algebra"><a class="header" href="#4-the-render-algebra">4. The render algebra</a></h2>
+<pre><code>buildScene : UiState × RenderConfig -&gt; Scene
+applyScene : Scene × Map            -&gt; IO
+</code></pre>
+<p>Each layer family is an independent total function. A scene is the declared
+fold over those functions:</p>
+<pre><code>Scene.layers = map over MAP_LAYER_IDS (minus history) of family_patches
+</code></pre>
+<p>Adding a layer adds a family function and a registry entry. It MUST NOT edit a
+sibling family. The z-order is a declared total order, not the order in which
+MapLibre happens to return features.</p>
+<p><code>buildScene</code> produces no camera moves and no URL writes. Those are <code>Effect</code>
+values interpreted exactly once by <code>effects.ts</code>. <code>applyScene</code> lives in
+<code>map.ts</code>, the single MapLibre interpreter.</p>
+<h2 id="5-laws"><a class="header" href="#5-laws">5. Laws</a></h2>
+<h3 id="r1--totality"><a class="header" href="#r1--totality">R1 — Totality</a></h3>
+<p><code>buildScene</code> MUST be defined for every <code>UiState</code> and every declared layer
+kind. An unknown <code>kind</code> in <code>config/layers.yaml</code> is a validation error, never
+silently dropped. <code>check_layers</code> in <code>src/geocymru/validate/checks.py</code> enforces
+the closed kind set.</p>
+<h3 id="r2--purity"><a class="header" href="#r2--purity">R2 — Purity</a></h3>
+<p>The pure core MUST NOT call <code>fetch</code>, <code>window</code>, <code>document</code>, <code>localStorage</code>,
+<code>Date</code>, <code>Math.random</code>, <code>performance.now</code>, MapLibre, or mutate module-level
+state. Data lookups are injected at the React edge (<code>Lookups</code>,
+<code>web/src/interaction/model.ts</code>). <code>ui-gate.mjs</code> enforces this for
+<code>src/interaction/</code>, <code>src/map/scene.ts</code> and <code>src/map/layerPlan.ts</code>.</p>
+<h3 id="r3--determinism-and-order"><a class="header" href="#r3--determinism-and-order">R3 — Determinism and order</a></h3>
+<p>Structurally equal inputs MUST produce structurally equal scenes. Layer
+z-order and click arbitration MUST be declared total orders. The result order
+of <code>queryRenderedFeatures</code> MUST NOT decide which feature wins.</p>
+<p>Click arbitration is point-first. A click queries <code>PIN_LAYER_IDS</code> in a 16 CSS px
+box, selects the nearest pin within 12 px, and offers distinct records anchored
+within 4 px as a record list. Only when no pin is selected may an exact-point
+query use <code>CLICK_PRIORITY</code> for area features. Equal-ranked features are ordered
+by stable <code>recordKey</code>; <code>arbitrate</code> and <code>selectPin</code> implement this order.</p>
+<h3 id="r4--composition"><a class="header" href="#r4--composition">R4 — Composition</a></h3>
+<p>A scene MUST be a fold over independent layer families. Adding a layer MUST add
+a spec and a family entry, not mutate another family’s visibility, filter or
+paint.</p>
+<h3 id="r5--effects-as-values"><a class="header" href="#r5--effects-as-values">R5 — Effects as values</a></h3>
+<p>Camera moves, URL writes, terrain pitch and notices MUST be <code>Effect</code> values.
+Components MUST emit <code>Action</code> values. Only <code>effects.ts</code> (and the browser port
+implementation in <code>runtime.tsx</code>) may interpret them. <code>applyPaint</code>/<code>applyScene</code>
+MUST NOT move the camera; the terrain tilt is the <code>terrainPitch</code> effect.</p>
+<h3 id="r6--single-renderer-boundary"><a class="header" href="#r6--single-renderer-boundary">R6 — Single renderer boundary</a></h3>
+<p><code>web/src/map/map.ts</code> MUST be the only module that mutates MapLibre. Any
+<code>addLayer</code>, <code>addSource</code>, <code>removeLayer</code>, <code>removeSource</code>, <code>setFilter</code>,
+<code>setPaintProperty</code>, <code>setLayoutProperty</code> or camera call outside <code>map.ts</code> is a
+conformance failure. The one-time <code>addSource</code>/<code>addLayer</code> calls in <code>createMap</code>
+are allowed only there.</p>
+<h3 id="r7--registry-totality"><a class="header" href="#r7--registry-totality">R7 — Registry totality</a></h3>
+<p>Every <code>MapLayerId</code> MUST have a <code>LAYER_KIND</code>. Every selectable kind MUST have a
+<code>toAction</code>; every informational kind MUST have a <code>toPopover</code>; every kind with a
+legend entry MUST have a <code>LegendRef</code>. The registry and contract tests enforce
+this.</p>
+<h3 id="r8--config-coverage"><a class="header" href="#r8--config-coverage">R8 — Config coverage</a></h3>
+<p>Every <code>ConfigLayerId</code> MUST appear in <code>CONFIG_LAYER_IDS</code> and have a
+<code>CONFIG_LAYER_FAMILY</code>. Every family member MUST be a <code>MapLayerId</code>. The union of
+all families plus <code>DERIVED_LAYER_IDS</code> MUST equal <code>MAP_LAYER_IDS</code>, with no
+duplicates. <code>web/src/map/layerPlan.test.ts</code> and <code>ui-gate.mjs</code> enforce this.</p>
+<h3 id="r9--serialisation"><a class="header" href="#r9--serialisation">R9 — Serialisation</a></h3>
+<p><code>decode(encode(S)) = S</code> for canonical <code>S</code>. Exactly one focus key is emitted;
+<code>province=</code> is accepted as a legacy alias but never emitted. This is invariant
+I9 in <code>state-model.md</code>.</p>
+<h3 id="r10--idempotence"><a class="header" href="#r10--idempotence">R10 — Idempotence</a></h3>
+<p><code>applyPaint(S)</code> applied twice MUST be observationally identical to one call.
+Layer visibility MUST use the total chain
+<code>visibility[id] ?? defaults[id] ?? config.default ?? false</code>; the renderer and
+the sidebar MUST read <code>state.layers.defaults</code>, not re-read <code>layer.default</code>
+except as the terminal fallback. <code>scene.test.ts</code> pins the chain.</p>
+<h3 id="r11--data-contract"><a class="header" href="#r11--data-contract">R11 — Data contract</a></h3>
+<p><code>buildScene</code> MUST consume only <code>UiState</code> and <code>RenderConfig</code>; it MUST NOT read
+published data or <code>config/layers.yaml</code> at runtime. A layer whose tile file is
+missing is emitted with <code>available: false</code> and skipped deterministically.
+<code>generated_at</code> is publication metadata and MUST NOT be a render input.</p>
+<h3 id="r12--click-class-totality"><a class="header" href="#r12--click-class-totality">R12 — Click-class totality</a></h3>
+<p>Every rendered layer MUST be selectable (<code>select</code>), informational (<code>info</code>) or
+decorative (<code>none</code>). A clickable layer without a feature spec is a conformance
+failure. Decorative layers MUST NOT set a pointer cursor or open a panel.</p>
+<p>Every pin MUST expose a record-specific surface: a site/stop panel for a
+selectable pin, or a record popover for an informational pin. A pin MUST NOT
+resolve to an area focus (district, precious unit or theme) and MUST carry a
+stable record key so co-located records can be listed separately.</p>
+<h3 id="r13--licence-and-attribution-totality"><a class="header" href="#r13--licence-and-attribution-totality">R13 — Licence and attribution totality</a></h3>
+<p>Every layer in <code>config/layers.yaml</code> MUST declare <code>licence</code> and <code>attribution</code>.
+The map attribution and the sidebar MUST surface them. The data licences are
+not code licences and MUST link to <code>data/licences.json</code>. An ODbL layer MUST
+publish under <code>osm/</code> as a separate collection with an <code>osm/NOTICE.txt</code>; it MUST
+never be merged into the site register. A CC0 OpenHistoricalMap layer MUST
+publish under <code>ohm/</code> with an <code>ohm/NOTICE.txt</code> and MUST not be merged with the
+ODbL collection or the site register.</p>
+<h3 id="r14--source-offer"><a class="header" href="#r14--source-offer">R14 — Source offer</a></h3>
+<p>The deployed application MUST expose a visible “Source code
+(AGPL-3.0-or-later)” link to
+<code>https://github.com/PatrickMockridge/geocymru</code>. This is the AGPL section 13
+offer of Corresponding Source. The link is rendered in the MapLibre attribution
+control and in the sidebar footer.</p>
+<h2 id="6-boundary-table"><a class="header" href="#6-boundary-table">6. Boundary table</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Layer</th><th>Modules</th><th>Allowed side effects</th></tr>
+</thead>
+<tbody>
+<tr><td>Pure core</td><td><code>interaction/{model,reduce,url,registry,contracts,labels,legend,match,selectors}.ts</code>, <code>lib/filters.ts</code>, <code>map/layerPlan.ts</code>, <code>map/scene.ts</code></td><td>none</td></tr>
+<tr><td>Effects interpreter</td><td><code>interaction/effects.ts</code></td><td>camera, URL and terrain pitch through ports</td></tr>
+<tr><td>Runtime port</td><td><code>interaction/runtime.tsx</code></td><td><code>pushState</code>, <code>replaceState</code>, <code>window</code></td></tr>
+<tr><td>Map interpreter</td><td><code>map/map.ts</code> (<code>applyScene</code>)</td><td>MapLibre sources, layers, paint, filters, camera</td></tr>
+<tr><td>Data readout</td><td><code>map/terrain.ts</code></td><td><code>fetch</code> for elevation samples, DOM readout</td></tr>
+<tr><td>Components</td><td><code>components/*.tsx</code>, <code>App.tsx</code></td><td>DOM; they MUST emit actions</td></tr>
+</tbody>
+</table>
+</div>
+<p>Events enter the system only as <code>Action</code>. No component calls <code>flyTo</code>,
+<code>fitBounds</code>, <code>pushState</code> or <code>replaceState</code>.</p>
+<h2 id="7-layer-plan"><a class="header" href="#7-layer-plan">7. Layer plan</a></h2>
+<pre><code>config/layers.yaml
+  -&gt; publish.py (deterministic projection, available: false if a tile is missing)
+  -&gt; web/public/data/layers.json
+  -&gt; createMap (map.ts)
+</code></pre>
+<ul>
+<li><code>config/layers.yaml</code> is the source of truth for layer ids, titles, kinds,
+zoom ranges, defaults, colours, licences and attributions.</li>
+<li><code>publish.py</code> MUST NOT add render-time data to <code>layers.json</code>; it adds only
+<code>available</code>.</li>
+<li><code>web/src/map/layerPlan.ts</code> is the static bridge between the config ids and
+the 50 MapLibre ids. It is constants only; it performs no I/O. <code>familyOf(id)</code>
+is the single visibility mapping; <code>selection-site-halo</code> is derived, not part
+of the <code>sites</code> toggle family.</li>
+<li><code>web/src/map/scene.ts</code> builds the render value from <code>UiState</code> and the parsed
+config. It is pure and total.</li>
+<li>Colours are single-sourced in <code>web/src/lib/colours.ts</code>; the sidebar legend is
+generated from the registry and the active colour mode.</li>
+<li>The site filter is <code>buildSiteFilter</code> in <code>web/src/lib/filters.ts</code>; it MUST
+agree with the JavaScript predicate <code>siteMatches</code> (invariant I7).</li>
+</ul>
+<h2 id="8-data-and-tile-determinism"><a class="header" href="#8-data-and-tile-determinism">8. Data and tile determinism</a></h2>
+<p>The following transforms MUST be pure functions of their array or geometry
+inputs:</p>
+<ul>
+<li><code>src/geocymru/terrain/hypsometric.py:hypsometric_rgba</code></li>
+<li><code>src/geocymru/terrain/hillshade.py:_hillshade</code>, <code>hillshade_rgba</code></li>
+<li><code>src/geocymru/terrain/terrain_rgb.py:encode_terrain_rgb</code>,
+<code>decode_terrain_rgb</code></li>
+<li>the tile-grid helpers in <code>src/geocymru/terrain/tiling.py</code></li>
+<li><code>src/geocymru/terrain/contours.py</code> given the DTM and config</li>
+</ul>
+<p>Effectful wrappers may read rasters and write PNG, parquet or JSON files, but
+MUST NOT add wall-clock or random inputs. <code>publish.py</code> is deterministic given
+the warehouse and tiles, except for <code>generated_at</code>.</p>
+<p>The tile toolchain is pinned by digest in <code>src/geocymru/tiles/build.py</code>:
+<code>klokantech/tippecanoe@sha256:60c92b…58d16</code> (tippecanoe v1.24.1). The image is
+linux/amd64; arm64 hosts need Docker qemu emulation. <code>tests/test_tiles_toolchain.py</code>
+asserts the pin is a digest, and the tile build is not part of CI.</p>
+<h2 id="9-conformance"><a class="header" href="#9-conformance">9. Conformance</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Law</th><th>Test or gate</th><th>Command</th></tr>
+</thead>
+<tbody>
+<tr><td>R1 totality</td><td><code>check_layers</code> in <code>validate/checks.py</code></td><td><code>make check</code></td></tr>
+<tr><td>R2 purity</td><td><code>web/scripts/ui-gate.mjs</code></td><td><code>make web-check</code></td></tr>
+<tr><td>R3 order, arbitration</td><td><code>pins.test.ts</code>, <code>registry.test.ts</code>, <code>cdp-smoke.mjs</code></td><td><code>make web-check</code>, <code>make web-e2e</code></td></tr>
+<tr><td>R4 composition</td><td><code>web/src/map/scene.test.ts</code>, <code>reduce.test.ts</code></td><td><code>make web-check</code></td></tr>
+<tr><td>R5 effects</td><td><code>effects.test.ts</code>, <code>reduce.test.ts</code>, <code>contracts.test.ts</code></td><td><code>make web-check</code></td></tr>
+<tr><td>R6 boundary</td><td><code>ui-gate.mjs</code></td><td><code>make web-check</code></td></tr>
+<tr><td>R7 registry</td><td><code>registry.test.ts</code>, <code>contracts.test.ts</code></td><td><code>make web-check</code></td></tr>
+<tr><td>R8 config coverage</td><td><code>web/src/map/layerPlan.test.ts</code>, <code>ui-gate.mjs</code></td><td><code>make web-check</code></td></tr>
+<tr><td>R9 serialisation</td><td><code>property.test.ts</code>, <code>url.test.ts</code></td><td><code>make web-check</code></td></tr>
+<tr><td>R10 idempotence</td><td><code>scene.test.ts</code>, <code>reduce.test.ts</code>, <code>filterEquivalence.test.ts</code></td><td><code>make web-check</code></td></tr>
+<tr><td>R11 data contract</td><td><code>validate/checks.py</code>, <code>publish.py</code> tests</td><td><code>make check</code></td></tr>
+<tr><td>R12 click classes</td><td><code>pins.test.ts</code>, <code>registry.test.ts</code>, <code>ui-gate.mjs</code></td><td><code>make web-check</code></td></tr>
+<tr><td>R13 attribution</td><td><code>registry.test.ts</code>, <code>web/src/lib/legal.test.ts</code></td><td><code>make web-check</code></td></tr>
+<tr><td>R14 source offer</td><td><code>legal.test.ts</code>, <code>cdp-smoke.mjs</code></td><td><code>make web-e2e</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>The end-to-end behaviour (click, camera, URL) is covered by
+<code>web/scripts/cdp-smoke.mjs</code>. Rendering changes without tests are not
+conforming.</p>
+<h2 id="10-current-conformance"><a class="header" href="#10-current-conformance">10. Current conformance</a></h2>
+<p>Stage 2 is implemented. <code>web/src/map/scene.ts</code> exports a pure, total
+<code>buildScene(state, config): Scene</code>; <code>web/src/map/map.ts</code> interprets it with
+<code>applyScene(map, scene, popup)</code>. <code>MapController.applyPaint</code> is exactly
+<code>applyScene(map, buildScene(state, configs), popup)</code> and performs no camera
+move. The terrain tilt is the <code>terrainPitch</code> effect.</p>
+<p>Source and layer construction remain one-time interpreter setup in
+<code>createMap</code>. That is construction, not a render-law deviation: every
+constructed layer id is covered by <code>layerPlan.test.ts</code>, and the duplicate
+visibility mapping is gone. The previous deviation D2 is closed. D1 is closed
+by the digest pin in section 8.</p>
+<h2 id="11-change-process"><a class="header" href="#11-change-process">11. Change process</a></h2>
+<p>Before changing <code>web/src/map/**</code>, <code>web/src/interaction/**</code>,
+<code>web/src/lib/filters.ts</code>, <code>config/layers.yaml</code>, the <code>layers.json</code> emission in
+<code>publish.py</code>, <code>src/geocymru/tiles/**</code> or <code>src/geocymru/terrain/**</code>:</p>
+<ol>
+<li>Read this standard and the two documents it binds.</li>
+<li>Add or update the registry, contracts, labels, legend and conformance tests.</li>
+<li>Run <code>make web-check</code>; run <code>make web-e2e</code> when click, camera or URL
+behaviour changes.</li>
+<li>If a law changes, update this document and <code>docs/SUMMARY.md</code> in the same
+change.</li>
+</ol>
+<p>An exception to a law MUST be recorded as a known deviation with an expiry
+date or a follow-up, not left as an undocumented special case.</p>
+<h2 id="12-non-goals"><a class="header" href="#12-non-goals">12. Non-goals</a></h2>
+<ul>
+<li>Keyboard access to individual map canvas features.</li>
+<li>A CI job for the data-dependent gates: <code>geocymru validate</code> and <code>web-e2e</code>
+need the 3.6 GB LiDAR download, Docker and Chromium and remain local. CI
+runs the data-free <code>make ci</code> subset.</li>
+<li>Relicensing data.</li>
+</ul>
+<p>Per-file SPDX headers are required for first-party code and scripts (not the
+data or docs) and are enforced by <code>tests/test_spdx.py</code>.</p>
+<h2 id="appendix-a-small-scene"><a class="header" href="#appendix-a-small-scene">Appendix: a small scene</a></h2>
+<p>State: site types all on, commodities <code>{COAL}</code>, minimum sources 1, bedrock
+hidden, no focus.</p>
+<pre><code>LayerPatch { layerId: 'sites-circles', visible: true,
+             filter: ['all', ['&gt;=', ['get','n_sources'], 1],
+                            ['in', '|COAL|', ['get','commodities_key']]],
+             paint: { 'circle-color': &lt;type colour&gt; }, z: 0 }
+LayerPatch { layerId: 'geo-bedrock-fill', visible: false, z: 6 }
+LayerPatch { layerId: 'selection-site-halo', visible: true,
+             filter: ['==', ['get','site_id'], '__none__'], z: 29 }
+HistoryPatch { stops: [], siteIds: [], activeIndex: 0 }
+terrain: false
+popover: null
+</code></pre>
+<p>The exact filter expression is produced by <code>buildSiteFilter</code>; the example is
+illustrative, not a second source of truth.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="state-model.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ui-interaction.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="state-model.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ui-interaction.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

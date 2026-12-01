@@ -1,0 +1,36 @@
+{
+  "passages": [],
+  "work": {
+    "access_mode": "citation_only",
+    "attribution": "",
+    "authors": "Jones, O. T.",
+    "citation_id": "cite-otjones-lead-zinc-1922",
+    "curation_status": "citation_only",
+    "index_status": "citation_only",
+    "licence": "citation-only",
+    "licence_url": "",
+    "n_pages": 0,
+    "n_passages": 0,
+    "note": "",
+    "provider": "hathitrust",
+    "publisher": "HMSO",
+    "relevance": [
+      "central_wales",
+      "lead",
+      "zinc",
+      "silver"
+    ],
+    "rights_jurisdiction": "UK",
+    "rights_status": "in_copyright",
+    "scope": "regional",
+    "source_url": "",
+    "tier": 2,
+    "title": "Lead and Zinc: the Mining District of North Cardiganshire and West Montgomeryshire",
+    "topics": [
+      "history",
+      "geology"
+    ],
+    "work_id": "work:otjones-lead-zinc-1922",
+    "year": 1922
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "Burnham, Barry C. and Burnham, Helen",
+      "citation_id": "cite-burnham-burnham-dolaucothi-2004",
+      "doi": "",
+      "isbn": "1842171127",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Standard archaeological monograph; anchors Roman mining.",
+      "passage_id": "",
+      "publisher": "Oxbow Books, Oxford",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Dolaucothi-Pumsaint: Survey and Excavations at a Roman Gold-Mining Complex, 1987-1999",
+      "url": "",
+      "work_id": "",
+      "year": 2004
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-pumsaint-complex",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 402260; Pumsaint.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Dolaucothi-Pumsaint Roman Settlement and Mining Complex",
+      "url": "https://coflein.gov.uk/en/site/402260/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-dolaucothi-national-trust",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Visitor/closure context only.",
+      "passage_id": "",
+      "publisher": "National Trust",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 3,
+      "title": "Dolaucothi",
+      "url": "https://www.nationaltrust.org.uk/visit/wales/dolaucothi",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-dolaucothi-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Dolaucothi Gold Mines",
+      "url": "https://en.wikipedia.org/wiki/Dolaucothi_Gold_Mines",
+      "work_id": "",
+      "year": null
+    }
+  ],
+  "context_sites": [],
+  "documented_sites": [
+    {
+      "basis": "curated:site_link:roman-mining",
+      "citation_ids": [
+        "cite-burnham-burnham-dolaucothi-2004",
+        "cite-dolaucothi-national-trust",
+        "cite-dolaucothi-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 52.04492293122413,
+      "lon": -3.950942879646478,
+      "name": "Dolaucothi",
+      "site_id": "wls:dolaucothi-74a4a6",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:roman-mining",
+      "citation_ids": [
+        "cite-burnham-burnham-dolaucothi-2004",
+        "cite-dolaucothi-national-trust",
+        "cite-dolaucothi-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 52.04492293122413,
+      "lon": -3.950942879646478,
+      "name": "DOLAUCOTHI OGOFAU",
+      "site_id": "wls:dolaucothi-ogofau-9a9461",
+      "site_type": "mine_underground"
+    }
+  ],
+  "stops": [
+    {
+      "citation_ids": [
+        "cite-burnham-burnham-dolaucothi-2004",
+        "cite-dolaucothi-national-trust",
+        "cite-dolaucothi-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:event:roman-dolaucothi",
+        "hist:place:dolaucothi"
+      ],
+      "lat": 52.045,
+      "lon": -3.95,
+      "node_id": "hist:event:roman-dolaucothi",
+      "site_ids": [
+        "wls:dolaucothi-74a4a6",
+        "wls:dolaucothi-ogofau-9a9461"
+      ],
+      "stop_index": 0,
+      "text": "Roman mining at Dolaucothi is associated with the period c. AD 75–150/200, with later reworking. The site is the best-known Roman gold mining complex in Britain.\n\n\nThe mines were worked again in later centuries and finally closed in 1938. The National Trust took on the estate in 1941.\n",
+      "theme_id": "hist:theme:roman-mining",
+      "title": "Dolaucothi",
+      "zoom": 12.0
+    },
+    {
+      "citation_ids": [
+        "cite-burnham-burnham-dolaucothi-2004",
+        "cite-dolaucothi-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:place:dolaucothi"
+      ],
+      "lat": 52.045,
+      "lon": -3.95,
+      "node_id": "hist:place:dolaucothi",
+      "site_ids": [
+        "wls:dolaucothi-74a4a6"
+      ],
+      "stop_index": 1,
+      "text": "Roman miners used aqueducts, water tanks and hushing to break and wash the ore. The surviving earthworks are part of the site's archaeological importance.\n\n\nThe technology is a reminder that mining is a water story as well as a rock story.\n",
+      "theme_id": "hist:theme:roman-mining",
+      "title": "Water power and hushing",
+      "zoom": 13.0
+    },
+    {
+      "citation_ids": [
+        "cite-coflein-pumsaint-complex",
+        "cite-dolaucothi-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:place:pumsaint",
+        "hist:place:dolaucothi"
+      ],
+      "lat": 52.045,
+      "lon": -3.95,
+      "node_id": "hist:place:pumsaint",
+      "site_ids": [],
+      "stop_index": 2,
+      "text": "The village of Pumsaint lies beside the gold mines. The Roman fort there is traditionally identified with Luentinum and was part of the military and administrative presence in the area.\n\n\nThe fort and mines together show how a remote mineral resource was integrated into the Roman province.\n",
+      "theme_id": "hist:theme:roman-mining",
+      "title": "Pumsaint and Luentinum",
+      "zoom": 12.0
+    },
+    {
+      "citation_ids": [
+        "cite-burnham-burnham-dolaucothi-2004",
+        "cite-dolaucothi-national-trust",
+        "cite-dolaucothi-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:event:roman-dolaucothi",
+        "hist:place:dolaucothi"
+      ],
+      "lat": 52.045,
+      "lon": -3.95,
+      "node_id": "hist:event:roman-dolaucothi",
+      "site_ids": [
+        "wls:dolaucothi-74a4a6"
+      ],
+      "stop_index": 3,
+      "text": "Dolaucothi is not the only Roman mine in Britain, but it is the best-known gold mining complex. Its scale and water engineering make it a key site for understanding Roman mineral exploitation.\n\n\nThe graph presents Roman mining as a distinct period story, not as the origin of every later Welsh mine.\n",
+      "theme_id": "hist:theme:roman-mining",
+      "title": "Roman legacy",
+      "zoom": 9.0
+    }
+  ],
+  "thematic_sites": [],
+  "theme": {
+    "citation_ids": [
+      "cite-burnham-burnham-dolaucothi-2004",
+      "cite-dolaucothi-national-trust",
+      "cite-dolaucothi-wikipedia"
+    ],
+    "commodities": [
+      "AU"
+    ],
+    "confidence": 0.9,
+    "date_display": "c. AD 75–200",
+    "date_end": 200,
+    "date_start": 75,
+    "description": "The Roman gold mines at Dolaucothi are the best-known Roman mining complex in Britain. Water channels, tanks and hushing enabled large-scale extraction of gold-bearing rock.",
+    "evidence_class": "curated",
+    "id": "hist:theme:roman-mining",
+    "image_attribution": "Hywel Williams",
+    "image_licence": "CC BY-SA 2.0",
+    "image_licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "image_page_url": "https://commons.wikimedia.org/wiki/File:Dolaucothi_gold_mine_-_geograph.org.uk_-_390668.jpg",
+    "image_title": "Dolaucothi gold mine - geograph.org.uk - 390668.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Dolaucothi_gold_mine_-_geograph.org.uk_-_390668.jpg",
+    "kind": "theme",
+    "label": "Roman gold at Dolaucothi",
+    "lenses": [
+      "period"
+    ],
+    "region": "Wales",
+    "subject": "Gold",
+    "subtitle": "Dolaucothi and the technology of Roman gold"
+  }
+}

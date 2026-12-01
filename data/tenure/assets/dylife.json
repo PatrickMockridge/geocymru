@@ -1,0 +1,136 @@
+{
+  "asset": {
+    "as_of": "2026-11-28",
+    "asset_type": "mine_complex",
+    "citation_ids": [
+      "cite-nrw-dylife-boards-2024"
+    ],
+    "commodity_focus": [
+      "PB",
+      "ZN",
+      "AG"
+    ],
+    "district_id": "district:central_wales",
+    "id": "tenure:asset:dylife",
+    "label": "Dylife lead-zinc mine",
+    "operator_id": "",
+    "operator_label": "",
+    "site_ids": [
+      "wls:dylife-adf203"
+    ],
+    "status": {
+      "operational": {
+        "as_of": "2026-11-28",
+        "citation_ids": [
+          "cite-nrw-dylife-boards-2024"
+        ],
+        "conflict": false,
+        "detail": "Mine abandoned in the late 1920s.",
+        "evidence_rank": "independent_site_list",
+        "is_current": true,
+        "is_stale": true,
+        "status": "closed"
+      },
+      "regulatory": {
+        "as_of": "2026-11-28",
+        "citation_ids": [
+          "cite-nrw-dylife-boards-2024"
+        ],
+        "conflict": false,
+        "detail": "Ongoing mine-water pollution remediation.",
+        "evidence_rank": "regulator",
+        "is_current": true,
+        "is_stale": true,
+        "status": "remediation"
+      }
+    }
+  },
+  "citation_ids": [
+    "cite-nrw-dylife-boards-2024"
+  ],
+  "filings": [],
+  "permits": [],
+  "rights": [],
+  "status": [
+    {
+      "as_of": "2026-11-28",
+      "asset_id": "tenure:asset:dylife",
+      "citation_ids": [
+        "cite-nrw-dylife-boards-2024"
+      ],
+      "confidence": 0.9,
+      "conflict": false,
+      "conflict_ids": [],
+      "dimension": "operational",
+      "event_display": "c. 1920s",
+      "event_id": "tenure:event:dylife:1920-01-01:1",
+      "evidence_rank": "independent_site_list",
+      "is_current": true,
+      "is_stale": true,
+      "status": "closed",
+      "status_detail": "Mine abandoned in the late 1920s."
+    },
+    {
+      "as_of": "2026-11-28",
+      "asset_id": "tenure:asset:dylife",
+      "citation_ids": [
+        "cite-nrw-dylife-boards-2024"
+      ],
+      "confidence": 0.9,
+      "conflict": false,
+      "conflict_ids": [],
+      "dimension": "regulatory",
+      "event_display": "28 February 2024",
+      "event_id": "tenure:event:dylife:2024-02-28:2",
+      "evidence_rank": "regulator",
+      "is_current": true,
+      "is_stale": true,
+      "status": "remediation",
+      "status_detail": "Ongoing mine-water pollution remediation."
+    }
+  ],
+  "status_history": [
+    {
+      "announced": "1920-01-01",
+      "as_of": "2026-11-28",
+      "asset_id": "tenure:asset:dylife",
+      "basis": "source:nrw:dylife_boards",
+      "citation_ids": [
+        "cite-nrw-dylife-boards-2024"
+      ],
+      "confidence": 0.9,
+      "dimension": "operational",
+      "display": true,
+      "event_from_display": "c. 1920s",
+      "event_from_year": 1920,
+      "event_to_year": null,
+      "evidence_rank": "independent_site_list",
+      "id": "tenure:event:dylife:1920-01-01:1",
+      "note": "",
+      "site_ids": [],
+      "status": "closed",
+      "status_detail": "Mine abandoned in the late 1920s."
+    },
+    {
+      "announced": "2024-02-28",
+      "as_of": "2026-11-28",
+      "asset_id": "tenure:asset:dylife",
+      "basis": "source:nrw:dylife_boards",
+      "citation_ids": [
+        "cite-nrw-dylife-boards-2024"
+      ],
+      "confidence": 0.9,
+      "dimension": "regulatory",
+      "display": true,
+      "event_from_display": "28 February 2024",
+      "event_from_year": 2024,
+      "event_to_year": null,
+      "evidence_rank": "regulator",
+      "id": "tenure:event:dylife:2024-02-28:2",
+      "note": "",
+      "site_ids": [],
+      "status": "remediation",
+      "status_detail": "Ongoing mine-water pollution remediation."
+    }
+  ]
+}

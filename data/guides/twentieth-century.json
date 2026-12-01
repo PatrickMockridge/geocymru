@@ -1,0 +1,2420 @@
+{
+  "attribution": "GeoCymru contributors",
+  "citation_ids": [
+    "cite-aberfan-british-academy",
+    "cite-aberfan-tribunal-1967",
+    "cite-aberfan-wikipedia",
+    "cite-beatty-fothergill-gore-state-coalfields-2019",
+    "cite-coflein-gresford",
+    "cite-coflein-penrhyn",
+    "cite-coflein-senghenydd",
+    "cite-curtis-south-wales-miners-2013",
+    "cite-francis-history-on-our-side-2009",
+    "cite-gilbert-class-community-1992",
+    "cite-gov-wales-coal-tips",
+    "cite-gov-wales-mine-water-heat-2024",
+    "cite-gresford-report-1937",
+    "cite-hansard-1985-coal-dispute",
+    "cite-hbci-vol4-supple-1987",
+    "cite-hbci-vol5-ashworth-1986",
+    "cite-jones-last-rising-1985",
+    "cite-jones-quarrymen-1981",
+    "cite-law-commission-coal-tips-2022",
+    "cite-lindsay-penrhyn-strike-1987",
+    "cite-merthyr-rising-wikipedia",
+    "cite-newport-rising-wikipedia",
+    "cite-num-wikipedia",
+    "cite-ons-census-2021-wales-population",
+    "cite-senghenydd-report-1914",
+    "cite-tower-wikipedia",
+    "cite-welsh-government-regional-gva-2024",
+    "cite-wikipedia-aberpergwm"
+  ],
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "British Academy",
+      "citation_id": "cite-aberfan-british-academy",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Supporting scholarly note; the Tribunal report remains the primary authority.",
+      "passage_id": "",
+      "publisher": "British Academy Review",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 2,
+      "title": "Lessons from the Aberfan disaster",
+      "url": "https://www.thebritishacademy.ac.uk/publishing/review/12/lessons-aberfan-disaster-and-its-aftermath/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Davies, Edmund, Harding, Harold and Lawrence, Vernon",
+      "citation_id": "cite-aberfan-tribunal-1967",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Official inquiry; HC 553 (1966-67). Primary authority for Aberfan.",
+      "passage_id": "",
+      "publisher": "HMSO, London",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Report of the Tribunal Appointed to Inquire into the Disaster at Aberfan on October 21st, 1966",
+      "url": "https://www.dmm.org.uk/ukreport/553-04.htm",
+      "work_id": "",
+      "year": 1967
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-aberfan-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Aberfan disaster",
+      "url": "https://en.wikipedia.org/wiki/Aberfan_disaster",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-29",
+      "authors": "Christina Beatty, Steve Fothergill and Tony Gore",
+      "citation_id": "cite-beatty-fothergill-gore-state-coalfields-2019",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "42% of coalfield neighbourhoods in the most deprived 30% in Britain; South Wales 52%; jobs density and hidden unemployment.",
+      "passage_id": "",
+      "publisher": "Sheffield Hallam University / Coalfields Regeneration Trust",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 2,
+      "title": "The state of the coalfields 2019: Economic and social conditions in the former coalfields of England, Scotland and Wales",
+      "url": "https://www.shu.ac.uk/-/media/home/research/cresr/reports/s/state-of-the-coalfields-2019.pdf",
+      "work_id": "",
+      "year": 2019
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-gresford",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 301580; Gresford.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Gresford Colliery",
+      "url": "https://coflein.gov.uk/en/site/301580/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-penrhyn",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 40564; Penrhyn.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Penrhyn Quarry",
+      "url": "https://coflein.gov.uk/en/site/40564/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-senghenydd",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 85091; Senghenydd.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Universal Colliery, Senghenydd",
+      "url": "https://coflein.gov.uk/en/site/85091/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Curtis, Ben",
+      "citation_id": "cite-curtis-south-wales-miners-2013",
+      "doi": "",
+      "isbn": "9780708326114",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "University-press monograph; closures and the 1984-85 strike.",
+      "passage_id": "",
+      "publisher": "University of Wales Press",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 1,
+      "title": "The South Wales Miners, 1964-1985",
+      "url": "",
+      "work_id": "",
+      "year": 2013
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Francis, Hywel",
+      "citation_id": "cite-francis-history-on-our-side-2009",
+      "doi": "",
+      "isbn": "9781905762453",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Regional strike history.",
+      "passage_id": "",
+      "publisher": "Iconau, Ferryside",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "History on Our Side: Wales and the 1984-85 Miners' Strike",
+      "url": "",
+      "work_id": "",
+      "year": 2009
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Gilbert, David",
+      "citation_id": "cite-gilbert-class-community-1992",
+      "doi": "",
+      "isbn": "0198273649",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "University-press comparative coalfield study; communities.",
+      "passage_id": "",
+      "publisher": "Clarendon Press, Oxford",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Class, Community and Collective Action: Social Change in Two British Coalfields, 1850-1926",
+      "url": "",
+      "work_id": "",
+      "year": 1992
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-gov-wales-coal-tips",
+      "doi": "",
+      "isbn": "",
+      "licence": "restricted-view-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Link-out only; restricted viewer. Never a basis for a curated claim.",
+      "passage_id": "",
+      "publisher": "Welsh Government",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 3,
+      "title": "Find disused coal tips",
+      "url": "https://www.gov.wales/find-disused-coal-tips",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Welsh Government and Coal Authority",
+      "citation_id": "cite-gov-wales-mine-water-heat-2024",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Official technical/policy output; anchors the mine-water-heat claim.",
+      "passage_id": "",
+      "publisher": "Welsh Government",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Wales's Mine Water Heat Opportunity Map",
+      "url": "https://www.gov.wales/written-statement-publication-waless-mine-water-heat-opportunity-map",
+      "work_id": "",
+      "year": 2024
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Walker, Henry, Brass, John and Jones, Joseph",
+      "citation_id": "cite-gresford-report-1937",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Official inquiry; Cmd. 5358. Primary authority for Gresford.",
+      "passage_id": "",
+      "publisher": "HMSO, London",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Explosion at Gresford Colliery, Denbighshire: reports on the causes of and circumstances attending the explosion",
+      "url": "https://icon.iom3.org/cgi-bin/koha/opac-detail.pl?biblionumber=187721",
+      "work_id": "",
+      "year": 1937
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Hansard",
+      "citation_id": "cite-hansard-1985-coal-dispute",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Parliamentary record; 1984-85 dispute.",
+      "passage_id": "",
+      "publisher": "House of Commons, 29 January 1985",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Coal Industry Dispute",
+      "url": "https://hansard.parliament.uk/Commons/1985-01-29/debates/2ed4619f-8667-43fd-94fb-9442ae414bdf/CoalIndustryDispute",
+      "work_id": "",
+      "year": 1985
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Supple, Barry",
+      "citation_id": "cite-hbci-vol4-supple-1987",
+      "doi": "",
+      "isbn": "019828294X",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "National coal-industry synthesis; interwar decline and labour.",
+      "passage_id": "",
+      "publisher": "Clarendon Press / Oxford University Press",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "The History of the British Coal Industry, vol. 4: 1913-1946, The Political Economy of Decline",
+      "url": "",
+      "work_id": "",
+      "year": 1987
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Ashworth, William, with Pegg, Mark",
+      "citation_id": "cite-hbci-vol5-ashworth-1986",
+      "doi": "",
+      "isbn": "0198282958",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "National coal-industry synthesis; NCB era and closures.",
+      "passage_id": "",
+      "publisher": "Clarendon Press / Oxford University Press",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "The History of the British Coal Industry, vol. 5: 1946-1982, The Nationalized Industry",
+      "url": "",
+      "work_id": "",
+      "year": 1986
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Jones, David J.V.",
+      "citation_id": "cite-jones-last-rising-1985",
+      "doi": "",
+      "isbn": "0198200765",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "University-press monograph; anchors the Newport Rising claim.",
+      "passage_id": "",
+      "publisher": "Clarendon Press, Oxford",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "The Last Rising: The Newport Insurrection of 1839",
+      "url": "",
+      "work_id": "",
+      "year": 1985
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Jones, R. Merfyn",
+      "citation_id": "cite-jones-quarrymen-1981",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "University-press labour history; Penrhyn lockout.",
+      "passage_id": "",
+      "publisher": "University of Wales Press",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 1,
+      "title": "The North Wales Quarrymen, 1874-1922",
+      "url": "https://openlibrary.org/search?q=The+North+Wales+Quarrymen+Jones",
+      "work_id": "",
+      "year": 1981
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Law Commission",
+      "citation_id": "cite-law-commission-coal-tips-2022",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Official law-reform report; anchors the coal-tip safety claim.",
+      "passage_id": "",
+      "publisher": "Law Commission (Law Com No. 406)",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Regulating Coal Tip Safety in Wales",
+      "url": "https://www.lawcom.gov.uk/project/regulating-coal-tip-safety-in-wales/",
+      "work_id": "",
+      "year": 2022
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Lindsay, Jean",
+      "citation_id": "cite-lindsay-penrhyn-strike-1987",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Specialist dispute history.",
+      "passage_id": "",
+      "publisher": "David & Charles",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Great Strike: A History of the Penrhyn Quarry Dispute of 1900-1903",
+      "url": "https://catalog.hathitrust.org/Record/000908276",
+      "work_id": "",
+      "year": 1987
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-merthyr-rising-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Merthyr Rising",
+      "url": "https://en.wikipedia.org/wiki/Merthyr_Rising",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-newport-rising-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Newport Rising",
+      "url": "https://en.wikipedia.org/wiki/Newport_Rising",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-num-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "national",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "National Union of Mineworkers",
+      "url": "https://en.wikipedia.org/wiki/National_Union_of_Mineworkers_(Great_Britain)",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-29",
+      "authors": "Office for National Statistics",
+      "citation_id": "cite-ons-census-2021-wales-population",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Wales usual resident population 3,107,500 on Census Day 2021; local-authority change and age structure.",
+      "passage_id": "",
+      "publisher": "Office for National Statistics",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Population and household estimates, Wales: Census 2021",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/populationandhouseholdestimateswales/census2021",
+      "work_id": "",
+      "year": 2022
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Redmayne, R.A.S., Williams, Evan and Smillie, Robert",
+      "citation_id": "cite-senghenydd-report-1914",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Official inquiry; Cd. 7346. Primary authority for Senghenydd.",
+      "passage_id": "",
+      "publisher": "HMSO, London",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Report on the Circumstances attending an Explosion at the Senghenydd Colliery, Glamorganshire, on 14th October 1913",
+      "url": "https://icon.iom3.org/cgi-bin/koha/opac-detail.pl?biblionumber=187721",
+      "work_id": "",
+      "year": 1914
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-tower-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Tower Colliery",
+      "url": "https://en.wikipedia.org/wiki/Tower_Colliery",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-29",
+      "authors": "Welsh Government",
+      "citation_id": "cite-welsh-government-regional-gva-2024",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Wales GVA GBP 87.4 billion and GVA per head GBP 27,438 in 2024, 73.8% of the UK figure excluding extra-regio.",
+      "passage_id": "",
+      "publisher": "Welsh Government",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Regional gross domestic product and gross value added: 1998 to 2024",
+      "url": "https://www.gov.wales/regional-gross-domestic-product-and-gross-value-added-1998-2024-html",
+      "work_id": "",
+      "year": 2026
+    },
+    {
+      "accessed": "2026-11-29",
+      "authors": "Wikipedia contributors",
+      "citation_id": "cite-wikipedia-aberpergwm",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Tier-3 context for the drift mine that continued after Tower; distinction from Tower as a deep mine.",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 3,
+      "title": "Aberpergwm",
+      "url": "https://en.wikipedia.org/wiki/Aberpergwm",
+      "work_id": "",
+      "year": 2026
+    }
+  ],
+  "licence": "CC-BY-4.0",
+  "period": {
+    "display": "1901–2000",
+    "end_year": 2000,
+    "start_year": 1901
+  },
+  "region": "Wales",
+  "sections": [
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The twentieth century took Welsh coal from private ownership to nationalisation and then to closure. It also produced the country's worst mining disasters, its most bitter industrial disputes and the end of deep coal mining in the South Wales coalfield."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The century has a shape: a peak, a long interwar contraction, a postwar settlement, and then a rapid unravelling after 1980. The middle decades created a coal consensus — nationalised, mechanised and politically powerful — but the consensus did not survive the economics of the 1980s."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "twentieth-century",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "twentieth-century state"
+                }
+              ],
+              "text": "twentieth-century state"
+            },
+            {
+              "kind": "text",
+              "text": " filters the register to coal and slate. The history stops carry the events and organisations; the site pins carry the recorded collieries and quarries."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Cited record — HBCI and Curtis document the peak, nationalisation and closure sequence."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "\"Consensus\" is an interpretation of the politics, not a formal agreement."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "High — the chronology is well established."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-hbci-vol4-supple-1987",
+        "cite-hbci-vol5-ashworth-1986",
+        "cite-curtis-south-wales-miners-2013"
+      ],
+      "id": "overview",
+      "state_id": "twentieth-century",
+      "title": "The century of the coal consensus"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The coal industry was nationalised in 1947 and placed under the National Coal Board. Nationalisation reorganised an industry that had been privately owned and unevenly mechanised, and it changed the scale at which investment and closure decisions were made."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "For a time the new settlement delivered investment, safer mines and a national wage structure. It also concentrated decisions in London and Cardiff, which mattered when the closure programme began."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The history graph records the National Coal Board as an organisation. The map does not show ownership boundaries; it shows recorded sites."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-hbci-vol4-supple-1987",
+        "cite-hbci-vol5-ashworth-1986",
+        "cite-gilbert-class-community-1992"
+      ],
+      "id": "nationalisation",
+      "state_id": "twentieth-century",
+      "title": "Nationalisation"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The 1913 explosion at Universal Colliery, Senghenydd, killed 439 people. It remains the worst mining disaster in British history. The official inquiry is the primary authority for the sequence of events."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The 1934 explosion at Gresford killed 266. Gresford is in the north-east Wales coalfield, not the South Wales field. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "senghenydd",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Senghenydd state"
+                }
+              ],
+              "text": "Senghenydd state"
+            },
+            {
+              "kind": "text",
+              "text": " and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "gresford",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Gresford state"
+                }
+              ],
+              "text": "Gresford state"
+            },
+            {
+              "kind": "text",
+              "text": " open the two site records."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The full chronologies belong to the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-coal",
+                "kind": "guide",
+                "section": "disasters",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Coal guide"
+                }
+              ],
+              "text": "Welsh Coal guide"
+            },
+            {
+              "kind": "text",
+              "text": " and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "north-east-wales",
+                "kind": "guide",
+                "section": "gresford",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "North East Wales guide"
+                }
+              ],
+              "text": "North East Wales guide"
+            },
+            {
+              "kind": "text",
+              "text": ". This guide treats them as safety and class turning points, not as local histories repeated."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-senghenydd-report-1914",
+        "cite-gresford-report-1937",
+        "cite-coflein-senghenydd",
+        "cite-coflein-gresford"
+      ],
+      "id": "disasters",
+      "state_id": "senghenydd",
+      "title": "Senghenydd and Gresford"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Aberfan is the point at which the coal consensus lost its moral authority. The collapse of a waste tip above the village in October 1966 killed 144 people, 116 of them children. The Tribunal of Inquiry's findings were damning, and the regulatory consequence reached far beyond one village."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The political lesson was not simply that a tip failed. It was that a nationalised industry, created to make mining safer and more rational, could still tolerate a known hazard. That is why Aberfan sits in this guide as a turning point rather than a local tragedy alone."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The full chronology is in the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-coal",
+                "kind": "guide",
+                "section": "aberfan",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Coal guide"
+                }
+              ],
+              "text": "Welsh Coal guide"
+            },
+            {
+              "kind": "text",
+              "text": ". This guide keeps the regulatory and political angle; the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "aberfan",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Aberfan state"
+                }
+              ],
+              "text": "Aberfan state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the history stop and the official GOV.WALES viewer remains the place for tip records."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-aberfan-tribunal-1967",
+        "cite-aberfan-british-academy",
+        "cite-gov-wales-coal-tips",
+        "cite-law-commission-coal-tips-2022"
+      ],
+      "id": "aberfan",
+      "state_id": "aberfan",
+      "title": "Aberfan"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The Penrhyn quarry lockout of 1900–03 was one of the longest industrial disputes in Welsh history. Quarrymen resisted the management's attempt to impose new terms, and the dispute divided the quarry communities."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The lockout is a parallel to the coal disputes, not a footnote. It shows that labour conflict was not confined to coal, and that quarry communities had their own traditions of organisation and resistance."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "penrhyn-lockout",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Penrhyn lockout state"
+                }
+              ],
+              "text": "Penrhyn lockout state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the slate history stop. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-slate",
+                "kind": "guide",
+                "section": "communities",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Slate guide"
+                }
+              ],
+              "text": "Welsh Slate guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the quarry communities and their conflicts."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-jones-quarrymen-1981",
+        "cite-lindsay-penrhyn-strike-1987",
+        "cite-coflein-penrhyn"
+      ],
+      "id": "slate-lockout",
+      "state_id": "penrhyn-lockout",
+      "title": "The Penrhyn lockout"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The 1984–85 dispute was the last national confrontation over coal, and it ended the postwar consensus rather than restoring it. South Wales was a strong centre of support, but the strike did not stop the closure programme."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The political significance is the point here. The dispute tested whether a nationalised industry could defend its communities against a government closure programme. It could not. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "strike",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "strike state"
+                }
+              ],
+              "text": "strike state"
+            },
+            {
+              "kind": "text",
+              "text": " shows the coalfield context; the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-coal",
+                "kind": "guide",
+                "section": "strike",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Coal guide"
+                }
+              ],
+              "text": "Welsh Coal guide"
+            },
+            {
+              "kind": "text",
+              "text": " carries the full chronology."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Cited record — HBCI vol 5, Curtis and Hansard document the dispute and the subsequent closure programme."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "The dispute did not produce the closures, but it also did not prevent them."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "Medium — the political sequence is clear; a counterfactual is not testable."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-hansard-1985-coal-dispute",
+        "cite-curtis-south-wales-miners-2013",
+        "cite-francis-history-on-our-side-2009",
+        "cite-num-wikipedia"
+      ],
+      "id": "strike",
+      "state_id": "strike",
+      "title": "The 1984–85 strike"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Tower's buyout was a political experiment as much as a business rescue. The workforce used redundancy money to buy the pit and ran it for more than a decade. For its supporters it proved that miners could manage what the state and the market had written off."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The experiment ended, but it left a potent symbol. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "tower",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Tower state"
+                }
+              ],
+              "text": "Tower state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the site record; the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "tower-structure",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "structure state"
+                }
+              ],
+              "text": "structure state"
+            },
+            {
+              "kind": "text",
+              "text": " adds the modern structural interpretation. The full closure chronology is in the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-coal",
+                "kind": "guide",
+                "section": "tower",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Coal guide"
+                }
+              ],
+              "text": "Welsh Coal guide"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-tower-wikipedia",
+        "cite-hbci-vol5-ashworth-1986",
+        "cite-curtis-south-wales-miners-2013",
+        "cite-wikipedia-aberpergwm"
+      ],
+      "id": "tower",
+      "state_id": "tower",
+      "title": "Tower Colliery"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The post-coal settlement is a political economy, not a clean handover. The closures removed a wage economy that had sustained a dense network of towns, chapels, unions and co-operatives. What replaced it was not a like-for-like local economy."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Public services, commuting and lower-paid service work absorbed part of the loss. Cardiff and Newport grew as service and administrative centres. But the valleys did not receive a replacement of the same scale in the same places, and the gap is visible in the coalfield studies."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "deindustrial-wales",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "post-coal state"
+                }
+              ],
+              "text": "post-coal state"
+            },
+            {
+              "kind": "text",
+              "text": " sets the former coalfield against the terrain. It is a landscape view, not a demographic one. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-coal",
+                "kind": "guide",
+                "section": "deindustrialisation",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Coal guide"
+                }
+              ],
+              "text": "Welsh Coal guide"
+            },
+            {
+              "kind": "text",
+              "text": " carries the population and employment detail."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Cited record — census, GVA and coalfield studies show a partial, spatially uneven replacement of the coal economy."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "A Cardiff service job is not a valleys transition; regional figures conceal local outcomes."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "Medium — the data support the direction; the causal interpretation is contested."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-hbci-vol5-ashworth-1986",
+        "cite-curtis-south-wales-miners-2013",
+        "cite-ons-census-2021-wales-population",
+        "cite-welsh-government-regional-gva-2024",
+        "cite-beatty-fothergill-gore-state-coalfields-2019"
+      ],
+      "id": "deindustrialisation",
+      "state_id": "deindustrial-wales",
+      "title": "Deindustrialisation and after"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The closure of the deep mines did not end the story. Mine water, coal tips, reclaimed land and industrial heritage are part of the modern Welsh landscape, and some former workings are now considered for mine water heat."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "twentieth-record",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "reading state"
+                }
+              ],
+              "text": "reading state"
+            },
+            {
+              "kind": "text",
+              "text": " returns to the coal and slate view. The map does not publish coal-tip geometry or a mine water heat resource estimate; the Welsh Government and Coal Authority publish those separately."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-gov-wales-mine-water-heat-2024",
+        "cite-gov-wales-coal-tips",
+        "cite-gilbert-class-community-1992"
+      ],
+      "id": "legacy",
+      "state_id": "twentieth-record",
+      "title": "Legacy"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The coal layer is not a colliery census. Most coal pins rest on one source; use the confidence and source-count fields before treating a pin as a complete record. The history graph adds documented collieries and district context, not a full inventory."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Senghenydd and Big Pit fall in the Wales-wide `unassigned` district, so their states pair it with a coal filter. Gresford is in the north-east Wales coalfield, and Tower is in the South Wales field."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The geology is the BGS 1:625,000 regional map. It is not a site-scale survey. No coal production estimate is offered here."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "`unassigned` is not a region. It is a residual bucket; pair it with a commodity filter or keep it out of the state."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-coal",
+                "kind": "guide",
+                "section": "deindustrialisation",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Coal guide"
+                }
+              ],
+              "text": "Welsh Coal guide"
+            },
+            {
+              "kind": "text",
+              "text": " carries the full deindustrialisation story; the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-valleys",
+                "kind": "guide",
+                "section": "after",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Valleys guide"
+                }
+              ],
+              "text": "Welsh Valleys guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows its community geography."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-hbci-vol5-ashworth-1986",
+        "cite-curtis-south-wales-miners-2013",
+        "cite-aberfan-tribunal-1967"
+      ],
+      "id": "reading",
+      "state_id": "twentieth-record",
+      "title": "Reading the twentieth-century map"
+    }
+  ],
+  "slug": "twentieth-century",
+  "start_state": {
+    "colourBy": "site_type",
+    "filters": {
+      "commodities": [
+        "COAL",
+        "SLATE"
+      ],
+      "districts": [
+        "great_orme",
+        "dolaucothi",
+        "coed_y_brenin",
+        "dolgellau_gold_belt",
+        "anglesey",
+        "south_wales_coalfield",
+        "pembrokeshire_anthracite",
+        "harlech_dome",
+        "halkyn_minera",
+        "snowdonia",
+        "slate_belt",
+        "llanharry",
+        "welsh_borderland",
+        "central_wales",
+        "south_wales_limestone",
+        "west_wales",
+        "north_east_wales",
+        "mid_wales",
+        "unassigned"
+      ],
+      "minConfidence": 0.0,
+      "minSources": 1,
+      "sources": [
+        "minescan",
+        "metal_mines",
+        "wikidata"
+      ],
+      "types": [
+        "mine_underground",
+        "workings",
+        "quarry",
+        "opencast",
+        "mineralisation",
+        "unknown"
+      ],
+      "yearMax": 9999,
+      "yearMin": 0
+    },
+    "focus": {
+      "kind": "none"
+    },
+    "layers": {
+      "alluvial_gold": false,
+      "bedrock": false,
+      "contours": false,
+      "districts": true,
+      "faults": false,
+      "gcr": false,
+      "gold_targets": false,
+      "heritage": false,
+      "hillshade": true,
+      "hypsometric": false,
+      "mine_structure": false,
+      "quarry_exposure": false,
+      "railways": false,
+      "railways_heritage": false,
+      "railways_historic": false,
+      "railways_historical": false,
+      "rigs": false,
+      "silver_targets": false,
+      "sites": true,
+      "superficial": false,
+      "wfd_rivers": false
+    },
+    "precious": {
+      "kind": "off"
+    },
+    "query": "",
+    "synthesis": "off",
+    "terrain3d": false,
+    "view": {
+      "lat": 52.0,
+      "lon": -3.45,
+      "z": 7.4
+    }
+  },
+  "states": {
+    "aberfan": {
+      "label": "Aberfan",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL"
+          ],
+          "districts": [
+            "south_wales_coalfield"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "coal",
+          "kind": "stop",
+          "stop": 1
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": true,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.688,
+          "lon": -3.342,
+          "z": 13.0
+        }
+      }
+    },
+    "big-pit": {
+      "label": "Big Pit",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL"
+          ],
+          "districts": [
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:big-pit-coal-mine-4cc13b",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.7723,
+          "lon": -3.1049,
+          "z": 13.0
+        }
+      }
+    },
+    "deindustrial-wales": {
+      "label": "The post-coal coalfield",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL"
+          ],
+          "districts": [
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "north_east_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 51.72,
+          "lon": -3.45,
+          "z": 8.0
+        }
+      }
+    },
+    "gresford": {
+      "label": "Gresford Colliery",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL"
+          ],
+          "districts": [
+            "halkyn_minera"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:gresford-colliery-4f13bf",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.0728,
+          "lon": -2.9911,
+          "z": 13.0
+        }
+      }
+    },
+    "penrhyn-lockout": {
+      "label": "The Penrhyn lockout",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "SLATE"
+          ],
+          "districts": [
+            "slate_belt"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "slate",
+          "kind": "stop",
+          "stop": 3
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.17,
+          "lon": -4.06,
+          "z": 12.0
+        }
+      }
+    },
+    "senghenydd": {
+      "label": "Universal Colliery, Senghenydd",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL"
+          ],
+          "districts": [
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:universal-colliery-senghenydd-ea0f8d",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.6126,
+          "lon": -3.2824,
+          "z": 13.0
+        }
+      }
+    },
+    "strike": {
+      "label": "The 1984–85 miners' strike",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL"
+          ],
+          "districts": [
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "south_wales_limestone",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "coal",
+          "kind": "stop",
+          "stop": 3
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.72,
+          "lon": -3.45,
+          "z": 8.8
+        }
+      }
+    },
+    "tower": {
+      "label": "Tower Colliery",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL"
+          ],
+          "districts": [
+            "south_wales_coalfield"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:tower-colliery-f19932",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.727,
+          "lon": -3.555,
+          "z": 13.2
+        }
+      }
+    },
+    "tower-structure": {
+      "label": "The structural setting at Tower",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL"
+          ],
+          "districts": [
+            "south_wales_coalfield"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:tower-colliery-f19932",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": true,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.727,
+          "lon": -3.555,
+          "z": 12.5
+        }
+      }
+    },
+    "twentieth-century": {
+      "label": "Twentieth-century Wales",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL",
+            "SLATE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.0,
+          "lon": -3.45,
+          "z": 7.4
+        }
+      }
+    },
+    "twentieth-record": {
+      "label": "Reading the twentieth-century record",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL",
+            "SLATE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.0,
+          "lon": -3.45,
+          "z": 7.4
+        }
+      }
+    }
+  },
+  "subject": "Coal and community",
+  "subtitle": "Nationalisation, disaster and the last deep mines",
+  "summary": "The twentieth century took Welsh mining from private ownership to nationalisation and then to closure. This guide follows the disasters at Senghenydd, Gresford and Aberfan, the slate lockout, the 1984–85 strike and the Tower buyout.",
+  "theme": {
+    "id": "hist:theme:labour-and-community",
+    "image": {
+      "attribution": "Kev Griffin",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Tower_Colliery_-_geograph.org.uk_-_363032.jpg",
+      "title": "Tower Colliery - geograph.org.uk - 363032.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Tower_Colliery_-_geograph.org.uk_-_363032.jpg"
+    },
+    "label": "Labour, disaster and community",
+    "slug": "labour-and-community"
+  },
+  "title": "Twentieth-Century Wales"
+}

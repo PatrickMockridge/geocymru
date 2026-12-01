@@ -1,0 +1,3136 @@
+{
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "Smith, B.",
+      "citation_id": "cite-smith-north-wales-lead-zinc-1921",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Regional survey; Halkyn-Minera and Milwr.",
+      "passage_id": "",
+      "publisher": "Memoirs of the Geological Survey, Special Report Vol. XIX, HMSO",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 1,
+      "title": "Lead and Zinc Ores in the Carboniferous Rocks of North Wales",
+      "url": "https://openlibrary.org/search?q=Lead+and+Zinc+Ores+Carboniferous+North+Wales+Smith",
+      "work_id": "",
+      "year": 1921
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-halkyn-33941",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 33941; Halkyn.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Pen-y-bryn mine and Halkyn District United Mines",
+      "url": "https://coflein.gov.uk/en/site/33941/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-minera-33932",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 33932; Minera.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Minera Lead Mines",
+      "url": "https://coflein.gov.uk/en/site/33932/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Geological Conservation Review",
+      "citation_id": "cite-gcr-halkyn",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "GCR site chapter; Halkyn MVT.",
+      "passage_id": "",
+      "publisher": "Geological Conservation Review, Volume 36",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "Mississippi valley-type lead-zinc-fluorite and copper-dolomite associations in North-East Wales",
+      "url": "https://geoguide.scottishgeologytrust.org/p/gcr/gcr36/gcr36_mississippivalley",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-halkyn-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Halkyn Mountain",
+      "url": "https://en.wikipedia.org/wiki/Halkyn_Mountain",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-minera-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Minera Lead Mines",
+      "url": "https://en.wikipedia.org/wiki/Minera_Lead_Mines",
+      "work_id": "",
+      "year": null
+    }
+  ],
+  "context_sites": [],
+  "documented_sites": [
+    {
+      "basis": "curated:site_link:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-coflein-halkyn-33941",
+        "cite-halkyn-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 53.276032434233656,
+      "lon": -3.1801850803854315,
+      "name": "BAGILLT MILWR LEVEL",
+      "site_id": "wls:bagillt-milwr-level-4cae2d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-coflein-halkyn-33941",
+        "cite-halkyn-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 53.26133779432508,
+      "lon": -3.2112635376197254,
+      "name": "MILWR",
+      "site_id": "wls:milwr-074465",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-coflein-minera-33932",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 53.06368423068991,
+      "lon": -3.1072167643173385,
+      "name": "MINERA CENTRAL",
+      "site_id": "wls:minera-central-3a4958",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-coflein-minera-33932",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 53.055392,
+      "lon": -3.096739,
+      "name": "Minera Lead Mines",
+      "site_id": "wls:minera-lead-mines-ee4472",
+      "site_type": "mine_underground"
+    }
+  ],
+  "stops": [
+    {
+      "citation_ids": [
+        "cite-coflein-halkyn-33941",
+        "cite-halkyn-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:place:halkyn-mountain"
+      ],
+      "lat": 53.23,
+      "lon": -3.19,
+      "node_id": "hist:place:halkyn-mountain",
+      "site_ids": [
+        "wls:milwr-074465",
+        "wls:bagillt-milwr-level-4cae2d"
+      ],
+      "stop_index": 0,
+      "text": "Halkyn Mountain is a lead–zinc district in Flintshire with extensive underground workings and surface remains. Lead was the main product; zinc became increasingly important.\n\n\nSilver was a by-product, not the defining product of every mine. The graph does not label all 400 district sites as silver mines.\n",
+      "theme_id": "hist:theme:halkyn-minera",
+      "title": "Halkyn Mountain",
+      "zoom": 11.0
+    },
+    {
+      "citation_ids": [
+        "cite-coflein-minera-33932",
+        "cite-minera-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:place:minera"
+      ],
+      "lat": 53.05,
+      "lon": -3.08,
+      "node_id": "hist:place:minera",
+      "site_ids": [
+        "wls:minera-lead-mines-ee4472",
+        "wls:minera-central-3a4958"
+      ],
+      "stop_index": 1,
+      "text": "Minera, near Wrexham, has some of the best-preserved lead-mine remains in the district. The Minera Lead Mines are now a country park and heritage site.\n\n\nThe mines worked lead and zinc veins; the site is a processing and mining landscape, not a single shaft.\n",
+      "theme_id": "hist:theme:halkyn-minera",
+      "title": "Minera Lead Mines",
+      "zoom": 12.0
+    },
+    {
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:place:halkyn-mountain"
+      ],
+      "lat": 53.23,
+      "lon": -3.19,
+      "node_id": "wls:milwr-074465",
+      "site_ids": [
+        "wls:milwr-074465",
+        "wls:bagillt-milwr-level-4cae2d"
+      ],
+      "stop_index": 2,
+      "text": "The Milwr drainage system served the Halkyn mines, carrying water from the orefield to the Dee estuary. It is one of the district's defining engineering features.\n\n\nMine drainage is both a historical infrastructure story and a modern water-quality issue.\n",
+      "theme_id": "hist:theme:halkyn-minera",
+      "title": "The Milwr drainage system",
+      "zoom": 12.0
+    },
+    {
+      "citation_ids": [
+        "cite-gcr-halkyn",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:place:halkyn-mountain",
+        "hist:place:minera"
+      ],
+      "lat": 53.15,
+      "lon": -3.15,
+      "node_id": "hist:place:halkyn-mountain",
+      "site_ids": [],
+      "stop_index": 3,
+      "text": "Halkyn–Minera is a Mississippi Valley-type lead–zinc district. The ores occur in Carboniferous limestone, and the district's mines ranged from small workings to large integrated operations.\n\n\nThe graph links the theme to the district and its mineral system, not to a site-scale geological survey.\n",
+      "theme_id": "hist:theme:halkyn-minera",
+      "title": "Lead, zinc and silver",
+      "zoom": 9.0
+    }
+  ],
+  "thematic_sites": [
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.147400419344905,
+      "lon": -3.1886161623554505,
+      "name": "Aberduna",
+      "site_id": "wls:aberduna-5c9eb3",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.312146045592876,
+      "lon": -3.335783100039306,
+      "name": "Afongoch",
+      "site_id": "wls:afongoch-0bc741",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.08356251386815,
+      "lon": -3.1898422883242246,
+      "name": "ALLTGYMBYD",
+      "site_id": "wls:alltgymbyd-803e7a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.19660234859866,
+      "lon": -3.2124312498068734,
+      "name": "ARREG BOETH NEW",
+      "site_id": "wls:arreg-boeth-new-2d50b0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.26290455567134,
+      "lon": -3.2337966905818356,
+      "name": "ASHTON",
+      "site_id": "wls:ashton-b69c84",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.265585007,
+      "lon": -3.167545765,
+      "name": "Bagillt Lead Works",
+      "site_id": "wls:bagillt-lead-works-ed7e7d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.26473288317211,
+      "lon": -3.2308506877972736,
+      "name": "Bedol Aur",
+      "site_id": "wls:bedol-aur-310163",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.12037955692579,
+      "lon": -3.193847578161315,
+      "name": "BELGRAVE",
+      "site_id": "wls:belgrave-8d612a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.23891642834801,
+      "lon": -3.20613498520766,
+      "name": "BILLINS",
+      "site_id": "wls:billins-29ca01",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.11494230967111,
+      "lon": -3.1981792093254255,
+      "name": "BLAEN Y NANT",
+      "site_id": "wls:blaen-y-nant-a3b658",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.07644721301099,
+      "lon": -3.1821822285085504,
+      "name": "BOD IDRIS",
+      "site_id": "wls:bod-idris-438988",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.226028029269386,
+      "lon": -3.2357320579175295,
+      "name": "BODLONDEB",
+      "site_id": "wls:bodlondeb-cc1f2f",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.10516134326901,
+      "lon": -3.187450955781608,
+      "name": "BOG",
+      "site_id": "wls:bog-7ed9af",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.18773670903022,
+      "lon": -3.2002080333858594,
+      "name": "BRYN CELYN WEST",
+      "site_id": "wls:bryn-celyn-west-97d799",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.25264157743861,
+      "lon": -3.269474975047902,
+      "name": "BRYN CLODDIAU",
+      "site_id": "wls:bryn-cloddiau-dd4019",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.25978285183538,
+      "lon": -3.2741839680320037,
+      "name": "BRYN LLWYN",
+      "site_id": "wls:bryn-llwyn-b30bc2",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.27597462840053,
+      "lon": -3.2731658771002254,
+      "name": "BRYN Y GASEG",
+      "site_id": "wls:bryn-y-gaseg-5f4472",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.11122661606402,
+      "lon": -3.2100276667465746,
+      "name": "BRYN Y GLOCH",
+      "site_id": "wls:bryn-y-gloch-509e87",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.12022877784571,
+      "lon": -3.2087862415987893,
+      "name": "Brynalyn",
+      "site_id": "wls:brynalyn-db5761",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.18872552686117,
+      "lon": -3.191255667710187,
+      "name": "BRYNCELYN EAST",
+      "site_id": "wls:bryncelyn-east-495f8f",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.17428643833619,
+      "lon": -3.1968401775738657,
+      "name": "Bryncoch",
+      "site_id": "wls:bryncoch-143a2a",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.304308320443866,
+      "lon": -3.3130275230773125,
+      "name": "Bryndigri",
+      "site_id": "wls:bryndigri-de85f1",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.26307406909143,
+      "lon": -3.2173096647284014,
+      "name": "BRYNFORD HALL",
+      "site_id": "wls:brynford-hall-8893da",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.14931661743499,
+      "lon": -3.1767067621723144,
+      "name": "Brynfryd",
+      "site_id": "wls:brynfryd-6f04f8",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.21279388768773,
+      "lon": -3.211390969389253,
+      "name": "BRYNGWIOG",
+      "site_id": "wls:bryngwiog-4a77e1",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.14751920931147,
+      "lon": -3.1766576130124395,
+      "name": "BRYNGWYN",
+      "site_id": "wls:bryngwyn-472b1a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.14389481023531,
+      "lon": -3.1795487262106112,
+      "name": "BRYNHYFRYD",
+      "site_id": "wls:brynhyfryd-87e1bd",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.269241694353475,
+      "lon": -3.2294807403860286,
+      "name": "BRYNIAU",
+      "site_id": "wls:bryniau-c89fd9",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.233645008017504,
+      "lon": -3.194000915092452,
+      "name": "Brynparade",
+      "site_id": "wls:brynparade-8405a2",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.12388411245626,
+      "lon": -3.202911180748615,
+      "name": "BRYNYRORSEDD",
+      "site_id": "wls:brynyrorsedd-388074",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.07276839305294,
+      "lon": -3.097001461974322,
+      "name": "BWLCH GWYN",
+      "site_id": "wls:bwlch-gwyn-deac7c",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.171590356958994,
+      "lon": -3.1967651268684323,
+      "name": "BWLCHYDDEUFRYN",
+      "site_id": "wls:bwlchyddeufryn-94b667",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.24791838518953,
+      "lon": -3.204889472497231,
+      "name": "CAEAU",
+      "site_id": "wls:caeau-669fed",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.22956043707249,
+      "lon": -3.241826175927319,
+      "name": "Caelanycraig",
+      "site_id": "wls:caelanycraig-7d0639",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.2717507928209,
+      "lon": -3.2475475907848055,
+      "name": "CAMBRIA",
+      "site_id": "wls:cambria-ea3811",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.19483540336885,
+      "lon": -3.2093876218149067,
+      "name": "CARREG BOETH OLD",
+      "site_id": "wls:carreg-boeth-old-f3156a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.15548871661775,
+      "lon": -3.188839621435868,
+      "name": "CAT HOLE",
+      "site_id": "wls:cat-hole-3ef9bd",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.18851417738251,
+      "lon": -3.2122030174539145,
+      "name": "CEFN CILCAIN",
+      "site_id": "wls:cefn-cilcain-c8e308",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.03731099826095,
+      "lon": -3.1393516832399633,
+      "name": "CEFN Y GIST",
+      "site_id": "wls:cefn-y-gist-ad325d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.23431644850246,
+      "lon": -3.2164934409624713,
+      "name": "CHINA RAKE",
+      "site_id": "wls:china-rake-1d63a6",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.23530653540655,
+      "lon": -3.2075317705121353,
+      "name": "Chwarel-Las",
+      "site_id": "wls:chwarel-las-e7bbc0",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.0352471864627,
+      "lon": -3.415198136349941,
+      "name": "Clegirmawr",
+      "site_id": "wls:clegirmawr-02a06a",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.26821873974691,
+      "lon": -3.2414469513048374,
+      "name": "CLWT MILITIA",
+      "site_id": "wls:clwt-militia-5227c0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.147400419344905,
+      "lon": -3.1886161623554505,
+      "name": "COED CYNRIC",
+      "site_id": "wls:coed-cynric-d0b4f3",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.08084327674072,
+      "lon": -3.098699699814393,
+      "name": "COED MAWR",
+      "site_id": "wls:coed-mawr-c102d0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.27842826931798,
+      "lon": -3.2957359856533284,
+      "name": "COED PENYGELLI",
+      "site_id": "wls:coed-penygelli-ef0e5b",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.14639679628774,
+      "lon": -3.1990547828425493,
+      "name": "COED Y FEDW",
+      "site_id": "wls:coed-y-fedw-e36e82",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.296336,
+      "lon": -3.30228,
+      "name": "Coed-Y-Garreg",
+      "site_id": "wls:coed-y-garreg-e2a54b",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.277267690697045,
+      "lon": -3.2357101729192785,
+      "name": "Coetia Ball",
+      "site_id": "wls:coetia-ball-5b523b",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.26913300631086,
+      "lon": -3.239973965214954,
+      "name": "COETIA BUTLER",
+      "site_id": "wls:coetia-butler-3b334d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.1150023097723,
+      "lon": -3.1922044698241367,
+      "name": "CRAIG Y BRYNIAU",
+      "site_id": "wls:craig-y-bryniau-04ff25",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.11241046548506,
+      "lon": -3.181674678929211,
+      "name": "CRAIG Y WOLF",
+      "site_id": "wls:craig-y-wolf-8aea26",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 52.994811,
+      "lon": -3.165051,
+      "name": "Creigiau Eglwyseg Lead Mine",
+      "site_id": "wls:creigiau-eglwyseg-lead-mine-bd358b",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.09434701923685,
+      "lon": -3.1901398744217215,
+      "name": "CREIGIOG",
+      "site_id": "wls:creigiog-d28965",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.16085100864937,
+      "lon": -3.191979214197203,
+      "name": "DEBORAH",
+      "site_id": "wls:deborah-e0e224",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.22202194071559,
+      "lon": -3.1876862208390424,
+      "name": "Deep Level",
+      "site_id": "wls:deep-level-9dcdf1",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.2345436934391,
+      "lon": -3.194025929230729,
+      "name": "DINGE",
+      "site_id": "wls:dinge-a55cfe",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.233493986736505,
+      "lon": -3.208978976585726,
+      "name": "DOG PIT",
+      "site_id": "wls:dog-pit-2ebb36",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.02022076343652,
+      "lon": -3.1403920617386443,
+      "name": "Eglwysegle",
+      "site_id": "wls:eglwysegle-a60c99",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.065398043220455,
+      "lon": -3.1162149610537644,
+      "name": "Eisteddfod",
+      "site_id": "wls:eisteddfod-78df4c",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.0537,
+      "lon": -3.117404,
+      "name": "Esclusham Mountain Lead Mines",
+      "site_id": "wls:esclusham-mountain-lead-mines-756547",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.165508038473554,
+      "lon": -3.175653892617309,
+      "name": "Fron Fawnog",
+      "site_id": "wls:fron-fawnog-1c9537",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.165508038473554,
+      "lon": -3.175653892617309,
+      "name": "FRON FWNOG",
+      "site_id": "wls:fron-fwnog-425cd0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.15036213474549,
+      "lon": -3.161782097916078,
+      "name": "FRON HALL",
+      "site_id": "wls:fron-hall-17415c",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.153029044268834,
+      "lon": -3.1648449452403056,
+      "name": "FRON ISAF",
+      "site_id": "wls:fron-isaf-d187a9",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.297250755474586,
+      "lon": -3.3008071937913877,
+      "name": "GARREG",
+      "site_id": "wls:garreg-1dc7c9",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.25117525505271,
+      "lon": -3.2379556493393586,
+      "name": "GELLI FOWLER",
+      "site_id": "wls:gelli-fowler-7ae25f",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.25520925107403,
+      "lon": -3.281542996492236,
+      "name": "GELLI LOVEDAY",
+      "site_id": "wls:gelli-loveday-826e0e",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.27086780955937,
+      "lon": -3.2460223366570653,
+      "name": "GLADSTONE",
+      "site_id": "wls:gladstone-5620c0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.15625229796829,
+      "lon": -3.2023205312635166,
+      "name": "Glanalyn",
+      "site_id": "wls:glanalyn-374644",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.14131656085825,
+      "lon": -3.1675179749723332,
+      "name": "GLYNDWR",
+      "site_id": "wls:glyndwr-da066e",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.27802572029265,
+      "lon": -3.249230156262334,
+      "name": "Golch Hill",
+      "site_id": "wls:golch-hill-a0bcdf",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.12583156935059,
+      "lon": -3.1880207972761987,
+      "name": "GOODWIN",
+      "site_id": "wls:goodwin-3cf6c9",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.2804197611299,
+      "lon": -3.277797664416885,
+      "name": "GORSEDD",
+      "site_id": "wls:gorsedd-44f786",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.27720537660235,
+      "lon": -3.241707418788803,
+      "name": "Grange Farm",
+      "site_id": "wls:grange-farm-c05002",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.23427049144957,
+      "lon": -3.220986906605542,
+      "name": "GROSVENOR",
+      "site_id": "wls:grosvenor-b23638",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.15379534876396,
+      "lon": -3.178324699769127,
+      "name": "Gwernymynydd",
+      "site_id": "wls:gwernymynydd-cf3571",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.041019625875805,
+      "lon": -3.1275172247218586,
+      "name": "GWTER SIANI",
+      "site_id": "wls:gwter-siani-1b2702",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.27187569816736,
+      "lon": -3.2355546299229605,
+      "name": "GYRN",
+      "site_id": "wls:gyrn-3b8e7f",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.30435779128127,
+      "lon": -3.30852686787536,
+      "name": "HAFOD",
+      "site_id": "wls:hafod-1c4fc8",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.05216707756379,
+      "lon": -3.1830093527112058,
+      "name": "HAFOD BILSTON",
+      "site_id": "wls:hafod-bilston-60f622",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.05862018267944,
+      "lon": -3.1667725521900962,
+      "name": "HAFOD DAFALOG",
+      "site_id": "wls:hafod-dafalog-48387f",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.21486222909794,
+      "lon": -3.184492974701079,
+      "name": "Halkyn",
+      "site_id": "wls:halkyn-bc378d",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.21490679940515,
+      "lon": -3.180001480207589,
+      "name": "Halkyn East",
+      "site_id": "wls:halkyn-east-6973cd",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.22733919198305,
+      "lon": -3.195323446442794,
+      "name": "HALKYN NORTH NEW",
+      "site_id": "wls:halkyn-north-new-de6656",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.1940877103312,
+      "lon": -3.194398053346812,
+      "name": "Halkyn South",
+      "site_id": "wls:halkyn-south-c4fb1f",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.262857929175404,
+      "lon": -3.2382931231294365,
+      "name": "HAZEL GROVE",
+      "site_id": "wls:hazel-grove-6319f7",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.25507747771901,
+      "lon": -3.208088662636186,
+      "name": "HENBLAS NORTH",
+      "site_id": "wls:henblas-north-554599",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.20126221796946,
+      "lon": -3.1960946661881464,
+      "name": "HENDRE",
+      "site_id": "wls:hendre-c7885a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.20472094409564,
+      "lon": -3.209666003668478,
+      "name": "HENDRE NORTH",
+      "site_id": "wls:hendre-north-87ca03",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.2136162207286,
+      "lon": -3.21890184815002,
+      "name": "Hersedd",
+      "site_id": "wls:hersedd-034cfd",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.257788691187315,
+      "lon": -3.206666004837532,
+      "name": "HERWARD",
+      "site_id": "wls:herward-3e353a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.27819740059203,
+      "lon": -3.232737407464802,
+      "name": "Holway Consols",
+      "site_id": "wls:holway-consols-efd38f",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.27827468322738,
+      "lon": -3.2252406478199442,
+      "name": "HOLWAY MINES GROUP",
+      "site_id": "wls:holway-mines-group-fe98da",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.27811964678947,
+      "lon": -3.240234132415188,
+      "name": "Holway Rake",
+      "site_id": "wls:holway-rake-52c48e",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.27890865959754,
+      "lon": -3.2507557330981407,
+      "name": "Holway West",
+      "site_id": "wls:holway-west-88a838",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.27703245806789,
+      "lon": -3.2581997292879317,
+      "name": "HOPE WELL",
+      "site_id": "wls:hope-well-8e5de0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.0600475348307,
+      "lon": -3.1116000515631907,
+      "name": "Hush Eisteddfod",
+      "site_id": "wls:hush-eisteddfod-8ecdb1",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.13856166034744,
+      "lon": -3.173422919275534,
+      "name": "JAMAICA",
+      "site_id": "wls:jamaica-8419bf",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.11232114855078,
+      "lon": -3.190636275643688,
+      "name": "JEFFREY'S SHAFT",
+      "site_id": "wls:jeffrey-s-shaft-2f50a0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.303492,
+      "lon": -3.305499,
+      "name": "Leadmine Near Bryn Digrif",
+      "site_id": "wls:leadmine-near-bryn-digrif-9f5f0f",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.23317071726656,
+      "lon": -3.240432461817359,
+      "name": "LIXWM",
+      "site_id": "wls:lixwm-0c75b9",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.10262798337315,
+      "lon": -3.170950786465698,
+      "name": "LLANARMON",
+      "site_id": "wls:llanarmon-632884",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.28207165273756,
+      "lon": -3.291346405778082,
+      "name": "LLOC",
+      "site_id": "wls:lloc-7d8789",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.24674400695324,
+      "lon": -3.231832928314541,
+      "name": "LLWYN Y COSYN",
+      "site_id": "wls:llwyn-y-cosyn-d2feb8",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.18229925681872,
+      "lon": -3.20454550759482,
+      "name": "LLYN Y PANDY",
+      "site_id": "wls:llyn-y-pandy-126f38",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.230706437286145,
+      "lon": -3.217889209267027,
+      "name": "Long Rake",
+      "site_id": "wls:long-rake-34e347",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.22808669797041,
+      "lon": -3.2103246496881708,
+      "name": "LONG RAKE EAST",
+      "site_id": "wls:long-rake-east-8de88e",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.27613380065963,
+      "lon": -3.2581733305101204,
+      "name": "LORD HILL",
+      "site_id": "wls:lord-hill-0d69b9",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.15552000055355,
+      "lon": -3.4311159287513084,
+      "name": "MAES Y PLWM",
+      "site_id": "wls:maes-y-plwm-25e408",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.09078201043211,
+      "lon": -3.187054957398676,
+      "name": "MAES Y PWLL",
+      "site_id": "wls:maes-y-pwll-6c3498",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.14018093462214,
+      "lon": -3.1914067474997654,
+      "name": "MAESHAFN",
+      "site_id": "wls:maeshafn-f89d20",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.138606,
+      "lon": -3.168939,
+      "name": "Maeshafn Lead Mine",
+      "site_id": "wls:maeshafn-lead-mine-346914",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.142711,
+      "lon": -3.207922,
+      "name": "Maeshafn Lead Mine",
+      "site_id": "wls:maeshafn-lead-mine-f6ff60",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.18232948029919,
+      "lon": -3.201553469404292,
+      "name": "Maesyffynnon",
+      "site_id": "wls:maesyffynnon-a22578",
+      "site_type": "unknown"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.28218487988249,
+      "lon": -3.2808502185980073,
+      "name": "MERLLYN",
+      "site_id": "wls:merllyn-cfba47",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.05831952734913,
+      "lon": -3.104094924085997,
+      "name": "Minera Boundary",
+      "site_id": "wls:minera-boundary-f31180",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.05042282648148,
+      "lon": -3.0830070939626415,
+      "name": "Minera",
+      "site_id": "wls:minera-c3bfe3",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.05451,
+      "lon": -3.093181,
+      "name": "Minera Lead Mines: Lloyd's Shaft Lead Mine",
+      "site_id": "wls:minera-lead-mines-lloyd-s-shaft-lead-mine-8584ae",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.050689,
+      "lon": -3.0824171,
+      "name": "Minera Lead Mines: Meadow Shaft Lead Mine",
+      "site_id": "wls:minera-lead-mines-meadow-shaft-lead-mine-3fb25f",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.05174,
+      "lon": -3.086471,
+      "name": "Minera Lead Mines: Roy's Shaft Lead Mine",
+      "site_id": "wls:minera-lead-mines-roy-s-shaft-lead-mine-505a1a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.053423,
+      "lon": -3.090199,
+      "name": "Minera Lead Mines: Taylor's Shaft Lead Mine",
+      "site_id": "wls:minera-lead-mines-taylor-s-shaft-lead-mine-e28856",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.0495647366142,
+      "lon": -3.078510112822154,
+      "name": "MINERA NEW",
+      "site_id": "wls:minera-new-47e30d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.06183105871782,
+      "lon": -3.1131382268569205,
+      "name": "Minera Ragman",
+      "site_id": "wls:minera-ragman-88846c",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.042929606271805,
+      "lon": -3.1156342976345703,
+      "name": "MINERA SOUTH",
+      "site_id": "wls:minera-south-59b01a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.06449930746772,
+      "lon": -3.11619171962657,
+      "name": "MINERA UNION",
+      "site_id": "wls:minera-union-f1a39f",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.064513297866235,
+      "lon": -3.114699739158508,
+      "name": "MINERA WEST",
+      "site_id": "wls:minera-west-30c756",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.163472,
+      "lon": -3.251898,
+      "name": "Moel Famau",
+      "site_id": "wls:moel-famau-af6251",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.219175681642014,
+      "lon": -3.2025847156849148,
+      "name": "MOEL Y CRIO",
+      "site_id": "wls:moel-y-crio-8c38f5",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.21922093625741,
+      "lon": -3.1980927994741,
+      "name": "MOUNT HALKYN",
+      "site_id": "wls:mount-halkyn-768b4f",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.143968622301486,
+      "lon": -3.172075227006501,
+      "name": "MOUNT PLEASANT",
+      "site_id": "wls:mount-pleasant-c94303",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.192931,
+      "lon": -3.219812,
+      "name": "Mwyn-Y-Bwll Lead Mine",
+      "site_id": "wls:mwyn-y-bwll-lead-mine-f66a64",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.11041868952547,
+      "lon": -3.201041311600275,
+      "name": "Nant",
+      "site_id": "wls:nant-c95219",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.04946960582801,
+      "lon": -3.0889504633292852,
+      "name": "NEW BRIGHTON",
+      "site_id": "wls:new-brighton-d414cd",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.19660234859866,
+      "lon": -3.2124312498068734,
+      "name": "New Carreg-Boeth",
+      "site_id": "wls:new-carreg-boeth-5fe0df",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.200348,
+      "lon": -3.197566,
+      "name": "Olwyn Goch Lead Mine",
+      "site_id": "wls:olwyn-goch-lead-mine-95e40d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.12759911296645,
+      "lon": -3.1910586342694054,
+      "name": "PANT DU",
+      "site_id": "wls:pant-du-093b95",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.12148620871113,
+      "lon": -3.1729576981630836,
+      "name": "PANT DU EAST",
+      "site_id": "wls:pant-du-east-4bec21",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.16804058167967,
+      "lon": -3.1921784982847754,
+      "name": "PANT Y BUARTH",
+      "site_id": "wls:pant-y-buarth-9c06c6",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.22202194071559,
+      "lon": -3.1876862208390424,
+      "name": "PANT Y GOF",
+      "site_id": "wls:pant-y-gof-7df5dd",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.10510158935154,
+      "lon": -3.19342434182891,
+      "name": "PANT Y GWLANOD",
+      "site_id": "wls:pant-y-gwlanod-390127",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.17428643833619,
+      "lon": -3.1968401775738657,
+      "name": "Pant-y-Mwyn",
+      "site_id": "wls:pant-y-mwyn-41a3a1",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.267335676473024,
+      "lon": -3.239921948520539,
+      "name": "PANT Y NEF NEW",
+      "site_id": "wls:pant-y-nef-new-7ed108",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.276322319855126,
+      "lon": -3.240182087808707,
+      "name": "PANT Y NEF NORTH",
+      "site_id": "wls:pant-y-nef-north-260241",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.26913300631086,
+      "lon": -3.239973965214954,
+      "name": "PANT Y NEF OLD",
+      "site_id": "wls:pant-y-nef-old-0f7e8c",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.27452499234011,
+      "lon": -3.240130048786247,
+      "name": "PANT Y NEF SOUTH",
+      "site_id": "wls:pant-y-nef-south-e12985",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.24074407686384,
+      "lon": -3.2031894240962218,
+      "name": "PANT Y PWLL DWR",
+      "site_id": "wls:pant-y-pwll-dwr-16fcc6",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.25216697031448,
+      "lon": -3.2289909834264536,
+      "name": "PANT Y PYDEW",
+      "site_id": "wls:pant-y-pydew-9ce3f5",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.19694772219385,
+      "lon": -3.1780111340127877,
+      "name": "PANT Y TERFYN",
+      "site_id": "wls:pant-y-terfyn-241fc1",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.095155791188326,
+      "lon": -3.1991226841024236,
+      "name": "PARC",
+      "site_id": "wls:parc-6e69cb",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.04933211571409,
+      "lon": -3.1038651467567764,
+      "name": "PARK",
+      "site_id": "wls:park-7c9238",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.05370046357365,
+      "lon": -3.117404526155271,
+      "name": "PARK LOWER",
+      "site_id": "wls:park-lower-aa267a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.24152115291676,
+      "lon": -3.2151992901369693,
+      "name": "PARRY'S MINE",
+      "site_id": "wls:parry-s-mine-dbb3c5",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.19274437720846,
+      "lon": -3.321589906564176,
+      "name": "PEN LLWYN",
+      "site_id": "wls:pen-llwyn-cb6081",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.20319409740479,
+      "lon": -3.1826739639280217,
+      "name": "PEN YR ORSEDD",
+      "site_id": "wls:pen-yr-orsedd-60a9b0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.267670634179915,
+      "lon": -3.3733816668399044,
+      "name": "PENNANT",
+      "site_id": "wls:pennant-15f419",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.266607,
+      "lon": -3.223408,
+      "name": "Penybryn Lead Mine",
+      "site_id": "wls:penybryn-lead-mine-a6e61b",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.246913214105575,
+      "lon": -3.2153521028153285,
+      "name": "PENYRHENBLAS",
+      "site_id": "wls:penyrhenblas-a39438",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.20319409740479,
+      "lon": -3.1826739639280217,
+      "name": "Penyrorsedd",
+      "site_id": "wls:penyrorsedd-bca318",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.27186015094677,
+      "lon": -3.2370537549149474,
+      "name": "PICTON",
+      "site_id": "wls:picton-07519e",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.26210532592634,
+      "lon": -3.3881958642106564,
+      "name": "PISTYLL",
+      "site_id": "wls:pistyll-cc08fe",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.2796012258216,
+      "lon": -3.270273988644447,
+      "name": "PLANTATION",
+      "site_id": "wls:plantation-cc2a3a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.21289998424386,
+      "lon": -3.2009114040424573,
+      "name": "PLAS WINTER",
+      "site_id": "wls:plas-winter-604825",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.04736718682936,
+      "lon": -3.121715919743236,
+      "name": "POOL PARK",
+      "site_id": "wls:pool-park-322797",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.27627544446466,
+      "lon": -3.244679917443856,
+      "name": "PORTAWAY",
+      "site_id": "wls:portaway-dd4832",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.24063774158513,
+      "lon": -3.2136757806412866,
+      "name": "PRINCE PATRICK",
+      "site_id": "wls:prince-patrick-439a18",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.252228625168506,
+      "lon": -3.222997211051386,
+      "name": "PULLEY",
+      "site_id": "wls:pulley-cb6d05",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.254940011862644,
+      "lon": -3.221575590556141,
+      "name": "Pwll Clai",
+      "site_id": "wls:pwll-clai-b16696",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.254940011862644,
+      "lon": -3.221575590556141,
+      "name": "PWLL LLAI",
+      "site_id": "wls:pwll-llai-1acdcb",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.23423975932938,
+      "lon": -3.223982543514704,
+      "name": "PWLL MELYN",
+      "site_id": "wls:pwll-melyn-6440af",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.2388251203667,
+      "lon": -3.2151229022293926,
+      "name": "Queen of the Mountain",
+      "site_id": "wls:queen-of-the-mountain-b48c89",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.214514900955805,
+      "lon": -3.2189273651867087,
+      "name": "Rhewl",
+      "site_id": "wls:rhewl-a22aac",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.21490679940515,
+      "lon": -3.180001480207589,
+      "name": "RHOSES MOR MINE",
+      "site_id": "wls:rhoses-mor-mine-dae2ac",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.17871961553591,
+      "lon": -3.2029488759558755,
+      "name": "RHYDALYN",
+      "site_id": "wls:rhydalyn-a62da6",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.280176581908904,
+      "lon": -3.300288507281001,
+      "name": "RHYDWEN",
+      "site_id": "wls:rhydwen-067489",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.279823040536236,
+      "lon": -3.2492825836804666,
+      "name": "Saithaelwyd",
+      "site_id": "wls:saithaelwyd-9bbc14",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.13025027942968,
+      "lon": -3.1956158571022026,
+      "name": "SHONE'S SHAFT",
+      "site_id": "wls:shone-s-shaft-685568",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.26831206745552,
+      "lon": -3.2324529596041662,
+      "name": "SIR EDWARD",
+      "site_id": "wls:sir-edward-b6a160",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.27543924310292,
+      "lon": -3.2386568196902417,
+      "name": "SPEEDWELL & GRANGE",
+      "site_id": "wls:speedwell-grange-80fb2b",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.27435229795845,
+      "lon": -3.2566213375829602,
+      "name": "ST. DAVID'S",
+      "site_id": "wls:st-david-s-f98e87",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.221780709707005,
+      "lon": -3.2116446215497376,
+      "name": "TAN Y FOEL",
+      "site_id": "wls:tan-y-foel-2259db",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.10054801767073,
+      "lon": -3.1992726763192714,
+      "name": "TAN Y GRAIG",
+      "site_id": "wls:tan-y-graig-d5a9a8",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.12307566450923,
+      "lon": -3.1939223068743354,
+      "name": "TAYLOR'S VEIN",
+      "site_id": "wls:taylor-s-vein-f01092",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.31688918042275,
+      "lon": -3.3134137431528945,
+      "name": "Trelogan",
+      "site_id": "wls:trelogan-7393ec",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.312146045592876,
+      "lon": -3.335783100039306,
+      "name": "TRELOGAN WEST",
+      "site_id": "wls:trelogan-west-819090",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.16889427427955,
+      "lon": -3.196690088215722,
+      "name": "TREVATHEN",
+      "site_id": "wls:trevathen-1e0a52",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.27100806914267,
+      "lon": -3.2325305196476646,
+      "name": "TRUE BLUE",
+      "site_id": "wls:true-blue-3df284",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.064471270559544,
+      "lon": -3.11917567683639,
+      "name": "TWELVE APOSTLES",
+      "site_id": "wls:twelve-apostles-4f50af",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.27859028402647,
+      "lon": -3.280742711754004,
+      "name": "TY MAEN",
+      "site_id": "wls:ty-maen-ea9f5a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.28659732599389,
+      "lon": -3.2884827045010545,
+      "name": "TY'N TWLL",
+      "site_id": "wls:ty-n-twll-470ca2",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 52.958193427892866,
+      "lon": -3.140247633502305,
+      "name": "TY'N Y CELYN",
+      "site_id": "wls:ty-n-y-celyn-bd0966",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.28659732599389,
+      "lon": -3.2884827045010545,
+      "name": "Tyntwll",
+      "site_id": "wls:tyntwll-51ac2e",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.23168142064678,
+      "lon": -3.2104260613239286,
+      "name": "UNION VEIN",
+      "site_id": "wls:union-vein-64496e",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.260193029764864,
+      "lon": -3.235217791789272,
+      "name": "VALENTINE",
+      "site_id": "wls:valentine-d589be",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.28123781988246,
+      "lon": -3.285321620028737,
+      "name": "VEIN UCHAF",
+      "site_id": "wls:vein-uchaf-184e33",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.28229718345248,
+      "lon": -3.270353960748985,
+      "name": "WAEN",
+      "site_id": "wls:waen-d3bded",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.131103869273,
+      "lon": -3.2001235417176583,
+      "name": "WAEN LAS",
+      "site_id": "wls:waen-las-a9fdb6",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.131104,
+      "lon": -3.200124,
+      "name": "Waenlas Mine",
+      "site_id": "wls:waenlas-mine-341986",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.22994476128572,
+      "lon": -3.2043846513891188,
+      "name": "WAGSTAFF",
+      "site_id": "wls:wagstaff-eaa966",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.103378,
+      "lon": -3.176946,
+      "name": "Westminster Bog East Mine",
+      "site_id": "wls:westminster-bog-east-mine-2e82df",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.107812672347535,
+      "lon": -3.1920055647712604,
+      "name": "WESTMINSTER",
+      "site_id": "wls:westminster-ce7921",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:halkyn-minera:halkyn-minera",
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "confidence": 0.8,
+      "lat": 53.102628,
+      "lon": -3.170951,
+      "name": "Westminster Mine",
+      "site_id": "wls:westminster-mine-54d5b1",
+      "site_type": "mine_underground"
+    }
+  ],
+  "theme": {
+    "citation_ids": [
+      "cite-smith-north-wales-lead-zinc-1921",
+      "cite-halkyn-wikipedia",
+      "cite-minera-wikipedia"
+    ],
+    "commodities": [
+      "PB",
+      "ZN"
+    ],
+    "confidence": 0.9,
+    "date_display": "18th–20th centuries",
+    "date_end": 1950,
+    "date_start": 1700,
+    "description": "Halkyn Mountain and Minera were major lead–zinc districts. The Milwr drainage system and Minera Lead Mines are the anchor sites, and the district's mine water is part of its environmental legacy.",
+    "evidence_class": "curated",
+    "id": "hist:theme:halkyn-minera",
+    "image_attribution": "Chris Allen",
+    "image_licence": "CC BY-SA 2.0",
+    "image_licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "image_page_url": "https://commons.wikimedia.org/wiki/File:Minera_Lead_Mines_-_geograph.org.uk_-_310965.jpg",
+    "image_title": "Minera Lead Mines - geograph.org.uk - 310965.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Minera_Lead_Mines_-_geograph.org.uk_-_310965.jpg",
+    "kind": "theme",
+    "label": "Halkyn–Minera lead and zinc",
+    "lenses": [
+      "place"
+    ],
+    "region": "North-east Wales",
+    "subject": "Lead, zinc and silver",
+    "subtitle": "Flintshire's underground orefield"
+  }
+}

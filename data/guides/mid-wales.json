@@ -1,0 +1,2546 @@
+{
+  "attribution": "GeoCymru contributors",
+  "citation_ids": [
+    "cite-ball-nutt-1976",
+    "cite-bick-mid-wales",
+    "cite-boon-cardiganshire-1993",
+    "cite-case-of-mines-1568",
+    "cite-collins-barium-minerals-1972",
+    "cite-cwmystwyth-wikipedia",
+    "cite-gcr-v36-wales",
+    "cite-hughes-cwmystwyth-1981",
+    "cite-jones-1922",
+    "cite-lewis-lead-mining-1967",
+    "cite-lord-rich-mountains-2018",
+    "cite-morrieson-aberystwith-1913",
+    "cite-murchison-silurian-1839",
+    "cite-nerc-cwmystwyth",
+    "cite-walesher-rheidol"
+  ],
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "Ball, T.K. and Nutt, M.J.C.",
+      "citation_id": "cite-ball-nutt-1976",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Regional technical report.",
+      "passage_id": "",
+      "publisher": "Institute of Geological Sciences Report 75/14",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "Preliminary mineral reconnaissance of Central Wales",
+      "url": "https://nora.nerc.ac.uk/id/eprint/10020/1/WFMR76005.pdf",
+      "work_id": "",
+      "year": 1976
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Bick, D.",
+      "citation_id": "cite-bick-mid-wales",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Specialist regional mine history.",
+      "passage_id": "",
+      "publisher": "Pound House",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Old Metal Mines of Mid-Wales (5 parts)",
+      "url": "https://www.pbfa.org/books/the-old-metal-mines-of-mid-wales-volumes-i-v",
+      "work_id": "",
+      "year": 1974
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Boon, G.C.",
+      "citation_id": "cite-boon-cardiganshire-1993",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Corrected metadata for the former cite-bnj-1993-cardiganshire record.",
+      "passage_id": "",
+      "publisher": "British Numismatic Journal 63",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 2,
+      "title": "A case-history of British bullion: Cardiganshire silver and the Feathers coinage, 1671-1731",
+      "url": "https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/1993_BNJ_63_7.pdf",
+      "work_id": "",
+      "year": 1993
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Court of Exchequer Chamber",
+      "citation_id": "cite-case-of-mines-1568",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Primary citation is 1 Plowden 310; the URL is a modern discussion of the case.",
+      "passage_id": "",
+      "publisher": "Court of Exchequer Chamber",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Case of Mines (1568) 1 Plowden 310; 75 ER 472",
+      "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/nsw/NSWSC/2008/528.html",
+      "work_id": "",
+      "year": 1568
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Collins, R.S.",
+      "citation_id": "cite-collins-barium-minerals-1972",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "National dossier; barytes occurrence and uses.",
+      "passage_id": "",
+      "publisher": "Mineral Dossier No. 2, HMSO",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Barium minerals",
+      "url": "https://nora.nerc.ac.uk/id/eprint/539890/1/B02684.pdf",
+      "work_id": "",
+      "year": 1972
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-cwmystwyth-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Cwmystwyth Mines",
+      "url": "https://en.wikipedia.org/wiki/Cwmystwyth_Mines",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Bevins, R.E., Young, B., Mason, J.S., Manning, D.A.C. and Symes, R.F.",
+      "citation_id": "cite-gcr-v36-wales",
+      "doi": "",
+      "isbn": "9781861075666",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "National synthesis; anchors the mineralisation themes.",
+      "passage_id": "",
+      "publisher": "Geological Conservation Review Series No. 36, JNCC",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Mineralization of England and Wales",
+      "url": "https://data.jncc.gov.uk/data/b007d9e3-a803-4464-bc61-85f4a1d5dd3f/gcr-v36-mineralization-england-wales-c5.pdf",
+      "work_id": "",
+      "year": 2010
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Hughes, S.J.S.",
+      "citation_id": "cite-hughes-cwmystwyth-1981",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Site history; lead then zinc.",
+      "passage_id": "",
+      "publisher": "Northern Mine Research Society, British Mining No. 17",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Cwmystwyth Mines",
+      "url": "https://openlibrary.org/search?q=The+Cwmystwyth+Mines+Hughes",
+      "work_id": "",
+      "year": 1981
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Jones, O.T.",
+      "citation_id": "cite-jones-1922",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Regional survey; Cwmystwyth, Copa Hill and Central Wales.",
+      "passage_id": "",
+      "publisher": "Memoirs of the Geological Survey, Special Reports on Mineral Resources 20",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 1,
+      "title": "Lead and Zinc: The Mining District of North Cardiganshire and West Montgomeryshire",
+      "url": "https://libcat.nms.ac.uk/cgi-bin/koha/opac-ISBDdetail.pl?biblionumber=163400",
+      "work_id": "",
+      "year": 1922
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Lewis, W.J.",
+      "citation_id": "cite-lewis-lead-mining-1967",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Standard national monograph on Welsh lead mining.",
+      "passage_id": "",
+      "publisher": "University of Wales Press, Cardiff",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Lead Mining in Wales",
+      "url": "https://openlibrary.org/search?q=Lead+Mining+in+Wales+Lewis",
+      "work_id": "",
+      "year": 1967
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Lord, I.",
+      "citation_id": "cite-lord-rich-mountains-2018",
+      "doi": "",
+      "isbn": "9780954454630",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Site-specific Rheidol study.",
+      "passage_id": "",
+      "publisher": "Vale of Rheidol Railway",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "'Rich Mountains of Lead': The Metal Mining Industry of Cwm Rheidol and Ystumtuen",
+      "url": "",
+      "work_id": "",
+      "year": 2018
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Morrieson, H.W.",
+      "citation_id": "cite-morrieson-aberystwith-1913",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Corrected metadata for the former cite-bnj-1913-aberystwyth record.",
+      "passage_id": "",
+      "publisher": "British Numismatic Journal 10",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "The coinage of Aberystwith, 1637-42",
+      "url": "https://britnumsoc.org/publications/Digital%20BNJ/pdfs/1913_BNJ_10_12.pdf",
+      "work_id": "",
+      "year": 1913
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Murchison, R. I.",
+      "citation_id": "cite-murchison-silurian-1839",
+      "doi": "",
+      "isbn": "",
+      "licence": "public-domain",
+      "licence_url": "",
+      "locator": "p. 100 para 1",
+      "note": "Founding stratigraphic work on the Welsh borders and Central Wales.",
+      "passage_id": "work:murchison-silurian-1839:p100:1",
+      "publisher": "John Murray",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "The Silurian System",
+      "url": "https://archive.org/details/b33521839",
+      "work_id": "work:murchison-silurian-1839",
+      "year": 1839
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "NERC",
+      "citation_id": "cite-nerc-cwmystwyth",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Regional technical report.",
+      "passage_id": "",
+      "publisher": "NERC / Welsh Metal Mines",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "Cwmystwyth and Rheidol valley mining",
+      "url": "https://nora.nerc.ac.uk/id/eprint/10020/1/WFMR76005.pdf",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Wales Historic Environment Record",
+      "citation_id": "cite-walesher-rheidol",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Regional HER record.",
+      "passage_id": "",
+      "publisher": "Wales Historic Environment Record",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "Rheidol valley mining record",
+      "url": "http://www.walesher1974.org/her/app/php/herumd.php?group=DAT&level=3&docid=301378394",
+      "work_id": "",
+      "year": null
+    }
+  ],
+  "licence": "CC-BY-4.0",
+  "period": {
+    "display": "1568–1937",
+    "end_year": 1937,
+    "start_year": 1568
+  },
+  "region": "Mid Wales",
+  "sections": [
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Mid Wales is usually described through a handful of famous mines, but the register shows something more interesting: hundreds of lead, zinc, silver and barytes workings spread across the uplands of Cardiganshire and Montgomeryshire. The subject is the field, not a single shaft. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "mid-wales",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Mid Wales state"
+                }
+              ],
+              "text": "Mid Wales state"
+            },
+            {
+              "kind": "text",
+              "text": " is the place to begin, and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "mid-wales-recorded",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "recorded-sites state"
+                }
+              ],
+              "text": "recorded-sites state"
+            },
+            {
+              "kind": "text",
+              "text": " strips the district outlines away."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Lead was the marketed product for most of the field's history. Zinc became important at several mines, silver was recovered as a by-product, and barytes was worked as a separate industrial mineral. Those four products did not arrive together, and the register does not turn every lead working into a silver mine. Jones's survey of north Cardiganshire and west Montgomeryshire remains the essential district frame, and Bick's five-part study is the standard mine-level guide."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "This guide reads the field through its host rock, a handful of case-study mines and the Crown's mineral law. It deliberately does not retell the Rheidol and Aberystwyth story: the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-silver",
+                "kind": "guide",
+                "section": "overview",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "silver guide"
+                }
+              ],
+              "text": "silver guide"
+            },
+            {
+              "kind": "text",
+              "text": " carries the mine sequence and the accounting, and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "medieval",
+                "kind": "guide",
+                "section": "lead-silver",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "medieval guide"
+                }
+              ],
+              "text": "medieval guide"
+            },
+            {
+              "kind": "text",
+              "text": " carries the earlier lead field. The northern edge runs into the Dolgellau gold belt and the Corris slate district; those belong to the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-gold",
+                "kind": "guide",
+                "section": "overview",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh gold"
+                }
+              ],
+              "text": "Welsh gold"
+            },
+            {
+              "kind": "text",
+              "text": " and "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-slate",
+                "kind": "guide",
+                "section": "overview",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh slate"
+                }
+              ],
+              "text": "Welsh slate"
+            },
+            {
+              "kind": "text",
+              "text": " guides."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-jones-1922",
+        "cite-gcr-v36-wales",
+        "cite-bick-mid-wales"
+      ],
+      "id": "overview",
+      "state_id": "mid-wales",
+      "title": "A field, not a mine"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The orefield is hosted by Lower Palaeozoic mudstones, siltstones and greywackes. Murchison's "
+            },
+            {
+              "kind": "em",
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Silurian System"
+                }
+              ],
+              "text": "Silurian System"
+            },
+            {
+              "kind": "text",
+              "text": " gave the succession its historical stratigraphic frame, and the GCR volume describes the mineralisation as a quartz–sulphide vein system. The productive structures are steep fractures and faults that brought lead, zinc and silver minerals into reach of the workings."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "central-wales-field",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "orefield state"
+                }
+              ],
+              "text": "orefield state"
+            },
+            {
+              "kind": "text",
+              "text": " tilts the ground and switches on the regional bedrock and superficial layers. The 1:625,000 geology is context, not a mine-scale survey: it shows the host succession, not the individual vein. The district polygon is interpretive too. It marks a model orefield, not a surveyed mining title."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Topography matters as much as stratigraphy. The field is drained by the Severn, Wye, Ystwyth, Rheidol and Tywi systems, and the dispersed pattern of adits, levels and water-powered works follows those valleys. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "stone-and-industrial-minerals",
+                "kind": "theme",
+                "section": "",
+                "stop": 3
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Dylife barytes stop"
+                }
+              ],
+              "text": "Dylife barytes stop"
+            },
+            {
+              "kind": "text",
+              "text": " is a useful reminder that the same ground carried more than one mineral economy. Ball and Nutt's reconnaissance and Jones's memoir describe the district at different scales; neither is a complete underground map."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-gcr-v36-wales",
+        "cite-murchison-silurian-1839",
+        "cite-ball-nutt-1976",
+        "cite-jones-1922"
+      ],
+      "id": "geology",
+      "state_id": "central-wales-field",
+      "title": "Host rock and the quartz–sulphide veins"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Dylife sits high in the northern part of the field, where lead and zinc workings spread across the hills above the Twymyn. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "dylife",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Dylife state"
+                }
+              ],
+              "text": "Dylife state"
+            },
+            {
+              "kind": "text",
+              "text": " opens both the site record and the Dylife silver reporting unit. The pin is a mine record: it identifies a working, not a production account."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Barytes is the complication. Dylife is also part of the mid Wales barytes story, and Collins's mineral dossier treats barium minerals as an industrial product rather than a lead or silver one. The register's Dylife pin carries lead, silver, copper and zinc; it does not carry a barytes code. That absence is a record-keeping fact, not a statement that barytes was never worked there."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "dylife-unit",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Dylife unit state"
+                }
+              ],
+              "text": "Dylife unit state"
+            },
+            {
+              "kind": "text",
+              "text": " shows the reporting geometry. The unit has a recorded silver floor and a modelled interval; it is a historical-output model, not a reserve. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "mid-wales-reading",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "reading state"
+                }
+              ],
+              "text": "reading state"
+            },
+            {
+              "kind": "text",
+              "text": " returns to what the register can and cannot show."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Register — the Dylife pin lists lead, silver, copper and zinc; barytes is documented separately as a mid Wales industrial mineral."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "A missing barytes code on this pin does not prove barytes was absent; it means the register does not record it at this record."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "High — the commodity codes and the separate barytes literature are explicit."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-jones-1922",
+        "cite-collins-barium-minerals-1972",
+        "cite-bick-mid-wales",
+        "cite-gcr-v36-wales"
+      ],
+      "id": "dylife",
+      "state_id": "dylife",
+      "title": "Dylife, barytes and the northern field"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Van, near Llanidloes, anchors the eastern part of the field. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "van-llanidloes",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Van state"
+                }
+              ],
+              "text": "Van state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the mine record, and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "van-unit",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Van unit state"
+                }
+              ],
+              "text": "Van unit state"
+            },
+            {
+              "kind": "text",
+              "text": " shows the reporting unit that groups the surrounding veins. Llanidloes was a market and processing town as well as a mining place; the lead trade gave the district its commercial centre."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The reporting unit is an accounting geometry. It has a recorded silver floor and a modelled interval, and the model adds an under-reporting component where the record is thin. That is a statement about the historical record, not a resource estimate. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-silver",
+                "kind": "guide",
+                "section": "evidence",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "silver evidence section"
+                }
+              ],
+              "text": "silver evidence section"
+            },
+            {
+              "kind": "text",
+              "text": " sets out the assumptions, and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "victorian",
+                "kind": "guide",
+                "section": "gold-lead",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Victorian lead section"
+                }
+              ],
+              "text": "Victorian lead section"
+            },
+            {
+              "kind": "text",
+              "text": " puts the lead trade in its wider period context."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Jones's memoir covers the district and Bick's study follows the individual mines. The guide does not claim that Van supplied a named mint or a named smelter: the sources support a regional silver story, not a per-mine supply chain."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-jones-1922",
+        "cite-bick-mid-wales",
+        "cite-ball-nutt-1976"
+      ],
+      "id": "van-llanidloes",
+      "state_id": "van-llanidloes",
+      "title": "Van, Llanidloes and the lead market"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Nantymwyn, near Rhandirmwyn in the Tywi valley, is one of the longer-lived mines in the field. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "nantymwyn",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Nantymwyn state"
+                }
+              ],
+              "text": "Nantymwyn state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the site record, and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "nantymwyn-unit",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "unit state"
+                }
+              ],
+              "text": "unit state"
+            },
+            {
+              "kind": "text",
+              "text": " shows the reporting geometry around it. The mine worked lead and zinc; the register does not give it a separate silver total."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "That absence is worth taking seriously. A lead–zinc mine need not have a recoverable silver figure, and a missing figure is not proof that the ore was silver-free. The reporting unit records the gap instead of filling it with a guess. The distinction between a recorded floor and a modelled interval is the same one that governs the rest of the precious-metals work."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "central-wales-field",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Central Wales field state"
+                }
+              ],
+              "text": "Central Wales field state"
+            },
+            {
+              "kind": "text",
+              "text": " shows how Nantymwyn sits relative to the main orefield. The mine is at the southern edge of the district model, which is a reminder that the polygon is a working boundary rather than a geological one."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-jones-1922",
+        "cite-bick-mid-wales",
+        "cite-gcr-v36-wales"
+      ],
+      "id": "nantymwyn",
+      "state_id": "nantymwyn",
+      "title": "Nantymwyn and the Tywi"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Llangynog lies in the Berwyn range, and the register assigns it to the broad `mid_wales` district rather than the `central_wales` orefield. That is not an error: the orefield is not a single polygon. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "llangynog",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Llangynog state"
+                }
+              ],
+              "text": "Llangynog state"
+            },
+            {
+              "kind": "text",
+              "text": " shows the workings record, which carries lead and silver from one source and a moderate confidence."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "llangynog-unit",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Llangynog unit state"
+                }
+              ],
+              "text": "Llangynog unit state"
+            },
+            {
+              "kind": "text",
+              "text": " shows the reporting geometry. This unit has no recorded silver anchor, so its estimate is prior-led. A prior-only figure is useful for accounting and misleading as a statement about the ground: it does not show that Llangynog silver was worked at scale. The wide interval is the honest part of the result."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Model — the Llangynog reporting unit has no recorded silver anchor and returns a prior-led estimate."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "A prior-only estimate is not a reserve, resource or recovered total; it does not show that Llangynog silver was worked at scale."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "Low — the unit is prior-only and the interval is wide."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-jones-1922",
+        "cite-bick-mid-wales",
+        "cite-gcr-v36-wales"
+      ],
+      "id": "llangynog",
+      "state_id": "llangynog",
+      "title": "Llangynog and the Berwyn edge"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Cwmystwyth and the Rheidol mines belong to the same Central Wales vein system as the northern field, but they sit in different valleys. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "eastern-rim",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "eastern-rim state"
+                }
+              ],
+              "text": "eastern-rim state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the Ystwyth Valley reporting unit and keeps the map at field scale. This guide stops there: the mine-level sequence, the silver figures and the Aberystwyth mint are the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-silver",
+                "kind": "guide",
+                "section": "central-wales",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "silver guide's"
+                }
+              ],
+              "text": "silver guide's"
+            },
+            {
+              "kind": "text",
+              "text": " subject."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The Ystwyth and Rheidol are one orefield and two valleys. Cwmystwyth's workings lie in the Ystwyth; the Rheidol mines lie north of the watershed. Hughes's study of Cwmystwyth and Lord's account of Cwm Rheidol and Ystumtuen describe the mine scale, while the Wales HER record supplies the site context. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "rheidol-silver",
+                "kind": "theme",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Cwmystwyth theme stop"
+                }
+              ],
+              "text": "Cwmystwyth theme stop"
+            },
+            {
+              "kind": "text",
+              "text": " and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "rheidol-silver",
+                "kind": "theme",
+                "section": "",
+                "stop": 1
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Rheidol stop"
+                }
+              ],
+              "text": "Rheidol stop"
+            },
+            {
+              "kind": "text",
+              "text": " carry the detailed history."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "medieval",
+                "kind": "guide",
+                "section": "cwmystwyth",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "medieval Cwmystwyth section"
+                }
+              ],
+              "text": "medieval Cwmystwyth section"
+            },
+            {
+              "kind": "text",
+              "text": " covers the earlier lead field. The point here is the bridge: the same vein system can be read at field scale or at mine scale, and the two readings answer different questions."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-hughes-cwmystwyth-1981",
+        "cite-lord-rich-mountains-2018",
+        "cite-walesher-rheidol"
+      ],
+      "id": "eastern-rim",
+      "state_id": "eastern-rim",
+      "title": "The eastern rim, Cwmystwyth and the Rheidol"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The Crown's claim to gold and silver mines is the legal frame for the field. The Case of Mines in 1568 held that mines of gold and silver belonged to the Crown by prerogative, and that claim shaped how silver was treated long after the lead trade had become a private business. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "aberystwyth-mint",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "mint state"
+                }
+              ],
+              "text": "mint state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the Aberystwyth story at the castle."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Charles I's indenture of 30 July 1637 licensed Thomas Bushell to coin Welsh silver at Aberystwyth Castle. The mint operated until 1642 and struck halfcrowns, shillings and smaller silver with the open-book privy mark. The silver is documented as coming from Cardiganshire lead–silver mines generally; the sources do not identify a single mine as the mint's supplier."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Crown ownership is a legal claim, not a per-mine supply record."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Morrieson's numismatic account and Boon's study of Cardiganshire silver set out the coinage and bullion side; Lewis's history of lead mining supplies the industry context. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-silver",
+                "kind": "guide",
+                "section": "mint",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "silver guide's mint section"
+                }
+              ],
+              "text": "silver guide's mint section"
+            },
+            {
+              "kind": "text",
+              "text": " carries the coinage detail, and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "mines-royal",
+                "kind": "theme",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Mines Royal stop"
+                }
+              ],
+              "text": "Mines Royal stop"
+            },
+            {
+              "kind": "text",
+              "text": " and "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "precious-metals-and-the-crown",
+                "kind": "theme",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Crown metals stop"
+                }
+              ],
+              "text": "Crown metals stop"
+            },
+            {
+              "kind": "text",
+              "text": " carry the wider legal story."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-case-of-mines-1568",
+        "cite-morrieson-aberystwith-1913",
+        "cite-boon-cardiganshire-1993",
+        "cite-lewis-lead-mining-1967"
+      ],
+      "id": "mint-law",
+      "state_id": "aberystwyth-mint",
+      "title": "The Aberystwyth mint and the mineral law"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The mid Wales register is a record of documented workings, not a production census. Many entries are single-source Minescan or Metal Mines records, and a single-source record can be a real working with a thin paper trail. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "mid-wales-reading",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "reading state"
+                }
+              ],
+              "text": "reading state"
+            },
+            {
+              "kind": "text",
+              "text": " shows the commodity and district filters that produce the guide's view."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The district layers are interpretive. `central_wales` is an orefield polygon; `mid_wales` is a broad area that catches workings outside the main circle. Neither is a geological contact or a statutory boundary. The site filter reads stated commodities, so observed or inferred evidence can be present in a record without appearing in the filter."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The precious reporting units are separate geometries. They have recorded floors and modelled intervals, and some units are prior-led. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-silver",
+                "kind": "guide",
+                "section": "evidence",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "silver guide's evidence section"
+                }
+              ],
+              "text": "silver guide's evidence section"
+            },
+            {
+              "kind": "text",
+              "text": " explains the accounting, and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "north-east-wales",
+                "kind": "guide",
+                "section": "reading",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "North East Wales reading section"
+                }
+              ],
+              "text": "North East Wales reading section"
+            },
+            {
+              "kind": "text",
+              "text": " shows how a different orefield handles the same register limits. The field is a register of workings, not a production ledger."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-jones-1922",
+        "cite-bick-mid-wales",
+        "cite-ball-nutt-1976"
+      ],
+      "id": "reading",
+      "state_id": "mid-wales-reading",
+      "title": "Reading the mid Wales register"
+    }
+  ],
+  "slug": "mid-wales",
+  "start_state": {
+    "colourBy": "site_type",
+    "filters": {
+      "commodities": [
+        "PB",
+        "AG",
+        "ZN",
+        "BA"
+      ],
+      "districts": [
+        "central_wales",
+        "mid_wales"
+      ],
+      "minConfidence": 0.0,
+      "minSources": 1,
+      "sources": [
+        "minescan",
+        "metal_mines",
+        "wikidata"
+      ],
+      "types": [
+        "mine_underground",
+        "workings",
+        "quarry",
+        "opencast",
+        "mineralisation",
+        "unknown"
+      ],
+      "yearMax": 9999,
+      "yearMin": 0
+    },
+    "focus": {
+      "kind": "none"
+    },
+    "layers": {
+      "alluvial_gold": false,
+      "bedrock": true,
+      "contours": false,
+      "districts": true,
+      "faults": true,
+      "gcr": false,
+      "gold_targets": false,
+      "heritage": false,
+      "hillshade": true,
+      "hypsometric": false,
+      "mine_structure": false,
+      "quarry_exposure": false,
+      "railways": false,
+      "railways_heritage": false,
+      "railways_historic": false,
+      "railways_historical": false,
+      "rigs": false,
+      "silver_targets": false,
+      "sites": true,
+      "superficial": false,
+      "wfd_rivers": false
+    },
+    "precious": {
+      "kind": "off"
+    },
+    "query": "",
+    "synthesis": "off",
+    "terrain3d": false,
+    "view": {
+      "lat": 52.45,
+      "lon": -3.75,
+      "z": 8.4
+    }
+  },
+  "states": {
+    "aberystwyth-mint": {
+      "label": "The Aberystwyth mint and the mineral law",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "AG"
+          ],
+          "districts": [
+            "central_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "rheidol-silver",
+          "kind": "stop",
+          "stop": 2
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.415,
+          "lon": -4.083,
+          "z": 13.0
+        }
+      }
+    },
+    "central-wales-field": {
+      "label": "The Central Wales orefield",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "AG",
+            "ZN"
+          ],
+          "districts": [
+            "central_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "central_wales",
+          "kind": "district"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": true,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": true,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 52.4,
+          "lon": -3.7,
+          "z": 8.0
+        }
+      }
+    },
+    "dylife": {
+      "label": "Dylife and the northern field",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "AG",
+            "ZN",
+            "BA"
+          ],
+          "districts": [
+            "central_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:dylife-adf203",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "unit",
+          "unitId": "unit:dylife"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 52.53251,
+          "lon": -3.68203,
+          "z": 12.8
+        }
+      }
+    },
+    "dylife-unit": {
+      "label": "The Dylife silver reporting unit",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "AG",
+            "ZN"
+          ],
+          "districts": [
+            "central_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "unit:dylife",
+          "kind": "unit"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "unit",
+          "unitId": "unit:dylife"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.53,
+          "lon": -3.68,
+          "z": 10.5
+        }
+      }
+    },
+    "eastern-rim": {
+      "label": "Cwmystwyth, Rheidol and the eastern rim",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "AG",
+            "ZN"
+          ],
+          "districts": [
+            "central_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "unit:ystwyth-valley",
+          "kind": "unit"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "unit",
+          "unitId": "unit:ystwyth-valley"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.39,
+          "lon": -3.82,
+          "z": 10.8
+        }
+      }
+    },
+    "llangynog": {
+      "label": "Llangynog and the Berwyn edge",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "AG"
+          ],
+          "districts": [
+            "mid_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:llangynog-b20320",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "unit",
+          "unitId": "unit:llangynog"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 52.81961,
+          "lon": -3.40521,
+          "z": 12.8
+        }
+      }
+    },
+    "llangynog-unit": {
+      "label": "The Llangynog silver reporting unit",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "AG"
+          ],
+          "districts": [
+            "mid_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "unit:llangynog",
+          "kind": "unit"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "unit",
+          "unitId": "unit:llangynog"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.82,
+          "lon": -3.4,
+          "z": 10.5
+        }
+      }
+    },
+    "mid-wales": {
+      "label": "Lead, zinc, silver and barytes sites in mid Wales",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "AG",
+            "ZN",
+            "BA"
+          ],
+          "districts": [
+            "central_wales",
+            "mid_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.45,
+          "lon": -3.75,
+          "z": 8.4
+        }
+      }
+    },
+    "mid-wales-reading": {
+      "label": "Reading the mid Wales register",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "AG",
+            "ZN",
+            "BA"
+          ],
+          "districts": [
+            "central_wales",
+            "mid_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.45,
+          "lon": -3.75,
+          "z": 8.4
+        }
+      }
+    },
+    "mid-wales-recorded": {
+      "label": "Recorded metal sites in mid Wales",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "AG",
+            "ZN",
+            "BA"
+          ],
+          "districts": [
+            "central_wales",
+            "mid_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.45,
+          "lon": -3.75,
+          "z": 8.4
+        }
+      }
+    },
+    "nantymwyn": {
+      "label": "Nantymwyn and the Tywi",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "ZN"
+          ],
+          "districts": [
+            "central_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:nantymwyn-f9abc4",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "unit",
+          "unitId": "unit:nantymwyn"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.0852,
+          "lon": -3.77104,
+          "z": 12.8
+        }
+      }
+    },
+    "nantymwyn-unit": {
+      "label": "The Nantymwyn silver reporting unit",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "ZN"
+          ],
+          "districts": [
+            "central_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "unit:nantymwyn",
+          "kind": "unit"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "unit",
+          "unitId": "unit:nantymwyn"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.09,
+          "lon": -3.77,
+          "z": 10.5
+        }
+      }
+    },
+    "van-llanidloes": {
+      "label": "Van and Llanidloes",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB"
+          ],
+          "districts": [
+            "central_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:van-c197dd",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "unit",
+          "unitId": "unit:van-llanidloes"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.4787,
+          "lon": -3.56219,
+          "z": 12.5
+        }
+      }
+    },
+    "van-unit": {
+      "label": "The Van and Llanidloes silver reporting unit",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "AG"
+          ],
+          "districts": [
+            "central_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "unit:van-llanidloes",
+          "kind": "unit"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "unit",
+          "unitId": "unit:van-llanidloes"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.48,
+          "lon": -3.56,
+          "z": 10.2
+        }
+      }
+    }
+  },
+  "subject": "Lead, zinc, silver and barytes",
+  "subtitle": "The Central Wales orefield, from Dylife to the Rheidol",
+  "summary": "Mid Wales is not a single mining district. It is a dispersed field of lead, zinc, silver and barytes workings across the Central Wales orefield, from Dylife and Van to Nantymwyn and Llangynog. This guide reads the field through its host rock, its Crown mineral law and its uneven register, and defers the Rheidol and Aberystwyth mine story to the silver guide.",
+  "theme": {
+    "id": "hist:theme:rheidol-silver",
+    "image": {
+      "attribution": "Jopparn",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Aberystwyth_Castle_in_backlight.jpg",
+      "title": "Aberystwyth Castle in backlight.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Aberystwyth_Castle_in_backlight.jpg/960px-Aberystwyth_Castle_in_backlight.jpg"
+    },
+    "label": "Rheidol and Ystwyth valleys: lead, zinc and silver",
+    "slug": "rheidol-silver"
+  },
+  "title": "Mid Wales"
+}

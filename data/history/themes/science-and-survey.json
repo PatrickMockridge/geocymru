@@ -1,0 +1,265 @@
+{
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "Wilson, H.E.",
+      "citation_id": "cite-wilson-down-to-earth-1985",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "BGS history; open full text on Earthwise.",
+      "passage_id": "",
+      "publisher": "Scottish Academic Press",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Down to Earth: One Hundred and Fifty Years of the British Geological Survey",
+      "url": "https://earthwise.bgs.ac.uk/index.php?title=Down_to_earth_-_one_hundred_and_fifty_years_of_the_British_Geological_Survey",
+      "work_id": "",
+      "year": 1985
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Secord, James A.",
+      "citation_id": "cite-secord-cambrian-silurian-1986",
+      "doi": "",
+      "isbn": "0691084173",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Scholarly account of Sedgwick, Murchison and the Cambrian-Silurian dispute.",
+      "passage_id": "",
+      "publisher": "Princeton University Press",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Controversy in Victorian Geology: The Cambrian-Silurian Dispute",
+      "url": "",
+      "work_id": "",
+      "year": 1986
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-source-bgs625k",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Regional geology dataset, not a site-scale survey.",
+      "passage_id": "",
+      "publisher": "British Geological Survey",
+      "quote": "",
+      "scope": "national",
+      "source_id": "bgs_625k",
+      "tier": 1,
+      "title": "BGS Geology 1:625,000",
+      "url": "https://www.bgs.ac.uk/datasets/bgs-geology/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-source-nmrw",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Foundational heritage-asset dataset; national coverage.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "national",
+      "source_id": "nmrw",
+      "tier": 1,
+      "title": "National Monuments Record of Wales",
+      "url": "https://coflein.gov.uk/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-welsh-lidar",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Modern survey layer; not a historical source.",
+      "passage_id": "",
+      "publisher": "Welsh Government",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Welsh Government LiDAR data download",
+      "url": "https://datamap.gov.wales/maps/lidar-data-download/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-bgs-history",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "British Geological Survey",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 3,
+      "title": "Our history",
+      "url": "https://www.bgs.ac.uk/about-bgs/our-history/",
+      "work_id": "",
+      "year": null
+    }
+  ],
+  "context_sites": [],
+  "documented_sites": [
+    {
+      "basis": "curated:site_link:science-and-survey",
+      "citation_ids": [
+        "cite-copa-hill"
+      ],
+      "confidence": 0.9,
+      "lat": 52.360353,
+      "lon": -3.7541818,
+      "name": "Copa Hill",
+      "site_id": "wls:copa-hill-1e74c3",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:science-and-survey",
+      "citation_ids": [
+        "cite-great-orme-antiquity"
+      ],
+      "confidence": 0.9,
+      "lat": 53.330984,
+      "lon": -3.8479607,
+      "name": "Great Orme Copper Mines",
+      "site_id": "wls:great-orme-copper-mines-6912e8",
+      "site_type": "mine_underground"
+    }
+  ],
+  "stops": [
+    {
+      "citation_ids": [
+        "cite-wilson-down-to-earth-1985",
+        "cite-secord-cambrian-silurian-1986",
+        "cite-source-bgs625k",
+        "cite-bgs-history"
+      ],
+      "entity_ids": [
+        "hist:event:geological-survey-founding",
+        "hist:organisation:british-geological-survey"
+      ],
+      "lat": 52.4,
+      "lon": -3.7,
+      "node_id": "hist:event:geological-survey-founding",
+      "site_ids": [],
+      "stop_index": 0,
+      "text": "The Geological Survey was founded in 1835. Its mapping of Wales created the foundation for modern BGS data. The Cambrian and Silurian systems were established by Adam Sedgwick and Roderick Murchison through Welsh and Welsh-border fieldwork, not by the Survey alone.\n\n\nThe 1:625k geology used by GeoCymru is a regional overview, not a site-scale survey.\n",
+      "theme_id": "hist:theme:science-and-survey",
+      "title": "The Geological Survey",
+      "zoom": 7.0
+    },
+    {
+      "citation_ids": [
+        "cite-secord-cambrian-silurian-1986",
+        "cite-bgs-history"
+      ],
+      "entity_ids": [
+        "hist:person:henry-de-la-beche",
+        "hist:person:adam-sedgwick",
+        "hist:person:roderick-murchison"
+      ],
+      "lat": 52.4,
+      "lon": -3.7,
+      "node_id": "hist:person:henry-de-la-beche",
+      "site_ids": [],
+      "stop_index": 1,
+      "text": "Henry De la Beche, Adam Sedgwick and Roderick Murchison shaped the geological classification of Wales. Their work connected fossils, strata and mineral wealth.\n\n\nThe history graph links these figures to the survey tradition, not to individual mine claims.\n",
+      "theme_id": "hist:theme:science-and-survey",
+      "title": "De la Beche, Sedgwick and Murchison",
+      "zoom": 7.0
+    },
+    {
+      "citation_ids": [
+        "cite-source-nmrw"
+      ],
+      "entity_ids": [
+        "hist:organisation:rcahmw"
+      ],
+      "lat": 52.4,
+      "lon": -3.7,
+      "node_id": "hist:organisation:rcahmw",
+      "site_ids": [],
+      "stop_index": 2,
+      "text": "RCAHMW and Coflein record mines, quarries, adits, shafts and processing sites. These records are the backbone of the map's heritage layer.\n\n\nA feature that is not recorded is \"not recorded\", not necessarily absent.\n",
+      "theme_id": "hist:theme:science-and-survey",
+      "title": "Heritage records",
+      "zoom": 7.0
+    },
+    {
+      "citation_ids": [
+        "cite-source-bgs625k",
+        "cite-welsh-lidar"
+      ],
+      "entity_ids": [
+        "hist:organisation:british-geological-survey"
+      ],
+      "lat": 52.4,
+      "lon": -3.7,
+      "node_id": "hist:organisation:british-geological-survey",
+      "site_ids": [],
+      "stop_index": 3,
+      "text": "The Welsh 1 m LiDAR DTM lets GeoCymru measure elevation, slope, relief and landform at every site. It is a modern survey layer, not a historical source.\n\n\nThe combination of historical records, geology and terrain is what makes the map useful for inference.\n",
+      "theme_id": "hist:theme:science-and-survey",
+      "title": "LiDAR and the modern map",
+      "zoom": 7.0
+    }
+  ],
+  "thematic_sites": [],
+  "theme": {
+    "citation_ids": [
+      "cite-source-bgs625k",
+      "cite-source-nmrw",
+      "cite-welsh-lidar",
+      "cite-bgs-history"
+    ],
+    "confidence": 0.9,
+    "date_display": "1835–present",
+    "date_end": 2026,
+    "date_start": 1835,
+    "description": "Geological survey, mine plans and heritage records turned Welsh mining into a body of knowledge. The modern map's geology, terrain and heritage layers are the descendants of that work.",
+    "evidence_class": "curated",
+    "id": "hist:theme:science-and-survey",
+    "image_attribution": "Woudloper",
+    "image_licence": "CC BY-SA 4.0",
+    "image_licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image_page_url": "https://commons.wikimedia.org/wiki/File:Geologic_map_of_Wales_EN.svg",
+    "image_title": "Geologic map of Wales EN.svg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Geologic_map_of_Wales_EN.svg/960px-Geologic_map_of_Wales_EN.svg.png",
+    "kind": "theme",
+    "label": "Science, survey and geology",
+    "lenses": [
+      "science"
+    ],
+    "region": "Wales",
+    "subject": "Cross-cutting",
+    "subtitle": "How Wales was mapped"
+  }
+}

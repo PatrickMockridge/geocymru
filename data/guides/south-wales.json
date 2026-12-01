@@ -1,0 +1,2434 @@
+{
+  "attribution": "GeoCymru contributors",
+  "citation_ids": [
+    "cite-beatty-fothergill-gore-state-coalfields-2019",
+    "cite-bgs-limestone-dossier-1982",
+    "cite-bgs-limestone-factsheet-2006",
+    "cite-cadw-hafod",
+    "cite-chappell-port-cardiff-1939",
+    "cite-curtis-south-wales-miners-2013",
+    "cite-davies-cardiff-bute-1981",
+    "cite-evans-miskell-swansea-copper-2020",
+    "cite-francis-swansea-copper-1881",
+    "cite-geocymru-districts",
+    "cite-ggat-llanharry-ironmine",
+    "cite-hilton-lower-swansea-1967",
+    "cite-hodge-barry-2018",
+    "cite-ons-census-2021-wales-population",
+    "cite-sibly-haematites-1927",
+    "cite-source-metal-mines",
+    "cite-strahan-south-wales-coalfield-1899",
+    "cite-swansea-copperopolis",
+    "cite-welsh-government-regional-gva-2024",
+    "cite-wilkins-iron-steel-wales-1903"
+  ],
+  "citations": [
+    {
+      "accessed": "2026-11-29",
+      "authors": "Christina Beatty, Steve Fothergill and Tony Gore",
+      "citation_id": "cite-beatty-fothergill-gore-state-coalfields-2019",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "42% of coalfield neighbourhoods in the most deprived 30% in Britain; South Wales 52%; jobs density and hidden unemployment.",
+      "passage_id": "",
+      "publisher": "Sheffield Hallam University / Coalfields Regeneration Trust",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 2,
+      "title": "The state of the coalfields 2019: Economic and social conditions in the former coalfields of England, Scotland and Wales",
+      "url": "https://www.shu.ac.uk/-/media/home/research/cresr/reports/s/state-of-the-coalfields-2019.pdf",
+      "work_id": "",
+      "year": 2019
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "British Geological Survey",
+      "citation_id": "cite-bgs-limestone-dossier-1982",
+      "doi": "",
+      "isbn": "9780115121012",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "National dossier; limestone and dolomite.",
+      "passage_id": "",
+      "publisher": "Mineral Dossier No. 23, HMSO",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 2,
+      "title": "Limestone and Dolomite",
+      "url": "",
+      "work_id": "",
+      "year": 1982
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Harrison, D., Highley, D., Bloodworth, A. and Bate, R.",
+      "citation_id": "cite-bgs-limestone-factsheet-2006",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "National factsheet; limestone and lime uses.",
+      "passage_id": "",
+      "publisher": "British Geological Survey",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Mineral Planning Factsheet: Limestone",
+      "url": "https://nora.nerc.ac.uk/id/eprint/534436/",
+      "work_id": "",
+      "year": 2006
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Cadw",
+      "citation_id": "cite-cadw-hafod",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "National heritage assessment; Hafod, Morfa and the Lower Swansea Valley.",
+      "passage_id": "",
+      "publisher": "Cadw",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Hafod and the Lower Swansea Valley",
+      "url": "https://cadw.gov.wales/sites/default/files/2019-05/Hafod%20and%20the%20Lower%20Swansea%20Valley-%20Understanding%20Urban%20Character_0.pdf",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Chappell, Edgar L.",
+      "citation_id": "cite-chappell-port-cardiff-1939",
+      "doi": "",
+      "isbn": "189893701X",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Port history; Cardiff.",
+      "passage_id": "",
+      "publisher": "Priory Press",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "History of the Port of Cardiff",
+      "url": "",
+      "work_id": "",
+      "year": 1939
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Curtis, Ben",
+      "citation_id": "cite-curtis-south-wales-miners-2013",
+      "doi": "",
+      "isbn": "9780708326114",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "University-press monograph; closures and the 1984-85 strike.",
+      "passage_id": "",
+      "publisher": "University of Wales Press",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 1,
+      "title": "The South Wales Miners, 1964-1985",
+      "url": "",
+      "work_id": "",
+      "year": 2013
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Davies, John",
+      "citation_id": "cite-davies-cardiff-bute-1981",
+      "doi": "",
+      "isbn": "0708307612",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "University-press monograph; Cardiff docks and coal export.",
+      "passage_id": "",
+      "publisher": "University of Wales Press",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 1,
+      "title": "Cardiff and the Marquesses of Bute",
+      "url": "",
+      "work_id": "",
+      "year": 1981
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Evans, Chris and Miskell, Louise",
+      "citation_id": "cite-evans-miskell-swansea-copper-2020",
+      "doi": "",
+      "isbn": "9781421439112",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "University-press synthesis; anchors Swansea smelting.",
+      "passage_id": "",
+      "publisher": "Johns Hopkins University Press",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 1,
+      "title": "Swansea Copper: A Global History",
+      "url": "",
+      "work_id": "",
+      "year": 2020
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Francis, G. G.",
+      "citation_id": "cite-francis-swansea-copper-1881",
+      "doi": "",
+      "isbn": "",
+      "licence": "public-domain",
+      "licence_url": "",
+      "locator": "p. 100 para 1",
+      "note": "Second edition; Swansea copper smelting from Elizabethan times.",
+      "passage_id": "work:francis-swansea-copper-1881:p100:1",
+      "publisher": "H. Sotheran",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Smelting of Copper in the Swansea District of South Wales",
+      "url": "https://archive.org/details/smeltingofcopper00franuoft",
+      "work_id": "work:francis-swansea-copper-1881",
+      "year": 1881
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-geocymru-districts",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Project synthesis; structural context only, never a tier-1/2 anchor.",
+      "passage_id": "",
+      "publisher": "GeoCymru contributors",
+      "quote": "",
+      "scope": "national",
+      "source_id": "geocymru_curated",
+      "tier": 3,
+      "title": "GeoCymru approximate mining districts",
+      "url": "https://github.com/PatrickMockridge/geocymru",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Glamorgan-Gwent Archaeological Trust",
+      "citation_id": "cite-ggat-llanharry-ironmine",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Regional HER record; Llanharry.",
+      "passage_id": "",
+      "publisher": "Archwilio",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "Llanharry ironstone mine (GGAT HER PRN 01550m)",
+      "url": "https://archwilio.org.uk/her/chi3/report/page.php?watprn=GGAT01550m",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Hilton, K.J. (ed.)",
+      "citation_id": "cite-hilton-lower-swansea-1967",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Classic reclamation study; Lower Swansea Valley.",
+      "passage_id": "",
+      "publisher": "Longmans",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Lower Swansea Valley Project",
+      "url": "https://search.worldcat.org/title/4753355",
+      "work_id": "",
+      "year": 1967
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Hodge, John",
+      "citation_id": "cite-hodge-barry-2018",
+      "doi": "",
+      "isbn": "9781526723833",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Port and railway history; Barry.",
+      "passage_id": "",
+      "publisher": "Pen & Sword Transport",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "Barry, Its Railway and Port: Before and After Woodham's Scrapyard",
+      "url": "",
+      "work_id": "",
+      "year": 2018
+    },
+    {
+      "accessed": "2026-11-29",
+      "authors": "Office for National Statistics",
+      "citation_id": "cite-ons-census-2021-wales-population",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Wales usual resident population 3,107,500 on Census Day 2021; local-authority change and age structure.",
+      "passage_id": "",
+      "publisher": "Office for National Statistics",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Population and household estimates, Wales: Census 2021",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/populationandhouseholdestimateswales/census2021",
+      "work_id": "",
+      "year": 2022
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Sibly, T. Franklin",
+      "citation_id": "cite-sibly-haematites-1927",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Technical report; Llanharry haematite.",
+      "passage_id": "",
+      "publisher": "Special Reports on the Mineral Resources of Great Britain, vol. X, HMSO",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "Iron Ores (contd.): The Haematites of the Forest of Dean and South Wales",
+      "url": "https://openlibrary.org/search?q=The+Haematites+of+the+Forest+of+Dean+and+South+Wales",
+      "work_id": "",
+      "year": 1927
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-source-metal-mines",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Foundational site dataset; provenance for metal mine records.",
+      "passage_id": "",
+      "publisher": "Natural Resources Wales",
+      "quote": "",
+      "scope": "national",
+      "source_id": "metal_mines",
+      "tier": 1,
+      "title": "NRW Metal Mines",
+      "url": "https://datamap.gov.wales/layers/geonode:nrw_metal_mines",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Strahan, A.; Gibson, W.; Cantrill, T. C. et al.",
+      "citation_id": "cite-strahan-south-wales-coalfield-1899",
+      "doi": "",
+      "isbn": "",
+      "licence": "public-domain",
+      "licence_url": "",
+      "locator": "",
+      "note": "District memoirs by map sheet, parts 1-12, 1899-1927.",
+      "passage_id": "",
+      "publisher": "HMSO",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 1,
+      "title": "The Geology of the South Wales Coalfield",
+      "url": "https://catalog.hathitrust.org/Record/100629615",
+      "work_id": "work:strahan-south-wales-coalfield-1899",
+      "year": 1899
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-swansea-copperopolis",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Swansea Museum",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 3,
+      "title": "Copperopolis",
+      "url": "https://www.swanseamuseum.co.uk/whats-on/past-exhibitions/copperopolis/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-29",
+      "authors": "Welsh Government",
+      "citation_id": "cite-welsh-government-regional-gva-2024",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Wales GVA GBP 87.4 billion and GVA per head GBP 27,438 in 2024, 73.8% of the UK figure excluding extra-regio.",
+      "passage_id": "",
+      "publisher": "Welsh Government",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Regional gross domestic product and gross value added: 1998 to 2024",
+      "url": "https://www.gov.wales/regional-gross-domestic-product-and-gross-value-added-1998-2024-html",
+      "work_id": "",
+      "year": 2026
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Wilkins, C.",
+      "citation_id": "cite-wilkins-iron-steel-wales-1903",
+      "doi": "",
+      "isbn": "",
+      "licence": "public-domain",
+      "licence_url": "",
+      "locator": "",
+      "note": "Merthyr, Blaenavon and the Welsh iron and tinplate trades.",
+      "passage_id": "",
+      "publisher": "Joseph Williams",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "The History of the Iron, Steel, Tinplate and other Trades of Wales",
+      "url": "https://archive.org/details/historyofironste00wilkrich",
+      "work_id": "work:wilkins-iron-steel-wales-1903",
+      "year": 1903
+    }
+  ],
+  "licence": "CC-BY-4.0",
+  "period": {
+    "display": "1700–2021",
+    "end_year": 2021,
+    "start_year": 1700
+  },
+  "region": "South Wales",
+  "sections": [
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "South Wales is usually told through Merthyr, the Rhondda, Aberfan and Tower. This guide deliberately takes the coast as its frame: Swansea, Cardiff, Barry, Llanharry and the limestone belt. The coast was an industrial system before it was a set of mining districts. Copper smelting drew ore and coal to the lower Swansea Valley, the coal ports moved the coalfield's product to the world, and iron ore and limestone supplied furnaces and lime kilns."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "south-wales-coast",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "coast state"
+                }
+              ],
+              "text": "coast state"
+            },
+            {
+              "kind": "text",
+              "text": " shows copper and iron records across the southern districts. It is a register view, not a claim that every pin is a works, a dock or a furnace. The register's copper and iron pins are mine and working records; the processing works are carried by the history graph."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The valleys labour and disaster narrative is not repeated here. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-valleys",
+                "kind": "guide",
+                "section": "overview",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Valleys guide"
+                }
+              ],
+              "text": "Welsh Valleys guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the interior, the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-coal",
+                "kind": "guide",
+                "section": "overview",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Coal guide"
+                }
+              ],
+              "text": "Welsh Coal guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the commodity, and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "twentieth-century",
+                "kind": "guide",
+                "section": "overview",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "twentieth-century guide"
+                }
+              ],
+              "text": "twentieth-century guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the political chronology. This guide asks a different question: how the coast worked as an export and processing system."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-evans-miskell-swansea-copper-2020",
+        "cite-davies-cardiff-bute-1981",
+        "cite-strahan-south-wales-coalfield-1899"
+      ],
+      "id": "overview",
+      "state_id": "south-wales-coast",
+      "title": "The industrial coast, not the valleys"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "By the end of the eighteenth century the lower Swansea Valley was the world centre of copper smelting. In the nineteenth century it held a dominant share of world smelting, and the town acquired the name Copperopolis. The advantage was a conjunction rather than a single resource: coal from inland Welsh collieries, water transport on the Tawe and the canal, and the skill to blend ores from many sources."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "swansea",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Swansea state"
+                }
+              ],
+              "text": "Swansea state"
+            },
+            {
+              "kind": "text",
+              "text": " deliberately hides the sites layer. The register's copper pins are mine and working records, not smelter footprints. The state opens the Copperopolis theme stop instead. Francis's 1881 account is the contemporary regional description; Evans and Miskell's modern history explains the global trade and the technology."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Swansea did not mine most of the ore it smelted. Ore came from Cornwall, Anglesey, North America, Cuba, Australia and South America, and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "swansea-smelting",
+                "kind": "theme",
+                "section": "",
+                "stop": 3
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "global ore stop"
+                }
+              ],
+              "text": "global ore stop"
+            },
+            {
+              "kind": "text",
+              "text": " makes that point. The Welsh copper guide carries the full smelting mechanism; this section is about why the smelters were on this coast."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-evans-miskell-swansea-copper-2020",
+        "cite-francis-swansea-copper-1881",
+        "cite-cadw-hafod"
+      ],
+      "id": "copperopolis",
+      "state_id": "swansea",
+      "title": "Swansea Copperopolis"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Hafod was established by Vivian & Sons in 1808–09. Morfa began as a rolling mill in 1828 and added smelting in the 1830s. The two works amalgamated in 1924 and closed in 1980, ending Swansea's copper-smelting era. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "hafod",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Hafod state"
+                }
+              ],
+              "text": "Hafod state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the history place and keeps the river and district layers visible."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The register has no Hafod or Morfa copperworks site pin. That is not a gap to be filled with a nearby mine record: the works were processing sites, and the history graph carries them as places. Cadw's account and the history theme supply the documented locations and chronology."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Register — the published register has no Hafod or Morfa copperworks site pin; Cadw and the history graph document the works as places."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "The map's copper pins are regional mine records, not works footprints; do not infer a works location from a nearby pin."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "High — the absence of a site record and the presence of history places are both explicit."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "swansea-smelting",
+                "kind": "theme",
+                "section": "",
+                "stop": 1
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Hafod stop"
+                }
+              ],
+              "text": "Hafod stop"
+            },
+            {
+              "kind": "text",
+              "text": " and "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "swansea-smelting",
+                "kind": "theme",
+                "section": "",
+                "stop": 2
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Morfa stop"
+                }
+              ],
+              "text": "Morfa stop"
+            },
+            {
+              "kind": "text",
+              "text": " carry the works detail. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-copper",
+                "kind": "guide",
+                "section": "swansea",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Copper guide"
+                }
+              ],
+              "text": "Welsh Copper guide"
+            },
+            {
+              "kind": "text",
+              "text": " sets the smelting process in its wider Welsh context."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-cadw-hafod",
+        "cite-evans-miskell-swansea-copper-2020",
+        "cite-francis-swansea-copper-1881"
+      ],
+      "id": "hafod-morfa",
+      "state_id": "hafod",
+      "title": "Hafod, Morfa and the works"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Cardiff became a global coal port through railway and dock development. The Bute estate's control of land and docks shaped the town's growth, and the Taff Vale Railway linked the docks to the coalfield. The port was a coastal interface, not a mine: coal came down the valleys by rail and was shipped out."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "cardiff-port",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Cardiff state"
+                }
+              ],
+              "text": "Cardiff state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the Cardiff Docks history entity and switches on the four railway layers. Port capacity and railway access shaped which valleys and collieries could sell at a profit, which is the transport-and-ports story rather than a repeat of the valleys labour narrative. Davies's study of Cardiff and the Bute estate and Chappell's port history are the regional anchors."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "transport-and-ports",
+                "kind": "theme",
+                "section": "",
+                "stop": 3
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "ports theme stop"
+                }
+              ],
+              "text": "ports theme stop"
+            },
+            {
+              "kind": "text",
+              "text": " and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "victorian",
+                "kind": "guide",
+                "section": "railways-docks",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Victorian railways and docks section"
+                }
+              ],
+              "text": "Victorian railways and docks section"
+            },
+            {
+              "kind": "text",
+              "text": " carry the wider chronology. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-coal",
+                "kind": "guide",
+                "section": "growth",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "coal growth section"
+                }
+              ],
+              "text": "coal growth section"
+            },
+            {
+              "kind": "text",
+              "text": " explains how the export trade changed the collieries inland."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-davies-cardiff-bute-1981",
+        "cite-chappell-port-cardiff-1939",
+        "cite-strahan-south-wales-coalfield-1899"
+      ],
+      "id": "cardiff",
+      "state_id": "cardiff-port",
+      "title": "Cardiff, Bute and the coal port"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Barry Docks opened in 1889, developed by the Barry Railway to handle the expanding coal export trade. It was a late competitor to Cardiff, and its success shows how port competition and railway access could redirect trade. A new dock and a new railway could change the fortunes of collieries and valleys."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "barry-port",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Barry state"
+                }
+              ],
+              "text": "Barry state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the Barry Docks history entity and switches on the former and historical railway layers. The docks are history places; the register has no dock polygons or shipping layer. The section cross-links the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "transport-and-ports",
+                "kind": "theme",
+                "section": "",
+                "stop": 3
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "ports theme stop"
+                }
+              ],
+              "text": "ports theme stop"
+            },
+            {
+              "kind": "text",
+              "text": " and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "victorian",
+                "kind": "guide",
+                "section": "railways-docks",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Victorian ports section"
+                }
+              ],
+              "text": "Victorian ports section"
+            },
+            {
+              "kind": "text",
+              "text": " rather than repeating the general port narrative."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Hodge's study of Barry, its railway and port is the specific anchor; Chappell and Davies supply the Cardiff comparison. The point is not that Barry was larger or smaller than Cardiff, but that the export system was competitive and built."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-hodge-barry-2018",
+        "cite-chappell-port-cardiff-1939",
+        "cite-davies-cardiff-bute-1981"
+      ],
+      "id": "barry",
+      "state_id": "barry-port",
+      "title": "Barry and the export trade"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Llanharry, in the Vale of Glamorgan, was an iron-ore mining area worked in the nineteenth and twentieth centuries. Sibly's memoir describes the South Wales haematites, and the GGAT record anchors the ironstone mine. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "llanharry",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Llanharry state"
+                }
+              ],
+              "text": "Llanharry state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the site record."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The register pin is a workings record with stated iron, one source and a moderate confidence. It is an ore working, not an ironworks. The Llanharry district also contains lead, coal and other records, so the state filters iron to avoid presenting a general district view as an iron-ore title."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The register has no ironworks pins; Llanharry is an ore working, not a furnace."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Wilkins's history of the Welsh iron and steel trades supplies the processing context. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-valleys",
+                "kind": "guide",
+                "section": "merthyr",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Merthyr section"
+                }
+              ],
+              "text": "Merthyr section"
+            },
+            {
+              "kind": "text",
+              "text": " and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "early-industrial",
+                "kind": "guide",
+                "section": "merthyr",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "early industrial Merthyr section"
+                }
+              ],
+              "text": "early industrial Merthyr section"
+            },
+            {
+              "kind": "text",
+              "text": " follow the ironworks themselves; this section follows the ore that fed them."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-sibly-haematites-1927",
+        "cite-ggat-llanharry-ironmine",
+        "cite-wilkins-iron-steel-wales-1903"
+      ],
+      "id": "llanharry",
+      "state_id": "llanharry",
+      "title": "Llanharry and the iron ore"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The district named `south_wales_limestone` is a quarry area in the GeoCymru config, centred on the Bridgend–Pyle–Ogmore belt. The name suggests a limestone-quarry catalogue. The register's records there are dominated by coal and lead, with many unclassified; the district is a belt label, not a commodity class."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Limestone and lime were real South Wales industries. The BGS factsheet and dossier describe the resource and its uses, and the history theme carries the limestone and lime stops. The register's site filter reads stated commodities, so an observed quarry tag without a stated stone or calcite code does not appear when the filter is set to limestone."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Register — the south_wales_limestone district is a quarry-area label whose published records are dominated by coal and lead, with many unclassified."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "The site filter reads stated commodities; a district label is not a quarry catalogue, and an observed quarry tag may not be filterable."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "High — the register's stated-commodity mix is explicit."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "limestone-district",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "district state"
+                }
+              ],
+              "text": "district state"
+            },
+            {
+              "kind": "text",
+              "text": " shows what the register actually contains, while the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "limestone-context",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Wales-wide limestone state"
+                }
+              ],
+              "text": "Wales-wide limestone state"
+            },
+            {
+              "kind": "text",
+              "text": " shows the stone and calcite records elsewhere. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "stone-and-industrial-minerals",
+                "kind": "theme",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "limestone stop"
+                }
+              ],
+              "text": "limestone stop"
+            },
+            {
+              "kind": "text",
+              "text": " and "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "stone-and-industrial-minerals",
+                "kind": "theme",
+                "section": "",
+                "stop": 1
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "lime stop"
+                }
+              ],
+              "text": "lime stop"
+            },
+            {
+              "kind": "text",
+              "text": " carry the industry context."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-bgs-limestone-factsheet-2006",
+        "cite-bgs-limestone-dossier-1982",
+        "cite-geocymru-districts",
+        "cite-source-metal-mines"
+      ],
+      "id": "limestone",
+      "state_id": "limestone-district",
+      "title": "The \"South Wales Limestone\" that is mostly coal and lead"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The coast's heavy industries contracted later than the valleys' coal. Swansea copper smelting ended in 1980 with the Hafod–Morfa closure, and the coal ports lost the export trade that had built them. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "south-wales-postindustrial",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "post-industrial state"
+                }
+              ],
+              "text": "post-industrial state"
+            },
+            {
+              "kind": "text",
+              "text": " keeps the coastal frame and tilts the terrain, rather than repeating the valleys' post-coal view."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The Lower Swansea Valley Project studied the polluted landscape and became a landmark in industrial reclamation; Hilton's account is the contemporary study. The post-industrial coast was not a clean service transition. Cardiff grew as a service and administrative centre, but coalfield studies and ONS and regional GVA data record uneven outcomes and concentrated deprivation."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Cited record — census and regional GVA data describe population, employment and output change; the map has no population layer."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "Regional GVA and census figures describe Wales or broad regions, not the coast as a single place."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "Medium — the patterns are measured, but their causes and local incidence are debated."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-valleys",
+                "kind": "guide",
+                "section": "after",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Valleys after-coal section"
+                }
+              ],
+              "text": "Welsh Valleys after-coal section"
+            },
+            {
+              "kind": "text",
+              "text": " and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "twentieth-century",
+                "kind": "guide",
+                "section": "deindustrialisation",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "twentieth-century deindustrialisation section"
+                }
+              ],
+              "text": "twentieth-century deindustrialisation section"
+            },
+            {
+              "kind": "text",
+              "text": " carry the interior and national stories. This section follows the coast's own ending: smelters, docks and the reclamation of the lower valley."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-hilton-lower-swansea-1967",
+        "cite-evans-miskell-swansea-copper-2020",
+        "cite-hodge-barry-2018",
+        "cite-curtis-south-wales-miners-2013",
+        "cite-ons-census-2021-wales-population",
+        "cite-welsh-government-regional-gva-2024",
+        "cite-beatty-fothergill-gore-state-coalfields-2019"
+      ],
+      "id": "deindustrial",
+      "state_id": "south-wales-postindustrial",
+      "title": "Coastal deindustrialisation"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The register's South Wales pins are mines, workings and quarries. It has no South Wales ironworks, copperworks, docks, Aberfan or Gower quarry pins. The copperworks and docks are history entities and theme stops, and the map states focus those rather than misusing a site pin."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The district layers are interpretive. The coalfield polygon, the limestone quarry area and the Llanharry orefield are lenses, not statutory boundaries. The limestone label is especially misleading: it describes an area, not a commodity. The site filter reads stated commodities, while district profiles and site panels may include observed or inferred evidence."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The register is a mine and quarry register; the history graph carries works, ports and events as places, events and theme stops."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The geology is the BGS 1:625,000 regional map, not a site-scale survey, and no copper, coal or iron production total is published here. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-coal",
+                "kind": "guide",
+                "section": "reading",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Coal reading section"
+                }
+              ],
+              "text": "Welsh Coal reading section"
+            },
+            {
+              "kind": "text",
+              "text": ", the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-copper",
+                "kind": "guide",
+                "section": "reading",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Copper reading section"
+                }
+              ],
+              "text": "Welsh Copper reading section"
+            },
+            {
+              "kind": "text",
+              "text": " and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-valleys",
+                "kind": "guide",
+                "section": "reading",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Valleys reading section"
+                }
+              ],
+              "text": "Welsh Valleys reading section"
+            },
+            {
+              "kind": "text",
+              "text": " show how the same limits apply to the commodity and interior guides."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-evans-miskell-swansea-copper-2020",
+        "cite-strahan-south-wales-coalfield-1899",
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "id": "reading",
+      "state_id": "south-wales-reading",
+      "title": "Reading the South Wales coast map"
+    }
+  ],
+  "slug": "south-wales",
+  "start_state": {
+    "colourBy": "site_type",
+    "filters": {
+      "commodities": [
+        "CU",
+        "FE"
+      ],
+      "districts": [
+        "south_wales_coalfield",
+        "south_wales_limestone",
+        "llanharry"
+      ],
+      "minConfidence": 0.0,
+      "minSources": 1,
+      "sources": [
+        "minescan",
+        "metal_mines",
+        "wikidata"
+      ],
+      "types": [
+        "mine_underground",
+        "workings",
+        "quarry",
+        "opencast",
+        "mineralisation",
+        "unknown"
+      ],
+      "yearMax": 9999,
+      "yearMin": 0
+    },
+    "focus": {
+      "kind": "none"
+    },
+    "layers": {
+      "alluvial_gold": false,
+      "bedrock": true,
+      "contours": false,
+      "districts": true,
+      "faults": true,
+      "gcr": false,
+      "gold_targets": false,
+      "heritage": false,
+      "hillshade": true,
+      "hypsometric": false,
+      "mine_structure": false,
+      "quarry_exposure": false,
+      "railways": false,
+      "railways_heritage": false,
+      "railways_historic": false,
+      "railways_historical": false,
+      "rigs": false,
+      "silver_targets": false,
+      "sites": true,
+      "superficial": false,
+      "wfd_rivers": false
+    },
+    "precious": {
+      "kind": "off"
+    },
+    "query": "",
+    "synthesis": "off",
+    "terrain3d": false,
+    "view": {
+      "lat": 51.65,
+      "lon": -3.6,
+      "z": 8.6
+    }
+  },
+  "states": {
+    "barry-port": {
+      "label": "Barry and the export trade",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL"
+          ],
+          "districts": [
+            "south_wales_coalfield"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "hist:place:barry-docks",
+          "kind": "entity"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.4,
+          "lon": -3.27,
+          "z": 11.5
+        }
+      }
+    },
+    "cardiff-port": {
+      "label": "Cardiff, Bute and the coal port",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL"
+          ],
+          "districts": [
+            "south_wales_coalfield"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "hist:place:cardiff-docks",
+          "kind": "entity"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.45,
+          "lon": -3.16,
+          "z": 11.0
+        }
+      }
+    },
+    "hafod": {
+      "label": "Hafod, Morfa and the lower Swansea Valley",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU"
+          ],
+          "districts": [
+            "south_wales_coalfield"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "swansea-smelting",
+          "kind": "stop",
+          "stop": 1
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": false,
+          "wfd_rivers": true
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.64,
+          "lon": -3.93,
+          "z": 14.0
+        }
+      }
+    },
+    "limestone-context": {
+      "label": "Limestone and lime across Wales",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "STONE",
+            "CALCITE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "stone-and-industrial-minerals",
+          "kind": "stop",
+          "stop": 1
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.8,
+          "lon": -3.6,
+          "z": 8.0
+        }
+      }
+    },
+    "limestone-district": {
+      "label": "Coal and lead records inside the South Wales Limestone district",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL",
+            "PB"
+          ],
+          "districts": [
+            "south_wales_limestone"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "south_wales_limestone",
+          "kind": "district"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": true,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 51.62,
+          "lon": -3.6,
+          "z": 9.5
+        }
+      }
+    },
+    "llanharry": {
+      "label": "Llanharry iron ore",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "FE"
+          ],
+          "districts": [
+            "llanharry"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:llanharry-fefedf",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.52547,
+          "lon": -3.43131,
+          "z": 13.0
+        }
+      }
+    },
+    "south-wales-coast": {
+      "label": "Copper and iron sites on the South Wales coast",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU",
+            "FE"
+          ],
+          "districts": [
+            "south_wales_coalfield",
+            "south_wales_limestone",
+            "llanharry"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.65,
+          "lon": -3.6,
+          "z": 8.6
+        }
+      }
+    },
+    "south-wales-postindustrial": {
+      "label": "The post-industrial South Wales coast",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU",
+            "FE"
+          ],
+          "districts": [
+            "south_wales_coalfield",
+            "south_wales_limestone",
+            "llanharry"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 51.65,
+          "lon": -3.6,
+          "z": 8.8
+        }
+      }
+    },
+    "south-wales-reading": {
+      "label": "Reading the South Wales coast register",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU",
+            "FE"
+          ],
+          "districts": [
+            "south_wales_coalfield",
+            "south_wales_limestone",
+            "llanharry"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.65,
+          "lon": -3.6,
+          "z": 8.6
+        }
+      }
+    },
+    "south-wales-recorded": {
+      "label": "Recorded copper and iron sites on the South Wales coast",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU",
+            "FE"
+          ],
+          "districts": [
+            "south_wales_coalfield",
+            "south_wales_limestone",
+            "llanharry"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.65,
+          "lon": -3.6,
+          "z": 8.6
+        }
+      }
+    },
+    "swansea": {
+      "label": "Swansea Copperopolis",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU"
+          ],
+          "districts": [
+            "south_wales_coalfield"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "swansea-smelting",
+          "kind": "stop",
+          "stop": 0
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 51.64,
+          "lon": -3.93,
+          "z": 13.2
+        }
+      }
+    }
+  },
+  "subject": "Copper, coal ports and industrial minerals",
+  "subtitle": "Copperopolis, the coal ports and the limestone question",
+  "summary": "South Wales is usually told through its valleys. This guide follows the coast: Swansea's copper smelters, the Cardiff and Barry coal ports, Llanharry's iron ore and the misleading \"South Wales Limestone\" district. It explains how the industrial coast was built, what the register does not record, and what deindustrialisation left behind.",
+  "theme": {
+    "id": "hist:theme:swansea-smelting",
+    "image": {
+      "attribution": "vectorkraft",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Morfa_Copper_Works_-_geograph-2733099-by-vectorkraft.jpg",
+      "title": "Morfa Copper Works - geograph-2733099-by-vectorkraft.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Morfa_Copper_Works_-_geograph-2733099-by-vectorkraft.jpg/960px-Morfa_Copper_Works_-_geograph-2733099-by-vectorkraft.jpg"
+    },
+    "label": "Swansea Copperopolis",
+    "slug": "swansea-smelting"
+  },
+  "title": "South Wales"
+}

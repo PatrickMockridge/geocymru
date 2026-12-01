@@ -1,0 +1,1267 @@
+{
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "Williams, Gwyn A.",
+      "citation_id": "cite-williams-merthyr-rising-1978",
+      "doi": "",
+      "isbn": "0856644935",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Standard scholarly monograph; Merthyr Rising.",
+      "passage_id": "",
+      "publisher": "Croom Helm, London",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "The Merthyr Rising",
+      "url": "",
+      "work_id": "",
+      "year": 1978
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "UNESCO World Heritage Centre",
+      "citation_id": "cite-blaenavon-unesco",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Official designation record.",
+      "passage_id": "",
+      "publisher": "UNESCO World Heritage Centre",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Blaenavon Industrial Landscape",
+      "url": "https://whc.unesco.org/en/list/984/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-source-metal-mines",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Foundational site dataset; provenance for metal mine records.",
+      "passage_id": "",
+      "publisher": "Natural Resources Wales",
+      "quote": "",
+      "scope": "national",
+      "source_id": "metal_mines",
+      "tier": 1,
+      "title": "NRW Metal Mines",
+      "url": "https://datamap.gov.wales/layers/geonode:nrw_metal_mines",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Cadw",
+      "citation_id": "cite-cadw-merthyr-uuc-2015",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "National heritage assessment; tramroads, ironworks and town.",
+      "passage_id": "",
+      "publisher": "Cadw / Welsh Government",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 1,
+      "title": "Merthyr Tydfil: Understanding Urban Character",
+      "url": "https://cadw.gov.wales/sites/default/files/2019-05/Merthyr%20Tydfil-%20Understanding%20Urban%20Character_1.pdf",
+      "work_id": "",
+      "year": 2015
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Burton, Anthony",
+      "citation_id": "cite-burton-trevithick-2000",
+      "doi": "",
+      "isbn": "1854107283",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Biography; Trevithick and Penydarren.",
+      "passage_id": "",
+      "publisher": "Aurum Press",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 2,
+      "title": "Richard Trevithick: Giant of Steam",
+      "url": "",
+      "work_id": "",
+      "year": 2000
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-geocymru-districts",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Project synthesis; structural context only, never a tier-1/2 anchor.",
+      "passage_id": "",
+      "publisher": "GeoCymru contributors",
+      "quote": "",
+      "scope": "national",
+      "source_id": "geocymru_curated",
+      "tier": 3,
+      "title": "GeoCymru approximate mining districts",
+      "url": "https://github.com/PatrickMockridge/geocymru",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-big-pit-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Big Pit National Coal Museum",
+      "url": "https://en.wikipedia.org/wiki/Big_Pit_National_Coal_Museum",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-cyfarthfa-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Cyfarthfa Ironworks",
+      "url": "https://en.wikipedia.org/wiki/Cyfarthfa_Ironworks",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-dowlais-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Dowlais Ironworks",
+      "url": "https://en.wikipedia.org/wiki/Dowlais_Ironworks",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-merthyr-rising-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Merthyr Rising",
+      "url": "https://en.wikipedia.org/wiki/Merthyr_Rising",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-trevithick-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Richard Trevithick",
+      "url": "https://en.wikipedia.org/wiki/Richard_Trevithick",
+      "work_id": "",
+      "year": null
+    }
+  ],
+  "context_sites": [],
+  "documented_sites": [
+    {
+      "basis": "curated:theme_stop:iron-and-steel:blaenavon",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-big-pit-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 51.772277,
+      "lon": -3.104919,
+      "name": "Big Pit coal mine",
+      "site_id": "wls:big-pit-coal-mine-4cc13b",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:iron-and-steel",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-big-pit-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 51.786735,
+      "lon": -3.0846276,
+      "name": "Coal and Iron Ore Workings West of Abergavenny Road, Blaenavon",
+      "site_id": "wls:coal-and-iron-ore-workings-west-of-abergavenny-r-9414e9",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:iron-and-steel",
+      "citation_ids": [
+        "cite-blaenavon-nomination-1999",
+        "cite-cadw-merthyr-uuc-2015",
+        "cite-cyfarthfa-wikipedia",
+        "cite-dowlais-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 51.765711,
+      "lon": -3.341808,
+      "name": "Dowlais Top Mine",
+      "site_id": "wls:dowlais-top-mine-955e0f",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:iron-and-steel",
+      "citation_ids": [
+        "cite-blaenavon-unesco"
+      ],
+      "confidence": 0.9,
+      "lat": 51.77466,
+      "lon": -3.0971797,
+      "name": "Engine Pit, Blaenavon",
+      "site_id": "wls:engine-pit-blaenavon-22409a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:iron-and-steel",
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "confidence": 0.9,
+      "lat": 51.52547073467401,
+      "lon": -3.4313141370113893,
+      "name": "Llanharry",
+      "site_id": "wls:llanharry-fefedf",
+      "site_type": "workings"
+    }
+  ],
+  "stops": [
+    {
+      "citation_ids": [
+        "cite-cadw-merthyr-uuc-2015",
+        "cite-cyfarthfa-wikipedia",
+        "cite-dowlais-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:place:merthyr-tydfil",
+        "hist:place:cyfarthfa-ironworks",
+        "hist:place:dowlais-ironworks",
+        "hist:place:penydarren-ironworks"
+      ],
+      "lat": 51.749,
+      "lon": -3.381,
+      "node_id": "hist:place:merthyr-tydfil",
+      "site_ids": [
+        "wls:dowlais-top-mine-955e0f"
+      ],
+      "stop_index": 0,
+      "text": "Cyfarthfa, Dowlais and Penydarren made Merthyr Tydfil one of the great iron towns of the early nineteenth century. The works drew on local ironstone, limestone and coal.\n\n\nThe ironworks are processing sites, not mines. The graph models them as places and links them to ore and coal sites only where the documentary record supports it.\n",
+      "theme_id": "hist:theme:iron-and-steel",
+      "title": "Merthyr Tydfil",
+      "zoom": 12.0
+    },
+    {
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-big-pit-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:place:blaenavon",
+        "hist:place:blaenavon-ironworks"
+      ],
+      "lat": 51.773,
+      "lon": -3.085,
+      "node_id": "hist:place:blaenavon",
+      "site_ids": [
+        "wls:coal-and-iron-ore-workings-west-of-abergavenny-r-9414e9",
+        "wls:big-pit-coal-mine-4cc13b"
+      ],
+      "stop_index": 1,
+      "text": "Blaenavon's ironworks, coal mines and railway landscape are part of the Blaenavon Industrial Landscape World Heritage Site. Big Pit is now the national coal museum.\n\n\nThe town shows how iron, coal and transport were interlocked in a single industrial district.\n",
+      "theme_id": "hist:theme:iron-and-steel",
+      "title": "Blaenavon",
+      "zoom": 13.0
+    },
+    {
+      "citation_ids": [
+        "cite-burton-trevithick-2000",
+        "cite-trevithick-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:person:richard-trevithick",
+        "hist:artefact:penydarren-locomotive",
+        "hist:place:penydarren-ironworks",
+        "hist:place:penydarren-tramroad"
+      ],
+      "lat": 51.75,
+      "lon": -3.38,
+      "node_id": "hist:person:richard-trevithick",
+      "site_ids": [],
+      "stop_index": 2,
+      "text": "Richard Trevithick's 1804 locomotive ran on the Penydarren Tramroad at Merthyr Tydfil. It was an early demonstration that steam could move heavy loads on rails.\n\n\nThe locomotive is modelled as an artefact linked to Trevithick, the Penydarren Ironworks and the tramroad.\n",
+      "theme_id": "hist:theme:iron-and-steel",
+      "title": "Trevithick and the 1804 locomotive",
+      "zoom": 13.0
+    },
+    {
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-geocymru-districts"
+      ],
+      "entity_ids": [
+        "hist:place:llanharry"
+      ],
+      "lat": 51.52,
+      "lon": -3.45,
+      "node_id": "hist:place:llanharry",
+      "site_ids": [
+        "wls:llanharry-fefedf"
+      ],
+      "stop_index": 3,
+      "text": "Llanharry was an iron-ore mining area in the Vale of Glamorgan, worked in the nineteenth and twentieth centuries.\n\n\nThe ore site is a mine; the ironworks that used it were elsewhere. The graph keeps that distinction.\n",
+      "theme_id": "hist:theme:iron-and-steel",
+      "title": "Llanharry iron ore",
+      "zoom": 12.0
+    },
+    {
+      "citation_ids": [
+        "cite-williams-merthyr-rising-1978",
+        "cite-merthyr-rising-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:event:merthyr-rising",
+        "hist:place:merthyr-tydfil",
+        "hist:place:cyfarthfa-ironworks"
+      ],
+      "lat": 51.749,
+      "lon": -3.381,
+      "node_id": "hist:event:merthyr-rising",
+      "site_ids": [],
+      "stop_index": 4,
+      "text": "In 1831 ironworkers and miners in Merthyr Tydfil rose against wage cuts and debt. The rising was a landmark of Welsh industrial protest.\n\n\nThe event is linked to Merthyr and its ironworks, not to every mine in the coalfield.\n",
+      "theme_id": "hist:theme:iron-and-steel",
+      "title": "The Merthyr Rising",
+      "zoom": 12.0
+    }
+  ],
+  "thematic_sites": [
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.235425259515445,
+      "lon": -4.000172969100719,
+      "name": "Aber Mine",
+      "site_id": "wls:aber-mine-c7c2a2",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.734844,
+      "lon": -3.3919561,
+      "name": "Black Pins early ironstone workings",
+      "site_id": "wls:black-pins-early-ironstone-workings-5ed488",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.55108619086408,
+      "lon": -3.2345207497547905,
+      "name": "Blaen Gwynlais Quarry",
+      "site_id": "wls:blaen-gwynlais-quarry-878806",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.22287691865367,
+      "lon": -3.3599646481310628,
+      "name": "Bodfari",
+      "site_id": "wls:bodfari-c099ad",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.778128199206265,
+      "lon": -5.107940820488195,
+      "name": "Broadhaven Iron",
+      "site_id": "wls:broadhaven-iron-8daadb",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.743747,
+      "lon": -3.449791,
+      "name": "Bryn Defaid Mine",
+      "site_id": "wls:bryn-defaid-mine-afa4b8",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.726570669435226,
+      "lon": -3.8894232971334395,
+      "name": "Brynrhug",
+      "site_id": "wls:brynrhug-865031",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.52166560560632,
+      "lon": -3.3735389624510494,
+      "name": "Bute",
+      "site_id": "wls:bute-17d7a3",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.72611704041294,
+      "lon": -3.8612666406516922,
+      "name": "Bwlch-Goch",
+      "site_id": "wls:bwlch-goch-6734fb",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.719,
+      "lon": -3.492,
+      "name": "Bwllfa Colliery",
+      "site_id": "wls:bwllfa-colliery-7a77f8",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.171570092297635,
+      "lon": -3.834113669488694,
+      "name": "CAE COCH",
+      "site_id": "wls:cae-coch-b73e16",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.2219953705172,
+      "lon": -3.358438861314703,
+      "name": "Coed Llan",
+      "site_id": "wls:coed-llan-18a076",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.73187744241107,
+      "lon": -3.8378146865891103,
+      "name": "Cross Foxes",
+      "site_id": "wls:cross-foxes-9db3d0",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.2881125277164,
+      "lon": -3.3935395202859944,
+      "name": "Cwm",
+      "site_id": "wls:cwm-17964c",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.056603482404455,
+      "lon": -3.275640219939056,
+      "name": "Dingle Iron",
+      "site_id": "wls:dingle-iron-952e31",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.70935158215948,
+      "lon": -4.00710667852995,
+      "name": "Ffordd-Ddu",
+      "site_id": "wls:ffordd-ddu-6bfdb1",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.22247371861492,
+      "lon": -3.9681111270258826,
+      "name": "Foel Ganol",
+      "site_id": "wls:foel-ganol-245e68",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.09756449123581,
+      "lon": -4.171518126495268,
+      "name": "Gareg-Fawr",
+      "site_id": "wls:gareg-fawr-955be4",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.533621843155046,
+      "lon": -3.2700919658171093,
+      "name": "Garth",
+      "site_id": "wls:garth-96cf85",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.753726,
+      "lon": -3.287849,
+      "name": "Gelligaer Mine",
+      "site_id": "wls:gelligaer-mine-20d6e9",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.23208360227209,
+      "lon": -3.258379246308614,
+      "name": "Gledlon",
+      "site_id": "wls:gledlon-2c47a9",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.23582503441795,
+      "lon": -3.976216092711592,
+      "name": "Gorddinog",
+      "site_id": "wls:gorddinog-3691a3",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.78797159085731,
+      "lon": -4.970844304663868,
+      "name": "Green Hill",
+      "site_id": "wls:green-hill-ce3b4c",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.81456616655789,
+      "lon": -4.523933560928693,
+      "name": "Hen-dy Capel",
+      "site_id": "wls:hen-dy-capel-1eacf4",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.30164413125514,
+      "lon": -3.3894782248730158,
+      "name": "Henfryn",
+      "site_id": "wls:henfryn-b1b6d1",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.788097,
+      "lon": -3.0783825,
+      "name": "Iron and coal patching at Pen-ffordd-goch, Blaenafon",
+      "site_id": "wls:iron-and-coal-patching-at-pen-ffordd-goch-blaena-e4bc13",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.75198,
+      "lon": -3.4243693,
+      "name": "Iron Ore Scours and Patch Workings at Winch Fawr, Merthyr Tydfil",
+      "site_id": "wls:iron-ore-scours-and-patch-workings-at-winch-fawr-a40935",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.680845,
+      "lon": -3.0497389,
+      "name": "Iron Ore Scours at Upper Race, Pontypool",
+      "site_id": "wls:iron-ore-scours-at-upper-race-pontypool-bf2b0c",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.794039,
+      "lon": -3.1056107,
+      "name": "Ironstone Quarries at Carreg Maen Taro",
+      "site_id": "wls:ironstone-quarries-at-carreg-maen-taro-5b94d2",
+      "site_type": "quarry"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.658775769112644,
+      "lon": -4.811989604920076,
+      "name": "Jameston",
+      "site_id": "wls:jameston-fddf94",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.829967174674856,
+      "lon": -2.6587641678388723,
+      "name": "Lady Park Wood",
+      "site_id": "wls:lady-park-wood-93721c",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.564818862940854,
+      "lon": -3.9995742855484377,
+      "name": "Limeslade Bay",
+      "site_id": "wls:limeslade-bay-6944af",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.20852075693665,
+      "lon": -4.1007514448970275,
+      "name": "Llandegai",
+      "site_id": "wls:llandegai-b5c3d5",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.940610324129075,
+      "lon": -4.150252853079544,
+      "name": "Llidiart Ysbyty",
+      "site_id": "wls:llidiart-ysbyty-a7db19",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.528208993145896,
+      "lon": -3.352111957683409,
+      "name": "Llwyn Saer",
+      "site_id": "wls:llwyn-saer-907295",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.64733484660894,
+      "lon": -4.76357389518156,
+      "name": "Lydstep",
+      "site_id": "wls:lydstep-cbd842",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.29694002335036,
+      "lon": -3.4073312549167416,
+      "name": "Moel Hiraddug",
+      "site_id": "wls:moel-hiraddug-97490d",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.52809226154634,
+      "lon": -3.362199648802643,
+      "name": "Mwyndy",
+      "site_id": "wls:mwyndy-756564",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.807162675577544,
+      "lon": -4.657050589097042,
+      "name": "NANT",
+      "site_id": "wls:nant-622d1a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.2702393781768,
+      "lon": -3.5998977573388315,
+      "name": "Nant Uchaf",
+      "site_id": "wls:nant-uchaf-3eb9c0",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.74598,
+      "lon": -3.353101,
+      "name": "No.1 Pit (dowlais)",
+      "site_id": "wls:no-1-pit-dowlais-0a423e",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.745034,
+      "lon": -3.349307,
+      "name": "No.6 Pit (dowlais)",
+      "site_id": "wls:no-6-pit-dowlais-b6a2d0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.779755,
+      "lon": -3.682887,
+      "name": "Onllwyn Colliery",
+      "site_id": "wls:onllwyn-colliery-2aa289",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.52168398668653,
+      "lon": -3.2928218280096626,
+      "name": "Pant-y-Caeau",
+      "site_id": "wls:pant-y-caeau-3123aa",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.656094162711526,
+      "lon": -4.73518823482439,
+      "name": "Penally Barracks",
+      "site_id": "wls:penally-barracks-39218a",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.20402935529381,
+      "lon": -4.100531683079943,
+      "name": "Penrhyn",
+      "site_id": "wls:penrhyn-6d5c5d",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.71614027446163,
+      "lon": -3.923025389925394,
+      "name": "Penrhyn Gwyn",
+      "site_id": "wls:penrhyn-gwyn-b2ebb4",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.94889090647274,
+      "lon": -4.037533620529834,
+      "name": "PENYRALLT",
+      "site_id": "wls:penyrallt-a84e68",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.67788804390056,
+      "lon": -2.681140970632401,
+      "name": "Pit Wood",
+      "site_id": "wls:pit-wood-014e81",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.59309056021831,
+      "lon": -2.727509639040472,
+      "name": "Portskewett",
+      "site_id": "wls:portskewett-fd0599",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.57082871566762,
+      "lon": -3.1499231054106045,
+      "name": "Rudry",
+      "site_id": "wls:rudry-0e89df",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.50116549289141,
+      "lon": -3.690035430986564,
+      "name": "SHAFT at NOTTAGE",
+      "site_id": "wls:shaft-at-nottage-933c9d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.269541077080106,
+      "lon": -3.5848761020649778,
+      "name": "Siamber Wen",
+      "site_id": "wls:siamber-wen-061e41",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.54192895254138,
+      "lon": -3.250135038674304,
+      "name": "Slide Pit",
+      "site_id": "wls:slide-pit-6a9e17",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.544656424781586,
+      "lon": -3.247325599670754,
+      "name": "Taff's Well",
+      "site_id": "wls:taff-s-well-267940",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.52439597709592,
+      "lon": -3.370738180996875,
+      "name": "Thic Coed",
+      "site_id": "wls:thic-coed-0442be",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.5335749403601,
+      "lon": -3.2744159252688774,
+      "name": "Ton Mawr",
+      "site_id": "wls:ton-mawr-54311b",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.26099109624158,
+      "lon": -3.619042858356179,
+      "name": "Ty'n-Caeau",
+      "site_id": "wls:ty-n-caeau-15aa13",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.17408050916906,
+      "lon": -3.846191018023302,
+      "name": "Tyddyn Wilyn",
+      "site_id": "wls:tyddyn-wilyn-7a6d13",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.769681846840705,
+      "lon": -3.7148891772899475,
+      "name": "TYLLAU MWN",
+      "site_id": "wls:tyllau-mwn-c5f0d0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.46190866343303,
+      "lon": -3.2493862447250543,
+      "name": "Wenvoe",
+      "site_id": "wls:wenvoe-87a92b",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.23912976150839,
+      "lon": -3.272071873631082,
+      "name": "Ysceifiog",
+      "site_id": "wls:ysceifiog-4bfe97",
+      "site_type": "unknown"
+    },
+    {
+      "basis": "rule:iron-and-steel:iron-commodity",
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.734152,
+      "lon": -3.440361,
+      "name": "Ysgubor-wen Balance Pit",
+      "site_id": "wls:ysgubor-wen-balance-pit-f6a96a",
+      "site_type": "mine_underground"
+    }
+  ],
+  "theme": {
+    "citation_ids": [
+      "cite-blaenavon-unesco",
+      "cite-cyfarthfa-wikipedia",
+      "cite-dowlais-wikipedia",
+      "cite-trevithick-wikipedia"
+    ],
+    "commodities": [
+      "FE"
+    ],
+    "confidence": 0.9,
+    "date_display": "18th–19th centuries",
+    "date_end": 1900,
+    "date_start": 1750,
+    "description": "South Wales ironworks turned local ore and coal into iron for rails, ships and structures. Merthyr Tydfil's works and Blaenavon's furnaces were at the centre of the early industrial revolution.",
+    "evidence_class": "curated",
+    "id": "hist:theme:iron-and-steel",
+    "image_attribution": "Alan Stanton",
+    "image_licence": "CC BY-SA 2.0",
+    "image_licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "image_page_url": "https://commons.wikimedia.org/wiki/File:Blaenafon_Ironworks-24May2008.jpg",
+    "image_title": "Blaenafon Ironworks-24May2008.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Blaenafon_Ironworks-24May2008.jpg/960px-Blaenafon_Ironworks-24May2008.jpg",
+    "kind": "theme",
+    "label": "Iron and steel",
+    "lenses": [
+      "resource",
+      "labour"
+    ],
+    "region": "South Wales",
+    "subject": "Iron and steel",
+    "subtitle": "Merthyr, Blaenavon and the steam age"
+  }
+}

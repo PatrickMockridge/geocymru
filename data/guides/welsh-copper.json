@@ -1,0 +1,2472 @@
+{
+  "attribution": "GeoCymru contributors",
+  "citation_ids": [
+    "cite-cadw-hafod",
+    "cite-coed-y-brenin-porphyry",
+    "cite-coflein-great-orme-33779",
+    "cite-coflein-parys",
+    "cite-conder-token-wikipedia",
+    "cite-copa-hill",
+    "cite-crew-early-mining-1990",
+    "cite-dwb-thomas-williams",
+    "cite-dykes-provincial-coinage-2004",
+    "cite-evans-miskell-swansea-copper-2020",
+    "cite-gcr-parys",
+    "cite-gcr-v36-wales",
+    "cite-great-orme-antiquity",
+    "cite-great-orme-bbc",
+    "cite-harris-copper-king-1964",
+    "cite-hilton-lower-swansea-1967",
+    "cite-morris-williams-coal-1958",
+    "cite-sillitoe-porphyry-2010",
+    "cite-williams-2023-great-orme"
+  ],
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "Cadw",
+      "citation_id": "cite-cadw-hafod",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "National heritage assessment; Hafod, Morfa and the Lower Swansea Valley.",
+      "passage_id": "",
+      "publisher": "Cadw",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Hafod and the Lower Swansea Valley",
+      "url": "https://cadw.gov.wales/sites/default/files/2019-05/Hafod%20and%20the%20Lower%20Swansea%20Valley-%20Understanding%20Urban%20Character_0.pdf",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "University of South Wales",
+      "citation_id": "cite-coed-y-brenin-porphyry",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Specialist thesis; Coed y Brenin.",
+      "passage_id": "",
+      "publisher": "University of South Wales research repository",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "Precious metal mineralization associated with the Coed-y-Brenin porphyry copper system, North Wales",
+      "url": "https://pure.southwales.ac.uk/files/31495022/Jordan_Read_MRes_thesis.pdf",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-great-orme-33779",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 33779; Great Orme.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Great Orme copper mine",
+      "url": "https://coflein.gov.uk/en/site/33779/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-parys",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 41173; Rowland Pugh's Great Lode, 2 March 1768.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Parys Mountain copper mine",
+      "url": "https://coflein.gov.uk/en/site/41173/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-conder-token-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "national",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Conder token",
+      "url": "https://en.wikipedia.org/wiki/Conder_token",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Mighall, T.M., Timberlake, S., Grattan, J.P. and Forsyth, S.",
+      "citation_id": "cite-copa-hill",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "The paper concludes the Bronze Age target was principally copper, with minor lead.",
+      "passage_id": "",
+      "publisher": "Historical Metallurgy 34(1)",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "Bronze Age lead mining at Copa Hill, Cwmystwyth - fact or fantasy?",
+      "url": "https://hmsjournal.org/index.php/home/article/download/291/280",
+      "work_id": "",
+      "year": 2000
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Crew, P. and Crew, S. (eds.)",
+      "citation_id": "cite-crew-early-mining-1990",
+      "doi": "",
+      "isbn": "0951237373",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Specialist conference volume; includes Great Orme chapters.",
+      "passage_id": "",
+      "publisher": "Plas Tan y Bwlch Occasional Paper No. 1",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 2,
+      "title": "Early Mining in the British Isles",
+      "url": "",
+      "work_id": "",
+      "year": 1990
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Dictionary of Welsh Biography",
+      "citation_id": "cite-dwb-thomas-williams",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "National biographical dictionary; Thomas Williams.",
+      "passage_id": "",
+      "publisher": "National Library of Wales",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 2,
+      "title": "Williams, Thomas (1737-1802)",
+      "url": "https://biography.wales/article/s-WILL-THO-1737",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Dykes, D.W.",
+      "citation_id": "cite-dykes-provincial-coinage-2004",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Correct replacement for the phantom 2005 Williams article.",
+      "passage_id": "",
+      "publisher": "British Numismatic Journal 74",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 2,
+      "title": "Some reflections on provincial coinage 1787-1797",
+      "url": "https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/2004_BNJ_74_13.pdf",
+      "work_id": "",
+      "year": 2004
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Evans, Chris and Miskell, Louise",
+      "citation_id": "cite-evans-miskell-swansea-copper-2020",
+      "doi": "",
+      "isbn": "9781421439112",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "University-press synthesis; anchors Swansea smelting.",
+      "passage_id": "",
+      "publisher": "Johns Hopkins University Press",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 1,
+      "title": "Swansea Copper: A Global History",
+      "url": "",
+      "work_id": "",
+      "year": 2020
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Geological Conservation Review",
+      "citation_id": "cite-gcr-parys",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "GCR site chapter.",
+      "passage_id": "",
+      "publisher": "Geological Conservation Review, Volume 36",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "Parys Mountain",
+      "url": "https://geoguide.scottishgeologytrust.org/p/gcr/gcr36/gcr36_parysmountain",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Bevins, R.E., Young, B., Mason, J.S., Manning, D.A.C. and Symes, R.F.",
+      "citation_id": "cite-gcr-v36-wales",
+      "doi": "",
+      "isbn": "9781861075666",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "National synthesis; anchors the mineralisation themes.",
+      "passage_id": "",
+      "publisher": "Geological Conservation Review Series No. 36, JNCC",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Mineralization of England and Wales",
+      "url": "https://data.jncc.gov.uk/data/b007d9e3-a803-4464-bc61-85f4a1d5dd3f/gcr-v36-mineralization-england-wales-c5.pdf",
+      "work_id": "",
+      "year": 2010
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Williams, R.A. and Le Carlier de Veslud, C.",
+      "citation_id": "cite-great-orme-antiquity",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Corrected metadata; Great Orme production and trade.",
+      "passage_id": "",
+      "publisher": "Antiquity 93(371)",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "Boom and bust in Bronze Age Britain: major copper production from the Great Orme mine and European trade, c. 1600-1400 BC",
+      "url": "https://doi.org/10.15184/aqy.2019.130",
+      "work_id": "",
+      "year": 2019
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-great-orme-bbc",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "BBC News",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 3,
+      "title": "Great Orme copper mine traded widely in Bronze Age",
+      "url": "https://www.bbc.com/news/uk-wales-50213846",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Harris, J.R.",
+      "citation_id": "cite-harris-copper-king-1964",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "University-press biography; anchors Parys, Anglesey copper and Swansea links.",
+      "passage_id": "",
+      "publisher": "Liverpool University Press",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "The Copper King: A Biography of Thomas Williams of Llanidan",
+      "url": "https://openlibrary.org/search?q=The+Copper+King+Harris",
+      "work_id": "",
+      "year": 1964
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Hilton, K.J. (ed.)",
+      "citation_id": "cite-hilton-lower-swansea-1967",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Classic reclamation study; Lower Swansea Valley.",
+      "passage_id": "",
+      "publisher": "Longmans",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Lower Swansea Valley Project",
+      "url": "https://search.worldcat.org/title/4753355",
+      "work_id": "",
+      "year": 1967
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Morris, J.H. and Williams, L.J.",
+      "citation_id": "cite-morris-williams-coal-1958",
+      "doi": "",
+      "isbn": "0708308287",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Regional coal monograph; steam coal and export trade.",
+      "passage_id": "",
+      "publisher": "University of Wales Press, Cardiff",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 1,
+      "title": "The South Wales Coal Industry, 1841-1875",
+      "url": "",
+      "work_id": "",
+      "year": 1958
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Sillitoe, R.H.",
+      "citation_id": "cite-sillitoe-porphyry-2010",
+      "doi": "10.2113/gsecongeo.105.1.3",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Porphyry architecture and distal epithermal/carbonate relationships.",
+      "passage_id": "",
+      "publisher": "Economic Geology 105(1), 3-41",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 2,
+      "title": "Porphyry Copper Systems",
+      "url": "",
+      "work_id": "",
+      "year": 2010
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Williams, R.A.",
+      "citation_id": "cite-williams-2023-great-orme",
+      "doi": "",
+      "isbn": "9781803273785",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Specialist monograph; Great Orme.",
+      "passage_id": "",
+      "publisher": "Archaeopress",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "Boom and Bust in Bronze Age Britain: The Great Orme Copper Mine and European Trade",
+      "url": "",
+      "work_id": "",
+      "year": 2023
+    }
+  ],
+  "licence": "CC-BY-4.0",
+  "period": {
+    "display": "Bronze Age–1980",
+    "end_year": 1980,
+    "start_year": -1600
+  },
+  "region": "Wales",
+  "sections": [
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Copper is one of Wales's oldest and most widely distributed mineral stories. The map filters the open register to sites with a recorded copper commodity; it is a register of documented mines, workings and quarries, not a statement that every copper occurrence was worked."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The best-known chapters are the Bronze Age mine at the Great Orme, the Georgian copper boom at "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "parys",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Parys Mountain"
+                }
+              ],
+              "text": "Parys Mountain"
+            },
+            {
+              "kind": "text",
+              "text": ", and the smelting district at "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "swansea",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Swansea"
+                }
+              ],
+              "text": "Swansea"
+            },
+            {
+              "kind": "text",
+              "text": " that drew ore from across the world. They belong to different periods and different economies, but they share a metal that was traded far beyond Wales."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The through-line is energy and transport. Bronze Age miners worked by hand and fire. Georgian Parys shipped ore to coal-fired smelters. Swansea built a global cluster on coal, water and ore-blending skill. Each regime had a different geography."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The geological setting is summarised in the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "cite-gcr-v36-wales",
+                "kind": "citation",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "GCR volume for England and Wales"
+                }
+              ],
+              "text": "GCR volume for England and Wales"
+            },
+            {
+              "kind": "text",
+              "text": "; the historical synthesis is in "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "cite-harris-copper-king-1964",
+                "kind": "citation",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Harris's study of Thomas Williams"
+                }
+              ],
+              "text": "Harris's study of Thomas Williams"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-gcr-v36-wales",
+        "cite-harris-copper-king-1964",
+        "cite-great-orme-antiquity"
+      ],
+      "id": "overview",
+      "state_id": "wales-copper",
+      "title": "A sequence of energy regimes"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The Great Orme is a limestone headland beside Llandudno. Its copper workings are the largest known Bronze Age copper mine, with the strongest production evidence around 1600–1400 BC. The copper occurs in dolomite-hosted veins and cavities, and the prehistoric workings are distinct from the later nineteenth-century mine and visitor mine."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Williams and Le Carlier de Veslud argue for major production and European trade in that period; Williams's later monograph develops the mine and its continental connections. The mine is a place in the history graph as well as a site record: open the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "great-orme",
+                "kind": "theme",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Great Orme theme"
+                }
+              ],
+              "text": "Great Orme theme"
+            },
+            {
+              "kind": "text",
+              "text": " for the narrative stops, or the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "great-orme",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "site record"
+                }
+              ],
+              "text": "site record"
+            },
+            {
+              "kind": "text",
+              "text": " for the map pin. The terrain state tilts the headland so the workings can be read in their coastal setting."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The earlier dating of the workings is less secure than the 1600–1400 BC production peak. Treat the date range as the best-supported episode, not the whole life of the mine."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-great-orme-antiquity",
+        "cite-williams-2023-great-orme",
+        "cite-coflein-great-orme-33779"
+      ],
+      "id": "great-orme",
+      "state_id": "great-orme",
+      "title": "Great Orme: the Bronze Age mine"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Parys Mountain, south of Amlwch on Anglesey, is a copper deposit that was long known before it became one of the great mines of the industrial revolution. On 2 March 1768 the miner Rowland Pugh found the Great Lode. The mine was worked in open casts and underground, and its colourful spoil and deep pits remain part of the landscape."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "cite-coflein-parys",
+                "kind": "citation",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Coflein record"
+                }
+              ],
+              "text": "Coflein record"
+            },
+            {
+              "kind": "text",
+              "text": " anchors the discovery and the site; the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "cite-gcr-parys",
+                "kind": "citation",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "GCR chapter"
+                }
+              ],
+              "text": "GCR chapter"
+            },
+            {
+              "kind": "text",
+              "text": " describes the mineralisation. The map's "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "parys-trends",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "copper trends"
+                }
+              ],
+              "text": "copper trends"
+            },
+            {
+              "kind": "text",
+              "text": " layer shows interpreted alignments, not surveyed workings, so read it as a structural aid rather than a mine plan."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "parys-silver",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "silver unit"
+                }
+              ],
+              "text": "silver unit"
+            },
+            {
+              "kind": "text",
+              "text": " adds a separate ledger. Parys was a copper mine, but its ore carried silver, and the silver was not recorded as a primary product. The model estimates a median of about 2 million ounces from a recorded total of zero. That is a screening estimate, not a reserve and not a recovered total."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Model — the Parys silver unit records 0 oz and models a p50 near 2,001,592 oz from grade-based assumptions."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "This is not a reserve/resource estimate and not evidence that 2 million ounces were recovered."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "Medium — the geological case is plausible; the number is modelled."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-coflein-parys",
+        "cite-gcr-parys",
+        "cite-harris-copper-king-1964"
+      ],
+      "id": "parys",
+      "state_id": "parys",
+      "title": "Parys Mountain and the Great Lode"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Thomas Williams of Llanidan became the active partner of the Parys Mine Company in the 1770s. He combined Anglesey ore with smelting and sales networks, and his control of Parys and Mona copper made him the leading figure in the British copper trade. Contemporaries called him the Copper King."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Williams's career connected the Anglesey mines to Liverpool, Swansea and a wider Atlantic economy. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "cite-dwb-thomas-williams",
+                "kind": "citation",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Dictionary of Welsh Biography"
+                }
+              ],
+              "text": "Dictionary of Welsh Biography"
+            },
+            {
+              "kind": "text",
+              "text": " gives the biographical outline; Harris's biography is the detailed study. Open the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "conder-tokens",
+                "kind": "theme",
+                "section": "",
+                "stop": 1
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Copper King theme stop"
+                }
+              ],
+              "text": "Copper King theme stop"
+            },
+            {
+              "kind": "text",
+              "text": " for the history graph's account."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "anglesey",
+                "kind": "guide",
+                "section": "copper-king",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Anglesey guide"
+                }
+              ],
+              "text": "Anglesey guide"
+            },
+            {
+              "kind": "text",
+              "text": " takes the island perspective; this guide keeps the wider copper sequence in view."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-dwb-thomas-williams"
+      ],
+      "id": "copper-king",
+      "state_id": "copper-king",
+      "title": "Thomas Williams, the Copper King"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "In the 1780s Britain lacked enough low-denomination copper coin for everyday trade. From 1787 the Parys Mine Company issued its own copper tokens, including the hooded-Druid penny, to pay workers and circulate its copper. Other merchants, mines and towns followed, and the private token series became known as Conder tokens after James Conder's 1798 catalogue."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The tokens are a monetary story as well as a copper one. Boulton's 1797 regal copper coinage and the eventual suppression of private tokens ended the craze. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "conder-tokens",
+                "kind": "theme",
+                "section": "",
+                "stop": 4
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Conder token theme"
+                }
+              ],
+              "text": "Conder token theme"
+            },
+            {
+              "kind": "text",
+              "text": " follows the sequence from the Great Lode to the wider craze."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Sources differ on whether the first Parys tokens were struck at the company's own mint or at Matthew Boulton's Soho Mint. The graph records Birmingham rather than asserting one workshop."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-conder-token-wikipedia",
+        "cite-dykes-provincial-coinage-2004",
+        "cite-harris-copper-king-1964"
+      ],
+      "id": "tokens",
+      "state_id": "parys",
+      "title": "Copper tokens and the Conder craze"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "By the end of the eighteenth century the lower Swansea Valley was the world centre of copper smelting. In the nineteenth century it held a dominant share of world smelting. Fuel, water transport and ore-blending skill gave Swansea its advantage, and the town became known as Copperopolis."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The mechanism is worth spelling out. Copper ore is bulky, but smelting needs coal and water. South Wales had coal; the valley had a navigable route to the sea; and generations of workers had learned how to blend ores from different sources. The cluster could undercut rival districts."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Hafod Copperworks was established by Vivian & Sons in 1808–09; Morfa began as a rolling mill in 1828 and added smelting in the 1830s. The two works amalgamated in 1924 and closed in 1980. Swansea smelted ore from Cornwall, Anglesey, North America, Cuba, Australia and South America, while coal came from inland Welsh collieries. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-coal",
+                "kind": "guide",
+                "section": "fuel",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "coal guide"
+                }
+              ],
+              "text": "coal guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows that fuel supply."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The smelting works are documented history places, not mine-site pins. The map's copper layer shows mines and workings; open the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "swansea-smelting",
+                "kind": "theme",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Copperopolis theme stop"
+                }
+              ],
+              "text": "Copperopolis theme stop"
+            },
+            {
+              "kind": "text",
+              "text": ", the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "hafod",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Hafod Copperworks state"
+                }
+              ],
+              "text": "Hafod Copperworks state"
+            },
+            {
+              "kind": "text",
+              "text": " or the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "copper-trade",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "global ore trade state"
+                }
+              ],
+              "text": "global ore trade state"
+            },
+            {
+              "kind": "text",
+              "text": " for the works themselves."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Cited record — Evans and Miskell explain the lower Swansea Valley's coal, water, ore-blending and skill advantages."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "No single cause explains Swansea's dominance; the cluster was a historical conjunction."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "High — the combination is well documented."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-evans-miskell-swansea-copper-2020",
+        "cite-cadw-hafod",
+        "cite-morris-williams-coal-1958"
+      ],
+      "id": "swansea",
+      "state_id": "swansea",
+      "title": "Swansea Copperopolis"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Copper smelting produced sulphur fumes, slag and contaminated land. The lower Swansea Valley became one of the most heavily polluted industrial landscapes in Britain. Sulphuric acid recovery reduced some emissions, and the twentieth-century reclamation project studied by Hilton became a landmark in industrial land restoration."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Hafod and Morfa are now the focus of heritage-led regeneration. The environmental story links the historic works to modern remediation and to the wider mine-water legacy of Welsh mining. Open the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "swansea-smelting",
+                "kind": "theme",
+                "section": "",
+                "stop": 4
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "legacy theme stop"
+                }
+              ],
+              "text": "legacy theme stop"
+            },
+            {
+              "kind": "text",
+              "text": " for the history graph's account."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The map does not publish a contamination layer or a health risk map. The history theme is a narrative of documented change, not an environmental survey."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-cadw-hafod",
+        "cite-hilton-lower-swansea-1967",
+        "cite-evans-miskell-swansea-copper-2020"
+      ],
+      "id": "legacy",
+      "state_id": "copper-legacy",
+      "title": "Pollution, regeneration and legacy"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Copa Hill at Cwmystwyth has evidence of Bronze Age copper working, with only minor and possibly incidental lead. The dates and scale are debated, so the history graph presents it as prehistoric activity with uncertainty. It links the deep-time copper story to the Central Wales orefield and its later lead–zinc mines."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "great-orme",
+                "kind": "theme",
+                "section": "",
+                "stop": 2
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Copa Hill theme stop"
+                }
+              ],
+              "text": "Copa Hill theme stop"
+            },
+            {
+              "kind": "text",
+              "text": " gives the narrative; the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "copa-hill",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "site record"
+                }
+              ],
+              "text": "site record"
+            },
+            {
+              "kind": "text",
+              "text": " places it in the mid-Wales landscape. The GCR volume sets out the regional mineralisation. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "neolithic",
+                "kind": "guide",
+                "section": "after-the-neolithic",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Neolithic guide"
+                }
+              ],
+              "text": "Neolithic guide"
+            },
+            {
+              "kind": "text",
+              "text": " and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "pre-roman",
+                "kind": "guide",
+                "section": "iron-and-fuel",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "pre-Roman guide"
+                }
+              ],
+              "text": "pre-Roman guide"
+            },
+            {
+              "kind": "text",
+              "text": " explain the earlier stone and iron worlds."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "A small prehistoric working is not a proto-industrial mine. The evidence supports copper activity; it does not support a production estimate."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-copa-hill",
+        "cite-crew-early-mining-1990",
+        "cite-gcr-v36-wales"
+      ],
+      "id": "copa-hill",
+      "state_id": "copa-hill",
+      "title": "Copa Hill and prehistoric mid-Wales"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The copper layer is a register of documented sites, not a resource map. Many copper records are single-source; the best-known Parys and Great Orme sites are corroborated by more than one source. A copper occurrence in the geological literature, such as the Coed-y-Brenin porphyry system, is not automatically a worked site, and the register only includes sites with a record."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "GeoCymru publishes no copper production estimate. The gold and silver overlays are separate ledgers built for precious metals; they are not copper production figures and should not be read as such. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "copper-recorded",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "recorded copper sites"
+                }
+              ],
+              "text": "recorded copper sites"
+            },
+            {
+              "kind": "text",
+              "text": " state shows the register without the district outlines."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Use the site panel and its sources before treating a pin as a mine. Commodity, site type, source count and confidence are separate fields."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "early-industrial",
+                "kind": "guide",
+                "section": "swansea",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Early Industrial guide"
+                }
+              ],
+              "text": "Early Industrial guide"
+            },
+            {
+              "kind": "text",
+              "text": " explains why Swansea became the smelting centre; the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-gold",
+                "kind": "guide",
+                "section": "law",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Gold guide"
+                }
+              ],
+              "text": "Welsh Gold guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the precious-metal legal story."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-gcr-v36-wales",
+        "cite-coed-y-brenin-porphyry",
+        "cite-sillitoe-porphyry-2010"
+      ],
+      "id": "reading",
+      "state_id": "copper-recorded",
+      "title": "Reading the copper map"
+    }
+  ],
+  "slug": "welsh-copper",
+  "start_state": {
+    "colourBy": "site_type",
+    "filters": {
+      "commodities": [
+        "CU"
+      ],
+      "districts": [
+        "great_orme",
+        "dolaucothi",
+        "coed_y_brenin",
+        "dolgellau_gold_belt",
+        "anglesey",
+        "south_wales_coalfield",
+        "pembrokeshire_anthracite",
+        "harlech_dome",
+        "halkyn_minera",
+        "snowdonia",
+        "slate_belt",
+        "llanharry",
+        "welsh_borderland",
+        "central_wales",
+        "south_wales_limestone",
+        "west_wales",
+        "north_east_wales",
+        "mid_wales",
+        "unassigned"
+      ],
+      "minConfidence": 0.0,
+      "minSources": 1,
+      "sources": [
+        "minescan",
+        "metal_mines",
+        "wikidata"
+      ],
+      "types": [
+        "mine_underground",
+        "workings",
+        "quarry",
+        "opencast",
+        "mineralisation",
+        "unknown"
+      ],
+      "yearMax": 9999,
+      "yearMin": 0
+    },
+    "focus": {
+      "kind": "none"
+    },
+    "layers": {
+      "alluvial_gold": false,
+      "bedrock": true,
+      "contours": false,
+      "districts": true,
+      "faults": true,
+      "gcr": false,
+      "gold_targets": false,
+      "heritage": false,
+      "hillshade": true,
+      "hypsometric": false,
+      "mine_structure": false,
+      "quarry_exposure": false,
+      "railways": false,
+      "railways_heritage": false,
+      "railways_historic": false,
+      "railways_historical": false,
+      "rigs": false,
+      "silver_targets": false,
+      "sites": true,
+      "superficial": false,
+      "wfd_rivers": false
+    },
+    "precious": {
+      "kind": "off"
+    },
+    "query": "",
+    "synthesis": "off",
+    "terrain3d": false,
+    "view": {
+      "lat": 52.55,
+      "lon": -3.5,
+      "z": 7.1
+    }
+  },
+  "states": {
+    "copa-hill": {
+      "label": "Copa Hill at Cwmystwyth",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU"
+          ],
+          "districts": [
+            "central_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "great-orme",
+          "kind": "stop",
+          "stop": 2
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.36,
+          "lon": -3.78,
+          "z": 12.8
+        }
+      }
+    },
+    "copper-king": {
+      "label": "Thomas Williams and the Copper King story",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU"
+          ],
+          "districts": [
+            "anglesey"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "hist:person:thomas-williams-llanidan",
+          "kind": "entity"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.389,
+          "lon": -4.348,
+          "z": 11.0
+        }
+      }
+    },
+    "copper-legacy": {
+      "label": "Pollution and regeneration in the lower Swansea Valley",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU"
+          ],
+          "districts": [
+            "south_wales_coalfield"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "swansea-smelting",
+          "kind": "stop",
+          "stop": 4
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.64,
+          "lon": -3.93,
+          "z": 13.2
+        }
+      }
+    },
+    "copper-recorded": {
+      "label": "Recorded copper sites",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.55,
+          "lon": -3.5,
+          "z": 7.1
+        }
+      }
+    },
+    "copper-trade": {
+      "label": "Ore from across the world",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU"
+          ],
+          "districts": [
+            "south_wales_coalfield"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "swansea-smelting",
+          "kind": "stop",
+          "stop": 3
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.64,
+          "lon": -3.93,
+          "z": 8.5
+        }
+      }
+    },
+    "great-orme": {
+      "label": "Great Orme copper mine",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU"
+          ],
+          "districts": [
+            "great_orme"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:great-orme-copper-mines-6912e8",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": true,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 53.331,
+          "lon": -3.848,
+          "z": 13.2
+        }
+      }
+    },
+    "hafod": {
+      "label": "Hafod Copperworks",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU"
+          ],
+          "districts": [
+            "south_wales_coalfield"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "swansea-smelting",
+          "kind": "stop",
+          "stop": 1
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.64,
+          "lon": -3.93,
+          "z": 14.0
+        }
+      }
+    },
+    "parys": {
+      "label": "Parys Mountain",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU"
+          ],
+          "districts": [
+            "anglesey"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:parys-mountain-393517",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": true,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.3855,
+          "lon": -4.3471,
+          "z": 12.8
+        }
+      }
+    },
+    "parys-silver": {
+      "label": "The Parys silver reporting unit",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU",
+            "AG"
+          ],
+          "districts": [
+            "anglesey"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "unit:parys",
+          "kind": "unit"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "unit",
+          "unitId": "unit:parys"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.3855,
+          "lon": -4.3471,
+          "z": 11.5
+        }
+      }
+    },
+    "parys-structure": {
+      "label": "The structural setting at Parys Mountain",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU"
+          ],
+          "districts": [
+            "anglesey"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:parys-mountain-393517",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": true,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.3855,
+          "lon": -4.3471,
+          "z": 12.5
+        }
+      }
+    },
+    "parys-trends": {
+      "label": "Copper trends at Parys Mountain",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU"
+          ],
+          "districts": [
+            "anglesey"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "hist:event:great-lode-discovery",
+          "kind": "entity"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": true,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.3855,
+          "lon": -4.3471,
+          "z": 12.5
+        }
+      }
+    },
+    "swansea": {
+      "label": "Swansea Copperopolis",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU"
+          ],
+          "districts": [
+            "south_wales_coalfield"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "swansea-smelting",
+          "kind": "stop",
+          "stop": 0
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 51.64,
+          "lon": -3.93,
+          "z": 13.2
+        }
+      }
+    },
+    "wales-copper": {
+      "label": "Copper sites across Wales",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.55,
+          "lon": -3.5,
+          "z": 7.1
+        }
+      }
+    }
+  },
+  "subject": "Copper",
+  "subtitle": "Bronze Age mines, Parys Mountain and Swansea Copperopolis",
+  "summary": "Welsh copper runs from the Bronze Age workings of the Great Orme to the Georgian boom at Parys Mountain and the smelting district that made Swansea the centre of the world copper trade. This guide follows the mines, the people and the metal's industrial afterlife.",
+  "theme": {
+    "id": "hist:theme:great-orme",
+    "image": {
+      "attribution": "Llywelyn2000",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Mwyngloddiau_Copr_y_Gogarth_-_Great_Orme_Copper_Mines;_Mehefin_-_June_2023_01.jpg",
+      "title": "Mwyngloddiau Copr y Gogarth - Great Orme Copper Mines; Mehefin - June 2023 01.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Mwyngloddiau_Copr_y_Gogarth_-_Great_Orme_Copper_Mines%3B_Mehefin_-_June_2023_01.jpg/960px-Mwyngloddiau_Copr_y_Gogarth_-_Great_Orme_Copper_Mines%3B_Mehefin_-_June_2023_01.jpg"
+    },
+    "label": "Great Orme and prehistoric copper",
+    "slug": "great-orme"
+  },
+  "title": "Welsh Copper"
+}

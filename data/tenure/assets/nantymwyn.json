@@ -1,0 +1,135 @@
+{
+  "asset": {
+    "as_of": "2026-11-28",
+    "asset_type": "mine_complex",
+    "citation_ids": [
+      "cite-nrw-nantymwyn-newsletter-2023"
+    ],
+    "commodity_focus": [
+      "PB",
+      "ZN"
+    ],
+    "district_id": "district:central_wales",
+    "id": "tenure:asset:nantymwyn",
+    "label": "Nant y Mwyn lead mine",
+    "operator_id": "",
+    "operator_label": "",
+    "site_ids": [
+      "wls:nantymwyn-f9abc4"
+    ],
+    "status": {
+      "operational": {
+        "as_of": "2026-11-28",
+        "citation_ids": [
+          "cite-nrw-nantymwyn-newsletter-2023"
+        ],
+        "conflict": false,
+        "detail": "Lead mine abandoned; no mineral production.",
+        "evidence_rank": "independent_site_list",
+        "is_current": false,
+        "is_stale": true,
+        "status": "closed"
+      },
+      "regulatory": {
+        "as_of": "2026-11-28",
+        "citation_ids": [
+          "cite-nrw-nantymwyn-newsletter-2023"
+        ],
+        "conflict": false,
+        "detail": "Monitoring, option studies and erosion-control works.",
+        "evidence_rank": "regulator",
+        "is_current": true,
+        "is_stale": true,
+        "status": "remediation"
+      }
+    }
+  },
+  "citation_ids": [
+    "cite-nrw-nantymwyn-newsletter-2023"
+  ],
+  "filings": [],
+  "permits": [],
+  "rights": [],
+  "status": [
+    {
+      "as_of": "2026-11-28",
+      "asset_id": "tenure:asset:nantymwyn",
+      "citation_ids": [
+        "cite-nrw-nantymwyn-newsletter-2023"
+      ],
+      "confidence": 0.9,
+      "conflict": false,
+      "conflict_ids": [],
+      "dimension": "operational",
+      "event_display": "Abandoned",
+      "event_id": "tenure:event:nantymwyn:1920-01-01:1",
+      "evidence_rank": "independent_site_list",
+      "is_current": false,
+      "is_stale": true,
+      "status": "closed",
+      "status_detail": "Lead mine abandoned; no mineral production."
+    },
+    {
+      "as_of": "2026-11-28",
+      "asset_id": "tenure:asset:nantymwyn",
+      "citation_ids": [
+        "cite-nrw-nantymwyn-newsletter-2023"
+      ],
+      "confidence": 0.9,
+      "conflict": false,
+      "conflict_ids": [],
+      "dimension": "regulatory",
+      "event_display": "27 November 2023",
+      "event_id": "tenure:event:nantymwyn:2023-11-27:2",
+      "evidence_rank": "regulator",
+      "is_current": true,
+      "is_stale": true,
+      "status": "remediation",
+      "status_detail": "Monitoring, option studies and erosion-control works."
+    }
+  ],
+  "status_history": [
+    {
+      "announced": "1920-01-01",
+      "as_of": "2026-11-28",
+      "asset_id": "tenure:asset:nantymwyn",
+      "basis": "source:nrw:nantymwyn_newsletter",
+      "citation_ids": [
+        "cite-nrw-nantymwyn-newsletter-2023"
+      ],
+      "confidence": 0.9,
+      "dimension": "operational",
+      "display": true,
+      "event_from_display": "Abandoned",
+      "event_from_year": null,
+      "event_to_year": null,
+      "evidence_rank": "independent_site_list",
+      "id": "tenure:event:nantymwyn:1920-01-01:1",
+      "note": "",
+      "site_ids": [],
+      "status": "closed",
+      "status_detail": "Lead mine abandoned; no mineral production."
+    },
+    {
+      "announced": "2023-11-27",
+      "as_of": "2026-11-28",
+      "asset_id": "tenure:asset:nantymwyn",
+      "basis": "source:nrw:nantymwyn_newsletter",
+      "citation_ids": [
+        "cite-nrw-nantymwyn-newsletter-2023"
+      ],
+      "confidence": 0.9,
+      "dimension": "regulatory",
+      "display": true,
+      "event_from_display": "27 November 2023",
+      "event_from_year": 2023,
+      "event_to_year": null,
+      "evidence_rank": "regulator",
+      "id": "tenure:event:nantymwyn:2023-11-27:2",
+      "note": "",
+      "site_ids": [],
+      "status": "remediation",
+      "status_detail": "Monitoring, option studies and erosion-control works."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+record_id,scope,site_id,parent_key,province_id,commodity,ounces,period_start,period_end,quality,estimate_kind,tonnes_low,tonnes_high,grade_low_g_t,grade_mid_g_t,grade_high_g_t,grade_max_g_t,source_variants,citation_ids,note
+prod:au-harlech-dome,accounting_unit,"",au-harlech-dome,prov:dolgellau-gold-belt,AU,131000.0,1800,1998,aggregate,recorded_total,,,,,,,"BGS 1999: about 4 t since 1861, ~90% from Dolgellau; CPR 2016: 131,000 oz",cite-cpr-dolgellau-2016;cite-bgs-gold-in-britain;cite-gcr-dolgellau,"Belt total for the Dolgellau/Harlech population. Dolgellau, Harlech and Coed y Brenin share this accounting unit and must not be summed.
+"
+prod:clogau,site,wls:clogau-0a01f8,au-harlech-dome,prov:dolgellau-gold-belt,AU,81000.0,1854,1998,recorded,recorded_total,,,,,,,"CPR 2016: ~81,000 oz; some literature gives ~100,000 oz",cite-cpr-dolgellau-2016;cite-gcr-dolgellau,"Clogau St David's, Bontddu."
+prod:gwynfynydd,site,wls:gwynfynydd-c42979,au-harlech-dome,prov:coed-y-brenin,AU,45000.0,1860,1998,recorded,recorded_total,,,,,,,"CPR 2016: ~45,000 oz; some literature gives ~50,000 oz",cite-cpr-dolgellau-2016;cite-bgs-harlech-mrp29,"Gwynfynydd, Mawddach; processing mill in Coed y Brenin."
+prod:cefn-coch,site,wls:cefn-coch-073ed4,au-harlech-dome,prov:coed-y-brenin,AU,666.0,1844,1866,recorded,recorded_total,,,,,,,1844-1866 table: 478 oz; table to 1865: 666 oz,cite-bgs-harlech-mrp29,Coed y Brenin quartz lodes.
+prod:berthllwyd,site,wls:berthllwyd-7ca651,au-harlech-dome,prov:coed-y-brenin,AU,282.5,1844,1866,recorded,recorded_total,,,,,,,"",cite-bgs-harlech-mrp29,""
+prod:tyddyn-gwladys,site,wls:tyddyn-gwladys-bf567c,au-harlech-dome,prov:coed-y-brenin,AU,7.0,1860,1899,recorded,recorded_total,,,,,,,"",cite-bgs-harlech-mrp29,""
+prod:dolfrwynog,site,wls:dolfrwynog-ee58de,au-harlech-dome,prov:coed-y-brenin,AU,167.25,1844,1865,recorded,recorded_total,,,,,,,"",cite-bgs-harlech-mrp29,""
+prod:castell-carn-dochan,site,wls:castell-carn-dochan-bc00be,au-harlech-dome,prov:dolgellau-gold-belt,AU,1606.0,1844,1898,recorded,recorded_total,,,,,,,"1844-1866 table: 1,104 oz; table to 1865: 1,606 oz",cite-bgs-harlech-mrp29,""
+prod:dolaucothi-low,accounting_unit,"",au-dolaucothi,prov:dolaucothi,AU,26700.0,75,300,scenario,scenario,,,,,,,"Annels & Burnham: 830 kg; rounded to 26,700 oz",cite-gcr-dolaucothi,Conservative Roman-era estimate; not a production total.
+prod:dolaucothi-high,accounting_unit,"",au-dolaucothi,prov:dolaucothi,AU,1000000.0,75,300,scenario,scenario,,,,,,,Mitchell: 1 million oz from 4 Mt rock; older high estimate,cite-gcr-dolaucothi,High scenario only; do not present as a central estimate.
+prod:ag-central-wales,accounting_unit,"",ag-central-wales,prov:central-wales,AG,2500000.0,1840,1920,aggregate,recorded_total,,,,,,,BGS Table 11: 19 largest mines sum ~2.39 Moz; orefield recorded total >2.5 Moz,cite-bgs-or1014;cite-ridgway-silver-1983,"Recorded orefield total. The BGS report warns that recorded outputs may not be the true total; the model adds a separate unrecorded component.
+"
+prod:van,site,wls:van-c197dd,ag-central-wales,prov:central-wales,AG,756142.0,1845,1920,recorded,recorded_total,,,,,,,"",cite-bgs-or1014,""
+prod:frongoch,site,wls:frongoch-e97451,ag-central-wales,prov:central-wales,AG,20153.0,,,recorded,recorded_total,,,,,,,"",cite-bgs-or1014,""
+prod:logaulas,site,wls:logaulas-db4542,ag-central-wales,prov:central-wales,AG,19668.0,,,recorded,recorded_total,,,,,,,"",cite-bgs-or1014,""
+prod:dylife,site,wls:dylife-adf203,ag-central-wales,prov:central-wales,AG,126286.0,,,recorded,recorded_total,,,,,,,"",cite-bgs-or1014,""
+prod:cwmystwyth,site,wls:cwmystwyth-263cbe,ag-central-wales,prov:central-wales,AG,33509.0,1848,1916,recorded,recorded_total,,,,,,,"",cite-bgs-or1014;cite-nerc-cwmystwyth,"32,912 t Pb and 19,913 t Zn recorded; about 3.3 oz Ag/t lead ore."
+prod:goginan,site,wls:goginan-e8bd91,ag-central-wales,prov:central-wales,AG,170120.0,,,recorded,recorded_total,,,,,,,"",cite-bgs-or1014,""
+prod:esgairmwyn,site,wls:esgairmwyn-320108,ag-central-wales,prov:central-wales,AG,64317.0,,,recorded,recorded_total,,,,,,,"",cite-bgs-or1014,""
+prod:cwmerfin,site,wls:cwmerfin-d84d52,ag-central-wales,prov:central-wales,AG,122075.0,,,recorded,recorded_total,,,,,,,"",cite-bgs-or1014,""
+prod:glogfach,site,wls:glogfach-b53171,ag-central-wales,prov:central-wales,AG,182594.0,,,recorded,recorded_total,,,,,,,"",cite-bgs-or1014,""
+prod:grogwynion,site,wls:grogwynion-1496e1,ag-central-wales,prov:central-wales,AG,132568.0,,,recorded,recorded_total,,,,,,,"",cite-bgs-or1014,""
+prod:llanerchyraur,site,wls:llanerchyraur-5046b6,ag-central-wales,prov:central-wales,AG,1047.0,,,recorded,recorded_total,,,,,,,"",cite-bgs-or1014,""
+prod:bronfloyd,site,wls:bronfloyd-15bb23,ag-central-wales,prov:central-wales,AG,29322.0,,,recorded,recorded_total,,,,,,,"",cite-bgs-or1014,""
+prod:cwmbrwyno,site,wls:cwmbrwyno-675504,ag-central-wales,prov:central-wales,AG,74784.0,,,recorded,recorded_total,,,,,,,"",cite-bgs-or1014,""
+prod:brynyrafr,site,wls:brynyrafr-37ab56,ag-central-wales,prov:central-wales,AG,36423.0,,,recorded,recorded_total,,,,,,,"",cite-bgs-or1014,""
+prod:dyfngwm,site,wls:dyfngwm-d91cab,ag-central-wales,prov:central-wales,AG,35024.0,,,recorded,recorded_total,,,,,,,"",cite-bgs-or1014,""
+prod:bwlch,site,wls:bwlch-consols-94a1f7,ag-central-wales,prov:central-wales,AG,173527.0,,,recorded,recorded_total,,,,,,,"",cite-bgs-or1014,"BGS Table 11 ""Bwlch"" matched to Bwlch Consols; name variant."
+prod:ag-halkyn-minera,accounting_unit,"",ag-halkyn-minera,prov:halkyn-minera,AG,,,,grade_based,grade_based,1900000.0,1900000.0,50.0,100.0,275.0,550.0,"",cite-bgs-or1014;cite-gcr-halkyn,"1.9 Mt lead concentrates at 75-80% Pb and 346,500 t zinc concentrates. Galena carries up to 550 mg/kg Ag; no total silver was recorded. Silver estimate is a grade-based model, not a reported output.
+"
+prod:ag-anglesey-parys,accounting_unit,"",ag-anglesey-parys,prov:anglesey-parys,AG,,,,grade_based,grade_based,2600000.0,3700000.0,5.0,10.0,50.0,78.0,"",cite-gcr-parys,">130,000 t Cu from 2.6-3.7 Mt ore; a local intersection assayed 78 g/t Ag. Historical silver was not recorded. Treat as grade-based prior only.
+"

@@ -1,0 +1,62 @@
+{
+  "asset": {
+    "as_of": "2026-11-28",
+    "asset_type": "licence_area",
+    "citation_ids": [
+      "cite-crown-estate-mines-royal"
+    ],
+    "commodity_focus": [
+      "AU",
+      "AG"
+    ],
+    "district_id": "",
+    "id": "tenure:asset:wales-mines-royal",
+    "label": "Mines Royal in Wales (gold and silver)",
+    "operator_id": "",
+    "operator_label": "",
+    "site_ids": [],
+    "status": {}
+  },
+  "citation_ids": [
+    "cite-crown-estate-mines-royal"
+  ],
+  "filings": [],
+  "permits": [],
+  "rights": [
+    {
+      "area_ha": null,
+      "as_of": "2026-11-28",
+      "asset_id": "tenure:asset:wales-mines-royal",
+      "basis": "source:crown_estate:mines_royal",
+      "citation_ids": [
+        "cite-crown-estate-mines-royal"
+      ],
+      "confidence": 0.95,
+      "display": true,
+      "evidence_class": "stated",
+      "grantor_kind": "crown",
+      "grantor_label": "The Crown Estate",
+      "grantor_org_id": "tenure:org:crown-estate",
+      "holder_kind": "crown",
+      "holder_label": "The Crown Estate",
+      "holder_org_id": "tenure:org:crown-estate",
+      "id": "tenure:right:wales-mines-royal",
+      "instrument_kind": "unknown",
+      "instrument_reference": "Mines Royal prerogative administered by The Crown Estate",
+      "mineral_scope": "Gold and silver in Wales",
+      "minerals": [
+        "AU",
+        "AG"
+      ],
+      "note": "A mineral right only. It confers no land access, no planning consent and no environmental permit. Individual Crown leases and options are not recorded unless separately cited.\n",
+      "registration_status": "unknown",
+      "right_kind": "crown_mines_royal",
+      "tenure_basis": "statutory_vesting",
+      "title_number": "",
+      "valid_from_year": null,
+      "valid_to_year": null
+    }
+  ],
+  "status": [],
+  "status_history": []
+}

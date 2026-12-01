@@ -1,0 +1,192 @@
+{
+  "citations": [
+    {
+      "accessed": "2026-11-29",
+      "authors": "Lynch, Frances; Aldhouse-Green, Stephen; Davies, Jeffrey L.",
+      "citation_id": "cite-lynch-prehistoric-wales-2000",
+      "doi": "",
+      "isbn": "0-7509-2165-X",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "National synthesis for Neolithic, Bronze Age and Iron Age Wales.",
+      "passage_id": "",
+      "publisher": "Sutton Publishing",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Prehistoric Wales",
+      "url": "",
+      "work_id": "",
+      "year": 2000
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Davies, John",
+      "citation_id": "cite-davies-history-wales-2007",
+      "doi": "",
+      "isbn": "9780140284751",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "National context; used only for broad framing.",
+      "passage_id": "",
+      "publisher": "Penguin",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "A History of Wales",
+      "url": "",
+      "work_id": "",
+      "year": 2007
+    },
+    {
+      "accessed": "2026-11-29",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-castell-henllys-94989",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 94989; Iron Age defended settlement, Pembrokeshire.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Castell Henllys hillfort",
+      "url": "https://coflein.gov.uk/en/site/94989/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-29",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-llyn-cerrig-bach-401097",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 401097; Iron Age metalwork hoard, Anglesey.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Llyn Cerrig Bach votive lake",
+      "url": "https://coflein.gov.uk/en/site/401097/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-29",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-tre-r-ceiri-95292",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 95292; Iron Age and Roman hillfort, Llŷn.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Tre'r Ceiri hillfort",
+      "url": "https://coflein.gov.uk/en/site/95292/",
+      "work_id": "",
+      "year": null
+    }
+  ],
+  "context_sites": [],
+  "documented_sites": [],
+  "stops": [
+    {
+      "citation_ids": [
+        "cite-lynch-prehistoric-wales-2000",
+        "cite-coflein-tre-r-ceiri-95292"
+      ],
+      "entity_ids": [
+        "hist:place:tre-r-ceiri"
+      ],
+      "lat": 52.955,
+      "lon": -4.424,
+      "node_id": "hist:place:tre-r-ceiri",
+      "site_ids": [],
+      "stop_index": 0,
+      "text": "Tre'r Ceiri crowns Yr Eifl on the Llŷn peninsula. Its stone ramparts enclose a dense settlement of roundhouses, making it one of the most impressive Iron Age hillforts in Wales.\n\n\nOccupation continued into the Roman period. The site is a defended settlement rather than a mine, and it shows how Iron Age communities organised power and dwelling in the uplands.\n",
+      "theme_id": "hist:theme:iron-age-wales",
+      "title": "Tre'r Ceiri",
+      "zoom": 13.0
+    },
+    {
+      "citation_ids": [
+        "cite-lynch-prehistoric-wales-2000",
+        "cite-coflein-castell-henllys-94989"
+      ],
+      "entity_ids": [
+        "hist:place:castell-henllys"
+      ],
+      "lat": 52.018,
+      "lon": -4.746,
+      "node_id": "hist:place:castell-henllys",
+      "site_ids": [],
+      "stop_index": 1,
+      "text": "Castell Henllys is an Iron Age promontory hillfort in Pembrokeshire. Excavation since 1980 has revealed a defended settlement with roundhouses, and parts of the site have been reconstructed.\n\n\nThe reconstruction is an interpretation, not a standing original. The excavated evidence, including the ramparts and house floors, is the basis for the account of everyday life presented there.\n",
+      "theme_id": "hist:theme:iron-age-wales",
+      "title": "Castell Henllys",
+      "zoom": 13.0
+    },
+    {
+      "citation_ids": [
+        "cite-lynch-prehistoric-wales-2000",
+        "cite-coflein-llyn-cerrig-bach-401097"
+      ],
+      "entity_ids": [
+        "hist:place:llyn-cerrig-bach"
+      ],
+      "lat": 53.25,
+      "lon": -4.533,
+      "node_id": "hist:place:llyn-cerrig-bach",
+      "site_ids": [],
+      "stop_index": 2,
+      "text": "Llyn Cerrig Bach is a small lake on Anglesey where a large Iron Age metalwork assemblage was found during wartime construction work. The finds include swords, spearheads, shield fittings and chariot parts.\n\n\nThe objects were deposited in the water over several generations, probably as votive offerings. The hoard is evidence for craft, warfare and belief, not for mining in the modern sense.\n",
+      "theme_id": "hist:theme:iron-age-wales",
+      "title": "Llyn Cerrig Bach",
+      "zoom": 13.0
+    }
+  ],
+  "thematic_sites": [],
+  "theme": {
+    "citation_ids": [
+      "cite-lynch-prehistoric-wales-2000",
+      "cite-davies-history-wales-2007",
+      "cite-coflein-tre-r-ceiri-95292"
+    ],
+    "confidence": 0.9,
+    "date_display": "c. 800 BC–AD 43",
+    "date_end": 43,
+    "date_start": -800,
+    "description": "Iron Age communities built hillforts, worked iron and deposited metalwork in lakes and hoards. The mining register does not record these sites; this theme follows the archaeology of the centuries before the Roman conquest.",
+    "evidence_class": "curated",
+    "id": "hist:theme:iron-age-wales",
+    "kind": "theme",
+    "label": "Iron Age Wales",
+    "lenses": [
+      "period",
+      "place",
+      "resource"
+    ],
+    "region": "Wales",
+    "subject": "Cross-cutting",
+    "subtitle": "Hillforts, metalwork and the world before Rome"
+  }
+}

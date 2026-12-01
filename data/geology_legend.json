@@ -1,0 +1,62 @@
+[
+  {
+    "period": "Cambrian",
+    "colour": "#7FA056",
+    "count": 7
+  },
+  {
+    "period": "Ordovician",
+    "colour": "#009270",
+    "count": 12
+  },
+  {
+    "period": "Silurian",
+    "colour": "#B3E1B6",
+    "count": 7
+  },
+  {
+    "period": "Devonian",
+    "colour": "#CB8C37",
+    "count": 3
+  },
+  {
+    "period": "Carboniferous",
+    "colour": "#67A599",
+    "count": 5
+  },
+  {
+    "period": "Permian",
+    "colour": "#F04028",
+    "count": 1
+  },
+  {
+    "period": "Triassic",
+    "colour": "#812B92",
+    "count": 2
+  },
+  {
+    "period": "Carboniferous To Permian",
+    "colour": "#99C2B5",
+    "count": 2
+  },
+  {
+    "period": "Ordovician To Silurian",
+    "colour": "#7FCA93",
+    "count": 3
+  },
+  {
+    "period": "Palaeogene To Neogene",
+    "colour": "#FDC07A",
+    "count": 1
+  },
+  {
+    "period": "Tonian To Ediacaran",
+    "colour": "#FEB342",
+    "count": 8
+  },
+  {
+    "period": "Triassic To Jurassic",
+    "colour": "#42AED0",
+    "count": 1
+  }
+]

@@ -1,0 +1,522 @@
+theme_id,stop_index,node_id,title,text,lat,lon,zoom,site_ids,entity_ids,citation_ids
+hist:theme:conder-tokens,0,hist:event:great-lode-discovery,The Great Lode,"On 2 March 1768 the miner Rowland Pugh found the Great Lode at Parys Mountain. The discovery turned a long-known copper outcrop into one of the most productive copper mines of the late eighteenth century.
+
+
+The mine lay just south of Amlwch, on the north-east coast of Anglesey. Its copper was worked in open casts and underground, and the landscape of colourful spoil and deep pits is still visible.
+",53.389,-4.348,12.0,wls:parys-mountain-393517;wls:parys-33be29;wls:parys-south-0da105,hist:place:parys-mountain;hist:person:rowland-pugh,cite-coflein-parys;cite-bbc-parys;cite-parys-wikipedia
+hist:theme:conder-tokens,1,hist:person:thomas-williams-llanidan,The Copper King,"Thomas Williams of Llanidan became the active partner of the Parys Mine Company in the 1770s. He combined Anglesey ore with smelting and sales networks to dominate the British copper trade, earning the name ""the Copper King"".
+
+
+Williams's control of Parys and Mona copper made Anglesey central to an Atlantic copper economy that stretched from Welsh mines to Liverpool, Swansea and beyond.
+",53.389,-4.348,11.0,wls:parys-mountain-393517;wls:mona-f6dd18,hist:person:thomas-williams-llanidan;hist:organisation:parys-mine-company,cite-harris-copper-king-1964;cite-thomas-williams-wikipedia
+hist:theme:conder-tokens,2,hist:event:parys-token-issue,A shortage of small coin,"In the 1780s Britain lacked enough low-denomination copper coin for everyday trade. The Royal Mint had largely stopped producing small change, and counterfeit copper filled part of the gap.
+
+
+From 1787 the Parys Mine Company issued its own copper tokens, including the hooded-Druid penny. The tokens were a practical way to pay workers and to circulate the company's copper.
+",53.389,-4.348,10.0,wls:parys-mountain-393517,hist:organisation:parys-mine-company;hist:artefact:parys-druid-penny;hist:organisation:royal-mint,cite-harris-copper-king-1964;cite-conder-token-wikipedia
+hist:theme:conder-tokens,3,hist:artefact:parys-druid-penny,The Druid penny,"The Parys penny carries a hooded Druid's head within an oak wreath. The reverse has the company cypher and a promise to pay the bearer one penny; the edge names London, Liverpool or Anglesey.
+
+
+The first Parys tokens were struck in Birmingham. Sources differ on whether they came from the company's own mint or from Matthew Boulton's Soho Mint, which opened in 1788, so the graph records Birmingham rather than asserting one workshop.
+",53.389,-4.348,11.0,wls:parys-mountain-393517,hist:artefact:parys-druid-penny;hist:place:birmingham;hist:organisation:soho-mint,cite-harris-copper-king-1964;cite-conder-token-wikipedia
+hist:theme:conder-tokens,4,hist:event:conder-token-era,Conder tokens and the wider craze,"Other merchants, mines and towns followed Parys. By the mid-1790s millions of tokens in thousands of designs were in circulation, carrying advertisements, political jokes and commemorative designs.
+
+
+James Conder's 1798 catalogue gave the series its name. Boulton's 1797 regal copper coinage and the eventual suppression of private tokens ended the craze, but the Parys issue had shown how private copper could become everyday money.
+",53.389,-4.348,9.0,"",hist:person:james-conder;hist:person:matthew-boulton;hist:organisation:soho-mint;hist:organisation:royal-mint,cite-dykes-provincial-coinage-2004;cite-conder-token-wikipedia
+hist:theme:welsh-gold,0,hist:event:roman-dolaucothi,Roman gold at Dolaucothi,"Dolaucothi, in the Cothi valley, is the best-known Roman gold mining complex in Britain. The well-attested Roman phase is c. AD 75–150/200, with later reworking; the miners used water channels, tanks and hushing to expose and wash the ore.
+
+
+Mining continued intermittently long after Rome. The site closed in 1938 and the estate was given to the National Trust in 1941.
+",52.045,-3.95,12.0,wls:dolaucothi-74a4a6;wls:dolaucothi-ogofau-9a9461,hist:place:dolaucothi;hist:place:pumsaint;hist:organisation:national-trust,cite-burnham-burnham-dolaucothi-2004;cite-dolaucothi-national-trust;cite-dolaucothi-wikipedia
+hist:theme:welsh-gold,1,hist:place:clogau,Clogau St David's,"Clogau, at Bontddu in the Dolgellau Gold Belt, was first mined for lead in 1854 and turned to gold during the 1862 rush. It became one of the most productive Welsh gold mines, with large-scale work ending in 1911 and intermittent working until 1998.
+
+
+The gold occurs in quartz veins associated with the surrounding sedimentary and igneous rocks. The mine's name is attached to a commercial jewellery brand as well as to the historic workings.
+",52.76,-3.94,12.0,wls:clogau-0a01f8,hist:place:clogau;hist:place:dolgellau-gold-belt,cite-hall-gold-merioneth-1988;cite-welsh-gold-wikipedia;cite-clogau-wikipedia
+hist:theme:welsh-gold,2,hist:place:gwynfynydd,Gwynfynydd,"Gwynfynydd, near Ganllwyd, has a lode discovered in 1860 and worked from the 1880s. It produced more than 45,000 troy ounces of gold before mining ceased in 1998.
+
+
+A 1 kg Welsh gold ingot produced at Gwynfynydd in 1986 is a documented artefact of the late twentieth-century revival.
+",52.8,-3.9,12.0,wls:gwynfynydd-c42979;wls:gwynfynydd-east-2506fd,hist:place:gwynfynydd;hist:artefact:gwynfynydd-ingot,cite-hall-gold-merioneth-1988;cite-gwynfynydd-wikipedia
+hist:theme:welsh-gold,3,hist:place:dolgellau-gold-belt,The Dolgellau Gold Belt,"The Dolgellau Gold Belt is a north-east to south-west trending zone of mineralised veins in the Welsh Cambrian and Ordovician rocks. Clogau, Gwynfynydd and smaller mines worked quartz veins carrying gold with sulphides.
+
+
+The belt is a district-scale geological story, not a claim that every working in the area was a gold mine. The map's district and host-rock layers give the regional context.
+",52.75,-3.9,10.0,wls:clogau-0a01f8;wls:gwynfynydd-c42979,hist:place:dolgellau-gold-belt,cite-gcr-dolgellau;cite-visitwales-welsh-gold;cite-welsh-gold-wikipedia
+hist:theme:welsh-gold,4,hist:event:royal-welsh-gold,The royal ring,"Welsh gold has been used for royal wedding rings since 1923, when Lady Elizabeth Bowes-Lyon married the future George VI. The 1923 ring is associated with Clogau gold.
+
+
+Later royal rings and gifts drew on Welsh gold from more than one source, and the exact mine is not always published. The graph therefore records an association, not a per-ring supply chain.
+",52.76,-3.94,8.0,"",hist:event:royal-welsh-gold;hist:artefact:royal-welsh-ring;hist:place:clogau;hist:place:gwynfynydd,cite-hansard-1901-welsh-gold-royalties;cite-visitwales-welsh-gold;cite-welsh-gold-wikipedia
+hist:theme:rheidol-silver,0,hist:place:cwmystwyth,Cwmystwyth and the Ystwyth valley,"Cwmystwyth lies in the Ystwyth valley, not the Rheidol proper. Its main ores were galena and sphalerite; lead dominated until about 1884, after which zinc became more important.
+
+
+Recorded silver production was 33,509 ounces between 1848 and 1916, relatively low compared with mines north of the Rheidol. The valley's mining landscape includes hushing channels, adits and processing floors.
+",52.36,-3.78,12.0,wls:cwmystwyth-263cbe;wls:cwmystwyth-west-8041bd;wls:cwmystwyth-south-d4f8b2,hist:place:cwmystwyth,cite-nerc-cwmystwyth;cite-cwmystwyth-wikipedia
+hist:theme:rheidol-silver,1,hist:place:rheidol-valley,The Rheidol mines,"Mines on the south side of the Rheidol valley were consolidated as Rheidol United Mines in 1855, and working continued until 1933. Cwm Rheidol worked zinc from 1900 to 1912.
+
+
+The valley's mines are part of the Central Wales quartz–sulphide vein system. The graph links them to the district and host-rock model rather than presenting a single underground survey.
+",52.4,-3.9,11.0,wls:cwm-rheidol-b8f1eb;wls:caegynon-8f104e;wls:ystumtuen-898397;wls:bwlchgwyn-5b7239,hist:place:rheidol-valley;hist:organisation:rheidol-united-mines,cite-nerc-cwmystwyth;cite-walesher-rheidol
+hist:theme:rheidol-silver,2,hist:event:aberystwyth-mint,The Aberystwyth mint,"Charles I's indenture of 30 July 1637 licensed Thomas Bushell to coin Welsh silver at Aberystwyth Castle. The mint operated until 1642 and produced halfcrowns, shillings and smaller silver.
+
+
+Its privy mark was the open book, and its coins carry the Prince of Wales's plumes. The mint is a documented Aberystwyth institution; the sources consulted do not support an Edward I mint there.
+",52.413,-4.089,14.0,"",hist:event:aberystwyth-mint;hist:place:aberystwyth-castle;hist:person:charles-i,cite-morrieson-aberystwith-1913;cite-aberystwyth-castle-wikipedia
+hist:theme:rheidol-silver,3,hist:person:thomas-bushell,Bushell and the open book,"Thomas Bushell held rights to Welsh royal mines and argued that coining at the source was safer and cheaper than carrying silver to London. The Aberystwyth mint was the result.
+
+
+The open-book privy mark has been read as a statement of honest accounting as well as a personal emblem. The mint's silver came from Cardiganshire lead–silver mines generally.
+",52.413,-4.089,12.0,"",hist:person:thomas-bushell;hist:person:charles-i;hist:organisation:company-of-mines-royal,cite-boon-cardiganshire-1993;cite-morrieson-aberystwith-1913;cite-thomas-bushell-wikipedia
+hist:theme:rheidol-silver,4,hist:place:cardiganshire-orefield,Silver from Cardiganshire,"The mint's silver is documented as coming from Cardiganshire lead–silver mines generally. The graph does not claim that Cwmystwyth or any single mine supplied a particular coinage.
+
+
+Silver was a by-product of lead mining, and its importance varied from mine to mine. The district-scale story is more honest than a invented per-mine supply chain.
+",52.35,-3.85,9.0,wls:cwmystwyth-263cbe,hist:place:cardiganshire-orefield;hist:event:aberystwyth-mint,cite-boon-cardiganshire-1993;cite-nerc-cwmystwyth
+hist:theme:coal,0,hist:place:south-wales-coalfield,The South Wales Coalfield,"The South Wales Coalfield was worked intensively in the nineteenth and twentieth centuries. Steam coal from the eastern valleys and anthracite from the west supplied shipping, railways and industry.
+
+
+The open register records 531 sites with stated coal, but it is not a complete colliery register. The history graph adds documented collieries and district context, not a claim of total coverage.
+",51.7,-3.5,9.0,wls:tower-colliery-f19932;wls:onllwyn-colliery-2aa289,hist:place:south-wales-coalfield,cite-hbci-vol3-church-1986;cite-aberfan-wikipedia;cite-tower-wikipedia
+hist:theme:coal,1,hist:event:aberfan-disaster,Aberfan,"On 21 October 1966 a coal waste tip above Aberfan collapsed, killing 144 people including 116 children. The Tribunal of Inquiry blamed the National Coal Board.
+
+
+The disaster changed how coal waste and tip safety were regulated. GeoCymru does not publish coal-tip geometry or attributes; the official GOV.WALES viewer is the place to look.
+",51.688,-3.342,13.0,"",hist:event:aberfan-disaster;hist:place:aberfan;hist:organisation:national-coal-board,cite-aberfan-british-academy;cite-gov-wales-coal-tips;cite-aberfan-wikipedia
+hist:theme:coal,2,hist:event:senghenydd-disaster,Senghenydd and Gresford,"The 1913 explosion at Universal Colliery, Senghenydd, killed 439 people, the worst mining disaster in British history. The 1934 explosion at Gresford killed 266.
+
+
+These events are linked to the recorded collieries and to the labour-and-community thread, not attached to every coal site.
+",51.61,-3.27,10.0,wls:universal-colliery-senghenydd-ea0f8d;wls:gresford-colliery-4f13bf,hist:event:senghenydd-disaster;hist:event:gresford-disaster,cite-senghenydd-report-1914;cite-gresford-wikipedia;cite-senghenydd-wikipedia
+hist:theme:coal,3,hist:event:miners-strike-1984,The 1984–85 strike,"The 1984–85 miners' strike was a national NUM dispute over colliery closures. South Wales was a strong centre of support, and the dispute reshaped coalfield communities.
+
+
+The graph records the event and its organisations; it does not claim that every colliery participated in the same way.
+",51.7,-3.5,9.0,"",hist:event:miners-strike-1984;hist:organisation:num;hist:organisation:national-coal-board;hist:organisation:south-wales-miners-federation,cite-hansard-1985-coal-dispute;cite-num-wikipedia;cite-tower-wikipedia
+hist:theme:coal,4,hist:event:tower-buyout,Tower Colliery and the worker buyout,"Tower Colliery closed on 22 April 1994. A workforce buyout reopened it in January 1995, and it closed finally on 25 January 2008. The buyout chronology rests on contemporary news reports; no independent monograph was located.
+
+
+Tower was the last deep coal mine in Wales and a symbol of worker-owned industry. The deep mine is a separate site from the Tower opencast workings in the register.
+",51.72,-3.51,13.0,wls:tower-colliery-f19932,hist:event:tower-buyout;hist:organisation:tower-colliery-ltd;hist:organisation:num,cite-hbci-vol5-ashworth-1986;cite-tower-bbc;cite-tower-guardian;cite-tower-wikipedia
+hist:theme:slate,0,wls:penrhyn-quarry-63d24f,Penrhyn Quarry,"Penrhyn Quarry, near Bethesda, was one of the world's largest slate quarries. Its workings and waste tips dominate the landscape around the Ogwen valley.
+
+
+Slate was cut and dressed at the quarry and carried by narrow-gauge railway and sea to markets in Britain and overseas.
+",53.17,-4.06,12.0,wls:penrhyn-quarry-63d24f,hist:place:penrhyn,cite-unesco-slate;cite-penrhyn-wikipedia
+hist:theme:slate,1,wls:dinorwic-quarry-9d3b31,Dinorwic Quarry,"Dinorwic Quarry, near Llanberis, was another giant of the slate industry. Its terraces, inclines and workshops are part of the UNESCO Slate Landscape.
+
+
+The quarry's narrow-gauge railway and the neighbouring Dinorwic quarries employed generations of local families.
+",53.12,-4.12,12.0,wls:dinorwic-quarry-9d3b31,hist:place:dinorwic,cite-unesco-slate;cite-dinorwic-wikipedia
+hist:theme:slate,2,hist:place:blaenau-ffestiniog,Blaenau Ffestiniog and Llechwedd,"Blaenau Ffestiniog was a slate town built around quarrying and the Ffestiniog Railway. Llechwedd Quarry is now a visitor attraction.
+
+
+The town's landscape of slate tips, inclines and terraced housing is part of the UNESCO Slate Landscape of Northwest Wales.
+",52.995,-3.935,12.0,wls:llechwedd-quarry-549f50;wls:llechwedd-slate-caverns-700353,hist:place:blaenau-ffestiniog;hist:place:ffestiniog-railway,cite-unesco-slate;cite-ffestiniog-railway-wikipedia
+hist:theme:slate,3,hist:event:penrhyn-lockout,The Penrhyn lockout,"The 1900–03 lockout at Penrhyn was one of the longest disputes in Welsh industrial history. Lord Penrhyn's refusal to recognise the quarrymen's union shaped the politics of the slate belt.
+
+
+The dispute is a quarrymen's story, not an underground metal-mining one. The graph keeps the quarry site type and avoids the metal-mine depth model.
+",53.17,-4.06,12.0,wls:penrhyn-quarry-63d24f,hist:event:penrhyn-lockout;hist:person:lord-penrhyn,cite-jones-quarrymen-1981;cite-penrhyn-wikipedia
+hist:theme:slate,4,hist:event:unesco-slate-2021,The UNESCO Slate Landscape,"In 2021 the Slate Landscape of Northwest Wales was inscribed as a UNESCO World Heritage Site. The designation recognises the quarries, transport systems and communities that made the region a global slate producer.
+
+
+The inscription is a heritage story, not a claim that slate working continues at every quarry. Some sites are museums and some are still active in other uses.
+",53.1,-4.0,9.0,wls:penrhyn-quarry-63d24f;wls:dinorwic-quarry-9d3b31;wls:llechwedd-quarry-549f50,hist:event:unesco-slate-2021;hist:place:penrhyn;hist:place:dinorwic;hist:place:blaenau-ffestiniog,cite-unesco-slate
+hist:theme:iron-and-steel,0,hist:place:merthyr-tydfil,Merthyr Tydfil,"Cyfarthfa, Dowlais and Penydarren made Merthyr Tydfil one of the great iron towns of the early nineteenth century. The works drew on local ironstone, limestone and coal.
+
+
+The ironworks are processing sites, not mines. The graph models them as places and links them to ore and coal sites only where the documentary record supports it.
+",51.749,-3.381,12.0,wls:dowlais-top-mine-955e0f,hist:place:merthyr-tydfil;hist:place:cyfarthfa-ironworks;hist:place:dowlais-ironworks;hist:place:penydarren-ironworks,cite-cadw-merthyr-uuc-2015;cite-cyfarthfa-wikipedia;cite-dowlais-wikipedia
+hist:theme:iron-and-steel,1,hist:place:blaenavon,Blaenavon,"Blaenavon's ironworks, coal mines and railway landscape are part of the Blaenavon Industrial Landscape World Heritage Site. Big Pit is now the national coal museum.
+
+
+The town shows how iron, coal and transport were interlocked in a single industrial district.
+",51.773,-3.085,13.0,wls:coal-and-iron-ore-workings-west-of-abergavenny-r-9414e9;wls:big-pit-coal-mine-4cc13b,hist:place:blaenavon;hist:place:blaenavon-ironworks,cite-blaenavon-unesco;cite-big-pit-wikipedia
+hist:theme:iron-and-steel,2,hist:person:richard-trevithick,Trevithick and the 1804 locomotive,"Richard Trevithick's 1804 locomotive ran on the Penydarren Tramroad at Merthyr Tydfil. It was an early demonstration that steam could move heavy loads on rails.
+
+
+The locomotive is modelled as an artefact linked to Trevithick, the Penydarren Ironworks and the tramroad.
+",51.75,-3.38,13.0,"",hist:person:richard-trevithick;hist:artefact:penydarren-locomotive;hist:place:penydarren-ironworks;hist:place:penydarren-tramroad,cite-burton-trevithick-2000;cite-trevithick-wikipedia
+hist:theme:iron-and-steel,3,hist:place:llanharry,Llanharry iron ore,"Llanharry was an iron-ore mining area in the Vale of Glamorgan, worked in the nineteenth and twentieth centuries.
+
+
+The ore site is a mine; the ironworks that used it were elsewhere. The graph keeps that distinction.
+",51.52,-3.45,12.0,wls:llanharry-fefedf,hist:place:llanharry,cite-source-metal-mines;cite-geocymru-districts
+hist:theme:iron-and-steel,4,hist:event:merthyr-rising,The Merthyr Rising,"In 1831 ironworkers and miners in Merthyr Tydfil rose against wage cuts and debt. The rising was a landmark of Welsh industrial protest.
+
+
+The event is linked to Merthyr and its ironworks, not to every mine in the coalfield.
+",51.749,-3.381,12.0,"",hist:event:merthyr-rising;hist:place:merthyr-tydfil;hist:place:cyfarthfa-ironworks,cite-williams-merthyr-rising-1978;cite-merthyr-rising-wikipedia
+hist:theme:great-orme,0,hist:event:great-orme-bronze-age,The Bronze Age mine,"Great Orme's copper workings are the largest known Bronze Age copper mine. The strongest production evidence is around 1600–1400 BC; the earlier dating is less secure.
+
+
+The mine is prehistoric, not Roman. Its copper reached communities across Britain and Europe.
+",53.336,-3.854,13.0,wls:great-orme-copper-mines-6912e8;wls:adits-great-orme-be57a0,hist:event:great-orme-bronze-age;hist:place:great-orme,cite-great-orme-antiquity;cite-great-orme-bbc
+hist:theme:great-orme,1,hist:place:great-orme,The Great Orme,"The Great Orme is a limestone headland near Llandudno. Its copper minerals occur in dolomite-hosted veins and cavities.
+
+
+The headland also has nineteenth-century workings and a visitor mine; the prehistoric story is distinct from those later operations.
+",53.336,-3.854,12.0,wls:great-orme-copper-mines-6912e8,hist:place:great-orme,cite-coflein-great-orme-33779;cite-great-orme-bbc
+hist:theme:great-orme,2,hist:event:copa-hill-bronze-age,Copa Hill,"Copa Hill at Cwmystwyth has evidence of Bronze Age copper working, with only minor and possibly incidental lead. The dates and scale are debated, so the graph presents it as prehistoric activity with uncertainty.
+
+
+Copa Hill links the deep-time story to the Central Wales orefield and the later lead–zinc mines.
+",52.36,-3.78,12.0,wls:copa-hill-1e74c3,hist:event:copa-hill-bronze-age;hist:place:cwmystwyth,cite-copa-hill
+hist:theme:great-orme,3,hist:event:great-orme-bronze-age,Copper and trade,"Great Orme copper was traded widely in the Bronze Age. Its output connected north Wales to networks that moved metal, ideas and people across Europe.
+
+
+The graph records the trade as an association of the mining event with copper, not as a reconstructed shipment list.
+",53.336,-3.854,8.0,"",hist:event:great-orme-bronze-age;hist:place:great-orme,cite-great-orme-antiquity;cite-great-orme-bbc
+hist:theme:halkyn-minera,0,hist:place:halkyn-mountain,Halkyn Mountain,"Halkyn Mountain is a lead–zinc district in Flintshire with extensive underground workings and surface remains. Lead was the main product; zinc became increasingly important.
+
+
+Silver was a by-product, not the defining product of every mine. The graph does not label all 400 district sites as silver mines.
+",53.23,-3.19,11.0,wls:milwr-074465;wls:bagillt-milwr-level-4cae2d,hist:place:halkyn-mountain,cite-coflein-halkyn-33941;cite-halkyn-wikipedia
+hist:theme:halkyn-minera,1,hist:place:minera,Minera Lead Mines,"Minera, near Wrexham, has some of the best-preserved lead-mine remains in the district. The Minera Lead Mines are now a country park and heritage site.
+
+
+The mines worked lead and zinc veins; the site is a processing and mining landscape, not a single shaft.
+",53.05,-3.08,12.0,wls:minera-lead-mines-ee4472;wls:minera-central-3a4958,hist:place:minera,cite-coflein-minera-33932;cite-minera-wikipedia
+hist:theme:halkyn-minera,2,wls:milwr-074465,The Milwr drainage system,"The Milwr drainage system served the Halkyn mines, carrying water from the orefield to the Dee estuary. It is one of the district's defining engineering features.
+
+
+Mine drainage is both a historical infrastructure story and a modern water-quality issue.
+",53.23,-3.19,12.0,wls:milwr-074465;wls:bagillt-milwr-level-4cae2d,hist:place:halkyn-mountain,cite-smith-north-wales-lead-zinc-1921;cite-halkyn-wikipedia
+hist:theme:halkyn-minera,3,hist:place:halkyn-mountain,"Lead, zinc and silver","Halkyn–Minera is a Mississippi Valley-type lead–zinc district. The ores occur in Carboniferous limestone, and the district's mines ranged from small workings to large integrated operations.
+
+
+The graph links the theme to the district and its mineral system, not to a site-scale geological survey.
+",53.15,-3.15,9.0,"",hist:place:halkyn-mountain;hist:place:minera,cite-gcr-halkyn;cite-halkyn-wikipedia;cite-minera-wikipedia
+hist:theme:swansea-smelting,0,hist:event:swansea-copperopolis,Copperopolis,"By the end of the eighteenth century the lower Swansea Valley was the world centre of copper smelting. In the nineteenth century it held a dominant share of the world's copper smelting.
+
+
+Swansea's advantage was fuel, water transport and ore-blending skill. The industry gave the town the name Copperopolis.
+",51.64,-3.93,13.0,"",hist:event:swansea-copperopolis;hist:place:lower-swansea-valley,cite-evans-miskell-swansea-copper-2020;cite-cadw-hafod;cite-swansea-copperopolis
+hist:theme:swansea-smelting,1,hist:place:hafod-copperworks,Hafod Copperworks,"Vivian & Sons established Hafod Copperworks in 1808–09. By the mid-nineteenth century it was among the largest copperworks in the world.
+
+
+The works had ore yards, smelting halls and rolling mills, and was linked to the Swansea Canal and the river.
+",51.64,-3.93,14.0,"",hist:place:hafod-copperworks;hist:organisation:vivian-and-sons;hist:person:john-vivian,cite-cadw-hafod
+hist:theme:swansea-smelting,2,hist:place:morfa-copperworks,Morfa Copperworks,"Morfa began as a rolling mill in 1828 and added smelting in the 1830s. Williams, Foster & Co. ran it for much of the nineteenth century.
+
+
+Hafod and Morfa amalgamated in 1924 and closed in 1980, ending Swansea's copper smelting era.
+",51.64,-3.93,14.0,"",hist:place:morfa-copperworks;hist:organisation:williams-foster;hist:event:hafod-morfa-closure,cite-cadw-hafod
+hist:theme:swansea-smelting,3,hist:place:lower-swansea-valley,Ore from across the world,"Swansea smelted ore from Cornwall, Anglesey, North America, Cuba, Australia and South America. Coal came from inland Welsh collieries.
+
+
+The graph does not claim that a single Welsh mine supplied Swansea. Supply links are recorded only where a source documents them.
+",51.64,-3.93,8.0,"",hist:place:lower-swansea-valley;hist:place:south-wales-coalfield,cite-cadw-hafod;cite-swansea-copperopolis
+hist:theme:swansea-smelting,4,hist:place:hafod-copperworks,Pollution and regeneration,"Copper smelting produced sulphur fumes, slag and contaminated land. Sulphuric acid recovery reduced some pollution, and the Hafod-Morfa site is now the focus of heritage-led regeneration.
+
+
+The environmental story connects the historic works to modern remediation and to the wider mine-water legacy of Welsh mining.
+",51.64,-3.93,13.0,"",hist:place:hafod-copperworks;hist:event:hafod-morfa-closure,cite-cadw-hafod;cite-swansea-copperopolis
+hist:theme:stone-and-industrial-minerals,0,district:south_wales_limestone,South Wales limestone,"South Wales limestone quarries supplied lime for agriculture, building and industry. Lime kilns and cement works turned the stone into a range of products.
+
+
+The register records many quarry and working sites; the history graph adds representative documented quarries, not a claim that every quarry is historic.
+",51.62,-3.6,10.0,"","",cite-source-minescan;cite-geocymru-districts
+hist:theme:stone-and-industrial-minerals,1,district:south_wales_limestone,Lime and building stone,"Limestone was burned in lime kilns and used in mortar, agriculture and construction. Sandstone and other building stones were quarried across Wales.
+
+
+The history of stone quarrying is closely tied to transport: tramroads, canals and railways moved heavy stone to market.
+",51.62,-3.6,9.0,"","",cite-source-minescan;cite-geocymru-districts
+hist:theme:stone-and-industrial-minerals,2,hist:place:benallt,Manganese at Benallt,"Manganese was worked at Benallt on the Llŷn peninsula and at other small Welsh mines. It was used in steelmaking and other industrial processes.
+
+
+The scale was modest compared with coal or slate, but the workings are part of the wider industrial mineral story.
+",52.82,-4.55,12.0,wls:benallt-b55c40,hist:place:benallt,cite-source-metal-mines;cite-geocymru-districts
+hist:theme:stone-and-industrial-minerals,3,hist:place:dylife,Barytes at Dylife,"Dylife was a lead mining area in mid Wales, and barytes was worked there and elsewhere as an industrial mineral.
+
+
+Barytes is used in drilling muds, paints and other products. The graph records it as a separate mineral story, not as lead.
+",52.53,-3.68,12.0,wls:dylife-adf203,hist:place:dylife,cite-source-metal-mines;cite-geocymru-districts
+hist:theme:roman-mining,0,hist:event:roman-dolaucothi,Dolaucothi,"Roman mining at Dolaucothi is associated with the period c. AD 75–150/200, with later reworking. The site is the best-known Roman gold mining complex in Britain.
+
+
+The mines were worked again in later centuries and finally closed in 1938. The National Trust took on the estate in 1941.
+",52.045,-3.95,12.0,wls:dolaucothi-74a4a6;wls:dolaucothi-ogofau-9a9461,hist:event:roman-dolaucothi;hist:place:dolaucothi,cite-burnham-burnham-dolaucothi-2004;cite-dolaucothi-national-trust;cite-dolaucothi-wikipedia
+hist:theme:roman-mining,1,hist:place:dolaucothi,Water power and hushing,"Roman miners used aqueducts, water tanks and hushing to break and wash the ore. The surviving earthworks are part of the site's archaeological importance.
+
+
+The technology is a reminder that mining is a water story as well as a rock story.
+",52.045,-3.95,13.0,wls:dolaucothi-74a4a6,hist:place:dolaucothi,cite-burnham-burnham-dolaucothi-2004;cite-dolaucothi-wikipedia
+hist:theme:roman-mining,2,hist:place:pumsaint,Pumsaint and Luentinum,"The village of Pumsaint lies beside the gold mines. The Roman fort there is traditionally identified with Luentinum and was part of the military and administrative presence in the area.
+
+
+The fort and mines together show how a remote mineral resource was integrated into the Roman province.
+",52.045,-3.95,12.0,"",hist:place:pumsaint;hist:place:dolaucothi,cite-coflein-pumsaint-complex;cite-dolaucothi-wikipedia
+hist:theme:roman-mining,3,hist:event:roman-dolaucothi,Roman legacy,"Dolaucothi is not the only Roman mine in Britain, but it is the best-known gold mining complex. Its scale and water engineering make it a key site for understanding Roman mineral exploitation.
+
+
+The graph presents Roman mining as a distinct period story, not as the origin of every later Welsh mine.
+",52.045,-3.95,9.0,wls:dolaucothi-74a4a6,hist:event:roman-dolaucothi;hist:place:dolaucothi,cite-burnham-burnham-dolaucothi-2004;cite-dolaucothi-national-trust;cite-dolaucothi-wikipedia
+hist:theme:mines-royal,0,hist:event:mines-royal-grant,Elizabethan Mines Royal,"Elizabeth I's government asserted crown rights over mines carrying gold and silver. The Company of Mines Royal, incorporated in 1568, was one instrument of that policy.
+
+
+The legal principle was broad: if a mine contained even a trace of gold or silver, the crown could claim it.
+",52.4,-3.7,8.0,"",hist:event:mines-royal-grant;hist:person:elizabeth-i;hist:organisation:company-of-mines-royal,cite-donald-elizabethan-copper-1955;cite-mines-royal-graces;cite-mines-royal-national-trust
+hist:theme:mines-royal,1,hist:place:wales,Mineral rights in Wales,"Welsh lead–silver mines were drawn into the crown's mineral jurisdiction. The Company of Mines Royal and its successors attempted to control or license workings.
+
+
+The history is legal and institutional as much as technological: who owned the ore, and who could coin the silver?
+",52.3,-3.7,7.0,"",hist:place:wales;hist:organisation:company-of-mines-royal,cite-lewis-lead-mining-1967;cite-mines-royal-graces;cite-mines-royal-national-trust
+hist:theme:mines-royal,2,hist:person:thomas-bushell,Bushell and the Aberystwyth mint,"Thomas Bushell held rights to Welsh royal mines under Charles I. He argued that coining at the source was safer than transporting silver to London.
+
+
+The result was the Aberystwyth Castle mint of 1637–42. Its open-book privy mark and silver coins are the material trace of the policy.
+",52.413,-4.089,13.0,"",hist:person:thomas-bushell;hist:person:charles-i;hist:event:aberystwyth-mint,cite-morrieson-aberystwith-1913;cite-thomas-bushell-wikipedia
+hist:theme:mines-royal,3,hist:artefact:aberystwyth-shilling,The open-book shilling,"Aberystwyth silver carries the Prince of Wales's plumes and, on most denominations, the open-book privy mark. The mark has been read as a statement of honest accounting.
+
+
+The mint's silver came from Cardiganshire lead–silver mines generally; the graph does not invent a per-mine supply chain.
+",52.413,-4.089,13.0,"",hist:artefact:aberystwyth-shilling;hist:event:aberystwyth-mint;hist:place:cardiganshire-orefield,cite-boon-cardiganshire-1993;cite-morrieson-aberystwith-1913
+hist:theme:labour-and-community,0,hist:event:merthyr-rising,Merthyr Rising,"In 1831 ironworkers and miners in Merthyr Tydfil protested against wage cuts and debt. The rising was a landmark of Welsh industrial protest.
+
+
+It is linked to Merthyr and its ironworks, not to every mine in the coalfield.
+",51.749,-3.381,12.0,"",hist:event:merthyr-rising;hist:place:merthyr-tydfil,cite-williams-merthyr-rising-1978;cite-merthyr-rising-wikipedia
+hist:theme:labour-and-community,1,hist:event:newport-rising,Newport Rising,"In 1839 Chartists marched on Newport in support of democratic reform. The rising was part of the political mobilisation of industrial workers in South Wales.
+
+
+The event belongs to the wider labour story, not to a single colliery.
+",51.588,-2.997,12.0,"",hist:event:newport-rising;hist:place:newport,cite-jones-last-rising-1985;cite-newport-rising-wikipedia
+hist:theme:labour-and-community,2,hist:event:senghenydd-disaster,Senghenydd and Gresford,"The 1913 Senghenydd explosion killed 439 people; the 1934 Gresford explosion killed 266. Both are central to the history of mining safety and community loss.
+
+
+The graph links the events to the recorded collieries and to this thread, not to every coal site.
+",51.61,-3.27,10.0,wls:universal-colliery-senghenydd-ea0f8d;wls:gresford-colliery-4f13bf,hist:event:senghenydd-disaster;hist:event:gresford-disaster,cite-senghenydd-report-1914;cite-gresford-wikipedia;cite-senghenydd-wikipedia
+hist:theme:labour-and-community,3,hist:event:miners-strike-1984,The 1984–85 strike,"The 1984–85 miners' strike was a national NUM dispute over colliery closures. South Wales was a strong centre of support.
+
+
+The strike is part of the longer story of nationalisation, mechanisation and closure that reshaped coalfield communities.
+",51.7,-3.5,9.0,"",hist:event:miners-strike-1984;hist:organisation:num;hist:organisation:south-wales-miners-federation,cite-hansard-1985-coal-dispute;cite-num-wikipedia
+hist:theme:labour-and-community,4,hist:place:south-wales-coalfield,Communities and language,"Mining communities built chapels, cooperative stores, libraries and institutes. Welsh-language culture and migration shaped the coalfield and the slate towns in different ways.
+
+
+Women and children were part of the mining economy and community, though their work is less often recorded in mine registers.
+",51.7,-3.5,8.0,"",hist:place:south-wales-coalfield;hist:organisation:south-wales-miners-federation,cite-gilbert-class-community-1992;cite-num-wikipedia;cite-aberfan-wikipedia
+hist:theme:transport-and-ports,0,hist:place:penydarren-tramroad,The Penydarren Tramroad,"The Penydarren Tramroad carried iron and coal at Merthyr Tydfil. In 1804 Trevithick's locomotive ran on it, an early demonstration of steam haulage.
+
+
+Tramroads were the transport layer of the early iron and coal industries.
+",51.75,-3.38,13.0,"",hist:place:penydarren-tramroad;hist:artefact:penydarren-locomotive;hist:person:richard-trevithick,cite-coflein-merthyr-tramroad;cite-trevithick-wikipedia
+hist:theme:transport-and-ports,1,hist:place:swansea-canal,The Swansea Canal,"The Swansea Canal opened in the 1790s to carry coal and copper in the lower Swansea Valley. It linked inland works to the river and docks.
+
+
+Canals and tramroads were essential before the railway age.
+",51.66,-3.9,12.0,"",hist:place:swansea-canal;hist:place:lower-swansea-valley,cite-cadw-hafod;cite-swansea-canal-wikipedia
+hist:theme:transport-and-ports,2,hist:place:ffestiniog-railway,The Ffestiniog Railway,"The Ffestiniog Railway opened in 1836 to carry slate from Blaenau Ffestiniog to Porthmadog. It became one of the most influential narrow-gauge railways.
+
+
+Slate, like coal, depended on transport to reach global markets.
+",52.98,-3.94,11.0,"",hist:place:ffestiniog-railway;hist:place:blaenau-ffestiniog,cite-boyd-festiniog-1975;cite-ffestiniog-railway-wikipedia
+hist:theme:transport-and-ports,3,hist:place:cardiff-docks,"Cardiff, Barry and the coal ports","The Taff Vale Railway and Cardiff Docks made Cardiff a global coal port. Barry Docks opened in 1889 to handle the expanding export trade.
+
+
+Port capacity and railway access shaped the fortunes of individual collieries and valleys.
+",51.45,-3.16,11.0,"",hist:place:cardiff-docks;hist:place:barry-docks;hist:place:taff-vale-railway;hist:place:south-wales-coalfield,cite-chappell-port-cardiff-1939;cite-barry-docks-wikipedia;cite-cardiff-docks-wikipedia;cite-taff-vale-wikipedia
+hist:theme:environment-and-legacy,0,wls:big-pit-coal-mine-4cc13b,Big Pit,"Big Pit at Blaenavon is now the National Coal Museum. Visitors go underground with former miners, and the surface buildings interpret the coalfield's working life.
+
+
+The museum is part of the Blaenavon Industrial Landscape World Heritage Site.
+",51.773,-3.085,14.0,wls:big-pit-coal-mine-4cc13b,hist:organisation:amgueddfa-cymru;hist:place:blaenavon,cite-blaenavon-unesco;cite-big-pit-wikipedia
+hist:theme:environment-and-legacy,1,hist:place:dolaucothi,Dolaucothi,"The National Trust interprets Dolaucothi's Roman and later gold mining. The estate combines archaeological remains, a mine yard and a visitor experience.
+
+
+The site is a reminder that mining heritage can be a public resource as well as a landscape of waste.
+",52.045,-3.95,13.0,"",hist:place:dolaucothi;hist:organisation:national-trust,cite-gcr-dolaucothi;cite-dolaucothi-national-trust
+hist:theme:environment-and-legacy,2,hist:event:unesco-slate-2021,Slate heritage,"The UNESCO Slate Landscape recognises quarries, railways, ports and communities as a single historic landscape. Llechwedd and other sites now combine heritage with tourism.
+
+
+Heritage designation does not mean the industry is frozen in time; the landscape continues to change.
+",52.99,-3.94,10.0,wls:llechwedd-quarry-549f50;wls:penrhyn-quarry-63d24f,hist:event:unesco-slate-2021;hist:place:blaenau-ffestiniog,cite-unesco-slate
+hist:theme:environment-and-legacy,3,hist:place:south-wales-coalfield,Mine water and coal tips,"Abandoned mines can discharge iron-rich water and leave unstable spoil. Coal-tip safety became a national issue after Aberfan and again after recent tip movements.
+
+
+GeoCymru does not publish coal-tip geometry or attributes. The official GOV.WALES viewer is the authoritative public source.
+",51.7,-3.5,8.0,"",hist:place:south-wales-coalfield;hist:event:aberfan-disaster,cite-law-commission-coal-tips-2022;cite-gov-wales-coal-tips;cite-aberfan-wikipedia
+hist:theme:environment-and-legacy,4,hist:place:lower-swansea-valley,Mine water heat,"Former mines are being investigated for mine-water heat. The transition story is still being written.
+
+
+The graph records this as contemporary context, not as production or reserves. Earlier hopes of critical-mineral recovery are not treated here as a proven resource.
+",51.64,-3.93,10.0,"",hist:place:lower-swansea-valley,cite-cadw-hafod;cite-gov-wales-coal-tips
+hist:theme:science-and-survey,0,hist:event:geological-survey-founding,The Geological Survey,"The Geological Survey was founded in 1835. Its mapping of Wales created the foundation for modern BGS data. The Cambrian and Silurian systems were established by Adam Sedgwick and Roderick Murchison through Welsh and Welsh-border fieldwork, not by the Survey alone.
+
+
+The 1:625k geology used by GeoCymru is a regional overview, not a site-scale survey.
+",52.4,-3.7,7.0,"",hist:event:geological-survey-founding;hist:organisation:british-geological-survey,cite-wilson-down-to-earth-1985;cite-secord-cambrian-silurian-1986;cite-source-bgs625k;cite-bgs-history
+hist:theme:science-and-survey,1,hist:person:henry-de-la-beche,"De la Beche, Sedgwick and Murchison","Henry De la Beche, Adam Sedgwick and Roderick Murchison shaped the geological classification of Wales. Their work connected fossils, strata and mineral wealth.
+
+
+The history graph links these figures to the survey tradition, not to individual mine claims.
+",52.4,-3.7,7.0,"",hist:person:henry-de-la-beche;hist:person:adam-sedgwick;hist:person:roderick-murchison,cite-secord-cambrian-silurian-1986;cite-bgs-history
+hist:theme:science-and-survey,2,hist:organisation:rcahmw,Heritage records,"RCAHMW and Coflein record mines, quarries, adits, shafts and processing sites. These records are the backbone of the map's heritage layer.
+
+
+A feature that is not recorded is ""not recorded"", not necessarily absent.
+",52.4,-3.7,7.0,"",hist:organisation:rcahmw,cite-source-nmrw
+hist:theme:science-and-survey,3,hist:organisation:british-geological-survey,LiDAR and the modern map,"The Welsh 1 m LiDAR DTM lets GeoCymru measure elevation, slope, relief and landform at every site. It is a modern survey layer, not a historical source.
+
+
+The combination of historical records, geology and terrain is what makes the map useful for inference.
+",52.4,-3.7,7.0,"",hist:organisation:british-geological-survey,cite-source-bgs625k;cite-welsh-lidar
+hist:theme:precious-metals-and-the-crown,0,hist:event:case-of-mines,Royal mines,"In 1568 the Case of Mines held that mines of gold and silver belonged to the Crown by prerogative, even where they lay in a subject's land. The decision shaped how precious-metal discoveries were treated for centuries.
+
+
+The 1688 Act provided that no copper, tin, iron or lead mine should be treated as a royal mine merely because gold or silver might be extracted. The 1693 Act clarified the settlement and preserved the Crown's gold and silver rights and a pre-emption regime.
+
+
+The common shorthand that a mine becomes Crown property above a value or percentage threshold is not the statutory rule. The cited position is more nuanced: base-metal mines were protected, true gold mines could still be royal, and the Crown Estate now administers Mines Royal.
+",52.6,-3.8,7.0,"",hist:event:case-of-mines;hist:event:royal-mines-act-1688;hist:event:royal-mines-act-1693;hist:organisation:crown-estate,cite-case-of-mines-1568;cite-royal-mines-act-1688;cite-royal-mines-act-1693;cite-crown-estate-mines-royal
+hist:theme:precious-metals-and-the-crown,1,hist:event:aberystwyth-mint,Silver for the king's mint,"Charles I licensed Thomas Bushell in 1637 to coin Welsh silver at Aberystwyth Castle. The mint used the open-book privy mark and coined halfcrowns, shillings and smaller silver until 1642.
+
+
+The surviving account records 4,052 lb of silver delivered to the moneyers between January 1638 and September 1642, producing £13,069 at 64s. 6d. per pound. The pound unit is not stated as troy in the summary, so the modern ounce conversion is a range.
+
+
+The silver is documented as Cardiganshire lead-silver production generally. Do not attach the mint to one mine without a direct supply record.
+",52.415,-4.08,12.0,"",hist:event:aberystwyth-mint;hist:person:thomas-bushell;hist:person:charles-i;hist:place:aberystwyth-castle;hist:place:cardiganshire-orefield,cite-boon-cardiganshire-1993;cite-morrieson-aberystwith-1913;cite-aberystwyth-castle-wikipedia
+hist:theme:precious-metals-and-the-crown,2,hist:event:conder-token-era,"Copper, coin and the Conder revolution","Parys Mountain's copper made the Parys Mine Company a monetary as well as a mining power. From 1787 it issued private copper tokens, including the Druid penny, to pay workers amid a national shortage of small coin.
+
+
+The tokens are named after James Conder, whose 1798 catalogue described the series. Boulton's Soho Mint struck large numbers of tokens and the 1797 regal copper coinage; the later Birmingham Mint of Ralph Heaton & Sons is a distinct organisation, founded in 1850.
+
+
+The token era ended with the 1817 Act. It is a copper and monetary story, not a silver one, but it explains why Welsh copper and Welsh precious-metal history are entangled.
+",53.386,-4.347,12.0,wls:parys-mountain-393517,hist:organisation:parys-mine-company;hist:person:thomas-williams-llanidan;hist:person:james-conder;hist:organisation:soho-mint;hist:organisation:birmingham-mint;hist:artefact:parys-druid-penny,cite-tokens-act-1817;cite-harris-copper-king-1964;cite-conder-token-wikipedia;cite-graces-birmingham-mint
+hist:theme:precious-metals-and-the-crown,3,hist:event:ag-v-morgan,What the record lost,"In 1891 the Crown answered that 447 leases and licences for gold and silver in Wales had been granted since 1885, but royalties were paid on only five, totalling £1,578. The Crown had not found it expedient to insist on pre-emption, so it could not state the exact royalty.
+
+
+The Mineral Statistics admitted that silver returns were not exact and did not record silver at 3 oz per ton of ore or less. The BGS record for Central Wales warns that recorded mine outputs may not be the true total.
+
+
+The model treats this as structural under-recording, not deliberate concealment. Small mines and sparse clusters lower the reporting-probability prior; recorded output is a floor, not a total.
+",52.836,-3.878,11.0,wls:gwynfynydd-c42979;wls:cwmystwyth-263cbe,hist:event:ag-v-morgan;hist:place:gwynfynydd;hist:organisation:crown-estate,cite-hansard-1891-gold-silver-wales;cite-hansard-1901-welsh-gold-royalties;cite-ridgway-silver-1983;cite-bgs-or1014;cite-burt-mineral-statistics-1983
+hist:theme:precious-metals-and-the-crown,4,hist:place:dolgellau-gold-belt,Reading the ground today,"The prospectivity layer groups the Welsh occurrences into deposit provinces: orogenic gold in the Dolgellau belt, stratabound gold at Dolaucothi, polymetallic silver veins in Central Wales, MVT silver at Halkyn–Minera, VMS copper-silver at Parys and porphyry-epithermal gold at Coed y Brenin.
+
+
+Surface indicators include mapped faults, mafic and felsic igneous units, recorded workings and geosites. Quartz veins are not mapped at 1:625k; they are recorded where documented, not inferred everywhere.
+
+
+The fairways and per-mine estimates are screening outputs with uncertainty intervals. They are not reserves, resources, grades or investment advice.
+",52.7,-3.9,8.0,wls:clogau-0a01f8;wls:dolaucothi-74a4a6;wls:cwmystwyth-263cbe;wls:parys-mountain-393517,hist:place:dolgellau-gold-belt;hist:place:dolaucothi;hist:place:rheidol-valley,cite-bgs-or1014;cite-gcr-dolaucothi;cite-gcr-dolgellau;cite-gcr-halkyn;cite-gcr-parys
+hist:theme:precious-metals-and-the-crown,5,hist:organisation:crown-estate,Who owns the gold now?,"The Crown Estate owns the Mines Royal in England, Wales and Northern Ireland. Its 2018/19 Wales report records two Mines Royal leases and three option agreements. A lease is separate from land access, planning permission and environmental permits.
+
+
+Mineral planning is local; Natural Resources Wales regulates environmental permits; the Crown Estate grants Mines Royal options and leases. The Crown Estate is not devolved, and devolution is a live political campaign. Re-check the current status before relying on it.
+
+
+This is historical and political context, not legal advice.
+",52.4,-3.6,7.0,"",hist:organisation:crown-estate;hist:event:royal-mines-act-1688;hist:organisation:birmingham-mint,cite-hansard-1891-gold-silver-wales;cite-crown-estate-wales-2019;cite-crown-estate-mines-royal;cite-bbc-crown-estate-devolution
+hist:theme:neolithic-wales,0,hist:place:graig-lwyd,Graig Lwyd,"Graig Lwyd, above Penmaenmawr, is one of the largest Neolithic stone axe factories known in Wales. Outcrops and scree of a hard igneous rock were worked into roughouts, which were then ground and polished elsewhere.
+
+
+The products travelled well beyond the quarry. Coflein records axes of Graig Lwyd rock reaching the Midlands, Yorkshire and the Peak District, which makes the site a rare fixed point in a prehistoric exchange network.
+",53.232,-3.92,13.0,"",hist:place:graig-lwyd,cite-lynch-prehistoric-wales-2000;cite-coflein-graig-lwyd-407068
+hist:theme:neolithic-wales,1,hist:place:mynydd-rhiw,Mynydd Rhiw,"Mynydd Rhiw, on the Llŷn peninsula, preserves a different kind of quarry landscape. Shallow pits on the ridge were cut to reach hard volcanic and finer-grained rock suitable for stone tools.
+
+
+Excavation in the late 1950s showed that the hollows were quarry pits rather than roundhouses. Radiocarbon dates place the working in the fourth millennium BC, and the axes seem to have circulated mainly within the local area.
+",52.833,-4.63,13.0,"",hist:place:mynydd-rhiw,cite-lynch-prehistoric-wales-2000;cite-coflein-mynydd-rhiw-302263
+hist:theme:neolithic-wales,2,hist:place:bryn-celli-ddu,Bryn Celli Ddu,"Bryn Celli Ddu is a late Neolithic passage grave on Anglesey. A kerbed mound encloses a stone passage and a central chamber, with a carved stone and a standing pillar inside.
+
+
+The tomb is aligned so that the midsummer sunrise reaches into the passage. It shows that Neolithic communities in Wales were shaping large stones for ceremonial architecture, not only for tools.
+",53.207,-4.236,13.0,"",hist:place:bryn-celli-ddu,cite-lynch-prehistoric-wales-2000;cite-coflein-bryn-celli-ddu-93827
+hist:theme:iron-age-wales,0,hist:place:tre-r-ceiri,Tre'r Ceiri,"Tre'r Ceiri crowns Yr Eifl on the Llŷn peninsula. Its stone ramparts enclose a dense settlement of roundhouses, making it one of the most impressive Iron Age hillforts in Wales.
+
+
+Occupation continued into the Roman period. The site is a defended settlement rather than a mine, and it shows how Iron Age communities organised power and dwelling in the uplands.
+",52.955,-4.424,13.0,"",hist:place:tre-r-ceiri,cite-lynch-prehistoric-wales-2000;cite-coflein-tre-r-ceiri-95292
+hist:theme:iron-age-wales,1,hist:place:castell-henllys,Castell Henllys,"Castell Henllys is an Iron Age promontory hillfort in Pembrokeshire. Excavation since 1980 has revealed a defended settlement with roundhouses, and parts of the site have been reconstructed.
+
+
+The reconstruction is an interpretation, not a standing original. The excavated evidence, including the ramparts and house floors, is the basis for the account of everyday life presented there.
+",52.018,-4.746,13.0,"",hist:place:castell-henllys,cite-lynch-prehistoric-wales-2000;cite-coflein-castell-henllys-94989
+hist:theme:iron-age-wales,2,hist:place:llyn-cerrig-bach,Llyn Cerrig Bach,"Llyn Cerrig Bach is a small lake on Anglesey where a large Iron Age metalwork assemblage was found during wartime construction work. The finds include swords, spearheads, shield fittings and chariot parts.
+
+
+The objects were deposited in the water over several generations, probably as votive offerings. The hoard is evidence for craft, warfare and belief, not for mining in the modern sense.
+",53.25,-4.533,13.0,"",hist:place:llyn-cerrig-bach,cite-lynch-prehistoric-wales-2000;cite-coflein-llyn-cerrig-bach-401097
+hist:theme:post-roman-wales,0,hist:place:dinas-powys,Dinas Powys,"Dinas Powys is a small defended site in the Vale of Glamorgan, excavated by Leslie Alcock in the 1950s. The finds include imported Mediterranean pottery, which points to long-distance exchange in the early medieval period.
+
+
+The site was later overlain by a castle, and the interpretation of its sequence has been debated. It is evidence for a princely household, not for a mining settlement.
+",51.439,-3.202,13.0,"",hist:place:dinas-powys,cite-davies-wales-early-middle-ages-1982;cite-coflein-dinas-powys-301314
+hist:theme:post-roman-wales,1,hist:place:offas-dyke,Offa's Dyke,"Offa's Dyke is a linear earthwork along the Welsh–English frontier, conventionally associated with Offa of Mercia in the late eighth century. It is a frontier work, not a mining landscape.
+
+
+The dyke shows that the early medieval world was organised around kingdoms and boundaries. Its course is known in part from surviving earthworks and excavation, not from a single contemporary map.
+",52.35,-3.05,10.0,"",hist:place:offas-dyke,cite-davies-wales-early-middle-ages-1982;cite-coflein-offas-dyke-306866
+hist:theme:post-roman-wales,2,hist:place:dolaucothi,The Dolaucothi record gap,"Roman gold working at Dolaucothi is well documented. For the centuries after the Roman withdrawal, the record is far thinner: there is no continuous documentary sequence of mining at the site.
+
+
+That silence is not proof that no one worked the ground. It means that a post-Roman mining history cannot be written from the present sources without speculation, and this theme does not attempt it.
+",52.043,-3.949,12.0,"",hist:place:dolaucothi,cite-davies-wales-early-middle-ages-1982;cite-davies-history-wales-2007
+hist:theme:medieval-wales,0,hist:place:cwmystwyth,Cwmystwyth and the Cistercians,"Cwmystwyth has one of the longest mining histories in Wales. Coflein records that the site may have prehistoric and medieval origins, and that it was worked in the Roman period and later by Cistercian monks from Strata Florida Abbey.
+
+
+The register pin is the later mine, worked from the nineteenth century. The medieval evidence is documented at the place, not in the modern site record, and the guide keeps that distinction.
+",52.417,-3.75,13.0,"",hist:place:cwmystwyth,cite-davies-age-of-conquest-2000;cite-coflein-cwmystwyth-115;cite-hughes-cwmystwyth-1981
+hist:theme:medieval-wales,1,hist:place:cardiganshire-orefield,The Cardiganshire lead field,"The lead–silver orefield of Cardiganshire was worked in the medieval period and again on a larger scale in the nineteenth century. The documented district is a regional frame, not a single mine.
+
+
+Lewis's study of lead mining in Wales sets out the long chronology. Medieval workings are often obscured by later activity, so the surface remains are not a reliable guide to the earliest phases.
+",52.35,-3.85,10.0,"",hist:place:cardiganshire-orefield,cite-lewis-lead-mining-1967;cite-davies-age-of-conquest-2000;cite-bick-mid-wales
+hist:theme:medieval-wales,2,hist:place:wales,Lordship and mineral rights,"Medieval Wales was not a single legal system. Native princes, marcher lords and monastic houses held different rights over land and minerals, and the records of those rights are uneven.
+
+
+The Crown's later claim to gold and silver mines grew out of this layered world, but the medieval period should not be read backwards from the Tudor Mines Royal. The guide treats the medieval evidence on its own terms.
+",52.4,-3.6,8.0,"",hist:place:wales,cite-davies-age-of-conquest-2000;cite-davies-history-wales-2007
+hist:theme:deindustrialisation-and-after,0,hist:place:south-wales-coalfield,The coal economy at its peak,"Coal was the largest single mining industry in Wales by the early twentieth century. The South Wales coalfield supported more than 250,000 mineworkers around 1921, and the associated ports, railways and ironworks made the industrial south the centre of gravity of the Welsh economy.
+
+
+The population had moved with the industry. Glamorgan and Monmouthshire grew from about 389,000 people in 1851 to about 1,517,000 in 1911, while the rural counties lost population. The Rhondda valleys alone grew from fewer than 1,000 people in 1851 to over 150,000 by 1911.
+
+
+This was not a balanced regional economy. It was a coalfield economy with a narrow employment base, and that narrowness is the origin of the later rupture.
+",51.72,-3.45,8.0,"",hist:place:south-wales-coalfield;hist:place:wales,cite-census-1921-glamorgan;cite-morgan-rebirth-nation-1981;cite-hbci-vol3-church-1986;cite-morris-williams-coal-1958
+hist:theme:deindustrialisation-and-after,1,hist:event:coal-closures-1984-2008,The closure programme,"The 1984-85 strike was a national dispute over colliery closures. It did not stop the closure programme. South Wales lost its deep mines through the late 1980s and 1990s, and Tower Colliery closed for the last time in January 2008.
+
+
+Tower was the last deep mine in the South Wales coalfield. The Aberpergwm drift mine in the Neath Valley continued underground working, so ""last deep mine in Wales"" needs that distinction.
+
+
+The closures removed a large block of male industrial employment from communities that had been built around it. The map's coal layer records sites; it cannot show the payroll that disappeared.
+",51.727,-3.555,10.0,wls:tower-colliery-f19932,hist:event:coal-closures-1984-2008;hist:event:miners-strike-1984;hist:event:tower-buyout,cite-hansard-1985-coal-dispute;cite-hbci-vol5-ashworth-1986;cite-curtis-south-wales-miners-2013;cite-wikipedia-aberpergwm
+hist:theme:deindustrialisation-and-after,2,hist:place:south-wales-valleys,The population that did not come back,"The coalfield's population did not simply transfer to a new industry in the same places. The valleys lost population through out-migration, aged, and became more dependent on commuting and public-sector employment.
+
+
+The 2021 census records a Wales population of 3,107,500. The growth is not evenly distributed: Cardiff and Newport grew, while Ceredigion and Blaenau Gwent fell. The former coalfield remains a concentrated area of deprivation and low job density.
+
+
+The register has no demographic layer. A guide can cite the census and the coalfield studies, but the map cannot show a population decline as a polygon.
+",51.72,-3.45,9.0,"",hist:place:south-wales-valleys;hist:place:south-wales-coalfield,cite-ons-census-2021-wales-population;cite-beatty-fothergill-gore-state-coalfields-2019;cite-wikipedia-south-wales-valleys
+hist:theme:deindustrialisation-and-after,3,hist:place:wales,Language and community,"Industrial migration did not only move labour; it changed the linguistic geography of Wales. The coalfield drew migrants from rural Wales, England and beyond, and the Welsh language contracted in the industrial south while remaining stronger in the western and northern heartlands.
+
+
+In 1911, 43.5% of the population aged three and over spoke Welsh. By 2021 the census recorded 17.8%, or 538,000 speakers. The decline was driven mainly by children and young people, and it varied by local authority.
+
+
+The Welsh Government's Cymraeg 2050 strategy targets one million speakers. That is a language-policy goal, not a claim that the coalfield economy has been restored.
+",52.4,-3.6,7.0,"",hist:place:wales,cite-welsh-government-cymraeg-2050;cite-ons-census-2021-welsh-language;cite-davies-welsh-language-2014;cite-wikipedia-welsh-language
+hist:theme:deindustrialisation-and-after,4,hist:place:cardiff,"A service economy, but unevenly","Wales did acquire a service economy. Public administration, health, education, finance and business services grew, and Cardiff became the dominant service and administrative centre. But the transition was spatially uneven: service growth concentrated in the coastal cities and the public sector, not in the upper valleys.
+
+
+Wales's GVA per head was GBP 27,438 in 2024, 73.8% of the UK figure excluding extra-regio and the second lowest among UK countries and English regions. Service-sector growth did not close the productivity gap.
+
+
+GeoCymru reads this as a partial transition rather than a replacement economy. The causal claim is interpretive; the GVA and employment figures are the measured part.
+",51.4816,-3.1791,10.0,"",hist:place:cardiff;hist:place:south-wales-valleys,cite-gooberman-depression-devolution-2017;cite-welsh-government-regional-gva-2024;cite-wikipedia-economy-of-wales
+hist:theme:deindustrialisation-and-after,5,hist:event:tower-buyout,"Heritage, memory and what replaced coal","Tower's worker buyout kept the pit going for thirteen years and became a symbol of what coalfield communities could do for themselves. It did not reverse the wider closure programme.
+
+
+The post-coal economy is partly a heritage economy: museums, industrial landscapes and UNESCO designation preserve the memory of an industry that no longer employs the communities around it.
+
+
+That is the central tension of the deindustrialisation story. Heritage can hold the memory and support tourism, but it is not a substitute for the wages the coal industry paid.
+",51.727,-3.555,10.0,wls:tower-colliery-f19932;wls:big-pit-coal-mine-4cc13b,hist:event:tower-buyout;hist:place:south-wales-valleys,cite-hbci-vol5-ashworth-1986;cite-curtis-south-wales-miners-2013;cite-wikipedia-south-wales-valleys;cite-tower-wikipedia

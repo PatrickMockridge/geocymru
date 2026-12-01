@@ -1,0 +1,29 @@
+{
+  "asset": {
+    "as_of": "2026-11-28",
+    "asset_type": "mine",
+    "citation_ids": [
+      "cite-national-trust-dolaucothi"
+    ],
+    "commodity_focus": [
+      "AU"
+    ],
+    "district_id": "district:dolaucothi",
+    "id": "tenure:asset:dolaucothi",
+    "label": "Dolaucothi gold mines",
+    "operator_id": "tenure:org:national-trust",
+    "operator_label": "National Trust",
+    "site_ids": [
+      "wls:dolaucothi-74a4a6"
+    ],
+    "status": {}
+  },
+  "citation_ids": [
+    "cite-national-trust-dolaucothi"
+  ],
+  "filings": [],
+  "permits": [],
+  "rights": [],
+  "status": [],
+  "status_history": []
+}

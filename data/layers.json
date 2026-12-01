@@ -1,0 +1,343 @@
+{
+  "layers": [
+    {
+      "attribution": "Natural Resources Wales, British Geological Survey, Wikidata contributors",
+      "colour": "#b45309",
+      "default": true,
+      "description": "Deduplicated mine and quarry sites from MINESCAN, NRW Metal Mines and Wikidata. Use n_sources and confidence to judge corroboration.\n",
+      "id": "sites",
+      "kind": "vector",
+      "licence": "OGL-3.0",
+      "max_zoom": 14,
+      "min_zoom": 0,
+      "pmtiles": "tiles/sites.pmtiles",
+      "source_layer": "sites",
+      "title": "Mine, quarry and working sites"
+    },
+    {
+      "attribution": "Contains British Geological Survey materials © UKRI",
+      "default": true,
+      "description": "Bedrock lithostratigraphy, age, lithology and depositional environment. Click a polygon for its BGS attributes.\n",
+      "id": "bedrock",
+      "kind": "fill",
+      "licence": "OGL-3.0",
+      "max_zoom": 12,
+      "min_zoom": 4,
+      "pmtiles": "tiles/geology_bedrock.pmtiles",
+      "source_layer": "bedrock",
+      "title": "Bedrock geology (BGS 1:625k)"
+    },
+    {
+      "attribution": "Contains British Geological Survey materials © UKRI",
+      "default": false,
+      "description": "Till, alluvium and other Quaternary deposits.",
+      "id": "superficial",
+      "kind": "fill",
+      "licence": "OGL-3.0",
+      "max_zoom": 12,
+      "min_zoom": 4,
+      "pmtiles": "tiles/geology_superficial.pmtiles",
+      "source_layer": "superficial",
+      "title": "Superficial deposits (BGS 1:625k)"
+    },
+    {
+      "attribution": "Contains British Geological Survey materials © UKRI",
+      "colour": "#111827",
+      "dash": [
+        1,
+        0
+      ],
+      "default": true,
+      "description": "Mapped fault lines at 1:625,000, drawn as thin solid charcoal lines to keep them distinct from the coloured and dashed railway layers.\n",
+      "id": "faults",
+      "kind": "line",
+      "licence": "OGL-3.0",
+      "max_zoom": 12,
+      "min_zoom": 4,
+      "opacity": 0.5,
+      "pmtiles": "tiles/geology_faults.pmtiles",
+      "source_layer": "faults",
+      "title": "Faults"
+    },
+    {
+      "attribution": "Natural Resources Wales / JNCC",
+      "colour": "#1d4ed8",
+      "default": false,
+      "description": "Statutory geosites selected for their geological importance, with their GCR block.\n",
+      "id": "gcr",
+      "kind": "fill",
+      "licence": "OGL-3.0",
+      "max_zoom": 12,
+      "min_zoom": 5,
+      "pmtiles": "tiles/designations_gcr.pmtiles",
+      "source_layer": "gcr",
+      "title": "Geological Conservation Review sites"
+    },
+    {
+      "attribution": "Natural Resources Wales",
+      "colour": "#7e22ce",
+      "default": false,
+      "description": "Non-statutory local geodiversity sites.",
+      "id": "rigs",
+      "kind": "fill",
+      "licence": "OGL-3.0",
+      "max_zoom": 12,
+      "min_zoom": 5,
+      "pmtiles": "tiles/designations_rigs.pmtiles",
+      "source_layer": "rigs",
+      "title": "Regionally Important Geodiversity Sites"
+    },
+    {
+      "attribution": "geocymru curated districts; GCR v36 and BGS",
+      "colour": "#a16207",
+      "default": false,
+      "description": "Approximate orefield and coalfield areas used for regional interpretation. Click a district for its measured profile and inferred model.\n",
+      "id": "districts",
+      "kind": "fill",
+      "licence": "OGL-3.0",
+      "max_zoom": 11,
+      "min_zoom": 4,
+      "pmtiles": "tiles/districts.pmtiles",
+      "source_layer": "districts",
+      "title": "Mining districts (approximate)"
+    },
+    {
+      "attribution": "RCAHMW / Coflein",
+      "default": false,
+      "description": "NMRW records of adits, shafts, levels, spoil, leats, inclines and other mining features. Earthwork evidence is the strongest surface signal.\n",
+      "id": "heritage",
+      "kind": "vector",
+      "licence": "OGL-3.0",
+      "max_zoom": 14,
+      "min_zoom": 6,
+      "pmtiles": "tiles/heritage.pmtiles",
+      "source_layer": "heritage",
+      "title": "Recorded mine and quarry features"
+    },
+    {
+      "attribution": "Welsh Government LiDAR",
+      "default": true,
+      "description": "Regional hillshade from the 1 m Welsh LiDAR DTM at 50 m output resolution. A backdrop for the terrain and surface-expression analysis.\n",
+      "id": "hillshade",
+      "kind": "raster",
+      "licence": "OGL-3.0",
+      "max_zoom": 11,
+      "min_zoom": 6,
+      "path": "hillshade_tiles",
+      "title": "Terrain hillshade"
+    },
+    {
+      "attribution": "Welsh Government LiDAR",
+      "default": false,
+      "description": "Hypsometric elevation tint from the Welsh LiDAR DTM. A regional backdrop, not a survey; use the cursor readout for spot elevation.\n",
+      "id": "hypsometric",
+      "kind": "raster",
+      "licence": "OGL-3.0",
+      "max_zoom": 11,
+      "min_zoom": 6,
+      "path": "hypsometric_tiles",
+      "title": "Elevation tint"
+    },
+    {
+      "attribution": "Natural Resources Wales / Welsh Government",
+      "colour": "#2f6f9f",
+      "dash": [
+        1,
+        0
+      ],
+      "default": false,
+      "description": "Named WFD river waterbodies. Waterbody-scale geometry, not a full 1:25k river network; no flow routing or discharge.\n",
+      "id": "wfd_rivers",
+      "kind": "line",
+      "licence": "OGL-3.0",
+      "max_zoom": 13,
+      "min_zoom": 6,
+      "opacity": 0.6,
+      "pmtiles": "tiles/wfd_rivers.pmtiles",
+      "source_layer": "wfd_rivers",
+      "title": "Named rivers (WFD)"
+    },
+    {
+      "attribution": "Welsh Government LiDAR",
+      "colour": "#8a6f4d",
+      "dash": [
+        2,
+        2
+      ],
+      "default": false,
+      "description": "Generalised 50 m contours from a 100 m decimated DTM. Regional context only; not an engineering or survey contour map.\n",
+      "id": "contours",
+      "kind": "line",
+      "licence": "OGL-3.0",
+      "max_zoom": 13,
+      "min_zoom": 9,
+      "pmtiles": "tiles/contours.pmtiles",
+      "source_layer": "contours",
+      "title": "Contours (50 m, index 250 m)"
+    },
+    {
+      "attribution": "Natural Resources Wales; British Geological Survey; Welsh Government LiDAR",
+      "colour": "#b8860b",
+      "colour_by": "class",
+      "colours": {
+        "high": "#7a5c00",
+        "low": "#6f6248",
+        "moderate": "#9a6b0f"
+      },
+      "dash": [
+        2,
+        2
+      ],
+      "default": false,
+      "description": "Estimated alluvial gold prospectivity on named WFD waterbodies. Direct deposit information is not available as a public layer; this is inferred from open geology, faults, LiDAR terrain, catchment and recorded occurrences. A screening surface, uncalibrated, never a resource estimate or a guide to panning. Lines are generalised to the screening resolution.\n",
+      "id": "alluvial_gold",
+      "kind": "line",
+      "licence": "OGL-3.0",
+      "max_zoom": 13,
+      "min_zoom": 7,
+      "opacity": 0.95,
+      "pmtiles": "tiles/alluvial_gold.pmtiles",
+      "source_layer": "alluvial_gold",
+      "title": "Alluvial gold screening (estimate)"
+    },
+    {
+      "attribution": "Natural Resources Wales; British Geological Survey",
+      "colour": "#8b5e34",
+      "colour_by": "dominant_commodity",
+      "colours": {
+        "AG": "#6b7280",
+        "AU": "#b8860b",
+        "CU": "#b45309",
+        "PB": "#4b5563",
+        "ZN": "#7c6f64"
+      },
+      "dash": [
+        4,
+        3
+      ],
+      "default": false,
+      "description": "Interpreted structural trends from clusters of recorded metal workings, fitted against mapped 1:625k faults. A line is an alignment of recorded sites, not a mapped vein, and it is not a resource estimate. Quarry probes are outcrop proxies, not site investigations.\n",
+      "id": "mine_structure",
+      "kind": "line",
+      "licence": "OGL-3.0",
+      "max_zoom": 13,
+      "min_zoom": 8,
+      "opacity": 0.8,
+      "pmtiles": "tiles/mine_structure.pmtiles",
+      "source_layer": "mine_structure",
+      "title": "Interpreted mine trends"
+    },
+    {
+      "attribution": "© OpenStreetMap contributors",
+      "colour": "#334155",
+      "colour_by": "render_class",
+      "colours": {
+        "broad": "#7c3aed",
+        "incline": "#be123c",
+        "industrial": "#b45309",
+        "mixed": "#a16207",
+        "narrow": "#c2410c",
+        "standard": "#334155",
+        "tramroad": "#6d28d9",
+        "unknown": "#94a3b8"
+      },
+      "dash": [
+        1,
+        0
+      ],
+      "default": false,
+      "description": "Current, branch, light-rail, industrial and funicular railway lines from OpenStreetMap, with narrow-gauge lines emphasised. Preserved lines and former lines have their own layers. Published as a separate ODbL collection; never merged into the site register. Coverage is OSM coverage, not a complete network.\n",
+      "id": "railways",
+      "kind": "line",
+      "licence": "ODbL-1.0",
+      "max_zoom": 13,
+      "min_zoom": 6,
+      "opacity": 0.9,
+      "pmtiles": "osm/railways_current.pmtiles",
+      "source_layer": "railways_current",
+      "title": "Railways — current"
+    },
+    {
+      "attribution": "© OpenStreetMap contributors",
+      "colour": "#0f766e",
+      "colour_by": "gauge_class",
+      "colours": {
+        "broad": "#7c3aed",
+        "mixed": "#a16207",
+        "narrow": "#0d9488",
+        "standard": "#475569",
+        "unknown": "#94a3b8"
+      },
+      "dash": [
+        1,
+        0
+      ],
+      "default": false,
+      "description": "Preserved and tourist railway lines from OpenStreetMap, with narrow-gauge lines emphasised. These are the surviving operating lines, not the historical network. Former lines and the dated historical network have their own layers. Published as a separate ODbL collection; never merged into the site register.\n",
+      "id": "railways_heritage",
+      "kind": "line",
+      "licence": "ODbL-1.0",
+      "max_zoom": 13,
+      "min_zoom": 7,
+      "opacity": 0.9,
+      "pmtiles": "osm/railways_heritage.pmtiles",
+      "source_layer": "railways_heritage",
+      "title": "Preserved / tourist railways"
+    },
+    {
+      "attribution": "© OpenStreetMap contributors",
+      "colour": "#64748b",
+      "colour_by": "railway_class",
+      "colours": {
+        "incline": "#be123c",
+        "industrial": "#b45309",
+        "mainline": "#475569",
+        "preserved": "#0f766e",
+        "tramroad": "#6d28d9",
+        "unknown": "#a8a29e"
+      },
+      "dash": [
+        3,
+        2
+      ],
+      "default": false,
+      "description": "Former railway lines mapped in OpenStreetMap as disused, abandoned or razed, including industrial spurs, sidings, inclines and tramroads where mapped. Coloured by class. Coverage reflects OSM mapping, not a complete historical reconstruction; dates are recorded only where tagged.\n",
+      "id": "railways_historic",
+      "kind": "line",
+      "licence": "ODbL-1.0",
+      "max_zoom": 13,
+      "min_zoom": 7,
+      "opacity": 0.8,
+      "pmtiles": "osm/railways_historic.pmtiles",
+      "source_layer": "railways_historic",
+      "title": "Former railway lines (OSM)"
+    },
+    {
+      "attribution": "OpenHistoricalMap contributors, CC0 1.0",
+      "colour": "#94a3b8",
+      "colour_by": "era",
+      "colours": {
+        "1850-1900": "#b45309",
+        "1900-1950": "#0f766e",
+        "post-1950": "#4338ca",
+        "pre-1850": "#7c2d12",
+        "unknown": "#94a3b8"
+      },
+      "dash": [
+        5,
+        2
+      ],
+      "default": false,
+      "description": "Dated historical railway lines from OpenHistoricalMap, clipped to Wales and coloured by construction era. This is a separate CC0 collection, not the OpenStreetMap ODbL layer and not a complete quarry network; OSM carries most surviving trackbed and industrial detail.\n",
+      "id": "railways_historical",
+      "kind": "line",
+      "licence": "CC0-1.0",
+      "max_zoom": 13,
+      "min_zoom": 5,
+      "opacity": 0.85,
+      "pmtiles": "ohm/railways.pmtiles",
+      "source_layer": "railways_historical",
+      "title": "Historical network (OpenHistoricalMap)"
+    }
+  ]
+}

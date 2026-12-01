@@ -1,0 +1,1371 @@
+{
+  "attribution": "GeoCymru contributors",
+  "citation_ids": [
+    "cite-coflein-castell-henllys-94989",
+    "cite-coflein-llyn-cerrig-bach-401097",
+    "cite-coflein-tre-r-ceiri-95292",
+    "cite-crew-early-mining-1990",
+    "cite-davies-history-wales-2007",
+    "cite-gcr-v36-wales",
+    "cite-lynch-prehistoric-wales-2000"
+  ],
+  "citations": [
+    {
+      "accessed": "2026-11-29",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-castell-henllys-94989",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 94989; Iron Age defended settlement, Pembrokeshire.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Castell Henllys hillfort",
+      "url": "https://coflein.gov.uk/en/site/94989/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-29",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-llyn-cerrig-bach-401097",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 401097; Iron Age metalwork hoard, Anglesey.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Llyn Cerrig Bach votive lake",
+      "url": "https://coflein.gov.uk/en/site/401097/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-29",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-tre-r-ceiri-95292",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 95292; Iron Age and Roman hillfort, Llŷn.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Tre'r Ceiri hillfort",
+      "url": "https://coflein.gov.uk/en/site/95292/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Crew, P. and Crew, S. (eds.)",
+      "citation_id": "cite-crew-early-mining-1990",
+      "doi": "",
+      "isbn": "0951237373",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Specialist conference volume; includes Great Orme chapters.",
+      "passage_id": "",
+      "publisher": "Plas Tan y Bwlch Occasional Paper No. 1",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 2,
+      "title": "Early Mining in the British Isles",
+      "url": "",
+      "work_id": "",
+      "year": 1990
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Davies, John",
+      "citation_id": "cite-davies-history-wales-2007",
+      "doi": "",
+      "isbn": "9780140284751",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "National context; used only for broad framing.",
+      "passage_id": "",
+      "publisher": "Penguin",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "A History of Wales",
+      "url": "",
+      "work_id": "",
+      "year": 2007
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Bevins, R.E., Young, B., Mason, J.S., Manning, D.A.C. and Symes, R.F.",
+      "citation_id": "cite-gcr-v36-wales",
+      "doi": "",
+      "isbn": "9781861075666",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "National synthesis; anchors the mineralisation themes.",
+      "passage_id": "",
+      "publisher": "Geological Conservation Review Series No. 36, JNCC",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Mineralization of England and Wales",
+      "url": "https://data.jncc.gov.uk/data/b007d9e3-a803-4464-bc61-85f4a1d5dd3f/gcr-v36-mineralization-england-wales-c5.pdf",
+      "work_id": "",
+      "year": 2010
+    },
+    {
+      "accessed": "2026-11-29",
+      "authors": "Lynch, Frances; Aldhouse-Green, Stephen; Davies, Jeffrey L.",
+      "citation_id": "cite-lynch-prehistoric-wales-2000",
+      "doi": "",
+      "isbn": "0-7509-2165-X",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "National synthesis for Neolithic, Bronze Age and Iron Age Wales.",
+      "passage_id": "",
+      "publisher": "Sutton Publishing",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Prehistoric Wales",
+      "url": "",
+      "work_id": "",
+      "year": 2000
+    }
+  ],
+  "licence": "CC-BY-4.0",
+  "period": {
+    "display": "c. 800 BC–AD 43",
+    "end_year": 43,
+    "start_year": -800
+  },
+  "region": "Wales",
+  "sections": [
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The Iron Age in Wales is the last long period before written history begins. Its people built hillforts, worked iron, made elaborate metalwork and buried or deposited objects in places that still shape the archaeological record."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "\"Celtic\" is often used for this world. In this guide the word describes a family of languages and a shared artistic tradition; it does not describe a single biological population or a unified political state. The archaeological evidence is regional and varied."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "pre-roman",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "pre-Roman state"
+                }
+              ],
+              "text": "pre-Roman state"
+            },
+            {
+              "kind": "text",
+              "text": " shows the geological frame. The register has no Iron Age site records, so the map carries no pins and the history stops carry the narrative."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Register — the site table is built from mining and quarrying records; it has no Iron Age archaeological inventory."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "A map with no Iron Age pins is not a map of an empty country."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "High — the absence is known and deliberate."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "roman",
+                "kind": "guide",
+                "section": "overview",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Roman guide"
+                }
+              ],
+              "text": "Roman guide"
+            },
+            {
+              "kind": "text",
+              "text": " explains what changes when the written record arrives."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-lynch-prehistoric-wales-2000",
+        "cite-davies-history-wales-2007",
+        "cite-gcr-v36-wales"
+      ],
+      "id": "overview",
+      "state_id": "pre-roman",
+      "title": "The world before Rome"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Tre'r Ceiri crowns Yr Eifl on the Llŷn peninsula. Its stone ramparts enclose a dense settlement of roundhouses, making it one of the most impressive Iron Age hillforts in Wales. Occupation continued into the Roman period."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "A hillfort is not simply a fort. It is a defended settlement and a statement about power, community and land. The siting is part of the statement: the ramparts are visible from a long way off, and the climb is part of the experience of entering."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "tre-r-ceiri",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Tre'r Ceiri state"
+                }
+              ],
+              "text": "Tre'r Ceiri state"
+            },
+            {
+              "kind": "text",
+              "text": " tilts the terrain and opens the history stop. The view is not decoration; it is the evidence for why this hill, rather than the next one, became a defended centre."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Register — the terrain model and the mapped hillfort location show the topographic setting; the political meaning is inferred."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "A hillfort is not a capital, a town or a tribe on a map."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "Medium — visibility and slope are measured; \"power\" is an interpretation of the archaeology."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-coflein-tre-r-ceiri-95292",
+        "cite-lynch-prehistoric-wales-2000"
+      ],
+      "id": "hillforts",
+      "state_id": "tre-r-ceiri",
+      "title": "Tre'r Ceiri and the architecture of power"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Castell Henllys is an Iron Age promontory hillfort in Pembrokeshire. Excavation since 1980 has revealed a defended settlement with roundhouses, and parts of the site have been reconstructed."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The reconstruction is an interpretation, not a standing original. The excavated evidence, including the ramparts and house floors, is the basis for the account of everyday life presented there. That distinction matters: a rebuilt roundhouse is a way of thinking in public, not a photograph of the past."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "castell-henllys",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Castell Henllys state"
+                }
+              ],
+              "text": "Castell Henllys state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the stop and shows the terrain around the promontory. The approach is steep, which is part of why the site was chosen."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-coflein-castell-henllys-94989",
+        "cite-lynch-prehistoric-wales-2000"
+      ],
+      "id": "castell-henllys",
+      "state_id": "castell-henllys",
+      "title": "Castell Henllys and everyday life"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Llyn Cerrig Bach is a small lake on Anglesey where a large Iron Age metalwork assemblage was found during wartime construction work. The finds include swords, spearheads, shield fittings and chariot parts."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The objects were deposited in the water over several generations, probably as votive offerings. The hoard is evidence for craft, warfare and belief, not for mining in the modern sense. It is also a reminder that important metalwork could be taken out of circulation deliberately."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "llyn-cerrig-bach",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Llyn Cerrig Bach state"
+                }
+              ],
+              "text": "Llyn Cerrig Bach state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the stop and tilts the terrain around the lake."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-coflein-llyn-cerrig-bach-401097",
+        "cite-lynch-prehistoric-wales-2000"
+      ],
+      "id": "llyn-cerrig-bach",
+      "state_id": "llyn-cerrig-bach",
+      "title": "Llyn Cerrig Bach and the votive lake"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Iron working required ore, fuel and skill. Iron Age smiths worked local ores and produced tools and weapons, but the scale of production is difficult to reconstruct from the surviving evidence."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The map's geological layers show the rock and fault framework, not the location of every smelting site. The guide does not present the register as an Iron Age mining inventory. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "pre-roman-record",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "reading state"
+                }
+              ],
+              "text": "reading state"
+            },
+            {
+              "kind": "text",
+              "text": " returns to the regional frame."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Cited record — Lynch and Crew describe Iron Age metalworking; the register contains no smelting-site layer."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "Do not read a later mine pin as evidence of Iron Age working."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "High — the craft is documented; the production volume is not."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-lynch-prehistoric-wales-2000",
+        "cite-davies-history-wales-2007",
+        "cite-crew-early-mining-1990"
+      ],
+      "id": "iron-and-fuel",
+      "state_id": "pre-roman-record",
+      "title": "Iron, fuel and craft"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The Roman conquest changed the political map and brought new forms of documentation. It did not end Iron Age settlement overnight, and the archaeology of the frontier is complex."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "roman",
+                "kind": "guide",
+                "section": "conquest",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Roman guide"
+                }
+              ],
+              "text": "Roman guide"
+            },
+            {
+              "kind": "text",
+              "text": " takes up that story. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "neolithic",
+                "kind": "guide",
+                "section": "after-the-neolithic",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Neolithic guide"
+                }
+              ],
+              "text": "Neolithic guide"
+            },
+            {
+              "kind": "text",
+              "text": " explains the earlier transition from stone to metal. The two transitions are not the same kind of event: one is a change in materials, the other is a change in who writes the record."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-davies-history-wales-2007",
+        "cite-lynch-prehistoric-wales-2000"
+      ],
+      "id": "rome-arrives",
+      "state_id": "pre-roman-record",
+      "title": "Rome arrives"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The register is a mining and quarrying register, not an archaeological inventory. Iron Age hillforts, hoards and smelting sites are not published as site records here. These early guides therefore rely on curated stops and broad geological context rather than a pin for every site."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The BGS 1:625,000 map is regional. It is not a site-scale survey of an Iron Age workshop. No production estimate is offered for Iron Age iron, because the sources used here do not support one."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The absence of Iron Age pins is a category mismatch, not a verdict on the period. Read the history stops and the cited archaeology."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "roman",
+                "kind": "guide",
+                "section": "conquest",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Roman guide"
+                }
+              ],
+              "text": "Roman guide"
+            },
+            {
+              "kind": "text",
+              "text": " continues the story; the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-copper",
+                "kind": "guide",
+                "section": "great-orme",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Copper guide"
+                }
+              ],
+              "text": "Welsh Copper guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the earlier metalworking."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-davies-history-wales-2007",
+        "cite-lynch-prehistoric-wales-2000",
+        "cite-crew-early-mining-1990"
+      ],
+      "id": "reading",
+      "state_id": "pre-roman-record",
+      "title": "Reading the pre-Roman map"
+    }
+  ],
+  "slug": "pre-roman",
+  "start_state": {
+    "colourBy": "site_type",
+    "filters": {
+      "commodities": [
+        "AU",
+        "AG",
+        "CU",
+        "PB",
+        "ZN",
+        "FE",
+        "MN",
+        "CO",
+        "NI",
+        "SB",
+        "AS",
+        "BA",
+        "CALCITE",
+        "COAL",
+        "SLATE",
+        "STONE",
+        "NONE"
+      ],
+      "districts": [
+        "great_orme",
+        "dolaucothi",
+        "coed_y_brenin",
+        "dolgellau_gold_belt",
+        "anglesey",
+        "south_wales_coalfield",
+        "pembrokeshire_anthracite",
+        "harlech_dome",
+        "halkyn_minera",
+        "snowdonia",
+        "slate_belt",
+        "llanharry",
+        "welsh_borderland",
+        "central_wales",
+        "south_wales_limestone",
+        "west_wales",
+        "north_east_wales",
+        "mid_wales",
+        "unassigned"
+      ],
+      "minConfidence": 0.0,
+      "minSources": 1,
+      "sources": [
+        "minescan",
+        "metal_mines",
+        "wikidata"
+      ],
+      "types": [
+        "mine_underground",
+        "workings",
+        "quarry",
+        "opencast",
+        "mineralisation",
+        "unknown"
+      ],
+      "yearMax": 9999,
+      "yearMin": 0
+    },
+    "focus": {
+      "kind": "none"
+    },
+    "layers": {
+      "alluvial_gold": false,
+      "bedrock": true,
+      "contours": false,
+      "districts": false,
+      "faults": true,
+      "gcr": true,
+      "gold_targets": false,
+      "heritage": false,
+      "hillshade": true,
+      "hypsometric": false,
+      "mine_structure": false,
+      "quarry_exposure": false,
+      "railways": false,
+      "railways_heritage": false,
+      "railways_historic": false,
+      "railways_historical": false,
+      "rigs": false,
+      "silver_targets": false,
+      "sites": false,
+      "superficial": true,
+      "wfd_rivers": false
+    },
+    "precious": {
+      "kind": "off"
+    },
+    "query": "",
+    "synthesis": "off",
+    "terrain3d": false,
+    "view": {
+      "lat": 52.7,
+      "lon": -4.0,
+      "z": 7.6
+    }
+  },
+  "states": {
+    "castell-henllys": {
+      "label": "Castell Henllys",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "iron-age-wales",
+          "kind": "stop",
+          "stop": 1
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": true,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 52.018,
+          "lon": -4.746,
+          "z": 13.0
+        }
+      }
+    },
+    "llyn-cerrig-bach": {
+      "label": "Llyn Cerrig Bach",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "iron-age-wales",
+          "kind": "stop",
+          "stop": 2
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": true,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 53.25,
+          "lon": -4.533,
+          "z": 13.0
+        }
+      }
+    },
+    "pre-roman": {
+      "label": "Pre-Roman Wales",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": true,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": true,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.7,
+          "lon": -4.0,
+          "z": 7.6
+        }
+      }
+    },
+    "pre-roman-record": {
+      "label": "Reading the Iron Age record",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": true,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.7,
+          "lon": -4.0,
+          "z": 7.6
+        }
+      }
+    },
+    "tre-r-ceiri": {
+      "label": "Tre'r Ceiri",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "iron-age-wales",
+          "kind": "stop",
+          "stop": 0
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": true,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 52.955,
+          "lon": -4.424,
+          "z": 13.0
+        }
+      }
+    }
+  },
+  "subject": "Iron",
+  "subtitle": "Hillforts, metalwork and the world before Rome",
+  "summary": "The centuries before the Roman conquest were a world of hillforts, iron working and votive metalwork. This guide follows Tre'r Ceiri, Castell Henllys and Llyn Cerrig Bach, and explains why \"Celtic\" is a label for culture and language rather than a single people.",
+  "theme": {
+    "id": "hist:theme:iron-age-wales",
+    "image": {
+      "attribution": "",
+      "licence": "",
+      "licence_url": "",
+      "page_url": "",
+      "title": "",
+      "url": ""
+    },
+    "label": "Iron Age Wales",
+    "slug": "iron-age-wales"
+  },
+  "title": "Pre-Roman Celtic Wales"
+}

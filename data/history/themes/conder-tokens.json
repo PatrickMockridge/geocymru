@@ -1,0 +1,972 @@
+{
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "Harris, J.R.",
+      "citation_id": "cite-harris-copper-king-1964",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "University-press biography; anchors Parys, Anglesey copper and Swansea links.",
+      "passage_id": "",
+      "publisher": "Liverpool University Press",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "The Copper King: A Biography of Thomas Williams of Llanidan",
+      "url": "https://openlibrary.org/search?q=The+Copper+King+Harris",
+      "work_id": "",
+      "year": 1964
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-parys",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 41173; Rowland Pugh's Great Lode, 2 March 1768.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Parys Mountain copper mine",
+      "url": "https://coflein.gov.uk/en/site/41173/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Dykes, D.W.",
+      "citation_id": "cite-dykes-provincial-coinage-2004",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Correct replacement for the phantom 2005 Williams article.",
+      "passage_id": "",
+      "publisher": "British Numismatic Journal 74",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 2,
+      "title": "Some reflections on provincial coinage 1787-1797",
+      "url": "https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/2004_BNJ_74_13.pdf",
+      "work_id": "",
+      "year": 2004
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-conder-token-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "national",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Conder token",
+      "url": "https://en.wikipedia.org/wiki/Conder_token",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-bbc-parys",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "BBC Wales",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 3,
+      "title": "Copper kingdom at Parys Mountain",
+      "url": "https://www.bbc.co.uk/blogs/waleshistory/2012/02/copper_kingdom_parys_mountain_amlwch.html",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-parys-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Parys Mountain",
+      "url": "https://en.wikipedia.org/wiki/Parys_Mountain",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-thomas-williams-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Thomas Williams of Llanidan",
+      "url": "https://en.wikipedia.org/wiki/Thomas_Williams_of_Llanidan",
+      "work_id": "",
+      "year": null
+    }
+  ],
+  "context_sites": [],
+  "documented_sites": [
+    {
+      "basis": "curated:site_link:conder-tokens",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia",
+        "cite-thomas-williams-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 53.3874217442891,
+      "lon": -4.342651394183429,
+      "name": "MONA",
+      "site_id": "wls:mona-f6dd18",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:conder-tokens",
+      "citation_ids": [
+        "cite-coflein-parys",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 53.387156,
+      "lon": -4.3374183,
+      "name": "Mona Mine Kilns and Sublimation Chambers, Mynydd Parys",
+      "site_id": "wls:mona-mine-kilns-and-sublimation-chambers-mynydd--f9f484",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:conder-tokens",
+      "citation_ids": [
+        "cite-coflein-parys",
+        "cite-bbc-parys",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 53.38553696868069,
+      "lon": -4.347059346345106,
+      "name": "PARYS",
+      "site_id": "wls:parys-33be29",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:theme_stop:conder-tokens:great-lode",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-coflein-parys",
+        "cite-conder-token-wikipedia",
+        "cite-bbc-parys",
+        "cite-parys-wikipedia",
+        "cite-thomas-williams-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 53.38553696868069,
+      "lon": -4.347059346345106,
+      "name": "Parys Mountain",
+      "site_id": "wls:parys-mountain-393517",
+      "site_type": "workings"
+    },
+    {
+      "basis": "curated:site_link:conder-tokens",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 53.395192857294916,
+      "lon": -4.31299511603473,
+      "name": "PARYS NEW",
+      "site_id": "wls:parys-new-2ac0bc",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:conder-tokens",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-coflein-parys",
+        "cite-bbc-parys",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 53.38008922197147,
+      "lon": -4.3497668593979295,
+      "name": "PARYS SOUTH",
+      "site_id": "wls:parys-south-0da105",
+      "site_type": "mine_underground"
+    }
+  ],
+  "stops": [
+    {
+      "citation_ids": [
+        "cite-coflein-parys",
+        "cite-bbc-parys",
+        "cite-parys-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:place:parys-mountain",
+        "hist:person:rowland-pugh"
+      ],
+      "lat": 53.389,
+      "lon": -4.348,
+      "node_id": "hist:event:great-lode-discovery",
+      "site_ids": [
+        "wls:parys-mountain-393517",
+        "wls:parys-33be29",
+        "wls:parys-south-0da105"
+      ],
+      "stop_index": 0,
+      "text": "On 2 March 1768 the miner Rowland Pugh found the Great Lode at Parys Mountain. The discovery turned a long-known copper outcrop into one of the most productive copper mines of the late eighteenth century.\n\n\nThe mine lay just south of Amlwch, on the north-east coast of Anglesey. Its copper was worked in open casts and underground, and the landscape of colourful spoil and deep pits is still visible.\n",
+      "theme_id": "hist:theme:conder-tokens",
+      "title": "The Great Lode",
+      "zoom": 12.0
+    },
+    {
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-thomas-williams-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:person:thomas-williams-llanidan",
+        "hist:organisation:parys-mine-company"
+      ],
+      "lat": 53.389,
+      "lon": -4.348,
+      "node_id": "hist:person:thomas-williams-llanidan",
+      "site_ids": [
+        "wls:parys-mountain-393517",
+        "wls:mona-f6dd18"
+      ],
+      "stop_index": 1,
+      "text": "Thomas Williams of Llanidan became the active partner of the Parys Mine Company in the 1770s. He combined Anglesey ore with smelting and sales networks to dominate the British copper trade, earning the name \"the Copper King\".\n\n\nWilliams's control of Parys and Mona copper made Anglesey central to an Atlantic copper economy that stretched from Welsh mines to Liverpool, Swansea and beyond.\n",
+      "theme_id": "hist:theme:conder-tokens",
+      "title": "The Copper King",
+      "zoom": 11.0
+    },
+    {
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-conder-token-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:organisation:parys-mine-company",
+        "hist:artefact:parys-druid-penny",
+        "hist:organisation:royal-mint"
+      ],
+      "lat": 53.389,
+      "lon": -4.348,
+      "node_id": "hist:event:parys-token-issue",
+      "site_ids": [
+        "wls:parys-mountain-393517"
+      ],
+      "stop_index": 2,
+      "text": "In the 1780s Britain lacked enough low-denomination copper coin for everyday trade. The Royal Mint had largely stopped producing small change, and counterfeit copper filled part of the gap.\n\n\nFrom 1787 the Parys Mine Company issued its own copper tokens, including the hooded-Druid penny. The tokens were a practical way to pay workers and to circulate the company's copper.\n",
+      "theme_id": "hist:theme:conder-tokens",
+      "title": "A shortage of small coin",
+      "zoom": 10.0
+    },
+    {
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-conder-token-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:artefact:parys-druid-penny",
+        "hist:place:birmingham",
+        "hist:organisation:soho-mint"
+      ],
+      "lat": 53.389,
+      "lon": -4.348,
+      "node_id": "hist:artefact:parys-druid-penny",
+      "site_ids": [
+        "wls:parys-mountain-393517"
+      ],
+      "stop_index": 3,
+      "text": "The Parys penny carries a hooded Druid's head within an oak wreath. The reverse has the company cypher and a promise to pay the bearer one penny; the edge names London, Liverpool or Anglesey.\n\n\nThe first Parys tokens were struck in Birmingham. Sources differ on whether they came from the company's own mint or from Matthew Boulton's Soho Mint, which opened in 1788, so the graph records Birmingham rather than asserting one workshop.\n",
+      "theme_id": "hist:theme:conder-tokens",
+      "title": "The Druid penny",
+      "zoom": 11.0
+    },
+    {
+      "citation_ids": [
+        "cite-dykes-provincial-coinage-2004",
+        "cite-conder-token-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:person:james-conder",
+        "hist:person:matthew-boulton",
+        "hist:organisation:soho-mint",
+        "hist:organisation:royal-mint"
+      ],
+      "lat": 53.389,
+      "lon": -4.348,
+      "node_id": "hist:event:conder-token-era",
+      "site_ids": [],
+      "stop_index": 4,
+      "text": "Other merchants, mines and towns followed Parys. By the mid-1790s millions of tokens in thousands of designs were in circulation, carrying advertisements, political jokes and commemorative designs.\n\n\nJames Conder's 1798 catalogue gave the series its name. Boulton's 1797 regal copper coinage and the eventual suppression of private tokens ended the craze, but the Parys issue had shown how private copper could become everyday money.\n",
+      "theme_id": "hist:theme:conder-tokens",
+      "title": "Conder tokens and the wider craze",
+      "zoom": 9.0
+    }
+  ],
+  "thematic_sites": [
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.41335883229021,
+      "lon": -4.303447624202494,
+      "name": "ADIT at Ogo'r Sant",
+      "site_id": "wls:adit-at-ogo-r-sant-576eca",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.426548692274075,
+      "lon": -4.4095306750356915,
+      "name": "ADIT Coast W of Torllwyn",
+      "site_id": "wls:adit-coast-w-of-torllwyn-588482",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.40379266184999,
+      "lon": -4.5526774606960485,
+      "name": "ADIT on coast NW of Mynachdy",
+      "site_id": "wls:adit-on-coast-nw-of-mynachdy-f3a11e",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.38461325200054,
+      "lon": -4.566567912895837,
+      "name": "ADIT W of Rhoscryman Mawr",
+      "site_id": "wls:adit-w-of-rhoscryman-mawr-8b3c11",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.286364944704445,
+      "lon": -4.659700342427388,
+      "name": "ASHCROFT",
+      "site_id": "wls:ashcroft-9e36b4",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.25581657018602,
+      "lon": -4.5768382613798675,
+      "name": "BODJOR",
+      "site_id": "wls:bodjor-4756a2",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.36010020309282,
+      "lon": -4.492950127662152,
+      "name": "BRON HEULOG",
+      "site_id": "wls:bron-heulog-02201a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.38509159780924,
+      "lon": -4.369592087835466,
+      "name": "BRYNGOLEU",
+      "site_id": "wls:bryngoleu-43e661",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.40492629123783,
+      "lon": -4.32104586405371,
+      "name": "CAERONNEG",
+      "site_id": "wls:caeronneg-bdf0aa",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.378611875092126,
+      "lon": -4.510571865927137,
+      "name": "CEFN DU BACH",
+      "site_id": "wls:cefn-du-bach-01faaa",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.28546704103995,
+      "lon": -4.659644540950979,
+      "name": "Copper Mine Creek",
+      "site_id": "wls:copper-mine-creek-91fbaa",
+      "site_type": "unknown"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.418692100323504,
+      "lon": -4.442196759902556,
+      "name": "DINORBEN",
+      "site_id": "wls:dinorben-d77fcf",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.395652,
+      "lon": -4.3506848,
+      "name": "Dyffryn Adda Copper Furnace and Precipitation Ponds",
+      "site_id": "wls:dyffryn-adda-copper-furnace-and-precipitation-po-ac8b38",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.404400552825514,
+      "lon": -4.5662549503333345,
+      "name": "GADAIR",
+      "site_id": "wls:gadair-5cb61e",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.392247509139644,
+      "lon": -4.545969612295344,
+      "name": "GILFACH",
+      "site_id": "wls:gilfach-93a2de",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.38305616719305,
+      "lon": -4.381509005273156,
+      "name": "GWREDOG",
+      "site_id": "wls:gwredog-e62c11",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.42543771828073,
+      "lon": -4.420004631299889,
+      "name": "HELLS MOUTH",
+      "site_id": "wls:hells-mouth-7ea877",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.30138076533468,
+      "lon": -4.1368251270103364,
+      "name": "LLANDDONA",
+      "site_id": "wls:llanddona-4f0ba5",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.39745271062751,
+      "lon": -4.289049963152735,
+      "name": "MONA EAST",
+      "site_id": "wls:mona-east-a7b500",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.34656727502416,
+      "lon": -4.495165074168451,
+      "name": "MONA WEST",
+      "site_id": "wls:mona-west-1ec368",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.3843721617401,
+      "lon": -4.360529354574069,
+      "name": "MORFA DU",
+      "site_id": "wls:morfa-du-4f2bc0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.42331927689567,
+      "lon": -4.391285792929036,
+      "name": "MYNYDD PANT Y GASEG",
+      "site_id": "wls:mynydd-pant-y-gaseg-a15d8a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.39166913489011,
+      "lon": -4.530894001142731,
+      "name": "MYNYDD Y GARN",
+      "site_id": "wls:mynydd-y-garn-10499a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.40396971448712,
+      "lon": -4.277364285800233,
+      "name": "OGOF FAWR",
+      "site_id": "wls:ogof-fawr-5a14c6",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.40080874102007,
+      "lon": -4.566038670858282,
+      "name": "PENBRYN YR EGLWYS",
+      "site_id": "wls:penbryn-yr-eglwys-e29309",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.31619139147554,
+      "lon": -4.485884749297128,
+      "name": "PENDRE",
+      "site_id": "wls:pendre-7aba3b",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.28120676058704,
+      "lon": -4.207823312232497,
+      "name": "PENTRAETH",
+      "site_id": "wls:pentraeth-997794",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.39058344207736,
+      "lon": -4.272137335857497,
+      "name": "PORTH HELYGEN",
+      "site_id": "wls:porth-helygen-65aa83",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.39801787196794,
+      "lon": -4.570383676424088,
+      "name": "PORTH YR HWCH",
+      "site_id": "wls:porth-yr-hwch-0dd541",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.42089536445471,
+      "lon": -4.3776038959660255,
+      "name": "PORTH YR HWCH",
+      "site_id": "wls:porth-yr-hwch-b762b1",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.262390810196415,
+      "lon": -4.104891314658587,
+      "name": "Red Hill",
+      "site_id": "wls:red-hill-dd4f1f",
+      "site_type": "unknown"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.42170351151546,
+      "lon": -4.382164360157022,
+      "name": "RHIANFA",
+      "site_id": "wls:rhianfa-bfde99",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.25808781839676,
+      "lon": -4.596467412845984,
+      "name": "RHOSCOLYN",
+      "site_id": "wls:rhoscolyn-292a40",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.3783855559442,
+      "lon": -4.390269780160498,
+      "name": "RHOSGOCH",
+      "site_id": "wls:rhosgoch-04c740",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.397539098336466,
+      "lon": -4.284541899555363,
+      "name": "RHOSMYNACH",
+      "site_id": "wls:rhosmynach-3a0ce4",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.308385387155525,
+      "lon": -4.428387355997799,
+      "name": "SHAFT at Geirn",
+      "site_id": "wls:shaft-at-geirn-a53b50",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.4125424418623,
+      "lon": -4.390680875171549,
+      "name": "SHAFT at Pilwrn",
+      "site_id": "wls:shaft-at-pilwrn-9d44f8",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.40429046746073,
+      "lon": -4.3074709089337455,
+      "name": "SHAFT S of Henblas",
+      "site_id": "wls:shaft-s-of-henblas-1441dd",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.41651398299031,
+      "lon": -4.326191918199832,
+      "name": "SHAFTS AND ADIT at Liam Care",
+      "site_id": "wls:shafts-and-adit-at-liam-care-315823",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.40353490478741,
+      "lon": -4.564698285995921,
+      "name": "TALDRWST",
+      "site_id": "wls:taldrwst-48a686",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.42457744390345,
+      "lon": -4.373293812444471,
+      "name": "TY GWYN",
+      "site_id": "wls:ty-gwyn-7e256b",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.39565196931859,
+      "lon": -4.335582708563228,
+      "name": "UNNAMED near St Eilians Cott",
+      "site_id": "wls:unnamed-near-st-eilians-cott-4d2047",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.406549266033174,
+      "lon": -4.2835203338129695,
+      "name": "UNNAMED on cliff SW Tyllau D",
+      "site_id": "wls:unnamed-on-cliff-sw-tyllau-d-848ce1",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.38965667492232,
+      "lon": -4.273591905918318,
+      "name": "UNNAMED SW of Rhos Mynach Is",
+      "site_id": "wls:unnamed-sw-of-rhos-mynach-is-a94405",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:conder-tokens:copper-anglesey",
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-parys-wikipedia"
+      ],
+      "confidence": 0.7,
+      "lat": 53.367440958236216,
+      "lon": -4.485862770792901,
+      "name": "YNYS GWYDDEL",
+      "site_id": "wls:ynys-gwyddel-7b7a4d",
+      "site_type": "mine_underground"
+    }
+  ],
+  "theme": {
+    "citation_ids": [
+      "cite-harris-copper-king-1964",
+      "cite-conder-token-wikipedia",
+      "cite-parys-wikipedia"
+    ],
+    "commodities": [
+      "CU"
+    ],
+    "confidence": 0.9,
+    "date_display": "1768–1817",
+    "date_end": 1817,
+    "date_start": 1768,
+    "description": "Parys Mountain became one of the industrial revolution's great copper mines. Its company paid workers in private copper tokens from 1787, and those tokens helped launch the wider Conder token craze.",
+    "evidence_class": "curated",
+    "id": "hist:theme:conder-tokens",
+    "image_attribution": "Mark.murphy",
+    "image_licence": "CC BY-SA 3.0",
+    "image_licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "image_page_url": "https://commons.wikimedia.org/wiki/File:Parys_mountain.jpg",
+    "image_title": "Parys mountain.jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Parys_mountain.jpg/960px-Parys_mountain.jpg",
+    "kind": "theme",
+    "label": "The Conder token revolution",
+    "lenses": [
+      "money",
+      "place"
+    ],
+    "region": "Anglesey",
+    "subject": "Copper",
+    "subtitle": "Anglesey copper, Parys Mountain and the money that filled a void"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "assets": [],
+  "citation_ids": [
+    "cite-nrw-metal-mine-programme-paper",
+    "cite-nrw-aberpergwm-permit"
+  ],
+  "filings": [],
+  "organisation": {
+    "aliases": [],
+    "as_of": "2026-11-28",
+    "citation_ids": [
+      "cite-nrw-metal-mine-programme-paper",
+      "cite-nrw-aberpergwm-permit"
+    ],
+    "company_number": "",
+    "company_status": "unknown",
+    "history_entity_id": "",
+    "id": "tenure:org:natural-resources-wales",
+    "jurisdiction": "Wales",
+    "kind": "public_body",
+    "label": "Natural Resources Wales"
+  }
+}

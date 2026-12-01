@@ -1,0 +1,80 @@
+{
+  "as_of": "2026-11-28",
+  "assets": 13,
+  "assets_hidden": 0,
+  "assets_without_any_right": [
+    "tenure:asset:clogau",
+    "tenure:asset:cwmystwyth",
+    "tenure:asset:dinorwic",
+    "tenure:asset:dolaucothi",
+    "tenure:asset:dylife",
+    "tenure:asset:great-orme",
+    "tenure:asset:nantymwyn",
+    "tenure:asset:parys-mountain",
+    "tenure:asset:penrhyn",
+    "tenure:asset:van"
+  ],
+  "assets_without_current_operational_status": [
+    "tenure:asset:dolaucothi",
+    "tenure:asset:great-orme",
+    "tenure:asset:penrhyn",
+    "tenure:asset:wales-coal-estate",
+    "tenure:asset:wales-mines-royal"
+  ],
+  "conflicts": [],
+  "filings": 5,
+  "filings_hidden": 0,
+  "generated_at": "2026-11-28T19:19:20+00:00",
+  "notice": {
+    "ownership": "Mineral ownership in England and Wales is not a single register. This is a cited record of rights and status, not a definitive ownership statement.\n"
+  },
+  "organisations": 9,
+  "organisations_hidden": 0,
+  "permits": 1,
+  "permits_hidden": 0,
+  "rights": 3,
+  "rights_hidden": 0,
+  "sites_covered": 11,
+  "status_counts": {
+    "operational": {
+      "closed": 5,
+      "development": 2,
+      "producing": 1
+    },
+    "regulatory": {
+      "remediation": 4
+    },
+    "use": {
+      "museum": 1
+    }
+  },
+  "status_events": 13,
+  "status_events_hidden": 5,
+  "status_taxonomy": {
+    "operational": [
+      "producing",
+      "development",
+      "care_and_maintenance",
+      "mothballed",
+      "dormant_with_support",
+      "closed",
+      "restoration",
+      "unknown"
+    ],
+    "regulatory": [
+      "permit_active",
+      "permit_surrendered",
+      "permit_expired",
+      "remediation",
+      "unknown"
+    ],
+    "use": [
+      "heritage_attraction",
+      "museum",
+      "power_station",
+      "visitor_attraction",
+      "none",
+      "unknown"
+    ]
+  }
+}

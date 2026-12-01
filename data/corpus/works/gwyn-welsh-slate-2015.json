@@ -1,0 +1,33 @@
+{
+  "passages": [],
+  "work": {
+    "access_mode": "citation_only",
+    "attribution": "",
+    "authors": "Gwyn, D.",
+    "citation_id": "cite-gwyn-welsh-slate-2015",
+    "curation_status": "citation_only",
+    "index_status": "citation_only",
+    "licence": "citation-only",
+    "licence_url": "",
+    "n_pages": 0,
+    "n_passages": 0,
+    "note": "",
+    "provider": "google_books",
+    "publisher": "RCAHMW",
+    "relevance": [
+      "slate"
+    ],
+    "rights_jurisdiction": "UK",
+    "rights_status": "in_copyright",
+    "scope": "regional",
+    "source_url": "",
+    "tier": 2,
+    "title": "Welsh Slate: Archaeology and History of an Industry",
+    "topics": [
+      "history",
+      "slate"
+    ],
+    "work_id": "work:gwyn-welsh-slate-2015",
+    "year": 2015
+  }
+}

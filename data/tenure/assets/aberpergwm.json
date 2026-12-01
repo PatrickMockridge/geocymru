@@ -1,0 +1,166 @@
+{
+  "asset": {
+    "as_of": "2026-11-28",
+    "asset_type": "mine",
+    "citation_ids": [
+      "cite-nrw-aberpergwm-permit",
+      "cite-coal-action-network-v-welsh-ministers-2024"
+    ],
+    "commodity_focus": [
+      "COAL"
+    ],
+    "district_id": "district:south_wales_coalfield",
+    "id": "tenure:asset:aberpergwm",
+    "label": "Aberpergwm colliery",
+    "operator_id": "tenure:org:energybuild-mining-ltd",
+    "operator_label": "Energybuild Mining Ltd",
+    "site_ids": [
+      "wls:aberpergwm-mine-de9a3d"
+    ],
+    "status": {
+      "operational": {
+        "as_of": "2026-11-28",
+        "citation_ids": [
+          "cite-coal-action-network-v-welsh-ministers-2024",
+          "cite-nrw-aberpergwm-permit"
+        ],
+        "conflict": false,
+        "detail": "Active underground anthracite mine with a current environmental permit.",
+        "evidence_rank": "regulator",
+        "is_current": true,
+        "is_stale": false,
+        "status": "producing"
+      }
+    }
+  },
+  "citation_ids": [
+    "cite-nrw-aberpergwm-permit",
+    "cite-coal-action-network-v-welsh-ministers-2024"
+  ],
+  "filings": [
+    {
+      "as_of": "2026-11-28",
+      "asset_ids": [
+        "tenure:asset:aberpergwm"
+      ],
+      "basis": "source:companies_house:profile",
+      "citation_id": "cite-companies-house-energybuild",
+      "confidence": 0.95,
+      "display": true,
+      "evidence_class": "stated",
+      "external_id": "04934085",
+      "filed_at": "",
+      "filing_type": "other",
+      "id": "tenure:filing:companies_house:energybuild",
+      "note": "Corporate identity only.",
+      "org_id": "tenure:org:energybuild-mining-ltd",
+      "source_id": "companies_house",
+      "title": "Energybuild Mining Ltd company record",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/04934085"
+    }
+  ],
+  "permits": [
+    {
+      "as_of": "2026-11-28",
+      "asset_id": "tenure:asset:aberpergwm",
+      "basis": "source:nrw:public_register",
+      "citation_ids": [
+        "cite-nrw-aberpergwm-permit"
+      ],
+      "confidence": 0.95,
+      "display": true,
+      "evidence_class": "stated",
+      "holder_kind": "organisation",
+      "holder_label": "Energybuild Mining Ltd",
+      "holder_org_id": "tenure:org:energybuild-mining-ltd",
+      "id": "tenure:permit:aberpergwm-nrw",
+      "note": "A permit is regulatory evidence only; it is not evidence of mineral ownership.",
+      "permit_kind": "environmental_permit",
+      "permit_reference": "NRW public register record 29502",
+      "regulator": "Natural Resources Wales",
+      "status": "active",
+      "valid_from_year": null,
+      "valid_to_year": null
+    }
+  ],
+  "rights": [
+    {
+      "area_ha": null,
+      "as_of": "2026-11-28",
+      "asset_id": "tenure:asset:aberpergwm",
+      "basis": "source:court:ewca_civ_2024_168",
+      "citation_ids": [
+        "cite-coal-action-network-v-welsh-ministers-2024",
+        "cite-nrw-aberpergwm-permit"
+      ],
+      "confidence": 0.95,
+      "display": true,
+      "evidence_class": "stated",
+      "grantor_kind": "public_body",
+      "grantor_label": "Mining Remediation Authority",
+      "grantor_org_id": "tenure:org:mining-remediation-authority",
+      "holder_kind": "organisation",
+      "holder_label": "Energybuild Mining Ltd",
+      "holder_org_id": "tenure:org:energybuild-mining-ltd",
+      "id": "tenure:right:aberpergwm-coal-licence",
+      "instrument_kind": "licence",
+      "instrument_reference": "Coal mining licence granted 1996, varied 2013",
+      "mineral_scope": "Coal mining licence for Aberpergwm",
+      "minerals": [
+        "COAL"
+      ],
+      "note": "A licence to work coal, not ownership of the coal. The licence history is recorded in the 2024 Court of Appeal judgment.\n",
+      "registration_status": "unknown",
+      "right_kind": "coal_licence",
+      "tenure_basis": "licence",
+      "title_number": "",
+      "valid_from_year": 1996,
+      "valid_to_year": null
+    }
+  ],
+  "status": [
+    {
+      "as_of": "2026-11-28",
+      "asset_id": "tenure:asset:aberpergwm",
+      "citation_ids": [
+        "cite-coal-action-network-v-welsh-ministers-2024",
+        "cite-nrw-aberpergwm-permit"
+      ],
+      "confidence": 0.9,
+      "conflict": false,
+      "conflict_ids": [],
+      "dimension": "operational",
+      "event_display": "2026",
+      "event_id": "tenure:event:aberpergwm:2026-01-01:1",
+      "evidence_rank": "regulator",
+      "is_current": true,
+      "is_stale": false,
+      "status": "producing",
+      "status_detail": "Active underground anthracite mine with a current environmental permit."
+    }
+  ],
+  "status_history": [
+    {
+      "announced": "2026-01-01",
+      "as_of": "2026-11-28",
+      "asset_id": "tenure:asset:aberpergwm",
+      "basis": "source:nrw:permit_and_licence_record",
+      "citation_ids": [
+        "cite-nrw-aberpergwm-permit",
+        "cite-coal-action-network-v-welsh-ministers-2024"
+      ],
+      "confidence": 0.9,
+      "dimension": "operational",
+      "display": true,
+      "event_from_display": "2026",
+      "event_from_year": 2026,
+      "event_to_year": null,
+      "evidence_rank": "regulator",
+      "id": "tenure:event:aberpergwm:2026-01-01:1",
+      "note": "The permit establishes a live regulated site, not production on its own; the operator and licence history are recorded in the 2024 judgment.\n",
+      "site_ids": [],
+      "status": "producing",
+      "status_detail": "Active underground anthracite mine with a current environmental permit."
+    }
+  ]
+}

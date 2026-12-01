@@ -1,0 +1,156 @@
+{
+  "anchors": [],
+  "estimates": [
+    {
+      "allocation_share": 0.0,
+      "anchors": 0,
+      "assumptions": "{\"draws\": 20000, \"scenario\": \"prod:dolaucothi-low\"}",
+      "basis": "scenario:prod:dolaucothi-low",
+      "citation_ids": "cite-gcr-dolaucothi",
+      "commodity": "AU",
+      "confidence": 0.3,
+      "estimate_id": "pest:scenario:unit:dolaucothi:dolaucothi-low",
+      "mean_oz": 26700.0,
+      "method": "bayesian_monte_carlo",
+      "n_draws": 20000,
+      "p10_oz": 26700.0,
+      "p50_oz": 26700.0,
+      "p90_oz": 26700.0,
+      "parent_record_id": "rec:dolaucothi-gold",
+      "prior_only": true,
+      "recorded_oz": 0.0,
+      "region_id": "unit:dolaucothi",
+      "scope": "scenario",
+      "tier": "scenario",
+      "unallocated": false,
+      "unit_id": "unit:dolaucothi"
+    },
+    {
+      "allocation_share": 0.0,
+      "anchors": 0,
+      "assumptions": "{\"draws\": 20000, \"scenario\": \"prod:dolaucothi-high\"}",
+      "basis": "scenario:prod:dolaucothi-high",
+      "citation_ids": "cite-gcr-dolaucothi",
+      "commodity": "AU",
+      "confidence": 0.3,
+      "estimate_id": "pest:scenario:unit:dolaucothi:dolaucothi-high",
+      "mean_oz": 1000000.0,
+      "method": "bayesian_monte_carlo",
+      "n_draws": 20000,
+      "p10_oz": 1000000.0,
+      "p50_oz": 1000000.0,
+      "p90_oz": 1000000.0,
+      "parent_record_id": "rec:dolaucothi-gold",
+      "prior_only": true,
+      "recorded_oz": 0.0,
+      "region_id": "unit:dolaucothi",
+      "scope": "scenario",
+      "tier": "scenario",
+      "unallocated": false,
+      "unit_id": "unit:dolaucothi"
+    }
+  ],
+  "model_evidence": [
+    {
+      "cells": 12,
+      "mean_brownfield": 0.0398,
+      "mean_confidence": 0.8085,
+      "mean_geology": 0.8085,
+      "mean_support": 0.0,
+      "model": "placer_gold"
+    },
+    {
+      "cells": 12,
+      "mean_brownfield": 0.0921,
+      "mean_confidence": 0.704,
+      "mean_geology": 0.704,
+      "mean_support": 0.0,
+      "model": "stratabound_au_as"
+    },
+    {
+      "cells": 12,
+      "mean_brownfield": 0.0856,
+      "mean_confidence": 0.5633,
+      "mean_geology": 0.5633,
+      "mean_support": 0.0,
+      "model": "orogenic_gold"
+    },
+    {
+      "cells": 12,
+      "mean_brownfield": 0.0846,
+      "mean_confidence": 0.5535,
+      "mean_geology": 0.5535,
+      "mean_support": 0.0,
+      "model": "polymetallic_vein_ag_au"
+    },
+    {
+      "cells": 12,
+      "mean_brownfield": 0.0847,
+      "mean_confidence": 0.5499,
+      "mean_geology": 0.5499,
+      "mean_support": 0.0,
+      "model": "vms_cu_pb_zn_ag"
+    },
+    {
+      "cells": 12,
+      "mean_brownfield": 0.1086,
+      "mean_confidence": 0.4,
+      "mean_geology": 0.4,
+      "mean_support": 0.0236,
+      "model": "volcanic_hosted_ag_au"
+    },
+    {
+      "cells": 12,
+      "mean_brownfield": 0.1022,
+      "mean_confidence": 0.3783,
+      "mean_geology": 0.3783,
+      "mean_support": 0.0236,
+      "model": "epithermal_au_ag"
+    },
+    {
+      "cells": 12,
+      "mean_brownfield": 0.1022,
+      "mean_confidence": 0.0965,
+      "mean_geology": 0.0965,
+      "mean_support": 0.0236,
+      "model": "porphyry_cu_au_mo"
+    },
+    {
+      "cells": 12,
+      "mean_brownfield": 0.1012,
+      "mean_confidence": 0.0,
+      "mean_geology": 0.0,
+      "mean_support": 0.0236,
+      "model": "carbonate_hosted_cu_ag"
+    },
+    {
+      "cells": 12,
+      "mean_brownfield": 0.071,
+      "mean_confidence": 0.0,
+      "mean_geology": 0.0,
+      "mean_support": 0.0236,
+      "model": "mvt_pb_zn_ag"
+    }
+  ],
+  "region": {
+    "citation_ids": "cite-gcr-v36-wales",
+    "name": "West Wales",
+    "region_id": "west-wales"
+  },
+  "tracts": [],
+  "unit": {
+    "area_km2": 13.548,
+    "boundary_basis": "site_envelope",
+    "boundary_source": "site_envelope",
+    "citation_ids": "cite-gcr-dolaucothi",
+    "commodity": "AU",
+    "deposit_model": "stratabound_au_as",
+    "geom_wkt": "POLYGON ((-3.915892959733394 52.005240904863655, -3.917408877574325 52.005471594820584, -3.921815286638429 52.00629894700524, -3.9231367106259603 52.00659063493096, -3.924406532098666 52.00695944124432, -3.9256129669230284 52.00740194368658, -3.9267448182267315 52.00791403606378, -3.9277915802097447 52.00849096629279, -3.928743535590152 52.009127380437036, -3.929591845783418 52.009817372325436, -3.962963256869493 52.03983834523588, -3.963709237418514 52.040584385621734, -3.964333870935705 52.04137167895698, -3.9648312135447092 52.04219274166888, -3.965196530486738 52.04303976878539, -3.965426341367123 52.04390470808069, -3.9655184535108874 52.04477933658616, -3.965471983100225 52.045655338741305, -3.965287363881922 52.046524385442694, -3.9649663433504108 52.04737821324002, -3.964511966431058 52.04820870292609, -3.963928546807548 52.04900795677259, -3.963221626155364 52.04976837367642, -3.962397921659538 52.050482721499016, -3.9614652623078 52.05114420590919, -3.9604325145587085 52.05174653507161, -3.9593094980874985 52.05228397956216, -3.9581068924088743 52.0527514269377, -3.956836135264991 52.05314443043701, -3.955509313747494 52.053459251347014, -3.9541390491936315 52.05369289462787, -3.952738376957704 52.05384313745518, -3.951320622209518 52.05390855040581, -3.9498992729506917 52.053888511083535, -3.948487851467118 52.05378321005387, -3.947099785451349 52.05359364903105, -3.9457482800320123 52.05332163133414, -3.944446191938342 52.05296974470417, -3.9432059070070173 52.05254133664676, -3.942039222205508 52.05204048253686, -3.9409572333016825 52.051471946791374, -3.9399702292540058 52.05084113748176, -3.8963722535033636 52.020079685414224, -3.895483858116399 52.01938617795501, -3.8947101914611695 52.018642182916956, -3.894058732041998 52.01785489754518, -3.8935357751214235 52.01703193749162, -3.8931463720250346 52.01618126308569, -3.892894281523637 52.01531110228374, -3.8927819337540077 52.01442987104586, -3.8928104070166527 52.01354609191118, -3.8929794176634274 52.01266831156131, -3.8932873231606178 52.01180501816936, -3.8937311382855464 52.01096455933386, -3.8943065642879855 52.01015506139074, -3.895008030723128 52.00938435088165, -3.8958287495414843 52.008659878936506, -3.8967607809041627 52.007988649298234, -3.8977951100804815 52.00737715068339, -3.898921734679886 52.006831294128254, -3.9001297613725225 52.00635635592352, -3.901407511163487 52.005956926684995, -3.9027426322054106 52.005636867049645, -3.904122219063496 52.005399270421435, -3.905532937286738 52.00524643312471, -3.906961152089634 52.00517983225058, -3.9127850167058025 52.00508536652938, -3.914345749610234 52.00511166730889, -3.915892959733394 52.005240904863655))",
+    "name": "Dolaucothi",
+    "notes": "Roman/later gold complex; published as scenarios, not a single total.",
+    "parent_region": "west-wales",
+    "priority": 45,
+    "source_feature_id": "",
+    "unit_id": "unit:dolaucothi"
+  }
+}

@@ -1,0 +1,1420 @@
+{
+  "attribution": "GeoCymru contributors",
+  "citation_ids": [
+    "cite-annels-burnham-dolaucothi-1995",
+    "cite-burnham-burnham-dolaucothi-2004",
+    "cite-coflein-dolaucothi-mine",
+    "cite-coflein-luentinum-fort",
+    "cite-coflein-pumsaint-complex",
+    "cite-davies-history-wales-2007",
+    "cite-dolaucothi-national-trust",
+    "cite-dolaucothi-wikipedia",
+    "cite-gcr-dolaucothi",
+    "cite-rib-luentinum-4854"
+  ],
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "Annels, A.E. and Burnham, B.C. (eds.)",
+      "citation_id": "cite-annels-burnham-dolaucothi-1995",
+      "doi": "",
+      "isbn": "9780905285542",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Specialist site study; geology and mining history.",
+      "passage_id": "",
+      "publisher": "University of Wales, Cardiff",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Dolaucothi Gold Mines: Geology and Mining History",
+      "url": "",
+      "work_id": "",
+      "year": 1995
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Burnham, Barry C. and Burnham, Helen",
+      "citation_id": "cite-burnham-burnham-dolaucothi-2004",
+      "doi": "",
+      "isbn": "1842171127",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Standard archaeological monograph; anchors Roman mining.",
+      "passage_id": "",
+      "publisher": "Oxbow Books, Oxford",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Dolaucothi-Pumsaint: Survey and Excavations at a Roman Gold-Mining Complex, 1987-1999",
+      "url": "",
+      "work_id": "",
+      "year": 2004
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-dolaucothi-mine",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 95141; Dolaucothi mine workings.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Dolaucothi Gold Mine",
+      "url": "https://coflein.gov.uk/en/site/95141/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-luentinum-fort",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 303908; Pumsaint fort.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Luentinum Roman Fort",
+      "url": "https://coflein.gov.uk/en/site/303908/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-pumsaint-complex",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 402260; Pumsaint.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Dolaucothi-Pumsaint Roman Settlement and Mining Complex",
+      "url": "https://coflein.gov.uk/en/site/402260/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Davies, John",
+      "citation_id": "cite-davies-history-wales-2007",
+      "doi": "",
+      "isbn": "9780140284751",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "National context; used only for broad framing.",
+      "passage_id": "",
+      "publisher": "Penguin",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "A History of Wales",
+      "url": "",
+      "work_id": "",
+      "year": 2007
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-dolaucothi-national-trust",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Visitor/closure context only.",
+      "passage_id": "",
+      "publisher": "National Trust",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 3,
+      "title": "Dolaucothi",
+      "url": "https://www.nationaltrust.org.uk/visit/wales/dolaucothi",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-dolaucothi-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Dolaucothi Gold Mines",
+      "url": "https://en.wikipedia.org/wiki/Dolaucothi_Gold_Mines",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Geological Conservation Review",
+      "citation_id": "cite-gcr-dolaucothi",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "GCR site chapter.",
+      "passage_id": "",
+      "publisher": "Geological Conservation Review, Volume 36",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "Dolaucothi Mine",
+      "url": "https://geoguide.scottishgeologytrust.org/p/gcr/gcr36/gcr36_dolaucothimine",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Roman Inscriptions of Britain",
+      "citation_id": "cite-rib-luentinum-4854",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Epigraphic record; traditional identification of Luentinum.",
+      "passage_id": "",
+      "publisher": "Roman Inscriptions of Britain Online",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "4854 - Pumsaint [Luentinum]",
+      "url": "https://romaninscriptionsofbritain.org/place/4854",
+      "work_id": "",
+      "year": null
+    }
+  ],
+  "licence": "CC-BY-4.0",
+  "period": {
+    "display": "AD 43–410",
+    "end_year": 410,
+    "start_year": 43
+  },
+  "region": "Wales",
+  "sections": [
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The Roman conquest of Wales was a long military process, not a single campaign. It brought the region into an imperial economy that demanded metals, and it left a documentary and archaeological record that is far richer than the prehistoric one."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The best-known Roman mining site in Wales is Dolaucothi, where gold was worked on a scale that required an engineered water supply. That is the striking fact: the mine is not just a hole in a hillside. It is a system of leats, reservoirs, channels and working faces laid out to move water and rock."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "roman-wales",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Roman Wales state"
+                }
+              ],
+              "text": "Roman Wales state"
+            },
+            {
+              "kind": "text",
+              "text": " shows the geological frame rather than a set of modern mine pins."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Cited record — Burnham and the GCR account describe leats, reservoirs and hushing at Dolaucothi; the scale implies organisation beyond a single family working."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "\"Imperial logistics\" is an interpretation of the evidence, not a surviving Roman management plan."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "High — the engineering is documented; the exact labour regime is not."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-davies-history-wales-2007",
+        "cite-burnham-burnham-dolaucothi-2004",
+        "cite-gcr-dolaucothi"
+      ],
+      "id": "overview",
+      "state_id": "roman-wales",
+      "title": "A mine that needed a water utility"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The Roman army built forts, roads and supply routes across Wales. Pumsaint is associated with the fort at Luentinum, which stood close to the gold workings at Dolaucothi."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The army was not only a fighting force. It was also an organisation that could survey, engineer and manage resources. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "pumsaint",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Pumsaint state"
+                }
+              ],
+              "text": "Pumsaint state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the history stop for the fort and its relationship to the mine."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The proximity of fort and mine is suggestive, but it does not prove that soldiers stood at the washing tables. It shows that the Roman state had a presence capable of protecting, controlling or taxing the workings. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "pre-roman",
+                "kind": "guide",
+                "section": "reading",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "pre-Roman guide"
+                }
+              ],
+              "text": "pre-Roman guide"
+            },
+            {
+              "kind": "text",
+              "text": " explains the world Rome entered."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-davies-history-wales-2007",
+        "cite-rib-luentinum-4854",
+        "cite-coflein-luentinum-fort"
+      ],
+      "id": "conquest",
+      "state_id": "roman-wales",
+      "title": "Conquest and the army"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Dolaucothi is the principal Roman gold mine in Wales. The workings include open-cast and underground evidence, and the site has been the subject of survey and excavation over many years."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The register's Dolaucothi records are not Roman records. They are the later mine sites published in the modern register, and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "dolaucothi",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Dolaucothi state"
+                }
+              ],
+              "text": "Dolaucothi state"
+            },
+            {
+              "kind": "text",
+              "text": " opens one of them. The Roman evidence is held in the history stop and the cited archaeological reports."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "dolaucothi-structure",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "structure state"
+                }
+              ],
+              "text": "structure state"
+            },
+            {
+              "kind": "text",
+              "text": " adds the modern structural interpretation. It is useful for seeing the trend of the workings, but it is not a Roman survey."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-burnham-burnham-dolaucothi-2004",
+        "cite-coflein-dolaucothi-mine",
+        "cite-gcr-dolaucothi"
+      ],
+      "id": "dolaucothi",
+      "state_id": "dolaucothi",
+      "title": "Dolaucothi"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Roman mining at Dolaucothi used water on a large scale. Leats and reservoirs supplied water for washing ore and for hushing, the technique of using a controlled flood to strip soil and expose rock."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Water did several jobs at once: it revealed the ore, washed the crushed rock and carried away waste. That is why the leats are among the most important surviving features. They show a planned system, not an opportunistic scramble."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "water-power",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "water-power state"
+                }
+              ],
+              "text": "water-power state"
+            },
+            {
+              "kind": "text",
+              "text": " shows the site and its rivers with the terrain tilted. The map does not reconstruct the Roman leat network, and the guide does not present the modern watercourses as Roman engineering."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Register — the modern structural and terrain layers describe the present landscape; the Roman leat network is known from archaeology."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "Do not read the modern trend or the modern stream as the Roman water system."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "Low — the modern structure is not a Roman engineering model."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-burnham-burnham-dolaucothi-2004",
+        "cite-annels-burnham-dolaucothi-1995",
+        "cite-gcr-dolaucothi"
+      ],
+      "id": "water-power",
+      "state_id": "water-power",
+      "title": "Water power and hushing"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Pumsaint is the small settlement associated with the Roman fort at Luentinum. The fort and the mine lie close together, which makes the relationship between military control and mineral production a natural question."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The evidence supports a Roman military and administrative presence. It does not support a simple story in which soldiers mined every ounce of gold themselves. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "pumsaint",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Pumsaint state"
+                }
+              ],
+              "text": "Pumsaint state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the history stop."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The wider point is that Rome's mining economy was a system of roads, forts, supply and law. The mine was one node in that system."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-coflein-pumsaint-complex",
+        "cite-coflein-luentinum-fort",
+        "cite-rib-luentinum-4854"
+      ],
+      "id": "pumsaint",
+      "state_id": "pumsaint",
+      "title": "Pumsaint and Luentinum"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Roman mining at Dolaucothi is documented, but the end of Roman rule did not leave a continuous written record of the site. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "post-roman",
+                "kind": "guide",
+                "section": "dolaucothi-gap",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "post-Roman guide"
+                }
+              ],
+              "text": "post-Roman guide"
+            },
+            {
+              "kind": "text",
+              "text": " treats that gap explicitly."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-gold",
+                "kind": "guide",
+                "section": "dolaucothi",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Gold guide"
+                }
+              ],
+              "text": "Welsh Gold guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the later history of Dolaucothi and the Dolgellau gold belt. The Roman guide stops at the end of the Roman period, when the evidence changes from engineering and administration to silence and inference."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-burnham-burnham-dolaucothi-2004",
+        "cite-davies-history-wales-2007",
+        "cite-coflein-dolaucothi-mine"
+      ],
+      "id": "legacy",
+      "state_id": "roman-record",
+      "title": "The Roman legacy"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The register's Dolaucothi pins are modern site records, not Roman features. The guide uses them as location anchors and keeps the Roman claims in the history stop and the archaeological sources."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The geology is the BGS 1:625,000 regional map. It is not a site-scale survey of the Roman workings. No production estimate for Roman gold is offered here, because no Roman production account survives."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "A modern site record at a Roman mine is a location, not a date. Read the history stop before treating the pin as Roman."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "post-roman",
+                "kind": "guide",
+                "section": "dolaucothi-gap",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "post-Roman guide"
+                }
+              ],
+              "text": "post-Roman guide"
+            },
+            {
+              "kind": "text",
+              "text": " continues the story where the documentary record thins."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-burnham-burnham-dolaucothi-2004",
+        "cite-coflein-dolaucothi-mine",
+        "cite-gcr-dolaucothi"
+      ],
+      "id": "reading",
+      "state_id": "roman-record",
+      "title": "Reading the Roman map"
+    }
+  ],
+  "slug": "roman",
+  "start_state": {
+    "colourBy": "site_type",
+    "filters": {
+      "commodities": [
+        "AU",
+        "AG",
+        "CU",
+        "PB",
+        "ZN",
+        "FE",
+        "MN",
+        "CO",
+        "NI",
+        "SB",
+        "AS",
+        "BA",
+        "CALCITE",
+        "COAL",
+        "SLATE",
+        "STONE",
+        "NONE"
+      ],
+      "districts": [
+        "great_orme",
+        "dolaucothi",
+        "coed_y_brenin",
+        "dolgellau_gold_belt",
+        "anglesey",
+        "south_wales_coalfield",
+        "pembrokeshire_anthracite",
+        "harlech_dome",
+        "halkyn_minera",
+        "snowdonia",
+        "slate_belt",
+        "llanharry",
+        "welsh_borderland",
+        "central_wales",
+        "south_wales_limestone",
+        "west_wales",
+        "north_east_wales",
+        "mid_wales",
+        "unassigned"
+      ],
+      "minConfidence": 0.0,
+      "minSources": 1,
+      "sources": [
+        "minescan",
+        "metal_mines",
+        "wikidata"
+      ],
+      "types": [
+        "mine_underground",
+        "workings",
+        "quarry",
+        "opencast",
+        "mineralisation",
+        "unknown"
+      ],
+      "yearMax": 9999,
+      "yearMin": 0
+    },
+    "focus": {
+      "kind": "none"
+    },
+    "layers": {
+      "alluvial_gold": false,
+      "bedrock": true,
+      "contours": false,
+      "districts": false,
+      "faults": true,
+      "gcr": true,
+      "gold_targets": false,
+      "heritage": false,
+      "hillshade": true,
+      "hypsometric": false,
+      "mine_structure": false,
+      "quarry_exposure": false,
+      "railways": false,
+      "railways_heritage": false,
+      "railways_historic": false,
+      "railways_historical": false,
+      "rigs": false,
+      "silver_targets": false,
+      "sites": false,
+      "superficial": true,
+      "wfd_rivers": false
+    },
+    "precious": {
+      "kind": "off"
+    },
+    "query": "",
+    "synthesis": "off",
+    "terrain3d": false,
+    "view": {
+      "lat": 52.4,
+      "lon": -3.6,
+      "z": 7.4
+    }
+  },
+  "states": {
+    "dolaucothi": {
+      "label": "Dolaucothi gold mine",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "dolaucothi"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:dolaucothi-74a4a6",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.043,
+          "lon": -3.949,
+          "z": 13.0
+        }
+      }
+    },
+    "dolaucothi-ogofau": {
+      "label": "Dolaucothi Ogofau",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "dolaucothi"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:dolaucothi-ogofau-9a9461",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.043,
+          "lon": -3.949,
+          "z": 13.0
+        }
+      }
+    },
+    "dolaucothi-structure": {
+      "label": "The structural setting at Dolaucothi",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "dolaucothi"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:dolaucothi-74a4a6",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": true,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.043,
+          "lon": -3.949,
+          "z": 13.0
+        }
+      }
+    },
+    "pumsaint": {
+      "label": "Pumsaint and Luentinum",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "dolaucothi"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "roman-mining",
+          "kind": "stop",
+          "stop": 2
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.05,
+          "lon": -3.97,
+          "z": 13.0
+        }
+      }
+    },
+    "roman-record": {
+      "label": "The Roman mining record",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "dolaucothi"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.043,
+          "lon": -3.949,
+          "z": 12.0
+        }
+      }
+    },
+    "roman-wales": {
+      "label": "Roman Wales",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": true,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": true,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.4,
+          "lon": -3.6,
+          "z": 7.4
+        }
+      }
+    },
+    "water-power": {
+      "label": "Roman water power at Dolaucothi",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "dolaucothi"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "roman-mining",
+          "kind": "stop",
+          "stop": 1
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": true
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 52.043,
+          "lon": -3.949,
+          "z": 13.5
+        }
+      }
+    }
+  },
+  "subject": "Gold",
+  "subtitle": "Dolaucothi, water power and the Roman mining economy",
+  "summary": "The Roman conquest brought Dolaucothi into a wider imperial economy. This guide follows the gold mine, its water systems and the fort at Pumsaint, and separates the Roman evidence from the later mines recorded in the register.",
+  "theme": {
+    "id": "hist:theme:roman-mining",
+    "image": {
+      "attribution": "Hywel Williams",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Dolaucothi_gold_mine_-_geograph.org.uk_-_390668.jpg",
+      "title": "Dolaucothi gold mine - geograph.org.uk - 390668.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Dolaucothi_gold_mine_-_geograph.org.uk_-_390668.jpg"
+    },
+    "label": "Roman gold at Dolaucothi",
+    "slug": "roman-mining"
+  },
+  "title": "Roman Wales"
+}

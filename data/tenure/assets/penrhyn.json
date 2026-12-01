@@ -1,0 +1,29 @@
+{
+  "asset": {
+    "as_of": "2026-11-28",
+    "asset_type": "quarry",
+    "citation_ids": [
+      "cite-welsh-slate-2026-penrhyn"
+    ],
+    "commodity_focus": [
+      "SLATE"
+    ],
+    "district_id": "district:slate_belt",
+    "id": "tenure:asset:penrhyn",
+    "label": "Penrhyn quarry",
+    "operator_id": "tenure:org:breedon-group-plc",
+    "operator_label": "Breedon Group plc",
+    "site_ids": [
+      "wls:penrhyn-quarry-63d24f"
+    ],
+    "status": {}
+  },
+  "citation_ids": [
+    "cite-welsh-slate-2026-penrhyn"
+  ],
+  "filings": [],
+  "permits": [],
+  "rights": [],
+  "status": [],
+  "status_history": []
+}

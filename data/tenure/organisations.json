@@ -1,0 +1,148 @@
+[
+  {
+    "aliases": [
+      "National Museum Wales",
+      "National Slate Museum"
+    ],
+    "as_of": "2026-11-28",
+    "citation_ids": [
+      "cite-national-slate-museum-dinorwic"
+    ],
+    "company_number": "",
+    "company_status": "unknown",
+    "history_entity_id": "",
+    "id": "tenure:org:amgueddfa-cymru",
+    "jurisdiction": "Wales",
+    "kind": "public_body",
+    "label": "Amgueddfa Cymru"
+  },
+  {
+    "aliases": [
+      "Anglesey Mining"
+    ],
+    "as_of": "2026-11-20",
+    "citation_ids": [
+      "cite-companies-house-anglesey-mining",
+      "cite-anglesey-mining-2026-annual-report"
+    ],
+    "company_number": "01879499",
+    "company_status": "active",
+    "history_entity_id": "",
+    "id": "tenure:org:anglesey-mining-plc",
+    "jurisdiction": "England and Wales",
+    "kind": "company",
+    "label": "Anglesey Mining plc"
+  },
+  {
+    "aliases": [
+      "Alba Mineral Resources plc",
+      "Alba Mineral Resources"
+    ],
+    "as_of": "2026-06-16",
+    "citation_ids": [
+      "cite-arkadian-rns-2026-05-20",
+      "cite-arkadian-rns-2026-06-16"
+    ],
+    "company_number": "",
+    "company_status": "active",
+    "history_entity_id": "",
+    "id": "tenure:org:arkadian-strategic-metals-plc",
+    "jurisdiction": "England and Wales",
+    "kind": "company",
+    "label": "Arkadian Strategic Metals plc"
+  },
+  {
+    "aliases": [
+      "Welsh Slate",
+      "Breedon"
+    ],
+    "as_of": "2026-07-20",
+    "citation_ids": [
+      "cite-welsh-slate-2026-penrhyn"
+    ],
+    "company_number": "",
+    "company_status": "active",
+    "history_entity_id": "",
+    "id": "tenure:org:breedon-group-plc",
+    "jurisdiction": "England and Wales",
+    "kind": "company",
+    "label": "Breedon Group plc"
+  },
+  {
+    "aliases": [],
+    "as_of": "2026-11-28",
+    "citation_ids": [
+      "cite-crown-estate-mines-royal"
+    ],
+    "company_number": "",
+    "company_status": "unknown",
+    "history_entity_id": "hist:organisation:crown-estate",
+    "id": "tenure:org:crown-estate",
+    "jurisdiction": "England, Wales and Northern Ireland",
+    "kind": "crown",
+    "label": "The Crown Estate"
+  },
+  {
+    "aliases": [
+      "Energybuild"
+    ],
+    "as_of": "2026-11-20",
+    "citation_ids": [
+      "cite-companies-house-energybuild",
+      "cite-coal-action-network-v-welsh-ministers-2024"
+    ],
+    "company_number": "04934085",
+    "company_status": "active",
+    "history_entity_id": "",
+    "id": "tenure:org:energybuild-mining-ltd",
+    "jurisdiction": "England and Wales",
+    "kind": "company",
+    "label": "Energybuild Mining Ltd"
+  },
+  {
+    "aliases": [
+      "Coal Authority"
+    ],
+    "as_of": "2026-11-28",
+    "citation_ids": [
+      "cite-mra-coal-licence-areas",
+      "cite-coal-industry-act-1994"
+    ],
+    "company_number": "",
+    "company_status": "unknown",
+    "history_entity_id": "",
+    "id": "tenure:org:mining-remediation-authority",
+    "jurisdiction": "England and Wales",
+    "kind": "public_body",
+    "label": "Mining Remediation Authority"
+  },
+  {
+    "aliases": [],
+    "as_of": "2026-11-28",
+    "citation_ids": [
+      "cite-national-trust-dolaucothi"
+    ],
+    "company_number": "",
+    "company_status": "unknown",
+    "history_entity_id": "",
+    "id": "tenure:org:national-trust",
+    "jurisdiction": "England and Wales",
+    "kind": "charity",
+    "label": "National Trust"
+  },
+  {
+    "aliases": [],
+    "as_of": "2026-11-28",
+    "citation_ids": [
+      "cite-nrw-metal-mine-programme-paper",
+      "cite-nrw-aberpergwm-permit"
+    ],
+    "company_number": "",
+    "company_status": "unknown",
+    "history_entity_id": "",
+    "id": "tenure:org:natural-resources-wales",
+    "jurisdiction": "Wales",
+    "kind": "public_body",
+    "label": "Natural Resources Wales"
+  }
+]

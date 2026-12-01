@@ -1,0 +1,130 @@
+[
+  {
+    "basis": "In copyright; Internet Archive copy is controlled digital lending.",
+    "jurisdiction": "UK",
+    "licence": "citation-only",
+    "licence_url": "",
+    "status": "in_copyright",
+    "work_id": "work:bassett-bibliography-1963"
+  },
+  {
+    "basis": "In copyright; purchasable.",
+    "jurisdiction": "UK",
+    "licence": "citation-only",
+    "licence_url": "",
+    "status": "in_copyright",
+    "work_id": "work:burnham-dolaucothi-2004"
+  },
+  {
+    "basis": "Cadw copyright statement permits reuse under the Open Government Licence.",
+    "jurisdiction": "UK",
+    "licence": "OGL-3.0",
+    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "status": "ogl",
+    "work_id": "work:cadw-blaenau-ffestiniog-2016"
+  },
+  {
+    "basis": "Published 1846; authors died 1855 and 1891. Internet Archive full view.",
+    "jurisdiction": "UK and US",
+    "licence": "Public domain",
+    "licence_url": "",
+    "status": "public_domain",
+    "work_id": "work:de-la-beche-memoirs-1846"
+  },
+  {
+    "basis": "Published 1881; author died 1882. Internet Archive marks NOT_IN_COPYRIGHT.",
+    "jurisdiction": "UK and US",
+    "licence": "Public domain",
+    "licence_url": "",
+    "status": "public_domain",
+    "work_id": "work:francis-swansea-copper-1881"
+  },
+  {
+    "basis": "Published 1882; author died 1924. Internet Archive marks NOT_IN_COPYRIGHT.",
+    "jurisdiction": "UK and US",
+    "licence": "Public domain",
+    "licence_url": "",
+    "status": "public_domain",
+    "work_id": "work:geikie-textbook-geology-1882"
+  },
+  {
+    "basis": "In copyright; no official open PDF.",
+    "jurisdiction": "UK",
+    "licence": "citation-only",
+    "licence_url": "",
+    "status": "in_copyright",
+    "work_id": "work:gwyn-welsh-slate-2015"
+  },
+  {
+    "basis": "BGS Earthwise content is published under the Open Government Licence.",
+    "jurisdiction": "UK",
+    "licence": "OGL-3.0",
+    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "status": "ogl",
+    "work_id": "work:howells-brg-wales-2007"
+  },
+  {
+    "basis": "Published 1872; author died 1871. Public domain by date and author death.",
+    "jurisdiction": "UK and US",
+    "licence": "Public domain",
+    "licence_url": "",
+    "status": "public_domain",
+    "work_id": "work:murchison-siluria-1872"
+  },
+  {
+    "basis": "Published 1839; author died 1871. Internet Archive item carries a Public Domain Mark.",
+    "jurisdiction": "UK and US",
+    "licence": "Public domain",
+    "licence_url": "",
+    "status": "public_domain",
+    "work_id": "work:murchison-silurian-1839"
+  },
+  {
+    "basis": "Author died 1967; UK copyright runs to 2038. No verified open scan.",
+    "jurisdiction": "UK",
+    "licence": "citation-only",
+    "licence_url": "",
+    "status": "in_copyright",
+    "work_id": "work:otjones-lead-zinc-1922"
+  },
+  {
+    "basis": "Published 1866; authors died 1891 and 1869. Internet Archive marks NOT_IN_COPYRIGHT.",
+    "jurisdiction": "UK and US",
+    "licence": "Public domain",
+    "licence_url": "",
+    "status": "public_domain",
+    "work_id": "work:ramsay-geology-north-wales-1866"
+  },
+  {
+    "basis": "Published 1908; Strahan died 1928. Internet Archive marks NOT_IN_COPYRIGHT.",
+    "jurisdiction": "UK and US",
+    "licence": "Public domain",
+    "licence_url": "",
+    "status": "public_domain",
+    "work_id": "work:strahan-coals-south-wales-1908"
+  },
+  {
+    "basis": "Published before 1931; Strahan died 1928. Internet Archive marks NOT_IN_COPYRIGHT.",
+    "jurisdiction": "UK and US",
+    "licence": "Public domain",
+    "licence_url": "",
+    "status": "public_domain",
+    "work_id": "work:strahan-south-wales-coalfield-1899"
+  },
+  {
+    "basis": "Published 1903; author died 1913. Internet Archive marks NOT_IN_COPYRIGHT.",
+    "jurisdiction": "UK and US",
+    "licence": "Public domain",
+    "licence_url": "",
+    "status": "public_domain",
+    "work_id": "work:wilkins-iron-steel-wales-1903"
+  },
+  {
+    "basis": "Published 1887; author died 1914. Internet Archive marks NOT_IN_COPYRIGHT.",
+    "jurisdiction": "UK and US",
+    "licence": "Public domain",
+    "licence_url": "",
+    "status": "public_domain",
+    "work_id": "work:woodward-geology-england-wales-1887"
+  }
+]

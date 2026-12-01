@@ -1,0 +1,11 @@
+[
+  {
+    "bytes": 799,
+    "content_type": "application/json",
+    "fetched_at": "2026-11-28T19:06:21+00:00",
+    "file": "mra/objects/319d27b2e2a34f9870699a82e2d80ab9fbe54a4673aab624dd319597a94f5c73",
+    "sha256": "319d27b2e2a34f9870699a82e2d80ab9fbe54a4673aab624dd319597a94f5c73",
+    "source_id": "mra",
+    "url": "https://ckan.publishing.service.gov.uk/api/3/action/package_show?id=coal-mining-licence-area"
+  }
+]

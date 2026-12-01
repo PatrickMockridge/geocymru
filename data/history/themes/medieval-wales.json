@@ -1,0 +1,219 @@
+{
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "Lewis, W.J.",
+      "citation_id": "cite-lewis-lead-mining-1967",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Standard national monograph on Welsh lead mining.",
+      "passage_id": "",
+      "publisher": "University of Wales Press, Cardiff",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Lead Mining in Wales",
+      "url": "https://openlibrary.org/search?q=Lead+Mining+in+Wales+Lewis",
+      "work_id": "",
+      "year": 1967
+    },
+    {
+      "accessed": "2026-11-29",
+      "authors": "Davies, R. R.",
+      "citation_id": "cite-davies-age-of-conquest-2000",
+      "doi": "",
+      "isbn": "0-19-820878-2",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Paperback edition; first published 1987.",
+      "passage_id": "",
+      "publisher": "Oxford University Press",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "The Age of Conquest: Wales 1063–1415",
+      "url": "",
+      "work_id": "",
+      "year": 2000
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Davies, John",
+      "citation_id": "cite-davies-history-wales-2007",
+      "doi": "",
+      "isbn": "9780140284751",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "National context; used only for broad framing.",
+      "passage_id": "",
+      "publisher": "Penguin",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "A History of Wales",
+      "url": "",
+      "work_id": "",
+      "year": 2007
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-cwmystwyth-115",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 115; Cwmystwyth and Copa Hill.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Cwmystwyth Mines",
+      "url": "https://coflein.gov.uk/en/site/115/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Bick, D.",
+      "citation_id": "cite-bick-mid-wales",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Specialist regional mine history.",
+      "passage_id": "",
+      "publisher": "Pound House",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Old Metal Mines of Mid-Wales (5 parts)",
+      "url": "https://www.pbfa.org/books/the-old-metal-mines-of-mid-wales-volumes-i-v",
+      "work_id": "",
+      "year": 1974
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Hughes, S.J.S.",
+      "citation_id": "cite-hughes-cwmystwyth-1981",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Site history; lead then zinc.",
+      "passage_id": "",
+      "publisher": "Northern Mine Research Society, British Mining No. 17",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Cwmystwyth Mines",
+      "url": "https://openlibrary.org/search?q=The+Cwmystwyth+Mines+Hughes",
+      "work_id": "",
+      "year": 1981
+    }
+  ],
+  "context_sites": [],
+  "documented_sites": [],
+  "stops": [
+    {
+      "citation_ids": [
+        "cite-davies-age-of-conquest-2000",
+        "cite-coflein-cwmystwyth-115",
+        "cite-hughes-cwmystwyth-1981"
+      ],
+      "entity_ids": [
+        "hist:place:cwmystwyth"
+      ],
+      "lat": 52.417,
+      "lon": -3.75,
+      "node_id": "hist:place:cwmystwyth",
+      "site_ids": [],
+      "stop_index": 0,
+      "text": "Cwmystwyth has one of the longest mining histories in Wales. Coflein records that the site may have prehistoric and medieval origins, and that it was worked in the Roman period and later by Cistercian monks from Strata Florida Abbey.\n\n\nThe register pin is the later mine, worked from the nineteenth century. The medieval evidence is documented at the place, not in the modern site record, and the guide keeps that distinction.\n",
+      "theme_id": "hist:theme:medieval-wales",
+      "title": "Cwmystwyth and the Cistercians",
+      "zoom": 13.0
+    },
+    {
+      "citation_ids": [
+        "cite-lewis-lead-mining-1967",
+        "cite-davies-age-of-conquest-2000",
+        "cite-bick-mid-wales"
+      ],
+      "entity_ids": [
+        "hist:place:cardiganshire-orefield"
+      ],
+      "lat": 52.35,
+      "lon": -3.85,
+      "node_id": "hist:place:cardiganshire-orefield",
+      "site_ids": [],
+      "stop_index": 1,
+      "text": "The lead–silver orefield of Cardiganshire was worked in the medieval period and again on a larger scale in the nineteenth century. The documented district is a regional frame, not a single mine.\n\n\nLewis's study of lead mining in Wales sets out the long chronology. Medieval workings are often obscured by later activity, so the surface remains are not a reliable guide to the earliest phases.\n",
+      "theme_id": "hist:theme:medieval-wales",
+      "title": "The Cardiganshire lead field",
+      "zoom": 10.0
+    },
+    {
+      "citation_ids": [
+        "cite-davies-age-of-conquest-2000",
+        "cite-davies-history-wales-2007"
+      ],
+      "entity_ids": [
+        "hist:place:wales"
+      ],
+      "lat": 52.4,
+      "lon": -3.6,
+      "node_id": "hist:place:wales",
+      "site_ids": [],
+      "stop_index": 2,
+      "text": "Medieval Wales was not a single legal system. Native princes, marcher lords and monastic houses held different rights over land and minerals, and the records of those rights are uneven.\n\n\nThe Crown's later claim to gold and silver mines grew out of this layered world, but the medieval period should not be read backwards from the Tudor Mines Royal. The guide treats the medieval evidence on its own terms.\n",
+      "theme_id": "hist:theme:medieval-wales",
+      "title": "Lordship and mineral rights",
+      "zoom": 8.0
+    }
+  ],
+  "thematic_sites": [],
+  "theme": {
+    "citation_ids": [
+      "cite-lewis-lead-mining-1967",
+      "cite-davies-age-of-conquest-2000",
+      "cite-coflein-cwmystwyth-115"
+    ],
+    "commodities": [
+      "PB",
+      "AG"
+    ],
+    "confidence": 0.9,
+    "date_display": "1066–1485",
+    "date_end": 1485,
+    "date_start": 1066,
+    "description": "Medieval Wales was a world of native princes, marcher lords and monastic estates. Lead and silver were worked in several districts, and the documentary record begins to name mines, rents and rights.",
+    "evidence_class": "curated",
+    "id": "hist:theme:medieval-wales",
+    "kind": "theme",
+    "label": "Medieval Wales",
+    "lenses": [
+      "period",
+      "resource",
+      "place"
+    ],
+    "region": "Wales",
+    "subject": "Cross-cutting",
+    "subtitle": "Lead, silver, monasteries and lordship"
+  }
+}

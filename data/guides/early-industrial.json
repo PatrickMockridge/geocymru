@@ -1,0 +1,1929 @@
+{
+  "attribution": "GeoCymru contributors",
+  "citation_ids": [
+    "cite-blaenavon-unesco",
+    "cite-cadw-hafod",
+    "cite-coflein-cyfarthfa",
+    "cite-coflein-dowlais",
+    "cite-coflein-parys",
+    "cite-coflein-penrhyn",
+    "cite-cyfarthfa-wikipedia",
+    "cite-davies-history-wales-2007",
+    "cite-dowlais-wikipedia",
+    "cite-evans-miskell-swansea-copper-2020",
+    "cite-gcr-parys",
+    "cite-gwyn-welsh-slate-2015",
+    "cite-hadfield-canals-south-wales-1960",
+    "cite-harris-copper-king-1964",
+    "cite-hbci-vol3-church-1986",
+    "cite-richards-slate-quarrying-2007",
+    "cite-trevithick-wikipedia",
+    "cite-wilkins-iron-steel-wales-1903",
+    "cite-williams-merthyr-rising-1978"
+  ],
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "UNESCO World Heritage Centre",
+      "citation_id": "cite-blaenavon-unesco",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Official designation record.",
+      "passage_id": "",
+      "publisher": "UNESCO World Heritage Centre",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Blaenavon Industrial Landscape",
+      "url": "https://whc.unesco.org/en/list/984/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Cadw",
+      "citation_id": "cite-cadw-hafod",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "National heritage assessment; Hafod, Morfa and the Lower Swansea Valley.",
+      "passage_id": "",
+      "publisher": "Cadw",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Hafod and the Lower Swansea Valley",
+      "url": "https://cadw.gov.wales/sites/default/files/2019-05/Hafod%20and%20the%20Lower%20Swansea%20Valley-%20Understanding%20Urban%20Character_0.pdf",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-cyfarthfa",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 34122; Cyfarthfa.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Cyfarthfa Ironworks",
+      "url": "https://coflein.gov.uk/en/site/34122/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-dowlais",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 34084; Dowlais.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Dowlais Ironworks",
+      "url": "https://coflein.gov.uk/en/site/34084/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-parys",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 41173; Rowland Pugh's Great Lode, 2 March 1768.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Parys Mountain copper mine",
+      "url": "https://coflein.gov.uk/en/site/41173/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-penrhyn",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 40564; Penrhyn.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Penrhyn Quarry",
+      "url": "https://coflein.gov.uk/en/site/40564/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-cyfarthfa-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Cyfarthfa Ironworks",
+      "url": "https://en.wikipedia.org/wiki/Cyfarthfa_Ironworks",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Davies, John",
+      "citation_id": "cite-davies-history-wales-2007",
+      "doi": "",
+      "isbn": "9780140284751",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "National context; used only for broad framing.",
+      "passage_id": "",
+      "publisher": "Penguin",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "A History of Wales",
+      "url": "",
+      "work_id": "",
+      "year": 2007
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-dowlais-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Dowlais Ironworks",
+      "url": "https://en.wikipedia.org/wiki/Dowlais_Ironworks",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Evans, Chris and Miskell, Louise",
+      "citation_id": "cite-evans-miskell-swansea-copper-2020",
+      "doi": "",
+      "isbn": "9781421439112",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "University-press synthesis; anchors Swansea smelting.",
+      "passage_id": "",
+      "publisher": "Johns Hopkins University Press",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 1,
+      "title": "Swansea Copper: A Global History",
+      "url": "",
+      "work_id": "",
+      "year": 2020
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Geological Conservation Review",
+      "citation_id": "cite-gcr-parys",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "GCR site chapter.",
+      "passage_id": "",
+      "publisher": "Geological Conservation Review, Volume 36",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "Parys Mountain",
+      "url": "https://geoguide.scottishgeologytrust.org/p/gcr/gcr36/gcr36_parysmountain",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Gwyn, David",
+      "citation_id": "cite-gwyn-welsh-slate-2015",
+      "doi": "",
+      "isbn": "9781871184518",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "RCAHMW national synthesis; anchors the slate theme.",
+      "passage_id": "",
+      "publisher": "Royal Commission on the Ancient and Historical Monuments of Wales",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Welsh Slate: Archaeology and History of an Industry",
+      "url": "",
+      "work_id": "",
+      "year": 2015
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Hadfield, Charles",
+      "citation_id": "cite-hadfield-canals-south-wales-1960",
+      "doi": "",
+      "isbn": "0715340271",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Canal history; Swansea Canal.",
+      "passage_id": "",
+      "publisher": "University of Wales Press",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Canals of South Wales and the Border",
+      "url": "",
+      "work_id": "",
+      "year": 1960
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Harris, J.R.",
+      "citation_id": "cite-harris-copper-king-1964",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "University-press biography; anchors Parys, Anglesey copper and Swansea links.",
+      "passage_id": "",
+      "publisher": "Liverpool University Press",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "The Copper King: A Biography of Thomas Williams of Llanidan",
+      "url": "https://openlibrary.org/search?q=The+Copper+King+Harris",
+      "work_id": "",
+      "year": 1964
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Church, Roy, with Hall, Alan and Kanefsky, John",
+      "citation_id": "cite-hbci-vol3-church-1986",
+      "doi": "",
+      "isbn": "0198282842",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "National coal-industry synthesis; steam coal, trade and labour.",
+      "passage_id": "",
+      "publisher": "Clarendon Press / Oxford University Press",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "The History of the British Coal Industry, vol. 3: 1830-1913, Victorian Pre-eminence",
+      "url": "",
+      "work_id": "",
+      "year": 1986
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Richards, Alun John",
+      "citation_id": "cite-richards-slate-quarrying-2007",
+      "doi": "",
+      "isbn": "9781845270261",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Specialist survey; 2nd revised edition (1st 1995).",
+      "passage_id": "",
+      "publisher": "Gwasg Carreg Gwalch",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 2,
+      "title": "Slate Quarrying in Wales",
+      "url": "",
+      "work_id": "",
+      "year": 2007
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-trevithick-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Richard Trevithick",
+      "url": "https://en.wikipedia.org/wiki/Richard_Trevithick",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Wilkins, C.",
+      "citation_id": "cite-wilkins-iron-steel-wales-1903",
+      "doi": "",
+      "isbn": "",
+      "licence": "public-domain",
+      "licence_url": "",
+      "locator": "",
+      "note": "Merthyr, Blaenavon and the Welsh iron and tinplate trades.",
+      "passage_id": "",
+      "publisher": "Joseph Williams",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "The History of the Iron, Steel, Tinplate and other Trades of Wales",
+      "url": "https://archive.org/details/historyofironste00wilkrich",
+      "work_id": "work:wilkins-iron-steel-wales-1903",
+      "year": 1903
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Williams, Gwyn A.",
+      "citation_id": "cite-williams-merthyr-rising-1978",
+      "doi": "",
+      "isbn": "0856644935",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Standard scholarly monograph; Merthyr Rising.",
+      "passage_id": "",
+      "publisher": "Croom Helm, London",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "The Merthyr Rising",
+      "url": "",
+      "work_id": "",
+      "year": 1978
+    }
+  ],
+  "licence": "CC-BY-4.0",
+  "period": {
+    "display": "c. 1700–1837",
+    "end_year": 1837,
+    "start_year": 1700
+  },
+  "region": "Wales",
+  "sections": [
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The industrial revolution reached Wales through iron, copper and slate. Merthyr Tydfil became one of the great iron-making districts of Britain, Parys Mountain dominated the copper trade for a generation, and the slate quarries of the north-west employed thousands."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The obvious explanation is technology: furnaces, steam engines, pumps. But the first industrial Wales was also a transport problem. The ore, coal, limestone and slate were heavy, and most of the works sat inland. The decisive question was how to move tonnes to water."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "early-industrial",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "early industrial state"
+                }
+              ],
+              "text": "early industrial state"
+            },
+            {
+              "kind": "text",
+              "text": " filters the register to iron, copper and slate. It is a view of recorded sites, not a complete census of every works or quarry."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Cited record — Wilkins, Harris and Hadfield document inland works, canals and tramroads; the transport constraint is explicit in the sources."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "Transport was a necessary condition, not the only cause of industrial growth."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "High — the geography and haulage problem are well documented."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-wilkins-iron-steel-wales-1903",
+        "cite-harris-copper-king-1964",
+        "cite-gwyn-welsh-slate-2015"
+      ],
+      "id": "overview",
+      "state_id": "early-industrial",
+      "title": "A transport problem before a technology story"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Merthyr Tydfil was the centre of the Welsh iron industry. Cyfarthfa, Dowlais and Penydarren were ironworks on a scale that drew labour, capital and transport into the heads of the valleys."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Merthyr had iron ore, coal and limestone close together, but it did not have a navigable river. The works therefore depended on tramroads and, later, the Glamorganshire Canal to get iron to Cardiff. The town grew around a transport solution as much as around a furnace."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "merthyr",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Merthyr state"
+                }
+              ],
+              "text": "Merthyr state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the history stop, filters the register to iron sites in the coalfield and limestone districts, and tilts the terrain so the valley routes are visible."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-wilkins-iron-steel-wales-1903",
+        "cite-coflein-cyfarthfa",
+        "cite-coflein-dowlais"
+      ],
+      "id": "merthyr",
+      "state_id": "merthyr",
+      "title": "Merthyr Tydfil"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Parys Mountain, near Amlwch, became one of the most productive copper mines of the late eighteenth century. Its ore was worked in open casts and underground, and its company helped finance the wider copper trade."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Thomas Williams of Llanidan turned the mine into a commercial network: ore, smelting, transport, coin and political influence. Contemporaries called him the Copper King, and the nickname captures how a mineral business could become a regional power."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "parys",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Parys state"
+                }
+              ],
+              "text": "Parys state"
+            },
+            {
+              "kind": "text",
+              "text": " opens a site record. The pin is one record in a mineral field, not the whole mine. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-copper",
+                "kind": "guide",
+                "section": "copper-king",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Copper guide"
+                }
+              ],
+              "text": "Welsh Copper guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the commercial story in more detail."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "parys-structure",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "structure state"
+                }
+              ],
+              "text": "structure state"
+            },
+            {
+              "kind": "text",
+              "text": " shows the modern structural interpretation of the field. It is an aid to reading the ground, not a plan of the eighteenth-century workings."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-coflein-parys",
+        "cite-gcr-parys"
+      ],
+      "id": "parys",
+      "state_id": "parys",
+      "title": "Parys Mountain and the Copper King"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The lower Swansea Valley was the early industrial answer to a logistics question: where do you put a smelter that needs coal, water and a route to the sea? The valley had all three, and it had a workforce that knew how to blend ores from different mines into a consistent furnace charge."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "That last point is easy to miss. Smelting is not just heating rock. The ore has to be bought, mixed, roasted and sold, and the skill of the blender can decide whether a works makes money. Swansea's cluster grew because the commercial and technical knowledge accumulated there."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "swansea",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Swansea state"
+                }
+              ],
+              "text": "Swansea state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the Copperopolis history stop and tilts the terrain. The map's heritage layer records surviving industrial features; it is not a complete survey of the works. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-copper",
+                "kind": "guide",
+                "section": "swansea",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Copper guide"
+                }
+              ],
+              "text": "Welsh Copper guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the global ore trade in detail."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Cited record — Evans and Miskell set out the valley's fuel, water, ore-mixing and workforce advantages."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "This is a conjunction of causes, not a single deterministic advantage."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "High — each element is documented; their combination is the explanation."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-evans-miskell-swansea-copper-2020",
+        "cite-cadw-hafod",
+        "cite-harris-copper-king-1964"
+      ],
+      "id": "swansea",
+      "state_id": "swansea",
+      "title": "Why Swansea?"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The slate quarries of north-west Wales were already major employers before the railway age. Penrhyn and Dinorwic worked enormous open quarries, and their products travelled by sea and by narrow-gauge railway."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Slate is a low-value, high-weight product, so transport costs decide which quarries can reach a market. Penrhyn's advantage was not only the rock: it was the ability to get the finished slates to a port."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "penrhyn",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Penrhyn state"
+                }
+              ],
+              "text": "Penrhyn state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the quarry site record. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-slate",
+                "kind": "guide",
+                "section": "penrhyn-dinorwic",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Slate guide"
+                }
+              ],
+              "text": "Welsh Slate guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the industry, its communities and its landscapes."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-gwyn-welsh-slate-2015",
+        "cite-coflein-penrhyn",
+        "cite-richards-slate-quarrying-2007"
+      ],
+      "id": "slate",
+      "state_id": "penrhyn",
+      "title": "Slate before the railway"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Canals and tramroads were built to move heavy materials. The Swansea Canal served the copper and coal trades, while tramroads connected ironworks to quarries, mines and ports."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "This is the causal hinge of the early industrial story. A mine or furnace that could not reach water stayed small. A works that could reach a canal, a tramroad and a port could sell into a national market. Transport investment therefore selected which districts grew."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "transport",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "transport state"
+                }
+              ],
+              "text": "transport state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the Swansea Canal history stop and switches on the railway layers. The map does not reconstruct every canal or tramroad; the four railway layers show OSM current, preserved and former alignments, including closed industrial spurs and inclines, plus a separate dated OpenHistoricalMap network. Most early tramroads are still not separately mapped or dated. Use them as context, not as a tramroad survey."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-hadfield-canals-south-wales-1960",
+        "cite-wilkins-iron-steel-wales-1903",
+        "cite-davies-history-wales-2007"
+      ],
+      "id": "transport",
+      "state_id": "transport",
+      "title": "Canals and tramroads"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "In 1831 workers in Merthyr Tydfil rose against wage cuts and conditions during an economic downturn. The rising was suppressed by troops, and it became a landmark in Welsh labour history."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The rising belongs to the same landscape as the ironworks. The town that iron built was also a town of wage dependency, company power and political exclusion. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "merthyr",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Merthyr state"
+                }
+              ],
+              "text": "Merthyr state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the ironworks stop. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-valleys",
+                "kind": "guide",
+                "section": "merthyr",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Valleys guide"
+                }
+              ],
+              "text": "Welsh Valleys guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the town and its ironworks in more detail."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-williams-merthyr-rising-1978",
+        "cite-wilkins-iron-steel-wales-1903",
+        "cite-hbci-vol3-church-1986"
+      ],
+      "id": "merthyr-rising",
+      "state_id": "merthyr",
+      "title": "The Merthyr Rising"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The register records mines, quarries and workings, not every ironworks, smelter or canal. The early industrial pins are a starting point for research, and single-source records should be read with care."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The mapped geology is regional (1:625,000), not a works-scale survey. No production estimate for iron, copper or slate is offered here."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The absence of an ironworks pin is not evidence that no ironworks existed. The history stop may carry the documented place."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "victorian",
+                "kind": "guide",
+                "section": "overview",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Victorian guide"
+                }
+              ],
+              "text": "Victorian guide"
+            },
+            {
+              "kind": "text",
+              "text": " takes the story into the railway age; the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-coal",
+                "kind": "guide",
+                "section": "fuel",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Coal guide"
+                }
+              ],
+              "text": "Welsh Coal guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the fuel that made Swansea possible. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "medieval",
+                "kind": "guide",
+                "section": "reading",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "medieval guide"
+                }
+              ],
+              "text": "medieval guide"
+            },
+            {
+              "kind": "text",
+              "text": " explains the small, legally fragmented workings that preceded this scale."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-wilkins-iron-steel-wales-1903",
+        "cite-harris-copper-king-1964",
+        "cite-gwyn-welsh-slate-2015"
+      ],
+      "id": "reading",
+      "state_id": "early-industrial-record",
+      "title": "Reading the early industrial map"
+    }
+  ],
+  "slug": "early-industrial",
+  "start_state": {
+    "colourBy": "site_type",
+    "filters": {
+      "commodities": [
+        "FE",
+        "CU",
+        "SLATE"
+      ],
+      "districts": [
+        "great_orme",
+        "dolaucothi",
+        "coed_y_brenin",
+        "dolgellau_gold_belt",
+        "anglesey",
+        "south_wales_coalfield",
+        "pembrokeshire_anthracite",
+        "harlech_dome",
+        "halkyn_minera",
+        "snowdonia",
+        "slate_belt",
+        "llanharry",
+        "welsh_borderland",
+        "central_wales",
+        "south_wales_limestone",
+        "west_wales",
+        "north_east_wales",
+        "mid_wales",
+        "unassigned"
+      ],
+      "minConfidence": 0.0,
+      "minSources": 1,
+      "sources": [
+        "minescan",
+        "metal_mines",
+        "wikidata"
+      ],
+      "types": [
+        "mine_underground",
+        "workings",
+        "quarry",
+        "opencast",
+        "mineralisation",
+        "unknown"
+      ],
+      "yearMax": 9999,
+      "yearMin": 0
+    },
+    "focus": {
+      "kind": "none"
+    },
+    "layers": {
+      "alluvial_gold": false,
+      "bedrock": true,
+      "contours": false,
+      "districts": true,
+      "faults": true,
+      "gcr": false,
+      "gold_targets": false,
+      "heritage": false,
+      "hillshade": true,
+      "hypsometric": false,
+      "mine_structure": false,
+      "quarry_exposure": false,
+      "railways": true,
+      "railways_heritage": true,
+      "railways_historic": true,
+      "railways_historical": true,
+      "rigs": false,
+      "silver_targets": false,
+      "sites": true,
+      "superficial": false,
+      "wfd_rivers": false
+    },
+    "precious": {
+      "kind": "off"
+    },
+    "query": "",
+    "synthesis": "off",
+    "terrain3d": false,
+    "view": {
+      "lat": 52.4,
+      "lon": -3.6,
+      "z": 7.4
+    }
+  },
+  "states": {
+    "early-industrial": {
+      "label": "Early industrial Wales",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "FE",
+            "CU",
+            "SLATE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.4,
+          "lon": -3.6,
+          "z": 7.4
+        }
+      }
+    },
+    "early-industrial-record": {
+      "label": "Reading the early industrial record",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "FE",
+            "CU",
+            "SLATE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.4,
+          "lon": -3.6,
+          "z": 7.4
+        }
+      }
+    },
+    "merthyr": {
+      "label": "Merthyr Tydfil and the ironworks",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "FE"
+          ],
+          "districts": [
+            "south_wales_coalfield",
+            "south_wales_limestone"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "iron-and-steel",
+          "kind": "stop",
+          "stop": 0
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 51.749,
+          "lon": -3.381,
+          "z": 12.5
+        }
+      }
+    },
+    "parys": {
+      "label": "Parys Mountain",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU"
+          ],
+          "districts": [
+            "anglesey"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:parys-mountain-393517",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.3855,
+          "lon": -4.3471,
+          "z": 12.8
+        }
+      }
+    },
+    "parys-silver": {
+      "label": "The Parys silver reporting unit",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU",
+            "AG"
+          ],
+          "districts": [
+            "anglesey"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "unit:parys",
+          "kind": "unit"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "unit",
+          "unitId": "unit:parys"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.3855,
+          "lon": -4.3471,
+          "z": 11.5
+        }
+      }
+    },
+    "parys-structure": {
+      "label": "The structural setting at Parys Mountain",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU"
+          ],
+          "districts": [
+            "anglesey"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:parys-mountain-393517",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": true,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.3855,
+          "lon": -4.3471,
+          "z": 12.8
+        }
+      }
+    },
+    "penrhyn": {
+      "label": "Penrhyn Quarry",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "SLATE"
+          ],
+          "districts": [
+            "slate_belt"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:penrhyn-quarry-63d24f",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.17,
+          "lon": -4.06,
+          "z": 12.5
+        }
+      }
+    },
+    "swansea": {
+      "label": "Swansea Copperopolis",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "CU"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "swansea-smelting",
+          "kind": "stop",
+          "stop": 0
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": false,
+          "wfd_rivers": true
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 51.63,
+          "lon": -3.94,
+          "z": 12.0
+        }
+      }
+    },
+    "transport": {
+      "label": "Canals and tramroads",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "FE",
+            "CU",
+            "COAL"
+          ],
+          "districts": [
+            "south_wales_coalfield"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "transport-and-ports",
+          "kind": "stop",
+          "stop": 1
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": true
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.7,
+          "lon": -3.9,
+          "z": 9.0
+        }
+      }
+    }
+  },
+  "subject": "Iron and copper",
+  "subtitle": "Iron, copper, slate and the first industrial landscape",
+  "summary": "Before the railway age, Welsh ironworks, copper mines and slate quarries were already reshaping valleys and ports. This guide follows Merthyr, Parys, Swansea and Penrhyn, and the canals and tramroads that connected them.",
+  "theme": {
+    "id": "hist:theme:iron-and-steel",
+    "image": {
+      "attribution": "Alan Stanton",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Blaenafon_Ironworks-24May2008.jpg",
+      "title": "Blaenafon Ironworks-24May2008.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Blaenafon_Ironworks-24May2008.jpg/960px-Blaenafon_Ironworks-24May2008.jpg"
+    },
+    "label": "Iron and steel",
+    "slug": "iron-and-steel"
+  },
+  "title": "Early Industrial Wales"
+}

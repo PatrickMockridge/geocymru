@@ -1,0 +1,6 @@
+OpenHistoricalMap data
+OpenHistoricalMap contributors, CC0 1.0
+https://www.openhistoricalmap.org/copyright
+https://creativecommons.org/publicdomain/zero/1.0/
+
+These derived PMTiles are a separate CC0 collection. They are not part of the GeoCymru site register and are not the OpenStreetMap ODbL collection. Elements with explicit non-CC0 licences are excluded. They record OpenHistoricalMap coverage, not a complete railway history.

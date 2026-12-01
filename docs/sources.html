@@ -1,0 +1,432 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Sources and licences - GeoCymru documentation</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="User guide, data notes and technical reference for GeoCymru">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-935ab523.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-5ce8b73e.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">GeoCymru documentation</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/PatrickMockridge/geocymru" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/PatrickMockridge/geocymru/edit/main/docs/sources.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                            <span class=fa-svg id="git-edit-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M421.7 220.3l-11.3 11.3-22.6 22.6-205 205c-6.6 6.6-14.8 11.5-23.8 14.1L30.8 511c-8.4 2.5-17.5 .2-23.7-6.1S-1.5 489.7 1 481.2L38.7 353.1c2.6-9 7.5-17.2 14.1-23.8l205-205 22.6-22.6 11.3-11.3 33.9 33.9 62.1 62.1 33.9 33.9zM96 353.9l-9.3 9.3c-.9 .9-1.6 2.1-2 3.4l-25.3 86 86-25.3c1.3-.4 2.5-1.1 3.4-2l9.3-9.3H112c-8.8 0-16-7.2-16-16V353.9zM453.3 19.3l39.4 39.4c25 25 25 65.5 0 90.5l-14.5 14.5-22.6 22.6-11.3 11.3-33.9-33.9-62.1-62.1L314.3 67.7l11.3-11.3 22.6-22.6 14.5-14.5c25-25 65.5-25 90.5 0z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="sources-and-licences"><a class="header" href="#sources-and-licences">Sources and licences</a></h1>
+<p>This page covers data only. Source code is licensed under AGPL-3.0-or-later;
+see <code>LICENSE</code> and <code>NOTICE</code>. A data licence listed here is not a code licence and
+does not relicense any other source’s data.</p>
+<p>All sources were checked live on 2026-11-29. Counts are the first-build values
+recorded in <code>config/expected_counts.yaml</code>.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Source</th><th>Dataset</th><th>Records</th><th>Licence</th><th>Lane</th></tr>
+</thead>
+<tbody>
+<tr><td>Natural Resources Wales</td><td>MINESCAN mine sites</td><td>1,393</td><td>OGL 3.0</td><td>open</td></tr>
+<tr><td>Natural Resources Wales</td><td>Metal Mines</td><td>1,470</td><td>OGL 3.0</td><td>open</td></tr>
+<tr><td>Wikidata</td><td>Welsh mines and quarries</td><td>1,055</td><td>CC0 1.0</td><td>open</td></tr>
+<tr><td>Wikidata</td><td>P1056/P186 products</td><td>1,043 items</td><td>CC0 1.0</td><td>open</td></tr>
+<tr><td>RCAHMW / Coflein</td><td>NMRW mining and quarrying features</td><td>10,607</td><td>OGL 3.0</td><td>open</td></tr>
+<tr><td>Welsh Government</td><td>1 m LiDAR DTM</td><td>3.6 GB</td><td>OGL 3.0</td><td>open</td></tr>
+<tr><td>British Geological Survey</td><td>Geology 1:625k bedrock</td><td>52 (Wales)</td><td>OGL 3.0</td><td>open</td></tr>
+<tr><td>British Geological Survey / Rothamsted Research</td><td>Advanced Soil Geochemical Atlas</td><td>52 1 km grids; 20,637 Wales cells</td><td>OGL (archive text cites v2)</td><td>open</td></tr>
+<tr><td>British Geological Survey</td><td>Geology 1:625k superficial</td><td>8 (Wales)</td><td>OGL 3.0</td><td>open</td></tr>
+<tr><td>British Geological Survey</td><td>Mapped faults</td><td>490 (Wales)</td><td>OGL 3.0</td><td>open</td></tr>
+<tr><td>Natural Resources Wales / JNCC</td><td>GCR site boundaries</td><td>474</td><td>OGL 3.0</td><td>open</td></tr>
+<tr><td>Natural Resources Wales</td><td>RIGS</td><td>840</td><td>OGL 3.0</td><td>open</td></tr>
+<tr><td>Natural Resources Wales</td><td>WFD river waterbody catchments, cycle 3</td><td>717</td><td>OGL 3.0</td><td>open</td></tr>
+<tr><td>Office for National Statistics</td><td>Wales country boundary</td><td>1</td><td>OGL 3.0</td><td>open</td></tr>
+<tr><td>OpenStreetMap</td><td>Railway lines (current, preserved, former)</td><td>8,879 mapped ways in Wales (2026-11-30)</td><td>ODbL 1.0</td><td>open_sharealike</td></tr>
+<tr><td>OpenHistoricalMap</td><td>Historical railway lines</td><td>465 CC0 line ways in Wales (2026-11-30)</td><td>CC0 1.0</td><td>open</td></tr>
+<tr><td>OpenStreetMap</td><td>Quarries, shafts, adits</td><td>not yet ingested</td><td>ODbL 1.0</td><td>open_sharealike</td></tr>
+<tr><td>GeoCymru contributors</td><td>Curated history narratives, guides and precious-metal synthesis</td><td><code>config/history/</code>, <code>config/guides/</code>, <code>config/precious/</code></td><td>CC BY 4.0</td><td>open</td></tr>
+<tr><td>Wikimedia Commons</td><td>Allowlisted history images</td><td>per-file</td><td>per-file (PD/CC0/CC BY/CC BY-SA)</td><td>open</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="endpoints"><a class="header" href="#endpoints">Endpoints</a></h2>
+<ul>
+<li>DataMapWales WFS:
+<code>https://datamap.gov.wales/geoserver/ows?service=WFS&amp;version=1.0.0&amp;request=GetFeature&amp;typename=&lt;TYPE&gt;&amp;outputFormat=json</code></li>
+<li>BGS 625k feature service:
+<code>https://services3.arcgis.com/7bJVHfju2RXdGZa4/arcgis/rest/services/BGS_625k_geology/FeatureServer</code></li>
+<li>BGS soil atlas archive:
+<code>https://www.bgs.ac.uk/download/data-for-each-of-the-elements-in-the-advanced-geochemical-atlas-of-england-and-wales/?wpdmdl=48544</code></li>
+<li>Wikidata SPARQL: <code>https://query.wikidata.org/sparql</code></li>
+<li>Wikidata products: <code>https://www.wikidata.org/w/api.php?action=wbgetentities</code> (P1056/P186, batches of 50)</li>
+<li>NMRW heritage WFS: <code>https://datamap.gov.wales/geoserver/ows</code> with <code>CQL_FILTER</code> on <code>site_type</code></li>
+<li>Welsh LiDAR DTM:
+<code>https://dmwproductionblob.blob.core.windows.net/cogs/lidar/wales_dtm_16bit_cog.tif</code> (3,601,904,014 bytes)</li>
+<li>ONS boundary:
+<code>https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Countries_December_2024_Boundaries_UK_BGC/FeatureServer/0</code></li>
+<li>Overpass API (OSM railway lines): <code>https://overpass-api.de/api/interpreter</code></li>
+<li>Overpass API (OpenHistoricalMap railway lines):
+<code>https://overpass-api.openhistoricalmap.org/api/interpreter</code></li>
+</ul>
+<h2 id="openstreetmap-railway-lines"><a class="header" href="#openstreetmap-railway-lines">OpenStreetMap railway lines</a></h2>
+<p>The OSM railway layers are fetched from Overpass with <code>out tags geom</code> in the
+Wales bounding box, then clipped to the ONS Wales boundary. The clean table
+keeps current, preserved and closed ways and publishes three PMTiles:</p>
+<ul>
+<li><code>osm/railways_current.pmtiles</code> — current and current industrial lines;</li>
+<li><code>osm/railways_heritage.pmtiles</code> — preserved and tourist lines;</li>
+<li><code>osm/railways_historic.pmtiles</code> — former lines, including industrial spurs,
+sidings, inclines and tramroads where OSM records them.</li>
+</ul>
+<p>Closed and industrial sidings, spurs and yards are retained; passenger and
+preserved station sidings remain excluded, as do crossovers and loops. Each
+line carries <code>railway_class</code> (<code>mainline</code>, <code>industrial</code>, <code>incline</code>, <code>tramroad</code>,
+<code>preserved</code> or <code>unknown</code>) and an era derived from its start/end dates where
+present. The three layers are a separate ODbL collection under <code>data/osm/</code> and
+<code>web/public/data/osm/</code>, with <code>osm/NOTICE.txt</code>. They are never merged into the
+<code>sites</code> register or <code>site_sources</code>. Gauge is often absent or multi-valued and
+only a minority of closed ways carry start/end dates; the layers are not a
+complete railway history.</p>
+<h2 id="openhistoricalmap-railway-lines"><a class="header" href="#openhistoricalmap-railway-lines">OpenHistoricalMap railway lines</a></h2>
+<p>OHM is a separate CC0 historical source, not a mirror of OSM. The fetch uses
+<code>way["railway"]</code> with <code>out tags geom</code>, clips to Wales and keeps line-like ways
+only. Elements with an explicit non-CC0 licence, including NLS-derived tracing,
+are excluded and listed in <code>reports/ohm_licence_exclusions.csv</code>. The current
+clean table has 465 line ways, 261 named, 312 with a start or end date and 142
+with a gauge; its PMTiles are <code>ohm/railways.pmtiles</code>.</p>
+<p>The OHM layer is published under <code>data/ohm/</code> and <code>web/public/data/ohm/</code> with
+<code>ohm/NOTICE.txt</code>. It is never merged with OSM or the site register. OHM is
+strongest on dated main and branch lines; OSM carries most surviving trackbed
+and industrial detail. Neither source is a complete historical reconstruction.</p>
+<h2 id="excluded-sources"><a class="header" href="#excluded-sources">Excluded sources</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Source</th><th>Reason</th></tr>
+</thead>
+<tbody>
+<tr><td>Disused Coal Tips in Wales</td><td>Publisher restricts to personal viewing; no research or commercial use. Link out to GOV.WALES.</td></tr>
+<tr><td>Mindat</td><td>Terms forbid bulk extraction or copying into another product. Link out per site.</td></tr>
+<tr><td>BGS Geology 1:50k</td><td>Vector product is premium. The WMS view is free but is not approved for display or inference; see <code>docs-internal/reviews/2026-11-29-bgs-review/</code>.</td></tr>
+<tr><td>BGS BritPits</td><td>Premium; the open index is WMS-only and does not expose attributes.</td></tr>
+<tr><td>BGS Mineral Resources 1:50k</td><td>Premium, about £0.14/km².</td></tr>
+<tr><td>Coal Authority vector mine entries</td><td>Vector data is priced; only raster WMS is free.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="bgs-licence-evidence"><a class="header" href="#bgs-licence-evidence">BGS licence evidence</a></h3>
+<p>The 2026-11-29 BGS dataset review found that data.gov.uk records for the 625k,
+50k, HiRes1, radon, stream-sediment and GeoIndex themes say “Licence Not set”
+and reproduce NERC’s prior-permission clause, while the BGS product or WMS pages
+say Open Government Licence. <code>config/datasets.yaml</code> records the evidence and the
+precedence rule; <code>docs/methodology.md</code> states how conflicts are handled. No new
+BGS lane change should be made without written confirmation. The 50k vector
+product remains <code>no_publication</code>, and the 50k WMS view is not approved for
+display or inference.</p>
+<h2 id="tenure-and-corpus-sources"><a class="header" href="#tenure-and-corpus-sources">Tenure and corpus sources</a></h2>
+<p>Added for the tenure graph and source corpus; all checked 2026-11-28.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Source</th><th>What is used</th><th>Licence / terms</th><th>Lane</th></tr>
+</thead>
+<tbody>
+<tr><td>HM Land Registry title register</td><td>Individual title facts and title numbers</td><td>Not OGL; personal data; £7 digital/£11 paper; no bulk</td><td>citation</td></tr>
+<tr><td>HM Land Registry INSPIRE</td><td>Title extents only</td><td>OGL 3.0 since 1 July 2020</td><td>open</td></tr>
+<tr><td>Mining Remediation Authority</td><td>Coal vesting, coal licence areas, mine water</td><td>OGL 3.0; paid vector data excluded</td><td>open</td></tr>
+<tr><td>The Crown Estate — Mines Royal</td><td>Gold and silver rights in Wales</td><td>No OGL; cite only; no land access</td><td>citation</td></tr>
+<tr><td>Companies House</td><td>Corporate identity, corporate PSC, charges, filing metadata</td><td>Public-register reuse terms; not OGL; no officers or individual PSCs</td><td>derived_display</td></tr>
+<tr><td>Natural Resources Wales public register</td><td>Individual environmental permits</td><td>NRW documents OGL; third-party documents not; no API</td><td>citation</td></tr>
+<tr><td>SEC EDGAR / SEDAR+ / RNS</td><td>Filing metadata and links; NI 43-101, JORC, PERC</td><td>Public records / restricted feeds; no bulk text</td><td>citation</td></tr>
+<tr><td>BGS BritPits index</td><td>Active/former site index</td><td>Index-level OGL; full fields remain premium</td><td>derived_display</td></tr>
+<tr><td>Internet Archive</td><td>Public-domain OCR texts</td><td>Per item; PD Mark / NOT_IN_COPYRIGHT</td><td>per_item</td></tr>
+<tr><td>HathiTrust</td><td>Bibliographic rights metadata</td><td>Per item; full text only after a verified open path</td><td>per_item</td></tr>
+<tr><td>BGS Earthwise</td><td>Regional geology text</td><td>OGL 3.0 with UKRI attribution</td><td>open</td></tr>
+<tr><td>Cadw</td><td>Historic-environment PDFs</td><td>OGL 3.0; per-file third-party images</td><td>open</td></tr>
+<tr><td>Wikisource</td><td>Public-domain transcriptions</td><td>Underlying text PD; transcription CC BY-SA</td><td>per_item</td></tr>
+<tr><td>BHL / Google Books</td><td>Metadata and PD items only</td><td>Per item; no previews</td><td>per_item / citation</td></tr>
+</tbody>
+</table>
+</div>
+<p>The <code>per_item</code> lane means a repository is not blanket-published: each work’s own
+rights determination in <code>config/corpus/works.yaml</code> controls whether text is
+published. Individual proprietors, officers and PSCs are never published.</p>
+<h2 id="history-citations"><a class="header" href="#history-citations">History citations</a></h2>
+<p>The history graph has two provenance layers:</p>
+<ol>
+<li><strong>Data sources</strong> in <code>config/sources.yaml</code> (Wikidata, Wikipedia link-out,
+NRW/MINESCAN, RCAHMW/Coflein, BGS, Commons).</li>
+<li><strong>Bibliography</strong> in <code>config/history/citations.yaml</code>. These are citation
+records, not bulk-ingested datasets, and may point to Cadw, UNESCO, the
+British Numismatic Journal, NERC, the National Trust, local HERs, newspapers,
+books, ONS census releases, Welsh Government statistics or Wikipedia.</li>
+</ol>
+<p>Every entity, relation, theme and stop cites at least one bibliography record;
+every theme cites at least two. Each record has an authority <code>tier</code> (1
+foundational, 2 specialist, 3 general reference) and a <code>scope</code> (national,
+regional, site). Tier 3 is supporting only; every curated theme, entity,
+relation, stop, site link and rule needs a tier-1/2 source, and every theme
+needs a national or regional tier-1 anchor. The <code>lane</code> in <code>config/sources.yaml</code>
+remains a licence/permission axis and is not the authority tier.</p>
+<p>Wikipedia is cited and linked, never copied. ONS and Welsh Government pages are
+cited under OGL-3.0; Wikipedia citations are CC-BY-SA-4.0 and remain tier 3.
+Wikidata QIDs are verified at build time; mismatches go to
+<code>reports/history_wikidata_suggestions.csv</code>. The full evaluation and foundational
+corpus are in <a href="history-sources.html">history-sources.md</a>.</p>
+<h2 id="guides"><a class="header" href="#guides">Guides</a></h2>
+<p><code>config/guides/</code> is project-authored prose under CC BY 4.0. It is not a new
+external source: every guide links to a history theme and cites the bibliography
+in <code>config/history/citations.yaml</code>. Guide images reuse the theme’s allowlisted
+Commons file and keep its per-file licence and attribution. The published JSON
+is <code>/data/guides/index.json</code> and <code>/data/guides/&lt;slug&gt;.json</code>.</p>
+<h2 id="precious-metals-citations"><a class="header" href="#precious-metals-citations">Precious-metals citations</a></h2>
+<p>The gold/silver layer uses the same bibliography in
+<code>config/history/citations.yaml</code>. Key additions:</p>
+<ul>
+<li>BGS Open Report OR/10/14 (Palumbo-Roe &amp; Colman, 2010) for Central Wales and
+Halkyn–Minera production and geology.</li>
+<li>BGS Mineral Reconnaissance Programme Report 29 for the Harlech Dome.</li>
+<li>GCR Volume 36 site descriptions for Dolgellau, Dolaucothi, Parys and
+Halkyn–Minera.</li>
+<li>Competent Person’s Report (2016) for the 131,000 oz Dolgellau total.</li>
+<li>Hansard (1889, 1891, 1901), <em>Attorney-General v Morgan</em> (1891), Royal Mines
+Acts 1688 and 1693, and the Crown Estate Mines Royal pages for the legal and
+record-loss context.</li>
+<li>BNJ 1911 for the Aberystwyth mint account.</li>
+<li>USGS Bulletin 1693 and Bonham-Carter (1994) for deposit models and
+prospectivity screening.</li>
+</ul>
+<p>Production figures are individual cited facts, not bulk extracts. Halkyn’s
+silver is a grade-based model, not a recorded total.</p>
+<h2 id="attribution"><a class="header" href="#attribution">Attribution</a></h2>
+<ul>
+<li>BGS: <code>Contains British Geological Survey materials © UKRI 2026</code></li>
+<li>Natural Resources Wales: <code>Contains Natural Resources Wales data © Crown copyright and database right 2026</code></li>
+<li>Cadw (if used): <code>Designated Historic Asset GIS Data, Cadw, 2026, OGL</code></li>
+<li>ONS: <code>Contains OS data © Crown copyright and database right 2026</code></li>
+<li>Wikidata: <code>Wikidata contributors, CC0 1.0</code></li>
+<li>OSM: <code>© OpenStreetMap contributors, ODbL 1.0</code></li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="methodology.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="corpus.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="methodology.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="corpus.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

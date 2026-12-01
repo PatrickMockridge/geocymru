@@ -1,0 +1,131 @@
+{
+  "asset": {
+    "as_of": "2026-11-28",
+    "asset_type": "mine_complex",
+    "citation_ids": [
+      "cite-anglesey-mining-2026-progress"
+    ],
+    "commodity_focus": [
+      "CU",
+      "PB",
+      "ZN",
+      "AU",
+      "AG"
+    ],
+    "district_id": "district:anglesey",
+    "id": "tenure:asset:parys-mountain",
+    "label": "Parys Mountain mine complex",
+    "operator_id": "tenure:org:anglesey-mining-plc",
+    "operator_label": "Anglesey Mining plc",
+    "site_ids": [
+      "wls:parys-mountain-393517"
+    ],
+    "status": {
+      "operational": {
+        "as_of": "2026-11-28",
+        "citation_ids": [
+          "cite-anglesey-mining-2026-annual-report",
+          "cite-anglesey-mining-2026-progress"
+        ],
+        "conflict": false,
+        "detail": "Pre-production development; no restart and no commercial production.",
+        "evidence_rank": "operator_disclosure",
+        "is_current": true,
+        "is_stale": false,
+        "status": "development"
+      }
+    }
+  },
+  "citation_ids": [
+    "cite-anglesey-mining-2026-progress"
+  ],
+  "filings": [
+    {
+      "as_of": "2026-11-28",
+      "asset_ids": [
+        "tenure:asset:parys-mountain"
+      ],
+      "basis": "source:anglesey_mining:annual_report",
+      "citation_id": "cite-anglesey-mining-2026-annual-report",
+      "confidence": 0.95,
+      "display": true,
+      "evidence_class": "stated",
+      "external_id": "ANRP26",
+      "filed_at": "2026",
+      "filing_type": "annual_report",
+      "id": "tenure:filing:anglesey_mining:annual_report_2026",
+      "note": "Metadata and link only; the filing text is not republished.",
+      "org_id": "tenure:org:anglesey-mining-plc",
+      "source_id": "",
+      "title": "Anglesey Mining plc Annual Report 2026",
+      "url": "https://www.angleseymining.co.uk/wp-content/uploads/2026/09/ANRP26.pdf"
+    },
+    {
+      "as_of": "2026-11-28",
+      "asset_ids": [
+        "tenure:asset:parys-mountain"
+      ],
+      "basis": "source:anglesey_mining:progress",
+      "citation_id": "cite-anglesey-mining-2026-progress",
+      "confidence": 0.9,
+      "display": true,
+      "evidence_class": "stated",
+      "external_id": "",
+      "filed_at": "2026-10-01",
+      "filing_type": "other",
+      "id": "tenure:filing:anglesey_mining:progress_2026_10",
+      "note": "Operator update; no commercial production at the date of the statement.",
+      "org_id": "tenure:org:anglesey-mining-plc",
+      "source_id": "",
+      "title": "Develop, grow and discover — progress at Parys Mountain",
+      "url": "https://www.angleseymining.co.uk/develop-grow-and-discover-progress-at-parys-mountain/"
+    }
+  ],
+  "permits": [],
+  "rights": [],
+  "status": [
+    {
+      "as_of": "2026-11-28",
+      "asset_id": "tenure:asset:parys-mountain",
+      "citation_ids": [
+        "cite-anglesey-mining-2026-annual-report",
+        "cite-anglesey-mining-2026-progress"
+      ],
+      "confidence": 0.95,
+      "conflict": false,
+      "conflict_ids": [],
+      "dimension": "operational",
+      "event_display": "1 October 2026",
+      "event_id": "tenure:event:parys-mountain:2026-10-01:1",
+      "evidence_rank": "operator_disclosure",
+      "is_current": true,
+      "is_stale": false,
+      "status": "development",
+      "status_detail": "Pre-production development; no restart and no commercial production."
+    }
+  ],
+  "status_history": [
+    {
+      "announced": "2026-10-01",
+      "as_of": "2026-11-28",
+      "asset_id": "tenure:asset:parys-mountain",
+      "basis": "source:anglesey_mining:progress_2026",
+      "citation_ids": [
+        "cite-anglesey-mining-2026-progress",
+        "cite-anglesey-mining-2026-annual-report"
+      ],
+      "confidence": 0.95,
+      "dimension": "operational",
+      "display": true,
+      "event_from_display": "1 October 2026",
+      "event_from_year": 2026,
+      "event_to_year": null,
+      "evidence_rank": "operator_disclosure",
+      "id": "tenure:event:parys-mountain:2026-10-01:1",
+      "note": "The 2021 PEA remains the only economic study; technical studies are ongoing.",
+      "site_ids": [],
+      "status": "development",
+      "status_detail": "Pre-production development; no restart and no commercial production."
+    }
+  ]
+}

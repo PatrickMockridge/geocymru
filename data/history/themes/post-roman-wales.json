@@ -1,0 +1,171 @@
+{
+  "citations": [
+    {
+      "accessed": "2026-11-29",
+      "authors": "Davies, Wendy",
+      "citation_id": "cite-davies-wales-early-middle-ages-1982",
+      "doi": "",
+      "isbn": "0-7185-1163-8",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "National synthesis for post-Roman and early medieval Wales.",
+      "passage_id": "",
+      "publisher": "Leicester University Press",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Wales in the Early Middle Ages",
+      "url": "",
+      "work_id": "",
+      "year": 1982
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Davies, John",
+      "citation_id": "cite-davies-history-wales-2007",
+      "doi": "",
+      "isbn": "9780140284751",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "National context; used only for broad framing.",
+      "passage_id": "",
+      "publisher": "Penguin",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "A History of Wales",
+      "url": "",
+      "work_id": "",
+      "year": 2007
+    },
+    {
+      "accessed": "2026-11-29",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-dinas-powys-301314",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 301314; early medieval defended site, Vale of Glamorgan.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Dinas Powys fort",
+      "url": "https://coflein.gov.uk/en/site/301314/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-29",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-offas-dyke-306866",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 306866; main entry for the linear frontier earthwork.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Offa's Dyke",
+      "url": "https://coflein.gov.uk/en/site/306866/",
+      "work_id": "",
+      "year": null
+    }
+  ],
+  "context_sites": [],
+  "documented_sites": [],
+  "stops": [
+    {
+      "citation_ids": [
+        "cite-davies-wales-early-middle-ages-1982",
+        "cite-coflein-dinas-powys-301314"
+      ],
+      "entity_ids": [
+        "hist:place:dinas-powys"
+      ],
+      "lat": 51.439,
+      "lon": -3.202,
+      "node_id": "hist:place:dinas-powys",
+      "site_ids": [],
+      "stop_index": 0,
+      "text": "Dinas Powys is a small defended site in the Vale of Glamorgan, excavated by Leslie Alcock in the 1950s. The finds include imported Mediterranean pottery, which points to long-distance exchange in the early medieval period.\n\n\nThe site was later overlain by a castle, and the interpretation of its sequence has been debated. It is evidence for a princely household, not for a mining settlement.\n",
+      "theme_id": "hist:theme:post-roman-wales",
+      "title": "Dinas Powys",
+      "zoom": 13.0
+    },
+    {
+      "citation_ids": [
+        "cite-davies-wales-early-middle-ages-1982",
+        "cite-coflein-offas-dyke-306866"
+      ],
+      "entity_ids": [
+        "hist:place:offas-dyke"
+      ],
+      "lat": 52.35,
+      "lon": -3.05,
+      "node_id": "hist:place:offas-dyke",
+      "site_ids": [],
+      "stop_index": 1,
+      "text": "Offa's Dyke is a linear earthwork along the Welsh–English frontier, conventionally associated with Offa of Mercia in the late eighth century. It is a frontier work, not a mining landscape.\n\n\nThe dyke shows that the early medieval world was organised around kingdoms and boundaries. Its course is known in part from surviving earthworks and excavation, not from a single contemporary map.\n",
+      "theme_id": "hist:theme:post-roman-wales",
+      "title": "Offa's Dyke",
+      "zoom": 10.0
+    },
+    {
+      "citation_ids": [
+        "cite-davies-wales-early-middle-ages-1982",
+        "cite-davies-history-wales-2007"
+      ],
+      "entity_ids": [
+        "hist:place:dolaucothi"
+      ],
+      "lat": 52.043,
+      "lon": -3.949,
+      "node_id": "hist:place:dolaucothi",
+      "site_ids": [],
+      "stop_index": 2,
+      "text": "Roman gold working at Dolaucothi is well documented. For the centuries after the Roman withdrawal, the record is far thinner: there is no continuous documentary sequence of mining at the site.\n\n\nThat silence is not proof that no one worked the ground. It means that a post-Roman mining history cannot be written from the present sources without speculation, and this theme does not attempt it.\n",
+      "theme_id": "hist:theme:post-roman-wales",
+      "title": "The Dolaucothi record gap",
+      "zoom": 12.0
+    }
+  ],
+  "thematic_sites": [],
+  "theme": {
+    "citation_ids": [
+      "cite-davies-wales-early-middle-ages-1982",
+      "cite-davies-history-wales-2007",
+      "cite-coflein-dinas-powys-301314"
+    ],
+    "confidence": 0.9,
+    "date_display": "AD 410–1066",
+    "date_end": 1066,
+    "date_start": 410,
+    "description": "After the Roman withdrawal, Wales fragmented into kingdoms and frontier zones. Documentary evidence for mining is almost absent, so this theme reads the surviving places and earthworks rather than inventing a continuous industry.",
+    "evidence_class": "curated",
+    "id": "hist:theme:post-roman-wales",
+    "kind": "theme",
+    "label": "Post-Roman Wales",
+    "lenses": [
+      "period",
+      "place",
+      "law"
+    ],
+    "region": "Wales",
+    "subject": "Cross-cutting",
+    "subtitle": "Kingdoms, frontiers and the documentary silence"
+  }
+}

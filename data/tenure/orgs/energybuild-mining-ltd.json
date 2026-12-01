@@ -1,0 +1,81 @@
+{
+  "assets": [
+    {
+      "as_of": "2026-11-28",
+      "asset_type": "mine",
+      "citation_ids": [
+        "cite-nrw-aberpergwm-permit",
+        "cite-coal-action-network-v-welsh-ministers-2024"
+      ],
+      "commodity_focus": [
+        "COAL"
+      ],
+      "district_id": "district:south_wales_coalfield",
+      "id": "tenure:asset:aberpergwm",
+      "label": "Aberpergwm colliery",
+      "operator_id": "tenure:org:energybuild-mining-ltd",
+      "operator_label": "Energybuild Mining Ltd",
+      "site_ids": [
+        "wls:aberpergwm-mine-de9a3d"
+      ],
+      "status": {
+        "operational": {
+          "as_of": "2026-11-28",
+          "citation_ids": [
+            "cite-coal-action-network-v-welsh-ministers-2024",
+            "cite-nrw-aberpergwm-permit"
+          ],
+          "conflict": false,
+          "detail": "Active underground anthracite mine with a current environmental permit.",
+          "evidence_rank": "regulator",
+          "is_current": true,
+          "is_stale": false,
+          "status": "producing"
+        }
+      }
+    }
+  ],
+  "citation_ids": [
+    "cite-companies-house-energybuild",
+    "cite-coal-action-network-v-welsh-ministers-2024"
+  ],
+  "filings": [
+    {
+      "as_of": "2026-11-28",
+      "asset_ids": [
+        "tenure:asset:aberpergwm"
+      ],
+      "basis": "source:companies_house:profile",
+      "citation_id": "cite-companies-house-energybuild",
+      "confidence": 0.95,
+      "display": true,
+      "evidence_class": "stated",
+      "external_id": "04934085",
+      "filed_at": "",
+      "filing_type": "other",
+      "id": "tenure:filing:companies_house:energybuild",
+      "note": "Corporate identity only.",
+      "org_id": "tenure:org:energybuild-mining-ltd",
+      "source_id": "companies_house",
+      "title": "Energybuild Mining Ltd company record",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/04934085"
+    }
+  ],
+  "organisation": {
+    "aliases": [
+      "Energybuild"
+    ],
+    "as_of": "2026-11-20",
+    "citation_ids": [
+      "cite-companies-house-energybuild",
+      "cite-coal-action-network-v-welsh-ministers-2024"
+    ],
+    "company_number": "04934085",
+    "company_status": "active",
+    "history_entity_id": "",
+    "id": "tenure:org:energybuild-mining-ltd",
+    "jurisdiction": "England and Wales",
+    "kind": "company",
+    "label": "Energybuild Mining Ltd"
+  }
+}

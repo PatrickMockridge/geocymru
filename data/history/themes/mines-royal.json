@@ -1,0 +1,303 @@
+{
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "Court of Exchequer Chamber",
+      "citation_id": "cite-case-of-mines-1568",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Primary citation is 1 Plowden 310; the URL is a modern discussion of the case.",
+      "passage_id": "",
+      "publisher": "Court of Exchequer Chamber",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Case of Mines (1568) 1 Plowden 310; 75 ER 472",
+      "url": "https://www.austlii.edu.au/cgi-bin/viewdoc/au/cases/nsw/NSWSC/2008/528.html",
+      "work_id": "",
+      "year": 1568
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Lewis, W.J.",
+      "citation_id": "cite-lewis-lead-mining-1967",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Standard national monograph on Welsh lead mining.",
+      "passage_id": "",
+      "publisher": "University of Wales Press, Cardiff",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Lead Mining in Wales",
+      "url": "https://openlibrary.org/search?q=Lead+Mining+in+Wales+Lewis",
+      "work_id": "",
+      "year": 1967
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Donald, M.B.",
+      "citation_id": "cite-donald-elizabethan-copper-1955",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Standard Company of Mines Royal history.",
+      "passage_id": "",
+      "publisher": "Pergamon Press",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 2,
+      "title": "Elizabethan Copper: The History of the Company of Mines Royal, 1568-1605",
+      "url": "https://openlibrary.org/search?q=Elizabethan+Copper+Donald",
+      "work_id": "",
+      "year": 1955
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Boon, G.C.",
+      "citation_id": "cite-boon-cardiganshire-1993",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Corrected metadata for the former cite-bnj-1993-cardiganshire record.",
+      "passage_id": "",
+      "publisher": "British Numismatic Journal 63",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 2,
+      "title": "A case-history of British bullion: Cardiganshire silver and the Feathers coinage, 1671-1731",
+      "url": "https://www.britnumsoc.org/publications/Digital%20BNJ/pdfs/1993_BNJ_63_7.pdf",
+      "work_id": "",
+      "year": 1993
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Morrieson, H.W.",
+      "citation_id": "cite-morrieson-aberystwith-1913",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Corrected metadata for the former cite-bnj-1913-aberystwyth record.",
+      "passage_id": "",
+      "publisher": "British Numismatic Journal 10",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "The coinage of Aberystwith, 1637-42",
+      "url": "https://britnumsoc.org/publications/Digital%20BNJ/pdfs/1913_BNJ_10_12.pdf",
+      "work_id": "",
+      "year": 1913
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-mines-royal-graces",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Grace's Guide to British Industrial History",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 3,
+      "title": "Mines Royal Co",
+      "url": "https://www.gracesguide.co.uk/Mines_Royal_Co",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-mines-royal-national-trust",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Borrowdale context; tangential to Welsh Mines Royal.",
+      "passage_id": "",
+      "publisher": "National Trust",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 3,
+      "title": "The Elizabethan miners",
+      "url": "https://www.nationaltrust.org.uk/borrowdale-and-derwent-water/documents/elizabethan-miners.pdf",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-thomas-bushell-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Thomas Bushell",
+      "url": "https://en.wikipedia.org/wiki/Thomas_Bushell",
+      "work_id": "",
+      "year": null
+    }
+  ],
+  "context_sites": [],
+  "documented_sites": [
+    {
+      "basis": "curated:site_link:mines-royal",
+      "citation_ids": [
+        "cite-boon-cardiganshire-1993"
+      ],
+      "confidence": 0.9,
+      "lat": 52.35632935286004,
+      "lon": -3.760513061330719,
+      "name": "CWMYSTWYTH",
+      "site_id": "wls:cwmystwyth-263cbe",
+      "site_type": "mine_underground"
+    }
+  ],
+  "stops": [
+    {
+      "citation_ids": [
+        "cite-donald-elizabethan-copper-1955",
+        "cite-mines-royal-graces",
+        "cite-mines-royal-national-trust"
+      ],
+      "entity_ids": [
+        "hist:event:mines-royal-grant",
+        "hist:person:elizabeth-i",
+        "hist:organisation:company-of-mines-royal"
+      ],
+      "lat": 52.4,
+      "lon": -3.7,
+      "node_id": "hist:event:mines-royal-grant",
+      "site_ids": [],
+      "stop_index": 0,
+      "text": "Elizabeth I's government asserted crown rights over mines carrying gold and silver. The Company of Mines Royal, incorporated in 1568, was one instrument of that policy.\n\n\nThe legal principle was broad: if a mine contained even a trace of gold or silver, the crown could claim it.\n",
+      "theme_id": "hist:theme:mines-royal",
+      "title": "Elizabethan Mines Royal",
+      "zoom": 8.0
+    },
+    {
+      "citation_ids": [
+        "cite-lewis-lead-mining-1967",
+        "cite-mines-royal-graces",
+        "cite-mines-royal-national-trust"
+      ],
+      "entity_ids": [
+        "hist:place:wales",
+        "hist:organisation:company-of-mines-royal"
+      ],
+      "lat": 52.3,
+      "lon": -3.7,
+      "node_id": "hist:place:wales",
+      "site_ids": [],
+      "stop_index": 1,
+      "text": "Welsh lead–silver mines were drawn into the crown's mineral jurisdiction. The Company of Mines Royal and its successors attempted to control or license workings.\n\n\nThe history is legal and institutional as much as technological: who owned the ore, and who could coin the silver?\n",
+      "theme_id": "hist:theme:mines-royal",
+      "title": "Mineral rights in Wales",
+      "zoom": 7.0
+    },
+    {
+      "citation_ids": [
+        "cite-morrieson-aberystwith-1913",
+        "cite-thomas-bushell-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:person:thomas-bushell",
+        "hist:person:charles-i",
+        "hist:event:aberystwyth-mint"
+      ],
+      "lat": 52.413,
+      "lon": -4.089,
+      "node_id": "hist:person:thomas-bushell",
+      "site_ids": [],
+      "stop_index": 2,
+      "text": "Thomas Bushell held rights to Welsh royal mines under Charles I. He argued that coining at the source was safer than transporting silver to London.\n\n\nThe result was the Aberystwyth Castle mint of 1637–42. Its open-book privy mark and silver coins are the material trace of the policy.\n",
+      "theme_id": "hist:theme:mines-royal",
+      "title": "Bushell and the Aberystwyth mint",
+      "zoom": 13.0
+    },
+    {
+      "citation_ids": [
+        "cite-boon-cardiganshire-1993",
+        "cite-morrieson-aberystwith-1913"
+      ],
+      "entity_ids": [
+        "hist:artefact:aberystwyth-shilling",
+        "hist:event:aberystwyth-mint",
+        "hist:place:cardiganshire-orefield"
+      ],
+      "lat": 52.413,
+      "lon": -4.089,
+      "node_id": "hist:artefact:aberystwyth-shilling",
+      "site_ids": [],
+      "stop_index": 3,
+      "text": "Aberystwyth silver carries the Prince of Wales's plumes and, on most denominations, the open-book privy mark. The mark has been read as a statement of honest accounting.\n\n\nThe mint's silver came from Cardiganshire lead–silver mines generally; the graph does not invent a per-mine supply chain.\n",
+      "theme_id": "hist:theme:mines-royal",
+      "title": "The open-book shilling",
+      "zoom": 13.0
+    }
+  ],
+  "thematic_sites": [],
+  "theme": {
+    "citation_ids": [
+      "cite-case-of-mines-1568",
+      "cite-morrieson-aberystwith-1913",
+      "cite-mines-royal-graces",
+      "cite-mines-royal-national-trust"
+    ],
+    "commodities": [
+      "PB",
+      "AG"
+    ],
+    "confidence": 0.9,
+    "date_display": "1568–1642",
+    "date_end": 1642,
+    "date_start": 1568,
+    "description": "The crown claimed rights over gold and silver bearing ores. Elizabeth I's Company of Mines Royal and Charles I's Aberystwyth mint are two chapters in that long contest over Welsh mineral wealth.",
+    "evidence_class": "curated",
+    "id": "hist:theme:mines-royal",
+    "image_attribution": "Wikimedia Commons contributor",
+    "image_licence": "Public domain",
+    "image_page_url": "https://commons.wikimedia.org/wiki/File:Aberystwyth_Castle_(4806621).jpg",
+    "image_title": "Aberystwyth Castle (4806621).jpg",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Aberystwyth_Castle_%284806621%29.jpg/960px-Aberystwyth_Castle_%284806621%29.jpg",
+    "kind": "theme",
+    "label": "Mines Royal and the Aberystwyth mint",
+    "lenses": [
+      "law"
+    ],
+    "region": "Wales",
+    "subject": "Cross-cutting",
+    "subtitle": "Crown mineral rights from Elizabeth I to Charles I"
+  }
+}

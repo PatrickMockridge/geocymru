@@ -1,0 +1,127 @@
+{
+  "asset": {
+    "as_of": "2026-11-28",
+    "asset_type": "mine",
+    "citation_ids": [
+      "cite-arkadian-rns-2026-06-16"
+    ],
+    "commodity_focus": [
+      "AU"
+    ],
+    "district_id": "district:dolgellau_gold_belt",
+    "id": "tenure:asset:clogau",
+    "label": "Clogau gold mine",
+    "operator_id": "tenure:org:arkadian-strategic-metals-plc",
+    "operator_label": "Arkadian Strategic Metals plc",
+    "site_ids": [
+      "wls:clogau-0a01f8"
+    ],
+    "status": {
+      "operational": {
+        "as_of": "2026-11-28",
+        "citation_ids": [
+          "cite-arkadian-rns-2026-05-20",
+          "cite-arkadian-rns-2026-06-16"
+        ],
+        "conflict": false,
+        "detail": "Underground development and pilot plant; no commercial gold production.",
+        "evidence_rank": "operator_disclosure",
+        "is_current": true,
+        "is_stale": false,
+        "status": "development"
+      }
+    }
+  },
+  "citation_ids": [
+    "cite-arkadian-rns-2026-06-16"
+  ],
+  "filings": [
+    {
+      "as_of": "2026-11-28",
+      "asset_ids": [
+        "tenure:asset:clogau"
+      ],
+      "basis": "source:rns:change_of_name",
+      "citation_id": "cite-arkadian-rns-2026-05-20",
+      "confidence": 0.95,
+      "display": true,
+      "evidence_class": "stated",
+      "external_id": "9576572",
+      "filed_at": "2026-05-20",
+      "filing_type": "rns",
+      "id": "tenure:filing:rns:arkadian_2026_05_20",
+      "note": "Metadata and link only.",
+      "org_id": "tenure:org:arkadian-strategic-metals-plc",
+      "source_id": "",
+      "title": "Change of name to Arkadian Strategic Metals plc",
+      "url": "https://www.investegate.co.uk/announcement/rns/alba-mineral-resources--alba/change-of-name-to-arkadian-strategic-metals-plc/9576572"
+    },
+    {
+      "as_of": "2026-11-28",
+      "asset_ids": [
+        "tenure:asset:clogau"
+      ],
+      "basis": "source:rns:operational_update",
+      "citation_id": "cite-arkadian-rns-2026-06-16",
+      "confidence": 0.95,
+      "display": true,
+      "evidence_class": "stated",
+      "external_id": "9464386",
+      "filed_at": "2026-06-16",
+      "filing_type": "rns",
+      "id": "tenure:filing:rns:arkadian_2026_06_16",
+      "note": "Metadata and link only.",
+      "org_id": "tenure:org:arkadian-strategic-metals-plc",
+      "source_id": "",
+      "title": "Operational update, 16 June 2026",
+      "url": "https://www.investegate.co.uk/announcement/rns/alba-mineral-resources--alba/operational-update/9464386"
+    }
+  ],
+  "permits": [],
+  "rights": [],
+  "status": [
+    {
+      "as_of": "2026-11-28",
+      "asset_id": "tenure:asset:clogau",
+      "citation_ids": [
+        "cite-arkadian-rns-2026-05-20",
+        "cite-arkadian-rns-2026-06-16"
+      ],
+      "confidence": 0.95,
+      "conflict": false,
+      "conflict_ids": [],
+      "dimension": "operational",
+      "event_display": "16 June 2026",
+      "event_id": "tenure:event:clogau:2026-06-16:1",
+      "evidence_rank": "operator_disclosure",
+      "is_current": true,
+      "is_stale": false,
+      "status": "development",
+      "status_detail": "Underground development and pilot plant; no commercial gold production."
+    }
+  ],
+  "status_history": [
+    {
+      "announced": "2026-06-16",
+      "as_of": "2026-11-28",
+      "asset_id": "tenure:asset:clogau",
+      "basis": "source:rns:operational_update_2026_06_16",
+      "citation_ids": [
+        "cite-arkadian-rns-2026-06-16",
+        "cite-arkadian-rns-2026-05-20"
+      ],
+      "confidence": 0.95,
+      "dimension": "operational",
+      "display": true,
+      "event_from_display": "16 June 2026",
+      "event_from_year": 2026,
+      "event_to_year": null,
+      "evidence_rank": "operator_disclosure",
+      "id": "tenure:event:clogau:2026-06-16:1",
+      "note": "Economic gold grades had not yet been intersected at the date of the update.",
+      "site_ids": [],
+      "status": "development",
+      "status_detail": "Underground development and pilot plant; no commercial gold production."
+    }
+  ]
+}

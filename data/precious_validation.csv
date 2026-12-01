@@ -1,0 +1,6 @@
+unit_id,parent_record_id,n_anchors,recorded_oz,p50_oz,capture,status
+unit:harlech-gold,rec:harlech-gold,7,131000.0,141412.73,,reconciled
+unit:central-wales,rec:central-wales-silver,16,2500000.0,2702143.21,,reconciled
+unit:ne-wales,rec:ne-wales-silver,0,0.0,8253716.56,,reconciled
+unit:parys,rec:parys-silver,0,0.0,2001591.7,,reconciled
+unit:dolaucothi,rec:dolaucothi-gold,0,0.0,,,scenario_only

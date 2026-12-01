@@ -1,0 +1,2100 @@
+{
+  "attribution": "GeoCymru contributors",
+  "citation_ids": [
+    "cite-barrie-taff-vale-1950",
+    "cite-cardiff-docks-wikipedia",
+    "cite-chappell-port-cardiff-1939",
+    "cite-coflein-penrhyn",
+    "cite-davies-cardiff-bute-1981",
+    "cite-ffestiniog-railway-wikipedia",
+    "cite-gcr-dolgellau",
+    "cite-geikie-textbook-geology-1882",
+    "cite-gwyn-welsh-slate-2015",
+    "cite-hall-gold-merioneth-1988",
+    "cite-hbci-vol3-church-1986",
+    "cite-hodge-barry-2018",
+    "cite-jones-quarrymen-1981",
+    "cite-lewis-lead-mining-1967",
+    "cite-murchison-silurian-1839",
+    "cite-richards-slate-quarrying-2007",
+    "cite-strahan-coals-south-wales-1908",
+    "cite-strahan-south-wales-coalfield-1899",
+    "cite-taff-vale-wikipedia",
+    "cite-trevithick-wikipedia",
+    "cite-wilson-down-to-earth-1985"
+  ],
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "Barrie, D.S.M.",
+      "citation_id": "cite-barrie-taff-vale-1950",
+      "doi": "",
+      "isbn": "9780853610274",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Railway history; Taff Vale.",
+      "passage_id": "",
+      "publisher": "Oakwood Press",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Taff Vale Railway",
+      "url": "",
+      "work_id": "",
+      "year": 1950
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-cardiff-docks-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Cardiff Docks",
+      "url": "https://en.wikipedia.org/wiki/Cardiff_Docks",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Chappell, Edgar L.",
+      "citation_id": "cite-chappell-port-cardiff-1939",
+      "doi": "",
+      "isbn": "189893701X",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Port history; Cardiff.",
+      "passage_id": "",
+      "publisher": "Priory Press",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "History of the Port of Cardiff",
+      "url": "",
+      "work_id": "",
+      "year": 1939
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-penrhyn",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 40564; Penrhyn.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Penrhyn Quarry",
+      "url": "https://coflein.gov.uk/en/site/40564/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Davies, John",
+      "citation_id": "cite-davies-cardiff-bute-1981",
+      "doi": "",
+      "isbn": "0708307612",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "University-press monograph; Cardiff docks and coal export.",
+      "passage_id": "",
+      "publisher": "University of Wales Press",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 1,
+      "title": "Cardiff and the Marquesses of Bute",
+      "url": "",
+      "work_id": "",
+      "year": 1981
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-ffestiniog-railway-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Ffestiniog Railway",
+      "url": "https://en.wikipedia.org/wiki/Ffestiniog_Railway",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Geological Conservation Review",
+      "citation_id": "cite-gcr-dolgellau",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "GCR site chapter.",
+      "passage_id": "",
+      "publisher": "Geological Conservation Review, Volume 36",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "Dolgellau Gold-Belt",
+      "url": "https://geoguide.scottishgeologytrust.org/p/gcr36/gcr36_dolgellaugold",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Geikie, A.",
+      "citation_id": "cite-geikie-textbook-geology-1882",
+      "doi": "",
+      "isbn": "",
+      "licence": "public-domain",
+      "licence_url": "",
+      "locator": "",
+      "note": "Standard nineteenth-century textbook with Welsh examples; supporting only.",
+      "passage_id": "",
+      "publisher": "Macmillan",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 3,
+      "title": "Text-book of Geology",
+      "url": "https://archive.org/details/textbookgeology04geikgoog",
+      "work_id": "work:geikie-textbook-geology-1882",
+      "year": 1882
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Gwyn, David",
+      "citation_id": "cite-gwyn-welsh-slate-2015",
+      "doi": "",
+      "isbn": "9781871184518",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "RCAHMW national synthesis; anchors the slate theme.",
+      "passage_id": "",
+      "publisher": "Royal Commission on the Ancient and Historical Monuments of Wales",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Welsh Slate: Archaeology and History of an Industry",
+      "url": "",
+      "work_id": "",
+      "year": 2015
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Hall, G.W.",
+      "citation_id": "cite-hall-gold-merioneth-1988",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Regional gold-mine history; Clogau and Gwynfynydd.",
+      "passage_id": "",
+      "publisher": "Griffin Publications",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Gold Mines of Merioneth / Gweithfeydd Aur Meirionnydd",
+      "url": "https://openlibrary.org/search?q=The+Gold+Mines+of+Merioneth+Hall",
+      "work_id": "",
+      "year": 1988
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Church, Roy, with Hall, Alan and Kanefsky, John",
+      "citation_id": "cite-hbci-vol3-church-1986",
+      "doi": "",
+      "isbn": "0198282842",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "National coal-industry synthesis; steam coal, trade and labour.",
+      "passage_id": "",
+      "publisher": "Clarendon Press / Oxford University Press",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "The History of the British Coal Industry, vol. 3: 1830-1913, Victorian Pre-eminence",
+      "url": "",
+      "work_id": "",
+      "year": 1986
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Hodge, John",
+      "citation_id": "cite-hodge-barry-2018",
+      "doi": "",
+      "isbn": "9781526723833",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Port and railway history; Barry.",
+      "passage_id": "",
+      "publisher": "Pen & Sword Transport",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "Barry, Its Railway and Port: Before and After Woodham's Scrapyard",
+      "url": "",
+      "work_id": "",
+      "year": 2018
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Jones, R. Merfyn",
+      "citation_id": "cite-jones-quarrymen-1981",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "University-press labour history; Penrhyn lockout.",
+      "passage_id": "",
+      "publisher": "University of Wales Press",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 1,
+      "title": "The North Wales Quarrymen, 1874-1922",
+      "url": "https://openlibrary.org/search?q=The+North+Wales+Quarrymen+Jones",
+      "work_id": "",
+      "year": 1981
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Lewis, W.J.",
+      "citation_id": "cite-lewis-lead-mining-1967",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Standard national monograph on Welsh lead mining.",
+      "passage_id": "",
+      "publisher": "University of Wales Press, Cardiff",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Lead Mining in Wales",
+      "url": "https://openlibrary.org/search?q=Lead+Mining+in+Wales+Lewis",
+      "work_id": "",
+      "year": 1967
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Murchison, R. I.",
+      "citation_id": "cite-murchison-silurian-1839",
+      "doi": "",
+      "isbn": "",
+      "licence": "public-domain",
+      "licence_url": "",
+      "locator": "p. 100 para 1",
+      "note": "Founding stratigraphic work on the Welsh borders and Central Wales.",
+      "passage_id": "work:murchison-silurian-1839:p100:1",
+      "publisher": "John Murray",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "The Silurian System",
+      "url": "https://archive.org/details/b33521839",
+      "work_id": "work:murchison-silurian-1839",
+      "year": 1839
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Richards, Alun John",
+      "citation_id": "cite-richards-slate-quarrying-2007",
+      "doi": "",
+      "isbn": "9781845270261",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Specialist survey; 2nd revised edition (1st 1995).",
+      "passage_id": "",
+      "publisher": "Gwasg Carreg Gwalch",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 2,
+      "title": "Slate Quarrying in Wales",
+      "url": "",
+      "work_id": "",
+      "year": 2007
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Strahan, A.; Pollard, W.; Radley, E. G.",
+      "citation_id": "cite-strahan-coals-south-wales-1908",
+      "doi": "",
+      "isbn": "",
+      "licence": "public-domain",
+      "licence_url": "",
+      "locator": "",
+      "note": "Anthracite origin and distribution in the South Wales coalfield.",
+      "passage_id": "",
+      "publisher": "HMSO",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Coals of South Wales, with special reference to anthracite",
+      "url": "https://archive.org/details/coalssouthwales00radlgoog",
+      "work_id": "work:strahan-coals-south-wales-1908",
+      "year": 1908
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Strahan, A.; Gibson, W.; Cantrill, T. C. et al.",
+      "citation_id": "cite-strahan-south-wales-coalfield-1899",
+      "doi": "",
+      "isbn": "",
+      "licence": "public-domain",
+      "licence_url": "",
+      "locator": "",
+      "note": "District memoirs by map sheet, parts 1-12, 1899-1927.",
+      "passage_id": "",
+      "publisher": "HMSO",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 1,
+      "title": "The Geology of the South Wales Coalfield",
+      "url": "https://catalog.hathitrust.org/Record/100629615",
+      "work_id": "work:strahan-south-wales-coalfield-1899",
+      "year": 1899
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-taff-vale-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Taff Vale Railway",
+      "url": "https://en.wikipedia.org/wiki/Taff_Vale_Railway",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-trevithick-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Richard Trevithick",
+      "url": "https://en.wikipedia.org/wiki/Richard_Trevithick",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Wilson, H.E.",
+      "citation_id": "cite-wilson-down-to-earth-1985",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "BGS history; open full text on Earthwise.",
+      "passage_id": "",
+      "publisher": "Scottish Academic Press",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Down to Earth: One Hundred and Fifty Years of the British Geological Survey",
+      "url": "https://earthwise.bgs.ac.uk/index.php?title=Down_to_earth_-_one_hundred_and_fifty_years_of_the_British_Geological_Survey",
+      "work_id": "",
+      "year": 1985
+    }
+  ],
+  "licence": "CC-BY-4.0",
+  "period": {
+    "display": "1837–1901",
+    "end_year": 1901,
+    "start_year": 1837
+  },
+  "region": "Wales",
+  "sections": [
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The Victorian period was the high tide of Welsh mineral production. Coal from South Wales, slate from the north-west, gold from the Dolgellau belt and lead from central Wales all reached national and international markets."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The usual way to tell this story is commodity by commodity. A better way is to follow the transport system. Railways and docks turned dispersed mineral districts into an export economy, and the ports became the places where Welsh geology met world prices."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "victorian",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Victorian state"
+                }
+              ],
+              "text": "Victorian state"
+            },
+            {
+              "kind": "text",
+              "text": " filters the register to those four commodities. It is a view of recorded sites, not a production census."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Cited record — HBCI, Strahan and Gwyn document coal, slate and metal exports; the railway and dock network is the common carrier."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "Transport enabled the trade; it did not create the geology or the demand."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "High — the transport system is well documented."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-hbci-vol3-church-1986",
+        "cite-strahan-south-wales-coalfield-1899",
+        "cite-gwyn-welsh-slate-2015"
+      ],
+      "id": "overview",
+      "state_id": "victorian",
+      "title": "A transport system with mines attached"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The South Wales Coalfield was the largest and most densely worked coal field in Wales. Steam coal and anthracite served different markets, and the valleys became the routes into the seams."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The coalfield's geography shaped its transport. Seams outcrop around the rim and dip inward, so the valleys became natural corridors. Railways followed the valleys to the ports, and the ports grew with the trade. By the early twentieth century, the coalfield had pulled population and employment south on a scale that no other Welsh industry matched."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "coal",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "coal state"
+                }
+              ],
+              "text": "coal state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the coalfield view with the terrain tilted. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-coal",
+                "kind": "guide",
+                "section": "coalfield",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Coal guide"
+                }
+              ],
+              "text": "Welsh Coal guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the industry, its communities and its disasters."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-strahan-south-wales-coalfield-1899",
+        "cite-strahan-coals-south-wales-1908",
+        "cite-hbci-vol3-church-1986"
+      ],
+      "id": "coal",
+      "state_id": "coal",
+      "title": "Coal and the valleys"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The slate industry expanded massively in the nineteenth century. Penrhyn, Dinorwic and the Blaenau Ffestiniog quarries employed thousands of men and shaped whole communities."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Slate is heavy and relatively low-value, so the narrow-gauge railways were not a charming accessory; they were the industry's lifeline. The Ffestiniog Railway carried slate from Blaenau to the sea, and the quarries built their own networks to the main lines and ports. The railway layers show the Ffestiniog and Welsh Highland as narrow-gauge lines, and add closed quarry and branch alignments where OSM records them."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "slate",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Penrhyn state"
+                }
+              ],
+              "text": "Penrhyn state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the quarry site record. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-slate",
+                "kind": "guide",
+                "section": "penrhyn-dinorwic",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Slate guide"
+                }
+              ],
+              "text": "Welsh Slate guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the quarry landscapes and the communities they supported."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-gwyn-welsh-slate-2015",
+        "cite-coflein-penrhyn",
+        "cite-richards-slate-quarrying-2007"
+      ],
+      "id": "slate",
+      "state_id": "slate",
+      "title": "Slate and the narrow gauge"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The Dolgellau gold belt became a focus of speculative mining in the nineteenth century. Clogau and Gwynfynydd were the best-known mines, and their gold later acquired a royal association."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Gold was a small, high-value trade; lead was a large, low-value one. The two are often grouped as \"metals\", but they behaved differently. Gold could bear high transport costs and attract speculative capital. Lead depended on smelting, freight and a steady market."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "gold",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "gold state"
+                }
+              ],
+              "text": "gold state"
+            },
+            {
+              "kind": "text",
+              "text": " opens Clogau, and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "lead",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "lead state"
+                }
+              ],
+              "text": "lead state"
+            },
+            {
+              "kind": "text",
+              "text": " opens Cwmystwyth. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "gold-model",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "gold model state"
+                }
+              ],
+              "text": "gold model state"
+            },
+            {
+              "kind": "text",
+              "text": " adds the Harlech reporting unit and the gold target surface; the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "lead-model",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "lead model state"
+                }
+              ],
+              "text": "lead model state"
+            },
+            {
+              "kind": "text",
+              "text": " adds the Central Wales silver unit."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Model — the precious-metal model records 131,000 oz of gold in the Harlech unit and 2.5 million oz of silver in Central Wales; both are floors, with modelled intervals above them."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "Size-class, cluster-sparsity and Crown-bias priors are not applied; the model is not a reserve or resource estimate."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "Medium — the recorded totals are documentary; the modelled uplift is not a measurement."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-hall-gold-merioneth-1988",
+        "cite-gcr-dolgellau",
+        "cite-lewis-lead-mining-1967"
+      ],
+      "id": "gold-lead",
+      "state_id": "gold",
+      "title": "Gold and lead"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Railways and docks were the infrastructure of the mineral economy. The Taff Vale Railway carried coal from the valleys to Cardiff, and Barry Docks were built to handle the export trade."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The ports are the place where the story becomes global. Cardiff and Barry did not merely export coal; they set the prices and timings that shaped the collieries inland. A railway timetable could decide whether a valley could sell its coal at a profit."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "ports",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "ports state"
+                }
+              ],
+              "text": "ports state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the Cardiff, Barry and coal ports history stop and switches on the four railway layers. "
+            },
+            {
+              "kind": "em",
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Railways — current"
+                }
+              ],
+              "text": "Railways — current"
+            },
+            {
+              "kind": "text",
+              "text": ", "
+            },
+            {
+              "kind": "em",
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Preserved / tourist railways"
+                }
+              ],
+              "text": "Preserved / tourist railways"
+            },
+            {
+              "kind": "text",
+              "text": " and "
+            },
+            {
+              "kind": "em",
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Former railway lines (OSM)"
+                }
+              ],
+              "text": "Former railway lines (OSM)"
+            },
+            {
+              "kind": "text",
+              "text": " are OpenStreetMap data; "
+            },
+            {
+              "kind": "em",
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Historical network (OpenHistoricalMap)"
+                }
+              ],
+              "text": "Historical network (OpenHistoricalMap)"
+            },
+            {
+              "kind": "text",
+              "text": " is a separate CC0 collection. The OSM former layer keeps closed industrial spurs, sidings and inclines as well as mainline trackbeds, and the OHM layer adds dated historical routes. Neither is a complete historical reconstruction, and only a minority of lines carry start or end dates. Narrow-gauge lines are drawn in the strongest colour."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-barrie-taff-vale-1950",
+        "cite-chappell-port-cardiff-1939",
+        "cite-hodge-barry-2018"
+      ],
+      "id": "railways-docks",
+      "state_id": "ports",
+      "title": "Railways and docks"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The Geological Survey mapped Wales in the nineteenth century. Its officers studied the coal measures, the slate districts and the metal orefields, and their memoirs remain a foundation for later work."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The survey is part of the industrial story, not a separate academic appendix. Mapping the coal measures and the orefields was a commercial activity as well as a scientific one. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "survey",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "survey state"
+                }
+              ],
+              "text": "survey state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the Geological Survey history stop and shows the bedrock and fault layers. The guide does not claim that the survey mapped every mineral deposit."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-wilson-down-to-earth-1985",
+        "cite-geikie-textbook-geology-1882",
+        "cite-murchison-silurian-1839"
+      ],
+      "id": "science-survey",
+      "state_id": "survey",
+      "title": "Science and survey"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Victorian Wales was also a society of work and conflict. Quarrymen, miners and ironworkers organised to defend wages and conditions, and strikes and lockouts became part of the industrial landscape."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "victorian-record",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Victorian record state"
+                }
+              ],
+              "text": "Victorian record state"
+            },
+            {
+              "kind": "text",
+              "text": " returns to the commodity view. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "twentieth-century",
+                "kind": "guide",
+                "section": "overview",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Twentieth-Century guide"
+                }
+              ],
+              "text": "Twentieth-Century guide"
+            },
+            {
+              "kind": "text",
+              "text": " takes the story into the next century, when the coal economy reached its peak and then broke."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-hbci-vol3-church-1986",
+        "cite-jones-quarrymen-1981",
+        "cite-davies-cardiff-bute-1981"
+      ],
+      "id": "labour",
+      "state_id": "victorian-record",
+      "title": "Labour and unrest"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The register is a mining and quarrying register, not a production census. Many Victorian sites are recorded from a single source, and the map's confidence and source-count fields should be read before treating a pin as a complete record."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The geology is the BGS 1:625,000 regional map. It is not a site-scale survey. No coal, slate, gold or lead production estimate is offered here."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The map shows recorded sites. It does not show every working, and it does not measure output."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "twentieth-century",
+                "kind": "guide",
+                "section": "overview",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Twentieth-Century guide"
+                }
+              ],
+              "text": "Twentieth-Century guide"
+            },
+            {
+              "kind": "text",
+              "text": " continues the story; the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-gold",
+                "kind": "guide",
+                "section": "law",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Gold guide"
+                }
+              ],
+              "text": "Welsh Gold guide"
+            },
+            {
+              "kind": "text",
+              "text": " explains why the gold figures are especially difficult to read."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-hbci-vol3-church-1986",
+        "cite-strahan-south-wales-coalfield-1899",
+        "cite-gwyn-welsh-slate-2015"
+      ],
+      "id": "reading",
+      "state_id": "victorian-record",
+      "title": "Reading the Victorian map"
+    }
+  ],
+  "slug": "victorian",
+  "start_state": {
+    "colourBy": "site_type",
+    "filters": {
+      "commodities": [
+        "COAL",
+        "SLATE",
+        "AU",
+        "PB"
+      ],
+      "districts": [
+        "great_orme",
+        "dolaucothi",
+        "coed_y_brenin",
+        "dolgellau_gold_belt",
+        "anglesey",
+        "south_wales_coalfield",
+        "pembrokeshire_anthracite",
+        "harlech_dome",
+        "halkyn_minera",
+        "snowdonia",
+        "slate_belt",
+        "llanharry",
+        "welsh_borderland",
+        "central_wales",
+        "south_wales_limestone",
+        "west_wales",
+        "north_east_wales",
+        "mid_wales",
+        "unassigned"
+      ],
+      "minConfidence": 0.0,
+      "minSources": 1,
+      "sources": [
+        "minescan",
+        "metal_mines",
+        "wikidata"
+      ],
+      "types": [
+        "mine_underground",
+        "workings",
+        "quarry",
+        "opencast",
+        "mineralisation",
+        "unknown"
+      ],
+      "yearMax": 9999,
+      "yearMin": 0
+    },
+    "focus": {
+      "kind": "none"
+    },
+    "layers": {
+      "alluvial_gold": false,
+      "bedrock": true,
+      "contours": false,
+      "districts": true,
+      "faults": true,
+      "gcr": false,
+      "gold_targets": false,
+      "heritage": false,
+      "hillshade": true,
+      "hypsometric": false,
+      "mine_structure": false,
+      "quarry_exposure": false,
+      "railways": true,
+      "railways_heritage": true,
+      "railways_historic": true,
+      "railways_historical": true,
+      "rigs": false,
+      "silver_targets": false,
+      "sites": true,
+      "superficial": false,
+      "wfd_rivers": false
+    },
+    "precious": {
+      "kind": "off"
+    },
+    "query": "",
+    "synthesis": "off",
+    "terrain3d": false,
+    "view": {
+      "lat": 52.4,
+      "lon": -3.45,
+      "z": 7.2
+    }
+  },
+  "states": {
+    "coal": {
+      "label": "The South Wales coalfield",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL"
+          ],
+          "districts": [
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "south_wales_limestone",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 51.72,
+          "lon": -3.45,
+          "z": 8.5
+        }
+      }
+    },
+    "gold": {
+      "label": "Clogau St David's",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "dolgellau_gold_belt"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:clogau-0a01f8",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.75,
+          "lon": -3.9,
+          "z": 11.0
+        }
+      }
+    },
+    "gold-model": {
+      "label": "The Harlech gold reporting unit",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU"
+          ],
+          "districts": [
+            "dolgellau_gold_belt",
+            "harlech_dome"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "unit:harlech-gold",
+          "kind": "unit"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "unit",
+          "unitId": "unit:harlech-gold"
+        },
+        "query": "",
+        "synthesis": "gold",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.75,
+          "lon": -3.9,
+          "z": 9.5
+        }
+      }
+    },
+    "lead": {
+      "label": "Cwmystwyth",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "AG",
+            "ZN"
+          ],
+          "districts": [
+            "central_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:cwmystwyth-263cbe",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.417,
+          "lon": -3.75,
+          "z": 11.0
+        }
+      }
+    },
+    "lead-model": {
+      "label": "The Ystwyth Valley silver reporting unit",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "PB",
+            "AG",
+            "ZN"
+          ],
+          "districts": [
+            "central_wales"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "unit:ystwyth-valley",
+          "kind": "unit"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "unit",
+          "unitId": "unit:ystwyth-valley"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.36,
+          "lon": -3.82,
+          "z": 10.5
+        }
+      }
+    },
+    "ports": {
+      "label": "Cardiff, Barry and the coal ports",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL"
+          ],
+          "districts": [
+            "south_wales_coalfield"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "transport-and-ports",
+          "kind": "stop",
+          "stop": 3
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": true
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.45,
+          "lon": -3.17,
+          "z": 10.0
+        }
+      }
+    },
+    "slate": {
+      "label": "Penrhyn Quarry",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "SLATE"
+          ],
+          "districts": [
+            "slate_belt"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:penrhyn-quarry-63d24f",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.17,
+          "lon": -4.06,
+          "z": 12.5
+        }
+      }
+    },
+    "survey": {
+      "label": "The Geological Survey",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "science-and-survey",
+          "kind": "stop",
+          "stop": 0
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.4,
+          "lon": -3.6,
+          "z": 8.5
+        }
+      }
+    },
+    "victorian": {
+      "label": "Victorian Wales",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL",
+            "SLATE",
+            "AU",
+            "PB"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.4,
+          "lon": -3.45,
+          "z": 7.2
+        }
+      }
+    },
+    "victorian-record": {
+      "label": "Reading the Victorian record",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL",
+            "SLATE",
+            "AU",
+            "PB"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.4,
+          "lon": -3.45,
+          "z": 7.2
+        }
+      }
+    }
+  },
+  "subject": "Coal and slate",
+  "subtitle": "Coal, slate, gold and the railway age",
+  "summary": "The Victorian period was the high tide of Welsh mineral production. This guide follows coal, slate, gold and lead, the railways and docks that carried them, and the survey science that mapped the ground beneath.",
+  "theme": {
+    "id": "hist:theme:transport-and-ports",
+    "image": {
+      "attribution": "Gareth James",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Ffestiniog_Railway_train_on_the_Cob_-_geograph.org.uk_-_3448777.jpg",
+      "title": "Ffestiniog Railway train on the Cob - geograph.org.uk - 3448777.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Ffestiniog_Railway_train_on_the_Cob_-_geograph.org.uk_-_3448777.jpg/960px-Ffestiniog_Railway_train_on_the_Cob_-_geograph.org.uk_-_3448777.jpg"
+    },
+    "label": "Transport, ports and export",
+    "slug": "transport-and-ports"
+  },
+  "title": "Victorian Wales"
+}

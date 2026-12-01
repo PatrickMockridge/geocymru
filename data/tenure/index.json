@@ -1,0 +1,29 @@
+{
+  "as_of": "2026-11-28",
+  "counts": {
+    "assets": 13,
+    "filings": 5,
+    "organisations": 9,
+    "permits": 1,
+    "rights": 3,
+    "sites": 11,
+    "status_events": 13
+  },
+  "generated_at": "2026-11-28T19:19:20+00:00",
+  "notice": {
+    "ownership": "Mineral ownership in England and Wales is not a single register. This is a cited record of rights and status, not a definitive ownership statement.\n"
+  },
+  "status": {
+    "operational": {
+      "closed": 5,
+      "development": 2,
+      "producing": 1
+    },
+    "regulatory": {
+      "remediation": 4
+    },
+    "use": {
+      "museum": 1
+    }
+  }
+}

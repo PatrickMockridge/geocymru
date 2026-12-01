@@ -1,0 +1,1909 @@
+{
+  "attribution": "GeoCymru contributors",
+  "citation_ids": [
+    "cite-bick-mid-wales",
+    "cite-boyd-festiniog-1975",
+    "cite-cardiff-docks-wikipedia",
+    "cite-chappell-port-cardiff-1939",
+    "cite-coflein-merthyr-tramroad",
+    "cite-davies-cardiff-bute-1981",
+    "cite-ffestiniog-railway-wikipedia",
+    "cite-gwyn-welsh-slate-2015",
+    "cite-hbci-vol3-church-1986",
+    "cite-hodge-barry-2018",
+    "cite-rchs-penydarren-tramroad-2003",
+    "cite-sibly-haematites-1927",
+    "cite-strahan-south-wales-coalfield-1899",
+    "cite-taff-vale-wikipedia",
+    "cite-trevithick-wikipedia",
+    "cite-unesco-slate",
+    "cite-wilkins-iron-steel-wales-1903"
+  ],
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "Bick, D.",
+      "citation_id": "cite-bick-mid-wales",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Specialist regional mine history.",
+      "passage_id": "",
+      "publisher": "Pound House",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Old Metal Mines of Mid-Wales (5 parts)",
+      "url": "https://www.pbfa.org/books/the-old-metal-mines-of-mid-wales-volumes-i-v",
+      "work_id": "",
+      "year": 1974
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Boyd, James I.C.",
+      "citation_id": "cite-boyd-festiniog-1975",
+      "doi": "",
+      "isbn": "085361167X",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Standard railway history; Ffestiniog.",
+      "passage_id": "",
+      "publisher": "Oakwood Press",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Festiniog Railway 1800-1974",
+      "url": "",
+      "work_id": "",
+      "year": 1975
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-cardiff-docks-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Cardiff Docks",
+      "url": "https://en.wikipedia.org/wiki/Cardiff_Docks",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Chappell, Edgar L.",
+      "citation_id": "cite-chappell-port-cardiff-1939",
+      "doi": "",
+      "isbn": "189893701X",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Port history; Cardiff.",
+      "passage_id": "",
+      "publisher": "Priory Press",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "History of the Port of Cardiff",
+      "url": "",
+      "work_id": "",
+      "year": 1939
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-merthyr-tramroad",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 91513; Penydarren Tramroad.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Merthyr (Penydarren) Tramroad",
+      "url": "https://coflein.gov.uk/en/site/91513/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Davies, John",
+      "citation_id": "cite-davies-cardiff-bute-1981",
+      "doi": "",
+      "isbn": "0708307612",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "University-press monograph; Cardiff docks and coal export.",
+      "passage_id": "",
+      "publisher": "University of Wales Press",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 1,
+      "title": "Cardiff and the Marquesses of Bute",
+      "url": "",
+      "work_id": "",
+      "year": 1981
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-ffestiniog-railway-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Ffestiniog Railway",
+      "url": "https://en.wikipedia.org/wiki/Ffestiniog_Railway",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Gwyn, David",
+      "citation_id": "cite-gwyn-welsh-slate-2015",
+      "doi": "",
+      "isbn": "9781871184518",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "RCAHMW national synthesis; anchors the slate theme.",
+      "passage_id": "",
+      "publisher": "Royal Commission on the Ancient and Historical Monuments of Wales",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Welsh Slate: Archaeology and History of an Industry",
+      "url": "",
+      "work_id": "",
+      "year": 2015
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Church, Roy, with Hall, Alan and Kanefsky, John",
+      "citation_id": "cite-hbci-vol3-church-1986",
+      "doi": "",
+      "isbn": "0198282842",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "National coal-industry synthesis; steam coal, trade and labour.",
+      "passage_id": "",
+      "publisher": "Clarendon Press / Oxford University Press",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "The History of the British Coal Industry, vol. 3: 1830-1913, Victorian Pre-eminence",
+      "url": "",
+      "work_id": "",
+      "year": 1986
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Hodge, John",
+      "citation_id": "cite-hodge-barry-2018",
+      "doi": "",
+      "isbn": "9781526723833",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Port and railway history; Barry.",
+      "passage_id": "",
+      "publisher": "Pen & Sword Transport",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "Barry, Its Railway and Port: Before and After Woodham's Scrapyard",
+      "url": "",
+      "work_id": "",
+      "year": 2018
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Railway and Canal Historical Society",
+      "citation_id": "cite-rchs-penydarren-tramroad-2003",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Specialist railway-history article.",
+      "passage_id": "",
+      "publisher": "Railway and Canal Historical Society Journal 185",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Penydarren Tramroad",
+      "url": "https://rchs.org.uk/wp-content/uploads/2020/12/Journal-185-Jul-2003.pdf",
+      "work_id": "",
+      "year": 2003
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Sibly, T. Franklin",
+      "citation_id": "cite-sibly-haematites-1927",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Technical report; Llanharry haematite.",
+      "passage_id": "",
+      "publisher": "Special Reports on the Mineral Resources of Great Britain, vol. X, HMSO",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "Iron Ores (contd.): The Haematites of the Forest of Dean and South Wales",
+      "url": "https://openlibrary.org/search?q=The+Haematites+of+the+Forest+of+Dean+and+South+Wales",
+      "work_id": "",
+      "year": 1927
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Strahan, A.; Gibson, W.; Cantrill, T. C. et al.",
+      "citation_id": "cite-strahan-south-wales-coalfield-1899",
+      "doi": "",
+      "isbn": "",
+      "licence": "public-domain",
+      "licence_url": "",
+      "locator": "",
+      "note": "District memoirs by map sheet, parts 1-12, 1899-1927.",
+      "passage_id": "",
+      "publisher": "HMSO",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 1,
+      "title": "The Geology of the South Wales Coalfield",
+      "url": "https://catalog.hathitrust.org/Record/100629615",
+      "work_id": "work:strahan-south-wales-coalfield-1899",
+      "year": 1899
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-taff-vale-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Taff Vale Railway",
+      "url": "https://en.wikipedia.org/wiki/Taff_Vale_Railway",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-trevithick-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Richard Trevithick",
+      "url": "https://en.wikipedia.org/wiki/Richard_Trevithick",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "UNESCO World Heritage Centre",
+      "citation_id": "cite-unesco-slate",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Official designation record.",
+      "passage_id": "",
+      "publisher": "UNESCO World Heritage Centre",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "The Slate Landscape of Northwest Wales",
+      "url": "https://whc.unesco.org/en/list/1633/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Wilkins, C.",
+      "citation_id": "cite-wilkins-iron-steel-wales-1903",
+      "doi": "",
+      "isbn": "",
+      "licence": "public-domain",
+      "licence_url": "",
+      "locator": "",
+      "note": "Merthyr, Blaenavon and the Welsh iron and tinplate trades.",
+      "passage_id": "",
+      "publisher": "Joseph Williams",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "The History of the Iron, Steel, Tinplate and other Trades of Wales",
+      "url": "https://archive.org/details/historyofironste00wilkrich",
+      "work_id": "work:wilkins-iron-steel-wales-1903",
+      "year": 1903
+    }
+  ],
+  "licence": "CC-BY-4.0",
+  "period": {
+    "display": "1790s–present",
+    "end_year": 2026,
+    "start_year": 1790
+  },
+  "region": "Wales",
+  "sections": [
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Wales's railway history is usually told through its passenger mainlines and its preserved tourist lines. The industrial network came first and was larger. Quarries, collieries, ironworks, limestone quarries and ports were connected by tramroads, inclines, private branches and narrow-gauge lines that rarely carried a paying passenger. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "wales-network",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh network state"
+                }
+              ],
+              "text": "Welsh network state"
+            },
+            {
+              "kind": "text",
+              "text": " switches on the current, preserved, former and historical layers together, because no single layer tells the story."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The network was built around bulk. Slate had to reach a port; coal had to reach a dock; iron ore and limestone had to reach a furnace. A quarry or colliery without a rail or tramroad connection was a different economic proposition from one with a connection. The transport theme follows that logic from the Penydarren Tramroad to the Cardiff and Barry docks; this guide follows the same lines on the map."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The layers are not interchangeable. The current and preserved layers show what survives and operates today; the former OSM layer shows closed and industrial trackbeds where OpenStreetMap records them; the OpenHistoricalMap layer shows dated historical routes. None is a complete reconstruction."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Register — the four railway layers come from two separate collections; OSM is ODbL and OpenHistoricalMap is CC0."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "A line absent from the map may still have existed; absence means neither source records it, not that it never existed."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "High — the provenance and licence of every layer are explicit."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-hbci-vol3-church-1986",
+        "cite-boyd-festiniog-1975",
+        "cite-rchs-penydarren-tramroad-2003"
+      ],
+      "id": "overview",
+      "state_id": "wales-network",
+      "title": "A mineral railway system, not a passenger story"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The earliest industrial railways in Wales were tramroads and plateways: horse-drawn or gravity lines with rails, built to carry iron, coal and limestone before the steam locomotive was practical. The Penydarren Tramroad at Merthyr Tydfil is the famous example because Trevithick's 1804 locomotive ran on it, but the tramroad itself was part of a wider network of private industrial transport."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "tramroads",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "tramroad state"
+                }
+              ],
+              "text": "tramroad state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the Penydarren history stop and shows the former railway layer. OSM records some tramroads and inclines as closed lines, often with a lifecycle sub-tag rather than a primary `railway=tramroad` tag. The OpenHistoricalMap layer adds dated routes where its contributors have mapped them."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The Railway and Canal Historical Society's account of the Penydarren Tramroad and Wilkins's history of the Welsh iron trade describe the early system; the Coflein record anchors the Merthyr tramroad. Early tramroads are much less completely mapped than the later steam railways, so the layer is a record of what has been mapped, not a complete plateway survey."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-rchs-penydarren-tramroad-2003",
+        "cite-wilkins-iron-steel-wales-1903",
+        "cite-coflein-merthyr-tramroad"
+      ],
+      "id": "tramroads",
+      "state_id": "tramroads",
+      "title": "Plateways before steam"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The slate industry produced the most visible narrow-gauge railways in Wales. The Ffestiniog Railway carried slate from Blaenau Ffestiniog to Porthmadog from 1836, and its success encouraged a network of quarry lines, inclines and tramways across the slate belt. Penrhyn, Dinorwic, the Nantlle quarries and the Corris district each had their own internal railways and their own connections to ports or mainlines."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "quarry-lines",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "quarry-lines state"
+                }
+              ],
+              "text": "quarry-lines state"
+            },
+            {
+              "kind": "text",
+              "text": " filters slate sites in the slate belt and Snowdonia and switches on the preserved and former layers. The narrow-gauge colour and width in the current and preserved layers make the quarry lines easy to distinguish from standard-gauge mainlines. The former layer adds closed quarry branches and inclines where OSM records them; the OHM layer adds dated routes at a broader scale."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Boyd's history of the Ffestiniog Railway is the standard mine-level study; Gwyn's history of Welsh slate sets the industry in its commercial context, and the UNESCO slate landscape citation covers the surviving quarry-and-railway landscape. The quarry is not the same as the railway: the site pin marks the working, while the line is the transport infrastructure."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-boyd-festiniog-1975",
+        "cite-gwyn-welsh-slate-2015",
+        "cite-unesco-slate"
+      ],
+      "id": "quarry-lines",
+      "state_id": "quarry-lines",
+      "title": "Narrow gauge and the slate quarries"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The South Wales coalfield was served by a dense pattern of colliery branches, sidings and private lines connecting pits to mainlines, canals and docks. Many of those connections are short: a branch of a few hundred metres could determine whether a colliery could sell its coal. The former OSM layer now retains closed and industrial sidings, spurs and yards that the earlier map excluded, and colours them as industrial rather than mainline."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "colliery-branches",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "colliery-branches state"
+                }
+              ],
+              "text": "colliery-branches state"
+            },
+            {
+              "kind": "text",
+              "text": " filters coal sites in the coalfield and shows the former and historical layers. Strahan's coalfield memoir and the coal-industry synthesis describe the geology and the trade; Sibly's haematite memoir covers the iron-ore side, and Bick's mid-Wales studies supply the smaller metal mines and tramroads outside the coalfield."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The map cannot show every branch. Some were never mapped; others are represented by a short siding or a named spur. The industrial class is a guide to what the line was for, not a surveyed ownership record."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-hbci-vol3-church-1986",
+        "cite-strahan-south-wales-coalfield-1899",
+        "cite-sibly-haematites-1927",
+        "cite-bick-mid-wales"
+      ],
+      "id": "colliery-branches",
+      "state_id": "colliery-branches",
+      "title": "Colliery and mineral branches"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The coal ports were the other end of the industrial network. The Taff Vale Railway carried coal from the valleys to Cardiff Docks, and the Bute estate's control of land and docks shaped the town's growth. Barry Docks opened in 1889, developed by the Barry Railway to handle the expanding export trade, and became a late competitor to Cardiff."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "ports",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "ports state"
+                }
+              ],
+              "text": "ports state"
+            },
+            {
+              "kind": "text",
+              "text": " opens the Cardiff, Barry and coal ports history stop and switches on all four railway layers. The current and preserved layers show the surviving mainline and tourist lines; the former OSM layer shows closed branches and industrial connections; the OHM layer shows dated historical routes. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "victorian",
+                "kind": "guide",
+                "section": "railways-docks",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Victorian railways and docks section"
+                }
+              ],
+              "text": "Victorian railways and docks section"
+            },
+            {
+              "kind": "text",
+              "text": " and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-coal",
+                "kind": "guide",
+                "section": "growth",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Coal growth section"
+                }
+              ],
+              "text": "Welsh Coal growth section"
+            },
+            {
+              "kind": "text",
+              "text": " carry the wider port and coalfield chronology."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Davies's study of Cardiff and the Bute estate, Chappell's port history and Hodge's Barry study describe the port system; the coal-industry synthesis supplies the trade context. The docks themselves are history places, not site pins: the register records mines and quarries, not dock walls."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-davies-cardiff-bute-1981",
+        "cite-hodge-barry-2018",
+        "cite-chappell-port-cardiff-1939",
+        "cite-hbci-vol3-church-1986"
+      ],
+      "id": "mainline-ports",
+      "state_id": "ports",
+      "title": "Mainlines, docks and export"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The OpenHistoricalMap layer is the only railway layer with a construction-era colour. Its lines carry `start_date` and sometimes `end_date` tags, and the map groups them into before 1850, 1850–1900, 1900–1950 and 1950 onwards. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "historical-network",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "historical-network state"
+                }
+              ],
+              "text": "historical-network state"
+            },
+            {
+              "kind": "text",
+              "text": " shows that layer alone."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "OHM is strongest on main and branch lines, including the Taff Vale, Rhymney, Vale of Neath, Brecon and Merthyr and Cambrian routes. It has fewer quarry tramways and inclines than the OSM former layer, and it is not a complete reconstruction. The layer is useful for the broad sequence: early mainlines, the late-Victorian expansion, the twentieth-century closures and the preserved lines that reopened after 1950."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The era is a derived colour, not a live time filter. A line with only a start date is coloured by that date; a line with neither date is grey. The map does not pretend to show the network at any chosen year."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Model — era is derived from the first four-digit year in the source start or end date."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "A missing date produces a grey line, not a claim that the line is undated in reality."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "Medium — the dates are source-tagged and unevenly present."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-boyd-festiniog-1975",
+        "cite-rchs-penydarren-tramroad-2003",
+        "cite-hbci-vol3-church-1986",
+        "cite-gwyn-welsh-slate-2015"
+      ],
+      "id": "historical-network",
+      "state_id": "historical-network",
+      "title": "A dated historical network"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The preserved railways are the survivors. The Ffestiniog, Welsh Highland, Talyllyn, Vale of Rheidol, Snowdon Mountain, Brecon Mountain and other tourist lines keep a fragment of the industrial network operating. They are important, but they are not a representative sample of what existed. A preserved line may follow the alignment of a quarry railway, a passenger route or a hybrid of both."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "preserved",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "preserved state"
+                }
+              ],
+              "text": "preserved state"
+            },
+            {
+              "kind": "text",
+              "text": " switches on the current and preserved layers around the Ffestiniog and Welsh Highland. The narrow gauge remains visible in the colour and width. The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-slate",
+                "kind": "guide",
+                "section": "penrhyn-dinorwic",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Slate guide"
+                }
+              ],
+              "text": "Welsh Slate guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the quarry landscape; this section is about what the railway layer can and cannot say."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Preservation is a late-twentieth-century choice, not a continuation of the industrial system. The Ffestiniog's slate traffic ended long before the tourist railway became a heritage attraction. The line's survival is a fact about heritage and volunteering as much as about engineering."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-boyd-festiniog-1975",
+        "cite-gwyn-welsh-slate-2015",
+        "cite-unesco-slate"
+      ],
+      "id": "preserved",
+      "state_id": "preserved",
+      "title": "What survives, and what preservation means"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The railway layers are records of mapped lines, not a complete historical GIS. OSM carries current, preserved and former lines, including closed industrial spurs where contributors have mapped them. OHM carries dated historical routes, strongest on main and branch lines. The two collections overlap and disagree in places; the map does not merge or reconcile them."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The site filters do not apply to railway layers. Use the layer toggles and the railway legend; the site filters apply to the mine, quarry and working register. The class and era colours are interpretations of tags, not statutory categories. A line with no gauge tag is not necessarily standard gauge, and a line with no date is not necessarily undated."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The guide's claims rest on the cited railway, slate, coal, iron and port histories; the linework rests on OSM and OHM. Neither source is complete, and neither is a substitute for a surveyed railway history. Use the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "early-industrial",
+                "kind": "guide",
+                "section": "transport",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Early Industrial transport section"
+                }
+              ],
+              "text": "Early Industrial transport section"
+            },
+            {
+              "kind": "text",
+              "text": ", the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-valleys",
+                "kind": "guide",
+                "section": "coalfield",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Welsh Valleys coalfield section"
+                }
+              ],
+              "text": "Welsh Valleys coalfield section"
+            },
+            {
+              "kind": "text",
+              "text": ", the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "mid-wales",
+                "kind": "guide",
+                "section": "van-llanidloes",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Mid Wales Van section"
+                }
+              ],
+              "text": "Mid Wales Van section"
+            },
+            {
+              "kind": "text",
+              "text": " and the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "south-wales",
+                "kind": "guide",
+                "section": "cardiff",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "South Wales Cardiff section"
+                }
+              ],
+              "text": "South Wales Cardiff section"
+            },
+            {
+              "kind": "text",
+              "text": " for the regional narratives."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-hbci-vol3-church-1986",
+        "cite-boyd-festiniog-1975",
+        "cite-davies-cardiff-bute-1981"
+      ],
+      "id": "reading",
+      "state_id": "railway-record",
+      "title": "Reading the railway map honestly"
+    }
+  ],
+  "slug": "welsh-railways",
+  "start_state": {
+    "colourBy": "site_type",
+    "filters": {
+      "commodities": [
+        "AU",
+        "AG",
+        "CU",
+        "PB",
+        "ZN",
+        "FE",
+        "MN",
+        "CO",
+        "NI",
+        "SB",
+        "AS",
+        "BA",
+        "CALCITE",
+        "COAL",
+        "SLATE",
+        "STONE",
+        "NONE"
+      ],
+      "districts": [
+        "great_orme",
+        "dolaucothi",
+        "coed_y_brenin",
+        "dolgellau_gold_belt",
+        "anglesey",
+        "south_wales_coalfield",
+        "pembrokeshire_anthracite",
+        "harlech_dome",
+        "halkyn_minera",
+        "snowdonia",
+        "slate_belt",
+        "llanharry",
+        "welsh_borderland",
+        "central_wales",
+        "south_wales_limestone",
+        "west_wales",
+        "north_east_wales",
+        "mid_wales",
+        "unassigned"
+      ],
+      "minConfidence": 0.0,
+      "minSources": 1,
+      "sources": [
+        "minescan",
+        "metal_mines",
+        "wikidata"
+      ],
+      "types": [
+        "mine_underground",
+        "workings",
+        "quarry",
+        "opencast",
+        "mineralisation",
+        "unknown"
+      ],
+      "yearMax": 9999,
+      "yearMin": 0
+    },
+    "focus": {
+      "kind": "none"
+    },
+    "layers": {
+      "alluvial_gold": false,
+      "bedrock": true,
+      "contours": false,
+      "districts": true,
+      "faults": true,
+      "gcr": false,
+      "gold_targets": false,
+      "heritage": false,
+      "hillshade": true,
+      "hypsometric": false,
+      "mine_structure": false,
+      "quarry_exposure": false,
+      "railways": true,
+      "railways_heritage": true,
+      "railways_historic": true,
+      "railways_historical": true,
+      "rigs": false,
+      "silver_targets": false,
+      "sites": true,
+      "superficial": false,
+      "wfd_rivers": false
+    },
+    "precious": {
+      "kind": "off"
+    },
+    "query": "",
+    "synthesis": "off",
+    "terrain3d": false,
+    "view": {
+      "lat": 52.4,
+      "lon": -3.8,
+      "z": 7.5
+    }
+  },
+  "states": {
+    "colliery-branches": {
+      "label": "Colliery and mineral branches in the South Wales coalfield",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL"
+          ],
+          "districts": [
+            "south_wales_coalfield"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": false,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.72,
+          "lon": -3.45,
+          "z": 8.5
+        }
+      }
+    },
+    "historical-network": {
+      "label": "The dated historical network",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": false,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.4,
+          "lon": -3.8,
+          "z": 7.5
+        }
+      }
+    },
+    "ports": {
+      "label": "Mainlines and the coal ports",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "COAL"
+          ],
+          "districts": [
+            "south_wales_coalfield"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "transport-and-ports",
+          "kind": "stop",
+          "stop": 3
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.45,
+          "lon": -3.17,
+          "z": 9.0
+        }
+      }
+    },
+    "preserved": {
+      "label": "Preserved and tourist railways",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "transport-and-ports",
+          "kind": "stop",
+          "stop": 2
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.98,
+          "lon": -3.94,
+          "z": 8.5
+        }
+      }
+    },
+    "quarry-lines": {
+      "label": "Narrow-gauge quarry lines in the slate belt",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "SLATE"
+          ],
+          "districts": [
+            "slate_belt",
+            "snowdonia"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "transport-and-ports",
+          "kind": "stop",
+          "stop": 2
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.9,
+          "lon": -3.9,
+          "z": 8.6
+        }
+      }
+    },
+    "railway-record": {
+      "label": "Reading the railway record",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.4,
+          "lon": -3.8,
+          "z": 7.5
+        }
+      }
+    },
+    "tramroads": {
+      "label": "Tramroads and early plateways",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "transport-and-ports",
+          "kind": "stop",
+          "stop": 0
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": true,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 51.75,
+          "lon": -3.4,
+          "z": 9.0
+        }
+      }
+    },
+    "wales-network": {
+      "label": "The Welsh railway network",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "AU",
+            "AG",
+            "CU",
+            "PB",
+            "ZN",
+            "FE",
+            "MN",
+            "CO",
+            "NI",
+            "SB",
+            "AS",
+            "BA",
+            "CALCITE",
+            "COAL",
+            "SLATE",
+            "STONE",
+            "NONE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.4,
+          "lon": -3.8,
+          "z": 7.5
+        }
+      }
+    }
+  },
+  "subject": "Railways",
+  "subtitle": "Tramroads, quarry lines and the industrial network",
+  "summary": "Wales's railways were built to move minerals before they were built to move people. This guide follows the tramroads, narrow-gauge quarry lines, colliery branches, mainlines and export docks that made the industrial network, and separates the preserved survivors from the older lines that have gone.",
+  "theme": {
+    "id": "hist:theme:transport-and-ports",
+    "image": {
+      "attribution": "Gareth James",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Ffestiniog_Railway_train_on_the_Cob_-_geograph.org.uk_-_3448777.jpg",
+      "title": "Ffestiniog Railway train on the Cob - geograph.org.uk - 3448777.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Ffestiniog_Railway_train_on_the_Cob_-_geograph.org.uk_-_3448777.jpg/960px-Ffestiniog_Railway_train_on_the_Cob_-_geograph.org.uk_-_3448777.jpg"
+    },
+    "label": "Transport, ports and export",
+    "slug": "transport-and-ports"
+  },
+  "title": "Welsh Railways"
+}

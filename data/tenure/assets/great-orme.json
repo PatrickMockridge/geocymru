@@ -1,0 +1,29 @@
+{
+  "asset": {
+    "as_of": "2026-11-28",
+    "asset_type": "mine",
+    "citation_ids": [
+      "cite-visit-wales-great-orme"
+    ],
+    "commodity_focus": [
+      "CU"
+    ],
+    "district_id": "district:great_orme",
+    "id": "tenure:asset:great-orme",
+    "label": "Great Orme copper mines",
+    "operator_id": "",
+    "operator_label": "",
+    "site_ids": [
+      "wls:great-orme-copper-mines-6912e8"
+    ],
+    "status": {}
+  },
+  "citation_ids": [
+    "cite-visit-wales-great-orme"
+  ],
+  "filings": [],
+  "permits": [],
+  "rights": [],
+  "status": [],
+  "status_history": []
+}

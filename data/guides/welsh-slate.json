@@ -1,0 +1,1865 @@
+{
+  "attribution": "GeoCymru contributors",
+  "citation_ids": [
+    "cite-boyd-festiniog-1975",
+    "cite-cadw-blaenau-ffestiniog-2016",
+    "cite-coflein-dinorwic",
+    "cite-coflein-llechwedd",
+    "cite-coflein-penrhyn",
+    "cite-dinorwic-wikipedia",
+    "cite-gwyn-welsh-slate-2015",
+    "cite-jones-quarrymen-1981",
+    "cite-lindsay-penrhyn-strike-1987",
+    "cite-m-williams-slate-industry",
+    "cite-penrhyn-wikipedia",
+    "cite-richards-slate-quarrying-2007",
+    "cite-unesco-slate",
+    "cite-unesco-slate-icomos"
+  ],
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "Boyd, James I.C.",
+      "citation_id": "cite-boyd-festiniog-1975",
+      "doi": "",
+      "isbn": "085361167X",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Standard railway history; Ffestiniog.",
+      "passage_id": "",
+      "publisher": "Oakwood Press",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Festiniog Railway 1800-1974",
+      "url": "",
+      "work_id": "",
+      "year": 1975
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Cadw",
+      "citation_id": "cite-cadw-blaenau-ffestiniog-2016",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "locator": "",
+      "note": "Slate-town characterisation; OGL with third-party image caveats.",
+      "passage_id": "",
+      "publisher": "Welsh Government",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "Blaenau Ffestiniog: Understanding Urban Character",
+      "url": "https://cadw.gov.wales/sites/default/files/2019-05/Blaenau%20Ffestiniog-%20Understanding%20Urban%20Character_0.pdf",
+      "work_id": "work:cadw-blaenau-ffestiniog-2016",
+      "year": 2016
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-dinorwic",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 40559; Dinorwic.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Dinorwic Quarry",
+      "url": "https://coflein.gov.uk/en/site/40559/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-llechwedd",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 40597; Llechwedd.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Llechwedd Quarry",
+      "url": "https://coflein.gov.uk/en/site/40597/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "RCAHMW / Coflein",
+      "citation_id": "cite-coflein-penrhyn",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "NPRN 40564; Penrhyn.",
+      "passage_id": "",
+      "publisher": "RCAHMW / Coflein",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 1,
+      "title": "Penrhyn Quarry",
+      "url": "https://coflein.gov.uk/en/site/40564/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-dinorwic-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Dinorwic Quarry",
+      "url": "https://en.wikipedia.org/wiki/Dinorwic_Quarry",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Gwyn, David",
+      "citation_id": "cite-gwyn-welsh-slate-2015",
+      "doi": "",
+      "isbn": "9781871184518",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "RCAHMW national synthesis; anchors the slate theme.",
+      "passage_id": "",
+      "publisher": "Royal Commission on the Ancient and Historical Monuments of Wales",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Welsh Slate: Archaeology and History of an Industry",
+      "url": "",
+      "work_id": "",
+      "year": 2015
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Jones, R. Merfyn",
+      "citation_id": "cite-jones-quarrymen-1981",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "University-press labour history; Penrhyn lockout.",
+      "passage_id": "",
+      "publisher": "University of Wales Press",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 1,
+      "title": "The North Wales Quarrymen, 1874-1922",
+      "url": "https://openlibrary.org/search?q=The+North+Wales+Quarrymen+Jones",
+      "work_id": "",
+      "year": 1981
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Lindsay, Jean",
+      "citation_id": "cite-lindsay-penrhyn-strike-1987",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Specialist dispute history.",
+      "passage_id": "",
+      "publisher": "David & Charles",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Great Strike: A History of the Penrhyn Quarry Dispute of 1900-1903",
+      "url": "https://catalog.hathitrust.org/Record/000908276",
+      "work_id": "",
+      "year": 1987
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Williams, Merfyn",
+      "citation_id": "cite-m-williams-slate-industry",
+      "doi": "",
+      "isbn": "9780747801245",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Short specialist introduction.",
+      "passage_id": "",
+      "publisher": "Shire Publications (Shire Album 268)",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Slate Industry",
+      "url": "",
+      "work_id": "",
+      "year": 1991
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-penrhyn-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Penrhyn Quarry",
+      "url": "https://en.wikipedia.org/wiki/Penrhyn_Quarry",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Richards, Alun John",
+      "citation_id": "cite-richards-slate-quarrying-2007",
+      "doi": "",
+      "isbn": "9781845270261",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Specialist survey; 2nd revised edition (1st 1995).",
+      "passage_id": "",
+      "publisher": "Gwasg Carreg Gwalch",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 2,
+      "title": "Slate Quarrying in Wales",
+      "url": "",
+      "work_id": "",
+      "year": 2007
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "UNESCO World Heritage Centre",
+      "citation_id": "cite-unesco-slate",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Official designation record.",
+      "passage_id": "",
+      "publisher": "UNESCO World Heritage Centre",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "The Slate Landscape of Northwest Wales",
+      "url": "https://whc.unesco.org/en/list/1633/",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "ICOMOS",
+      "citation_id": "cite-unesco-slate-icomos",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Official evaluation; anchors the slate landscape.",
+      "passage_id": "",
+      "publisher": "UNESCO World Heritage Centre",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "ICOMOS evaluation of \"The Slate Landscape of Northwest Wales\"",
+      "url": "https://whc.unesco.org/document/189266",
+      "work_id": "",
+      "year": 2021
+    }
+  ],
+  "licence": "CC-BY-4.0",
+  "period": {
+    "display": "18th century–2021",
+    "end_year": 2021,
+    "start_year": 1780
+  },
+  "region": "Wales",
+  "sections": [
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Slate is a low-grade metamorphic rock that splits into thin sheets along cleavage. Wales has quarried it for centuries, but the industry's scale in the nineteenth century came from the North Wales slate belt, where Penrhyn, Dinorwic and the Blaenau Ffestiniog quarries supplied roofing slate to Britain and overseas."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The product is easy to overlook because it is ordinary. A roof slate is cheap, heavy and durable, and the industry that made it was organised around transport, credit and labour rather than a glamorous metal. That is exactly why it is a good test of the mining story: it shows how a bulk commodity built towns and unions."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The map's slate filter shows more than 100 recorded sites across Wales. The North Wales belt is the main story, but slate was also worked in mid and west Wales. Open the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "wales-slate",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Wales-wide slate view"
+                }
+              ],
+              "text": "Wales-wide slate view"
+            },
+            {
+              "kind": "text",
+              "text": " or the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "slate-belt",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "North Wales slate belt"
+                }
+              ],
+              "text": "North Wales slate belt"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Slate is not a metal ore. The map's depth model and the precious-metal overlays do not apply to slate quarries; quarrying is a surface industry."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-gwyn-welsh-slate-2015",
+        "cite-richards-slate-quarrying-2007",
+        "cite-unesco-slate"
+      ],
+      "id": "overview",
+      "state_id": "wales-slate",
+      "title": "A roof slate as a global commodity"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The North Wales slate belt follows Cambrian and Ordovician rocks that were deformed and cleaved during the Caledonian orogeny. Quarrymen worked the rock along cleavage planes, and the quality of the slate depended on the texture and structure of the outcrop. The belt is not one continuous quarry: it is a series of districts and veins worked from many separate openings."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The map's bedrock layer gives the regional setting, and the heritage layer shows recorded inclines, leats, terraces and spoil. Neither layer is a quarry-by-quarry geological map."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The 1:625,000 bedrock layer is regional context. It is not a site-scale quarry geology map."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-gwyn-welsh-slate-2015",
+        "cite-m-williams-slate-industry",
+        "cite-richards-slate-quarrying-2007"
+      ],
+      "id": "geology",
+      "state_id": "slate-belt",
+      "title": "The North Wales slate belt"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Penrhyn Quarry, near Bethesda, was one of the world's largest slate quarries. Its workings and waste tips dominate the landscape around the Ogwen valley. Dinorwic Quarry, near Llanberis, was another giant; its terraces, inclines and workshops are part of the UNESCO Slate Landscape, and its workshops now house the National Slate Museum."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Both quarries were served by narrow-gauge railways and by sea transport. The railway layers distinguish those quarry lines from the Ffestiniog's longer public route; both appear as narrow gauge, but the map records alignment, not ownership or traffic. The former and historical layers add closed quarry branches and dated routes where the sources record them. Penrhyn's advantage was not only the rock: it was the ability to move finished slates to a port. Open the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "penrhyn",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Penrhyn site record"
+                }
+              ],
+              "text": "Penrhyn site record"
+            },
+            {
+              "kind": "text",
+              "text": ", the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "dinorwic",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Dinorwic site record"
+                }
+              ],
+              "text": "Dinorwic site record"
+            },
+            {
+              "kind": "text",
+              "text": ", the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "nantlle",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Nantlle state"
+                }
+              ],
+              "text": "Nantlle state"
+            },
+            {
+              "kind": "text",
+              "text": ", or the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "slate",
+                "kind": "theme",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Penrhyn theme stop"
+                }
+              ],
+              "text": "Penrhyn theme stop"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The quarry is not the same as the town. Penrhyn's workforce lived in Bethesda and the surrounding villages; the site record marks the workings."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-coflein-penrhyn",
+        "cite-coflein-dinorwic",
+        "cite-jones-quarrymen-1981",
+        "cite-unesco-slate"
+      ],
+      "id": "penrhyn-dinorwic",
+      "state_id": "penrhyn",
+      "title": "Penrhyn and Dinorwic"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Blaenau Ffestiniog was a slate town built around quarrying and the Ffestiniog Railway. Llechwedd Quarry is now a visitor attraction, and the town's landscape of slate tips, inclines and terraced housing is part of the UNESCO Slate Landscape of Northwest Wales."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The town's quarries include Llechwedd, Oakeley, Maenofferen and others; the map's slate filter shows the cluster as separate site records. The Ffestiniog and Welsh Highland are the two narrow-gauge lines in the current and preserved layers; the former and historical layers add closed quarry branches and dated routes. Open the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "blaenau",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Blaenau state"
+                }
+              ],
+              "text": "Blaenau state"
+            },
+            {
+              "kind": "text",
+              "text": " or the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "slate",
+                "kind": "theme",
+                "section": "",
+                "stop": 2
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Blaenau Ffestiniog theme stop"
+                }
+              ],
+              "text": "Blaenau Ffestiniog theme stop"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Llechwedd's underground caverns are a visitor experience in a slate-quarry landscape; the site record is the quarry, not the tour."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-cadw-blaenau-ffestiniog-2016",
+        "cite-coflein-llechwedd",
+        "cite-boyd-festiniog-1975",
+        "cite-unesco-slate"
+      ],
+      "id": "blaenau",
+      "state_id": "blaenau",
+      "title": "Blaenau Ffestiniog and Llechwedd"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The quarrymen's communities built chapels, libraries, quarrymen's institutes and unions. The 1900–03 lockout at Penrhyn was one of the longest disputes in Welsh industrial history; Lord Penrhyn's refusal to recognise the quarrymen's union shaped the politics of the slate belt."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The dispute is a quarrymen's story, not an underground metal-mining one. Open the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "slate",
+                "kind": "theme",
+                "section": "",
+                "stop": 3
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Penrhyn lockout theme stop"
+                }
+              ],
+              "text": "Penrhyn lockout theme stop"
+            },
+            {
+              "kind": "text",
+              "text": " or the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "lockout",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "lockout state"
+                }
+              ],
+              "text": "lockout state"
+            },
+            {
+              "kind": "text",
+              "text": ". The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "welsh-coal",
+                "kind": "guide",
+                "section": "strike",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "coal guide"
+                }
+              ],
+              "text": "coal guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows a later labour dispute in a different industry."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The lockout was not a single-cause event. Wages, union recognition, management and community politics all mattered."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-lindsay-penrhyn-strike-1987",
+        "cite-jones-quarrymen-1981",
+        "cite-penrhyn-wikipedia"
+      ],
+      "id": "communities",
+      "state_id": "lockout",
+      "title": "Quarry communities and the Penrhyn lockout"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "In 2021 the Slate Landscape of Northwest Wales was inscribed as a UNESCO World Heritage Site. The designation recognises the quarries, transport systems and communities that made the region a global slate producer. ICOMOS's evaluation sets out the case and the attributes that carry Outstanding Universal Value."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The inscription is a heritage story, not a claim that slate working continues at every quarry. Some sites are museums, some are derelict and some remain active in other uses. Open the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "unesco",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "UNESCO state"
+                }
+              ],
+              "text": "UNESCO state"
+            },
+            {
+              "kind": "text",
+              "text": " or the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "slate",
+                "kind": "theme",
+                "section": "",
+                "stop": 4
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "UNESCO theme stop"
+                }
+              ],
+              "text": "UNESCO theme stop"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "basis": [
+            {
+              "kind": "text",
+              "text": "Cited record — UNESCO and ICOMOS document the designation and its attributes; the quarries' current uses vary."
+            }
+          ],
+          "caveat": [
+            {
+              "kind": "text",
+              "text": "World Heritage status is a designation, not a planning permission, a production estimate or a job guarantee."
+            }
+          ],
+          "confidence": [
+            {
+              "kind": "text",
+              "text": "High — the designation is documented."
+            }
+          ],
+          "kind": "inference",
+          "label": "GeoCymru inference"
+        }
+      ],
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-unesco-slate-icomos"
+      ],
+      "id": "unesco",
+      "state_id": "unesco",
+      "title": "The UNESCO Slate Landscape"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The quarry landscape is best read at a human scale: stepped benches, spoil tips, inclines, leats and the remains of mills and workshops. The heritage layer records many of these features; the hillshade and terrain view make the relief legible. The map's terrain state tilts the view, but it does not turn the LiDAR into a quarry survey."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Open the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "landscape",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "quarry landscape state"
+                }
+              ],
+              "text": "quarry landscape state"
+            },
+            {
+              "kind": "text",
+              "text": " and compare it with the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "penrhyn",
+                "kind": "state",
+                "section": "",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Penrhyn site record"
+                }
+              ],
+              "text": "Penrhyn site record"
+            },
+            {
+              "kind": "text",
+              "text": ". Gwyn's synthesis is the best starting point for the archaeology and history of the industry."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The map is a landscape reading aid. It is not a substitute for a measured survey or a conservation plan."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-gwyn-welsh-slate-2015",
+        "cite-coflein-penrhyn",
+        "cite-richards-slate-quarrying-2007"
+      ],
+      "id": "landscape",
+      "state_id": "landscape",
+      "title": "Reading the quarry landscape"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The slate layer is a register of documented sites, not a production census. Every slate site in the open register is a single-source Wikidata record, so the layer is a starting point rather than a complete inventory. The map distinguishes quarry sites from underground workings, but many quarries contain both surface and underground working."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "GeoCymru publishes no slate production estimate, and the precious-metal overlays do not apply. The UNESCO designation is a heritage boundary; it is not a resource boundary."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "callout",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "Read the site type, source count and confidence before treating a quarry pin as the whole quarry. The register is deliberately conservative."
+            }
+          ],
+          "tone": "note"
+        },
+        {
+          "kind": "paragraph",
+          "spans": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "anglesey",
+                "kind": "guide",
+                "section": "other-minerals",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Anglesey guide"
+                }
+              ],
+              "text": "Anglesey guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the island's smaller slate and stone workings; the "
+            },
+            {
+              "kind": "link",
+              "link": {
+                "href": "",
+                "id": "victorian",
+                "kind": "guide",
+                "section": "slate",
+                "stop": 0
+              },
+              "spans": [
+                {
+                  "kind": "text",
+                  "text": "Victorian guide"
+                }
+              ],
+              "text": "Victorian guide"
+            },
+            {
+              "kind": "text",
+              "text": " follows the export system."
+            }
+          ],
+          "tone": "note"
+        }
+      ],
+      "citation_ids": [
+        "cite-richards-slate-quarrying-2007",
+        "cite-gwyn-welsh-slate-2015",
+        "cite-unesco-slate"
+      ],
+      "id": "reading",
+      "state_id": "slate-recorded",
+      "title": "Reading the slate map"
+    }
+  ],
+  "slug": "welsh-slate",
+  "start_state": {
+    "colourBy": "site_type",
+    "filters": {
+      "commodities": [
+        "SLATE"
+      ],
+      "districts": [
+        "great_orme",
+        "dolaucothi",
+        "coed_y_brenin",
+        "dolgellau_gold_belt",
+        "anglesey",
+        "south_wales_coalfield",
+        "pembrokeshire_anthracite",
+        "harlech_dome",
+        "halkyn_minera",
+        "snowdonia",
+        "slate_belt",
+        "llanharry",
+        "welsh_borderland",
+        "central_wales",
+        "south_wales_limestone",
+        "west_wales",
+        "north_east_wales",
+        "mid_wales",
+        "unassigned"
+      ],
+      "minConfidence": 0.0,
+      "minSources": 1,
+      "sources": [
+        "minescan",
+        "metal_mines",
+        "wikidata"
+      ],
+      "types": [
+        "mine_underground",
+        "workings",
+        "quarry",
+        "opencast",
+        "mineralisation",
+        "unknown"
+      ],
+      "yearMax": 9999,
+      "yearMin": 0
+    },
+    "focus": {
+      "kind": "none"
+    },
+    "layers": {
+      "alluvial_gold": false,
+      "bedrock": true,
+      "contours": false,
+      "districts": true,
+      "faults": true,
+      "gcr": false,
+      "gold_targets": false,
+      "heritage": false,
+      "hillshade": true,
+      "hypsometric": false,
+      "mine_structure": false,
+      "quarry_exposure": false,
+      "railways": true,
+      "railways_heritage": true,
+      "railways_historic": true,
+      "railways_historical": true,
+      "rigs": false,
+      "silver_targets": false,
+      "sites": true,
+      "superficial": false,
+      "wfd_rivers": false
+    },
+    "precious": {
+      "kind": "off"
+    },
+    "query": "",
+    "synthesis": "off",
+    "terrain3d": false,
+    "view": {
+      "lat": 52.9,
+      "lon": -3.9,
+      "z": 7.3
+    }
+  },
+  "states": {
+    "blaenau": {
+      "label": "Blaenau Ffestiniog and Llechwedd",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "SLATE"
+          ],
+          "districts": [
+            "slate_belt"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:llechwedd-quarry-549f50",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 53.0021,
+          "lon": -3.9347,
+          "z": 13.0
+        }
+      }
+    },
+    "dinorwic": {
+      "label": "Dinorwic Quarry",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "SLATE"
+          ],
+          "districts": [
+            "slate_belt"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:dinorwic-quarry-9d3b31",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 53.1231,
+          "lon": -4.096,
+          "z": 13.2
+        }
+      }
+    },
+    "landscape": {
+      "label": "Reading the quarry landscape",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "SLATE"
+          ],
+          "districts": [
+            "slate_belt"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": true,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": true,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 53.08,
+          "lon": -4.1,
+          "z": 11.0
+        }
+      }
+    },
+    "lockout": {
+      "label": "The Penrhyn lockout",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "SLATE"
+          ],
+          "districts": [
+            "slate_belt"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "slate",
+          "kind": "stop",
+          "stop": 3
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.167,
+          "lon": -4.067,
+          "z": 12.0
+        }
+      }
+    },
+    "nantlle": {
+      "label": "Nantlle and Dorothea Quarry",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "SLATE"
+          ],
+          "districts": [
+            "slate_belt"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:dorothea-quarry-b01646",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.0544,
+          "lon": -4.2397,
+          "z": 13.0
+        }
+      }
+    },
+    "penrhyn": {
+      "label": "Penrhyn Quarry",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "SLATE"
+          ],
+          "districts": [
+            "slate_belt"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "wls:penrhyn-quarry-63d24f",
+          "kind": "site"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": false,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": true,
+        "view": {
+          "lat": 53.167,
+          "lon": -4.067,
+          "z": 13.2
+        }
+      }
+    },
+    "slate-belt": {
+      "label": "The North Wales slate belt",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "SLATE"
+          ],
+          "districts": [
+            "slate_belt",
+            "snowdonia",
+            "harlech_dome"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": true,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.08,
+          "lon": -4.05,
+          "z": 8.8
+        }
+      }
+    },
+    "slate-recorded": {
+      "label": "Recorded slate sites in North Wales",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "SLATE"
+          ],
+          "districts": [
+            "slate_belt",
+            "snowdonia",
+            "harlech_dome"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.08,
+          "lon": -4.05,
+          "z": 8.8
+        }
+      }
+    },
+    "unesco": {
+      "label": "The UNESCO Slate Landscape",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "SLATE"
+          ],
+          "districts": [
+            "slate_belt",
+            "snowdonia",
+            "harlech_dome"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "id": "slate",
+          "kind": "stop",
+          "stop": 4
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": false,
+          "contours": false,
+          "districts": true,
+          "faults": false,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": true,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": false,
+          "railways_heritage": false,
+          "railways_historic": false,
+          "railways_historical": false,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 53.08,
+          "lon": -4.0,
+          "z": 9.0
+        }
+      }
+    },
+    "wales-slate": {
+      "label": "Slate sites across Wales",
+      "model": {
+        "colourBy": "site_type",
+        "filters": {
+          "commodities": [
+            "SLATE"
+          ],
+          "districts": [
+            "great_orme",
+            "dolaucothi",
+            "coed_y_brenin",
+            "dolgellau_gold_belt",
+            "anglesey",
+            "south_wales_coalfield",
+            "pembrokeshire_anthracite",
+            "harlech_dome",
+            "halkyn_minera",
+            "snowdonia",
+            "slate_belt",
+            "llanharry",
+            "welsh_borderland",
+            "central_wales",
+            "south_wales_limestone",
+            "west_wales",
+            "north_east_wales",
+            "mid_wales",
+            "unassigned"
+          ],
+          "minConfidence": 0.0,
+          "minSources": 1,
+          "sources": [
+            "minescan",
+            "metal_mines",
+            "wikidata"
+          ],
+          "types": [
+            "mine_underground",
+            "workings",
+            "quarry",
+            "opencast",
+            "mineralisation",
+            "unknown"
+          ],
+          "yearMax": 9999,
+          "yearMin": 0
+        },
+        "focus": {
+          "kind": "none"
+        },
+        "layers": {
+          "alluvial_gold": false,
+          "bedrock": true,
+          "contours": false,
+          "districts": true,
+          "faults": true,
+          "gcr": false,
+          "gold_targets": false,
+          "heritage": false,
+          "hillshade": true,
+          "hypsometric": false,
+          "mine_structure": false,
+          "quarry_exposure": false,
+          "railways": true,
+          "railways_heritage": true,
+          "railways_historic": true,
+          "railways_historical": true,
+          "rigs": false,
+          "silver_targets": false,
+          "sites": true,
+          "superficial": false,
+          "wfd_rivers": false
+        },
+        "precious": {
+          "kind": "off"
+        },
+        "query": "",
+        "synthesis": "off",
+        "terrain3d": false,
+        "view": {
+          "lat": 52.9,
+          "lon": -3.9,
+          "z": 7.3
+        }
+      }
+    }
+  },
+  "subject": "Slate",
+  "subtitle": "Penrhyn, Dinorwic and the North Wales slate landscape",
+  "summary": "The North Wales slate belt roofed the world. This guide follows the quarries at Penrhyn, Dinorwic, Blaenau Ffestiniog and Nantlle, the communities that worked them, and the UNESCO landscape that now frames their future.",
+  "theme": {
+    "id": "hist:theme:slate",
+    "image": {
+      "attribution": "Ian Greig",
+      "licence": "CC BY-SA 2.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Penrhyn_Quarry_-_geograph.org.uk_-_1495778.jpg",
+      "title": "Penrhyn Quarry - geograph.org.uk - 1495778.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Penrhyn_Quarry_-_geograph.org.uk_-_1495778.jpg"
+    },
+    "label": "Slate",
+    "slug": "slate"
+  },
+  "title": "Welsh Slate"
+}

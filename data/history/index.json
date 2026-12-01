@@ -1,0 +1,969 @@
+{
+  "counts": {
+    "citations": 240,
+    "citations_by_scope": {
+      "national": 113,
+      "regional": 48,
+      "site": 79
+    },
+    "citations_by_tier": {
+      "1": 97,
+      "2": 85,
+      "3": 58
+    },
+    "documented_site_links": 82,
+    "edges": 7575,
+    "nodes": 2965,
+    "stops": 97,
+    "thematic_site_links": 1442,
+    "themes": 22,
+    "themes_with_tier1": 22
+  },
+  "generated_at": "2026-12-01T10:11:23+00:00",
+  "themes": [
+    {
+      "citation_ids": [
+        "cite-gcr-v36-wales",
+        "cite-copa-hill",
+        "cite-great-orme-antiquity",
+        "cite-great-orme-bbc"
+      ],
+      "citation_tiers": {
+        "has_broad_tier1": true,
+        "tier1": 1,
+        "tier2": 2,
+        "tier3": 1
+      },
+      "context_sites": 9,
+      "documented_sites": 3,
+      "focus_districts": [
+        "great_orme"
+      ],
+      "id": "hist:theme:great-orme",
+      "image_attribution": "Llywelyn2000",
+      "image_licence": "CC BY-SA 4.0",
+      "image_licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "image_page_url": "https://commons.wikimedia.org/wiki/File:Mwyngloddiau_Copr_y_Gogarth_-_Great_Orme_Copper_Mines;_Mehefin_-_June_2023_01.jpg",
+      "image_title": "Mwyngloddiau Copr y Gogarth - Great Orme Copper Mines; Mehefin - June 2023 01.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Mwyngloddiau_Copr_y_Gogarth_-_Great_Orme_Copper_Mines%3B_Mehefin_-_June_2023_01.jpg/960px-Mwyngloddiau_Copr_y_Gogarth_-_Great_Orme_Copper_Mines%3B_Mehefin_-_June_2023_01.jpg",
+      "lenses": [
+        "place",
+        "period"
+      ],
+      "period": {
+        "display": "c. 1600–1400 BC",
+        "end_year": -1400,
+        "precision": "circa",
+        "start_year": -1600
+      },
+      "region": "North Wales",
+      "stops": 4,
+      "subject": "Copper",
+      "subtitle": "The Bronze Age mine under Llandudno",
+      "summary": "Great Orme is the largest known Bronze Age copper mine. Its workings are Bronze Age, with the strongest production evidence around 1600–1400 BC, and its copper was traded across Bronze Age Europe.",
+      "thematic_sites": 6,
+      "title": "Great Orme and prehistoric copper"
+    },
+    {
+      "citation_ids": [
+        "cite-evans-miskell-swansea-copper-2020",
+        "cite-cadw-hafod",
+        "cite-swansea-copperopolis"
+      ],
+      "citation_tiers": {
+        "has_broad_tier1": true,
+        "tier1": 2,
+        "tier2": 0,
+        "tier3": 1
+      },
+      "context_sites": 347,
+      "documented_sites": 2,
+      "focus_districts": [
+        "south_wales_coalfield"
+      ],
+      "id": "hist:theme:swansea-smelting",
+      "image_attribution": "vectorkraft",
+      "image_licence": "CC BY-SA 2.0",
+      "image_licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "image_page_url": "https://commons.wikimedia.org/wiki/File:Morfa_Copper_Works_-_geograph-2733099-by-vectorkraft.jpg",
+      "image_title": "Morfa Copper Works - geograph-2733099-by-vectorkraft.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Morfa_Copper_Works_-_geograph-2733099-by-vectorkraft.jpg/960px-Morfa_Copper_Works_-_geograph-2733099-by-vectorkraft.jpg",
+      "lenses": [
+        "place"
+      ],
+      "period": {
+        "display": "18th century–1980",
+        "end_year": 1980,
+        "precision": "range",
+        "start_year": 1700
+      },
+      "region": "South Wales",
+      "stops": 5,
+      "subject": "Copper",
+      "subtitle": "The world centre of copper smelting",
+      "summary": "The lower Swansea Valley became the world centre of copper smelting. Ore arrived from Wales, Cornwall and across the world; Hafod, Morfa and Landore were the anchor works, and the industry left a heavy environmental legacy.",
+      "thematic_sites": 0,
+      "title": "Swansea Copperopolis"
+    },
+    {
+      "citation_ids": [
+        "cite-harris-copper-king-1964",
+        "cite-conder-token-wikipedia",
+        "cite-parys-wikipedia"
+      ],
+      "citation_tiers": {
+        "has_broad_tier1": true,
+        "tier1": 1,
+        "tier2": 0,
+        "tier3": 2
+      },
+      "context_sites": 80,
+      "documented_sites": 6,
+      "focus_districts": [
+        "anglesey"
+      ],
+      "id": "hist:theme:conder-tokens",
+      "image_attribution": "Mark.murphy",
+      "image_licence": "CC BY-SA 3.0",
+      "image_licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "image_page_url": "https://commons.wikimedia.org/wiki/File:Parys_mountain.jpg",
+      "image_title": "Parys mountain.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Parys_mountain.jpg/960px-Parys_mountain.jpg",
+      "lenses": [
+        "money",
+        "place"
+      ],
+      "period": {
+        "display": "1768–1817",
+        "end_year": 1817,
+        "precision": "range",
+        "start_year": 1768
+      },
+      "region": "Anglesey",
+      "stops": 5,
+      "subject": "Copper",
+      "subtitle": "Anglesey copper, Parys Mountain and the money that filled a void",
+      "summary": "Parys Mountain became one of the industrial revolution's great copper mines. Its company paid workers in private copper tokens from 1787, and those tokens helped launch the wider Conder token craze.",
+      "thematic_sites": 45,
+      "title": "The Conder token revolution"
+    },
+    {
+      "citation_ids": [
+        "cite-burnham-burnham-dolaucothi-2004",
+        "cite-dolaucothi-national-trust",
+        "cite-dolaucothi-wikipedia"
+      ],
+      "citation_tiers": {
+        "has_broad_tier1": true,
+        "tier1": 1,
+        "tier2": 0,
+        "tier3": 2
+      },
+      "context_sites": 17,
+      "documented_sites": 2,
+      "focus_districts": [
+        "dolaucothi"
+      ],
+      "id": "hist:theme:roman-mining",
+      "image_attribution": "Hywel Williams",
+      "image_licence": "CC BY-SA 2.0",
+      "image_licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "image_page_url": "https://commons.wikimedia.org/wiki/File:Dolaucothi_gold_mine_-_geograph.org.uk_-_390668.jpg",
+      "image_title": "Dolaucothi gold mine - geograph.org.uk - 390668.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Dolaucothi_gold_mine_-_geograph.org.uk_-_390668.jpg",
+      "lenses": [
+        "period"
+      ],
+      "period": {
+        "display": "c. AD 75–200",
+        "end_year": 200,
+        "precision": "circa",
+        "start_year": 75
+      },
+      "region": "Wales",
+      "stops": 4,
+      "subject": "Gold",
+      "subtitle": "Dolaucothi and the technology of Roman gold",
+      "summary": "The Roman gold mines at Dolaucothi are the best-known Roman mining complex in Britain. Water channels, tanks and hushing enabled large-scale extraction of gold-bearing rock.",
+      "thematic_sites": 0,
+      "title": "Roman gold at Dolaucothi"
+    },
+    {
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia",
+        "cite-clogau-wikipedia",
+        "cite-dolaucothi-wikipedia",
+        "cite-gwynfynydd-wikipedia"
+      ],
+      "citation_tiers": {
+        "has_broad_tier1": true,
+        "tier1": 1,
+        "tier2": 0,
+        "tier3": 4
+      },
+      "context_sites": 253,
+      "documented_sites": 5,
+      "focus_districts": [
+        "dolaucothi",
+        "dolgellau_gold_belt",
+        "coed_y_brenin"
+      ],
+      "id": "hist:theme:welsh-gold",
+      "image_attribution": "Stephen McKay",
+      "image_licence": "CC BY-SA 2.0",
+      "image_licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "image_page_url": "https://commons.wikimedia.org/wiki/File:Dolaucothi_Gold_Mine_-_geograph.org.uk_-_41481.jpg",
+      "image_title": "Dolaucothi Gold Mine - geograph.org.uk - 41481.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Dolaucothi_Gold_Mine_-_geograph.org.uk_-_41481.jpg",
+      "lenses": [
+        "resource"
+      ],
+      "period": {
+        "display": "Roman period–1998",
+        "end_year": 1998,
+        "precision": "range",
+        "start_year": 75
+      },
+      "region": "Wales",
+      "stops": 5,
+      "subject": "Gold",
+      "subtitle": "Roman mines, the Dolgellau rush and the royal ring",
+      "summary": "Welsh gold comes from a small number of quartz-vein and stratabound deposits. Dolaucothi was worked in the Roman period; the Dolgellau Gold Belt supported a later nineteenth-century rush, and Welsh gold entered royal wedding tradition in 1923.",
+      "thematic_sites": 78,
+      "title": "Welsh gold"
+    },
+    {
+      "citation_ids": [
+        "cite-smith-north-wales-lead-zinc-1921",
+        "cite-halkyn-wikipedia",
+        "cite-minera-wikipedia"
+      ],
+      "citation_tiers": {
+        "has_broad_tier1": true,
+        "tier1": 1,
+        "tier2": 0,
+        "tier3": 2
+      },
+      "context_sites": 400,
+      "documented_sites": 4,
+      "focus_districts": [
+        "halkyn_minera"
+      ],
+      "id": "hist:theme:halkyn-minera",
+      "image_attribution": "Chris Allen",
+      "image_licence": "CC BY-SA 2.0",
+      "image_licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "image_page_url": "https://commons.wikimedia.org/wiki/File:Minera_Lead_Mines_-_geograph.org.uk_-_310965.jpg",
+      "image_title": "Minera Lead Mines - geograph.org.uk - 310965.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Minera_Lead_Mines_-_geograph.org.uk_-_310965.jpg",
+      "lenses": [
+        "place"
+      ],
+      "period": {
+        "display": "18th–20th centuries",
+        "end_year": 1950,
+        "precision": "range",
+        "start_year": 1700
+      },
+      "region": "North-east Wales",
+      "stops": 4,
+      "subject": "Lead, zinc and silver",
+      "subtitle": "Flintshire's underground orefield",
+      "summary": "Halkyn Mountain and Minera were major lead–zinc districts. The Milwr drainage system and Minera Lead Mines are the anchor sites, and the district's mine water is part of its environmental legacy.",
+      "thematic_sites": 202,
+      "title": "Halkyn–Minera lead and zinc"
+    },
+    {
+      "citation_ids": [
+        "cite-jones-1922",
+        "cite-nerc-cwmystwyth",
+        "cite-morrieson-aberystwith-1913",
+        "cite-cwmystwyth-wikipedia"
+      ],
+      "citation_tiers": {
+        "has_broad_tier1": true,
+        "tier1": 1,
+        "tier2": 2,
+        "tier3": 1
+      },
+      "context_sites": 769,
+      "documented_sites": 7,
+      "focus_districts": [
+        "central_wales"
+      ],
+      "id": "hist:theme:rheidol-silver",
+      "image_attribution": "Jopparn",
+      "image_licence": "CC BY-SA 4.0",
+      "image_licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "image_page_url": "https://commons.wikimedia.org/wiki/File:Aberystwyth_Castle_in_backlight.jpg",
+      "image_title": "Aberystwyth Castle in backlight.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Aberystwyth_Castle_in_backlight.jpg/960px-Aberystwyth_Castle_in_backlight.jpg",
+      "lenses": [
+        "place"
+      ],
+      "period": {
+        "display": "1637–1933",
+        "end_year": 1933,
+        "precision": "range",
+        "start_year": 1637
+      },
+      "region": "Ceredigion",
+      "stops": 5,
+      "subject": "Lead, zinc and silver",
+      "subtitle": "Cwmystwyth, the Rheidol mines and the Aberystwyth mint",
+      "summary": "The Rheidol and Ystwyth valleys were part of the Central Wales orefield. Lead, zinc and silver were worked from prehistory into the twentieth century, and Charles I's Aberystwyth mint coined Welsh silver in the 1640s.",
+      "thematic_sites": 220,
+      "title": "Rheidol and Ystwyth valleys: lead, zinc and silver"
+    },
+    {
+      "citation_ids": [
+        "cite-hbci-vol3-church-1986",
+        "cite-num-wikipedia",
+        "cite-aberfan-wikipedia",
+        "cite-tower-wikipedia"
+      ],
+      "citation_tiers": {
+        "has_broad_tier1": true,
+        "tier1": 1,
+        "tier2": 0,
+        "tier3": 3
+      },
+      "context_sites": 390,
+      "documented_sites": 6,
+      "focus_districts": [
+        "south_wales_coalfield",
+        "pembrokeshire_anthracite"
+      ],
+      "id": "hist:theme:coal",
+      "image_attribution": "Derek Cummings",
+      "image_licence": "CC BY-SA 2.0",
+      "image_licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "image_page_url": "https://commons.wikimedia.org/wiki/File:Tower_Colliery_-_geograph.org.uk_-_1707943.jpg",
+      "image_title": "Tower Colliery - geograph.org.uk - 1707943.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Tower_Colliery_-_geograph.org.uk_-_1707943.jpg/960px-Tower_Colliery_-_geograph.org.uk_-_1707943.jpg",
+      "lenses": [
+        "resource",
+        "labour"
+      ],
+      "period": {
+        "display": "19th century–2008",
+        "end_year": 2008,
+        "precision": "range",
+        "start_year": 1800
+      },
+      "region": "South Wales",
+      "stops": 5,
+      "subject": "Coal",
+      "subtitle": "The South Wales Coalfield, its communities and its disasters",
+      "summary": "Coal dominated the South Wales economy for two centuries. The coalfield produced steam coal and anthracite, sustained dense mining communities, and experienced both the 1984–85 strike and the Aberfan disaster.",
+      "thematic_sites": 592,
+      "title": "Coal"
+    },
+    {
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-dinorwic-wikipedia",
+        "cite-penrhyn-wikipedia"
+      ],
+      "citation_tiers": {
+        "has_broad_tier1": true,
+        "tier1": 1,
+        "tier2": 0,
+        "tier3": 2
+      },
+      "context_sites": 299,
+      "documented_sites": 4,
+      "focus_districts": [
+        "slate_belt",
+        "harlech_dome",
+        "snowdonia"
+      ],
+      "id": "hist:theme:slate",
+      "image_attribution": "Ian Greig",
+      "image_licence": "CC BY-SA 2.0",
+      "image_licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "image_page_url": "https://commons.wikimedia.org/wiki/File:Penrhyn_Quarry_-_geograph.org.uk_-_1495778.jpg",
+      "image_title": "Penrhyn Quarry - geograph.org.uk - 1495778.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Penrhyn_Quarry_-_geograph.org.uk_-_1495778.jpg",
+      "lenses": [
+        "resource",
+        "labour"
+      ],
+      "period": {
+        "display": "18th century–2021",
+        "end_year": 2021,
+        "precision": "range",
+        "start_year": 1780
+      },
+      "region": "North Wales",
+      "stops": 5,
+      "subject": "Slate",
+      "subtitle": "Penrhyn, Dinorwic and the quarry communities of North Wales",
+      "summary": "The North Wales Slate Belt supplied roofing slate to the world. Penrhyn and Dinorwic were among the largest quarries, and the 1900–03 lockout made Penrhyn a byword for quarrymen's resistance.",
+      "thematic_sites": 119,
+      "title": "Slate"
+    },
+    {
+      "citation_ids": [
+        "cite-blaenavon-unesco",
+        "cite-cyfarthfa-wikipedia",
+        "cite-dowlais-wikipedia",
+        "cite-trevithick-wikipedia"
+      ],
+      "citation_tiers": {
+        "has_broad_tier1": true,
+        "tier1": 1,
+        "tier2": 0,
+        "tier3": 3
+      },
+      "context_sites": 403,
+      "documented_sites": 5,
+      "focus_districts": [
+        "south_wales_limestone",
+        "llanharry",
+        "south_wales_coalfield"
+      ],
+      "id": "hist:theme:iron-and-steel",
+      "image_attribution": "Alan Stanton",
+      "image_licence": "CC BY-SA 2.0",
+      "image_licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "image_page_url": "https://commons.wikimedia.org/wiki/File:Blaenafon_Ironworks-24May2008.jpg",
+      "image_title": "Blaenafon Ironworks-24May2008.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Blaenafon_Ironworks-24May2008.jpg/960px-Blaenafon_Ironworks-24May2008.jpg",
+      "lenses": [
+        "resource",
+        "labour"
+      ],
+      "period": {
+        "display": "18th–19th centuries",
+        "end_year": 1900,
+        "precision": "range",
+        "start_year": 1750
+      },
+      "region": "South Wales",
+      "stops": 5,
+      "subject": "Iron and steel",
+      "subtitle": "Merthyr, Blaenavon and the steam age",
+      "summary": "South Wales ironworks turned local ore and coal into iron for rails, ships and structures. Merthyr Tydfil's works and Blaenavon's furnaces were at the centre of the early industrial revolution.",
+      "thematic_sites": 63,
+      "title": "Iron and steel"
+    },
+    {
+      "citation_ids": [
+        "cite-source-metal-mines",
+        "cite-source-minescan",
+        "cite-geocymru-districts"
+      ],
+      "citation_tiers": {
+        "has_broad_tier1": true,
+        "tier1": 2,
+        "tier2": 0,
+        "tier3": 1
+      },
+      "context_sites": 40,
+      "documented_sites": 2,
+      "focus_districts": [
+        "south_wales_limestone"
+      ],
+      "id": "hist:theme:stone-and-industrial-minerals",
+      "image_attribution": "Wikimedia Commons contributor",
+      "image_licence": "Public domain",
+      "image_licence_url": "",
+      "image_page_url": "https://commons.wikimedia.org/wiki/File:A_lime_kiln,_near_Neath,_south_Wales.jpeg",
+      "image_title": "A lime kiln, near Neath, south Wales.jpeg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/A_lime_kiln%2C_near_Neath%2C_south_Wales.jpeg",
+      "lenses": [
+        "resource"
+      ],
+      "period": {
+        "display": "18th–20th centuries",
+        "end_year": 2000,
+        "precision": "range",
+        "start_year": 1700
+      },
+      "region": "Wales",
+      "stops": 4,
+      "subject": "Industrial minerals",
+      "subtitle": "Limestone, manganese, barytes and the quieter quarries",
+      "summary": "Welsh mining was not only metals and coal. Limestone supplied lime kilns, cement and building stone; manganese, barytes, silica and ochre supported smaller industries.",
+      "thematic_sites": 117,
+      "title": "Stone, lime and industrial minerals"
+    },
+    {
+      "citation_ids": [
+        "cite-morgan-rebirth-nation-1981",
+        "cite-hbci-vol5-ashworth-1986",
+        "cite-jones-modern-wales-1994",
+        "cite-ons-census-2021-wales-population",
+        "cite-welsh-government-regional-gva-2024",
+        "cite-curtis-south-wales-miners-2013",
+        "cite-beatty-fothergill-gore-state-coalfields-2019"
+      ],
+      "citation_tiers": {
+        "has_broad_tier1": true,
+        "tier1": 6,
+        "tier2": 1,
+        "tier3": 0
+      },
+      "context_sites": 474,
+      "documented_sites": 2,
+      "focus_districts": [
+        "pembrokeshire_anthracite",
+        "north_east_wales",
+        "south_wales_coalfield"
+      ],
+      "id": "hist:theme:deindustrialisation-and-after",
+      "image_attribution": "",
+      "image_licence": "",
+      "image_licence_url": "",
+      "image_page_url": "",
+      "image_title": "",
+      "image_url": "",
+      "lenses": [
+        "labour",
+        "place",
+        "period"
+      ],
+      "period": {
+        "display": "1921–present",
+        "end_year": 2026,
+        "precision": "range",
+        "start_year": 1921
+      },
+      "region": "Wales",
+      "stops": 6,
+      "subject": "Cross-cutting",
+      "subtitle": "Coal, population and the limits of the service economy",
+      "summary": "Coal was the last mass Welsh mining industry and the one that moved the population south. Its removal did not produce a straightforward service transition: employment and population left the valleys, Cardiff and the public sector grew, and the coalfield communities retained the social costs. This theme connects the closure record to census population, Welsh-language change and the uneven service economy.",
+      "thematic_sites": 0,
+      "title": "Deindustrialisation and after"
+    },
+    {
+      "citation_ids": [
+        "cite-unesco-slate",
+        "cite-cadw-hafod",
+        "cite-gov-wales-coal-tips",
+        "cite-big-pit-wikipedia"
+      ],
+      "citation_tiers": {
+        "has_broad_tier1": true,
+        "tier1": 2,
+        "tier2": 0,
+        "tier3": 2
+      },
+      "context_sites": 0,
+      "documented_sites": 3,
+      "focus_districts": [],
+      "id": "hist:theme:environment-and-legacy",
+      "image_attribution": "Matěj Baťha",
+      "image_licence": "CC BY-SA 3.0",
+      "image_licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "image_page_url": "https://commons.wikimedia.org/wiki/File:Llechwedd_Slate_Caverns_413.jpg",
+      "image_title": "Llechwedd Slate Caverns 413.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Llechwedd_Slate_Caverns_413.jpg/960px-Llechwedd_Slate_Caverns_413.jpg",
+      "lenses": [
+        "environment"
+      ],
+      "period": {
+        "display": "1966–present",
+        "end_year": 2026,
+        "precision": "range",
+        "start_year": 1966
+      },
+      "region": "Wales",
+      "stops": 5,
+      "subject": "Cross-cutting",
+      "subtitle": "Mine water, spoil, museums and the post-mining landscape",
+      "summary": "Welsh mining left a landscape of spoil, mine water, subsidence and contaminated land. It also left museums, World Heritage sites and a growing interest in mine water heat.",
+      "thematic_sites": 0,
+      "title": "Environment, heritage and the future"
+    },
+    {
+      "citation_ids": [
+        "cite-case-of-mines-1568",
+        "cite-royal-mines-act-1688",
+        "cite-ag-v-morgan-1891",
+        "cite-hansard-1891-gold-silver-wales",
+        "cite-bgs-or1014",
+        "cite-crown-estate-mines-royal"
+      ],
+      "citation_tiers": {
+        "has_broad_tier1": true,
+        "tier1": 5,
+        "tier2": 1,
+        "tier3": 0
+      },
+      "context_sites": 1444,
+      "documented_sites": 5,
+      "focus_districts": [
+        "halkyn_minera",
+        "dolgellau_gold_belt",
+        "central_wales",
+        "anglesey",
+        "dolaucothi"
+      ],
+      "id": "hist:theme:precious-metals-and-the-crown",
+      "image_attribution": "Thomas Bushell",
+      "image_licence": "Public domain",
+      "image_licence_url": "",
+      "image_page_url": "https://commons.wikimedia.org/wiki/File:Thomas_Bushell_1628.png",
+      "image_title": "Thomas Bushell 1628.png",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Thomas_Bushell_1628.png",
+      "lenses": [
+        "law"
+      ],
+      "period": {
+        "display": "1568–present",
+        "end_year": 2026,
+        "precision": "range",
+        "start_year": 1568
+      },
+      "region": "Wales",
+      "stops": 6,
+      "subject": "Cross-cutting",
+      "subtitle": "Royal mines, lost records and the politics of Welsh precious metals",
+      "summary": "Gold and silver have a different legal history from coal, slate and base metals. The Crown's Mines Royal, the 1688 and 1693 Acts, the Aberystwyth mint and the Gwynfynydd litigation connect the geology to coinage, record loss and the present question of who owns Wales's gold.",
+      "thematic_sites": 0,
+      "title": "Gold, silver and the Crown"
+    },
+    {
+      "citation_ids": [
+        "cite-lynch-prehistoric-wales-2000",
+        "cite-davies-history-wales-2007",
+        "cite-coflein-tre-r-ceiri-95292"
+      ],
+      "citation_tiers": {
+        "has_broad_tier1": true,
+        "tier1": 3,
+        "tier2": 0,
+        "tier3": 0
+      },
+      "context_sites": 0,
+      "documented_sites": 0,
+      "focus_districts": [],
+      "id": "hist:theme:iron-age-wales",
+      "image_attribution": "",
+      "image_licence": "",
+      "image_licence_url": "",
+      "image_page_url": "",
+      "image_title": "",
+      "image_url": "",
+      "lenses": [
+        "period",
+        "place",
+        "resource"
+      ],
+      "period": {
+        "display": "c. 800 BC–AD 43",
+        "end_year": 43,
+        "precision": "circa",
+        "start_year": -800
+      },
+      "region": "Wales",
+      "stops": 3,
+      "subject": "Cross-cutting",
+      "subtitle": "Hillforts, metalwork and the world before Rome",
+      "summary": "Iron Age communities built hillforts, worked iron and deposited metalwork in lakes and hoards. The mining register does not record these sites; this theme follows the archaeology of the centuries before the Roman conquest.",
+      "thematic_sites": 0,
+      "title": "Iron Age Wales"
+    },
+    {
+      "citation_ids": [
+        "cite-jones-last-rising-1985",
+        "cite-num-wikipedia",
+        "cite-aberfan-wikipedia",
+        "cite-merthyr-rising-wikipedia",
+        "cite-newport-rising-wikipedia"
+      ],
+      "citation_tiers": {
+        "has_broad_tier1": true,
+        "tier1": 1,
+        "tier2": 0,
+        "tier3": 4
+      },
+      "context_sites": 1313,
+      "documented_sites": 3,
+      "focus_districts": [
+        "south_wales_coalfield",
+        "central_wales",
+        "slate_belt"
+      ],
+      "id": "hist:theme:labour-and-community",
+      "image_attribution": "Kev Griffin",
+      "image_licence": "CC BY-SA 2.0",
+      "image_licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "image_page_url": "https://commons.wikimedia.org/wiki/File:Tower_Colliery_-_geograph.org.uk_-_363032.jpg",
+      "image_title": "Tower Colliery - geograph.org.uk - 363032.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Tower_Colliery_-_geograph.org.uk_-_363032.jpg",
+      "lenses": [
+        "labour"
+      ],
+      "period": {
+        "display": "1831–2008",
+        "end_year": 2008,
+        "precision": "range",
+        "start_year": 1831
+      },
+      "region": "Wales",
+      "stops": 5,
+      "subject": "Cross-cutting",
+      "subtitle": "The people who worked the mines",
+      "summary": "Mining history is labour history. Unions, strikes, disasters, company housing, chapels and Welsh-language culture shaped the communities that grew around the workings.",
+      "thematic_sites": 0,
+      "title": "Labour, disaster and community"
+    },
+    {
+      "citation_ids": [
+        "cite-lewis-lead-mining-1967",
+        "cite-davies-age-of-conquest-2000",
+        "cite-coflein-cwmystwyth-115"
+      ],
+      "citation_tiers": {
+        "has_broad_tier1": true,
+        "tier1": 3,
+        "tier2": 0,
+        "tier3": 0
+      },
+      "context_sites": 769,
+      "documented_sites": 0,
+      "focus_districts": [
+        "central_wales"
+      ],
+      "id": "hist:theme:medieval-wales",
+      "image_attribution": "",
+      "image_licence": "",
+      "image_licence_url": "",
+      "image_page_url": "",
+      "image_title": "",
+      "image_url": "",
+      "lenses": [
+        "period",
+        "resource",
+        "place"
+      ],
+      "period": {
+        "display": "1066–1485",
+        "end_year": 1485,
+        "precision": "range",
+        "start_year": 1066
+      },
+      "region": "Wales",
+      "stops": 3,
+      "subject": "Cross-cutting",
+      "subtitle": "Lead, silver, monasteries and lordship",
+      "summary": "Medieval Wales was a world of native princes, marcher lords and monastic estates. Lead and silver were worked in several districts, and the documentary record begins to name mines, rents and rights.",
+      "thematic_sites": 0,
+      "title": "Medieval Wales"
+    },
+    {
+      "citation_ids": [
+        "cite-case-of-mines-1568",
+        "cite-morrieson-aberystwith-1913",
+        "cite-mines-royal-graces",
+        "cite-mines-royal-national-trust"
+      ],
+      "citation_tiers": {
+        "has_broad_tier1": true,
+        "tier1": 1,
+        "tier2": 1,
+        "tier3": 2
+      },
+      "context_sites": 1169,
+      "documented_sites": 1,
+      "focus_districts": [
+        "central_wales",
+        "halkyn_minera"
+      ],
+      "id": "hist:theme:mines-royal",
+      "image_attribution": "Wikimedia Commons contributor",
+      "image_licence": "Public domain",
+      "image_licence_url": "",
+      "image_page_url": "https://commons.wikimedia.org/wiki/File:Aberystwyth_Castle_(4806621).jpg",
+      "image_title": "Aberystwyth Castle (4806621).jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Aberystwyth_Castle_%284806621%29.jpg/960px-Aberystwyth_Castle_%284806621%29.jpg",
+      "lenses": [
+        "law"
+      ],
+      "period": {
+        "display": "1568–1642",
+        "end_year": 1642,
+        "precision": "range",
+        "start_year": 1568
+      },
+      "region": "Wales",
+      "stops": 4,
+      "subject": "Cross-cutting",
+      "subtitle": "Crown mineral rights from Elizabeth I to Charles I",
+      "summary": "The crown claimed rights over gold and silver bearing ores. Elizabeth I's Company of Mines Royal and Charles I's Aberystwyth mint are two chapters in that long contest over Welsh mineral wealth.",
+      "thematic_sites": 0,
+      "title": "Mines Royal and the Aberystwyth mint"
+    },
+    {
+      "citation_ids": [
+        "cite-lynch-prehistoric-wales-2000",
+        "cite-davies-history-wales-2007",
+        "cite-coflein-graig-lwyd-407068"
+      ],
+      "citation_tiers": {
+        "has_broad_tier1": true,
+        "tier1": 3,
+        "tier2": 0,
+        "tier3": 0
+      },
+      "context_sites": 0,
+      "documented_sites": 0,
+      "focus_districts": [],
+      "id": "hist:theme:neolithic-wales",
+      "image_attribution": "",
+      "image_licence": "",
+      "image_licence_url": "",
+      "image_page_url": "",
+      "image_title": "",
+      "image_url": "",
+      "lenses": [
+        "period",
+        "resource",
+        "place"
+      ],
+      "period": {
+        "display": "c. 4000–2500 BC",
+        "end_year": -2500,
+        "precision": "circa",
+        "start_year": -4000
+      },
+      "region": "Wales",
+      "stops": 3,
+      "subject": "Cross-cutting",
+      "subtitle": "Stone axes, quarries and the first monument builders",
+      "summary": "Long before metal, Neolithic communities quarried stone for axes and built chambered tombs. The mining register has no Neolithic sites, so this theme follows the axe factories and monuments recorded by the Royal Commission.",
+      "thematic_sites": 0,
+      "title": "Neolithic Wales"
+    },
+    {
+      "citation_ids": [
+        "cite-davies-wales-early-middle-ages-1982",
+        "cite-davies-history-wales-2007",
+        "cite-coflein-dinas-powys-301314"
+      ],
+      "citation_tiers": {
+        "has_broad_tier1": true,
+        "tier1": 3,
+        "tier2": 0,
+        "tier3": 0
+      },
+      "context_sites": 0,
+      "documented_sites": 0,
+      "focus_districts": [],
+      "id": "hist:theme:post-roman-wales",
+      "image_attribution": "",
+      "image_licence": "",
+      "image_licence_url": "",
+      "image_page_url": "",
+      "image_title": "",
+      "image_url": "",
+      "lenses": [
+        "period",
+        "place",
+        "law"
+      ],
+      "period": {
+        "display": "AD 410–1066",
+        "end_year": 1066,
+        "precision": "range",
+        "start_year": 410
+      },
+      "region": "Wales",
+      "stops": 3,
+      "subject": "Cross-cutting",
+      "subtitle": "Kingdoms, frontiers and the documentary silence",
+      "summary": "After the Roman withdrawal, Wales fragmented into kingdoms and frontier zones. Documentary evidence for mining is almost absent, so this theme reads the surviving places and earthworks rather than inventing a continuous industry.",
+      "thematic_sites": 0,
+      "title": "Post-Roman Wales"
+    },
+    {
+      "citation_ids": [
+        "cite-source-bgs625k",
+        "cite-source-nmrw",
+        "cite-welsh-lidar",
+        "cite-bgs-history"
+      ],
+      "citation_tiers": {
+        "has_broad_tier1": true,
+        "tier1": 3,
+        "tier2": 0,
+        "tier3": 1
+      },
+      "context_sites": 0,
+      "documented_sites": 2,
+      "focus_districts": [],
+      "id": "hist:theme:science-and-survey",
+      "image_attribution": "Woudloper",
+      "image_licence": "CC BY-SA 4.0",
+      "image_licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "image_page_url": "https://commons.wikimedia.org/wiki/File:Geologic_map_of_Wales_EN.svg",
+      "image_title": "Geologic map of Wales EN.svg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Geologic_map_of_Wales_EN.svg/960px-Geologic_map_of_Wales_EN.svg.png",
+      "lenses": [
+        "science"
+      ],
+      "period": {
+        "display": "1835–present",
+        "end_year": 2026,
+        "precision": "range",
+        "start_year": 1835
+      },
+      "region": "Wales",
+      "stops": 4,
+      "subject": "Cross-cutting",
+      "subtitle": "How Wales was mapped",
+      "summary": "Geological survey, mine plans and heritage records turned Welsh mining into a body of knowledge. The modern map's geology, terrain and heritage layers are the descendants of that work.",
+      "thematic_sites": 0,
+      "title": "Science, survey and geology"
+    },
+    {
+      "citation_ids": [
+        "cite-davies-cardiff-bute-1981",
+        "cite-cardiff-docks-wikipedia",
+        "cite-ffestiniog-railway-wikipedia",
+        "cite-taff-vale-wikipedia",
+        "cite-trevithick-wikipedia"
+      ],
+      "citation_tiers": {
+        "has_broad_tier1": true,
+        "tier1": 1,
+        "tier2": 0,
+        "tier3": 4
+      },
+      "context_sites": 544,
+      "documented_sites": 3,
+      "focus_districts": [
+        "south_wales_coalfield",
+        "slate_belt"
+      ],
+      "id": "hist:theme:transport-and-ports",
+      "image_attribution": "Gareth James",
+      "image_licence": "CC BY-SA 2.0",
+      "image_licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "image_page_url": "https://commons.wikimedia.org/wiki/File:Ffestiniog_Railway_train_on_the_Cob_-_geograph.org.uk_-_3448777.jpg",
+      "image_title": "Ffestiniog Railway train on the Cob - geograph.org.uk - 3448777.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Ffestiniog_Railway_train_on_the_Cob_-_geograph.org.uk_-_3448777.jpg/960px-Ffestiniog_Railway_train_on_the_Cob_-_geograph.org.uk_-_3448777.jpg",
+      "lenses": [
+        "transport"
+      ],
+      "period": {
+        "display": "1790s–1914",
+        "end_year": 1914,
+        "precision": "range",
+        "start_year": 1796
+      },
+      "region": "Wales",
+      "stops": 4,
+      "subject": "Cross-cutting",
+      "subtitle": "Tramroads, canals, railways and the sea",
+      "summary": "Welsh minerals moved by tramroad, canal, railway and sea. Transport shaped which mines prospered and turned Cardiff, Barry and Swansea into global export ports.",
+      "thematic_sites": 0,
+      "title": "Transport, ports and export"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "passages": [],
+  "work": {
+    "access_mode": "citation_only",
+    "attribution": "",
+    "authors": "Bassett, D. A.",
+    "citation_id": "cite-bassett-bibliography-1963",
+    "curation_status": "citation_only",
+    "index_status": "citation_only",
+    "licence": "citation-only",
+    "licence_url": "",
+    "n_pages": 0,
+    "n_passages": 0,
+    "note": "",
+    "provider": "internet_archive",
+    "publisher": "National Museum of Wales",
+    "relevance": [
+      "bibliography"
+    ],
+    "rights_jurisdiction": "UK",
+    "rights_status": "in_copyright",
+    "scope": "national",
+    "source_url": "",
+    "tier": 2,
+    "title": "Bibliography and index of geology and allied sciences for Wales and the Welsh borders, 1536-1896",
+    "topics": [
+      "bibliography"
+    ],
+    "work_id": "work:bassett-bibliography-1963",
+    "year": 1963
+  }
+}

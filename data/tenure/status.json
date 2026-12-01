@@ -1,0 +1,43 @@
+{
+  "conflicts": [],
+  "counts": {
+    "operational": {
+      "closed": 5,
+      "development": 2,
+      "producing": 1
+    },
+    "regulatory": {
+      "remediation": 4
+    },
+    "use": {
+      "museum": 1
+    }
+  },
+  "taxonomy": {
+    "operational": [
+      "producing",
+      "development",
+      "care_and_maintenance",
+      "mothballed",
+      "dormant_with_support",
+      "closed",
+      "restoration",
+      "unknown"
+    ],
+    "regulatory": [
+      "permit_active",
+      "permit_surrendered",
+      "permit_expired",
+      "remediation",
+      "unknown"
+    ],
+    "use": [
+      "heritage_attraction",
+      "museum",
+      "power_station",
+      "visitor_attraction",
+      "none",
+      "unknown"
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "capture": null,
+    "n_anchors": 7,
+    "p50_oz": 141412.73,
+    "parent_record_id": "rec:harlech-gold",
+    "recorded_oz": 131000.0,
+    "status": "reconciled",
+    "unit_id": "unit:harlech-gold"
+  },
+  {
+    "capture": null,
+    "n_anchors": 16,
+    "p50_oz": 2702143.21,
+    "parent_record_id": "rec:central-wales-silver",
+    "recorded_oz": 2500000.0,
+    "status": "reconciled",
+    "unit_id": "unit:central-wales"
+  },
+  {
+    "capture": null,
+    "n_anchors": 0,
+    "p50_oz": 8253716.56,
+    "parent_record_id": "rec:ne-wales-silver",
+    "recorded_oz": 0.0,
+    "status": "reconciled",
+    "unit_id": "unit:ne-wales"
+  },
+  {
+    "capture": null,
+    "n_anchors": 0,
+    "p50_oz": 2001591.7,
+    "parent_record_id": "rec:parys-silver",
+    "recorded_oz": 0.0,
+    "status": "reconciled",
+    "unit_id": "unit:parys"
+  },
+  {
+    "capture": null,
+    "n_anchors": 0,
+    "p50_oz": null,
+    "parent_record_id": "rec:dolaucothi-gold",
+    "recorded_oz": 0.0,
+    "status": "scenario_only",
+    "unit_id": "unit:dolaucothi"
+  }
+]

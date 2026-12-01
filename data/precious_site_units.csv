@@ -1,0 +1,1146 @@
+site_id,unit_id,assignment_method,distance_m,confidence,review_flag
+wls:gefail-y-miners-fc1433,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:dol-y-moch-184a96,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pant-celyn-2774fc,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:tan-y-rallt-5fc4a7,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:llanfair-nant-gwyn-495021,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cyffty-46872c,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:vale-of-towy-e33803,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:fedw-0a382f,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:park-lower-aa267a,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:penpontbren-ed3bf4,unit:rheidol-valley,nearest_2km,1192.7,0.5,near_unit_boundary
+wls:bryn-melyn-9a4449,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:waen-d3bded,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:minera-south-59b01a,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:pwll-llai-1acdcb,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:lechau-d7a35a,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cefn-deuddwr-95e9bb,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:bryntail-3ae724,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:bwlch-united-448e83,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:coed-cynric-d0b4f3,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:gwredog-e62c11,unit:parys,point_in_polygon,0.0,0.9,""
+wls:bryn-nantllech-30df48,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:parys-south-0da105,unit:parys,point_in_polygon,0.0,0.9,""
+wls:frongoch-east-627036,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:axton-2f65c0,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:pant-du-east-4bec21,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:ty-n-y-ddol-2e1b0f,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cefngwyn-e6952c,unit:rheidol-valley,nearest_2km,795.7,0.5,near_unit_boundary
+wls:aber-hirnant-b4d8a8,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:severn-d45016,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:eagle-brook-854ff2,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:fron-fwnog-425cd0,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bryn-cloddiau-dd4019,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:cat-hole-3ef9bd,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:cefn-coch-845c3b,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:bwlch-y-rhiw-2cc173,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:dolclettwr-daf061,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:castell-carn-dochan-bc00be,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:foel-isaf-7aced0,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:dylife-adf203,unit:dylife,point_in_polygon,0.0,0.9,""
+wls:moelfre-f2fa68,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pant-y-carw-2f2497,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:bishopston-9116e6,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cefn-yr-allt-uchaf-e52415,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:workings-nw-penyparc-2f0d22,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:nantmelyn-568353,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:clogau-0a01f8,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:bwadrain-82c469,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:nantycynog-e1ca3f,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pant-y-gwlanod-390127,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:pennant-30e948,unit:llangynog,point_in_polygon,0.0,0.9,""
+wls:maeshafn-f89d20,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:cwm-daren-b19918,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:bwlchyddeufryn-94b667,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:nanty-8dafa3,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:bodelwyddan-1b849c,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:rhoses-mor-mine-dae2ac,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:twmpath-da7890,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:goodwin-3cf6c9,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:frongoch-west-a67fa5,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:dorlan-du-d425e2,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:caerwych-548f15,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:penllyn-court-cdfe3d,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:clogwyn-boeth-85f28f,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:ruthin-9b9130,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:penrhyn-2b0811,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:glogfawr-355c33,unit:ystwyth-valley,nearest_2km,121.7,0.5,near_unit_boundary
+wls:afon-goch-0e8989,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:llanegwad-06592e,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:byrhedyn-0e7d5f,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:llynnau-cregennen-adb0f3,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:porth-helygen-65aa83,unit:parys,point_in_polygon,0.0,0.9,""
+wls:coed-penygelli-ef0e5b,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:alltycrib-west-db2ecd,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:west-cwm-heisian-46ad71,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:pwllrhenaid-2ed64a,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:nantycar-5b57ea,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pearce-s-llanidloes-01ed94,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:bronfloyd-15bb23,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:fron-isaf-d187a9,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:maes-y-pwll-6c3498,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:dolaucothi-ogofau-9a9461,unit:dolaucothi,point_in_polygon,0.0,0.9,""
+wls:llanberis-7197fd,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:lledwigan-523d98,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:highfield-farm-1b0d4e,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:hanter-hill-7c2b51,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:craig-ddu-a7e2ae,unit:llangynog,point_in_polygon,0.0,0.9,""
+wls:dolminers-07d913,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:dolawen-a1dacb,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pandora-new-b65092,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:level-newydd-90df47,unit:goginan-melindwr,point_in_polygon,0.0,0.9,""
+wls:new-brighton-d414cd,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bryn-y-gloch-509e87,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bwlch-y-ffordd-80fded,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:fron-hall-17415c,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bryniau-c89fd9,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:ddu-26db1d,unit:ystwyth-valley,nearest_2km,857.0,0.5,near_unit_boundary
+wls:gadair-5cb61e,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:maes-caradoc-f2b534,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:trerddole-cddd95,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:penygist-d59085,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:level-moel-yr-wden-183ae1,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:troed-y-rhiw-57cb49,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:gwar-cwm-bach-bf2762,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:dolwen-east-ceb650,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:marl-the-c3162b,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:foel-fawr-13527b,unit:dylife,nearest_2km,95.7,0.5,near_unit_boundary
+wls:llanfair-da8351,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:gorlan-3f2030,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:tyddyn-morgan-mine-1d7766,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cae-mab-seifon-f912ac,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:rhydalyn-a62da6,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:clwt-militia-5227c0,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:ystrad-einon-7bdf2f,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cae-mur-hywel-df4f00,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:gilfach-21fb81,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:nantarnelle-2fac74,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:mallaen-fcb6b5,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:unnamed-near-st-eilians-cott-4d2047,unit:parys,point_in_polygon,0.0,0.9,""
+wls:pant-y-nef-south-e12985,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:cwm-prysor-4d8c0c,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:level-doldinas-bb57ec,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:ffrith-sian-c6087c,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:cwmerfin-west-738a8b,unit:goginan-melindwr,point_in_polygon,0.0,0.9,""
+wls:mynydd-y-garn-10499a,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:afon-cwm-pandy-de0d29,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:brynambor-de5d92,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:ceulan-f63420,unit:dylife,nearest_2km,1638.9,0.5,near_unit_boundary
+wls:cadwgan-d63e98,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:llanigon-076658,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:ponterwyd-9d6e87,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:pen-llwyn-cb6081,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bwlch-y-plwm-30b387,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:aberglaslyn-0067af,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:machynlleth-park-327e3c,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:dyrysgol-4dba93,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:hafna-28b9fe,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:brynyrafr-37ab56,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:tan-y-garreg-f6ba4f,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:gwaith-yr-afon-f63f82,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:gladstone-5620c0,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bron-yr-aur-a6bb78,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cwmricket-54f079,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:valentine-d589be,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:union-vein-64496e,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:st-hilary-e6249f,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bryn-y-felin-7dfdf8,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:caelan-north-4f991d,unit:dylife,nearest_2km,1654.6,0.5,near_unit_boundary
+wls:ty-n-y-fron-10f75a,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:gelli-eirin-6c9597,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:rhydyrhosan-be5f22,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:penyrallt-c296c6,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:gelli-gain-77d6a0,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:llanarmon-632884,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:mynyddgorddu-44a638,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:cwm-bach-ff9f6b,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bryngoleu-43e661,unit:parys,point_in_polygon,0.0,0.9,""
+wls:glyn-1c50e0,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:clive-8f6a26,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cwm-cynfal-1bfb94,unit:harlech-gold,nearest_2km,1224.9,0.5,near_unit_boundary
+wls:caeconroy-tyisaf-b9a093,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:coed-gwydyr-7a8346,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:foel-wen-59af3a,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:minera-central-3a4958,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:drosgol-2a3457,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:minera-west-30c756,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:blaen-y-nant-a3b658,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:henfryn-hall-b547c7,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:minera-union-f1a39f,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:llafar-c2255a,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:cardigan-bay-consols-8b7db4,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:shaft-at-geirn-a53b50,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:twelve-apostles-4f50af,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:trevathen-1e0a52,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:ffridd-hafodwen-baa17d,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:penrhiw-c8bb27,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:moel-lefn-558ad4,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:hafod-bilston-60f622,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:hendre-c7885a,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:china-rake-1d63a6,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:nantmor-f3146c,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:penyrallt-a84e68,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:hyddgen-45f715,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:clogwyn-coch-d4710c,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bodcoll-878f09,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:pen-y-pass-7ec936,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:caesara-4f83d5,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:coed-y-dinas-312746,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:coed-mawr-c102d0,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:hafod-y-gog-c7e013,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:hafod-1c4fc8,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:blaenceulan-6689d2,unit:rheidol-valley,nearest_2km,800.2,0.5,near_unit_boundary
+wls:erwtomau-bcbbb3,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:swydd-ffynon-a5a714,unit:ystwyth-valley,nearest_2km,1333.0,0.5,near_unit_boundary
+wls:caeronneg-bdf0aa,unit:parys,point_in_polygon,0.0,0.9,""
+wls:bronllangwrda-174f16,unit:goginan-melindwr,point_in_polygon,0.0,0.9,""
+wls:brynyfedwen-74fabd,unit:dylife,nearest_2km,1205.1,0.5,near_unit_boundary
+wls:herward-3e353a,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:hope-well-8e5de0,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:brechfa-8c9624,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:assherton-west-f145d3,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:coed-garthmyn-fdae34,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:nant-y-blaidd-b6776a,unit:llangynog,nearest_2km,564.0,0.5,near_unit_boundary
+wls:unnamed-sw-of-rhos-mynach-is-a94405,unit:parys,point_in_polygon,0.0,0.9,""
+wls:nantymwyn-north-upper-3b1d3e,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:bryn-llwyn-b30bc2,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:craig-y-dinas-ed795f,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:level-fawr-b2745b,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:temple-6d5b4c,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:gilfach-0c5180,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:llangranog-6a97f1,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:penrhiw-rhaiadr-c44e3f,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:aberystwyth-c4f9e7,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:dyserth-7eb461,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:maes-y-plwm-25e408,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:moelwyn-656fab,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cwmbrwyno-675504,unit:goginan-melindwr,point_in_polygon,0.0,0.9,""
+wls:brynystwyth-bfbf0a,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:waen-las-a9fdb6,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bwadarin-south-2fc5e8,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:hill-of-towy-54fc77,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bettws-y-coed-80d830,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:pantmawr-d3fe26,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:caron-a4ddd7,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cardigan-old-bog-0aef37,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:cynwyd-5100df,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:pant-y-pwll-dwr-16fcc6,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:hafan-3a4e7d,unit:rheidol-valley,nearest_2km,317.8,0.5,near_unit_boundary
+wls:dinge-a55cfe,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:cwm-orog-9901d9,unit:llangynog,point_in_polygon,0.0,0.9,""
+wls:craig-rhosan-381528,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:newtown-park-483d5e,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:picton-07519e,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:berthllwyd-7ca651,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:llyn-du-r-arddu-a49db2,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:mona-east-a7b500,unit:parys,point_in_polygon,0.0,0.9,""
+wls:llanerch-559a75,unit:rheidol-valley,nearest_2km,120.0,0.5,near_unit_boundary
+wls:bron-y-cadair-cbd72b,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:esgairhir-b8f1da,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:bancbwlch-cefn-sarth-b8f9fc,unit:dolaucothi,point_in_polygon,0.0,0.9,""
+wls:nant-y-garreg-6fa33d,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:dalrhiew-c1a8e4,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bryngwiog-4a77e1,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bryncelyn-east-495f8f,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:terfyn-e8e75c,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bryneisteddfod-f03226,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:bryn-tirion-ec38c0,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pen-y-clyn-8efc9b,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:treffgarne-0f997e,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:tyddyn-y-briddel-fecd2f,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:camdwr-mawr-5dcf1e,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:adit-on-coast-nw-of-mynachdy-f3a11e,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:wemyss-fbc2a0,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:hendreforion-3d556a,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:assheton-ef0869,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:foel-y-ffridd-987b86,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:coed-nant-y-plwm-9f8ddd,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bronmwyn-3076f5,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:glyndwr-da066e,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:cwm-byr-0639d8,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:gyrn-wigau-f58cbb,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:penyrallt-2491d3,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:klondyke-de24e0,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:pant-y-nef-old-0f7e8c,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:mine-31-ffd609,unit:goginan-melindwr,point_in_polygon,0.0,0.9,""
+wls:lliwedd-fa7b23,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:nantymwyn-west-1a103f,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:grogwynion-1496e1,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:ceunant-4b9e8d,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:llyn-barfog-0ab5f3,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bacheiddon-41d456,unit:dylife,nearest_2km,1764.6,0.5,near_unit_boundary
+wls:gwaithyrafon-b44b66,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:pant-y-gof-7df5dd,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:cwmsymlog-0a7563,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:westminster-ce7921,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:graig-fawr-ce5765,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:abergwesyn-35e796,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:nantddu-b93bfe,unit:dylife,point_in_polygon,0.0,0.9,""
+wls:bodjor-4756a2,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:blende-street-d9e556,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cardigan-bog-070d36,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:afon-stwlan-6cdbfa,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:jamaica-8419bf,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:st-athan-f8cf64,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:nant-nod-6c5e46,unit:rheidol-valley,nearest_2km,174.6,0.5,near_unit_boundary
+wls:van-east-fcc48a,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:nantyrarian-9dfb1a,unit:goginan-melindwr,point_in_polygon,0.0,0.9,""
+wls:belgrave-8d612a,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bwlchystellen-04ce3c,unit:rheidol-valley,nearest_2km,542.3,0.5,near_unit_boundary
+wls:pant-y-nef-north-260241,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:conaga-dingle-5fe291,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bryn-prydydd-5e129e,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:gwestyn-abe50d,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:craig-rhiwarth-552bc6,unit:llangynog,point_in_polygon,0.0,0.9,""
+wls:moel-dywyll-5e9540,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:fron-lwyd-978be7,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:loveden-no-1-65b2d6,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bwlchgwyn-5b7239,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:penmachno-bae5e1,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:trecastell-7861f2,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cwm-bychan-a1f6d8,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:llwyncelyn-d7cde9,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bwlch-gwyn-deac7c,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:mynach-vale-2c90be,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:mynydd-gorddu-71a2eb,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:allt-goch-15bad4,unit:rheidol-valley,nearest_2km,653.0,0.5,near_unit_boundary
+wls:craig-y-garn-158a8c,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pennant-15f419,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:lloc-7d8789,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:sully-island-861792,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:shone-s-shaft-685568,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:llawrcwmbach-deb348,unit:rheidol-valley,nearest_2km,559.0,0.5,near_unit_boundary
+wls:tyllau-mwn-c5f0d0,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:ty-n-twll-470ca2,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:minera-new-47e30d,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:llechweddhelyg-acd3f4,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:bwlch-y-tolyn-831583,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:devil-s-bridge-fa51fa,unit:ystwyth-valley,nearest_2km,400.0,0.5,near_unit_boundary
+wls:moel-fleiddiau-554347,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:llangan-c2b4f1,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:nantycreiau-b5ef56,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:rhydtalog-east-028cbb,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:long-rake-east-8de88e,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:volcnant-449f6f,unit:ne-wales,nearest_2km,233.2,0.5,near_unit_boundary
+wls:new-beaupre-1c884c,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:camdwr-bach-72c73a,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:tynewydd-48315c,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:llandegley-170db7,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:corbet-dovey-5eb0d6,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:ceunant-afc2f5,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:gilfach-93a2de,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:blaen-nant-melyn-a2d9f8,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:gothic-c842dc,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:jeffrey-s-shaft-2f50a0,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:wnion-11bf23,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:cwm-llechfraith-0c6e4c,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:brynhyfryd-87e1bd,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:esgair-ddu-549248,unit:ystwyth-valley,nearest_2km,804.1,0.5,near_unit_boundary
+wls:gilfach-0015a9,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bwlchgwyn-a13969,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:nelle-gwynne-015044,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:dinas-c1ea3d,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:elerch-c06739,unit:rheidol-valley,nearest_2km,573.1,0.5,near_unit_boundary
+wls:ogof-fawr-5a14c6,unit:parys,point_in_polygon,0.0,0.9,""
+wls:cae-mawr-08cd13,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:bryngwyn-472b1a,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:mine-near-bryn-mawndy-694f41,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bron-caradoc-7e813b,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:hafod-uchaf-b076a2,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:morfa-du-4f2bc0,unit:parys,point_in_polygon,0.0,0.9,""
+wls:llanfyrnach-c119f7,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cerigyrwyn-634152,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:trials-e-brickly-b50cda,unit:ne-wales,nearest_2km,139.6,0.5,near_unit_boundary
+wls:bog-new-fb2a4c,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:maestryfar-8aafc0,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:troedyraur-00d0ec,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:mydrim-a856f9,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:moel-lledr-66cd80,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:prince-patrick-439a18,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:foel-traian-ec57bd,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:newquay-0c497d,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pantywrach-09d528,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:priddbwll-34302d,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bryn-dwyrd-53f8e1,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bont-ddu-49d9ed,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:bryn-coch-75195c,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:dolwen-b2b89c,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:trials-lake-vyrnwy-at-afon-h-df5df0,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:gelli-loveday-826e0e,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:gorsedd-44f786,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bryn-y-gaseg-5f4472,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:pen-yr-orsedd-60a9b0,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:figre-4c649e,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:rhydwen-010299,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:red-dragon-163f41,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:adit-w-of-rhoscryman-mawr-8b3c11,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:britannia-d4abdf,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:tal-y-sarn-6eb26a,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:mount-pleasant-c94303,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:craigwen-fe5e9c,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:longash-57ab5e,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:mine-near-silver-hill-87f032,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:rhiw-goch-51343a,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:linney-head-c0dea2,unit:unassigned,unassigned,,0.0,outside Wales
+wls:pant-gwyn-6b4e5e,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cwm-y-foel-e64a64,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cwmystwyth-west-8041bd,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:gwaithfach-9282e5,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:adit-coast-w-of-torllwyn-588482,unit:parys,point_in_polygon,0.0,0.9,""
+wls:aberffrwyd-e6f3ee,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:pengraigddu-2067fc,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:yr-horon-693182,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:nantycreiau-west-77c12d,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:ceunant-d11ccc,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:hafod-y-morfa-97f2ac,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:cowarch-ab4380,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:plas-winter-604825,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:cnicht-north-7f9385,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:brynarian-130efc,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cynnant-5df6a2,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:havan-df7883,unit:rheidol-valley,nearest_2km,317.8,0.5,near_unit_boundary
+wls:gyrn-b476bb,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:nantyricket-aa85d0,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:brynposteg-b15091,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:hafod-boeth-9a8d96,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cwmfron-east-9aec06,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:elgar-08de10,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:kinmel-e11404,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:golch-hill-416015,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bryntail-gundry-s-shaft-972272,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:sir-edward-b6a160,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:dolfrwynog-ee58de,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:caelan-south-5a34b0,unit:dylife,nearest_2km,1146.3,0.5,near_unit_boundary
+wls:penmaen-gold-747a9e,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:porth-yr-hwch-b762b1,unit:parys,point_in_polygon,0.0,0.9,""
+wls:llanfynydd-e042f0,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:penycefn-a6988b,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:melin-llyn-pair-df7b35,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:castell-gorwyn-cbbc04,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:shaft-nw-of-pen-y-garn-b42298,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:clara-c29c00,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:hiraeth-08025c,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:orepark-bdb58d,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:gat-goch-e1c83a,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:castell-6d24e3,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:llechweddhen-46ccd3,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:bronberllan-b74505,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:camdwr-mawr-229f43,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:benidgaid-20aaf7,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:coed-elai-1fedcf,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:tyddyn-bach-84b1b9,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:mynydd-pant-y-gaseg-a15d8a,unit:parys,point_in_polygon,0.0,0.9,""
+wls:foel-rhudd-e66f92,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:y-dduallt-030c1a,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:hells-mouth-7ea877,unit:parys,nearest_2km,603.1,0.5,near_unit_boundary
+wls:castell-0cd6f9,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:pant-y-nef-new-7ed108,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:parc-e6565c,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:wagstaff-eaa966,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bod-idris-438988,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:gellilydan-b1633d,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:esgair-gadfach-04eaf2,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:caewain-a4acf4,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:mountain-lake-c9584a,unit:rheidol-valley,nearest_2km,1202.1,0.5,near_unit_boundary
+wls:st-elvis-640166,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cae-n-y-coed-6b5ed8,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:y-ceunant-186028,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:drosgol-e92ad9,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:ffordd-las-bach-892757,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:nantyronen-0c5fa8,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:bwlch-consols-94a1f7,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:cwm-bual-2eb154,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:tan-y-bwlch-915636,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cwm-rheidol-b8f1eb,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:nanty-4cfb39,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:cwm-elan-552dcb,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cwm-afon-025c6d,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:dan-y-graig-ad5707,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:lower-mines-42cb77,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:penybanc-8e709d,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cwmystwyth-south-d4f8b2,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:cefn-yr-ogof-078c68,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pared-mawr-bfc081,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:blaen-y-nant-205066,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:nant-rhuddnant-fb428d,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:brynhope-e7acb9,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:lady-eliza-8cac64,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:graiggoch-ef5371,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:parys-new-2ac0bc,unit:parys,point_in_polygon,0.0,0.9,""
+wls:alltycrib-f0dd81,unit:rheidol-valley,nearest_2km,1863.0,0.5,near_unit_boundary
+wls:melindwr-valley-ba2d3b,unit:goginan-melindwr,point_in_polygon,0.0,0.9,""
+wls:mona-west-1ec368,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:marteg-cf6bf7,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pandora-27778a,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:ysgeirallt-912f66,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:tan-y-foel-2259db,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:pistyll-cc08fe,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bryn-pica-2bbeed,unit:goginan-melindwr,point_in_polygon,0.0,0.9,""
+wls:llywernog-b10d9a,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:llwyn-y-cosyn-d2feb8,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:leri-valley-c902b7,unit:rheidol-valley,nearest_2km,1331.4,0.5,near_unit_boundary
+wls:bryn-castell-98b07d,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:allt-goch-dollgellau-c1cb3b,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pensarn-c4bbd7,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:alltycrib-north-ed484a,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:rhyscog-c53cfd,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bryn-celyn-west-97d799,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:ffos-y-bleiddiaid-f6d4d1,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:billins-29ca01,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:treddol-2a9b63,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:crafnant-0502a6,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:adit-at-ogo-r-sant-576eca,unit:unassigned,unassigned,,0.0,outside Wales
+wls:cwmdwyfor-f619e2,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:llanddona-4f0ba5,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:plynlimon-b1bd9c,unit:rheidol-valley,nearest_2km,822.8,0.5,near_unit_boundary
+wls:y-pennant-738625,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:ffridd-f20143,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:pant-mawr-9bbcfd,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:brynhope-0fec71,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:moel-y-crio-8c38f5,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:arreg-boeth-new-2d50b0,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:rhos-lwyd-93c524,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:ty-r-rhod-7f8bf4,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:mynydd-bach-a1e85b,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:esgair-fochnant-1fa01a,unit:dylife,nearest_2km,30.5,0.5,near_unit_boundary
+wls:cefngwrion-baf751,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:llwynon-cf7b49,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:trwyn-y-tal-b1bf6e,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:nantycreiau-142410,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:newton-down-daecaa,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:creigiau-ladies-5385ae,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:hengwm-c96b25,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:penllanfach-53c97e,unit:ystwyth-valley,nearest_2km,426.4,0.5,near_unit_boundary
+wls:gamallt-dfe83e,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:flatholm-island-fec5e6,unit:unassigned,unassigned,,0.0,outside Wales
+wls:rhydtalog-b3226b,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:man-dinam-2a2c36,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:gelli-gemlyn-fc9dc7,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:blaen-y-pennant-110cd5,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:portaway-dd4832,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:pwll-melyn-6440af,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:cwm-cynfal-cb26fd,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:east-cwm-heisian-4ccaad,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:gwter-siani-1b2702,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:gallt-y-mawn-a610a1,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:taldrwst-48a686,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:aberffrwyd-2245e3,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:penbryn-yr-eglwys-e29309,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:afon-gwril-29e991,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:dinorben-d77fcf,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:blaencennant-4a204d,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:llangynog-west-87e537,unit:llangynog,point_in_polygon,0.0,0.9,""
+wls:geufron-d2e547,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:hirnant-6735be,unit:llangynog,point_in_polygon,0.0,0.9,""
+wls:plantation-cc2a3a,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:nant-y-mwyn-6c5036,unit:ne-wales,nearest_2km,159.5,0.5,near_unit_boundary
+wls:ty-gwyn-7e256b,unit:unassigned,unassigned,,0.0,outside Wales
+wls:daren-south-d6c92d,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:gelli-fowler-7ae25f,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:morfa-common-cliffs-d7e774,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:trecastle-b8bf80,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pentre-d4979c,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:van-c197dd,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:bod-y-fuddau-dc9717,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:mine-e-of-redland-808137,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:gwynfynydd-east-2506fd,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:tan-yr-ywen-f8b7c8,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:y-geuallt-384e52,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:llettyhen-25e854,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:benglog-0ef690,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:deborah-e0e224,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bog-7ed9af,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bugeilyn-1c3446,unit:dylife,point_in_polygon,0.0,0.9,""
+wls:tan-yr-eglws-ac13a7,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:mount-halkyn-768b4f,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:llwyncalennig-85dcbb,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:hendrefelin-213c6a,unit:ystwyth-valley,nearest_2km,529.5,0.5,near_unit_boundary
+wls:true-blue-3df284,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:dog-pit-2ebb36,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:halkyn-north-new-de6656,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:crowlwm-aa6b82,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:vaughan-f32bab,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:mynydd-cae-n-y-coed-1a33a8,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:esgairlle-672651,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:mona-f6dd18,unit:parys,point_in_polygon,0.0,0.9,""
+wls:park-7c9238,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:glogfach-b53171,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:cwmmawr-c02a68,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cesailgwyn-54a60b,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:cwm-mynach-0805bb,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:plas-newydd-4d2b58,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:frongoch-e97451,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:ty-n-y-celyn-bd0966,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:daren-b0d372,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:sovereign-cadf0b,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:galltcefn-deuddwr-d8313a,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:shaft-s-of-henblas-1441dd,unit:parys,point_in_polygon,0.0,0.9,""
+wls:grove-a8973b,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:milwr-074465,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:penyrhenblas-a39438,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:cwm-gwarchau-545c43,unit:dylife,nearest_2km,724.4,0.5,near_unit_boundary
+wls:sygun-53743d,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:holway-mines-group-fe98da,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:tyddyn-uchaf-58687a,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:adits-great-orme-be57a0,unit:great-orme,point_in_polygon,0.0,0.9,""
+wls:fford-las-bach-31b1ce,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cwmbrwyno-36d1ab,unit:goginan-melindwr,point_in_polygon,0.0,0.9,""
+wls:bwlch-glas-aca3b8,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bodlondeb-cc1f2f,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:clive-united-88486a,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:mine-near-st-harmon-po-fb40c9,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:rhiwnant-05baef,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:braich-y-rhiw-49a13b,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bwlchrehennaid-8ce7e8,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:cefn-y-groes-fawr-b3c339,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cefn-y-gist-ad325d,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:dolhelfa-aab412,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:clynnog-773085,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:talachddu-faf8d5,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:craig-y-wolf-8aea26,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:brynyrorsedd-388074,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:pant-y-terfyn-241fc1,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:pentraeth-997794,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:hafnant-88b06c,unit:great-orme,point_in_polygon,0.0,0.9,""
+wls:alltgymbyd-803e7a,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:brynhyfryd-887c99,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:hafod-dafalog-48387f,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:goginan-west-5ab684,unit:goginan-melindwr,point_in_polygon,0.0,0.9,""
+wls:nantygwrdy-75e898,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:caegynon-8f104e,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:tynybedw-2a48c7,unit:dolaucothi,nearest_2km,712.3,0.5,near_unit_boundary
+wls:esgairffraith-6e43ce,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:benallt-6b48d8,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bog-1b2234,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:drws-y-coed-6be246,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cwmerfin-d84d52,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:moel-penderyn-2512e6,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:gwaithcoch-7d593d,unit:goginan-melindwr,point_in_polygon,0.0,0.9,""
+wls:level-goch-7cb806,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:parc-6e69cb,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:goginan-e8bd91,unit:goginan-melindwr,point_in_polygon,0.0,0.9,""
+wls:alltycrib-west-5da65a,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:talacre-72cd24,unit:ne-wales,nearest_2km,791.9,0.5,near_unit_boundary
+wls:parry-s-mine-dbb3c5,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:llandudno-2e30cc,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:ogmore-down-848e70,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:gorn-f72d8e,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:ty-cerrig-378cce,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:tyddyn-morgan-452bb1,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:craigwen-7e260c,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:st-david-s-f98e87,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:mountain-lode-5c179d,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:shaft-under-res-e91070,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:vein-uchaf-184e33,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:nant-y-plwm-7fa09f,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pool-f8b48d,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:north-plynlymon-e66e86,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:coed-y-fedw-e36e82,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:merllyn-cfba47,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:garreg-1dc7c9,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:merlin-hill-c2c833,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:shafts-and-adit-at-liam-care-315823,unit:parys,point_in_polygon,0.0,0.9,""
+wls:friog-05e996,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:blaen-twrch-6a37b9,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:lisburne-new-b4e806,unit:ystwyth-valley,nearest_2km,1889.6,0.5,near_unit_boundary
+wls:speedwell-grange-80fb2b,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:cnwch-y-bedw-ae0964,unit:nantymwyn,nearest_2km,41.7,0.5,near_unit_boundary
+wls:ty-maen-ea9f5a,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:pant-du-093b95,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:llancynfelin-c72915,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:allt-y-main-5f58ea,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:coed-bron-rhedyn-06dd8a,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:pwll-roman-4e3f68,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:ramsey-head-b15e07,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bodelwyddan-17c862,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:talacre-805beb,unit:ne-wales,nearest_2km,384.0,0.5,near_unit_boundary
+wls:abbey-consols-a0f710,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:maescylin-790bb3,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:penpontbren-06cea4,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:glyn-fb685f,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:nantyreira-800ad5,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:powell-s-69cf3f,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:minera-a9b906,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:ffridd-goch-cdb18e,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:snow-brook-89e728,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:porth-yr-hwch-0dd541,unit:unassigned,unassigned,,0.0,outside Wales
+wls:st-david-s-58e118,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:moelgolomen-608156,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:talsarora-208a60,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:carreg-hova-9eb570,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:crwn-ec6c9d,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:shaft-at-pilwrn-9d44f8,unit:parys,point_in_polygon,0.0,0.9,""
+wls:gwynfynydd-c42979,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:foel-cynwch-af349c,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:loveden-no-2-c6a05c,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:craig-y-bryniau-04ff25,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:llanrwst-15aaaa,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:dyffryn-aled-d95fa3,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:hendreddu-f4c251,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:gelli-felin-dbd888,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:llanerchyraur-5046b6,unit:dylife,nearest_2km,1965.3,0.5,near_unit_boundary
+wls:talargoch-fbaf38,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:nantymwyn-west-39e21b,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:prince-edward-06e5dd,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:ty-mawr-ac261b,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:llwynllwyd-375a00,unit:ystwyth-valley,nearest_2km,1886.9,0.5,near_unit_boundary
+wls:bron-heulog-02201a,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:brondanw-c6ec72,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:moel-unben-869549,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:foel-ddu-ddecad,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:ffrwdd-8579fa,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cilcenus-b985fd,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:garnedd-goch-3a1d06,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:candleston-f26d26,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:clive-west-6e2629,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:nantymwyn-f9abc4,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:galley-hill-02e473,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:aberllyn-f3cc18,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:moel-fadian-50bcf7,unit:dylife,nearest_2km,200.8,0.5,near_unit_boundary
+wls:llyn-du-1b93e8,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:nant-methan-1d2edc,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:blaen-twrch-a6bd27,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:taylor-s-vein-f01092,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:cyfannedd-fawr-4e3e3e,unit:harlech-gold,nearest_2km,1611.9,0.5,near_unit_boundary
+wls:llanrhychwyn-fe2513,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:score-dfbb5f,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:gwaith-a52709,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:gwernor-d64d97,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:brynglas-fcb0b4,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:trials-mo-fleiddiau-b127a1,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:hendre-north-87ca03,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:manod-bach-ed2e16,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cystanog-8a6bc9,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:gyrn-3b8e7f,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:cambrian-new-676eb2,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:eastwood-bbb1bb,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pen-y-mynydd-4caf8d,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bwlch-y-gwynt-382778,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:nantiago-5d38fd,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:esgairmwyn-old-98cd63,unit:ystwyth-valley,nearest_2km,1545.6,0.5,near_unit_boundary
+wls:llyn-tecwyn-f6573e,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:llyn-y-pandy-126f38,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:rhianfa-bfde99,unit:parys,point_in_polygon,0.0,0.9,""
+wls:trelogan-west-819090,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:caelan-48ae21,unit:dylife,nearest_2km,1445.0,0.5,near_unit_boundary
+wls:graig-goch-cbfe31,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:pant-y-gwaith-ed4848,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:esgairlle-old-47654a,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:brynford-hall-8893da,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:cwm-graianog-355e56,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:golden-mile-48199f,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pentre-du-37eb65,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:allt-goch-7f8a22,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:drosgol-950793,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:ty-n-y-ddol-cfa774,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pen-y-garreg-cd78e3,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pool-park-322797,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:gwaith-y-mwynau-83b1e4,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:logaulas-db4542,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:ynys-gwyddel-7b7a4d,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:hafod-owen-a7ee92,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:caeau-669fed,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:ty-n-y-ddol-a3754b,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:cwm-rhaiadr-b5c01b,unit:rheidol-valley,nearest_2km,1441.4,0.5,near_unit_boundary
+wls:carmarthen-united-c6d5d3,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:nantgarw-ef496f,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cwmmawr-db92fe,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:breeichiau-9971a1,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cwmdaren-d00dd2,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:mynydd-y-garreg-2c6d59,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:maen-serth-92989e,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:rhosgoch-04c740,unit:parys,point_in_polygon,0.0,0.9,""
+wls:cwmbrefi-c36302,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:aberdaunant-836190,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:teiaubach-193c67,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bwlch-y-ddwyallt-19648c,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bwlch-creolen-e28955,unit:llangynog,nearest_2km,1103.8,0.5,near_unit_boundary
+wls:afon-gain-5792b1,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:cefn-on-6f5191,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pengwern-01aaf7,unit:llangynog,point_in_polygon,0.0,0.9,""
+wls:carreg-boeth-old-f3156a,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:hafod-east-161b50,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:pulley-cb6d05,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:llandudno-77a806,unit:great-orme,point_in_polygon,0.0,0.9,""
+wls:long-rake-f20627,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:tan-y-graig-d5a9a8,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:lord-hill-0d69b9,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:cefn-cilcain-c8e308,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:cwmystwyth-263cbe,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:llwynmalus-27156f,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:rhoscolyn-292a40,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:erglodd-5044df,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:mariaw-ffrith-6af496,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:traian-d5c1ee,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:plynlimon-south-17bfd3,unit:rheidol-valley,nearest_2km,165.5,0.5,near_unit_boundary
+wls:lixwm-0c75b9,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bron-heulog-c70a31,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:dinas-great-consols-48a733,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:craig-y-mwn-efff8e,unit:llangynog,point_in_polygon,0.0,0.9,""
+wls:creigiog-d28965,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bwlch-coch-278c40,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:cwmfron-242cec,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:llandeilo-8af4f5,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pendre-7aba3b,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pant-y-buarth-9c06c6,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:foel-ispri-959be8,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:port-nigel-602663,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:rhydwen-067489,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:glasdir-1a6375,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:cwmricket-760265,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:nant-nod-0244a0,unit:rheidol-valley,nearest_2km,215.6,0.5,near_unit_boundary
+wls:camdwr-bach-e02359,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:coetia-butler-3b334d,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:caerhegle-8850b3,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:tyddyn-gwladys-bf567c,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:blaen-wern-d22cfd,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:rhosmynach-3a0ce4,unit:parys,point_in_polygon,0.0,0.9,""
+wls:llanfair-70d841,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:coed-nant-y-plwm-14b566,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cambrian-2f364a,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:barry-island-5853c8,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:boncyn-305309,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:coychurch-76ff2d,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:garth-gell-fe6a9a,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:cwm-ciprwth-2d75e4,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:llanerchymedd-9dbae2,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:poole-s-llywernog-e176a1,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:ffridd-du-2b6697,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:grogwinion-north-cfb9d9,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:cwmorthin-dc60fc,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:dale-754f33,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:moel-tecwyn-d9dbab,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:tan-lan-98ae7f,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cae-gwyn-61fd47,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:cwm-croesor-bc912a,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:trials-mo-fleiddiau-a4c682,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:penyrallt-6b923a,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cefn-du-bach-01faaa,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:foxpath-7b599a,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:drosgol-2c696e,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:felindre-76b355,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:nant-gyrant-305f94,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:caenant-ac3597,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:shaft-s-of-rudry-34f82d,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cefn-coch-073ed4,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:fron-las-8ba0ea,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:tyddyn-y-cyll-1c5b40,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:dyfngwm-d91cab,unit:dylife,point_in_polygon,0.0,0.9,""
+wls:cwm-llefrith-86e46c,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pantau-e11c8b,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:ty-coch-e89b2a,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:llyn-llygad-cbac2a,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:cwm-blaen-y-garnant-abeea8,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:henfwlch-565d12,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:pant-y-pydew-9ce3f5,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:city-dulas-e0fa36,unit:parys,point_in_polygon,0.0,0.9,""
+wls:prysor-8b5e57,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:dyserth-0d4c9d,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:tai-isaf-ardda-e2182f,unit:llanrwst,nearest_2km,476.3,0.5,near_unit_boundary
+wls:fedw-west-769fd7,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:crack-hill-cee338,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:llwynteifi-cd9da6,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:cefn-parc-5d016b,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:deucoch-b6eb16,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cym-6fee82,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:dolgoch-32d975,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:goldsland-wood-5003a4,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:parys-33be29,unit:parys,point_in_polygon,0.0,0.9,""
+wls:talley-3c8011,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:grosvenor-b23638,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:cambria-ea3811,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:henblas-north-554599,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:van-consols-0b6d3a,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:hazel-grove-6319f7,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bennwch-4cbe6a,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:ynys-7c84c5,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:rose-hill-dbd90a,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:clementina-5a1976,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:unnamed-on-cliff-sw-tyllau-d-848ce1,unit:unassigned,unassigned,,0.0,outside Wales
+wls:ashton-b69c84,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:mine-8-c17dcb,unit:rheidol-valley,nearest_2km,862.8,0.5,near_unit_boundary
+wls:ystumtuen-898397,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:ashcroft-9e36b4,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:north-nantycar-d4ff1b,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:blaen-y-glyn-7994a7,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:deep-level-9dcdf1,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:eisteddfod-78df4c,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:ty-n-twll-910623,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:copper-mine-creek-91fbaa,unit:unassigned,unassigned,,0.0,outside Wales
+wls:bryn-caniadau-1b9a8e,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:gwernymynydd-cf3571,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:llynnau-gamallt-aa75e7,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bryncoch-143a2a,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:eaglebrook-dea747,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:esgairmwyn-320108,unit:ystwyth-valley,nearest_2km,1790.3,0.5,near_unit_boundary
+wls:halkyn-south-c4fb1f,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:gelli-reirin-c47661,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:corbet-dovey-318bc5,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:caelanycraig-7d0639,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:mynnyd-y-garreg-44837c,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:ystrad-einion-7cc259,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:tyllwyd-64dd3a,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:ffridd-isaf-f55d26,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:ty-hen-08e216,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:aber-glaslyn-623105,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:saithaelwyd-9bbc14,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:camdwrbach-f6e3c6,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:llanymynech-6e984f,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:llanerch-96b29e,unit:rheidol-valley,nearest_2km,674.2,0.5,near_unit_boundary
+wls:minera-ragman-88846c,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:marl-4c7308,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:fron-fawnog-1c9537,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:coetia-ball-5b523b,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:tan-yr-allt-71352f,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:brynfryd-6f04f8,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bedd-y-coedwr-93a5f7,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:golch-hill-a0bcdf,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:tyntwll-51ac2e,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:tyddyn-bach-65dbb8,unit:harlech-gold,nearest_2km,721.1,0.5,near_unit_boundary
+wls:cwm-fynhadog-e76a34,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cwmnant-ddu-97dffa,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:chwarel-las-e7bbc0,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:gwaenysgor-ce7e0a,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bwlch-y-tocyn-8f4f8e,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:holway-rake-52c48e,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:minera-c3bfe3,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:panterwyn-0859bf,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:holway-west-88a838,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:glasdir-9c3d6e,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:ty-gwyn-a521c2,unit:great-orme,point_in_polygon,0.0,0.9,""
+wls:clogwyn-coch-b31f88,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:glanalyn-374644,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:south-darren-526a92,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:llwynteify-9f1ef4,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:rhydygele-cdb140,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:esgairhir-ae7cb4,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:penyrorsedd-bca318,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:coed-hafod-bd7742,unit:llanrwst,nearest_2km,551.4,0.5,near_unit_boundary
+wls:queen-of-the-mountain-b48c89,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:clegirmawr-02a06a,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:carnwchwrn-a3ce4f,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:long-rake-34e347,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:hush-eisteddfod-8ecdb1,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bwadrain-south-6a4d24,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:hafod-y-llan-756b77,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:afongoch-0bc741,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:fedw-west-d35fc9,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:craig-y-mwyn-ca73e5,unit:llangynog,point_in_polygon,0.0,0.9,""
+wls:pant-y-mwyn-41a3a1,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bwlch-786927,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:bryndyfi-3ee19c,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:gothic-53433e,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:cystanog-4d69fe,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:nant-c95219,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:aberduna-5c9eb3,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:castell-5f0eb9,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:llyn-yr-hen-bont-eb5ce2,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:parys-mountain-393517,unit:parys,point_in_polygon,0.0,0.9,""
+wls:hersedd-034cfd,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:dolaucothi-74a4a6,unit:dolaucothi,point_in_polygon,0.0,0.9,""
+wls:gwaithgoch-74f373,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:mynnydgorddu-b04251,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:capel-benhoeglog-670644,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:red-hill-dd4f1f,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:dolclettwr-1c9b8d,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pen-y-clun-9c1c44,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:wye-valley-bf6224,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:holway-consols-efd38f,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bryndigri-de85f1,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:turf-copper-919cb5,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:barry-90dcb2,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cwmheisian-east-d82320,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:abbey-consols-57047f,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bacheiddon-a3005c,unit:dylife,nearest_2km,1649.3,0.5,near_unit_boundary
+wls:halkyn-east-6973cd,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bedol-aur-310163,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:cwmheisian-west-5a3c11,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:maesyffynnon-a22578,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:pwll-clai-b16696,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:pant-gwyn-71ead4,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:new-carreg-boeth-5fe0df,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:darren-af6a9a,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:van-a2ad3f,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:south-nantycar-5bda26,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:llangynog-b20320,unit:llangynog,point_in_polygon,0.0,0.9,""
+wls:aberffrwdd-5dd75a,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:bryn-y-fedwen-1cb766,unit:dylife,nearest_2km,1188.4,0.5,near_unit_boundary
+wls:powell-s-llywernog-bd60bf,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:halkyn-bc378d,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:brynalyn-db5761,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:hafod-y-porth-18582e,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:brynparade-8405a2,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:caeconroy-3fa0b0,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:esgairlle-west-5ebb19,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:trelogan-7393ec,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:robert-s-mine-eb79fd,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:logylas-f2c174,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:llandrindod-da9453,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:risca-db206e,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bryntail-d9e0b0,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:mawddach-estuary-615074,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:llwyndu-78722a,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:lady-eliza-34a030,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cae-gwian-dfaba6,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:rhoswyddol-c2a581,unit:dylife,nearest_2km,1925.4,0.5,near_unit_boundary
+wls:dyfngwm-206419,unit:dylife,point_in_polygon,0.0,0.9,""
+wls:minera-boundary-f31180,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:grange-farm-c05002,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:blaen-y-pennant-c2c892,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:sigenlas-80ef71,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:llandudno-old-mine-3e541f,unit:great-orme,point_in_polygon,0.0,0.9,""
+wls:gelvin-ddu-0fd781,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:rhewl-a22aac,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:cwm-orog-7ead8b,unit:llangynog,point_in_polygon,0.0,0.9,""
+wls:eglwysegle-a60c99,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:gwaith-bron-floyd-lead-mine-562b9f,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:caer-llugwy-lead-mine-6c34ee,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:nant-y-moch-metal-mine-a0e079,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:esgairgaled-d953c6,unit:dylife,point_in_polygon,0.0,0.9,""
+wls:ty-newydd-lead-mine-c931e2,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:park-lead-mine-c03eb5,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:nant-y-garw-mine-25015f,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:vale-of-conway-mine-3a95c2,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:minera-lead-mines-taylor-s-shaft-lead-mine-e28856,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:tyn-y-pwll-disused-lead-mine-cb2506,unit:goginan-melindwr,point_in_polygon,0.0,0.9,""
+wls:fairchance-mine-south-bell-pits-269437,unit:ystwyth-valley,nearest_2km,1904.0,0.5,near_unit_boundary
+wls:bodgynydd-lake-lead-mines-d25e02,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:pool-adit-and-lead-mine-mill-0e0d73,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:great-orme-copper-mines-6912e8,unit:great-orme,point_in_polygon,0.0,0.9,""
+wls:minera-lead-mines-ee4472,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:llynnau-gamallt-lead-mines-i-c78e9e,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:nant-yr-eira-mine-c9fefb,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:pengeulan-medieval-lead-smelting-boles-c0780a,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:mynydd-gorddu-lead-mine-8cc341,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:ceirionydd-lead-and-zinc-vein-f9f599,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:bryn-ambor-lead-mine-528bf8,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:minera-lead-mines-roy-s-shaft-lead-mine-505a1a,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:westminster-mine-54d5b1,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:ystrad-ffin-lead-mines-ecf050,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:llechwedd-helyg-lead-mine-fbb477,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:draethen-lead-mining-site-aced15,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:penybryn-lead-mine-a6e61b,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:nant-iago-lead-mine-3bd041,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:cefn-yr-ogof-lead-mine-a3024f,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:clogwyn-gwlyb-lead-mine-c4694d,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:llanberis-mine-712a4c,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:nantybrain-abergwesyn-af70ea,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:creigiaullwyrdion-lead-mine-67c6b2,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:nantycar-copper-and-lead-mine-779438,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:westminster-bog-east-mine-2e82df,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:ffrith-tal-y-llyn-mine-e6131b,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:nant-y-mwyn-deep-boat-mine-2c4932,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:bwlch-creolen-lead-mine-30a2dd,unit:llangynog,nearest_2km,1708.7,0.5,near_unit_boundary
+wls:llynnau-gamallt-lead-mines-ii-0aa7d7,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:glog-fach-lead-mine-9b8362,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:yr-wylorn-4d2ed1,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:ty-n-y-coed-lead-mine-bbe107,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:bryn-dinas-lead-mine-16b57c,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:south-cambrian-lead-mine-0c18c7,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:bwlch-groes-mine-bc0d04,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:craig-y-beri-lead-mine-4d2eb5,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:penrhiw-lead-and-zinc-mine-057656,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:nant-gelli-49128e,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:pont-marteg-6278cd,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:llandonna-lead-mine-8305d7,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bryndyfi-lead-mine-bf0f41,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:llanfair-lead-and-silver-mine-b58cfb,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:llawr-y-cwm-bach-20a1a6,unit:rheidol-valley,nearest_2km,559.0,0.5,near_unit_boundary
+wls:dolhelfa-isaf-ef84fd,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cerrig-yr-wyn-mine-c5312a,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:hore-mine-6e4c59,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:nant-yr-eira-prehistoric-copper-mines-19th-centu-8dc7b0,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:upper-boat-level-920e38,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:chirk-castle-mine-63b690,unit:ne-wales,nearest_2km,26.4,0.5,near_unit_boundary
+wls:nant-y-car-mine-buildings-271707,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pwll-priddog-level-lead-1d2c45,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:esclusham-mountain-lead-mines-756547,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:fairchance-lead-mine-north-4199b4,unit:ystwyth-valley,nearest_2km,1248.8,0.5,near_unit_boundary
+wls:pen-dylife-491206,unit:dylife,point_in_polygon,0.0,0.9,""
+wls:pen-rosser-and-pentre-mawr-lead-mine-levels-77e588,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:ashton-lead-mines-732914,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:wemyss-frongoch-lead-mine-f4d875,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:gilfach-copper-mine-43ccba,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cefn-goch-mine-49e83d,unit:harlech-gold,point_in_polygon,0.0,0.9,""
+wls:penyclun-lead-mine-f91409,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:north-llangynog-lead-mine-940efa,unit:llangynog,point_in_polygon,0.0,0.9,""
+wls:minera-lead-mines-lloyd-s-shaft-lead-mine-8584ae,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:camddwr-metal-mine-108642,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:pant-yr-hirian-lead-mine-workings-4d3f3c,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:coed-y-garreg-e2a54b,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:cae-conray-lead-mines-ded74e,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:hafna-lead-mine-mill-a5cdc2,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:copa-hill-1e74c3,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:castle-rock-mine-2b7ed0,unit:dylife,point_in_polygon,0.0,0.9,""
+wls:caethlu-mine-0d583f,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pencraig-ddu-lead-and-silver-mines-a64440,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:cwm-merchon-mine-26c86a,unit:nantymwyn,nearest_2km,44.4,0.5,near_unit_boundary
+wls:olwyn-goch-lead-mine-95e40d,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:bwlch-cwmeruin-050666,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:nant-ddu-mine-3eb192,unit:dylife,point_in_polygon,0.0,0.9,""
+wls:pen-y-crogbren-d1d423,unit:dylife,point_in_polygon,0.0,0.9,""
+wls:waenlas-mine-341986,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:talargoch-lead-mine-mines-and-quarries-9c5be6,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:cefn-pawl-mine-f03e92,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:caer-gwaith-lead-mine-5184eb,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:creigiau-eglwyseg-lead-mine-bd358b,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:cefn-coed-colliery-museum-ab55d7,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:vale-of-conwy-lead-mine-ed99ab,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:twll-will-rhiwfelen-b832eb,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:ystrad-einion-lead-mine-buildings-and-water-whee-747955,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:esgair-mwyn-reservoir-c78f4b,unit:ystwyth-valley,nearest_2km,1410.8,0.5,near_unit_boundary
+wls:neuadd-fawr-level-lead-132d74,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:llynnau-gamallt-mine-68964c,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cwmsebon-mine-bfb780,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:tyddyn-wilym-lead-mine-3ae70d,unit:llanrwst,nearest_2km,502.8,0.5,near_unit_boundary
+wls:south-llangynog-lead-mine-9536ff,unit:llangynog,point_in_polygon,0.0,0.9,""
+wls:pant-y-bontbren-and-erglodd-lead-mine-0a5df0,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:ty-llwyd-lead-mine-65a0c6,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:vachwen-lead-mine-f31304,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:possible-lead-mining-levels-a17eca,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:gwestyn-copper-and-lead-mine-091885,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:tan-bwlch-lead-mine-a8cc02,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cym-byr-lead-mine-cec42e,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:mwyn-y-bwll-lead-mine-f66a64,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:craig-y-glyn-lead-levels-9677fd,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:moel-bowydd-zinc-and-lead-mine-47e9d8,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:nant-y-car-south-lead-mine-6528a9,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:fairchance-lead-mine-south-ec54d0,unit:ystwyth-valley,nearest_2km,1913.8,0.5,near_unit_boundary
+wls:leadmine-near-bryn-digrif-9f5f0f,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:panteidal-copper-mine-8efde3,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:fucheslas-mine-66b13b,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:level-fawr-yard-7c011a,unit:ystwyth-valley,point_in_polygon,0.0,0.9,""
+wls:rhoswydol-lead-mine-754d73,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:nant-yr-arian-a4bead,unit:goginan-melindwr,point_in_polygon,0.0,0.9,""
+wls:nant-y-fedw-f2e983,unit:dylife,nearest_2km,1267.3,0.5,near_unit_boundary
+wls:minera-lead-mines-meadow-shaft-lead-mine-3fb25f,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:dyffryn-adda-copper-furnace-and-precipitation-po-ac8b38,unit:parys,point_in_polygon,0.0,0.9,""
+wls:mona-mine-kilns-and-sublimation-chambers-mynydd--f9f484,unit:parys,point_in_polygon,0.0,0.9,""
+wls:bryn-yr-arian-lead-mine-ae0e21,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:great-daren-mine-714f85,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:coed-mawr-pool-lead-mine-2bcaf2,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:craignant-bach-lead-mine-74b44f,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:bryn-tail-leadworks-0cf87a,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:maeshafn-lead-mine-f6ff60,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:pen-yr-allt-lead-mine-517261,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:y-drum-lead-mine-and-quarry-014cfe,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:bettws-lead-mine-d81850,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:esgairmwyn-mine-740660,unit:ystwyth-valley,nearest_2km,1644.1,0.5,near_unit_boundary
+wls:maeshafn-lead-mine-346914,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:moel-famau-af6251,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:wye-valley-lead-mine-east-f579d8,unit:van-llanidloes,point_in_polygon,0.0,0.9,""
+wls:mwnglawdd-cwm-orog-lead-mine-675899,unit:llangynog,point_in_polygon,0.0,0.9,""
+wls:ndinas-fawr-lead-level-05c864,unit:nantymwyn,point_in_polygon,0.0,0.9,""
+wls:pencoed-lead-works-5deb93,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bryn-yr-afr-lead-mine-58d828,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:wheal-george-lead-mine-518d4e,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:blaen-cwmsymlog-lead-and-silver-mine-b7476f,unit:rheidol-valley,point_in_polygon,0.0,0.9,""
+wls:penrhynmawr-lead-mine-4c07b6,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:tanyrallt-lead-mine-290795,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:cwm-erch-copper-mine-9a95bf,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:bagillt-lead-works-ed7e7d,unit:ne-wales,point_in_polygon,0.0,0.9,""
+wls:pant-gwyn-181fc9,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:llyn-y-manod-mine-bc9c6a,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:rhysgog-lead-mine-35d440,unit:unassigned,unassigned,,0.0,no unit within 2 km
+wls:pen-yr-allt-mine-2e0819,unit:llanrwst,point_in_polygon,0.0,0.9,""
+wls:darren-lead-mine-ore-hopper-18caf3,unit:rheidol-valley,point_in_polygon,0.0,0.9,""

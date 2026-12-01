@@ -1,0 +1,1477 @@
+{
+  "citations": [
+    {
+      "accessed": "2026-11-28",
+      "authors": "Hansard",
+      "citation_id": "cite-hansard-1901-welsh-gold-royalties",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "Parliamentary record; Welsh gold royalties.",
+      "passage_id": "",
+      "publisher": "Hansard, 23 May 1901",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Welsh gold-mining royalties",
+      "url": "https://api.parliament.uk/historic-hansard/commons/1901/may/23/welsh-gold-mining-royalties",
+      "work_id": "",
+      "year": 1901
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "British Geological Survey",
+      "citation_id": "cite-bgs-gold-in-britain",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "National gold synthesis; anchors Welsh gold.",
+      "passage_id": "",
+      "publisher": "British Geological Survey",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Minerals in Britain: gold",
+      "url": "https://nora.nerc.ac.uk/id/eprint/534494/1/mins_in_britain_gold.pdf",
+      "work_id": "",
+      "year": 1999
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Burnham, Barry C. and Burnham, Helen",
+      "citation_id": "cite-burnham-burnham-dolaucothi-2004",
+      "doi": "",
+      "isbn": "1842171127",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Standard archaeological monograph; anchors Roman mining.",
+      "passage_id": "",
+      "publisher": "Oxbow Books, Oxford",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 1,
+      "title": "Dolaucothi-Pumsaint: Survey and Excavations at a Roman Gold-Mining Complex, 1987-1999",
+      "url": "",
+      "work_id": "",
+      "year": 2004
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Hall, G.W.",
+      "citation_id": "cite-hall-gold-merioneth-1988",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Regional gold-mine history; Clogau and Gwynfynydd.",
+      "passage_id": "",
+      "publisher": "Griffin Publications",
+      "quote": "",
+      "scope": "regional",
+      "source_id": "",
+      "tier": 2,
+      "title": "The Gold Mines of Merioneth / Gweithfeydd Aur Meirionnydd",
+      "url": "https://openlibrary.org/search?q=The+Gold+Mines+of+Merioneth+Hall",
+      "work_id": "",
+      "year": 1988
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "Geological Conservation Review",
+      "citation_id": "cite-gcr-dolgellau",
+      "doi": "",
+      "isbn": "",
+      "licence": "OGL-3.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "GCR site chapter.",
+      "passage_id": "",
+      "publisher": "Geological Conservation Review, Volume 36",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 2,
+      "title": "Dolgellau Gold-Belt",
+      "url": "https://geoguide.scottishgeologytrust.org/p/gcr36/gcr36_dolgellaugold",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-visitwales-welsh-gold",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Visit Wales",
+      "quote": "",
+      "scope": "national",
+      "source_id": "",
+      "tier": 3,
+      "title": "Welsh precious metal mines",
+      "url": "https://www.visitwales.com/en-us/things-do/attractions/underground-mining-attractions/welsh-precious-metal-mines-visit",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-welsh-gold-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "national",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Welsh gold",
+      "url": "https://en.wikipedia.org/wiki/Welsh_gold",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-clogau-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Clogau Gold Mine",
+      "url": "https://en.wikipedia.org/wiki/Clogau_Gold_Mine",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-dolaucothi-national-trust",
+      "doi": "",
+      "isbn": "",
+      "licence": "citation-only",
+      "licence_url": "",
+      "locator": "",
+      "note": "Visitor/closure context only.",
+      "passage_id": "",
+      "publisher": "National Trust",
+      "quote": "",
+      "scope": "site",
+      "source_id": "",
+      "tier": 3,
+      "title": "Dolaucothi",
+      "url": "https://www.nationaltrust.org.uk/visit/wales/dolaucothi",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-dolaucothi-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Dolaucothi Gold Mines",
+      "url": "https://en.wikipedia.org/wiki/Dolaucothi_Gold_Mines",
+      "work_id": "",
+      "year": null
+    },
+    {
+      "accessed": "2026-11-28",
+      "authors": "",
+      "citation_id": "cite-gwynfynydd-wikipedia",
+      "doi": "",
+      "isbn": "",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "",
+      "locator": "",
+      "note": "",
+      "passage_id": "",
+      "publisher": "Wikipedia",
+      "quote": "",
+      "scope": "site",
+      "source_id": "wikipedia",
+      "tier": 3,
+      "title": "Gwynfynydd Gold Mine",
+      "url": "https://en.wikipedia.org/wiki/Gwynfynydd_Gold_Mine",
+      "work_id": "",
+      "year": null
+    }
+  ],
+  "context_sites": [],
+  "documented_sites": [
+    {
+      "basis": "curated:site_link:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-hall-gold-merioneth-1988",
+        "cite-gcr-dolgellau",
+        "cite-visitwales-welsh-gold",
+        "cite-welsh-gold-wikipedia",
+        "cite-clogau-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 52.762228186226565,
+      "lon": -3.963591499445299,
+      "name": "CLOGAU",
+      "site_id": "wls:clogau-0a01f8",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:theme_stop:welsh-gold:dolaucothi-roman",
+      "citation_ids": [
+        "cite-burnham-burnham-dolaucothi-2004",
+        "cite-dolaucothi-national-trust",
+        "cite-dolaucothi-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 52.04492293122413,
+      "lon": -3.950942879646478,
+      "name": "Dolaucothi",
+      "site_id": "wls:dolaucothi-74a4a6",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:theme_stop:welsh-gold:dolaucothi-roman",
+      "citation_ids": [
+        "cite-burnham-burnham-dolaucothi-2004",
+        "cite-dolaucothi-national-trust",
+        "cite-dolaucothi-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 52.04492293122413,
+      "lon": -3.950942879646478,
+      "name": "DOLAUCOTHI OGOFAU",
+      "site_id": "wls:dolaucothi-ogofau-9a9461",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-hall-gold-merioneth-1988",
+        "cite-gcr-dolgellau",
+        "cite-visitwales-welsh-gold",
+        "cite-welsh-gold-wikipedia",
+        "cite-gwynfynydd-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 52.83644207214455,
+      "lon": -3.8778589544281505,
+      "name": "GWYNFYNYDD",
+      "site_id": "wls:gwynfynydd-c42979",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "curated:site_link:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-hall-gold-merioneth-1988",
+        "cite-gwynfynydd-wikipedia"
+      ],
+      "confidence": 0.9,
+      "lat": 52.83748107010695,
+      "lon": -3.8689956832384147,
+      "name": "GWYNFYNYDD EAST",
+      "site_id": "wls:gwynfynydd-east-2506fd",
+      "site_type": "mine_underground"
+    }
+  ],
+  "stops": [
+    {
+      "citation_ids": [
+        "cite-burnham-burnham-dolaucothi-2004",
+        "cite-dolaucothi-national-trust",
+        "cite-dolaucothi-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:place:dolaucothi",
+        "hist:place:pumsaint",
+        "hist:organisation:national-trust"
+      ],
+      "lat": 52.045,
+      "lon": -3.95,
+      "node_id": "hist:event:roman-dolaucothi",
+      "site_ids": [
+        "wls:dolaucothi-74a4a6",
+        "wls:dolaucothi-ogofau-9a9461"
+      ],
+      "stop_index": 0,
+      "text": "Dolaucothi, in the Cothi valley, is the best-known Roman gold mining complex in Britain. The well-attested Roman phase is c. AD 75–150/200, with later reworking; the miners used water channels, tanks and hushing to expose and wash the ore.\n\n\nMining continued intermittently long after Rome. The site closed in 1938 and the estate was given to the National Trust in 1941.\n",
+      "theme_id": "hist:theme:welsh-gold",
+      "title": "Roman gold at Dolaucothi",
+      "zoom": 12.0
+    },
+    {
+      "citation_ids": [
+        "cite-hall-gold-merioneth-1988",
+        "cite-welsh-gold-wikipedia",
+        "cite-clogau-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:place:clogau",
+        "hist:place:dolgellau-gold-belt"
+      ],
+      "lat": 52.76,
+      "lon": -3.94,
+      "node_id": "hist:place:clogau",
+      "site_ids": [
+        "wls:clogau-0a01f8"
+      ],
+      "stop_index": 1,
+      "text": "Clogau, at Bontddu in the Dolgellau Gold Belt, was first mined for lead in 1854 and turned to gold during the 1862 rush. It became one of the most productive Welsh gold mines, with large-scale work ending in 1911 and intermittent working until 1998.\n\n\nThe gold occurs in quartz veins associated with the surrounding sedimentary and igneous rocks. The mine's name is attached to a commercial jewellery brand as well as to the historic workings.\n",
+      "theme_id": "hist:theme:welsh-gold",
+      "title": "Clogau St David's",
+      "zoom": 12.0
+    },
+    {
+      "citation_ids": [
+        "cite-hall-gold-merioneth-1988",
+        "cite-gwynfynydd-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:place:gwynfynydd",
+        "hist:artefact:gwynfynydd-ingot"
+      ],
+      "lat": 52.8,
+      "lon": -3.9,
+      "node_id": "hist:place:gwynfynydd",
+      "site_ids": [
+        "wls:gwynfynydd-c42979",
+        "wls:gwynfynydd-east-2506fd"
+      ],
+      "stop_index": 2,
+      "text": "Gwynfynydd, near Ganllwyd, has a lode discovered in 1860 and worked from the 1880s. It produced more than 45,000 troy ounces of gold before mining ceased in 1998.\n\n\nA 1 kg Welsh gold ingot produced at Gwynfynydd in 1986 is a documented artefact of the late twentieth-century revival.\n",
+      "theme_id": "hist:theme:welsh-gold",
+      "title": "Gwynfynydd",
+      "zoom": 12.0
+    },
+    {
+      "citation_ids": [
+        "cite-gcr-dolgellau",
+        "cite-visitwales-welsh-gold",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:place:dolgellau-gold-belt"
+      ],
+      "lat": 52.75,
+      "lon": -3.9,
+      "node_id": "hist:place:dolgellau-gold-belt",
+      "site_ids": [
+        "wls:clogau-0a01f8",
+        "wls:gwynfynydd-c42979"
+      ],
+      "stop_index": 3,
+      "text": "The Dolgellau Gold Belt is a north-east to south-west trending zone of mineralised veins in the Welsh Cambrian and Ordovician rocks. Clogau, Gwynfynydd and smaller mines worked quartz veins carrying gold with sulphides.\n\n\nThe belt is a district-scale geological story, not a claim that every working in the area was a gold mine. The map's district and host-rock layers give the regional context.\n",
+      "theme_id": "hist:theme:welsh-gold",
+      "title": "The Dolgellau Gold Belt",
+      "zoom": 10.0
+    },
+    {
+      "citation_ids": [
+        "cite-hansard-1901-welsh-gold-royalties",
+        "cite-visitwales-welsh-gold",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "entity_ids": [
+        "hist:event:royal-welsh-gold",
+        "hist:artefact:royal-welsh-ring",
+        "hist:place:clogau",
+        "hist:place:gwynfynydd"
+      ],
+      "lat": 52.76,
+      "lon": -3.94,
+      "node_id": "hist:event:royal-welsh-gold",
+      "site_ids": [],
+      "stop_index": 4,
+      "text": "Welsh gold has been used for royal wedding rings since 1923, when Lady Elizabeth Bowes-Lyon married the future George VI. The 1923 ring is associated with Clogau gold.\n\n\nLater royal rings and gifts drew on Welsh gold from more than one source, and the exact mine is not always published. The graph therefore records an association, not a per-ring supply chain.\n",
+      "theme_id": "hist:theme:welsh-gold",
+      "title": "The royal ring",
+      "zoom": 8.0
+    }
+  ],
+  "thematic_sites": [
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.874294488632515,
+      "lon": -3.872064468387948,
+      "name": "AFON GAIN",
+      "site_id": "wls:afon-gain-5792b1",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.80520626064223,
+      "lon": -3.863160079664579,
+      "name": "ALLT GOCH",
+      "site_id": "wls:allt-goch-7f8a22",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.83748107010695,
+      "lon": -3.8689956832384147,
+      "name": "Bedd y Coedwr",
+      "site_id": "wls:bedd-y-coedwr-93a5f7",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.793884364439734,
+      "lon": -3.8967896611515003,
+      "name": "BERTHLLWYD",
+      "site_id": "wls:berthllwyd-7ca651",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.897395339875104,
+      "lon": -3.8894143623553723,
+      "name": "BOD Y FUDDAU",
+      "site_id": "wls:bod-y-fuddau-dc9717",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.749428852789315,
+      "lon": -3.976351117737975,
+      "name": "BONT DDU",
+      "site_id": "wls:bont-ddu-49d9ed",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.76784807053494,
+      "lon": -4.003867588657935,
+      "name": "BRYN CASTELL",
+      "site_id": "wls:bryn-castell-98b07d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.8033860269968,
+      "lon": -3.8645657614726643,
+      "name": "BRYN COCH",
+      "site_id": "wls:bryn-coch-75195c",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.7888938083217,
+      "lon": -3.8713609783839003,
+      "name": "BRYN PRYDYDD",
+      "site_id": "wls:bryn-prydydd-5e129e",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.76243262441075,
+      "lon": -4.005101033328442,
+      "name": "BWLCH COCH",
+      "site_id": "wls:bwlch-coch-278c40",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.836206363701905,
+      "lon": -3.8926952203478487,
+      "name": "BWLCH Y FFORDD",
+      "site_id": "wls:bwlch-y-ffordd-80fded",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.802881003292015,
+      "lon": -3.8393246492925943,
+      "name": "BWLCHGWYN",
+      "site_id": "wls:bwlchgwyn-a13969",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.82340770971037,
+      "lon": -3.8490968795116802,
+      "name": "CADWGAN",
+      "site_id": "wls:cadwgan-d63e98",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.75522036001946,
+      "lon": -4.006251589707267,
+      "name": "Cae Gwian",
+      "site_id": "wls:cae-gwian-dfaba6",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.851337604373825,
+      "lon": -3.9022645878467004,
+      "name": "CAE GWYN",
+      "site_id": "wls:cae-gwyn-61fd47",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.76616347430147,
+      "lon": -3.943016774295183,
+      "name": "CAE MAB SEIFON",
+      "site_id": "wls:cae-mab-seifon-f912ac",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.78499443720012,
+      "lon": -3.890471276198106,
+      "name": "CAE MAWR",
+      "site_id": "wls:cae-mawr-08cd13",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.7515515093819,
+      "lon": -4.010528331398608,
+      "name": "CAE MUR HYWEL",
+      "site_id": "wls:cae-mur-hywel-df4f00",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.807667872626816,
+      "lon": -3.878102031243358,
+      "name": "CAE'N Y COED",
+      "site_id": "wls:cae-n-y-coed-6b5ed8",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.75611876198012,
+      "lon": -4.006292888464478,
+      "name": "CAEWAIN",
+      "site_id": "wls:caewain-a4acf4",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.16293328255359,
+      "lon": -3.2518677490748784,
+      "name": "CASTELL",
+      "site_id": "wls:castell-0cd6f9",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.85960031384819,
+      "lon": -3.713977036332806,
+      "name": "CASTELL CARN DOCHAN",
+      "site_id": "wls:castell-carn-dochan-bc00be",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.790171820691604,
+      "lon": -3.904043502872243,
+      "name": "CEFN COCH",
+      "site_id": "wls:cefn-coch-073ed4",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.8193478687749,
+      "lon": -3.8786057539470806,
+      "name": "CEFN DEUDDWR",
+      "site_id": "wls:cefn-deuddwr-95e9bb",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.791361111,
+      "lon": -3.902416666,
+      "name": "Cefn Goch Mine",
+      "site_id": "wls:cefn-goch-mine-49e83d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.77177180343573,
+      "lon": -3.9299244393415727,
+      "name": "CESAILGWYN",
+      "site_id": "wls:cesailgwyn-54a60b",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.803548687420864,
+      "lon": -3.8541880514437286,
+      "name": "CEUNANT",
+      "site_id": "wls:ceunant-afc2f5",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.80536640482332,
+      "lon": -3.392885231717731,
+      "name": "CRAIG DDU",
+      "site_id": "wls:craig-ddu-a7e2ae",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.75182658097883,
+      "lon": -3.9942412141592003,
+      "name": "CRAIGWEN",
+      "site_id": "wls:craigwen-7e260c",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.75758860043074,
+      "lon": -3.972274658406535,
+      "name": "CWM LLECHFRAITH",
+      "site_id": "wls:cwm-llechfraith-0c6e4c",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.77298472050808,
+      "lon": -3.9655582203546462,
+      "name": "CWM MYNACH",
+      "site_id": "wls:cwm-mynach-0805bb",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.930762610873046,
+      "lon": -3.8254013093640187,
+      "name": "CWM PRYSOR",
+      "site_id": "wls:cwm-prysor-4d8c0c",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.836559231384335,
+      "lon": -3.870440744080863,
+      "name": "Cwmheisian East",
+      "site_id": "wls:cwmheisian-east-d82320",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.83199669187068,
+      "lon": -3.874698158682392,
+      "name": "Cwmheisian West",
+      "site_id": "wls:cwmheisian-west-5a3c11",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.00727386918727,
+      "lon": -4.19232134191262,
+      "name": "DINAS",
+      "site_id": "wls:dinas-c1ea3d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.8133390334876,
+      "lon": -3.8605402444628973,
+      "name": "DOLFRWYNOG",
+      "site_id": "wls:dolfrwynog-ee58de",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.05888491941557,
+      "lon": -4.1725563716257295,
+      "name": "DRWS Y COED",
+      "site_id": "wls:drws-y-coed-6be246",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.836582607632856,
+      "lon": -3.8689570958463793,
+      "name": "EAST CWM HEISIAN",
+      "site_id": "wls:east-cwm-heisian-4ccaad",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.89287947730079,
+      "lon": -3.8907044691936155,
+      "name": "FFRIDD DU",
+      "site_id": "wls:ffridd-du-2b6697",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.80255737748141,
+      "lon": -3.8600798267510754,
+      "name": "FFRIDD GOCH",
+      "site_id": "wls:ffridd-goch-cdb18e",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.75382205991668,
+      "lon": -3.982477480955229,
+      "name": "FIGRE",
+      "site_id": "wls:figre-4c649e",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.7828650483995,
+      "lon": -3.91113856853182,
+      "name": "FOEL DDU",
+      "site_id": "wls:foel-ddu-ddecad",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.77194010930552,
+      "lon": -3.919554639095736,
+      "name": "FOEL ISAF",
+      "site_id": "wls:foel-isaf-7aced0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.76290766066065,
+      "lon": -3.9221215668082117,
+      "name": "FOEL ISPRI",
+      "site_id": "wls:foel-ispri-959be8",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.79468910185853,
+      "lon": -3.787066484131369,
+      "name": "FOEL TRAIAN",
+      "site_id": "wls:foel-traian-ec57bd",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.82045692601472,
+      "lon": -3.865296671273241,
+      "name": "FOEL WEN",
+      "site_id": "wls:foel-wen-59af3a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.80598807073584,
+      "lon": -3.870611560662071,
+      "name": "FRIOG",
+      "site_id": "wls:friog-05e996",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.80932362011486,
+      "lon": -3.8870757759933996,
+      "name": "GALLTCEFN DEUDDWR",
+      "site_id": "wls:galltcefn-deuddwr-d8313a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.76252116380086,
+      "lon": -3.945818875118049,
+      "name": "GARTH GELL",
+      "site_id": "wls:garth-gell-fe6a9a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.87781796360757,
+      "lon": -3.8766744560682262,
+      "name": "GELLI GAIN",
+      "site_id": "wls:gelli-gain-77d6a0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.783338895484746,
+      "lon": -3.881502439529251,
+      "name": "GELLI GEMLYN",
+      "site_id": "wls:gelli-gemlyn-fc9dc7",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.7835263626365,
+      "lon": -3.869647756617706,
+      "name": "Glasdir",
+      "site_id": "wls:glasdir-9c3d6e",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.819744390917506,
+      "lon": -3.8533935381499207,
+      "name": "HAFOD OWEN",
+      "site_id": "wls:hafod-owen-a7ee92",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.758343331798486,
+      "lon": -3.9263665339915295,
+      "name": "HAFOD Y MORFA",
+      "site_id": "wls:hafod-y-morfa-97f2ac",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.762105326792344,
+      "lon": -3.970996668539068,
+      "name": "HENDREFORION",
+      "site_id": "wls:hendreforion-3d556a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.91949717873181,
+      "lon": -3.8561644486183764,
+      "name": "LEVEL  DOLDINAS",
+      "site_id": "wls:level-doldinas-bb57ec",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.8983261355483,
+      "lon": -3.82998440125556,
+      "name": "LEVEL  MOEL YR WDEN",
+      "site_id": "wls:level-moel-yr-wden-183ae1",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.91177040387263,
+      "lon": -3.8900401408988756,
+      "name": "LLAFAR",
+      "site_id": "wls:llafar-c2255a",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 51.93257258384124,
+      "lon": -4.1046205048385085,
+      "name": "LLANFYNYDD",
+      "site_id": "wls:llanfynydd-e042f0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.738721999668904,
+      "lon": -4.024751206926156,
+      "name": "LLWYNON",
+      "site_id": "wls:llwynon-cf7b49",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.70703001749133,
+      "lon": -3.98479593030276,
+      "name": "LLYNNAU CREGENNEN",
+      "site_id": "wls:llynnau-cregennen-adb0f3",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.75722760795878,
+      "lon": -3.9396549781804824,
+      "name": "MAESTRYFAR",
+      "site_id": "wls:maestryfar-8aafc0",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.74770596857628,
+      "lon": -3.971828165516399,
+      "name": "Mawddach Estuary",
+      "site_id": "wls:mawddach-estuary-615074",
+      "site_type": "workings"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.1618446110046,
+      "lon": -3.269784929206786,
+      "name": "MOEL DYWYLL",
+      "site_id": "wls:moel-dywyll-5e9540",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.81057378084013,
+      "lon": -3.864873423035759,
+      "name": "MYNYDD BACH",
+      "site_id": "wls:mynydd-bach-a1e85b",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.81487903490932,
+      "lon": -3.876929070888847,
+      "name": "MYNYDD CAE'N Y COED",
+      "site_id": "wls:mynydd-cae-n-y-coed-1a33a8",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.91177040387263,
+      "lon": -3.8900401408988756,
+      "name": "PANT MAWR",
+      "site_id": "wls:pant-mawr-9bbcfd",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.1877131244009,
+      "lon": -3.2885089354108774,
+      "name": "PEN Y MYNYDD",
+      "site_id": "wls:pen-y-mynydd-4caf8d",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 53.17078337529265,
+      "lon": -3.2745370513482017,
+      "name": "PENMACHNO",
+      "site_id": "wls:penmachno-bae5e1",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.843227820049336,
+      "lon": -3.903394867832046,
+      "name": "PENMAEN GOLD",
+      "site_id": "wls:penmaen-gold-747a9e",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.92914685545384,
+      "lon": -3.8714555898832774,
+      "name": "PRINCE EDWARD",
+      "site_id": "wls:prince-edward-06e5dd",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.92953108961483,
+      "lon": -3.788153992585622,
+      "name": "PRYSOR",
+      "site_id": "wls:prysor-8b5e57",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.76028425590826,
+      "lon": -3.917559811539474,
+      "name": "SOVEREIGN",
+      "site_id": "wls:sovereign-cadf0b",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.92343744029952,
+      "lon": -3.8340187551571714,
+      "name": "TAN Y RALLT",
+      "site_id": "wls:tan-y-rallt-5fc4a7",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.081607004435135,
+      "lon": -4.442944138337525,
+      "name": "TROEDYRAUR",
+      "site_id": "wls:troedyraur-00d0ec",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.82204324873732,
+      "lon": -3.878722047071472,
+      "name": "TYDDYN GWLADYS",
+      "site_id": "wls:tyddyn-gwladys-bf567c",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.82623771072499,
+      "lon": -3.8738712732639007,
+      "name": "WEST CWM HEISIAN",
+      "site_id": "wls:west-cwm-heisian-46ad71",
+      "site_type": "mine_underground"
+    },
+    {
+      "basis": "rule:welsh-gold:welsh-gold",
+      "citation_ids": [
+        "cite-bgs-gold-in-britain",
+        "cite-welsh-gold-wikipedia"
+      ],
+      "confidence": 0.85,
+      "lat": 52.77560575563306,
+      "lon": -3.9152682101466216,
+      "name": "WNION",
+      "site_id": "wls:wnion-11bf23",
+      "site_type": "mine_underground"
+    }
+  ],
+  "theme": {
+    "citation_ids": [
+      "cite-bgs-gold-in-britain",
+      "cite-welsh-gold-wikipedia",
+      "cite-clogau-wikipedia",
+      "cite-dolaucothi-wikipedia",
+      "cite-gwynfynydd-wikipedia"
+    ],
+    "commodities": [
+      "AU"
+    ],
+    "confidence": 0.9,
+    "date_display": "Roman period–1998",
+    "date_end": 1998,
+    "date_start": 75,
+    "description": "Welsh gold comes from a small number of quartz-vein and stratabound deposits. Dolaucothi was worked in the Roman period; the Dolgellau Gold Belt supported a later nineteenth-century rush, and Welsh gold entered royal wedding tradition in 1923.",
+    "evidence_class": "curated",
+    "id": "hist:theme:welsh-gold",
+    "image_attribution": "Stephen McKay",
+    "image_licence": "CC BY-SA 2.0",
+    "image_licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "image_page_url": "https://commons.wikimedia.org/wiki/File:Dolaucothi_Gold_Mine_-_geograph.org.uk_-_41481.jpg",
+    "image_title": "Dolaucothi Gold Mine - geograph.org.uk - 41481.jpg",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Dolaucothi_Gold_Mine_-_geograph.org.uk_-_41481.jpg",
+    "kind": "theme",
+    "label": "Welsh gold",
+    "lenses": [
+      "resource"
+    ],
+    "region": "Wales",
+    "subject": "Gold",
+    "subtitle": "Roman mines, the Dolgellau rush and the royal ring"
+  }
+}
